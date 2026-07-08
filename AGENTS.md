@@ -84,6 +84,7 @@ Reserve fan-outs for genuinely open-ended research (see [CLAUDE.md → Working w
 - **Cap search angles (~6) and give a stop rule** ("stop after N verified items, or 2 consecutive angles surface nothing new"). Breadth of angles, not result count, drives waste — 12+ angles cost ~2.7× for identical quality.
 - **The final report states absences, not just hits** — what it found, what it couldn't verify, and what it deliberately excluded. A report that lists only successes hides coverage gaps.
 - **Strip three recurring defects on integration:** placeholder/empty fields (recover from the source URL or drop the row), cross-agent duplicates (dedupe, pick one category deliberately), and prose contamination (agents prepend "All verifications complete…" despite instructions — drop non-data lines).
+- **Scan archived third-party pages for embedded widget keys before committing.** Scraped pages can embed anything a map, analytics or translation widget needs, so scan contents, not only reachability and size. Build the scan into the fetch/save path itself (see `scripts/archive-sources.mjs`'s `redactSecrets()`), not a step to remember before each commit.
 
 ---
 
