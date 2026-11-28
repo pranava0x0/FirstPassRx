@@ -11,6 +11,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Route/indication errors from PR #38 — DONE 2026-11-28.** Removed topical erythromycin
+  from AL oral antibiotics, Medpura cream from DC oral steroids, and ED-strength tadalafil
+  from MA BPH. A dataset-wide sweep also removed a PAH-only Adcirca alternative from NC BPH.
+  Retained valid oral products and plan barriers. Added semantic regression guards across all
+  guides rather than inventory snapshots. [Reviewed evidence and edits](docs/review-corrections-2026-11-28.md).
 - **Prescribing priorities and deterministic replay** (high; requested 2026-11-28; Impact high,
   Effort medium, Cost public data only). Build national top-10 prescriptions, top-10 treated
   conditions with observed associated prescriptions, top-10 reviewed substitution candidates,
