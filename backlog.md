@@ -16,6 +16,30 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   from MA BPH. A dataset-wide sweep also removed a PAH-only Adcirca alternative from NC BPH.
   Retained valid oral products and plan barriers. Added semantic regression guards across all
   guides rather than inventory snapshots. [Reviewed evidence and edits](docs/review-corrections-2026-11-28.md).
+- **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
+  These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
+  and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
+  them: omeprazole 20 mg is given for "ulcer healing" (label gastric ulcer dose is 40 mg);
+  furosemide's patient text says "one pill in the morning" against a 20 to 80 mg sig; steroid
+  patient text has no "do not stop suddenly"; levothyroxine has no 4-hour spacing from calcium,
+  iron and antacids; vonoprazan's short text gives 20 mg for 8 weeks to everyone; liothyronine
+  reads as a 25 mcg monotherapy start; doxycycline and ciprofloxacin omit cation spacing;
+  doxycycline tablet picks say "capsule" in nine cells.
+- **Sub-antimicrobial doxycycline 20 mg in the tetracycline class** (medium; 31 cells in 17
+  states). The plans do list it, but it is the periodontitis product. Drop the 20 mg strength from
+  the alternative strings and add it to the route/indication test.
+- **Process notes are shown to users** (medium). "Coverage detail & full sources" prints
+  `verificationNote` verbatim, including "[Sonnet check ...]" in 2,341 of 6,420 cells, "[Audit
+  ...]", "per the brief" and "Human to confirm". Either render only the first sentence group or
+  move the audit trail to a field the card does not show.
+- **Across states counts non-PDL picks as "preferred, no PA"** (medium). A Medicaid cell whose
+  class is not on the PDL has a pick the document never names, tier "Not a PDL class" and no
+  restriction, so `medicationMap` gives it a star (Alabama tamsulosin: 3 of 3 plans). Give these a
+  status of their own, such as "covered off-list, not on the PDL".
+- **Generic-candidate list ranks approved, not marketed, generics** (medium).
+  `docs/priority-lists.md` leads with Eliquis and Jardiance, whose ANDAs are approved but cannot
+  launch yet (apixaban not before April 2028). Add a marketed check (FDA NDC directory by ANDA
+  number) or rename the list.
 - **Prescribing priorities and deterministic replay** (high; requested 2026-11-28; Impact high,
   Effort medium, Cost public data only). Build national top-10 prescriptions, top-10 treated
   conditions with observed associated prescriptions, top-10 reviewed substitution candidates,
