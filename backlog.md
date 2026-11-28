@@ -83,9 +83,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   PA'd, so the PA value is in the brand-only products each class description names: Voquezna
   (vonoprazan), Dexilant, Tirosint/Tirosint-SOL and the levothyroxine solutions, desiccated thyroid,
   Rayos/Hemady, Doryx/Solodyn/Seysara/Nuzyra, Baxdela, Pivya/Orlynvah/Blujepa, Dificid/Vowst/Firvanq,
-  Entadfi/Jalyn, tadalafil for BPH (often ED-excluded), Furoscix/Soaanz/Edecrin. Done: KY (2026-11-06).
-  Reusable state-neutral checkpoints: `uhc.json`, `humana-premier-rx-pdp.json` in that dir. Next:
-  the other 17 states, one per daily run (queue item 0 in docs/daily-burndown.md). Added 2026-11-06.
+  Entadfi/Jalyn, tadalafil for BPH (often ED-excluded), Furoscix/Soaanz/Edecrin.
+  **DONE across all 18 covered jurisdictions as of 2026-11-25**, confirmed by the 2026-11-28
+  priority replay: all national top-ten ingredients are now mentioned in every covered state.
+  This is breadth completion, not resolution of the source-audit issues. Next: the measured
+  top-50 gaps above. Reusable state-neutral checkpoints: `uhc.json`, `humana-premier-rx-pdp.json`
+  in that dir. Added 2026-11-06; status reconciled 2026-11-28.
   Left out of the first cut, from the research pass (medium): an **H. pylori kit** class (Talicia,
   Pylera, Helidac, Voquezna Triple/Dual Pak; all brand-only, often PA or excluded); **tegoprazan**
   (second P-CAB, NDA filed 2026-01, decision expected about 2027-01: add to `pcab` when approved);
@@ -93,7 +96,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   and **Nuzolvence** (zoliflodacin, oral gonorrhea, 2025-12) as UTI/STI antibiotic picks with PA;
   desiccated thyroid is under FDA enforcement and some PBMs are dropping it in 2026, so re-check
   `thyroid-t3-ndt` cells at each refresh. Fidaxomicin now has an AB-rated generic (BOGL check).
-- **Strength-aware cash lookup** — DONE 2026-11-02 for the pick card: `ResultCard` passes `agent.strength`; a GoodRx price captured at another single strength is hidden (205 cells) and the link re-pinned to the pick's dosage/form; Cost Plus prices the pick's own strength from the price-list variants (64 cells) or hides it (131). Still open: alternatives in `PrescribeOptions` carry no strength. Original note (high; Impact high, Effort medium, Cost none). `ResultCard` and
+- **Strength-aware cash lookup** — DONE 2026-11-02 for the pick card: `ResultCard` passes `agent.strength`; a GoodRx price captured at another single strength is hidden (205 cells) and the link re-pinned to the pick's dosage/form; Cost Plus prices the pick's own strength from the price-list variants (64 cells) or hides it (131). **Alternatives DONE 2026-11-28:** `PrescribeOptions` passes the full product label to the same strength/form checks for amounts and links. A mismatched GoodRx amount is hidden; Cost Plus selects a captured variant or hides the amount. Confirmed with unit tests and the real AL tadalafil 2.5 mg view at mobile and desktop. Original note (high; Impact high, Effort medium, Cost none). `ResultCard` and
   `PrescribeOptions` look prices up by `agent.inn` alone, so a pick at a different strength than
   the captured product shows the wrong price (Codex flagged cyclobenzaprine 5 vs 10 mg, baclofen,
   MGB hydrocodone 2.5/325 in one review). Pass `agent.strength` into `goodRxPrice/costPlusPrice`

@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · cash prices · alternatives borrowed another strength's price.** `PrescribeOptions`
+  passed only the name to cash helpers, bypassing the strength checks used by preferred picks.
+  Root cause: **code bug**. It now passes the product label as strength/form input for both vendors'
+  amounts and URLs. Regressions cover an uncaptured ciprofloxacin strength and a captured
+  atorvastatin variant. Live AL tadalafil 2.5 mg keeps a dose-pinned GoodRx link without the 5 mg
+  quote and displays the correct 2.5 mg Cost Plus snapshot at 375×812 and 1280×800.
+
 - **2026-11-28 · tests/SEO · unchanged data failed the next day.** `build-seo --check` used the
   current date for the root sitemap and llms.txt. Root cause: **code bug**, not stale MA/DC guide
   output. SEO now uses the latest source/review date; a simulated future-date regression guards
@@ -288,7 +295,7 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   the drugs on the drug list" in the KY, NY and VA editions. KY/OH/GA treat absence (Voquezna) as
   nonformulary; NY/CA/VA Sonnet checks called it hedged and left partial. Pick one reading for all
   Anthem Select cells.
-- **Alternatives are priced by name only**, so another strength shows the captured strength's price
+- **Alternatives were priced by name only — FIXED 2026-11-28**, so another strength showed the captured strength's price
   (tadalafil 2.5 mg shows 5 mg, ciprofloxacin 100 mg shows 500 mg). Pass a parsed strength or hide the
   price on a mismatch.
 - **Stale documents behind verified cells:** UHC commercial PDL (2026-01-01) in 10 states, Meridian IL

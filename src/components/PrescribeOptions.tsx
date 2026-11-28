@@ -99,9 +99,11 @@ export function PrescribeOptions({
       
       <div className="rx-cards-list">
         {rows.map((row, i) => {
-          const costPlusHref = costPlusUrl(row.cashName)
-          const goodRxPoint = row.type === 'alternative' ? goodRxPrice(row.cashName) : null
-          const costPlusPoint = row.type === 'alternative' ? costPlusPrice(row.cashName) : null
+          // Alternatives carry their strength/form in the product label. Apply the same
+          // mismatch checks as the preferred pick before showing an amount or pinned link.
+          const costPlusHref = costPlusUrl(row.cashName, row.cashName)
+          const goodRxPoint = row.type === 'alternative' ? goodRxPrice(row.cashName, row.cashName) : null
+          const costPlusPoint = row.type === 'alternative' ? costPlusPrice(row.cashName, row.cashName) : null
           const capturedAt = pricesCapturedAt(row.cashName)
           return (
             <div key={row.drug} className={`rx-option-card is-${row.type}`}>
@@ -114,7 +116,7 @@ export function PrescribeOptions({
             </p>
             {row.type === 'alternative' ? (
               <CashPriceBoxes
-                goodRxHref={goodRxUrl(row.cashName)}
+                goodRxHref={goodRxUrl(row.cashName, row.cashName)}
                 goodRx={goodRxPoint}
                 costPlusHref={costPlusHref}
                 costPlus={costPlusPoint}
