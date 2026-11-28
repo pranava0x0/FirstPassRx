@@ -4,12 +4,19 @@ import userEvent from '@testing-library/user-event'
 import catalog from '../data/generated/medications.json'
 import { MedicationMap } from './MedicationMap'
 
+// The library suite checks every state. This UI fixture checks one panel and its interactions
+// without compiling all 18 HIV guide chunks into every render under full-suite CPU load.
+vi.mock('../lib/formulary', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/formulary')>()
+  return { ...actual, guideOptions: actual.guideOptions.filter((g) => g.id === 'va-hiv') }
+})
+
 afterEach(() => {
   vi.unstubAllGlobals()
   window.history.replaceState({}, '', '/')
 })
 
-it('deep-links ?med=dovato to every state and opens Virginia with Aetna, cash price and copay card', async () => {
+it('deep-links ?med=dovato and opens Virginia with Aetna, cash price and copay card', async () => {
   window.history.replaceState({}, '', '/?med=dovato&state=VA')
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)

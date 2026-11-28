@@ -12,6 +12,9 @@ Reducing the test count is not the goal; reducing duplicated expectations and da
   one or a same-sized array. No expected-ID list needs editing when a guide is added.
 - Missing named fixture guides throw immediately; they no longer fall back to the first guide
   and accidentally test unrelated data.
+- A repeated full-suite timing failure exposed a real late-load URL write after App unmounted;
+  a deferred-promise regression now covers cancellation. The medication-map UI fixture loads
+  only Virginia while its library suite retains all-state coverage. No timeouts were increased.
 - SEO last-modified dates derive from source/review dates. Previously an unchanged checkout
   failed `npm test` after midnight because the generator used the wall clock. A regression runs
   its check under a simulated 2099 date.

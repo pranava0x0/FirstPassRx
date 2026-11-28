@@ -106,6 +106,10 @@ function CoverageDesk() {
   const [loadingGuideId, setLoadingGuideId] = useState<string | null>(null)
   const [guideLoadError, setGuideLoadError] = useState(false)
   const guideRequest = useRef(0)
+  useEffect(() => () => {
+    // A completed import must not write history/storage after this app has unmounted.
+    guideRequest.current += 1
+  }, [])
 
   // State and prescription type are picked independently of which guide is actually
   // loaded — most (state, topic) pairs don't have a guide yet (see backlog.md). Seeded from
@@ -207,8 +211,10 @@ function CoverageDesk() {
     } catch {
       if (request === guideRequest.current) setGuideLoadError(true)
     } finally {
-      hydrated.current = true
-      if (request === guideRequest.current) setLoadingGuideId(null)
+      if (request === guideRequest.current) {
+        hydrated.current = true
+        setLoadingGuideId(null)
+      }
     }
   }
 
