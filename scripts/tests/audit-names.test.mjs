@@ -18,3 +18,11 @@ test('a brand PA row cannot supply an exact generic alias; ordinary aliases stil
   assert.ok(auditRowNames({ ...row, notes: '', section: '' }).includes('clopidogrel'))
   assert.ok(!auditRowNames({ ...row, section: '', pa: '' }).includes('clopidogrel'))
 })
+
+test('explicit product rows outrank reference-only parenthetical brands in SourceRx', () => {
+  const generic = auditRowNames({ drug: 'dexlansoprazole cap 30 mg (Dexilant)', layout: 'sourcerx-mupdf' })
+  assert.ok(!generic.includes('Dexilant'))
+  assert.ok(generic.includes('dexlansoprazole cap 30 mg  '))
+  const brand = auditRowNames({ drug: 'DEXILANT - dexlansoprazole cap 30 mg', layout: 'sourcerx-mupdf' })
+  assert.ok(brand.includes('DEXILANT'))
+})

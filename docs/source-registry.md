@@ -70,3 +70,10 @@ URLs (505 archived); full gate: 251 pass, 259 need work. Overlapping failures: 1
 extractions, 75 stale outputs, 43 below floor, 38 without a layout, one failed-page document,
 five missing archives. The new-cell audit has 28 automatic passes and two reviewed
 MassHealth form ambiguities, bound to exact source fingerprints. Legacy source repair remains open.
+
+Alabama continuation: Medicaid now extracts 1,463 rows (26 pages), Source+Rx 4,298 (128 pages),
+and Blue Advantage 2,235 (72 pages). Reviewed floors are 1,000 / 3,500 / 2,000. All eight plan
+sources used by the MA/AL additions pass with current signatures. Full gate: 254/510 pass,
+256 need work; overlapping counts 179 missing extractions, 72 stale outputs, 41 below floor,
+37 without layout, one failed-page document and five missing archives. Source+Rx had a stale
+cache hiding rotated headings; the new reader retains physical PA/ST/limit columns.

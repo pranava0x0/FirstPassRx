@@ -83,3 +83,15 @@ dates and mark the Medicaid cells partial; do not invent an exclusion to force a
 Both Alabama reader repairs pass live CLI extraction and fixture checks: Medicaid 1,463 rows
 on 26 pages, Blue Advantage 2,235 on 72. Full app suite remains 5,584 passing with 34 script
 fixtures. The new scope is source parsing; unresolved clinical coverage stays partial.
+
+The Source+Rx commercial rerun returned zero rows: rotated headings omit `Drug Tier` from
+pypdf's layout text. Add a source-specific word-coordinate reader for its two halves, taking
+row intervals and six data-column edges from vertical rules. A numeric tier must occupy the
+tier cell; PA/ST/dispensing-limit bullets must occupy their own cells. Reject index pages and
+missing header columns. Preserve wrapped drug names and any printed limit text. This replaces
+the stale commercial cache rather than accepting five skipped new-cell checks.
+
+Source+Rx now yields 4,298 rows on 128 pages (floor 3,500). Alabama new-cell audit: 11 OK,
+one unresolved Medicaid potassium NOT_FOUND, zero skips or mismatches. Re-auditing the
+existing common-six guides now yields 263 OK, four prior exact-fingerprint acceptances,
+12 NOT_FOUND, seven AMBIGUOUS, zero mismatches and zero skips. No new acceptance was added.

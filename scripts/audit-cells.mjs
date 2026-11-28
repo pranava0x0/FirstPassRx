@@ -233,7 +233,7 @@ function loadSource(url, index) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
       const rows = d.rows.map((r, i) => {
-        const names = auditRowNames(r)
+        const names = auditRowNames({ ...r, layout: d.layout })
         return { i, row: r, keys: names.map(nameKey).filter((k) => k.core.size), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
