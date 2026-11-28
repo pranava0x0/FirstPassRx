@@ -4,6 +4,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · data · wrong-route/indication alternatives.** PR #38 identified AL topical
+  erythromycin 2% as oral, DC Medpura hydrocortisone cream as an oral steroid, and MA tadalafil
+  10/20 mg ED strengths as BPH alternatives. Root cause: **data errors**, conflating payer
+  listing with clinical interchangeability. Removed those products while retaining the separate
+  oral hydrocortisone/erythromycin entries. Sweeping all BPH alternatives found and removed an
+  NC Adcirca PAH listing too. Official label evidence and exact edits are in
+  [review-corrections-2026-11-28.md](docs/review-corrections-2026-11-28.md); all-guide regression
+  tests protect route/indication without freezing the list of guides.
 - **2026-11-28 · archiver · guide-local IDs silently dropped different URLs.** `archive-sources`
   deduplicated reference IDs globally, even though references are scoped to guides. Two cited
   MassHealth URL editions were omitted and targeting their IDs refreshed another edition instead.

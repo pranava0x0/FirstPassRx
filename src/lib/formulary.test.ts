@@ -11,6 +11,26 @@ const getGuideView = (id: string) => {
   return guide
 }
 
+describe('covered alternatives preserve route and indication', () => {
+  it('does not offer topical erythromycin or Medpura cream in oral classes', () => {
+    for (const g of guides) for (const r of g.records) {
+      const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      for (const name of covered) {
+        if (r.classId === 'abx-macrolide') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/erythromycin.*\b2\s*%/i)
+        if (r.classId === 'oral-corticosteroid') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/medpura\s+hydrocortisone/i)
+      }
+    }
+  })
+
+  it('keeps ED-only and PAH tadalafil products out of BPH alternatives', () => {
+    for (const g of guides) for (const r of g.records.filter((r) => r.classId === 'bph-pde5')) {
+      for (const a of r.alternatives ?? []) {
+        expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/\badcirca\b|\bPAH\b|tadalafil.*\b(?:10|20)\s*(?:mg|[,/])/i)
+      }
+    }
+  })
+})
+
 // Records that list one product as both covered and a barrier, found 2026-11-22 (most are
 // per-strength or per-indication splits that need the source re-read). Fix and delete; never add.
 const KNOWN_COVERED_AND_BARRIER = new Set([
