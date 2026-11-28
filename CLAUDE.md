@@ -826,3 +826,10 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (Aetna's 252-page Advanced Control guide → pp.36-38 for HIV, legend on p.21).
 - **The per-medication map counts a plan as one payer in one state.** A national PDP or UHC list
   that appears in 10 states is 10 plans; say so next to any "N of M plans" figure (the view does).
+- **Archive reference IDs are guide-scoped.** Reused IDs can point at different URL editions;
+  `guideSourceTargets()` preserves them with URL suffixes. Parse `--only=URL` by slicing the
+  option prefix: splitting on every `=` truncates query parameters and can refresh the wrong edition.
+- **Priority lists replay from pinned inputs.** `npm run priorities:fetch` is an explicit network
+  refresh; ordinary checks are offline. Use `extract --check` for a raw-source replay and review
+  source reissues before updating pins. Cash gaps are exact names in `scripts/data/cash-gaps.json`,
+  not a numeric ceiling to raise when adding guides. See `docs/test-maintenance.md` for update rules.
