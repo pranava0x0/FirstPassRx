@@ -11,6 +11,36 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Prescribing priorities and deterministic replay** (high; requested 2026-11-28; Impact high,
+  Effort medium, Cost public data only). Build national top-10 prescriptions, top-10 treated
+  conditions with observed associated prescriptions, top-10 reviewed substitution candidates,
+  and top drugs per state. Record actual ranked lists and coverage gaps, then use them to
+  prioritize existing and new work. Add pinned-source fetch, offline regeneration and validation
+  scripts. **DONE 2026-11-28:** pinned AHRQ MEPS/CMS/FDA inputs, weighted condition–prescription
+  linkage, all-age top 10, 55 state/territory Part D lists, FDA A-code candidate pairs, offline
+  checks and fixture tests. [Actual ranked lists](docs/priority-lists.md),
+  [specification and rerun commands](docs/prescribing-priorities.md). No payer claims inferred.
+- **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
+  jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
+  montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
+  supplementation to the existing antiplatelet/gout/oral-controller/glaucoma/MRA/dementia batch;
+  begin with existing payer sources and verify exact forms. Smaller gaps: glipizide CA/IL,
+  hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
+  [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
+- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
+  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
+  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
+  [the generated shortlist](docs/priority-lists.md#top-10-brand-to-generic-review-candidates).
+  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
+  and state requirements; do not treat approval as immediate substitutability or savings.
+  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
+  brands or other-molecule switches require clinician review and separate sourced criteria.
+- **Test maintenance and change associations** (high; requested 2026-11-28; Impact medium,
+  Effort medium, Cost none). Audit brittle inventory/order/count assertions; replace duplication
+  with meaningful invariants and an accidental-loss gate. Associate file changes with relevant
+  tests through a deterministic runner, while retaining the full suite before shipping.
+  [Acceptance criteria](docs/prescribing-priorities.md). In progress.
+
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
   108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn

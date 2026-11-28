@@ -4,6 +4,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · priority rankings · false combination and ingredient matches.** The old state
+  report concatenated all drug text, so separate ingredients could satisfy a combination and
+  combination-only mentions could satisfy a single ingredient in the reverse word order. It also
+  counted example cells and no-covered-agent placeholders. Root cause: **code bug**. Fixed with
+  per-product ingredient matching, explicit salt handling, shared medication-entry filtering and
+  fixture regressions. A first FDA prototype also matched generic-labeled CMS claims to same-named
+  NDA injections; the queue now excludes generic-label claim groups, with a regression fixture.
+
 - **2026-11-23 · audit (scripts/source_rows.py `tiered`) · back-of-book index rows read as tier rows.**
   BCBS AL's index prints "doxycycline hyclate tab 100 mg ........ 3" (3 = page), so the audit flagged the
   tier-1 doxycycline pick as tier 3 and matched every Blue Advantage drug against index lines. Only spaced
