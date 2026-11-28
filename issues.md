@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · source extraction · Alabama Medicaid and Blue Advantage had no working layouts.**
+  Added explicit-header, physical-cell readers: Medicaid 1,463 drug cells on 26 pages;
+  Blue Advantage 2,235 rows on 72 pages. Grey class-policy bands and `none` placeholders are
+  excluded. Centered Medicare headings do not define column edges; vertical rules do, so
+  PA notes cannot contaminate numeric tiers. Source-scoped numeric tiers leave CareFirst strict.
+  Row fixtures and both focused source gates pass. Existing cell flags still require review.
+
 - **2026-11-28 · audit · potassium chloride was stripped to an empty drug name.** Both words
   were treated as removable counterions, causing 22 skipped checks in the new MA guides. Mineral
   pairs now remain intact; K-Tab and the CPCR capsule abbreviation are recognized. MassHealth's

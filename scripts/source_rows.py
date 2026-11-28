@@ -488,7 +488,8 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
     return rows, halves
 
 
-def parse_carefirst_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_tiers: bool = False,
+                          column_edges: Optional[tuple[float, float]] = None) -> list[dict[str, Any]]:
     """CareFirst's three-column ruled table; coordinates use a top-left origin.
 
     Only an explicit header starts a table. Rules close whole rows, preserving wrapped
@@ -503,6 +504,8 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float]) -> list[d
         return []
     tier_x = same_line[2][0]
     notes_x = header[0]
+    if column_edges is not None:
+        tier_x, notes_x = column_edges
     edges = sorted(set(round(y, 1) for y in boundaries if y >= header[3] - 1))
     rows: list[dict[str, Any]] = []
     section = ""
@@ -514,7 +517,7 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float]) -> list[d
                 cells[0 if w[0] < tier_x else 1 if w[0] < notes_x else 2].append(w)
         text = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
         drug, tier_text, notes = text
-        match = re.fullmatch(r"Tier\s+([0-6])|M", tier_text)
+        match = re.fullmatch(r"([1-6])" if numeric_tiers else r"Tier\s+([0-6])|M", tier_text)
         if not match:
             if drug and not tier_text and not notes and drug.isupper():
                 section = drug
@@ -534,6 +537,82 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
             if item[0] == "l" and abs(item[1].y - item[2].y) < 1 and abs(item[1].x - item[2].x) > 400:
                 boundaries.append(item[1].y)
     return parse_carefirst_words(page.get_text("words"), boundaries)
+
+
+def parse_alabama_pdl_spans(spans: list[tuple], boundaries: list[float],
+                            section_bands: Optional[list[tuple[float, float]]] = None) -> list[dict[str, Any]]:
+    """AL's explicit three-column NO PA / PA table; thin rectangle rules close cells."""
+    if not any("Preferred Generic" in s[4] for s in spans) or not any("Non-Preferred Brand" in s[4] for s in spans):
+        return []
+    edges = sorted(set(round(y, 1) for y in boundaries if 57 <= y <= 700))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        inside = [s for s in spans if lo < (s[1] + s[3]) / 2 < hi and s[4].strip()]
+        heading_band = any(top <= (lo + hi) / 2 <= bottom for top, bottom in (section_bands or []))
+        if inside and (heading_band or all("Bold" in s[5] for s in inside)):
+            section = norm_space(" ".join(s[4] for s in sorted(inside, key=lambda s: (s[1], s[0]))))
+            continue
+        for col, (left, right) in enumerate([(27, 194), (194, 399), (399, 585)]):
+            cell = sorted([s for s in inside if left <= s[0] < right], key=lambda s: (round(s[1], 1), s[0]))
+            drug = norm_space(" ".join(s[4] for s in cell))
+            if not drug or drug.lower() == "none":
+                continue
+            status = ["Preferred brand; no PA", "Preferred generic; no PA", "Non-preferred brand or PA generic; PA required"][col]
+            clinical = re.search(r"(?<![a-z])cc(?![a-z])", drug) is not None
+            notes = status + ("; cc: clinical criteria apply, consult class policy" if clinical else "")
+            rows.append({"drug": drug, "tier": None, "status": status, "notes": notes,
+                         "flags": ["PA"] if col == 2 else [], "section": section, "generic": True,
+                         "raw": norm_space(f"{drug} | {notes}")})
+    return rows
+
+
+def extract_alabama_pdf(path: Path, medicaid: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # already installed; do not silently report an empty document
+    rows: list[dict[str, Any]] = []
+    layout = "alabama-pdl-mupdf" if medicaid else "blueadvantage-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            boundaries: list[float] = []
+            verticals: list[tuple] = []
+            section_bands: list[tuple[float, float]] = []
+            for drawing in page.get_drawings():
+                if medicaid:
+                    rect = drawing["rect"]
+                    fill = drawing.get("fill")
+                    if 150 < rect.x0 < 210 and rect.width > 200 and rect.height > 5 and fill and all(0.8 < c < 0.9 for c in fill):
+                        section_bands.append((rect.y0, rect.y1))
+                    if rect.width > 150 and rect.height < 1:
+                        boundaries.append((rect.y0 + rect.y1) / 2)
+                else:
+                    for item in drawing["items"]:
+                        if item[0] == "l" and abs(item[1].y - item[2].y) < 1 and abs(item[1].x - item[2].x) > 300:
+                            boundaries.append(item[1].y)
+                        elif item[0] == "l" and abs(item[1].x - item[2].x) < 1:
+                            verticals.append((item[1].x, min(item[1].y, item[2].y), max(item[1].y, item[2].y)))
+            if medicaid:
+                spans = [(*span["bbox"], span["text"], span["font"]) for block in page.get_text("dict")["blocks"]
+                         if "lines" in block for line in block["lines"] for span in line["spans"]]
+                found = parse_alabama_pdl_spans(spans, boundaries, section_bands)
+            else:
+                words = page.get_text("words")
+                header = next((w for w in words if w[4] == "Requirements/Limits"), None)
+                columns = [] if header is None else sorted(set(round(x, 1) for x, top, bottom in verticals
+                    if 100 < x < header[0] and top <= (header[1] + header[3]) / 2 <= bottom))
+                # Centered header labels are not cell boundaries: PA notes can start to
+                # the left of "Requirements/Limits". Trust the table's vertical rules.
+                found = parse_carefirst_words(words, boundaries, numeric_tiers=True,
+                    column_edges=(columns[0], columns[1]) if len(columns) == 2 else None)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
 
 
 def parse_mhdl_alphabetic_blocks(blocks: list[tuple], height: float,
@@ -603,6 +682,10 @@ def extract_mhdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
         return extract_mhdl_pdf(path)
+    if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:
+        return extract_alabama_pdf(path, medicaid=True)
+    if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
+        return extract_alabama_pdf(path, medicaid=False)
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))
