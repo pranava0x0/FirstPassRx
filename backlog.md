@@ -34,7 +34,8 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   begin with existing payer sources and verify exact forms. Smaller gaps: glipizide CA/IL,
   hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
   **Progress 2026-11-28:** Massachusetts potassium/clopidogrel added across all five payers
-  (10 cells, seven verified, three partial). Both ingredient gaps now remain in 17 jurisdictions.
+  (10 cells, seven verified, three partial). Alabama also added across three payers (six cells, four verified, two partial); its Medicaid
+  potassium coverage is explicitly unconfirmed. Both ingredient gaps now remain in 16 jurisdictions.
   Eight exact product names remain unpriced; no cash amounts invented.
   [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
@@ -86,7 +87,8 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   gate exposes 263 documents needing extraction/review; source-side failures stay open rather
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
-  all five sources used by the new guides pass. Current full gate: 251/510 pass, 259 need work.
+  all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
+  Current full gate: 254/510 pass, 256 need work.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in

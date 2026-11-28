@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · source extraction · Source+Rx rerun lost all rows behind rotated headings.**
+  A stale cache had hidden a zero-row result. A source-specific reader now uses the two
+  explicit headers, six physical column edges and row-rule endpoints. It extracts 4,298
+  rows on 128 pages, including PA/ST/dispensing-limit bullets, with a 3,500-row floor.
+  The audit distinguishes explicit BRAND - ingredient rows from reference-only brands in
+  generic parentheses, fixing a false Dexilant step mismatch without changing the sourced claim.
+
 - **2026-11-28 · source extraction · Alabama Medicaid and Blue Advantage had no working layouts.**
   Added explicit-header, physical-cell readers: Medicaid 1,463 drug cells on 26 pages;
   Blue Advantage 2,235 rows on 72 pages. Grey class-policy bands and `none` placeholders are
@@ -318,12 +325,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Open (2026-11-22 review of PR #33)
 
-- **2026-11-23 · AL audit: two of three payer documents are unaudited.** `audit-cells --state=AL` on the six
-  common-drug guides: BCBS AL Source+Rx 85 OK, 20 reviewed and accepted (wrapped names and brand rows; every
-  record matched the PDF row by hand). AL Medicaid's PDL Reference Tool (88 checks) and BCBS AL Blue Advantage
-  (93 checks) are all SKIPPED: no layout reads either document's table pages. Until one does, those 34 cells'
-  "verified" rests on the 2026-11-22 Sonnet check only. Blue Advantage's earlier 92 NOT_FOUND came from its
-  back-of-book index being read as rows (fixed below).
+- **2026-11-23 · AL audit: unsupported documents — extraction repaired 2026-11-28.**
+  The original common-six audit skipped 181 Medicaid/Blue Advantage checks. Both readers now
+  work, and Source+Rx's rotated-heading failure is repaired. Current rerun across all three
+  payers: 263 OK, four previously reviewed exact matches, 12 NOT_FOUND, seven AMBIGUOUS,
+  zero mismatches and zero skips. Remaining flags include partial Medicaid products outside
+  this PDL, spelling/form aliases and branded thyroid claims; they remain unaccepted pending
+  row or policy review. Reports are reproducible with the six `al-*` common-drug guide IDs;
+  no prior blanket acceptance was carried across changed source fingerprints.
 
 - **2026-11-24 · DC common-drug audit: three of four payer documents are unaudited.** `audit-states.sh` on the
   six new DC guides: Kaiser MAS 78 OK; its 5 FLAG_MISMATCH + 6 AMBIGUOUS are generic rows (dexamethasone,

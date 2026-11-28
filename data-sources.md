@@ -210,3 +210,13 @@ Official DailyMed references `label-potassium-er-2026-11-28` and
 `label-clopidogrel-2026-11-28` were retrieved through the archive redaction path. Their dose
 context is explicitly separate from plan coverage. No generic approval or price was used as
 coverage evidence. No research agents were used.
+
+### Alabama continuation
+
+The existing three editions now support `al-potassium` and `al-antiplatelets`. Medicaid p.13
+explicitly lists clopidogrel without PA but omits form/strength; potassium is absent from this
+PDL reference tool, so both cells remain partial. Commercial Source+Rx pp.109/116 and Blue
+Advantage pp.49/61–62 print the exact oral products. No new label or pricing source was needed.
+The Medicaid document footer says effective October 1, 2026; September 16 is the reissue date.
+Corrected that distinction in the six existing references to this edition. Original accessed
+dates remain unchanged. See the expansion notes for reader counts and unresolved audit flags.

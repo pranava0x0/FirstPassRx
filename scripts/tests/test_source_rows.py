@@ -108,6 +108,33 @@ class MassHealthAlphabeticRows(unittest.TestCase):
         self.assertEqual(stats['table_pages'], 1)
 
 
+class SourceRxRows(unittest.TestCase):
+    def test_rotated_columns_keep_bullets_out_of_tier_and_join_name(self) -> None:
+        words = []
+        lines = []
+        for left in [25, 315]:
+            words += [word(left, 132, 'Drug'), word(left + 26, 132, 'Name')]
+            columns = [left + 150 + 20 * i for i in range(6)]
+            for x, label in zip(columns, ['Tier', 'Authorization', 'Therapy', 'Dispensing', 'Preventive', 'Distribution']):
+                words.append(word(x + 2, 90, label))
+            words.append(word(columns[3] + 2, 70, 'Limits'))
+            for x in columns:
+                lines.append((x, 48, 147))
+                lines.extend([(x, 147, 190), (x, 190, 220)])
+            words += [word(left + 5, 150, 'potassium chloride tab er'), word(left + 5, 166, '20 meq'),
+                      word(columns[0] + 5, 160, '1'), word(columns[1] + 5, 160, '•'),
+                      word(columns[3] + 5, 160, '30/30'), word(left + 5, 196, 'clopidogrel 75 mg'),
+                      word(columns[0] + 5, 196, '1')]
+        rows = P.parse_sourcerx_words(words, lines)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride tab er 20 meq')
+        self.assertEqual(rows[0]['tier'], '1')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[0]['notes'], 'PA; QL: 30/30')
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(P.parse_sourcerx_words([w for w in words if w[4] != 'Authorization'], lines), [])
+
+
 class AlabamaRows(unittest.TestCase):
     def test_numeric_tier_is_source_scoped_and_wrapped_limits_survive(self) -> None:
         words = [word(29, 60, 'Drug'), word(54, 60, 'Name'), word(363, 60, 'Drug'),

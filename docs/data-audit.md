@@ -186,3 +186,10 @@ centered headings are not boundaries. Numeric tiers are enabled only for this so
 It extracts 2,235 rows on 72 pages; both archive/extraction gates pass with reviewed floors
 of 1,000 and 2,000. Fixtures cover wrapped notes, numeric-tier scoping, Medicaid PA columns,
 clinical-criteria notes and headerless rejection.
+
+Source+Rx rotated headings: the Alabama commercial source uses a separate two-half PyMuPDF
+reader. Each row needs a numeric tier in the tier cell; PA/ST/dispensing flags come from their
+own six physical columns, including any printed limit text. 4,298 rows on 128 pages; minimum
+3,500. No index page has the required rotated column headers. Brand matching uses explicit
+BRAND - ingredient rows; a generic row's parenthetical reference brand cannot supply an exact
+brand alias. This avoids a false Dexilant step mismatch while preserving its real ST rows.

@@ -539,6 +539,73 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
     return parse_carefirst_words(page.get_text("words"), boundaries)
 
 
+def parse_sourcerx_words(words: list[tuple], verticals: list[tuple[float, float, float]]) -> list[dict[str, Any]]:
+    """Source+Rx rotated headings, six narrow data columns, two independently ruled halves."""
+    headers = sorted([w for w in words if w[4] == "Name" and w[1] < 200], key=lambda w: w[0])
+    if len(headers) != 2:
+        return []
+    rows: list[dict[str, Any]] = []
+    for index, header in enumerate(headers):
+        left = header[0] - 30
+        right = headers[index + 1][0] - 45 if index == 0 else max(w[2] for w in words) + 1
+        hy = (header[1] + header[3]) / 2
+        columns = sorted(set(round(x, 1) for x, top, bottom in verticals if header[2] < x < right and top < hy < bottom))
+        # The rotated labels must explicitly identify the columns, not merely six rules.
+        labels = {w[4] for w in words if header[2] < w[0] < right and w[1] < header[1]}
+        if len(columns) != 6 or not {"Tier", "Authorization", "Therapy", "Dispensing", "Limits", "Preventive", "Distribution"} <= labels:
+            continue
+        edges = sorted(set(round(y, 1) for x, top, bottom in verticals if abs(x - columns[0]) < 1
+                           for y in (top, bottom) if y >= header[3] - 1))
+        section = ""
+        for lo, hi in zip(edges, edges[1:]):
+            cells: list[list[tuple]] = [[] for _ in range(7)]
+            for w in words:
+                if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi:
+                    column = sum(w[0] >= edge for edge in columns)
+                    cells[column].append(w)
+            texts = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
+            drug, tier, *limits = texts
+            if not re.fullmatch(r"[1-6]", tier):
+                if drug and not any(texts[1:]):
+                    section = drug
+                continue
+            if not drug or INDEX_LEADER_RE.search(drug):
+                continue
+            notes = []
+            flags = []
+            for label, text in zip(["PA", "ST", "QL", "ACA preventive", "Limited distribution"], limits):
+                if not text:
+                    continue
+                notes.append(label if text == "•" else f"{label}: {text}")
+                if label in {"PA", "ST", "QL"}:
+                    flags.append(label)
+            note = "; ".join(notes)
+            rows.append({"drug": drug, "tier": tier, "notes": note, "flags": flags, "section": section,
+                         "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {note}")})
+    return rows
+
+
+def extract_sourcerx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    rows: list[dict[str, Any]] = []
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {"sourcerx-mupdf": 0}}
+        for pn, page in enumerate(document, start=1):
+            verticals = [(item[1].x, min(item[1].y, item[2].y), max(item[1].y, item[2].y))
+                         for drawing in page.get_drawings() for item in drawing["items"]
+                         if item[0] == "l" and abs(item[1].x - item[2].x) < 1]
+            found = parse_sourcerx_words(page.get_text("words"), verticals)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"]["sourcerx-mupdf"] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def parse_alabama_pdl_spans(spans: list[tuple], boundaries: list[float],
                             section_bands: Optional[list[tuple[float, float]]] = None) -> list[dict[str, Any]]:
     """AL's explicit three-column NO PA / PA table; thin rectangle rules close cells."""
@@ -682,6 +749,8 @@ def extract_mhdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
         return extract_mhdl_pdf(path)
+    if "myprime.com/" in source_url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in source_url:
+        return extract_sourcerx_pdf(path)
     if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:
         return extract_alabama_pdf(path, medicaid=True)
     if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
