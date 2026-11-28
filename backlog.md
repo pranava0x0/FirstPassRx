@@ -136,9 +136,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 - **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
   10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
-  Both now have zero skipped checks. AL also has one false PA mismatch: ReadyFlow's own note
-  says no PA, then discusses sibling products' PA; the auditor must scope the claim to its
-  subject. Review exact products/policies rather than accepting all.
+  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
+  keeping sibling-product statements separate; no clinical claim was changed. Review exact
+  products/policies rather than accepting all.
   Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
   strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
   The new MA/AL potassium/clopidogrel guides have only the known Medicaid potassium gap
