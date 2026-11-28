@@ -194,6 +194,13 @@
           "sourceIds": [
             "masshealth-mhdl-common6-2026-11"
           ]
+        },
+        {
+          "drug": "Prevacid Solutab (lansoprazole orally disintegrating tablet)",
+          "note": "Brand preferred over the generic (BP); no PA up to 1 unit a day, PA above that (MHDL p. 69)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
         }
       ],
       "paRequired": [
@@ -249,19 +256,11 @@
             "masshealth-t3-common6-2026-11",
             "masshealth-mhdl-common6-2026-11"
           ]
-        },
-        {
-          "drug": "Prevacid Solutab (lansoprazole orally disintegrating tablet)",
-          "outcome": "pa",
-          "reason": "PA > 1 unit/day; brand preferred over generic (BP) (MHDL p. 69)",
-          "sourceIds": [
-            "masshealth-mhdl-common6-2026-11"
-          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read in MHDL A-Z (p. 41-71, 85) and Table 3 (p. 106-114). Omeprazole 20 mg capsule is listed as 'PA > 4 units/day; M90', and Table 3 states 'lansoprazole, omeprazole, and pantoprazole are available without PA (within quantity limits).' Sig and strength are label knowledge; the List prints no sig. Pick is within quantity limit, so no restriction recorded. Dexilant, Nexium, Protonix, Prevacid and Aciphex Sprinkle recorded as PA with criteria cited. Table 3 'Protonix 40 mg suspension' is BP (brand preferred), not the pick.",
+      "verificationNote": "Read in MHDL A-Z (p. 41-71, 85) and Table 3 (p. 106-114). Omeprazole 20 mg capsule is listed as 'PA > 4 units/day; M90', and Table 3 states 'lansoprazole, omeprazole, and pantoprazole are available without PA (within quantity limits).' Sig and strength are label knowledge; the List prints no sig. Pick is within quantity limit, so no restriction recorded. Dexilant, Nexium, Protonix, Prevacid and Aciphex Sprinkle recorded as PA with criteria cited. Table 3 'Protonix 40 mg suspension' is BP (brand preferred), not the pick. [Audit 2026-11-28: Moved Prevacid SoluTab to the alternatives: the List covers it without PA at one unit a day and prefers the brand over the generic dissolving tablet (MHDL p. 69, legend p. 11). PA applies only above one unit a day. PR 38 clinical review.]",
       "sourceIds": [
         "masshealth-t3-common6-2026-11",
         "masshealth-mhdl-common6-2026-11"
@@ -498,33 +497,11 @@
       "boglActive": false,
       "boglNote": null,
       "tier": null,
-      "alternatives": [
-        {
-          "drug": "Bismuth subcitrate-metronidazole-tetracycline (capsule 140-125-125 mg)",
-          "note": "H. pylori combination (generic Pylera-type kit), Tier 1, no PA printed (p. 131); not a single-agent pick",
-          "sourceIds": [
-            "bcbsma-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Amoxicillin-clarithromycin-lansoprazole (capsule/tablet/capsule DR 500/500/30 mg)",
-          "note": "H. pylori combination kit, Tier 1, no PA printed (p. 131); not a single-agent pick",
-          "sourceIds": [
-            "bcbsma-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Talicia (omeprazole-amoxicillin-rifabutin capsule)",
-          "note": "H. pylori brand kit, listed at Tier 2, no PA printed (p. 131)",
-          "sourceIds": [
-            "bcbsma-common6-2026-11"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full text for VONOPRAZAN, VOQUEZNA, Voquezna Triple/Dual Pak: no hits. Recorded Voquezna as the reference pick with an unconfirmed status. H. pylori combinations listed on p. 131 recorded as alternatives only. Document p. 15 says: \"This isn't a complete list of covered medications, and inclusion on the list doesn't guarantee coverage.\" Tier meanings are not printed; tier numbers are as shown per drug. PA/QL flags read from the PyMuPDF text layer by row, not rendered. [Sonnet check 2026-11-25: re-searched full PDF: no vonoprazan, Voquezna or Voquezna Pak hits. No coverage is claimed for the pick; only the H. pylori combinations on p. 131 are listed. Legend (p. 15-16) defines only AGE, OTC, PA, QL, ST; it prints no tier meanings and no Specialty symbol.]",
+      "verificationNote": "Searched the full text for VONOPRAZAN, VOQUEZNA, Voquezna Triple/Dual Pak: no hits. Recorded Voquezna as the reference pick with an unconfirmed status. H. pylori combinations listed on p. 131 recorded as alternatives only. Document p. 15 says: \"This isn't a complete list of covered medications, and inclusion on the list doesn't guarantee coverage.\" Tier meanings are not printed; tier numbers are as shown per drug. PA/QL flags read from the PyMuPDF text layer by row, not rendered. [Sonnet check 2026-11-25: re-searched full PDF: no vonoprazan, Voquezna or Voquezna Pak hits. No coverage is claimed for the pick; only the H. pylori combinations on p. 131 are listed. Legend (p. 15-16) defines only AGE, OTC, PA, QL, ST; it prints no tier meanings and no Specialty symbol.] [Audit 2026-11-28: Removed H. pylori combination kits from this class's alternatives: they are 10 to 14 day antibiotic regimens, not acid-suppression alternatives, and the plan's list prints them under a separate H. pylori heading. PR 38 clinical review.]",
       "sourceIds": [
         "bcbsma-common6-2026-11"
       ],
@@ -602,7 +579,7 @@
         "sigShort": "20 mg QD AC",
         "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Omeprazole capsules are not listed in this formulary; it prints PPIs only as packets, suspensions and dissolving tablets (pp. 96-97). Coverage not confirmed; check with the plan.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not listed in this document (no tier printed)",
@@ -651,7 +628,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Whole-PDF search (omeprazole, pantoprazole, esomeprazole, lansoprazole, rabeprazole, Protonix, Prilosec, Nexium, Prevacid, Aciphex, Dexilant, Zegerid) found PPIs only as packets/suspensions/dispersible tablets, all but the suspension with PA (PDL p. 96-97). No omeprazole DR capsule or pantoprazole tablet is printed; the front matter says only 'If your doctor decides it is medically necessary for you to take a drug not listed, they can submit a coverage request' and gives no completeness or OTC/exclusion statement, so no exclusion is inferred. Pick is the product an adult prescriber writes, omeprazole 20 mg DR capsule, whose coverage is unconfirmed. [Sonnet check 2026-11-25: replaced the gatherer's pantoprazole packet (PA, pediatric/swallowing form) as the adult default; packet moved to paRequired; tier/restriction fields corrected.]",
+      "verificationNote": "Whole-PDF search (omeprazole, pantoprazole, esomeprazole, lansoprazole, rabeprazole, Protonix, Prilosec, Nexium, Prevacid, Aciphex, Dexilant, Zegerid) found PPIs only as packets/suspensions/dispersible tablets, all but the suspension with PA (PDL p. 96-97). No omeprazole DR capsule or pantoprazole tablet is printed; the front matter says only 'If your doctor decides it is medically necessary for you to take a drug not listed, they can submit a coverage request' and gives no completeness or OTC/exclusion statement, so no exclusion is inferred. Pick is the product an adult prescriber writes, omeprazole 20 mg DR capsule, whose coverage is unconfirmed. [Sonnet check 2026-11-25: replaced the gatherer's pantoprazole packet (PA, pediatric/swallowing form) as the adult default; packet moved to paRequired; tier/restriction fields corrected.] [Audit 2026-11-28: Restriction now states that coverage is not confirmed: the document does not list this product, so the card and the across-states view no longer present it as a confirmed no-PA preferred pick. PR 38 clinical review.]",
       "sourceIds": [
         "tufts-common6-2026-11"
       ],
@@ -724,7 +701,7 @@
         "sigShort": "20 mg BID (GERD)",
         "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Famotidine tablets are not listed in this formulary; it prints only the 40 mg/5 mL suspension (p. 96). Coverage not confirmed; check with the plan.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not listed in this document (no tier printed)",
@@ -747,7 +724,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Whole-PDF search for famotidine/Pepcid/cimetidine/nizatidine: the only single-agent famotidine row is the 40 mg/5 mL reconstituted suspension, Tier 1, no PA (PDL p. 96); cimetidine appears only as oral solution (Tier 1). No famotidine tablet is printed, and the front matter has no completeness or OTC/exclusion statement, so none is inferred. Pick is famotidine 20 mg tablet (what an adult prescriber writes), coverage unconfirmed. [Sonnet check 2026-11-25: replaced the suspension pick; suspension moved to alternatives (Tier 1, no PA).]",
+      "verificationNote": "Whole-PDF search for famotidine/Pepcid/cimetidine/nizatidine: the only single-agent famotidine row is the 40 mg/5 mL reconstituted suspension, Tier 1, no PA (PDL p. 96); cimetidine appears only as oral solution (Tier 1). No famotidine tablet is printed, and the front matter has no completeness or OTC/exclusion statement, so none is inferred. Pick is famotidine 20 mg tablet (what an adult prescriber writes), coverage unconfirmed. [Sonnet check 2026-11-25: replaced the suspension pick; suspension moved to alternatives (Tier 1, no PA).] [Audit 2026-11-28: Restriction now states that coverage is not confirmed: the document does not list this product, so the card and the across-states view no longer present it as a confirmed no-PA preferred pick. PR 38 clinical review.]",
       "sourceIds": [
         "tufts-common6-2026-11"
       ],
@@ -771,7 +748,7 @@
         "sigShort": "20 mg QD AC",
         "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Omeprazole capsules are not listed in this formulary; it prints PPIs only as packets, suspensions and dissolving tablets (p. 104). Coverage not confirmed; check with the plan.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not listed in this document (no tier printed)",
@@ -828,7 +805,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Whole-PDF search (omeprazole, pantoprazole, esomeprazole, lansoprazole, rabeprazole, Protonix, Prilosec, Nexium, Prevacid, Aciphex, Dexilant, Zegerid) found PPIs only as packets/suspensions/dispersible tablets, all but the suspension with PA (PDL p. 104). No omeprazole DR capsule or pantoprazole tablet is printed; the front matter says only 'If your doctor decides it is medically necessary for you to take a drug not listed, they can submit a coverage request' and gives no completeness or OTC/exclusion statement, so no exclusion is inferred. Pick is the product an adult prescriber writes, omeprazole 20 mg DR capsule, whose coverage is unconfirmed. [Sonnet check 2026-11-25: replaced the gatherer's pantoprazole packet (PA, pediatric/swallowing form) as the adult default; packet moved to paRequired; tier/restriction fields corrected.]",
+      "verificationNote": "Whole-PDF search (omeprazole, pantoprazole, esomeprazole, lansoprazole, rabeprazole, Protonix, Prilosec, Nexium, Prevacid, Aciphex, Dexilant, Zegerid) found PPIs only as packets/suspensions/dispersible tablets, all but the suspension with PA (PDL p. 104). No omeprazole DR capsule or pantoprazole tablet is printed; the front matter says only 'If your doctor decides it is medically necessary for you to take a drug not listed, they can submit a coverage request' and gives no completeness or OTC/exclusion statement, so no exclusion is inferred. Pick is the product an adult prescriber writes, omeprazole 20 mg DR capsule, whose coverage is unconfirmed. [Sonnet check 2026-11-25: replaced the gatherer's pantoprazole packet (PA, pediatric/swallowing form) as the adult default; packet moved to paRequired; tier/restriction fields corrected.] [Audit 2026-11-28: Restriction now states that coverage is not confirmed: the document does not list this product, so the card and the across-states view no longer present it as a confirmed no-PA preferred pick. PR 38 clinical review.]",
       "sourceIds": [
         "harvardpilgrim-common6-2026-11"
       ],
@@ -901,7 +878,7 @@
         "sigShort": "20 mg BID (GERD)",
         "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Famotidine tablets are not listed in this formulary; it prints only the 40 mg/5 mL suspension (p. 104). Coverage not confirmed; check with the plan.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not listed in this document (no tier printed)",
@@ -924,7 +901,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Whole-PDF search for famotidine/Pepcid/cimetidine/nizatidine: the only single-agent famotidine row is the 40 mg/5 mL reconstituted suspension, Tier 1, no PA (PDL p. 104); cimetidine appears only as oral solution (Tier 1). No famotidine tablet is printed, and the front matter has no completeness or OTC/exclusion statement, so none is inferred. Pick is famotidine 20 mg tablet (what an adult prescriber writes), coverage unconfirmed. [Sonnet check 2026-11-25: replaced the suspension pick; suspension moved to alternatives (Tier 1, no PA).]",
+      "verificationNote": "Whole-PDF search for famotidine/Pepcid/cimetidine/nizatidine: the only single-agent famotidine row is the 40 mg/5 mL reconstituted suspension, Tier 1, no PA (PDL p. 104); cimetidine appears only as oral solution (Tier 1). No famotidine tablet is printed, and the front matter has no completeness or OTC/exclusion statement, so none is inferred. Pick is famotidine 20 mg tablet (what an adult prescriber writes), coverage unconfirmed. [Sonnet check 2026-11-25: replaced the suspension pick; suspension moved to alternatives (Tier 1, no PA).] [Audit 2026-11-28: Restriction now states that coverage is not confirmed: the document does not list this product, so the card and the across-states view no longer present it as a confirmed no-PA preferred pick. PR 38 clinical review.]",
       "sourceIds": [
         "harvardpilgrim-common6-2026-11"
       ],

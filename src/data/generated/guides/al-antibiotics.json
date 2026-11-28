@@ -553,13 +553,13 @@
     {
       "classId": "abx-uti",
       "preferredAgent": {
-        "inn": "Nitrofurantoin (macrocrystals capsule)",
+        "inn": "Nitrofurantoin monohydrate/macrocrystals (capsule)",
         "brand": null,
         "genericAvailable": true,
         "strength": "100 mg capsule",
-        "sig": "50 to 100 mg by mouth four times daily with food for 1 week, or at least 3 days after the urine is sterile (label, macrocrystals). Twice-daily dosing is for the monohydrate/macrocrystals capsule (Macrobid), not this one.",
-        "sigShort": "50-100 mg QID x7d",
-        "plainSig": "One capsule four times a day with food for about a week."
+        "sig": "100 mg by mouth twice daily with food: 7 days (label); 5 days for uncomplicated cystitis (IDSA guideline course).",
+        "sigShort": "100 mg BID x5-7d",
+        "plainSig": "One capsule twice a day with food for 5 to 7 days."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -589,6 +589,13 @@
         },
         {
           "drug": "Methenamine (generic; salt not stated on PDL)",
+          "note": "Preferred generic, no PA (PDL p. 6); prevention only, not treatment of an active UTI",
+          "sourceIds": [
+            "al-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Nitrofurantoin macrocrystals (generic capsule, four times daily)",
           "note": "Preferred generic, no PA (PDL p. 6)",
           "sourceIds": [
             "al-medicaid-common6-2026-11"
@@ -597,9 +604,9 @@
       ],
       "paRequired": [
         {
-          "drug": "Macrobid (nitrofurantoin macrocrystals)",
+          "drug": "Macrobid (brand nitrofurantoin monohydrate/macrocrystals)",
           "outcome": "pa",
-          "reason": "PA required (PDL p. 6, PA-required column)",
+          "reason": "Brand requires PA; the generic is preferred without PA (PDL p. 6, PA-required column)",
           "sourceIds": [
             "al-medicaid-common6-2026-11"
           ]
@@ -623,7 +630,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 6 (Urinary Anti-infectives and Sulfonamides) by column: generic nitrofurantoin macrocrystals, fosfomycin, methenamine and trimethoprim are Preferred Generic (no PA); Macrobid and Bactrim/Bactrim DS are PA-required. The PDL's Macrobid row prints the generic name garbled; the generic row reads 'nitrofurantoin macrocrystals'. Pivya, Orlynvah, Blujepa, Hiprex and Monurol are not listed. Urinary antiseptic combinations (Uribel, Urelle, methenamine/methylene blue/hyoscyamine) are analgesic-antiseptic products, not antibiotics for this class, and are not recorded.",
+      "verificationNote": "Read PDL p. 6 (Urinary Anti-infectives and Sulfonamides) by column: generic nitrofurantoin macrocrystals, fosfomycin, methenamine and trimethoprim are Preferred Generic (no PA); Macrobid and Bactrim/Bactrim DS are PA-required. The PDL's Macrobid row prints the generic name garbled; the generic row reads 'nitrofurantoin macrocrystals'. Pivya, Orlynvah, Blujepa, Hiprex and Monurol are not listed. Urinary antiseptic combinations (Uribel, Urelle, methenamine/methylene blue/hyoscyamine) are analgesic-antiseptic products, not antibiotics for this class, and are not recorded. [Audit 2026-11-28: Pick changed to the twice-daily nitrofurantoin monohydrate/macrocrystals capsule: the PDL's Preferred Generic row 'nitrofurantoin and nitrofurantoin macrocrystals' is that product (generic Macrobid), and only brand Macrobid sits in the PA column of the same row (PDL p. 6). The four-times-daily macrocrystals capsule, listed separately as a preferred generic, is now an alternative. PR 38 clinical review.] [Audit 2026-11-28: Marked methenamine as prevention only: it does not treat an active UTI. PR 38 clinical review.]",
       "sourceIds": [
         "al-medicaid-common6-2026-11"
       ],
@@ -1150,7 +1157,7 @@
         },
         {
           "drug": "Methenamine hippurate (tablet 1 g, Hiprex reference)",
-          "note": "Tier 1, no PA or step flag (PDF p. 17)",
+          "note": "Tier 1, no PA or step flag (PDF p. 17); prevention only, not treatment of an active UTI",
           "sourceIds": [
             "bcbs-al-commercial-common6-2026-11"
           ]
@@ -1159,7 +1166,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Nitrofurantoin monohydrate macrocrystals 100 mg (Macrobid reference) is tier 1, no flags (PDF p. 18). Pivya, Orlynvah and Blujepa are not listed.",
+      "verificationNote": "Nitrofurantoin monohydrate macrocrystals 100 mg (Macrobid reference) is tier 1, no flags (PDF p. 18). Pivya, Orlynvah and Blujepa are not listed. [Audit 2026-11-28: Marked methenamine as prevention only: it does not treat an active UTI. PR 38 clinical review.]",
       "sourceIds": [
         "bcbs-al-commercial-common6-2026-11"
       ],
@@ -1684,7 +1691,7 @@
         },
         {
           "drug": "Methenamine hippurate (tablet 1 g)",
-          "note": "Tier 3, no PA (p.6)",
+          "note": "Tier 3, no PA (p.6); prevention only, not treatment of an active UTI",
           "sourceIds": [
             "bcbs-al-medicare-common6-2026-11"
           ]
@@ -1700,7 +1707,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly, printed p.6-8. Nitrofurantoin monohydrate macrocrystalline 100 mg capsule is Tier 3 (the only tier for nitrofurantoin here), no QL or PA. The list marks it # (high risk medication for patients over 65; legend p.vi). Pivya, Orlynvah, Blujepa, Bactrim, Macrobid and Hiprex do not appear in the document; no status recorded. [Sonnet check 2026-11-22: confirmed all nitrofurantoin macrocrystal capsules are Tier 3, no PA; # = high-risk medication for patients 65+ (PDF p.21). Pick kept.]",
+      "verificationNote": "Read directly, printed p.6-8. Nitrofurantoin monohydrate macrocrystalline 100 mg capsule is Tier 3 (the only tier for nitrofurantoin here), no QL or PA. The list marks it # (high risk medication for patients over 65; legend p.vi). Pivya, Orlynvah, Blujepa, Bactrim, Macrobid and Hiprex do not appear in the document; no status recorded. [Sonnet check 2026-11-22: confirmed all nitrofurantoin macrocrystal capsules are Tier 3, no PA; # = high-risk medication for patients 65+ (PDF p.21). Pick kept.] [Audit 2026-11-28: Marked methenamine as prevention only: it does not treat an active UTI. PR 38 clinical review.]",
       "sourceIds": [
         "bcbs-al-medicare-common6-2026-11"
       ],
