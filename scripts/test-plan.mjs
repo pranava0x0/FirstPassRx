@@ -29,6 +29,7 @@ export function testPlan(paths) {
       const name = path.split('/').at(-1).replace(/\.(?:tsx?|mjs|d\.mts)$/, '')
       const related = {
         cash: ['src/lib/cash.test.ts', 'src/components/ResultCard.test.tsx', 'src/components/PrescribeOptions.test.tsx', 'src/components/MedicationMap.test.tsx'],
+        cashCoverage: ['src/lib/cash.test.ts'],
         sig: ['src/lib/sig.test.ts', 'src/components/ResultCard.test.tsx'],
         clipboard: ['src/lib/clipboard.test.ts', 'src/components/ResultCard.test.tsx'],
         medicationEntries: ['src/lib/medicationLookup.test.ts', 'src/lib/medicationMap.test.ts', 'src/components/MedicationLookup.test.tsx', 'src/components/MedicationMap.test.tsx', 'src/components/ResultCard.test.tsx'],
@@ -44,6 +45,7 @@ export function testPlan(paths) {
       if (name === 'medicationEntries') {
         checks.add('check:medications'); checks.add('priorities:check'); checks.add('test:scripts')
       }
+      if (name === 'cashCoverage') checks.add('test:scripts')
       continue
     }
     full = true
