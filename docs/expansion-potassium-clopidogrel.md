@@ -63,3 +63,23 @@ two exact source fingerprints after this review; do not accept later source chan
 Eight new covered-name spellings have no captured cash rule. Their exact names are recorded in
 the cash-gap ledger; no prices or vendor availability were invented. The sources, rather than
 the presence of a price, determine this batch's coverage. Price capture remains a follow-up.
+
+## Alabama continuation
+
+Reuse the existing three-payer roster and archived editions. The Medicaid PDF has explicit
+NO PA / PA status columns; Blue Advantage has numeric tiers with wrapped ruled rows. Existing
+generic readers skip both. Repair these two formats using their explicit headers and physical
+cell boundaries, rather than accepting skipped audits or reading index numbers as tiers.
+Keep the CareFirst reader's existing tier vocabulary strict outside the Blue Advantage URL.
+A plain numeric tier is accepted only in the latter source's explicit Drug Name / Drug Tier /
+Requirements/Limits table. Fixtures must preserve wrapped notes, cc criteria and brand/generic
+columns, and reject headerless/index content. A source-wide row floor follows live extraction.
+
+Alabama Medicaid's PDL does not list oral potassium chloride. That is an unresolved exact-product
+coverage gap, not evidence of noncoverage or PA. Its clopidogrel row has no strength/form. The
+commercial and Blue Advantage editions print the exact oral products. Retain original capture
+dates and mark the Medicaid cells partial; do not invent an exclusion to force an audit pass.
+
+Both Alabama reader repairs pass live CLI extraction and fixture checks: Medicaid 1,463 rows
+on 26 pages, Blue Advantage 2,235 on 72. Full app suite remains 5,584 passing with 34 script
+fixtures. The new scope is source parsing; unresolved clinical coverage stays partial.

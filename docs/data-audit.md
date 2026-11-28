@@ -177,3 +177,12 @@ cleared every remaining flag.
 MA, 2026-10-22: 2,020 checks → 36 real errors fixed (22 MassHealth, 14
 commercial), 125 reviewed false positives accepted, 0 open, 35 skipped
 (prose PDFs and one 404 with no extractable rows).
+
+Alabama readers (2026-11-28): the explicit Medicaid NO PA / PA three-column table now
+uses thin-rectangle row rules and grey section bands (including policy prose). It extracts
+1,463 drug cells on 26 pages without treating `none` or class notes as drugs. Blue Advantage
+uses the explicit three-column header, horizontal row rules and vertical column borders;
+centered headings are not boundaries. Numeric tiers are enabled only for this source URL.
+It extracts 2,235 rows on 72 pages; both archive/extraction gates pass with reviewed floors
+of 1,000 and 2,000. Fixtures cover wrapped notes, numeric-tier scoping, Medicaid PA columns,
+clinical-criteria notes and headerless rejection.

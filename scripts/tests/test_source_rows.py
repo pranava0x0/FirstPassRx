@@ -108,5 +108,44 @@ class MassHealthAlphabeticRows(unittest.TestCase):
         self.assertEqual(stats['table_pages'], 1)
 
 
+class AlabamaRows(unittest.TestCase):
+    def test_numeric_tier_is_source_scoped_and_wrapped_limits_survive(self) -> None:
+        words = [word(29, 60, 'Drug'), word(54, 60, 'Name'), word(363, 60, 'Drug'),
+                 word(390, 60, 'Tier'), word(450, 60, 'Requirements/Limits'),
+                 word(30, 80, 'potassium chloride tab er'), word(30, 92, '20 meq'),
+                 word(388, 86, '2'), word(420, 80, 'QL (30 tablets/'), word(420, 92, '30 days)'),
+                 word(30, 114, 'clopidogrel tab 75 mg'), word(388, 114, '1')]
+        self.assertEqual(P.parse_carefirst_words(words, [75, 105, 130]), [])
+        rows = P.parse_carefirst_words(words, [75, 105, 130], numeric_tiers=True, column_edges=(361, 417))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride tab er 20 meq')
+        self.assertEqual(rows[0]['tier'], '2')
+        self.assertEqual(rows[0]['notes'], 'QL (30 tablets/ 30 days)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['tier'], '1')
+
+    def test_pdl_columns_preserve_pa_and_clinical_criteria_without_none_rows(self) -> None:
+        def span(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 100, y + 10, text, 'Arial-BoldMT' if bold else 'ArialMT')
+        spans = [span(254, 40, 'Preferred Generic', True), span(436, 34, 'Non-Preferred Brand or', True),
+                 span(220, 59, 'Platelet inhibitors', True), span(32, 82, 'none'),
+                 span(199, 82, 'clopidogrel'), span(404, 82, 'Plavix*'),
+                 span(32, 102, 'Example cc'), span(199, 102, 'generic'), span(404, 102, 'PA generic')]
+        rows = P.parse_alabama_pdl_spans(spans, [58, 78, 98, 118])
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[0]['drug'], 'clopidogrel')
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[0]['section'], 'Platelet inhibitors')
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertIn('clinical criteria apply', rows[2]['notes'])
+        self.assertEqual(rows[2]['flags'], [])
+        self.assertEqual(P.parse_alabama_pdl_spans(spans[2:], [58, 78, 98, 118]), [])
+        # A grey class header may include regular-font policy prose; never emit it as a drug.
+        spans.append(span(220, 69, 'Availability depends on indication'))
+        rows = P.parse_alabama_pdl_spans(spans, [58, 80, 98, 118], [(58, 80)])
+        self.assertEqual(len(rows), 5)
+        self.assertIn('Availability depends', rows[0]['section'])
+
+
 if __name__ == '__main__':
     unittest.main()
