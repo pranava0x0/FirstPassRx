@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { auditDrugText, auditRowNames } from './audit-names.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
@@ -79,7 +80,7 @@ function nameKey(text) {
   const core = new Set()
   const mods = new Set()
   const forms = new Set()
-  for (let tok of normText(text).split(/[^a-z0-9.]+/)) {
+  for (let tok of auditDrugText(normText(text)).split(/[^a-z0-9.]+/)) {
     tok = tok.replace(/^\.+|\.+$/g, '')
     if (!tok || /\d/.test(tok)) continue
     if (MOD_MAP[tok]) {
@@ -232,15 +233,7 @@ function loadSource(url, index) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
       const rows = d.rows.map((r, i) => {
-        const names = []
-        for (const n of [r.drug, r.brand, r.reference]) {
-          if (!n) continue
-          names.push(n)
-          // "Seroquel (quetiapine)" and "Abilify (aripiprazole tablet)": brand and generic are both names
-          for (const m of String(n).matchAll(/\(([^)]*)\)/g)) names.push(m[1])
-          const bare = String(n).replace(/\([^)]*\)/g, ' ')
-          if (bare !== n) names.push(bare)
-        }
+        const names = auditRowNames(r)
         return { i, row: r, keys: names.map(nameKey).filter((k) => k.core.size), facts: rowFacts(r) }
       })
       const tokIndex = new Map()

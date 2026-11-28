@@ -46,3 +46,20 @@ The repaired reader returns 5,325 rows on 69 pages and passes its focused source
 other four MA formularies also extract with existing readers (3,170 BCBS, 2,697 Tufts, 2,797
 Harvard Pilgrim and 2,971 MGB rows). Later code changes invalidate old signatures explicitly;
 rerun the affected sources before the new-cell audit.
+
+## Massachusetts review
+
+Ten cells: seven verified; MassHealth's two picks and MGB's potassium pick are partial because
+the source omits exact strength or form. Sources retain their original capture dates. The two
+DailyMed labels were retrieved and archived November 28. Clopidogrel uses the 75 mg maintenance
+regimen for recent MI/stroke or established PAD; 300 mg loading tablets are not alternatives.
+
+The new-cell audit now checks all 30 line items: 28 OK, two reviewed ambiguities, zero skips,
+missing drugs or mismatches. The two ambiguities are MassHealth's 20 mEq packet and ready-made
+oral solution. Alphabetic p.68 and Table 83 p.939 explicitly give both without PA; p.943 gives
+PA for the 40 mEq packet and Pokonza. Coarse form matching overlaps those rows. Accept only these
+two exact source fingerprints after this review; do not accept later source changes silently.
+
+Eight new covered-name spellings have no captured cash rule. Their exact names are recorded in
+the cash-gap ledger; no prices or vendor availability were invented. The sources, rather than
+the presence of a price, determine this batch's coverage. Price capture remains a follow-up.

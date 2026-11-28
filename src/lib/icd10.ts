@@ -10,7 +10,7 @@ export const ICD10_RELEASE = {
   version: 'ICD-10-CM FY2027 (effective 2026-10-01)',
   source: 'https://www.cms.gov/files/zip/2027-code-descriptions-tabular-order.zip',
   file: 'icd10cm_order_2027.txt',
-  checkedAt: '2026-10-21',
+  checkedAt: '2026-11-28',
 }
 
 export interface Icd10Option {
@@ -125,6 +125,9 @@ const BPH: Icd10Option[] = [
 ]
 
 export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
+  'potassium-chloride': [{ code: 'E87.6', label: 'Hypokalemia' }],
+  // A diagnosis suggestion, not an assumption about the patient's history or indication.
+  clopidogrel: [{ code: 'I73.9', label: 'Peripheral vascular disease, unspecified' }],
   // Class-wide lists hold only what every agent in the class is labeled for; DRUG_ICD10 below adds
   // each drug's other indications (paliperidone is not labeled for bipolar or MDD).
   'antipsychotic-oral': [SCZ],
