@@ -41,6 +41,7 @@ JSON is re-derived whenever `source_rows.py` itself changes (signature = hash of
 | `mhdl` | MassHealth `pubtheradetail.do?id=N` and `pubdruglist.do` | table, drug, brand, class, pa (full status text), flags, notes, raw | `<tr>` |
 | `pdlcols` (generic) | Any Medicaid PDL with status columns (PREFERRED / PREFERRED WITH PA / NON-PREFERRED) | page, drug, status, flags (PA for non-preferred and with-PA), section, raw, generic | the column a cell sits in; a column starts halfway between its header label and the previous one (labels are centred in TX/NC) |
 | `tiered` (generic) | Commercial / Part D lists: Drug Name \| Tier \| Requirements, one or two halves per page | page, drug, tier, notes, flags, section, raw, generic | a wrapped drug name is closed by the line that carries its tier |
+| `carefirst-mupdf` | CareFirst MD/DC exchange formulary with broken pypdf font coordinates | page, drug, tier, notes, flags, section, raw, generic | PyMuPDF word coordinates, explicit three-column header and horizontal row rules |
 
 Bytes come from the archived edition the records cite (`sources/manifest.json`, newest entry per URL);
 `--live` fetches today's edition, and a different sha256 means the document was reissued.
@@ -53,6 +54,28 @@ baseline into a single string (a tier digit then looks like part of the drug or 
 extractor takes per-run text from `pypdf._text_extraction._layout_mode.text_show_operations` (private
 API, pinned to pypdf 6.x) which keeps column gaps as runs of 3+ spaces. Row membership comes from
 rules/rectangles because side cells are vertically centred against multi-line drug cells.
+
+CareFirst fallback (2026-11-28): pypdf's plain-text visitor can look populated while all x
+coordinates collapse, and layout extraction can divide by zero on font height. The trigger is
+**no parsed rows or a reader exception**, not plain-text length. An optional, already installed
+PyMuPDF reader handles only the explicit supported table. It preserves wrapped notes within ruled
+rows and excludes dot-leader indexes; generic column state is reset on unparsed pages so the
+language appendix cannot become a fake tier row. Missing PyMuPDF is reported, never auto-installed.
+
+Live CLI check of `sources/state-dc-4bf6ff8e7920b90a.pdf`: 3,968 rows on 175 table pages, 55
+index pages excluded. The DC common-six audit now gives CareFirst 87 OK, 5 NOT_FOUND and 2
+AMBIGUOUS of 94 checks, zero mismatches/skips. The remaining seven need source review; the
+other payers' missing layouts remain open. Reproduce without a network fetch:
+
+```sh
+python3 scripts/source_rows.py sources/state-dc-4bf6ff8e7920b90a.pdf --out-dir data-gathering/carefirst-check
+node scripts/audit-cells.mjs --state=DC --guides=dc-acid-reflux,dc-thyroid,dc-oral-steroids,dc-antibiotics,dc-bph,dc-loop-diuretics --no-extract --out=data-gathering/audit-carefirst
+```
+
+For the audit command, extract using the reference URL into the default rows directory first;
+the URL resolves to the committed archive. The first command above demonstrates the local reader
+alone. Tests in `scripts/tests/test_source_rows.py` cover wrapped rows, PA**, indexes, and recovery
+after empty specialized parsing or a font exception.
 
 The MHDL parser is `html.parser` with entity decoding. A bare `<` before a space or digit is plain
 text there, so `PA - < 10 years and PA > 3 units/day` survives intact (a regex parser once turned it

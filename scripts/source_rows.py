@@ -488,6 +488,54 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
     return rows, halves
 
 
+def parse_carefirst_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """CareFirst's three-column ruled table; coordinates use a top-left origin.
+
+    Only an explicit header starts a table. Rules close whole rows, preserving wrapped
+    cells regardless of vertical alignment. Indexes and footer legends have no tier cell.
+    """
+    header = next((w for w in words if w[4] == "Requirements/Limits"), None)
+    if header is None:
+        return []
+    hy = header[1]
+    same_line = sorted([w for w in words if abs(w[1] - hy) < 2], key=lambda w: w[0])
+    if " ".join(w[4] for w in same_line) != "Drug Name Drug Tier Requirements/Limits":
+        return []
+    tier_x = same_line[2][0]
+    notes_x = header[0]
+    edges = sorted(set(round(y, 1) for y in boundaries if y >= header[3] - 1))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            center = (w[1] + w[3]) / 2
+            if lo < center < hi:
+                cells[0 if w[0] < tier_x else 1 if w[0] < notes_x else 2].append(w)
+        text = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
+        drug, tier_text, notes = text
+        match = re.fullmatch(r"Tier\s+([0-6])|M", tier_text)
+        if not match:
+            if drug and not tier_text and not notes and drug.isupper():
+                section = drug
+            continue
+        if not drug or INDEX_LEADER_RE.search(drug):
+            continue
+        tier = match.group(1) or "M"
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                     "section": section, "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+    return rows
+
+
+def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
+    boundaries: list[float] = []
+    for drawing in page.get_drawings():
+        for item in drawing["items"]:
+            if item[0] == "l" and abs(item[1].y - item[2].y) < 1 and abs(item[1].x - item[2].x) > 400:
+                boundaries.append(item[1].y)
+    return parse_carefirst_words(page.get_text("words"), boundaries)
+
+
 def extract_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from pypdf import PdfReader  # type: ignore
 
@@ -498,55 +546,91 @@ def extract_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     stats = {"pages": len(reader.pages), "table_pages": 0, "skipped_pages": []}
     pdl_cols: Optional[list[tuple[int, str]]] = None
     tier_halves: Optional[list[int]] = None
+    mupdf: Any = None
+    fallback_unavailable = False
+    def fallback_page(number: int) -> list[dict[str, Any]]:
+        nonlocal mupdf, fallback_unavailable
+        if fallback_unavailable:
+            return []
+        try:
+            if mupdf is None:
+                import fitz  # type: ignore  # optional, already installed locally
+                mupdf = fitz.open(str(path))
+            page = mupdf[number - 1]
+            recovered = extract_carefirst_page(page)
+            if not recovered:
+                text = page.get_text()
+                if "Requirements/Limits" not in text and INDEX_LEADER_RE.search(text):
+                    stats.setdefault("index_pages", []).append(number)
+            return recovered
+        except ImportError:
+            fallback_unavailable = True
+            stats["fallback_unavailable"] = "PyMuPDF not installed"
+            LOG.warning("PyMuPDF unavailable; unsupported PDF pages remain skipped")
+            return []
+
     for pn, page in enumerate(reader.pages, start=1):
         try:
             ps = scan_page(page)
             det = detect_layout(ps)
-            if not det:
+            page_rows: list[dict[str, Any]] = []
+            if det:
+                layout, hy = det
+                if layout == "bcbs":
+                    for r in parse_bcbs_page(ps, hy):
+                        r["raw"] = norm_space(f"{r['drug']} | tier {r['tier']} | {r['notes']}")
+                        page_rows.append(r)
+                else:
+                    for grp in groups_by_row(ps, hy):
+                        r = parse_row(grp, layout)
+                        r["raw"] = norm_space(" || ".join(t for _y, _x, t in sorted(grp, key=lambda g: (-round(g[0]), g[1]))))
+                        if r["tier"] is None and not r["notes"]:
+                            section = r["drug"]
+                            continue
+                        r["section"] = section
+                        page_rows.append(r)
+            else:
                 text = page.extract_text(extraction_mode="layout")
-                g_rows, pdl_cols = parse_pdlcols_page(text, pdl_cols)
-                if not g_rows:
-                    pdl_cols = None  # don't carry PDL columns into appendix or prose pages
-                g_layout = "pdlcols"
-                if not g_rows:
-                    g_rows, tier_halves = parse_tiered_page(text, tier_halves)
-                    g_layout = "tiered"
-                if not g_rows:
-                    stats["skipped_pages"].append(pn)
-                    continue
-                layouts[g_layout] = layouts.get(g_layout, 0) + 1
-                stats["table_pages"] += 1
-                for r in g_rows:
-                    r["page"] = pn
-                rows.extend(g_rows)
+                page_rows, pdl_cols = parse_pdlcols_page(text, pdl_cols)
+                layout = "pdlcols"
+                if not page_rows:
+                    pdl_cols = None
+                    page_rows, tier_halves = parse_tiered_page(text, tier_halves)
+                    layout = "tiered"
+            # CareFirst's plain text looks populated but its visitor coordinates collapse;
+            # pypdf's layout mode can also divide by zero. Zero parsed rows is the trigger.
+            if not page_rows:
+                tier_halves = None  # don't carry table columns through an index or language appendix
+                page_rows = fallback_page(pn)
+                layout = "carefirst-mupdf"
+            if not page_rows:
+                stats["skipped_pages"].append(pn)
                 continue
-            layout, hy = det
             layouts[layout] = layouts.get(layout, 0) + 1
             stats["table_pages"] += 1
-            page_rows: list[dict[str, Any]] = []
-            if layout == "bcbs":
-                for r in parse_bcbs_page(ps, hy):
-                    r["raw"] = norm_space(f"{r['drug']} | tier {r['tier']} | {r['notes']}")
-                    page_rows.append(r)
-            else:
-                for grp in groups_by_row(ps, hy):
-                    r = parse_row(grp, layout)
-                    r["raw"] = norm_space(" || ".join(t for _y, _x, t in sorted(grp, key=lambda g: (-round(g[0]), g[1]))))
-                    if r["tier"] is None and not r["notes"]:
-                        # heading row (class name) or a status-less line: remember it as the section
-                        section = r["drug"]
-                        continue
-                    r["section"] = section
-                    page_rows.append(r)
-                if not page_rows:
-                    LOG.warning("page %d: header found but no rows (layout %s)", pn, layout)
-                    stats.setdefault("pages_without_rows", []).append(pn)
             for r in page_rows:
                 r["page"] = pn
             rows.extend(page_rows)
-        except Exception as exc:  # per-page isolation (CLAUDE.md: never let one item crash the pipeline)
-            LOG.error("page %d failed: %s", pn, exc)
-            stats.setdefault("failed_pages", []).append(pn)
+        except Exception as exc:  # per-page isolation, with independent-reader recovery
+            try:
+                recovered = fallback_page(pn)
+            except Exception as fallback_exc:
+                recovered = []
+                LOG.error("page %d fallback failed: %s", pn, fallback_exc)
+            if recovered:
+                for r in recovered:
+                    r["page"] = pn
+                rows.extend(recovered)
+                layouts["carefirst-mupdf"] = layouts.get("carefirst-mupdf", 0) + 1
+                stats["table_pages"] += 1
+            else:
+                if pn in stats.get("index_pages", []):
+                    stats["skipped_pages"].append(pn)
+                else:
+                    LOG.error("page %d failed: %s", pn, exc)
+                    stats.setdefault("failed_pages", []).append(pn)
+    if mupdf is not None:
+        mupdf.close()
     stats["layouts"] = layouts
     return rows, stats
 
