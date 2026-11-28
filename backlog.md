@@ -67,7 +67,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
   **Progress 2026-11-28:** Massachusetts potassium/clopidogrel added across all five payers
   (10 cells, seven verified, three partial). Alabama also added across three payers (six cells, four verified, two partial); its Medicaid
-  potassium coverage is explicitly unconfirmed. Both ingredient gaps now remain in 16 jurisdictions.
+  potassium coverage is explicitly unconfirmed. DC also added across all four payers (eight cells, three verified, five partial); DC Medicaid potassium remains unconfirmed. Both ingredient gaps now remain in 15 jurisdictions.
   Eight exact product names remain unpriced; no cash amounts invented.
   [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
@@ -122,7 +122,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  Current full gate: 254/510 pass, 256 need work.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Full gate totals will be refreshed after the source repair pass.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
@@ -141,7 +141,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   products/policies rather than accepting all.
   Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
   strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
-  The new MA/AL potassium/clopidogrel guides have only the known Medicaid potassium gap
+  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
   and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
 
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
