@@ -12,12 +12,13 @@ export function testPlan(paths) {
       checks.add('test:scripts')
       if (/priorit|state-top-drugs/.test(path)) checks.add('priorities:check')
       if (/build-seo/.test(path)) checks.add('build:seo:check')
+      if (/source-registry|source-row-floors/.test(path)) checks.add('sources:check-registry')
       if (/label-|dose-lib|check-dose/.test(path)) {
         tests.add('src/lib/dose-lib.test.ts'); tests.add('src/lib/sig.test.ts'); tests.add('src/lib/formulary.test.ts')
       }
       if (/costplus/.test(path)) { tests.add('src/lib/costplus-lib.test.ts'); tests.add('src/lib/cash.test.ts') }
       // Other data-mutating/extracting scripts have no complete association yet.
-      if (!/priorit|state-top-drugs|test-plan|test-changed|inventory|tests\/|build-seo|label-|dose-lib|check-dose|costplus/.test(path)) full = true
+      if (!/priorit|state-top-drugs|test-plan|test-changed|inventory|tests\/|build-seo|label-|dose-lib|check-dose|costplus|source-registry|source-row-floors/.test(path)) full = true
       continue
     }
     if (/^public\/(?:robots\.txt|sitemap\.xml|llms\.txt)$/.test(path)) { checks.add('build:seo:check'); continue }

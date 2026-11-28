@@ -64,6 +64,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 - **Source registry + `npm run sources:check`** (high; Effort low). One row per cited document
   (state, payer, URL, fetch tier, layout, min rows, sha256); fails on a missing archive, zero rows or
   a reissue. The KY Medicaid PDL was reissued after 2026-11-03 and nothing flagged it.
+  **Tooling DONE 2026-11-28:** 508 URL pins with state/payer scopes, archive/hash/row/signature
+  checks and optional live reissue detection. Recovered 7 missing archive editions (503/508
+  now present); fixed colliding guide-local source IDs and truncated URL selectors. The full
+  gate exposes 263 documents needing extraction/review; source-side failures stay open rather
+  than being accepted. [Commands and exact gaps](docs/source-registry.md).
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
   issues.md). When pypdf parses no rows or its font/layout reader fails, use the already

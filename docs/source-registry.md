@@ -1,0 +1,62 @@
+# Source registry and drift checks
+
+Added 2026-11-28 for the existing source-registry backlog item. The seed is generated from
+canonical guide references, source usage, the archive manifest and the local row index:
+`scripts/data/source-registry.json`. Each unique URL has reference IDs, states, exact payer
+IDs, fetch tier, archive path/hash/size, observed layout and a required minimum row count.
+
+## Reproduce
+
+```sh
+npm run sources:build                 # explicitly update pins after reviewing source changes
+npm run sources:check-registry        # offline scope parity; included in npm test
+npm run sources:check                 # local bytes + current extractor output; no downloads
+npm run sources:check -- --archive-only
+npm run sources:check -- --only=exchange-formulary-sum7277
+npm run sources:check -- --only=exchange-formulary-sum7277 --archive-only --live
+```
+
+`--only` accepts a source-ID or URL substring and fails if nothing matches. `--live` compares
+current bytes with the pinned archive, using the same byte-preserving secret redaction as the
+archiver. It never updates pins or saves remote content. A bot block or transport failure is
+inconclusive, never a 404 or a successful check. Restrict live checks to a small selected batch.
+`--report=data-gathering/source-health.json` saves every result for triage.
+
+Source hashes are **reviewed pins**, not values automatically refreshed during tests. A
+manifest reissue, changed/missing local bytes, stale extractor signature, wrong extracted
+edition, failed pages, missing extraction or too few rows returns nonzero. Regenerating the
+registry changes the expected edition, so inspect the diff before committing it. Scope parity
+checks cannot bless changed bytes. Fresh clones can run scope parity and all fixture tests;
+full extraction checks require local row caches and the existing PDF readers.
+
+The default one-row floor is a presence check for documents used in coverage/restriction
+claims, not proof that the whole document parsed or supports a particular drug. Raise reviewed
+document-specific floors in `scripts/data/source-row-floors.json`, then build. CareFirst has a
+3,000-row floor after checking its 3,968-row result. Informational-only references have a zero
+floor but still require intact archived bytes. Some policy documents need a paragraph-specific
+validator instead of a table extractor; keep those gaps visible until one exists.
+
+## Initial full check
+
+508 cited URLs; 244 pass their configured checks, 264 need work. Overlapping issue counts:
+174 missing extractions, 78 stale extractor outputs, 43 below the row floor, 38 without a layout,
+12 missing archives, 2 with failed pages. These are validation gaps, not automatically false
+coverage claims. The full legacy gate is intentionally separate from `npm test`; scope parity
+and the checker fixtures run there. Do not hide the legacy failures with an allowlist.
+
+The newest extractor fixes CareFirst; its focused gate passes. Rerun cached sources in small
+state/payer batches before expanding guides. `issues.md` and the backlog hold source-side
+blockers and the next repair targets. No failed checks were accepted as verified.
+
+The targeted archive pass recovered seven missing URL editions: intact archives now exist for
+503/508 cited URLs. The remaining five are BCBS MA's already-known 404, Molina IL's IV
+bisphosphonate policy (404), Aetna Virginia (403), Highmark's draft policy (transport failure),
+and MassHealth therapeutic table 3 (fetch failure). A 403/transport failure is inconclusive.
+The full post-archive gate reports 245 pass and 263 needing extraction/review; counts overlap.
+
+Two archiver defects surfaced: local reference IDs reused across guides dropped distinct URLs,
+and splitting `--only=URL` at every equals sign truncated query parameters. URL-suffixed archive
+IDs and complete option-value parsing now preserve both sources. Regression tests cover both.
+Previously archived editions that were accidentally refreshed during diagnosis were restored;
+the newly recovered URLs have separate files. New bytes went through the archiver's built-in
+secret redaction and integrity checks.
