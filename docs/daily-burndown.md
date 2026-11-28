@@ -80,6 +80,13 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
 
 ## Queue (top = next)
 
+Manual priority pass, 2026-11-28: common-six breadth is complete across all 18 jurisdictions.
+`npm run priorities:check` validates the ranked demand lists; `docs/priority-lists.md` now supplies
+the next topic gaps (potassium, clopidogrel, allopurinol, montelukast, latanoprost, spironolactone,
+donepezil). All national top-ten ingredients have mentions; do not re-gather common-six breadth.
+Exact plan audits and the unresolved source/criteria items below remain open. Alternative-strength
+pricing is fixed. `docs/test-maintenance.md` documents the new change-to-test runner.
+
 Each item fits roughly one 20-minute run. Done items stay listed (struck) so the next run knows.
 Every data item ends the same way: merge → `node scripts/apply-label-sigs.mjs --state=XX --topics=...`
 → `node scripts/audit-cells.mjs --state=XX` → agents review only flagged checks →
