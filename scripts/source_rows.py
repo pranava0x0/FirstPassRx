@@ -539,6 +539,109 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
     return parse_carefirst_words(page.get_text("words"), boundaries)
 
 
+def parse_dc_pdl_lines(lines: list[tuple], boundaries: list[float],
+                       dividers: list[tuple[float, float, float]]) -> list[dict[str, Any]]:
+    """Explicit two-column DC PDL tables; bullets start items, not arbitrary line breaks."""
+    rows: list[dict[str, Any]] = []
+    for header in [line for line in lines if norm_space(line[4]) == "Preferred"]:
+        right = next((line for line in lines if abs(line[1] - header[1]) < 2
+                      and norm_space(line[4]) == "Requires Prior Authorization"), None)
+        if right is None:
+            continue
+        bottom = min((y for y in boundaries if y > max(header[3], right[3]) + 2), default=None)
+        if bottom is None:
+            continue
+        columns = [x for x, top, end in dividers if header[2] < x < right[0]
+                   and top <= (header[1] + header[3]) / 2 <= end]
+        if not columns:
+            continue
+        split = columns[0]
+        above = [line for line in lines if line[3] < header[1] and line[4].strip()]
+        section = norm_space(max(above, key=lambda line: line[1])[4]) if above else ""
+        for col in [0, 1]:
+            previous: Optional[dict[str, Any]] = None
+            for line in sorted(lines, key=lambda line: (round(line[1], 1), line[0])):
+                if not (header[3] < (line[1] + line[3]) / 2 < bottom) or (line[0] >= split) != bool(col):
+                    continue
+                text = norm_space(line[4])
+                if not text:
+                    continue
+                bullet = re.match(r"^[•]\s*(.*)", text)
+                if bullet:
+                    text = bullet.group(1)
+                    previous = {"drug": text, "tier": None, "notes": "Preferred" if col == 0 else "PA required",
+                                "flags": [] if col == 0 else ["PA"], "section": section, "generic": True}
+                    rows.append(previous)
+                elif previous is not None:
+                    previous["drug"] = norm_space(previous["drug"] + " " + text)
+    for row in rows:
+        row["raw"] = norm_space(f"{row['drug']} | {row['notes']}")
+    return [row for row in rows if row["drug"] and row["drug"].lower() != "none"]
+
+
+def parse_amerihealth_words(words: list[tuple], boundaries: list[float],
+                           columns: list[float]) -> list[dict[str, Any]]:
+    header = next((w for w in words if w[4] == "Drug" and 100 < w[1] < 130), None)
+    if header is None or len(columns) != 2:
+        return []
+    same_line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+    if " ".join(w[4] for w in same_line) != "Drug Tier Notes":
+        return []
+    edges = sorted(set(round(y, 1) for y in boundaries if y >= header[3] - 1))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < columns[0] else 1 if w[0] < columns[1] else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
+        if tier not in {"F", "NF", "CO"}:
+            if drug and not tier and not notes:
+                section = drug
+            continue
+        if not drug or INDEX_LEADER_RE.search(drug):
+            continue
+        flags = extract_flags(notes)
+        if tier == "NF":
+            flags = sorted(set([*flags, "PA"]))
+            notes = norm_space(notes + "; NF: prior authorization required per legend")
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
+                     "generic": True, "raw": norm_space(f"{drug} | {tier} | {notes}")})
+    return rows
+
+
+def extract_dc_pdf(path: Path, medicaid: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "dc-pdl-mupdf" if medicaid else "amerihealth-dc-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            drawings = page.get_drawings()
+            boundaries = [(d["rect"].y0 + d["rect"].y1) / 2 for d in drawings
+                          if d["rect"].width > (240 if medicaid else 120) and d["rect"].height < 1]
+            if medicaid:
+                lines = [(*line["bbox"], "".join(s["text"] for s in line["spans"]))
+                         for block in page.get_text("dict")["blocks"] if "lines" in block for line in block["lines"]]
+                dividers = [((d["rect"].x0 + d["rect"].x1) / 2, d["rect"].y0, d["rect"].y1)
+                            for d in drawings if d["rect"].width < 1 and d["rect"].height > 10]
+                found = parse_dc_pdl_lines(lines, boundaries, dividers)
+            else:
+                columns = sorted(set(round(d["rect"].x0, 1) for d in drawings if d["rect"].width < 1
+                    and d["rect"].y0 < 115 < d["rect"].y1 and 100 < d["rect"].x0 < 500))
+                found = parse_amerihealth_words(page.get_text("words"), boundaries, columns)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def parse_sourcerx_words(words: list[tuple], verticals: list[tuple[float, float, float]]) -> list[dict[str, Any]]:
     """Source+Rx rotated headings, six narrow data columns, two independently ruled halves."""
     headers = sorted([w for w in words if w[4] == "Name" and w[1] < 200], key=lambda w: w[0])
@@ -749,6 +852,10 @@ def extract_mhdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
         return extract_mhdl_pdf(path)
+    if "dc.fhsc.com/" in source_url and "DCRx_PDL_listing.pdf" in source_url:
+        return extract_dc_pdf(path, medicaid=True)
+    if "amerihealthcaritasdc.com/" in source_url and "drug-formulary.pdf" in source_url:
+        return extract_dc_pdf(path, medicaid=False)
     if "myprime.com/" in source_url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in source_url:
         return extract_sourcerx_pdf(path)
     if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:

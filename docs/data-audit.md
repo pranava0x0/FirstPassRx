@@ -205,3 +205,11 @@ PA subject scoping: a clause explicitly about "the plan's other … products" or
 … drugs" must not make the named product PA-required. Preserve an affirmative PA clause about
 the named product in the same note. Keep this claim normalization pure and fixture-tested;
 do not edit the valid ReadyFlow coverage note or accept the false mismatch.
+
+DC PDL / AmeriHealth readers (November 28): explicit paired Preferred/PA headers plus physical
+column dividers keep separate bullet glyphs on the correct side. Bullets start rows; wrapped
+lines extend them only within the table border. The PDL yields 1,963 rows on all 61 table pages
+(pp.8–68); cover/intro and change-summary pages are excluded. AmeriHealth uses explicit
+Drug/Tier/Notes headers, physical columns and thin-rectangle row borders: 5,264 rows on 210
+pages; 22 index pages are excluded. F/NF/CO remain source codes; NF preserves the legend's
+PA requirement without inventing a numeric tier. Reviewed floors: 1,700 and 4,500.
