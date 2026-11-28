@@ -33,7 +33,9 @@ follow from a ranking alone.
 - **Substitution research queue:** rank FDA-matched candidate brands by source-brand claims.
   Separate same-ingredient generic candidates from therapeutic alternatives and device/form
   changes. Require the same strength, route, release and FDA therapeutic-equivalence check,
-  plus plan/BOGL review before any actual switch. No automatic savings claims.
+  plus plan/BOGL review before any actual switch. The generated heading explicitly identifies
+  an FDA approval research queue, and every row marks market availability Unverified. Actual
+  marketed-product/NDC and launch verification remain required. No automatic savings claims.
 - **Replay:** pinned source URLs, SHA-256/byte counts and capture dates; explicit fetch step,
   offline generation, byte-for-byte check mode, deterministic ties, strict parse failures.
   A source reissue requires review rather than silently changing a pinned source.

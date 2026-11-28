@@ -40,10 +40,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   class is not on the PDL has a pick the document never names, tier "Not a PDL class" and no
   restriction, so `medicationMap` gives it a star (Alabama tamsulosin: 3 of 3 plans). Give these a
   status of their own, such as "covered off-list, not on the PDL".
-- **Generic-candidate list ranks approved, not marketed, generics** (medium).
-  `docs/priority-lists.md` leads with Eliquis and Jardiance, whose ANDAs are approved but cannot
-  launch yet (apixaban not before April 2028). Add a marketed check (FDA NDC directory by ANDA
-  number) or rename the list.
+- **Clarify the generic candidate list — DONE 2026-11-28.** Renamed it "FDA generic-approval
+  research candidates" and marked every row's market availability Unverified. Approval is a
+  research filter; marketed-product, launch, stock and exact-plan verification remain in the
+  existing generic-switch audit task before any actionable substitution list is published.
+
 - **Prescribing priorities and deterministic replay** (high; requested 2026-11-28; Impact high,
   Effort medium, Cost public data only). Build national top-10 prescriptions, top-10 treated
   conditions with observed associated prescriptions, top-10 reviewed substitution candidates,
@@ -70,7 +71,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 - **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
   Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
   Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
-  [the generated shortlist](docs/priority-lists.md#top-10-brand-to-generic-review-candidates).
+  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
   Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
   and state requirements; do not treat approval as immediate substitutability or savings.
   Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
@@ -131,8 +132,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   keep the other DC payers' unaudited sources visible. [Reproduction](docs/data-audit.md).
 
 - **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
-  12 NOT_FOUND, two mismatches, 18 ambiguities; AL common-six: 12 NOT_FOUND, five ambiguities.
-  Both now have zero skipped checks. Review exact products/policies rather than accepting all.
+  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
+  Both now have zero skipped checks. AL also has one false PA mismatch: ReadyFlow's own note
+  says no PA, then discusses sibling products' PA; the auditor must scope the claim to its
+  subject. Review exact products/policies rather than accepting all.
   Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
   strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
   The new MA/AL potassium/clopidogrel guides have only the known Medicaid potassium gap

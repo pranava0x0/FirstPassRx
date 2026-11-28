@@ -37,4 +37,4 @@ for (const [path, text] of [
     if (readFileSync(target, 'utf8') !== text) throw new Error(`${path} is stale; run npm run priorities:build`)
   } else writeFileSync(target, text)
 }
-console.log(`${check ? 'Checked' : 'Built'} top 10 prescriptions, conditions, generic candidates; ${Object.keys(report.states).length} jurisdictions; ${report.gaps.length} gap ingredients.`)
+console.log(`${check ? 'Checked' : 'Built'} top 10 prescriptions, conditions, FDA approval candidates; ${Object.keys(report.states).length} jurisdictions; ${report.gaps.length} gap ingredients.`)
