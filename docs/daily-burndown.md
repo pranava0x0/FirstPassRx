@@ -86,6 +86,10 @@ the next topic gaps (potassium, clopidogrel, allopurinol, montelukast, latanopro
 donepezil). All national top-ten ingredients have mentions; do not re-gather common-six breadth.
 Exact plan audits and the unresolved source/criteria items below remain open. Alternative-strength
 pricing is fixed. `docs/test-maintenance.md` documents the new change-to-test runner.
+The exact cash-gap ledger replaces the numeric ceiling. Source registry checks expose 263
+documents needing extraction/review; 503/508 cited URLs have intact archives. CareFirst now
+extracts 3,968 rows; seven DC CareFirst checks still need review. Route/indication review fixes
+for AL/DC/MA and one related NC correction are documented in `docs/review-corrections-2026-11-28.md`.
 
 Each item fits roughly one 20-minute run. Done items stay listed (struck) so the next run knows.
 Every data item ends the same way: merge → `node scripts/apply-label-sigs.mjs --state=XX --topics=...`

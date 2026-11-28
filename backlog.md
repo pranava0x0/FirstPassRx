@@ -25,6 +25,8 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   linkage, all-age top 10, 55 state/territory Part D lists, FDA A-code candidate pairs, offline
   checks and fixture tests. [Actual ranked lists](docs/priority-lists.md),
   [specification and rerun commands](docs/prescribing-priorities.md). No payer claims inferred.
+  Matching uses all 1,968 CMS generic names, excludes standalone counterions/diluents, and
+  recognizes “with” combinations; sparse source class names remain explicitly uncertain.
 - **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
   jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
   montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
