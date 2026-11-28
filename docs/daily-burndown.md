@@ -91,6 +91,11 @@ documents needing extraction/review; 503/508 cited URLs have intact archives. Ca
 extracts 3,968 rows; seven DC CareFirst checks still need review. Route/indication review fixes
 for AL/DC/MA and one related NC correction are documented in `docs/review-corrections-2026-11-28.md`.
 
+Manual verification: 5,562 application tests plus 26 script fixtures pass; production build,
+offline price validation, raw-source priority replay, idempotent regeneration and inventory
+comparison against `origin/main` pass. Browser checks at 375×812 and 1280×800 confirmed
+strength-specific alternative prices and corrected route/indication lists. No subagents ran.
+
 Each item fits roughly one 20-minute run. Done items stay listed (struck) so the next run knows.
 Every data item ends the same way: merge → `node scripts/apply-label-sigs.mjs --state=XX --topics=...`
 → `node scripts/audit-cells.mjs --state=XX` → agents review only flagged checks →
