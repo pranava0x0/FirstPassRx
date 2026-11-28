@@ -200,3 +200,8 @@ oral-tablet claim merely through the bare brand name. Treat powder/packets as a 
 form. Recognize affirmative written-out "Prior Authorization required for…" notes and keep
 the quantity/age condition, while rejecting negated phrases. Test these semantics separately
 from the live formulary inventory. Do not accept unmatched products to improve audit totals.
+
+PA subject scoping: a clause explicitly about "the plan's other … products" or "its other
+… drugs" must not make the named product PA-required. Preserve an affirmative PA clause about
+the named product in the same note. Keep this claim normalization pure and fixture-tested;
+do not edit the valid ReadyFlow coverage note or accept the false mismatch.

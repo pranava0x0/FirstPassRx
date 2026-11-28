@@ -49,3 +49,19 @@ export function rowFacts(row) {
   }
 }
 
+
+// Keep claims about the named product separate from negation, brands and sibling products.
+export function affirmative(txt) {
+  return String(txt ?? '')
+    .split(/[;.]/)
+    .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
+    .filter((c) => !/\b(?:the plan['’]s|its)\s+other\b.*\b(?:products?|drugs?|brands?|formulations?)\b/i.test(c))
+    .join('; ')
+    .replace(
+      /\b(no|not|without)\b(?:[\s,/]+[\w'"#$%-]+){0,5}?[\s,/]+(?:PA|ST|prior auth\w*|step therapy|authorization)\b(?:\s*(?:,|or|and|\/)\s*(?:PA|ST|step therapy|prior auth\w*|authorization|QL|flag))*/gi,
+      ' ',
+    )
+}
+export const claimsPaIn = (txt) => /\b(PA|prior auth\w*|authorization|criteria|exception)\b/i.test(affirmative(txt))
+export const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
+

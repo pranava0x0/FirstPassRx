@@ -1022,10 +1022,10 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   step therapy in NY/VA/CA, Breztri Tier 3 -> 2), plus one older VA mis-tier fixed.
 
 
-- **2026-11-28 · audit follow-up · PA statements about sibling drugs need subject scoping.**
-  The merged AL ReadyFlow note correctly says no PA and limited distribution only, then says
-  the plan's other subcutaneous furosemide products need PA. `claimsPaIn` reads that sibling
-  sentence as a restriction on ReadyFlow. Current AL common-six: 263 OK, four prior accepted,
-  12 NOT_FOUND, one false mismatch, five ambiguities, zero skips. Scope this text parser before
-  changing any clinical claim. Current MA common-six: 485 OK, ten NOT_FOUND, two mismatches,
+- **2026-11-28 · audit follow-up · sibling-drug PA statements — fixed.**
+  Claim normalization now ignores clauses explicitly about the plan's other products while
+  retaining affirmative restrictions about the named product. ReadyFlow's valid note is
+  unchanged. A pure fixture covers negation, sibling statements and a genuine PA/step clause
+  in the same note. AL common-six: 264 OK, four prior accepted, 12 NOT_FOUND, five ambiguities,
+  zero mismatches or skips. MA common-six remains 485 OK, ten NOT_FOUND, two mismatches,
   19 ambiguities, zero skips. No new acceptance was added.

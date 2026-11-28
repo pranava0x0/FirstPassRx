@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsStepIn } from './audit-row-facts.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
@@ -266,19 +266,6 @@ const saysAge = (txt) => AGE_RE.test(txt)
 const saysQty = (txt) => QTY_RE.test(txt)
 // Keep only clauses about the drug itself: drop clauses about the brand ('#' = brand requires PA) and
 // negated mentions ("no tier, PA or ST flag", "without PA"), then ask whether PA/step is still claimed.
-function affirmative(txt) {
-  return String(txt ?? '')
-    .split(/[;.]/)
-    .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
-    .join('; ')
-    .replace(
-      /\b(no|not|without)\b(?:[\s,/]+[\w'"#$%-]+){0,5}?[\s,/]+(?:PA|ST|prior auth\w*|step therapy|authorization)\b(?:\s*(?:,|or|and|\/)\s*(?:PA|ST|step therapy|prior auth\w*|authorization|QL|flag))*/gi,
-      ' ',
-    )
-}
-const claimsPaIn = (txt) => /\b(PA|prior auth\w*|authorization|criteria|exception)\b/i.test(affirmative(txt))
-const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
-
 /** claim: {expect:'covered-nopa'|'pa'|'step'|'absent', text, tier?} → {status, reason} for one matched row. */
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
