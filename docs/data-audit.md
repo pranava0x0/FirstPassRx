@@ -77,6 +77,17 @@ the URL resolves to the committed archive. The first command above demonstrates 
 alone. Tests in `scripts/tests/test_source_rows.py` cover wrapped rows, PA**, indexes, and recovery
 after empty specialized parsing or a font exception.
 
+## Full MassHealth PDF alphabetic list
+
+`pubdownloadpdfcurrent.do` uses `mhdl-alphabetic`, reading the explicit Alphabetic List and
+stopping before clinical-criteria tables. Hanging indentation preserves continuations across
+blocks, columns and pages; PA thresholds and brand `#` exceptions stay in the notes. It is a
+listing/flag reader, not an approval-criteria parser. Run using the canonical URL to select this
+source-specific reader. A 3,000-row floor guards an empty or truncated extraction.
+The November 16, 2026 edition yields 5,325 rows on 69 alphabetic-list pages. Drug names are
+assembled from individual line coordinates: text blocks can merge a continued page reference
+and the next alphabet heading. A sweep found no page-reference/status fragments as drug names.
+
 The MHDL parser is `html.parser` with entity decoding. A bare `<` before a space or digit is plain
 text there, so `PA - < 10 years and PA > 3 units/day` survives intact (a regex parser once turned it
 into `PA`). Commented-out markup is ignored.

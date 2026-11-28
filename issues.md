@@ -4,6 +4,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · source extraction · full MassHealth PDF yielded zero drug rows.** Added a
+  reader for the explicit Alphabetic List, stopping before clinical-criteria prose. Column
+  indentation joins continued lines across blocks, columns and pages; `#` retains the brand-PA
+  exception rather than making the generic restricted. Fixtures cover limits, footers,
+  table-of-contents false starts and continuation boundaries. This validates listing flags;
+  it does not extract structured approval criteria from later policy pages.
 - **2026-11-28 · validation · cash-gap count could hide a regression.** A newly unpriced drug
   passed if another gap closed or the ceiling had slack. Root cause: **test/validator bug**.
   Exact names now form a reviewed offline ledger; new and resolved identities are both reported.

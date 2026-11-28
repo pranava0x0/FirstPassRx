@@ -1,0 +1,48 @@
+# Potassium and clopidogrel coverage
+
+Requested November 28, 2026. Start with the two largest measured ingredient gaps, using
+existing payer products and archived editions. Rankings establish demand, not coverage.
+
+## Scope and approach
+
+1. Broad electrolyte and P2Y12 guides cover more drugs but require more clinical and source work.
+2. Focused oral potassium chloride and clopidogrel guides close the measured gaps with fewer
+   assumptions. Use this scope first; expand the clinical classes in a separately reviewed batch.
+3. National-plan-only guides are cheaper to repeat but leave the state's payer roster incomplete.
+   Start with Massachusetts's existing five-payer roster instead.
+
+Use topic `potassium`, class `potassium-chloride`, and topic `antiplatelets`, class `clopidogrel`.
+Both are open guide-scoped IDs in the current schema. No schema fields or visual tokens change.
+Potassium citrate/bicarbonate, IV potassium, aspirin, prasugrel and ticagrelor are outside this
+first cut. An oral formulation or brand is listed only when the exact plan source supports it;
+do not treat different potassium release forms as automatic substitutes.
+
+## Acceptance criteria
+
+Trigger: an existing payer's archived formulary contains an oral potassium chloride or
+clopidogrel listing. Inputs: intact archived bytes, source legend, exact row and product form.
+Read dose and administration instructions from a current official label. Record effective,
+capture and review dates separately. A default representative dose is clinical label context,
+not evidence that the formulary printed that strength.
+
+Mechanism: checkpoint source findings, merge a complete payer-by-class grid using the existing
+merge script, regenerate chunks/catalog/SEO/priority reports/registry, and audit every new
+record against current extracted rows. Repair applicable source readers rather than accepting
+skips. No absence-inferred exclusions or invented PA rules. Unknown strength/form stays partial.
+
+Success: all five Massachusetts payers have both records; tests, build, exact cash-gap review,
+inventory retention, semantic form checks and live browser use pass. Record remaining source
+failures explicitly. Test, document, commit and update PR #38 per completed batch.
+
+## Source-reader repair
+
+The full MassHealth PDF currently yields zero rows. Add a source-specific reader for its
+explicit Alphabetic List, ending before the clinical-criteria tables. Use separate PDF text
+blocks in each column to retain wrapped names and conditional PA limits. Preserve `#` and its
+brand-PA exception wording; do not apply brand rules to the generic row. The reader must stop
+before policy prose and reject headers/footers. A complete alphabetic list is sufficient to
+audit listing/PA flags, not to extract structured clinical approval criteria.
+The repaired reader returns 5,325 rows on 69 pages and passes its focused source gate. The
+other four MA formularies also extract with existing readers (3,170 BCBS, 2,697 Tufts, 2,797
+Harvard Pilgrim and 2,971 MGB rows). Later code changes invalidate old signatures explicitly;
+rerun the affected sources before the new-cell audit.
