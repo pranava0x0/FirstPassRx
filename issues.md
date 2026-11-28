@@ -401,14 +401,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   row or policy review. Reports are reproducible with the six `al-*` common-drug guide IDs;
   no prior blanket acceptance was carried across changed source fingerprints.
 
-- **2026-11-24 · DC common-drug audit: three of four payer documents are unaudited.** `audit-states.sh` on the
-  six new DC guides: Kaiser MAS 78 OK; its 5 FLAG_MISMATCH + 6 AMBIGUOUS are generic rows (dexamethasone,
-  hydrocortisone, torsemide, furosemide injection, omeprazole-sodium bicarbonate, naproxen-esomeprazole) matched
-  to distinct brand products (Hemady, Khindivi, Soaanz, Lasix ONYU, Konvomep, Nexium) and were reviewed as false
-  positives but not recorded with `--accept-remaining`, because that would also accept CareFirst's 94 unreviewed
-  NOT_FOUND checks (cause not investigated; probably the text-layer problem in the next item).
-  The DC PDL (79 checks) and AmeriHealth Caritas DC formulary (82) are all SKIPPED: no layout reads them. Those
-  cells' "verified" rests on the 2026-11-24 Sonnet check only.
+- **2026-11-24 · DC common-drug audit — extraction repaired 2026-11-28.**
+  DC PDL now yields 1,963 rows and AmeriHealth 5,264; all four sources parse. Common-six rerun:
+  305 OK, 17 NOT_FOUND, four FLAG_MISMATCH, 19 AMBIGUOUS, zero skipped. Kaiser brand-only
+  absence claims still fall back to generic rows (Konvomep, Khindivi, Lasix ONYU, Soaanz).
+  Review product identity before accepting flags; its mixed numeric-tier/MB rows also need
+  a geometry reader. New DC potassium/clopidogrel: 13 OK, one explicit Medicaid potassium
+  NOT_FOUND, zero skips/mismatches/ambiguities. No blanket acceptance added.
 
 - **CareFirst (MD/DC) extraction — FIXED 2026-11-28.** The PDF
   (`sources/state-dc-4bf6ff8e7920b90a.pdf`) collapses pypdf visitor coordinates and can divide by

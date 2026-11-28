@@ -220,3 +220,12 @@ Advantage pp.49/61–62 print the exact oral products. No new label or pricing s
 The Medicaid document footer says effective October 1, 2026; September 16 is the reissue date.
 Corrected that distinction in the six existing references to this edition. Original accessed
 dates remain unchanged. See the expansion notes for reader counts and unresolved audit flags.
+
+### District of Columbia potassium/clopidogrel continuation
+
+Reused the existing four archived payer editions and pinned DailyMed labels. CareFirst's exact
+oral products and AmeriHealth oral potassium are verified. DC Medicaid clopidogrel and both
+Kaiser products omit exact form/strength; AmeriHealth clopidogrel also omits strength. These
+remain partial. DC Medicaid potassium lies outside the PDL and coverage remains unconfirmed.
+AmeriHealth F is formulary status, not a numeric cost tier; potassium packets retain QL 150 EA
+per 30 days. CareFirst clopidogrel 300 mg loading tablets and injectable potassium were excluded.

@@ -119,3 +119,10 @@ DC reader verification: 1,963 PDL rows / 61 table pages and 5,264 AmeriHealth ro
 table pages. Both focused source gates pass with floors 1,700 / 4,500. Full suite: 5,616 app
 tests and 44 script fixtures pass. The PDL fixture includes a separate right-column bullet
 glyph; centered-header inference would misclassify it, so only physical dividers are trusted.
+
+DC integration: `dc-potassium` and `dc-antiplatelets` add eight payer cells (three verified,
+five partial). New-cell audit: 13 OK, one unresolved Medicaid potassium NOT_FOUND, zero skips,
+mismatches or ambiguities. All four source gates and price-gap validation pass. Full suite:
+5,636 app tests and 44 script fixtures; production build and live 375×812 / 1280×800 checks
+pass. Kaiser row floor is 1,200 (1,554 current rows); mixed-tier legacy parsing remains queued.
+Both ingredient gaps now remain in 15 covered jurisdictions. No new prices or audit acceptances.
