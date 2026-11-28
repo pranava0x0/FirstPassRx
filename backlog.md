@@ -65,6 +65,14 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   (state, payer, URL, fetch tier, layout, min rows, sha256); fails on a missing archive, zero rows or
   a reissue. The KY Medicaid PDL was reissued after 2026-11-03 and nothing flagged it.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+- **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
+  issues.md). When pypdf parses no rows or its font/layout reader fails, use the already
+  installed PyMuPDF reader for the explicit CareFirst Drug Name / Drug Tier / Requirements
+  table. Read row boundaries from horizontal rules and columns from the headers; preserve
+  wrapped names and notes, never use index page numbers as tiers. Verify with coordinate
+  fixtures and a live CLI extraction: 3,968 rows on 175 table pages. DC common-six CareFirst:
+  87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS, no mismatches or skips. Review the remaining 7 checks;
+  keep the other DC payers' unaudited sources visible. [Reproduction](docs/data-audit.md).
 
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
 

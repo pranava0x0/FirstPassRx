@@ -281,8 +281,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   The DC PDL (79 checks) and AmeriHealth Caritas DC formulary (82) are all SKIPPED: no layout reads them. Those
   cells' "verified" rests on the 2026-11-24 Sonnet check only.
 
-- **CareFirst (MD/DC) PDF gives no pypdf layout text** (`sources/state-dc-4bf6ff8e7920b90a.pdf`, 231 of 237
-  pages under 200 characters); PyMuPDF reads it. Its checks are SKIPPED until the extractor gets a fallback.
+- **CareFirst (MD/DC) extraction — FIXED 2026-11-28.** The PDF
+  (`sources/state-dc-4bf6ff8e7920b90a.pdf`) collapses pypdf visitor coordinates and can divide by
+  zero in layout mode. The independent PyMuPDF table reader now yields 3,968 rows on 175 table
+  pages; 55 index pages are excluded. DC common-six: CareFirst 87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS,
+  zero skips/mismatches. Seven checks remain unreviewed. No coverage records were changed or flags
+  accepted. Fixtures and reproduction notes: `docs/data-audit.md`.
 - **KY Medicaid PDL reissued after our archive.** A live fetch on 2026-11-22 returns a different
   sha256 from the 2026-11-03 copy every KY guide cites. Re-archive and re-audit KY.
 - **Humana PDP manifest entry** is labelled v17 10/01 with a drift flag, while guides cite v18
