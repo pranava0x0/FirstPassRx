@@ -2,9 +2,9 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
 
 // Vendor URLs must use canonical medication names, not the clinical labels shown in the UI.
 
-/** Ceiling on covered-drug names with no explicit cash-link rule (see issues.md) -- a ceiling,
- * not a target: it must never grow silently. Shared by cash.test.ts and validate-prices.mjs so
- * the two never drift out of sync with each other. Raised 72 → 148 on 2026-07-02 when the VA
+/** Historical cash-gap count log. Since 2026-11-28, scripts/data/cash-gaps.json tracks exact
+ * names; tests and validate-prices reject new identities even when the total stays flat.
+ * Raised 72 → 148 on 2026-07-02 when the VA
  * diabetes guide shipped (8 payers × 4 classes) with no cash-link rules yet -- adding rules for
  * the diabetes drugs (metformin, GLP-1s, SGLT2s, insulins) is a logged backlog item. Raised
  * 148 → 161 on 2026-07-05 when the ny-nsaids and il-nsaids guides shipped (1 payer × 1 class
@@ -398,7 +398,6 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  * 6620 → 6593 (2026-11-22): Dovato's GoodRx price (and catalog growth since the last tightening).
  * 6593 → 6718 (2026-11-23): Alabama's six common-drug guides merged with main's Aetna Virginia data.
  */
-export const KNOWN_UNPRICED_GAP = 6962
 
 /** A snapshot cash price. Not live — see pricesCapturedAt. Deep-link (goodRxUrl/costPlusUrl) stays
  * the primary, current source; this is "as of" context only (CLAUDE.md: capture dates, don't bake

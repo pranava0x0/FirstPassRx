@@ -12,6 +12,10 @@ Reducing the test count is not the goal; reducing duplicated expectations and da
   one or a same-sized array. No expected-ID list needs editing when a guide is added.
 - Missing named fixture guides throw immediately; they no longer fall back to the first guide
   and accidentally test unrelated data.
+- Replaced the aggregate cash-gap ceiling with `scripts/data/cash-gaps.json`, an exact ledger
+  shared by the CLI and test. New names fail even when another gap closes. Resolved names must
+  be pruned. Examples, future classes and no-covered-agent placeholder picks are excluded;
+  available alternatives remain included. The ledger does not establish a product or price.
 - A repeated full-suite timing failure exposed a real late-load URL write after App unmounted;
   a deferred-promise regression now covers cancellation. The medication-map UI fixture loads
   only Virginia while its library suite retains all-state coverage. No timeouts were increased.
@@ -42,9 +46,10 @@ This is conservative assistance; `npm test` is still the final gate.
 
 ## Follow-ups
 
-- The aggregate cash-rule gap count (`KNOWN_UNPRICED_GAP`) needs replacement by an exact identity
-  ledger. A count can stay flat when one old gap is fixed and a new one appears. Do not simply
-  delete the gate or increase it to make an expansion green.
+- Review new cash gaps with `npm run validate-prices`; the output names additions and resolved
+  entries. Add actual cash rules where possible. To explicitly accept remaining known gaps or
+  prune resolved entries, run `npm run validate-prices -- --update-gaps`, inspect the ledger
+  diff, and run the default check again. Tests never update this baseline automatically.
 - MA/MD/Virginia roster and historical clinical assertions should migrate to small synthetic
   fixtures when they test behavior. Keep source-specific findings in live-data checks until an
   independently meaningful replacement covers the same risk. Do not auto-update clinical facts.

@@ -6,7 +6,7 @@
 // two ways:
 //
 //   default (static, offline, CI-safe): every covered drug across active (non-comingSoon) classes
-//     either resolves to an explicit rule or is accounted for in the known coverage-gap ceiling
+//     either resolves to an explicit rule or is accounted for in the exact known-gap ledger
 //     (see src/lib/cash.test.ts); every rule with a price has a pricesCapturedAt date. Exits
 //     non-zero on a real regression (a priced rule losing its date, or a malformed price).
 //
@@ -16,18 +16,22 @@
 //     Add --strict to make DEAD fail the run.
 //
 // Usage:  node scripts/validate-prices.mjs [--live] [--strict] [--timeout=15000]
+// Explicit baseline update: --update-gaps (offline); review names before committing.
 
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { coveredCashNames, cashGapChanges } from '../src/lib/cashCoverage.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DATA = join(HERE, '..', 'src', 'data', 'formulary.json')
 const CASH_LIB = join(HERE, '..', 'src', 'lib', 'cash.ts')
+const GAPS = join(HERE, 'data', 'cash-gaps.json')
 
 const args = process.argv.slice(2)
 const LIVE = args.includes('--live')
 const STRICT = args.includes('--strict')
+if (args.includes('--update-gaps') && LIVE) throw new Error('Update the gap ledger offline, separately from live checks')
 const TIMEOUT = Number((args.find((a) => a.startsWith('--timeout=')) || '').split('=')[1]) || 15000
 const UA = 'FirstPassRx-price-validator/1.0 (+https://github.com/pranava0x0/FirstPassRx)'
 
@@ -56,7 +60,7 @@ try {
   )
   process.exit(1)
 }
-const { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt, hasCashLinkRule, KNOWN_UNPRICED_GAP } =
+const { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt, hasCashLinkRule } =
   cashLib
 
 const formulary = JSON.parse(readFileSync(DATA, 'utf8'))
@@ -65,25 +69,20 @@ const problems = []
 // ---- static: every covered drug traces to a rule (or the known gap), every price is dated ----
 console.log(c.bold('\n── Static price coverage ──'))
 
-const covered = new Set()
-for (const guide of formulary.guides) {
-  const comingSoon = new Set(guide.classes.filter((cl) => cl.comingSoon).map((cl) => cl.id))
-  for (const r of guide.records) {
-    if (comingSoon.has(r.classId)) continue
-    covered.add(r.preferredAgent.inn)
-    if (r.preferredAgent.brand) covered.add(r.preferredAgent.brand)
-    for (const alt of r.alternatives || []) covered.add(alt.drug)
-  }
-}
+const covered = new Set(coveredCashNames(formulary.guides))
 
 const unmatched = [...covered].filter((name) => !hasCashLinkRule(name))
 console.log(`  ${covered.size} covered drug names · ${covered.size - unmatched.length} have an explicit cash-link rule`)
-if (unmatched.length > KNOWN_UNPRICED_GAP) {
-  problems.push(
-    `coverage regressed: ${unmatched.length} unpriced drugs, ceiling is ${KNOWN_UNPRICED_GAP} (see issues.md)`,
-  )
+if (args.includes('--update-gaps')) {
+  writeFileSync(GAPS, JSON.stringify(unmatched, null, 2) + '\n')
+  console.log(`  Updated ${unmatched.length} exact gap names; review the ledger diff before committing.`)
 } else {
-  console.log(c.dim(`  ${unmatched.length}/${KNOWN_UNPRICED_GAP} known-gap drugs unpriced (tracked in issues.md)`))
+  const known = JSON.parse(readFileSync(GAPS, 'utf8'))
+  if (!Array.isArray(known) || known.some((name) => typeof name !== 'string') || JSON.stringify(known) !== JSON.stringify([...new Set(known)].sort())) throw new Error('Malformed cash-gap ledger')
+  const changes = cashGapChanges(unmatched, known)
+  for (const name of changes.added) problems.push(`New cash-rule gap: ${name}`)
+  for (const name of changes.resolved) problems.push(`Remove resolved cash-rule gap from ledger: ${name}`)
+  console.log(c.dim(`  ${unmatched.length} exact known-gap names; ${changes.added.length} new, ${changes.resolved.length} resolved`))
 }
 
 const matched = [...covered].filter((name) => hasCashLinkRule(name))

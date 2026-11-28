@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, KNOWN_UNPRICED_GAP } from './cash'
+import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm } from './cash'
+import { coveredCashNames, cashGapChanges } from './cashCoverage.mjs'
+import knownCashGaps from '../../scripts/data/cash-gaps.json'
 import costPlusSnapshot from '../data/costplus-prices.json'
 import rawData from '../data/formulary.json'
 import type { Formulary } from '../types/formulary'
@@ -151,30 +153,14 @@ describe('cash price links', () => {
 /** Every drug name a live cell can render: the preferred agent + its covered alternatives,
  * across active (non-comingSoon) classes only -- what a user can actually see today. */
 function coveredDrugNames(): string[] {
-  const names = new Set<string>()
-  for (const guide of guides) {
-    const activeClassIds = new Set(guide.classes.filter((c) => !c.comingSoon).map((c) => c.id))
-    for (const record of guide.records) {
-      if (!activeClassIds.has(record.classId)) continue
-      names.add(record.preferredAgent.inn)
-      if (record.preferredAgent.brand) names.add(record.preferredAgent.brand)
-      for (const alt of record.alternatives ?? []) names.add(alt.drug)
-    }
-  }
-  return [...names]
+  return coveredCashNames(guides)
 }
 
 describe('cash price coverage across the live formulary', () => {
-  // Baseline as of 2026-07-01 (see issues.md): 72 covered-drug name variants have no explicit
-  // cash-link rule yet and fall to the generic slug guesser -- all from the MD menopause gap
-  // (Premarin/Prempro/Duavee/Bijuva family, vaginal rings, non-inhaler respiratory drugs). The
-  // NY ACE inhibitor guide's 4 names (lisinopril, benazepril, enalapril, ramipril) now have
-  // explicit rules. KNOWN_UNPRICED_GAP is exported from cash.ts (shared with
-  // validate-prices.mjs) so the two never drift out of sync.
-
-  it('does not silently grow the set of covered drugs without an explicit cash-link rule', () => {
+  it('reports the exact new or resolved cash-rule gaps, even when the total is unchanged', () => {
     const unmatched = coveredDrugNames().filter((name) => !hasCashLinkRule(name))
-    expect(unmatched.length).toBeLessThanOrEqual(KNOWN_UNPRICED_GAP)
+    expect(cashGapChanges(unmatched, knownCashGaps)).toEqual({ added: [], resolved: [] })
+    expect(knownCashGaps).toEqual([...new Set(knownCashGaps)].sort())
   })
 
   it('every explicit cash-link rule carries a captured-at date', () => {

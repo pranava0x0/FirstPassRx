@@ -4,6 +4,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · validation · cash-gap count could hide a regression.** A newly unpriced drug
+  passed if another gap closed or the ceiling had slack. Root cause: **test/validator bug**.
+  Exact names now form a reviewed offline ledger; new and resolved identities are both reported.
+  One shared enumerator excludes illustrative/future cells and no-covered-agent placeholder
+  picks, retaining actual alternatives. A fixture closes one gap and opens another at the same
+  count. Historical count notes remain in `cash.ts`; no numeric ceiling gates the suite.
 - **2026-11-28 · data · wrong-route/indication alternatives.** PR #38 identified AL topical
   erythromycin 2% as oral, DC Medpura hydrocortisone cream as an oral steroid, and MA tadalafil
   10/20 mg ED strengths as BPH alternatives. Root cause: **data errors**, conflating payer

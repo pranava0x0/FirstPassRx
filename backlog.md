@@ -47,8 +47,13 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   **DONE 2026-11-28:** removed the handwritten guide-order inventory; added Git-revision loss
   checks, generated-index parity, explicit missing-fixture failures and a conservative
   `test:changed` runner with tested associations. Fixed daily SEO drift. Full audit and retained
-  regression rationale: [test-maintenance.md](docs/test-maintenance.md). Follow-up: replace the
-  cash-gap count with an identity ledger; migrate behavior-only live-data fixtures selectively.
+  regression rationale: [test-maintenance.md](docs/test-maintenance.md). **Cash-gap ledger DONE:**
+  replaced the count ceiling with exact-name additions/resolutions, shared by tests and the
+  offline price validator. Future work: migrate behavior-only live-data fixtures selectively.
+- **Remove non-product alternatives** (medium; 2026-11-28). The new cash-gap ledger exposes
+  `il-acid-reflux/il-medicaid/pcab` with an alternative named `(none on PDL)`. Represent no
+  alternatives as an empty collection and keep the source's absence note in coverage detail.
+  Audit similar placeholders before adding a semantic guard; do not hide them only in pricing.
 
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
