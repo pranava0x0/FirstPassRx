@@ -90,7 +90,9 @@ const biktarvyPick = (r: Rec) => {
 function tnWith(patch: (r: Rec) => void) {
   const guide = structuredClone(tnHiv) as Guide
   guide.id = 'tn-hiv-test'
-  patch(guide.records.find((r) => r.payerId === 'uhc-tn' && r.classId === 'hiv-art')!)
+  const record = guide.records.find((r) => r.payerId === 'uhc-tn' && r.classId === 'hiv-art')!
+  record.verification = 'verified' // explicit behavior fixture; live capture status can change
+  patch(record)
   return buildGuideView(guide)
 }
 const PICK = 'Dovato (Dolutegravir-lamivudine) · 50 mg/300 mg tablet'
@@ -109,6 +111,30 @@ describe('status of one plan', () => {
   it('a pick the document does not confirm is unknown, not preferred', () => {
     const g = tnWith((r) => { r.preferredRestriction = 'Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.' })
     expect(uhc(g).status).toBe('unknown')
+  })
+  it('partial picks with empty restrictions stay unknown and never earn an all-preferred star', () => {
+    const g = tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = undefined })
+    const plan = uhc(g)
+    expect(plan.status).toBe('unknown')
+    expect(plan.cells[0]!.sources.length).toBeGreaterThan(0)
+    const state = buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [g]).states[0]!
+    expect(state.counts.unknown).toBeGreaterThan(0)
+    expect(state.allPreferred).toBe(false)
+  })
+  it('explicit non-PDL or unconfirmed tiers do not become preferred even if metadata says verified', () => {
+    for (const tier of ['Not a PDL class', 'Coverage unconfirmed — outside this PDL reference tool']) {
+      const g = tnWith((r) => { r.verification = 'verified'; r.tier = tier; r.preferredRestriction = undefined })
+      expect(uhc(g).status).toBe('unknown')
+    }
+  })
+  it('partial pick verification does not erase a separate explicit alternative or barrier', () => {
+    const g = tnWith((r) => {
+      biktarvyPick(r)
+      r.verification = 'partial'
+      r.alternatives = [{ drug: DOVATO, note: 'Tier 2, listed alternative', sourceIds: r.coverageSourceIds }]
+    })
+    expect(uhc(g, DOVATO).status).toBe('alternative')
+    expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
   })
   it('an illustrative record is unknown', () => {
     expect(uhc(tnWith((r) => { r.verification = 'example' })).status).toBe('unknown')
