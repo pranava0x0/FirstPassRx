@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · data · PR follow-up found bumetanide route and doxycycline indication errors.**
+  Removed unsupported bumetanide oral solution from BCBS MA and Kaiser CA alternatives,
+  retaining tablets. Removed periodontal-dose doxycycline 20 mg from 32 infection-guide
+  alternatives across 17 jurisdictions, retaining separately listed antimicrobial strengths.
+  A valid TX alternative names furosemide oral solution and was retained. Exact-name fix log,
+  official label evidence and all-guide semantic guards are in the review-corrections notes.
+
 - **2026-11-28 · audit · aliases lost route qualifiers and full-word PA was ignored.**
   Bare aliases now inherit their row's dosage form; injection brands cannot become oral-tablet
   matches. Oral powder/packet forms remain distinct, including the potassium-specific PACK
