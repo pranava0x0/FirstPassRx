@@ -174,5 +174,37 @@ class AlabamaRows(unittest.TestCase):
         self.assertIn('Availability depends', rows[0]['section'])
 
 
+class DistrictRows(unittest.TestCase):
+    def test_pdl_bullets_wrap_within_their_column_and_table_border(self) -> None:
+        lines = [(54, 42, 500, 54, 'Platelet inhibitors'), (155, 72, 205, 87, 'Preferred'),
+                 (357, 72, 507, 87, 'Requires Prior Authorization'),
+                 (55, 92, 190, 105, '• clopidogrel'), (307, 92, 315, 105, '•'),
+                 (325, 92, 400, 105, 'Plavix'),
+                 (307, 106, 500, 118, '(brand)'), (55, 125, 200, 137, '• aspirin-dipyridamole'),
+                 (54, 165, 500, 178, 'Next class heading'), (55, 760, 200, 775, 'Page 22')]
+        rows = P.parse_dc_pdl_lines(lines, [89, 150], [(306, 70, 150)])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'aspirin-dipyridamole', 'Plavix (brand)'])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[2]['flags'], ['PA'])
+        self.assertEqual(rows[0]['section'], 'Platelet inhibitors')
+        self.assertEqual(P.parse_dc_pdl_lines(lines[3:], [89, 150], [(306, 70, 150)]), [])
+
+    def test_amerihealth_status_and_wrapped_notes_are_separate_from_names(self) -> None:
+        words = [word(34, 108, 'Drug'), word(328, 108, 'Tier'), word(408, 108, 'Notes'),
+                 word(34, 130, 'potassium chloride oral packet'), word(34, 142, '20 meq'),
+                 word(338, 136, 'F'), word(408, 130, 'QL (150 EA per'), word(408, 142, '30 days)'),
+                 word(34, 166, 'example brand'), word(338, 166, 'NF'),
+                 word(34, 190, 'state carve-out drug'), word(338, 190, 'CO')]
+        rows = P.parse_amerihealth_words(words, [125, 158, 182, 210], [278, 405])
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride oral packet 20 meq')
+        self.assertEqual(rows[0]['notes'], 'QL (150 EA per 30 days)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertEqual(rows[2]['tier'], 'CO')
+        self.assertEqual(rows[2]['flags'], [])
+        self.assertEqual(P.parse_amerihealth_words(words[3:], [125, 158, 182, 210], [278, 405]), [])
+
+
 if __name__ == '__main__':
     unittest.main()

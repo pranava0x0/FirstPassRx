@@ -4,6 +4,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**
+  Added source-scoped physical-table readers. The PDL yields 1,963 rows on 61 table pages;
+  AmeriHealth 5,264 rows on 210 pages. Explicit headers reject indices/prose; physical dividers
+  keep separately positioned right-column bullets in PA, instead of guessing from centered
+  heading text. Fixtures preserve wrapped names, table borders, letter status codes and limits.
+
 - **2026-11-28 · comparison · partial or non-PDL picks counted as preferred with no PA.**
   Root cause: empty restrictions defaulted to preferred and ignored record verification/tier
   uncertainty. Preferred picks must now be verified and free of explicit uncertainty wording;

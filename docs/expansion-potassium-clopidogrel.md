@@ -95,3 +95,27 @@ Source+Rx now yields 4,298 rows on 128 pages (floor 3,500). Alabama new-cell aud
 one unresolved Medicaid potassium NOT_FOUND, zero skips or mismatches. Re-auditing the
 existing common-six guides now yields 263 OK, four prior exact-fingerprint acceptances,
 12 NOT_FOUND, seven AMBIGUOUS, zero mismatches and zero skips. No new acceptance was added.
+
+## District of Columbia continuation
+
+Use the existing four-payer roster: DC Medicaid, AmeriHealth Caritas DC, CareFirst Exchange
+Formulary 2 and Kaiser Mid-Atlantic Marketplace. Reuse the reviewed oral-only taxonomy and
+archived product editions; original source access/effective dates remain distinct from review.
+DC Medicaid lists clopidogrel as Preferred and Plavix as PA on p.22 but prints no form/strength;
+potassium is outside its PDL. AmeriHealth clopidogrel omits strength; Kaiser clopidogrel and
+potassium rows omit exact form/strength. These gaps remain partial. A representative dose from
+the pinned label does not establish exact-product coverage.
+
+Reader specification: the DC PDL uses paired Preferred / Requires Prior Authorization columns
+with bullets and wrapped names inside each table. Require explicit paired headers and physical
+bottom borders; bullets start drugs and unbulleted continuations extend them. Stop at the
+border, never absorbing subsequent class headings or footer prose. AmeriHealth uses explicit
+Drug / Tier / Notes headers and thin-rectangle row borders. Physical column edges keep centered
+F/NF/CO codes out of names; NF retains the legend's PA requirement. Reject headerless/index
+content. Small fixtures cover continuation, column status, section boundaries and F/NF/CO notes.
+Run the live CLI, inspect suspicious rows, then set reviewed row floors. Do not waive skips.
+
+DC reader verification: 1,963 PDL rows / 61 table pages and 5,264 AmeriHealth rows / 210
+table pages. Both focused source gates pass with floors 1,700 / 4,500. Full suite: 5,616 app
+tests and 44 script fixtures pass. The PDL fixture includes a separate right-column bullet
+glyph; centered-header inference would misclassify it, so only physical dividers are trusted.
