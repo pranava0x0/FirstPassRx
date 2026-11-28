@@ -59,5 +59,54 @@ class CareFirstRows(unittest.TestCase):
                 self.assertEqual(stats['layouts'], {'carefirst-mupdf': 1})
 
 
+class MassHealthAlphabeticRows(unittest.TestCase):
+    def test_wrapped_limits_brand_markers_and_footer_separation(self) -> None:
+        blocks = [(36, 40, 290, 65, 'potassium chloride 40 mEq powder packet - PA;\nA90; See Table 83, Page 938'),
+                  (312, 40, 560, 65, 'Klor-Con (potassium chloride extended-release\ntablet); #, A90'),
+                  (36, 80, 290, 95, 'clopidogrel; A90; See Table 58, Page 697'),
+                  (46, 97, 290, 108, 'continued note from a separate PDF block'),
+                  (36, 774, 290, 785, '68\nNovember 16, 2026'),
+                  (36, 30, 60, 38, 'K')]
+        rows = P.parse_mhdl_alphabetic_blocks(blocks, 792)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride 40 mEq powder packet')
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertEqual(rows[1]['drug'], 'clopidogrel')
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertIn('continued note', rows[1]['notes'])
+        self.assertIn('particular form lacks', rows[2]['notes'])
+        self.assertEqual(rows[2]['flags'], ['PA'])
+
+    def test_cross_page_indented_line_extends_previous_row_without_becoming_a_drug(self) -> None:
+        prior = {'raw': 'drug - PA;', 'page': 20}
+        rows = P.parse_mhdl_alphabetic_blocks([(46, 40, 290, 65, '> 4 units/28 days; A90'),
+                                               (36, 80, 290, 95, 'next drug')], 792, prior)
+        self.assertEqual([r['drug'] for r in rows], ['next drug'])
+        self.assertIn('> 4 units/28 days', prior['notes'])
+        self.assertEqual(prior['page'], 20)
+
+    def test_conditional_pa_keeps_its_threshold(self) -> None:
+        rows = P.parse_mhdl_alphabetic_blocks([(36, 40, 290, 70, 'drug oral solution - PA > 4 units/28 days; A90')], 792)
+        self.assertEqual(rows[0]['drug'], 'drug oral solution')
+        self.assertIn('PA > 4 units/28 days', rows[0]['notes'])
+
+    def test_stops_before_clinical_criteria(self) -> None:
+        page = SimpleNamespace(rect=SimpleNamespace(height=792), get_text=lambda mode=None:
+            {'blocks': [{'lines': [{'bbox': (36, 40, 290, 60), 'spans': [{'text': 'clopidogrel; A90'}]}]}]}
+            if mode else 'Alphabetic List \nA')
+        contents = SimpleNamespace(get_text=lambda: 'Therapeutic Class and Clinical Criteria Tables\nAlphabetic List .... 20')
+        policy = SimpleNamespace(get_text=lambda: 'Therapeutic Class and Clinical Criteria Tables')
+        class Document(list):
+            def __enter__(self) -> object:
+                return self
+            def __exit__(self, *args: object) -> None:
+                return None
+        with patch.dict('sys.modules', {'fitz': SimpleNamespace(open=lambda _: Document([contents, page, policy]))}):
+            rows, stats = P.extract_mhdl_pdf(Path('fixture.pdf'))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['page'], 2)
+        self.assertEqual(stats['table_pages'], 1)
+
+
 if __name__ == '__main__':
     unittest.main()

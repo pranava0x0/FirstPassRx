@@ -536,7 +536,73 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
     return parse_carefirst_words(page.get_text("words"), boundaries)
 
 
-def extract_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def parse_mhdl_alphabetic_blocks(blocks: list[tuple], height: float,
+                                previous: Optional[dict[str, Any]] = None) -> list[dict[str, Any]]:
+    rows = [previous] if previous is not None else []
+    for block in sorted(blocks, key=lambda b: (b[0] >= 300, b[1])):
+        if block[1] < 25 or block[3] > height - 30:
+            continue
+        raw = norm_space(block[4])
+        if not raw or re.fullmatch(r"[A-Z]", raw) or raw == "Alphabetic List":
+            continue
+        # Continuations hang 10 pt in from the 36/311 pt column starts, even when the
+        # PDF writer emits each line as a separate block. They can cross columns/pages.
+        margin = 311 if block[0] >= 300 else 36
+        if block[0] > margin + 5:
+            if not rows:
+                raise ValueError("Orphaned MassHealth alphabetic continuation")
+            rows[-1]["raw"] += " " + raw
+        else:
+            rows.append({"raw": raw})
+    for row in rows:
+        raw = row["raw"]
+        head, sep, tail = raw.partition(";")
+        parts = re.split(r"\s+-\s+(?=PA\b)", head, maxsplit=1)
+        drug = parts[0]
+        notes = norm_space("; ".join([*parts[1:], tail] if sep else parts[1:]))
+        flags = extract_flags(notes)
+        if "#" in notes:
+            flags = sorted(set([*flags, "PA"]))
+            notes += "; # denotes brand PA unless the particular form lacks an FDA A-rated generic equivalent"
+        row.update(drug=drug, tier=None, notes=notes, flags=flags, section="MassHealth Alphabetic List")
+    return rows[1:] if previous is not None else rows
+
+
+def extract_mhdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing optional reader; missing dependency fails explicitly
+    rows = []
+    with fitz.open(str(path)) as document:
+        stats = {"pages": len(document), "table_pages": 0, "skipped_pages": [],
+                 "layouts": {"mhdl-alphabetic": 0}, "scope": "Alphabetic List only; clinical criteria excluded"}
+        active = False
+        for pn, page in enumerate(document, start=1):
+            text = page.get_text()
+            lines = [norm_space(line) for line in text.splitlines()]
+            if active and "Therapeutic Class and Clinical Criteria Tables" in lines:
+                break
+            if "Alphabetic List" in lines:
+                active = True
+            if not active:
+                stats["skipped_pages"].append(pn)
+                continue
+            # A PDF block can combine an indented continuation and the next alphabet letter;
+            # each physical line keeps its own x-coordinate and prevents phantom drug rows.
+            lines = [(*line["bbox"], "".join(span["text"] for span in line["spans"]))
+                     for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
+            parsed = parse_mhdl_alphabetic_blocks(lines, page.rect.height, rows[-1] if rows else None)
+            for row in parsed:
+                row["page"] = pn
+            rows.extend(parsed)
+            stats["table_pages"] += 1
+        if not active or not rows:
+            raise ValueError("MassHealth PDF lacks a readable Alphabetic List")
+        stats["layouts"]["mhdl-alphabetic"] = stats["table_pages"]
+    return rows, stats
+
+
+def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
+        return extract_mhdl_pdf(path)
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))
@@ -794,7 +860,7 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
             return
     data = path.read_bytes()
     if data[:5] == b"%PDF-":
-        rows, stats = extract_pdf(path)
+        rows, stats = extract_pdf(path, source_url=url)
     elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
         rows, stats = extract_mhdl_html(path)
     else:
