@@ -59,3 +59,9 @@ This is conservative assistance; `npm test` is still the final gate.
 Before committing run `npm test`; before reviewing a whole branch also run
 `npm run check:inventory -- --base=origin/main`. In a shallow checkout fetch that base first.
 Intentional removal needs a reviewed data migration; this tool does not silently accept losses.
+
+November 28 continuation: source-reader fixtures use small physical-cell examples, not row
+counts tied to an edition. Pure audit fixtures cover mineral identity, reference-only brand
+aliases, route inheritance and negated/quantity-conditional PA text. `test:changed` associates
+the two pure audit helpers with script fixtures; the audit CLI and source extractor still
+fall back to the full suite. New guide additions require no handwritten test inventory edits.

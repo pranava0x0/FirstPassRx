@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · audit · aliases lost route qualifiers and full-word PA was ignored.**
+  Bare aliases now inherit their row's dosage form; injection brands cannot become oral-tablet
+  matches. Oral powder/packet forms remain distinct, including the potassium-specific PACK
+  abbreviation without reclassifying unrelated starter packs. Written-out affirmative PA
+  requirements retain quantity/age conditions; negated phrases add no restriction. Pure
+  semantic fixtures cover both paths. No clinical claim was changed to silence the audit.
+
 - **2026-11-28 · data · `(none on PDL)` rendered as an Illinois alternative.**
   Root cause: a source absence note was stored in the product list. Removed the only matching
   placeholder across all guides, retained the note in coverage detail and removed its resolved
@@ -325,7 +332,15 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   245 pass, 263 need work, including old signatures and missing layouts. Reproduce with
   `npm run sources:check`; details and URLs in `scripts/data/source-registry.json`.
 
-- **2026-11-25 · data · MA common-drug guides: 25 audit checks unreviewed.** `audit-cells` on the six new MA guides: 7 FLAG_MISMATCH (MassHealth 5, Tufts 1, Harvard Pilgrim 1), 7 NOT_FOUND, 11 AMBIGUOUS, 34 SKIPPED (MassHealth A-Z PDF has no extractor layout). Report: `data-gathering/audit-2026-11-25/ma/report.json` (main checkout). Root cause unknown until reviewed. Status: Open.
+- **2026-11-25 · data · MA common-drug audit findings remain open.** Original audit had
+  25 flags and 34 skipped checks. The November 28 rerun after reader/semantic repairs has
+  488 OK, 12 NOT_FOUND, two FLAG_MISMATCH, 18 AMBIGUOUS and zero SKIPPED. The two mismatches
+  are Tirosint-SOL (brand absent, generic fallback) and a grouped doxycycline strength claim
+  (global strength tokens select the wrong sub-product). These need policy/target-splitting
+  review; do not accept them globally. Source-supported quantity-conditional tadalafil PA
+  now parses correctly, and bare injection-brand aliases retain their route. New MA potassium/
+  clopidogrel audit separately remains 28 OK and two reviewed form ambiguities.
+
 - **2026-11-25 · data · Tufts and Harvard Pilgrim 2026 lists print no solid oral PPI or famotidine tablet.** Only packets/suspensions (PPIs PA) appear; no completeness or OTC-exclusion statement. Picks set to omeprazole 20 mg capsule / famotidine 20 mg tablet, partial. Confirm with the plans or the 2027 lists. Status: Open.
 
 ## Open (2026-11-22 review of PR #33)
