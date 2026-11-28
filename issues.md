@@ -4,6 +4,19 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · archiver · guide-local IDs silently dropped different URLs.** `archive-sources`
+  deduplicated reference IDs globally, even though references are scoped to guides. Two cited
+  MassHealth URL editions were omitted and targeting their IDs refreshed another edition instead.
+  `guideSourceTargets` now keeps both URLs under stable suffixed archive IDs. URL selectors also
+  preserve query-string equals signs. Regression tests cover both defects; older archive bytes
+  were restored and missing editions archived separately through the existing secret scanner.
+- **2026-11-28 · app · a late guide load overwrote another view's URL after unmount.** A slow TX
+  load could finish after the test/app view unmounted and push `?guide=tx-inhalers` into the next
+  view. Root cause: **code bug**, exposed by a timing failure. Unmount invalidates the request;
+  stale completions also cannot mark hydration complete. A deferred-promise regression protects
+  the URL. Medication-map UI fixtures now load one state's guide; the data-layer suite still
+  checks all states, reducing redundant full-dataset work without relaxing assertions/timeouts.
+
 - **2026-11-28 · cash prices · alternatives borrowed another strength's price.** `PrescribeOptions`
   passed only the name to cash helpers, bypassing the strength checks used by preferred picks.
   Root cause: **code bug**. It now passes the product label as strength/form input for both vendors'
@@ -259,6 +272,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   the index-only section now both key off the same guide list, and the map was regenerated.
 
 ## Open (2026-11-25)
+
+- **2026-11-28 · source registry baseline:** 508 cited URLs, 503 with intact archived bytes after
+  recovering 7 missing editions. Still absent: known BCBS MA SSRI URL (404), Molina IL IV
+  bisphosphonates C16790-A (404), Aetna Virginia pharmacy page (403), Highmark I-42-032-dft
+  (transport failure), MassHealth table 3 (fetch failure). Do not switch canonical sources on
+  the 404s without review; 403/transport outcomes are inconclusive. Full extraction gate:
+  245 pass, 263 need work, including old signatures and missing layouts. Reproduce with
+  `npm run sources:check`; details and URLs in `scripts/data/source-registry.json`.
 
 - **2026-11-25 · data · MA common-drug guides: 25 audit checks unreviewed.** `audit-cells` on the six new MA guides: 7 FLAG_MISMATCH (MassHealth 5, Tufts 1, Harvard Pilgrim 1), 7 NOT_FOUND, 11 AMBIGUOUS, 34 SKIPPED (MassHealth A-Z PDF has no extractor layout). Report: `data-gathering/audit-2026-11-25/ma/report.json` (main checkout). Root cause unknown until reviewed. Status: Open.
 - **2026-11-25 · data · Tufts and Harvard Pilgrim 2026 lists print no solid oral PPI or famotidine tablet.** Only packets/suspensions (PPIs PA) appear; no completeness or OTC-exclusion statement. Picks set to omeprazole 20 mg capsule / famotidine 20 mg tablet, partial. Confirm with the plans or the 2027 lists. Status: Open.

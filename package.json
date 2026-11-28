@@ -14,7 +14,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "pretest": "for f in scripts/*.mjs; do node --check \"$f\" || exit 1; done && node scripts/check-inventory.mjs && node scripts/split-formulary.mjs --check && node scripts/build-seo.mjs --check && node scripts/check-medication-catalog.mjs && npm run priorities:check && node scripts/state-top-drugs.mjs --top=50 --check && npm run test:scripts",
+    "pretest": "for f in scripts/*.mjs; do node --check \"$f\" || exit 1; done && node scripts/check-inventory.mjs && node scripts/split-formulary.mjs --check && node scripts/build-seo.mjs --check && node scripts/check-medication-catalog.mjs && npm run priorities:check && node scripts/state-top-drugs.mjs --top=50 --check && npm run sources:check-registry && npm run test:scripts",
     "test": "tsc -b --noEmit && vitest run",
     "test:watch": "vitest",
     "trace": "node scripts/trace-sources.mjs",
@@ -39,6 +39,9 @@
     "test:changed": "node scripts/test-changed.mjs",
     "check:inventory": "node scripts/check-inventory.mjs",
     "build:seo:check": "node scripts/build-seo.mjs --check",
+    "sources:build": "node scripts/source-registry.mjs --build",
+    "sources:check": "node scripts/source-registry.mjs",
+    "sources:check-registry": "node scripts/source-registry.mjs --check-registry",
     "build:sources-map": "node scripts/build-sources-map.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -t"
