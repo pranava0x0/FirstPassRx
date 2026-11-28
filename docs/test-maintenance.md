@@ -1,0 +1,53 @@
+# Test maintenance and file associations
+
+Reviewed 2026-11-28. The full app suite has 5,555 tests before these changes; most come from
+ten invariants exercised across 522 real guides. Those protect different records and should stay.
+Reducing the test count is not the goal; reducing duplicated expectations and daily churn is.
+
+## Changed
+
+- Removed the 522-ID handwritten order expectation. The canonical data owns the order; the test
+  now checks generated-index parity and unique IDs. `check:inventory` compares guide, payer,
+  class and record identities to a Git revision, so a deleted guide cannot hide behind an added
+  one or a same-sized array. No expected-ID list needs editing when a guide is added.
+- Missing named fixture guides throw immediately; they no longer fall back to the first guide
+  and accidentally test unrelated data.
+- SEO last-modified dates derive from source/review dates. Previously an unchanged checkout
+  failed `npm test` after midnight because the generator used the wall clock. A regression runs
+  its check under a simulated 2099 date.
+- `npm run test:changed -- --dry-run` shows file-to-test associations. Omit `--dry-run` to run.
+  Default: tracked changes versus HEAD plus untracked files. `--base=origin/main` includes the
+  branch changes. Explicit paths override discovery, e.g.
+  `npm run test:changed -- src/lib/cash.ts src/components/PrescribeOptions.tsx`.
+
+The fast runner selects affected consumers, not just the same-basename test. Canonical data,
+types, app wiring, dependencies/config and unclassified code fall back to the full suite.
+Script changes select script fixtures and applicable drift checks. Docs-only changes select no
+tests. New associations belong in `scripts/test-plan.mjs` with a fixture proving the selection.
+This is conservative assistance; `npm test` is still the final gate.
+
+## Keep
+
+| Test group | Why it remains valuable |
+|---|---|
+| Per-guide source, payer × class, BOGL and verification invariants | Catch clinical/data integrity errors across all actual cells |
+| Specific wrong-form, dose, salt and price regressions | Protect distinct documented incidents, even when today's values change |
+| Known-covered-and-barrier exceptions | Exact identities prevent replacing a fixed exception with a new unnoticed conflict |
+| Medication catalog and device/form checks | Prevent combining pens/tablets, vaginal/transdermal products or distinct inhalers |
+| UI interaction and narrow mobile CSS regressions | Catch lost worksheet state and documented overflow; CSS tests complement browser checks |
+| Security/redaction and provenance tests | Guard failures that are hard to see in normal UI use |
+
+## Follow-ups
+
+- The aggregate cash-rule gap count (`KNOWN_UNPRICED_GAP`) needs replacement by an exact identity
+  ledger. A count can stay flat when one old gap is fixed and a new one appears. Do not simply
+  delete the gate or increase it to make an expansion green.
+- MA/MD/Virginia roster and historical clinical assertions should migrate to small synthetic
+  fixtures when they test behavior. Keep source-specific findings in live-data checks until an
+  independently meaningful replacement covers the same risk. Do not auto-update clinical facts.
+- CSS source-regex assertions are implementation-sensitive. Retain them until a real browser
+  width/focus/motion gate covers the same incident; jsdom alone cannot verify layout.
+
+Before committing run `npm test`; before reviewing a whole branch also run
+`npm run check:inventory -- --base=origin/main`. In a shallow checkout fetch that base first.
+Intentional removal needs a reviewed data migration; this tool does not silently accept losses.

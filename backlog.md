@@ -39,7 +39,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   Effort medium, Cost none). Audit brittle inventory/order/count assertions; replace duplication
   with meaningful invariants and an accidental-loss gate. Associate file changes with relevant
   tests through a deterministic runner, while retaining the full suite before shipping.
-  [Acceptance criteria](docs/prescribing-priorities.md). In progress.
+  **DONE 2026-11-28:** removed the handwritten guide-order inventory; added Git-revision loss
+  checks, generated-index parity, explicit missing-fixture failures and a conservative
+  `test:changed` runner with tested associations. Fixed daily SEO drift. Full audit and retained
+  regression rationale: [test-maintenance.md](docs/test-maintenance.md). Follow-up: replace the
+  cash-gap count with an identity ledger; migrate behavior-only live-data fixtures selectively.
 
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;

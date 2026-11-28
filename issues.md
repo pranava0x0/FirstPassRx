@@ -4,6 +4,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · tests/SEO · unchanged data failed the next day.** `build-seo --check` used the
+  current date for the root sitemap and llms.txt. Root cause: **code bug**, not stale MA/DC guide
+  output. SEO now uses the latest source/review date; a simulated future-date regression guards
+  deterministic regeneration. Generated guide-index parity plus a Git inventory loss check
+  replace the 522-ID test array without weakening accidental-removal detection.
+
 - **2026-11-28 · priority rankings · false combination and ingredient matches.** The old state
   report concatenated all drug text, so separate ingredients could satisfy a combination and
   combination-only mentions could satisfy a single ingredient in the reverse word order. It also

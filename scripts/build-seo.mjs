@@ -33,11 +33,15 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `
 
 // ---- sitemap.xml ----
-const today = new Date().toISOString().slice(0, 10)
+// Freshness describes the data, not the day a developer happens to run npm test.
+const guideDate = (g) => [g.lastUpdated, g.capturedAt, ...g.records.map((r) => r.lastReviewed)]
+  .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '')).sort().at(-1)
+const dataDate = guides.map(guideDate).filter(Boolean).sort().at(-1)
+if (!dataDate || guides.some((g) => !guideDate(g))) throw new Error('Every guide needs a source/review date for SEO')
 const urlEntries = [
-  `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${dataDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
   ...guides.map((g) => {
-    const lastmod = g.lastUpdated || g.capturedAt || today
+    const lastmod = guideDate(g)
     return `  <url>\n    <loc>${SITE_URL}/?guide=${g.id}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
   }),
 ]
@@ -63,7 +67,7 @@ const llmsTxt = `# FirstPassRx
 ## The app
 
 [FirstPassRx](${SITE_URL}/): pick a state, a therapeutic area, an insurance plan, and a drug class.
-${guides.length} plan × drug-class guides are live across ${states.length} states and ${allTopics.length} therapeutic areas as of ${today}:
+${guides.length} plan × drug-class guides are live across ${states.length} states and ${allTopics.length} therapeutic areas as of ${dataDate}:
 
 ${stateLines}
 
