@@ -287,7 +287,8 @@ def aggregate_cms(text: str, products: list[dict]) -> dict:
             candidates.append({'rank': len(candidates)+1, 'brand': brand, 'claims': claims,
                                'cmsGenerics': sorted(generic_by_brand[brand]),
                                'products': sorted(examples.values(), key=lambda p: (p['formRoute'], p['strength']))})
-    return {'national': rows(national, 100), 'states': {s: rows(c, 50) for s, c in sorted(by_state.items())},
+    return {'genericNames': sorted(set(national) | {n for counts in by_state.values() for n in counts}),
+            'national': rows(national, 100), 'states': {s: rows(c, 50) for s, c in sorted(by_state.items())},
             'substitutionCandidates': candidates[:30], 'excludedSupplyRows': excluded,
             'eligibleSubstitutionBrands': len(candidates)}
 

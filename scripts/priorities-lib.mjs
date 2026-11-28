@@ -3,8 +3,11 @@ import { medicationEntries } from '../src/lib/medicationEntries.mjs'
 export const normalize = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const aliases = (s) => normalize(s).replace(/\bhctz\b/g, 'hydrochlorothiazide').replace(/\bapap\b/g, 'acetaminophen')
   .replace(/\bclav\b/g, 'clavulanate').replace(/\bumeclidin\b/g, 'umeclidinium').replace(/\bvilanter\b/g, 'vilanterol')
-const segments = (s) => String(s).split(/[;/]|-(?=[A-Z])/).map((s) => aliases(s).replace(/^potassium clavulanate/, 'clavulanate'))
+const segments = (s) => String(s).replace(/\s+with\s+/gi, '/').split(/[;/]|-(?=[A-Z])/).map((s) => aliases(s).replace(/^potassium clavulanate/, 'clavulanate'))
 const root = (s) => {
+  // CMS combination labels can have standalone counterions or numeric diluents after a slash.
+  // They must not become "additional ingredients" in unrelated dose/salt text.
+  if (!/^[a-z]/.test(s) || /^(?:hcl|hbr|hydrochloride|hydrobromide|potassium|sodium|calcium|magnesium|sulfate|maleate|fumarate|phosphate|citrate)$/.test(s)) return ''
   if (/^(insulin|potassium|sodium|calcium|magnesium|ferrous|conjugated)\b/.test(s)) return s.split(' ').slice(0, 2).join(' ')
   if (/^metoprolol (succinate|tartrate)\b/.test(s)) return s.split(' ').slice(0, 2).join(' ')
   return s.split(' ')[0]
@@ -16,11 +19,18 @@ const contains = (text, word) => ` ${text} `.includes(` ${word} `)
 // separate lisinopril and HCTZ cells from "covering" the fixed combination, in either word order.
 export function mentionMatcher(genericNames) {
   const vocabulary = [...new Set(genericNames.flatMap((n) => segments(n).map(root)).filter(Boolean))]
+  const byFirst = new Map()
+  for (const ingredient of vocabulary) {
+    const first = ingredient.split(' ')[0]
+    if (!byFirst.has(first)) byFirst.set(first, [])
+    byFirst.get(first).push(ingredient)
+  }
   const cache = new Map()
   const ingredients = (label) => {
     if (cache.has(label)) return cache.get(label)
     const text = aliases(label)
-    const found = vocabulary.filter((r) => contains(text, r))
+    const candidates = new Set(text.split(' ').flatMap((word) => byFirst.get(word) ?? []))
+    const found = [...candidates].filter((r) => contains(text, r))
     cache.set(label, found)
     return found
   }
@@ -46,7 +56,7 @@ export function stateMentions(guides) {
 
 export function buildPriorityReport(aggregate, formulary) {
   const states = stateMentions(formulary.guides)
-  const allNames = [...aggregate.meps.prescriptions.map((r) => r.drug), ...aggregate.cms.national.map((r) => r.drug),
+  const allNames = [...(aggregate.cms.genericNames ?? []), ...aggregate.meps.prescriptions.map((r) => r.drug), ...aggregate.cms.national.map((r) => r.drug),
     ...Object.values(aggregate.cms.states).flat().map((r) => r.drug)]
   const mentioned = mentionMatcher(allNames)
   const gaps = new Map()
@@ -82,7 +92,7 @@ export function renderPriorities(report, sources) {
     '| Rank | Multum generic | Estimated prescriptions | Sample events | Missing mentions in states with guides |', '|---|---|---:|---:|---|',
     ...report.national.map((r) => `| ${r.rank} | ${r.drug} | ${fmt(r.estimate)} | ${fmt(r.sampleEvents)} | ${r.missingInCoveredStates.join(', ') || 'None'} |`), '',
     '## Top 10 treated condition categories and observed linked prescriptions', '',
-    '[AHRQ MEPS HC-255](https://meps.ahrq.gov/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-255), weighted unique persons per three-character ICD-10 category with any associated treatment event in 2024. Categories overlap; this is not a ranking of all disease prevalence. [HC-254I links](https://meps.ahrq.gov/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-254I) identify actual prescription associations, deduplicated within category/event. These are observed uses, not indications or treatment recommendations.', '',
+    '[AHRQ MEPS HC-255](https://meps.ahrq.gov/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-255), weighted unique persons per three-character ICD-10 category with any associated treatment event in 2024. Categories overlap; this is not a ranking of all disease prevalence. [HC-254I links](https://meps.ahrq.gov/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-254I) identify actual prescription associations, deduplicated within category/event. These are observed uses, not indications or treatment recommendations. Names are preserved from the source; a miscellaneous therapeutic-class name does not identify a specific ingredient.', '',
     '| Rank | Source condition category | Estimated treated people | Sample people | Top 3 linked generic names (estimated prescription events) |', '|---|---|---:|---:|---|',
     ...report.conditions.map((r) => `| ${r.rank} | ${r.code}: ${r.label} | ${fmt(r.estimate)} | ${fmt(r.samplePeople)} | ${r.prescriptions.slice(0, 3).map((p) => `${p.drug} (${fmt(p.estimate)})`).join('; ')} |`), '',
     '## Top 10 brand-to-generic review candidates', '',

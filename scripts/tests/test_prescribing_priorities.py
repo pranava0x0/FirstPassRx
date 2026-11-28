@@ -76,6 +76,7 @@ class SourceParsing(unittest.TestCase):
                 'National,,Brand,"Drug, A",100\nState,25,Brand,"Drug, A",10\nState,25,Generic,"Drug, A",20\n')
         result = P.aggregate_cms(text, [])
         self.assertEqual(result['national'][0]['claims'], 100)
+        self.assertEqual(result['genericNames'], ['Drug, A'])
         self.assertEqual(result['states']['MA'][0], {'rank': 1, 'drug': 'Drug, A', 'claims': 30})
         with self.assertRaisesRegex(ValueError, 'invalid CMS claims'):
             P.aggregate_cms(text.replace(',100', ',oops'), [])

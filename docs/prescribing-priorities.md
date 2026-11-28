@@ -75,11 +75,22 @@ Conditions with zero weight, unclassified ICD codes and unknown medicine names a
 explicitly; extraction counts live in `scripts/data/priorities/aggregates.json`. National and
 state CMS rows never enter the same accumulator. Source-brand generic labels are excluded from
 the generic-review queue: a same-named NDA injection must not match generic oral claims.
+Some MEPS supplied generic names identify only a therapeutic class (notably the miscellaneous
+sedative entry linked to G47). Preserve that uncertainty; no specific ingredient is inferred.
 
 The broad MEPS name `METOPROLOL` can match either salt for ingredient-mention purposes; CMS
 `Metoprolol Succinate` requires that salt. No equivalence between release formulations is inferred.
 State matching is conservative for brand-only names and depends on the known ingredient vocabulary;
 confirm every flagged gap before gathering a new guide. A negative match is not proof of no coverage.
+
+The vocabulary must use every CMS generic name, not only the ranked shortlist: otherwise an
+unranked second ingredient could be missed and a combination mistaken for a single drug. On
+each replay, retain the complete supplied generic vocabulary and check each product label for
+additional known ingredients. Index roots by their first word and cache label signatures so this
+broader validation does not scan the entire vocabulary for every label. Fixture acceptance:
+a single-agent query must reject a combination with a component outside the top lists.
+Standalone counterions and numeric diluents are not ingredient roots; “with” separates the
+components of names such as acetaminophen with codeine.
 
 ## Findings used for the backlog (2026-11-28)
 

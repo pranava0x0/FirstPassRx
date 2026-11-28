@@ -24,6 +24,9 @@ for (const rows of [aggregate.meps.prescriptions, aggregate.meps.conditions, agg
   }
 }
 if (Object.keys(aggregate.cms.states).length < 51) throw new Error('Missing state rankings')
+if (!Array.isArray(aggregate.cms.genericNames) || aggregate.cms.genericNames.length < 100 ||
+    aggregate.cms.genericNames.some((n) => typeof n !== 'string' || !n) ||
+    JSON.stringify(aggregate.cms.genericNames) !== JSON.stringify([...new Set(aggregate.cms.genericNames)].sort())) throw new Error('Missing complete CMS ingredient vocabulary')
 const report = buildPriorityReport(aggregate, read('src/data/formulary.json'))
 for (const [path, text] of [
   ['docs/priority-lists.json', JSON.stringify(report, null, 2) + '\n'],
