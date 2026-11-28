@@ -1013,3 +1013,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   _Fixed 2026-10-21:_ all 99 Anthem NY/VA/CA records re-checked against the 10/1/2026 files; 7
   real changes applied (Mounjaro now listed with PA in NY and VA, sumatriptan auto-injector gained
   step therapy in NY/VA/CA, Breztri Tier 3 -> 2), plus one older VA mis-tier fixed.
+
+
+- **2026-11-28 · audit follow-up · PA statements about sibling drugs need subject scoping.**
+  The merged AL ReadyFlow note correctly says no PA and limited distribution only, then says
+  the plan's other subcutaneous furosemide products need PA. `claimsPaIn` reads that sibling
+  sentence as a restriction on ReadyFlow. Current AL common-six: 263 OK, four prior accepted,
+  12 NOT_FOUND, one false mismatch, five ambiguities, zero skips. Scope this text parser before
+  changing any clinical claim. Current MA common-six: 485 OK, ten NOT_FOUND, two mismatches,
+  19 ambiguities, zero skips. No new acceptance was added.
