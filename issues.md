@@ -4,6 +4,11 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · data · `(none on PDL)` rendered as an Illinois alternative.**
+  Root cause: a source absence note was stored in the product list. Removed the only matching
+  placeholder across all guides, retained the note in coverage detail and removed its resolved
+  cash-gap ledger entry. A semantic guard rejects absence placeholders as alternatives.
+
 - **2026-11-28 · source extraction · Source+Rx rerun lost all rows behind rotated headings.**
   A stale cache had hidden a zero-row result. A source-specific reader now uses the two
   explicit headers, six physical column edges and row-rule endpoints. It extracts 4,298

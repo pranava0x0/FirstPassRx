@@ -12,6 +12,11 @@ const getGuideView = (id: string) => {
 }
 
 describe('covered alternatives preserve route and indication', () => {
+  it('lists products rather than absence placeholders as alternatives', () => {
+    for (const g of guides) for (const r of g.records) for (const a of r.alternatives ?? []) {
+      expect(a.drug, `${g.id}/${r.payerId}/${r.classId}`).not.toMatch(/^\s*\(?(?:none\b|n\/?a\b|not (?:listed|covered)\b|no (?:covered|preferred|alternatives?)\b|unknown\b|tbd\b)/i)
+    }
+  })
   it('keeps potassium replacement and clopidogrel maintenance products in their defined scope', () => {
     for (const g of guides) for (const r of g.records) {
       const names = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
