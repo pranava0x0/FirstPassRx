@@ -193,3 +193,10 @@ own six physical columns, including any printed limit text. 4,298 rows on 128 pa
 3,500. No index page has the required rotated column headers. Brand matching uses explicit
 BRAND - ingredient rows; a generic row's parenthetical reference brand cannot supply an exact
 brand alias. This avoids a false Dexilant step mismatch while preserving its real ST rows.
+
+MA follow-up specification: when an alias removes parenthetical text, inherit the original
+row's dosage-form qualifiers if the alias has none. Thus Avelox (injection) cannot match an
+oral-tablet claim merely through the bare brand name. Treat powder/packets as a distinct
+form. Recognize affirmative written-out "Prior Authorization required for…" notes and keep
+the quantity/age condition, while rejecting negated phrases. Test these semantics separately
+from the live formulary inventory. Do not accept unmatched products to improve audit totals.

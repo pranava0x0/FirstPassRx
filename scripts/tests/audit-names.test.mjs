@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { auditDrugText, auditRowNames } from '../audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible } from '../audit-names.mjs'
 
 test('electrolytes survive salt removal without changing losartan potassium into potassium replacement', () => {
   assert.equal(auditDrugText('potassium chloride oral er tablet'), 'potassiumchloride oral er tablet')
@@ -9,6 +9,8 @@ test('electrolytes survive salt removal without changing losartan potassium into
   assert.equal(auditDrugText('losartan potassium'), 'losartan potassium')
   assert.equal(auditDrugText('k-tab tablet'), 'ktab tablet')
   assert.equal(auditDrugText('potassium chloride cpcr'), 'potassiumchloride capsule er')
+  assert.equal(auditDrugText('potassium chloride pack 20meq'), 'potassiumchloride packet 20meq')
+  assert.equal(auditDrugText('tablet starter pack'), 'tablet starter pack')
 })
 
 test('a brand PA row cannot supply an exact generic alias; ordinary aliases still work', () => {
@@ -25,4 +27,15 @@ test('explicit product rows outrank reference-only parenthetical brands in Sourc
   assert.ok(generic.includes('dexlansoprazole cap 30 mg  '))
   const brand = auditRowNames({ drug: 'DEXILANT - dexlansoprazole cap 30 mg', layout: 'sourcerx-mupdf' })
   assert.ok(brand.includes('DEXILANT'))
+})
+
+test('a bare brand alias retains its source injection form and cannot match oral tablets', () => {
+  const source = { forms: new Set(['inject']) }
+  const alias = inheritAuditForms({ forms: new Set() }, source)
+  assert.equal(auditFormsCompatible(new Set(['tablet']), alias.forms), false)
+  assert.equal(auditFormsCompatible(new Set(['oral']), alias.forms), false)
+  assert.equal(auditFormsCompatible(new Set(['powder']), new Set(['tablet', 'inject', 'liquid'])), false)
+  assert.equal(auditFormsCompatible(new Set(['oral']), new Set(['powder'])), true)
+  assert.equal(auditFormsCompatible(new Set(['tablet']), new Set()), true)
+  assert.equal(inheritAuditForms({ forms: new Set(['liquid']) }, source).forms.has('liquid'), true)
 })

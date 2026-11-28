@@ -102,6 +102,14 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS, no mismatches or skips. Review the remaining 7 checks;
   keep the other DC payers' unaudited sources visible. [Reproduction](docs/data-audit.md).
 
+- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
+  12 NOT_FOUND, two mismatches, 18 ambiguities; AL common-six: 12 NOT_FOUND, five ambiguities.
+  Both now have zero skipped checks. Review exact products/policies rather than accepting all.
+  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
+  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
+  The new MA/AL potassium/clopidogrel guides have only the known Medicaid potassium gap
+  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
+
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
 
 - **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** WA carriers reported

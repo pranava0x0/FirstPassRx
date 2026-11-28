@@ -11,7 +11,8 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auditDrugText, auditRowNames } from './audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible } from './audit-names.mjs'
+import { AGE_RE, QTY_RE, rowFacts } from './audit-row-facts.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
@@ -55,6 +56,7 @@ for (const [cls, words] of Object.entries({
   inject: 'injection injectable inj syringe syringes sosy soct soaj suer pen pens autoinjector injector vial cartridge cartridges prefilled intravenous subcutaneous intramuscular sopn',
   patch: 'patch patches',
   oral: 'oral',
+  powder: 'powder packet packets',
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
   vaginal: 'vaginal insert',
   inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
@@ -158,51 +160,6 @@ function parseTargets(text) {
   return { primary, combined, fallback: build(parens.flatMap((p) => split(p))), nums: numberTokens(t) }
 }
 
-// ---------------------------------------------------------------- row facts
-const AGE_RE = /\bage\b|\byears?\b|\byrs?\b|younger|older|pediatric|children|adolescent|<\s*\d+|\d+\s*\+|members? \d+/i
-const QTY_RE = /units?\s*\/\s*day|units?\s*per|quantit|per\s+day|\/\s*day|>\s*\d|\bup to\b|\bQL\b|limit/i
-
-function segmentsOf(notes) {
-  return String(notes ?? '')
-    .split(/;|,(?![^(]*\))/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-}
-
-/** Normalize one extracted row into facts the claims are checked against. */
-function rowFacts(row) {
-  const flags = new Set(row.flags ?? [])
-  let paText = ''
-  if ('pa' in row) paText = row.pa ?? '' // MassHealth: PA status cell
-  else {
-    const seg = segmentsOf(row.notes).find((s) => /^PA\b/.test(s) && s.length > 3)
-    if (seg) paText = seg
-    else if (flags.has('PA')) paText = 'PA'
-  }
-  const hasPa = flags.has('PA') || /^\s*PA\b/.test(paText)
-  const rest = paText.replace(/^\s*PA\b/, '').replace(/^[\s:\-,]+/, '')
-  const conditional = hasPa && rest.length > 0
-  const ageCond = conditional && AGE_RE.test(rest)
-  const qtyCond = conditional && !ageCond && QTY_RE.test(rest)
-  const ageLimit = flags.has('AL')
-  const step = flags.has('ST')
-  // MassHealth '#' = "A-rated generic payable; Brand requires PA" (title text is lost in the extract)
-  const brandPaMarker = 'pa' in row && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const numericTier = /^[1-6]$/.test(String(row.tier ?? '')) ? String(row.tier) : null
-  return {
-    hasPa,
-    conditional,
-    ageCond,
-    qtyCond,
-    otherCond: conditional && !ageCond && !qtyCond,
-    ageLimit,
-    step,
-    brandPaMarker,
-    tier: numericTier,
-    paText,
-  }
-}
-
 // ---------------------------------------------------------------- source rows
 function ensureRows(urls) {
   const indexPath = join(ROWS_DIR, 'index.json')
@@ -234,7 +191,8 @@ function loadSource(url, index) {
     if (d.rows?.length) {
       const rows = d.rows.map((r, i) => {
         const names = auditRowNames({ ...r, layout: d.layout })
-        return { i, row: r, keys: names.map(nameKey).filter((k) => k.core.size), facts: rowFacts(r) }
+        const original = nameKey(r.drug)
+        return { i, row: r, keys: names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
       for (const r of rows)
@@ -250,12 +208,6 @@ function loadSource(url, index) {
   return src
 }
 
-const expandOral = (f) => (f.size === 1 && f.has('oral') ? new Set([...f, 'tablet', 'capsule', 'liquid']) : f)
-const formsCompatible = (a, b) => {
-  if (!a.size || !b.size) return true
-  const [x, y] = [expandOral(a), expandOral(b)]
-  return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
-}
 const eqSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x))
 const subSet = (a, b) => [...a].every((x) => b.has(x))
 
@@ -274,7 +226,7 @@ function matchTarget(src, target) {
     const r = src.rows[i]
     let best = 0
     for (const k of r.keys) {
-      if (!formsCompatible(target.forms, k.forms)) continue
+      if (!auditFormsCompatible(target.forms, k.forms)) continue
       if (eqSet(k.core, target.core)) best = Math.max(best, eqSet(k.mods, target.mods) ? 3 : 2)
       else if (subSet(target.core, k.core) && k.core.size - target.core.size <= 3) best = Math.max(best, 1)
     }

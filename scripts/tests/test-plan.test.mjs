@@ -30,3 +30,11 @@ test('inventory compares identities, catching a removed guide even when total si
   assert.deepEqual(inventoryLosses({ guides: [a] }, { guides: [{ ...a, id: 'b' }] }), ['guide a'])
   assert.deepEqual(inventoryLosses({ guides: [a] }, { guides: [{ ...a, payers: [], records: [] }] }), ['a/payers/p', 'a/records/p/c'])
 })
+
+test('pure audit normalization selects semantic fixtures while the audit CLI keeps the full gate', () => {
+  const plan = testPlan(['scripts/audit-names.mjs', 'scripts/audit-row-facts.mjs'])
+  assert.deepEqual(plan.checks, ['test:scripts'])
+  assert.deepEqual(plan.tests, [])
+  assert.equal(plan.full, false)
+  assert.equal(testPlan(['scripts/audit-cells.mjs']).full, true)
+})

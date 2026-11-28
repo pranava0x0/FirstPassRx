@@ -17,6 +17,8 @@ export function testPlan(paths) {
         tests.add('src/lib/dose-lib.test.ts'); tests.add('src/lib/sig.test.ts'); tests.add('src/lib/formulary.test.ts')
       }
       if (/costplus/.test(path)) { tests.add('src/lib/costplus-lib.test.ts'); tests.add('src/lib/cash.test.ts') }
+      // Pure audit normalization is covered by script fixtures; the CLI stays conservative.
+      if (/^scripts\/audit-(?:names|row-facts)\.mjs$/.test(path)) continue
       // Other data-mutating/extracting scripts have no complete association yet.
       if (!/priorit|state-top-drugs|test-plan|test-changed|inventory|tests\/|build-seo|label-|dose-lib|check-dose|costplus|source-registry|source-row-floors/.test(path)) full = true
       continue

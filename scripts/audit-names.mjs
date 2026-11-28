@@ -1,7 +1,8 @@
 // Protect mineral products before the audit drops counterions from ordinary drug names.
 export function auditDrugText(text) {
-  return text.replace(/\bk[- ]?tab\b/g, 'ktab').replace(/\bcpcr\b/g, 'capsule er')
+  const normalized = text.replace(/\bk[- ]?tab\b/g, 'ktab').replace(/\bcpcr\b/g, 'capsule er')
     .replace(/\b(potassium|sodium|calcium|magnesium)[ -]+(chloride|citrate|bicarbonate|carbonate|phosphate|sulfate|oxide)\b/g, '$1$2')
+  return /\bpotassiumchloride\b/.test(normalized) ? normalized.replace(/\bpack\b/g, 'packet') : normalized
 }
 
 export function auditRowNames(row) {
@@ -21,4 +22,15 @@ export function auditRowNames(row) {
     if (bare !== name) names.push(bare)
   }
   return names
+}
+
+export function inheritAuditForms(alias, original) {
+  return alias.forms.size ? alias : { ...alias, forms: new Set(original.forms) }
+}
+
+export function auditFormsCompatible(a, b) {
+  if (!a.size || !b.size) return true
+  const expandOral = (f) => f.size === 1 && f.has('oral') ? new Set([...f, 'tablet', 'capsule', 'liquid', 'powder']) : f
+  const [x, y] = [expandOral(a), expandOral(b)]
+  return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
 }
