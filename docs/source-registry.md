@@ -60,3 +60,13 @@ IDs and complete option-value parsing now preserve both sources. Regression test
 Previously archived editions that were accidentally refreshed during diagnosis were restored;
 the newly recovered URLs have separate files. New bytes went through the archiver's built-in
 secret redaction and integrity checks.
+
+## Massachusetts continuation, November 28
+
+The MHDL reader now extracts 5,325 alphabetic-list rows on 69 pages; its reviewed floor is
+3,000. All five formularies supporting the new potassium/clopidogrel guides pass their current
+archive and extraction checks. Two newly archived DailyMed labels bring the registry to 510
+URLs (505 archived); full gate: 251 pass, 259 need work. Overlapping failures: 179 missing
+extractions, 75 stale outputs, 43 below floor, 38 without a layout, one failed-page document,
+five missing archives. The new-cell audit has 28 automatic passes and two reviewed
+MassHealth form ambiguities, bound to exact source fingerprints. Legacy source repair remains open.

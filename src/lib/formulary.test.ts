@@ -12,6 +12,19 @@ const getGuideView = (id: string) => {
 }
 
 describe('covered alternatives preserve route and indication', () => {
+  it('keeps potassium replacement and clopidogrel maintenance products in their defined scope', () => {
+    for (const g of guides) for (const r of g.records) {
+      const names = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      if (r.classId === 'potassium-chloride') for (const name of names) {
+        expect(name, `${g.id}/${r.payerId}`).toMatch(/potassium chloride|klor.con|k.tab/i)
+        expect(name, `${g.id}/${r.payerId}`).not.toMatch(/intravenous|\bIV\b|inject|citrate|bicarbonate/i)
+      }
+      if (r.classId === 'clopidogrel') {
+        expect(r.preferredAgent.strength, `${g.id}/${r.payerId}`).toMatch(/^75\s*mg\b/)
+        for (const name of names) expect(name, `${g.id}/${r.payerId}`).not.toMatch(/300\s*mg|prasugrel|ticagrelor|aspirin/i)
+      }
+    }
+  })
   it('does not offer topical erythromycin or Medpura cream in oral classes', () => {
     for (const g of guides) for (const r of g.records) {
       const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]

@@ -27,6 +27,15 @@ describe('label starting-dose strengths', () => {
   const rules = compileStrengthRules(rows)
   const pick = (classId: string, inn: string, strength = 'standard label dosing') => labelStrength(rules, { classId, inn, strength })
 
+  it('keeps potassium forms and clopidogrel loading tablets outside the maintenance defaults', () => {
+    expect(pick('potassium-chloride', 'Potassium chloride (oral ER tablet)')).toBe('20 mEq ER tablet')
+    expect(pick('potassium-chloride', 'Potassium chloride (oral powder packet)')).toBeNull()
+    expect(pick('potassium-chloride', 'Potassium chloride (oral ER capsule)')).toBeNull()
+    expect(pick('potassium-chloride', 'Potassium chloride')).toBeNull()
+    expect(pick('clopidogrel', 'Clopidogrel (oral tablet)', '75 mg tablet')).toBe('75 mg tablet')
+    expect(pick('clopidogrel', 'Clopidogrel (oral tablet)', '300 mg loading tablet')).toBeNull()
+  })
+
   it('every row names a numeric strength', () => {
     for (const [, strength] of rows) expect(strength).toMatch(/\d/)
   })

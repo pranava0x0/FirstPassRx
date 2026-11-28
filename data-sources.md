@@ -195,3 +195,18 @@ tracked in `backlog.md`.
 3. Set `sourceIds`, `verification: "verified"`, `verificationNote`, and `lastReviewed`.
 4. A 200 + a real PDF is **not** proof — confirm the document's effective date and that the drug-
    class section actually backs the claim. Formularies change quarterly; treat >90 days as stale.
+
+## Potassium and clopidogrel — Massachusetts, November 28, 2026
+
+Reused the five existing archived plan editions (MassHealth November 16; BCBS MA July 1;
+Tufts and Harvard Pilgrim October 15; MGB 2026). Original source dates are preserved.
+MHDL alphabetic pp.33/68 and Tables 58/83 distinguish generic listings from conditional brand PA.
+BCBS p.97/115, Tufts p.52/95–96, Harvard Pilgrim p.56/102–103 and MGB p.20–21/73 support
+the exact new products. MassHealth strengths/forms and MGB ER potassium remain partial.
+The source review and two accepted form ambiguities are in
+[the expansion notes](docs/expansion-potassium-clopidogrel.md).
+
+Official DailyMed references `label-potassium-er-2026-11-28` and
+`label-clopidogrel-2026-11-28` were retrieved through the archive redaction path. Their dose
+context is explicitly separate from plan coverage. No generic approval or price was used as
+coverage evidence. No research agents were used.

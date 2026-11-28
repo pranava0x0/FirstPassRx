@@ -61,8 +61,8 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 
 | Generic | States missing a mention | Part D claims in those states |
 |---|---|---:|
-| Potassium Chloride | AL, CA, DC, FL, GA, IL, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 9,902,186 |
-| Clopidogrel Bisulfate | AL, CA, DC, FL, GA, IL, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 8,978,081 |
+| Potassium Chloride | AL, CA, DC, FL, GA, IL, KY, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 9,692,559 |
+| Clopidogrel Bisulfate | AL, CA, DC, FL, GA, IL, KY, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 8,794,184 |
 | Allopurinol | AL, CA, DC, GA, IL, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 5,659,028 |
 | Montelukast Sodium | AL, CA, DC, FL, GA, IL, KY, MI, NC, NY, OH, PA, TN, TX, VA, WA | 7,927,762 |
 | Latanoprost | AL, CA, DC, FL, GA, IL, MA, MD, MI, NC, NY, OH, PA, TX, VA, WA | 7,021,759 |

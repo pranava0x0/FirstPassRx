@@ -4,6 +4,11 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · audit · potassium chloride was stripped to an empty drug name.** Both words
+  were treated as removable counterions, causing 22 skipped checks in the new MA guides. Mineral
+  pairs now remain intact; K-Tab and the CPCR capsule abbreviation are recognized. MassHealth's
+  `#` brand rows no longer supply exact parenthetical generic aliases that contradict the
+  generic's own listing. Fixture tests protect ordinary salt handling and brand/generic separation.
 - **2026-11-28 · source extraction · full MassHealth PDF yielded zero drug rows.** Added a
   reader for the explicit Alphabetic List, stopping before clinical-criteria prose. Column
   indentation joins continued lines across blocks, columns and pages; `#` retains the brand-PA

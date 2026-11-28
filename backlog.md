@@ -33,6 +33,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   supplementation to the existing antiplatelet/gout/oral-controller/glaucoma/MRA/dementia batch;
   begin with existing payer sources and verify exact forms. Smaller gaps: glipizide CA/IL,
   hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
+  **Progress 2026-11-28:** Massachusetts potassium/clopidogrel added across all five payers
+  (10 cells, seven verified, three partial). Both ingredient gaps now remain in 17 jurisdictions.
+  Eight exact product names remain unpriced; no cash amounts invented.
+  [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
 - **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
   Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
@@ -81,6 +85,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   now present); fixed colliding guide-local source IDs and truncated URL selectors. The full
   gate exposes 263 documents needing extraction/review; source-side failures stay open rather
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
+  **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
+  all five sources used by the new guides pass. Current full gate: 251/510 pass, 259 need work.
+  Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
   issues.md). When pypdf parses no rows or its font/layout reader fails, use the already
