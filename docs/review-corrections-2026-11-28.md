@@ -39,3 +39,32 @@ Exact edits and rationale: `scripts/data/review-fixes-route-dose-2026-11-28.json
 `scripts/apply-cell-fixes.mjs`. All-guide route/indication guards reject a recurrence without
 freezing the number or order of guides. Regenerated guide chunks, medication catalog, SEO,
 priority output and source registry; explicitly reviewed new/resolved cash-gap identities.
+
+## Clinical review pass
+
+A second review read all 204 new AL/DC/MA cells and checked about 135 rows against the archived
+plan documents. Tier, PA and column reads matched the documents in every checked row but one
+(bumetanide). The rest are cases where a correct read was presented as something it is not.
+
+| Cell | Correction | Evidence |
+|---|---|---|
+| AL, DC, MD acid reflux / PPI; MA acid reflux / BCBSMA P-CAB | Remove ten H. pylori combination kits from the alternatives | Each plan prints them under a separate H. pylori or ulcer-combination heading (AL PDL p. 18, CareFirst p. 134, BCBSMA p. 131); they are antibiotic regimens |
+| DC acid reflux / Kaiser Mid-Atlantic / P-CAB | Mark no covered option | Formulary p. 2: products not found are non-formulary; the Maryland record of the same document already said so |
+| AL acid reflux / BCBS AL commercial / P-CAB | Tier "Not listed in this document", restriction "coverage not confirmed" | No vonoprazan line in the PDF; the card had fallen back to "covered" |
+| MA acid reflux / Tufts, Harvard Pilgrim / PPI and H2 blocker; DC BPH / DC Medicaid / tadalafil | Restriction "coverage not confirmed" | Tufts pp. 96-97 and Harvard Pilgrim p. 104 print only packets, suspensions and dissolving tablets; DC PDL lists tadalafil only under PAH (p. 60) and excludes ED drugs (p. 6) |
+| AL antibiotics / AL Medicaid / UTI | Pick is nitrofurantoin monohydrate/macrocrystals 100 mg twice daily; macrocrystals becomes an alternative; PA item renamed brand Macrobid | PDL p. 6, Preferred Generic row "nitrofurantoin and nitrofurantoin macrocrystals" with Macrobid in the PA column |
+| MA loop diuretics / BCBSMA; CA loop diuretics / Kaiser | Drop "oral solution" from bumetanide | BCBSMA p. 87 "soln .25mg/ml" is the injection concentration; no oral bumetanide solution is marketed. The Kaiser row was changed on the same ground without re-reading its source |
+| AL BPH / AL Medicaid; OH BPH / OH Medicaid | Remove prazosin from BPH alternatives | AL PDL p. 10 lists it under cardiovascular alpha blockers; no BPH indication |
+| MA oral steroids / BCBSMA | Remove deflazacort from alternatives, keep the PA entry | pp. 75-76: PA and quantity limit; the row sat on both sides |
+| MA acid reflux / MassHealth / PPI | Move Prevacid SoluTab to alternatives | MHDL p. 69: PA only above 1 unit a day; brand preferred |
+| AL loop diuretics / BCBS AL commercial | Note that Furoscix ReadyFlow is subcutaneous | PDF p. 58; sibling Furoscix kit and Lasix ONYU rows are PA |
+| Seven AL/MA UTI cells | Note methenamine is prevention only | Label |
+| Six AL/DC/MA 5-ARI cells | Note dutasteride-tamsulosin already contains tamsulosin | Label |
+
+One reported finding was rejected: ranitidine tablets are a valid alternative again. FDA approved a
+reformulated 150 mg and 300 mg tablet on [November 24, 2025](https://www.fda.gov/drugs/drug-safety-and-availability/fda-approves-reformulated-ranitidine-following-comprehensive-safety-review).
+
+The edits are in `scripts/data/review-fixes-2026-11-28-clinical.json`. Findings left open
+(directions that come from the shared label table, doxycycline 20 mg in 31 cells, process notes
+shown to users, and three code findings) are listed in `issues.md` and `backlog.md`.
+The subsequent whole-dataset correction above resolves doxycycline 20 mg in 32 cells.

@@ -62,6 +62,33 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   NC Adcirca PAH listing too. Official label evidence and exact edits are in
   [review-corrections-2026-11-28.md](docs/review-corrections-2026-11-28.md); all-guide regression
   tests protect route/indication without freezing the list of guides.
+- **2026-11-28 · data · clinical review of the AL/DC/MA common-drug cells.** Root cause: **data
+  errors**, mostly a correct document read presented as the wrong thing. Fixed: H. pylori kits
+  listed as PPI/P-CAB alternatives (10 rows, incl. MD CareFirst); a Kaiser Mid-Atlantic vonoprazan
+  cell shown as "Preferred option" though the plan does not cover it; a BCBS AL vonoprazan cell
+  rendering "In plan: covered" for a drug the list never names; AL Medicaid's nitrofurantoin pick
+  (the PDL prefers the twice-daily generic, and only brand Macrobid needs PA); a bumetanide
+  injection read as an oral solution (BCBSMA, and the same wording in CA Kaiser); prazosin as a BPH
+  alternative (AL, OH); deflazacort both covered and PA (BCBSMA); Prevacid SoluTab filed as a
+  barrier though MassHealth prefers the brand. Five picks the plan document does not list now say
+  "coverage not confirmed". Status: **Fixed**, with regression tests in `formulary.test.ts`;
+  evidence in [review-corrections-2026-11-28.md](docs/review-corrections-2026-11-28.md).
+- **2026-11-28 · cash prices · alternatives lose correct prices when the name is passed as the
+  strength.** `PrescribeOptions` now calls `goodRxPrice(row.cashName, row.cashName)`.
+  `strengthMismatch` treats "vaginal", "sublingual", "chewable" and "ODT" in that string as a
+  different product unless the captured quantity repeats the word, so Vagifem, Yuvafem and
+  estradiol vaginal cream 0.01% lose prices they had on main. `comboPairs` misreads "1-5 mg-mcg"
+  (Jinteli) and Ventolin HFA's 108 mcg sulfate strength no longer matches the 90 mcg base capture.
+  Percent strengths and devices are still unchecked: tacrolimus 0.03% shows the 0.1% price and
+  ProAir RespiClick shows the HFA price. Root cause: **code bug**. Status: **Open**.
+- **2026-11-28 · app · switching back to the loaded guide does not cancel a pending load.**
+  `switchGuide` returns on `id === guide.id` before bumping `guideRequest`, so the earlier load
+  still resolves with a current token and moves the tabs. Root cause: **code bug**. Status: **Open**.
+- **2026-11-28 · tests · the inventory floor compares HEAD with itself on a clean checkout.**
+  `check-inventory.mjs` defaults `--base` to `HEAD`, which only protects uncommitted work; a
+  committed removal passes `npm test`. `test-plan.mjs` also selects no check for `sources/**`
+  (the secret scan), the generated priority docs, or the inventory scripts. Root cause: **test
+  bug**. Status: **Open**.
 - **2026-11-28 · archiver · guide-local IDs silently dropped different URLs.** `archive-sources`
   deduplicated reference IDs globally, even though references are scoped to guides. Two cited
   MassHealth URL editions were omitted and targeting their IDs refreshed another edition instead.

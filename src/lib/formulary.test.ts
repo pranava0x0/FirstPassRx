@@ -56,6 +56,60 @@ describe('covered alternatives preserve route and indication', () => {
       }
     }
   })
+
+  it('keeps H. pylori antibiotic kits out of acid-suppression alternatives', () => {
+    const kit = /amoxicillin|clarithromycin|metronidazole|rifabutin|bismuth|helidac|pylera|talicia/i
+    for (const g of guides) for (const r of g.records.filter((r) => ['ppi', 'h2ra', 'pcab'].includes(r.classId))) {
+      for (const a of r.alternatives ?? []) expect(a.drug, `${g.id}/${r.payerId}/${r.classId}`).not.toMatch(kit)
+    }
+  })
+
+  it('does not offer prazosin for BPH or an oral bumetanide solution', () => {
+    for (const g of guides) for (const r of g.records) {
+      const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      for (const name of covered) {
+        if (r.classId === 'bph-alpha') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/\bprazosin\b/i)
+        if (r.classId === 'loop-diuretic') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/bumetanide[^;]*solution/i)
+      }
+    }
+  })
+
+  it('does not offer PA-flagged deflazacort as a covered BCBSMA steroid alternative', () => {
+    // North Carolina Medicaid legitimately prefers brand Emflaza and puts the generics on PA, so
+    // this is the one cell where the same generic rows sat on both sides.
+    const r = getGuideView('ma-oral-steroids').getRecord('bcbsma', 'oral-corticosteroid')
+    expect(r).toBeDefined()
+    for (const a of r?.alternatives ?? []) expect(a.drug).not.toMatch(/deflazacort/i)
+  })
+})
+
+describe('a pick the plan document does not list is not shown as covered', () => {
+  // ResultCard falls back to "covered" when tier and preferredRestriction are both empty, and
+  // the across-states view counts a pick with no restriction as preferred with no PA.
+  it('gives the unlisted BCBS Alabama vonoprazan pick a tier and a restriction', () => {
+    const r = getGuideView('al-acid-reflux').getRecord('bcbs-al-commercial', 'pcab')
+    expect(r?.tier).toBeTruthy()
+    expect(r?.preferredRestriction).toMatch(/coverage not confirmed/i)
+  })
+
+  it('says coverage is not confirmed where Tufts, Harvard Pilgrim and DC Medicaid do not list the pick', () => {
+    const cells: [string, string, string][] = [
+      ['ma-acid-reflux', 'tufts', 'ppi'], ['ma-acid-reflux', 'tufts', 'h2ra'],
+      ['ma-acid-reflux', 'harvardpilgrim', 'ppi'], ['ma-acid-reflux', 'harvardpilgrim', 'h2ra'],
+      ['dc-bph', 'dc-medicaid', 'bph-pde5'],
+    ]
+    for (const [guideId, payerId, classId] of cells) {
+      expect(getGuideView(guideId).getRecord(payerId, classId)?.preferredRestriction, `${guideId}/${payerId}/${classId}`).toMatch(/coverage not confirmed/i)
+    }
+  })
+
+  it('reads one Kaiser Mid-Atlantic formulary the same way in DC and Maryland', () => {
+    for (const classId of getGuideView('dc-acid-reflux').activeClasses.map((c) => c.id)) {
+      const dc = getGuideView('dc-acid-reflux').getRecord('kpmidatlantic', classId)
+      const md = getGuideView('md-acid-reflux').getRecord('kpmidatlantic', classId)
+      if (dc && md) expect(Boolean(dc.noCoveredAgent), classId).toBe(Boolean(md.noCoveredAgent))
+    }
+  })
 })
 
 // Records that list one product as both covered and a barrier, found 2026-11-22 (most are
