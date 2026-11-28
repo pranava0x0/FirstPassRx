@@ -11,8 +11,8 @@ import { productFindings } from './medicationLookup'
  *  - pa:           needs PA, step therapy or another plan review
  *  - nonformulary: the plan's list says it is not covered
  *  - notListed:    the plan's record in this class does not name it. Absence is not exclusion.
- *  - unknown:      we hold no confirmed answer (illustrative record, or the document itself says
- *                  coverage is not confirmed)
+ *  - unknown:      we hold no confirmed answer (illustrative/partial pick, or the document
+ *                  itself says coverage is not confirmed)
  */
 export type MedStatus = 'preferred' | 'alternative' | 'pa' | 'nonformulary' | 'notListed' | 'unknown'
 
@@ -118,7 +118,7 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
   return options.filter((g) => topics.has(g.topicId)).map((g) => g.id)
 }
 
-const UNCONFIRMED = /coverage is not confirmed|does not confirm coverage|coverage not confirmed/i
+const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
 
 function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
@@ -151,7 +151,8 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
-    const status: MedStatus = f.item ? 'pa' : UNCONFIRMED.test(record.preferredRestriction ?? '') ? 'unknown' : 'preferred'
+    const unconfirmed = record.verification !== 'verified' || UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · '))
+    const status: MedStatus = f.item ? 'pa' : unconfirmed ? 'unknown' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))

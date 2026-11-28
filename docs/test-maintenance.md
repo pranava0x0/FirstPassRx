@@ -65,3 +65,10 @@ counts tied to an edition. Pure audit fixtures cover mineral identity, reference
 aliases, route inheritance and negated/quantity-conditional PA text. `test:changed` associates
 the two pure audit helpers with script fixtures; the audit CLI and source extractor still
 fall back to the full suite. New guide additions require no handwritten test inventory edits.
+
+Across-states coverage specification: a preferred pick must be verified before it contributes
+to preferred/no-PA totals or all-preferred decoration. A partial pick or an explicit unconfirmed/
+not-PDL-class tier uses the existing Unknown status, retaining its source and review context.
+Explicit alternative/barrier findings keep their own product evidence. Phrase-only detection
+misses empty restrictions; adding a new status would duplicate Unknown. Use the verification
+field plus explicit uncertainty wording, with small fixtures for counts and independent findings.

@@ -4,6 +4,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 ## Fixed
 
+- **2026-11-28 · comparison · partial or non-PDL picks counted as preferred with no PA.**
+  Root cause: empty restrictions defaulted to preferred and ignored record verification/tier
+  uncertainty. Preferred picks must now be verified and free of explicit uncertainty wording;
+  otherwise Unknown retains their sources. Explicit alternative and barrier findings keep
+  their own evidence. Alabama tamsulosin now counts two of three plans, with Medicaid Unknown.
+  Library/UI fixtures cover counts, independent findings and no false all-preferred confetti.
+
 - **2026-11-28 · data · PR follow-up found bumetanide route and doxycycline indication errors.**
   Removed unsupported bumetanide oral solution from BCBS MA and Kaiser CA alternatives,
   retaining tablets. Removed periodontal-dose doxycycline 20 mg from 32 infection-guide

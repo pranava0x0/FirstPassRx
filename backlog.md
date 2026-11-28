@@ -36,10 +36,13 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   `verificationNote` verbatim, including "[Sonnet check ...]" in 2,341 of 6,420 cells, "[Audit
   ...]", "per the brief" and "Human to confirm". Either render only the first sentence group or
   move the audit trail to a field the card does not show.
-- **Across states counts non-PDL picks as "preferred, no PA"** (medium). A Medicaid cell whose
-  class is not on the PDL has a pick the document never names, tier "Not a PDL class" and no
-  restriction, so `medicationMap` gives it a star (Alabama tamsulosin: 3 of 3 plans). Give these a
-  status of their own, such as "covered off-list, not on the PDL".
+- **Across-states unconfirmed coverage — DONE 2026-11-28.** Partial preferred picks and
+  explicit unconfirmed/non-PDL tiers now use Unknown, retaining source and review context.
+  They do not inflate preferred/no-PA counts or earn a star. Explicit alternative/barrier
+  evidence remains independent. Verified in the real Alabama tamsulosin view: 2/3 confirmed
+  plans, Medicaid Unknown. Behavior fixtures now set verification explicitly instead of
+  borrowing changing live capture status; added an Unknown/no-confetti UI case.
+
 - **Clarify the generic candidate list — DONE 2026-11-28.** Renamed it "FDA generic-approval
   research candidates" and marked every row's market availability Unverified. Approval is a
   research filter; marketed-product, launch, stock and exact-plan verification remain in the
