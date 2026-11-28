@@ -57,10 +57,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   regression rationale: [test-maintenance.md](docs/test-maintenance.md). **Cash-gap ledger DONE:**
   replaced the count ceiling with exact-name additions/resolutions, shared by tests and the
   offline price validator. Future work: migrate behavior-only live-data fixtures selectively.
-- **Remove non-product alternatives** (medium; 2026-11-28). The new cash-gap ledger exposes
+- **Remove non-product alternatives — DONE 2026-11-28** (medium). The new cash-gap ledger exposes
   `il-acid-reflux/il-medicaid/pcab` with an alternative named `(none on PDL)`. Represent no
   alternatives as an empty collection and keep the source's absence note in coverage detail.
-  Audit similar placeholders before adding a semantic guard; do not hide them only in pricing.
+  Swept all alternative names: only this placeholder matched. Removed it, retained the source
+  note in coverage detail, resolved its exact cash-gap entry, and added a semantic guard over
+  all alternatives. Empty collections now represent no alternatives.
 
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
