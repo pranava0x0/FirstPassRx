@@ -30,6 +30,15 @@ describe('covered alternatives preserve route and indication', () => {
       }
     }
   })
+  it('excludes periodontal-dose doxycycline and unsupported oral bumetanide solution', () => {
+    for (const g of guides) for (const r of g.records) {
+      for (const a of r.alternatives ?? []) {
+        if (r.classId === 'abx-tetracycline') expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/doxycycline.*(?:\b20\s*mg\b|\b20\s*[,/])/i)
+        expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/bumetanide(?:(?!furosemide|torsemide).)*oral solution/i)
+      }
+    }
+  })
+
   it('does not offer topical erythromycin or Medpura cream in oral classes', () => {
     for (const g of guides) for (const r of g.records) {
       const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
