@@ -2,10 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
-- **2026-11-29 · UAT-001 · release-specific prices · Open, high.** By plan → New York →
+- **2026-11-29 · UAT-001 · release-specific prices · Fixed, high.** By plan → New York →
   Diabetes → NYRx → first diabetes pill: the “metformin ER (generic Glucophage XR)” alternative
   displays IR metformin GoodRx $29.63 / Cost+ $5.32 and IR product links. The plain metformin
-  cash matcher does not distinguish ER. Fix amount and link identity; no new capture inferred.
+  cash matcher did not distinguish ER. The existing form guard now suppresses IR amounts and
+  pinned links for ER/XR/SR labels or separate strengths. IR and captured ER combination
+  controls pass; live mobile and desktop NYRx cards checked. No new capture inferred.
 - **2026-11-29 · UAT-002 · comparison strength identity · Open, high.** New York → Diabetes →
   UHC → first diabetes pill → Compare plans: requested IR metformin 500/850/1000mg also returns
   the plan's 625/750mg PA/exclusion finding. Broader molecule identity is being presented as

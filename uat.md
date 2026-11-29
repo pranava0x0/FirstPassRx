@@ -75,7 +75,8 @@ GA comparison retains both partial status and source limitations. Map: clopidogr
 15/32 confirmed plans, 17 Unknown, eight states; OH detail has one verified and three partial
 plans, no invented cash amount. Partial rows do not inflate confirmed totals.
 
-**Found:** UAT-001 ER pricing and UAT-002 strength mixing in comparison (see issues.md).
+**Found:** UAT-001 ER pricing (fixed and rechecked at mobile/desktop; unpinned GoodRx
+lookup only, IR hero prices retained) and UAT-002 strength mixing in comparison (open; see issues.md).
 Also reaffirmed existing raw audit-note leakage and exclusion/PA wording concerns. These are
 in backlog before further expansion. Shared label directions remain unrendered, as previously
 recorded; do not expose them before clinical corrections.

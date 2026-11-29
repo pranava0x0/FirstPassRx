@@ -404,6 +404,27 @@ describe('no covered name borrows a price captured for a different dosage form',
 
 // Codex review, PR 22: a suppressed cross-form price must not keep the other form's deep links.
 describe('form-conflicting names drop the captured product links', () => {
+  it.each([
+    ['metformin ER (generic Glucophage XR)', undefined],
+    ['metformin hydrochloride extended-release tablet 500 mg', undefined],
+    ['Glucophage XR', undefined],
+    ['metformin', '500 mg ER tablet'],
+    ['metformin', '500 mg sustained-release (SR) tablet'],
+  ])('%s %s cannot borrow an immediate-release capture', (name, strength) => {
+    expect(priceSuppressedByForm(name, strength)).toBe(true)
+    expect(goodRxPrice(name, strength)).toBeNull()
+    expect(costPlusPrice(name, strength)).toBeNull()
+    expect(goodRxUrl(name, strength)).not.toContain('?')
+    expect(costPlusUrl(name, strength)).toBeNull()
+  })
+
+  it('retains immediate-release metformin and independently captured ER combination prices', () => {
+    expect(goodRxPrice('metformin', '500 mg immediate-release tablet')?.price).toBe(29.63)
+    expect(costPlusPrice('metformin', '500 mg immediate-release tablet')).not.toBeNull()
+    expect(costPlusPrice('Xigduo XR (dapagliflozin-metformin)')).not.toBeNull()
+    expect(costPlusUrl('Xigduo XR (dapagliflozin-metformin)')).toContain('extended-release')
+  })
+
   it('Premarin vaginal cream gets no tablet params and no Cost Plus tablet link', () => {
     const name = 'Premarin vaginal cream'
     expect(priceSuppressedByForm(name)).toBe(true)
