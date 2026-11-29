@@ -138,6 +138,22 @@ Both ingredient gaps now remain in 15 covered jurisdictions. No new prices or au
 
 ## Kentucky continuation
 
+Next reader specification: Florida Blue ValueScript and the Texas Performance list place
+complete rows between short vertical column-rule segments. Require the full Drug Name /
+Drug Tier / Requirements/Limits header (Specialty is an optional separate column). Derive
+tier-column edges from those rules, preserve literal numeric or P/NP tiers and wrapped notes,
+and reject prose/index pages. Validate every table page against independent tier anchors
+before raising floors. Florida Medicaid's HIC3/Label Name/Generic Name/age/PA grid is a
+separate source; read explicit Yes/No PA cells without inventing a cost tier.
+
+Texas reader specification: a generic replay returned 5,738 rows but included PA criteria and
+footer prose as preferred drugs. Require paired PREFERRED AGENTS / NON-PREFERRED AGENTS
+headers; use outer vertical row-rule segments for whole wrapped cells. Green class-heading
+bands end each table before the following PA-criteria section; the footer is always outside
+the table. Preserve explicit nonpreferred status separately from clinical criteria, and omit
+"See separate ... listing" pointers from drug rows. Count physical nonempty drug cells and
+inspect beginning/end/target rows before setting a floor; a large row count alone is not proof.
+
 All four existing payers now have both cells: three verified, five partial. The October PDL
 lists clopidogrel tablet as Preferred on p.11 but omits strength, and has no potassium chloride
 row. Potassium remains an explicit exact-product lookup gap; no denial or PA is inferred.

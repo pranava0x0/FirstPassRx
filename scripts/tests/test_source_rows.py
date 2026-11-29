@@ -301,6 +301,75 @@ class UhcRows(unittest.TestCase):
 
 
 class RuledPlanRows(unittest.TestCase):
+    def test_texas_stops_before_new_section_criteria_and_footer_and_retains_wrapping(self) -> None:
+        words = [word(100, 100, 'PREFERRED'), word(170, 100, 'AGENTS'), word(369, 100, 'NON-PREFERRED'), word(470, 100, 'AGENTS'),
+                 word(78, 82, 'Treatment failure with preferred drug'),
+                 word(78, 118, 'clopidogrel'), word(324, 118, 'PLAVIX'), word(324, 130, '(clopidogrel)'),
+                 word(78, 149, 'See separate Preferred Prenatal Vitamins listing.'),
+                 word(78, 178, 'NEXT SECTION'), word(78, 200, 'PA CRITERIA'), word(78, 220, 'Treatment failure'),
+                 word(78, 715, 'To verify formulary coverage')]
+        rectangles = [(72, 114, 72.5, 142), (72, 142, 72.5, 165), (72, 175, 72.5, 190),
+                      (72, 195, 72.5, 235), (72, 700, 72.5, 735)]
+        rectangles += [(551.4, lo, 551.9, hi) for lo, hi in [(114, 142), (142, 165), (175, 190), (195, 235), (700, 735)]]
+        rectangles += [(318, 99, 318.5, 113)]
+        rows = P.parse_texas_words(words, rectangles, [175])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        self.assertEqual([r['status'] for r in rows], ['Preferred', 'Non-preferred'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertEqual(P.parse_texas_words(words[4:], rectangles, [175]), [])
+        # A continuing class can restart PA criteria without another green title band.
+        no_band = P.parse_texas_words(words, rectangles, [], [(175, 190)])
+        self.assertEqual([r['drug'] for r in no_band], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        continuation = P.parse_texas_words(words[4:], rectangles, [175], [], [(318, 114, 142)])
+        self.assertEqual([r['drug'] for r in continuation], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        # The other column can wrap over two independently ruled rows on this side.
+        independent = [r for r in rectangles if r[0] > 300] + [(72, 114, 72.5, 128), (72, 128, 72.5, 142)]
+        right = [r for r in P.parse_texas_words(words, independent, [175]) if r['status'] == 'Non-preferred']
+        self.assertEqual([r['drug'] for r in right], ['PLAVIX (clopidogrel)'])
+        shifted = [(x - 8 if x >= 318 and x < 500 else x, y0, x1 - 8 if x >= 318 and x < 500 else x1, y1, *rest)
+                   for x, y0, x1, y1, *rest in words]
+        moved = [(310, 99, 310.5, 113) if r[0] == 318 else r for r in rectangles]
+        self.assertEqual([r['drug'] for r in P.parse_texas_words(shifted, moved, [175])], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+
+    def test_florida_age_numbers_never_become_tiers_and_no_does_not_mean_pa(self) -> None:
+        words = [word(20, 56, 'HIC3'), word(58, 56, 'HIC3'), word(73, 56, 'Desc'),
+                 word(272, 56, 'Label'), word(289, 56, 'Name'), word(403, 56, 'Generic'), word(426, 56, 'Name'),
+                 word(554, 56, 'Medicaid'), word(581, 56, 'Min'), word(594, 56, 'Age'),
+                 word(633, 56, 'Medicaid'), word(660, 56, 'Max'), word(674, 56, 'Age'),
+                 word(717, 56, 'PA'), word(727, 56, 'Required'),
+                 word(278, 66, 'CLOPIDOGREL 75 MG TABLET'), word(408, 66, 'CLOPIDOGREL'),
+                 word(570, 66, '0'), word(650, 66, '999'), word(735, 66, 'No'),
+                 word(278, 78, 'BRAND TABLET'), word(408, 78, 'ingredient'),
+                 word(570, 78, '18'), word(650, 78, '65'), word(735, 78, 'Yes'),
+                 word(278, 90, 'CALCIUM TABLET'), word(408, 90, 'CALCIUM'),
+                 word(650, 90, '999'), word(703, 90, 'Cystic Fib Diag Auto PA')]
+        rows = P.parse_florida_words(words)
+        self.assertEqual(len(rows), 3)
+        self.assertIsNone(rows[0]['tier'])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertIn('minimum age 18; maximum age 65', rows[1]['notes'])
+        self.assertIn('Cystic Fib Diag Auto PA', rows[2]['notes'])
+        self.assertIn('minimum age not printed', rows[2]['notes'])
+        self.assertEqual(P.parse_florida_words(words[15:]), [])
+        shifted = [(w[0], w[1] + 370, w[2], w[3] + 370, *w[4:]) for w in words]
+        self.assertEqual(len(P.parse_florida_words(shifted)), 3)
+
+    def test_prime_reads_unshaded_rows_and_keeps_specialty_and_literal_tiers(self) -> None:
+        words = [word(25, 56, 'Drug'), word(55, 56, 'Name'), word(307, 56, 'Drug'),
+                 word(333, 56, 'Tier'), word(364, 56, 'Specialty'), word(456, 56, 'Requirements/Limits'),
+                 word(26, 75, 'clopidogrel bisulfate tabs'), word(26, 87, '75mg, 300mg'), word(331, 75, '1'),
+                 word(26, 110, 'BRAND'), word(331, 110, 'NP'), word(380, 110, 'SP'),
+                 word(460, 110, 'PA;'), word(460, 122, 'QL (30/30 days)')]
+        rects = [(306, 71, 306, 102), (362, 71, 362, 102), (306, 102, 306, 140), (362, 102, 362, 140)]
+        rows = P.parse_prime_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel bisulfate tabs 75mg, 300mg', 'BRAND'])
+        self.assertEqual([r['tier'] for r in rows], ['1', 'NP'])
+        self.assertEqual(rows[1]['notes'], 'SP PA; QL (30/30 days)')
+        self.assertEqual(rows[1]['flags'], ['SP', 'PA', 'QL'])
+        self.assertEqual(P.parse_prime_words(words[6:], rects), [])
+        self.assertEqual(P.parse_prime_words(words, []), [])
+
     def test_humana_requires_full_header_and_preserves_wrapped_names_and_limits(self) -> None:
         words = [word(180, 40, 'DRUG'), word(215, 40, 'NAME'), word(406, 40, 'TIER'),
                  word(470, 40, 'UTILIZATION'), word(470, 55, 'MANAGEMENT'), word(470, 70, 'REQUIREMENTS'),

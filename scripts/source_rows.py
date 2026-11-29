@@ -1090,7 +1090,198 @@ def extract_ruled_plan_pdf(path: Path, humana: bool) -> tuple[list[dict[str, Any
     return rows, stats
 
 
+def parse_prime_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
+    """Prime guides use per-row vertical column rules, including unshaded rows."""
+    headers = [w for w in words if w[1] < 100]
+    tier_header = next((w for w in headers if w[4] == "Tier"), None)
+    if tier_header is None or not any(w[4] == "Requirements/Limits" for w in headers):
+        return []
+    line = sorted([w for w in headers if abs(w[1] - tier_header[1]) < 2], key=lambda w: w[0])
+    if " ".join(w[4] for w in line) not in ["Drug Name Drug Tier Requirements/Limits", "Drug Name Drug Tier Specialty Requirements/Limits"]:
+        return []
+    verticals = [r for r in rectangles if r[2] - r[0] < 1 and r[3] - r[1] > 3]
+    xs = sorted(set(round(r[0], 1) for r in verticals))
+    before, after = [x for x in xs if x < tier_header[0]], [x for x in xs if x > tier_header[2]]
+    if not before or not after:
+        return []
+    left, right = max(before), min(after)
+    intervals = sorted(set((round(r[1], 1), round(r[3], 1)) for r in verticals
+                           if abs(r[0] - left) < 1 and r[1] >= tier_header[3] - 1))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in intervals:
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < left else 1 if w[0] < right else 2].append(w)
+        drug, tier, notes = [ruled_cell_text(c) for c in cells]
+        if not re.fullmatch(r"[1-6]|[pP]|[nN][pP]", tier):
+            if drug and not tier and not notes:
+                section = drug
+            continue
+        if drug and not INDEX_LEADER_RE.search(drug):
+            rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                         "section": section, "generic": not drug.split()[0].isupper(),
+                         "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+    return rows
+
+
+def extract_prime_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "prime-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = parse_prime_words(page.get_text("words"), [tuple(d["rect"]) for d in page.get_drawings()])
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
+def parse_florida_words(words: list[tuple]) -> list[dict[str, Any]]:
+    """AHCA age cells delimit products; explicit PA text stays separate from cost tiers."""
+    header = next((w for w in words if w[4] == "HIC3" and w[0] < 30), None)
+    if header is None:
+        return []
+    headers = [w for w in words if abs(w[1] - header[1]) < 1]
+    if ruled_cell_text(headers) != "HIC3 HIC3 Desc Label Name Generic Name Medicaid Min Age Medicaid Max Age PA Required":
+        return []
+    anchors = sorted([w for w in words if 630 <= w[0] < 700 and w[1] >= header[3] and re.fullmatch(r"\d+", w[4])], key=lambda w: w[1])
+    rows: list[dict[str, Any]] = []
+    for i, anchor in enumerate(anchors):
+        lo = anchor[1] - 1
+        hi = anchors[i + 1][1] - 1 if i + 1 < len(anchors) else anchor[3] + 2
+        cells: list[list[tuple]] = [[], [], [], [], [], []]
+        for w in words:
+            if lo <= w[1] < hi and w[0] >= 57:
+                cells[0 if w[0] < 270 else 1 if w[0] < 402 else 2 if w[0] < 550 else 3 if w[0] < 630 else 4 if w[0] < 700 else 5].append(w)
+        section, drug, generic_name, minimum, maximum, pa = [ruled_cell_text(c) for c in cells]
+        if not drug or (minimum and not re.fullmatch(r"\d+", minimum)) or not re.fullmatch(r"\d+", maximum):
+            continue
+        pa_note = "No PA required" if pa == "No" else "PA required" if pa == "Yes" else f"PA column: {pa}"
+        notes = f"{pa_note}; Medicaid minimum age {minimum or 'not printed'}; maximum age {maximum}"
+        rows.append({"drug": drug, "generic_name": generic_name, "tier": None, "notes": notes,
+                     "flags": [] if pa == "No" else extract_flags(pa_note), "section": section,
+                     "raw": f"{drug} | {generic_name} | {notes}"})
+    return rows
+
+
+def extract_florida_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "florida-ahca-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = parse_florida_words(page.get_text("words"))
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
+def parse_texas_words(words: list[tuple], rectangles: list[tuple], sections: list[float],
+                      subheadings: Optional[list[tuple[float, float]]] = None,
+                      continuation: Optional[list[tuple[float, float, float]]] = None) -> list[dict[str, Any]]:
+    """Texas drug-cell rules exclude preceding PA prose and green section headers."""
+    rows: list[dict[str, Any]] = []
+    headers = [w for w in words if w[4] == "PREFERRED"]
+    if continuation:
+        headers = [(143, -20, 203, -10, "__continuation__"), *headers]
+    for header in headers:
+        line = sorted([w for w in words if abs(w[1] - header[1]) < 1], key=lambda w: w[0])
+        inherited = header[4] == "__continuation__"
+        if not inherited and " ".join(w[4] for w in line) != "PREFERRED AGENTS NON-PREFERRED AGENTS":
+            continue
+        dividers = [r[0] for r in rectangles if r[2] - r[0] < 1 and 290 < r[0] < 340 and
+                    r[1] <= (header[1] + header[3]) / 2 <= r[3]]
+        dividers += [r[2] for r in rectangles if 72 <= r[0] < 73 and 290 < r[2] < 340 and
+                     r[3] - r[1] > 3 and r[1] <= (header[1] + header[3]) / 2 <= r[3]]
+        if inherited:
+            divider = min(continuation or [], key=lambda r: r[1])[0]
+        elif dividers:
+            divider = dividers[0]
+        else:
+            continue
+        stops = [w[1] for w in words if w[1] > header[3] and
+                 (w[4] in ["APPENDICES", "PREFERRED", "PA CRITERIA"] or
+                  (w[4] == "CRITERIA" and any(p[4] == "PA" and abs(p[1] - w[1]) < 1 for p in words)))]
+        end = min([s for s in sections if s > header[3]] + stops + [690])
+        for left, right, status, edge in [(73, divider, "Preferred", 72), (divider, 552, "Non-preferred", 551.4)]:
+            intervals = sorted(set((round(r[1], 1), round(r[3], 1)) for r in rectangles
+                                   if r[2] - r[0] < 1 and abs(r[0] - edge) < 1 and
+                                   r[3] - r[1] > 3 and r[1] >= header[3] - 1 and r[3] < end))
+            for lo, hi in intervals:
+                if inherited and not (min(t for _, t, _ in continuation or []) - 1 <= lo and
+                                      hi <= max(b for _, _, b in continuation or []) + 1):
+                    continue
+                if any(top < (lo + hi) / 2 < bottom for top, bottom in subheadings or []):
+                    continue
+                cell = [w for w in words if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi]
+                drug = ruled_cell_text(cell)
+                if not drug or re.match(r"See (?:separate|the)\b", drug, re.I):
+                    continue
+                rows.append({"drug": drug, "tier": None, "status": status, "notes": status,
+                             "flags": ["PA"] if status == "Non-preferred" else [],
+                             "raw": f"{drug} | {status}"})
+    return rows
+
+
+def extract_texas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "texas-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        carry = False
+        for pn, page in enumerate(document, start=1):
+            drawings = page.get_drawings()
+            sections = [d["rect"].y0 for d in drawings if d.get("fill") is not None and
+                        d["rect"].width > 200 and d["rect"].height > 5 and
+                        len(d["fill"]) == 3 and d["fill"][0] < .1 and d["fill"][1] > .8]
+            subheadings = [(d["rect"].y0, d["rect"].y1) for d in drawings if d.get("fill") is not None and
+                           d["rect"].width > 200 and d["rect"].height > 5 and
+                           len(d["fill"]) == 3 and .85 < d["fill"][0] < .9 and d["fill"][2] > .95]
+            words = page.get_text("words")
+            continuation = [(d["rect"].x0, d["rect"].y0, d["rect"].y1) for d in drawings if carry and
+                            d.get("fill") is not None and len(d["fill"]) == 3 and
+                            all(.84 < v < .86 for v in d["fill"]) and
+                            290 < d["rect"].x0 < 340 and d["rect"].x1 > 550 and d["rect"].height > 3]
+            found = parse_texas_words(words, [tuple(d["rect"]) for d in drawings], sections, subheadings, continuation)
+            carry = (carry or any(w[4] == "PREFERRED" for w in words)) and not any(w[4] == "APPENDICES" for w in words)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
+        return extract_texas_pdf(path)
+    if source_url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
+        return extract_florida_pdf(path)
+    if source_url in {
+        "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
+        "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
+    }:
+        return extract_prime_pdf(path)
     if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
         return extract_ruled_plan_pdf(path, humana=True)
     if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):

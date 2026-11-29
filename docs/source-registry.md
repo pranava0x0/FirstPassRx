@@ -152,3 +152,26 @@ identical bytes on a second run, with no archive edition/hash changes. Cached ga
 208 one-row legacy floors remain. Full gate: 301/510 pass, 209 need work; overlapping counts
 164 missing extraction, 39 stale extractor, 40 below floor, 35 missing layout, one failed-page
 source and five missing archives. No source-side failure or clinical finding was accepted.
+
+Florida/Texas continuation: source-scoped readers recover 4,632 AHCA product rows on all 81
+pages, Florida Blue 3,030 rows on 112 table pages, and Texas Performance 2,614 rows on 83
+pages. All counts match independent age/tier-cell anchors. Reviewed floors: 3,706 / 2,424 /
+2,092. AHCA's age values never become cost tiers; PA No, Yes and conditional auto-PA text
+remain distinct. One missing minimum-age cell is retained as "not printed", without supplying
+zero. Prime vertical cell rules preserve wrapped names and notes even in unshaded rows;
+literal P/NP labels remain distinct from numeric tiers. NC's rotated multi-column Prime table
+and IL's different coverage-header format remain unsupported, with no strengthened floor.
+
+Texas Medicaid's generic parser counted 5,738 rows, including criteria/footer prose. The
+scoped reader now emits 2,346 drug cells across all 74 main-table pages (11–84), floor 1,877.
+Table dividers vary by class: deriving them from each header avoids splitting a right-column
+brand into the left column. Independent cell rules retain wrapped names, blue subclass headings
+are excluded, and explicit continuing drug grids preserve context across page breaks. PA
+criteria, section headings and footer text never become drugs. Four-column appendices (85–88)
+remain outside this reader; they need their own ingredient-aware parser before auditing claims
+from them. Main-table listing status does not replace separate clinical PA criteria review.
+
+Final continuation checkpoint: all 59 protected caches pass with the final extractor signature;
+registry rebuilds are byte-identical. Full gate: 305/510 pass, 205 need work. Legacy one-row
+floors: 204. Overlapping failures: 162 missing extraction, 38 stale extractor, 38 below floor,
+32 missing layout, one failed-page source and five missing archives. No archive hash changed.

@@ -10,6 +10,7 @@ test('electrolytes survive salt removal without changing losartan potassium into
   assert.equal(auditDrugText('k-tab tablet'), 'ktab tablet')
   assert.equal(auditDrugText('potassium chloride cpcr'), 'potassiumchloride capsule er')
   assert.equal(auditDrugText('potassium chloride pack 20meq'), 'potassiumchloride packet 20meq')
+  assert.equal(auditDrugText('potassium cl er 20 meq tablet'), 'potassiumchloride er 20 meq tablet')
   assert.equal(auditDrugText('tablet starter pack'), 'tablet starter pack')
 })
 
@@ -22,6 +23,11 @@ test('a brand PA row cannot supply an exact generic alias; ordinary aliases stil
 })
 
 test('explicit product rows outrank reference-only parenthetical brands in SourceRx', () => {
+  const prime = auditRowNames({ drug: 'clopidogrel bisulfate tab 75 mg (Plavix)', layout: 'prime-mupdf' })
+  assert.ok(!prime.includes('Plavix'))
+  const texas = auditRowNames({ drug: 'PLAVIX (clopidogrel)', layout: 'texas-pdl-mupdf', status: 'Non-preferred' })
+  assert.ok(!texas.includes('clopidogrel'))
+  assert.ok(texas.includes('PLAVIX  '))
   const generic = auditRowNames({ drug: 'dexlansoprazole cap 30 mg (Dexilant)', layout: 'sourcerx-mupdf' })
   assert.ok(!generic.includes('Dexilant'))
   assert.ok(generic.includes('dexlansoprazole cap 30 mg  '))

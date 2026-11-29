@@ -262,3 +262,20 @@ potassium remains unconfirmed outside the PDL; omitted strength/form stays parti
 Exact pages, plan limits and effective-date correction are in
 `docs/expansion-potassium-clopidogrel.md`. Source audit: seven OK, one known potassium absence,
 zero skips/mismatches/acceptances. All four underlying sources pass reviewed row floors.
+
+### Florida AHCA / Florida Blue / Texas Performance — 2026-11-28
+
+Source-specific readers recover all 4,632 AHCA rows on 81 pages, 3,030 Florida Blue rows on
+112 main-table pages, and 2,614 Texas Performance rows on 83 pages. All match independent
+age/tier-cell anchor counts. AHCA labels, generic names, ages and conditional auto-PA text
+remain separate; missing age data stays unknown. Prime generic reference brands cannot
+establish separately listed brand coverage. Reviewed floors: 3,706 / 2,424 / 2,092. No archive
+edition changed. NC Prime's rotated columns and IL Prime's different header/rule layout remain
+closeable parser gaps, not evidence of absent benefits. The source registry documents counts.
+
+Texas Medicaid July 24, 2026 PDL now has a scoped main-table reader: 2,346 drug cells on all
+74 main-table pages, floor 1,877. The old generic count (5,738) included clinical criteria and
+footer prose. Exact product/status and first/last/continuation rows were reviewed. Varying
+column dividers must come from each class header. Four-column appendices pp.85–88 need a
+separate ingredient-aware reader; they are excluded, not accepted. Clinical PA criteria stay
+separate from the drug listing grid. The new potassium/clopidogrel batch uses main-table p.75.
