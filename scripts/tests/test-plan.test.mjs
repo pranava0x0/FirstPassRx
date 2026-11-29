@@ -15,7 +15,7 @@ test('cash behavior selects consumers; unknown code and canonical data choose th
   assert.deepEqual(coverage.checks, ['test:scripts'])
   for (const path of ['src/components/NewThing.tsx', 'src/data/formulary.json', 'scripts/new-mutator.mjs', 'package-lock.json']) assert.equal(testPlan([path]).full, true, path)
   assert.equal(testPlan(['docs/priority-lists.md']).tests.length, 0)
-  assert.deepEqual(testPlan(['scripts/source-registry.mjs']).checks, ['sources:check-registry', 'test:scripts'])
+  assert.deepEqual(testPlan(['scripts/source-registry.mjs']).checks, ['sources:check-cached', 'sources:check-registry', 'test:scripts'])
 })
 
 test('priorities select script tests and drift validation without app tests', () => {

@@ -79,7 +79,9 @@ export function sourceProblems(entry, archive, bytes, rowData, signature, archiv
 
 async function main() {
   const args = process.argv.slice(2)
-  if (args.some((a) => !/^--(?:build|check-registry|archive-only|live)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
+  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|archive-only|live)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
+  const cached = args.includes('--cached-regressions')
+  if (cached && args.some(a => ['--build', '--check-registry', '--archive-only', '--live'].includes(a))) throw new Error('Cached regression checks cannot be combined with other source modes')
   if (args.includes('--build') && args.includes('--live')) throw new Error('Live checks cannot update registry pins')
   const manifest = read('sources/manifest.json')
   const rowIndex = existsSync(resolve(root, 'data-gathering/rows/index.json')) ? read('data-gathering/rows/index.json') : {}
@@ -97,8 +99,8 @@ async function main() {
   if (JSON.stringify(scopes(registry)) !== JSON.stringify(scopes(current))) throw new Error('Source registry scopes are stale; sources:build and review')
   if (args.includes('--check-registry')) { console.log(`Registry scopes match ${registry.length} cited documents.`); return }
   const only = args.find((a) => a.startsWith('--only='))?.slice(7)
-  const targets = registry.filter((r) => !only || r.url.includes(only) || r.ids.some((id) => id.includes(only)))
-  if (!targets.length) throw new Error('No source matches --only')
+  const targets = registry.filter((r) => (!cached || r.minRows > 1) && (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
+  if (!targets.length) throw new Error(cached ? 'No source with a reviewed row floor matches this selection' : 'No source matches --only')
   const signature = digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12)
   const archives = latestArchives(manifest)
   const results = []
@@ -108,7 +110,8 @@ async function main() {
     const bytes = path && existsSync(path) ? readFileSync(path) : null
     const rowPath = resolve(root, `data-gathering/rows/${entry.sha256}.json`)
     const rows = existsSync(rowPath) ? JSON.parse(readFileSync(rowPath, 'utf8')) : null
-    const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, signature, args.includes('--archive-only'))
+    const unavailable = cached && !rows
+    const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, signature, args.includes('--archive-only') || unavailable)
     if (args.includes('--live')) {
       try {
         const response = await fetch(entry.url, { headers: { 'User-Agent': 'Mozilla/5.0 FirstPassRx source check' }, signal: AbortSignal.timeout(30000) })
@@ -116,14 +119,17 @@ async function main() {
         else if (digest(redactSecrets(Buffer.from(await response.arrayBuffer())).buf) !== entry.sha256) problems.push('LIVE_REISSUE')
       } catch { problems.push('LIVE_INCONCLUSIVE') }
     }
-    results.push({ url: entry.url, states: entry.states, minRows: entry.minRows, rows: rows?.rows?.length ?? null, problems })
+    results.push({ url: entry.url, states: entry.states, minRows: entry.minRows, rows: rows?.rows?.length ?? null, problems,
+      ...(cached ? { cacheValidated: !unavailable && !problems.length, ...(unavailable ? { unvalidatedReason: 'MISSING_EXTRACTION' } : {}) } : {}) })
   }
   const counts = {}
   for (const r of results) for (const p of r.problems) counts[p] = (counts[p] ?? 0) + 1
   const failed = results.filter((r) => r.problems.length).length
-  console.log(`${results.length} documents: ${results.length-failed} pass, ${failed} need work. ${JSON.stringify(counts)}`)
+  const unvalidated = results.filter(r => r.unvalidatedReason && !r.problems.length).length
+  const passed = results.length - failed - unvalidated
+  console.log(`${cached ? 'Cached source regressions: ' : ''}${results.length} documents: ${passed} pass, ${failed} need work.${cached ? ` ${unvalidated} UNVALIDATED (row cache unavailable); ${registry.filter(r => r.minRows > 0).length-targets.length} other row-requiring sources outside this command.` : ''} ${JSON.stringify(counts)}`)
   const report = args.find((a) => a.startsWith('--report='))?.slice(9)
-  if (report) writeFileSync(resolve(root, report), JSON.stringify({ counts, results }, null, 2) + '\n')
+  if (report) writeFileSync(resolve(root, report), JSON.stringify({ ...(cached ? { mode: 'cached-regressions', unvalidated } : {}), counts, results }, null, 2) + '\n')
   process.exitCode = failed ? 1 : 0
 }
 

@@ -19,7 +19,7 @@ export function testPlan(paths) {
       if (/inventory/.test(path)) checks.add('check:inventory')
       if (/priorit|state-top-drugs/.test(path)) checks.add('priorities:check')
       if (/build-seo/.test(path)) checks.add('build:seo:check')
-      if (/source-registry|source-row-floors/.test(path)) checks.add('sources:check-registry')
+      if (/source-registry|source-row-floors/.test(path)) { checks.add('sources:check-registry'); checks.add('sources:check-cached') }
       if (/label-|dose-lib|check-dose/.test(path)) {
         tests.add('src/lib/dose-lib.test.ts'); tests.add('src/lib/sig.test.ts'); tests.add('src/lib/formulary.test.ts')
       }
