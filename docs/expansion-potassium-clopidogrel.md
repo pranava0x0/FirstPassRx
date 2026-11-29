@@ -5,6 +5,17 @@ existing payer products and archived editions. Rankings establish demand, not co
 
 ## Scope and approach
 
+November 29 continuation specification: Ohio's paired Preferred Agents / Non-Preferred Agents
+headers establish the status columns; derive their divider and whole drug-row intervals from
+physical borders. End before authorization/criteria prose; preserve wrapped names and explicit
+PA annotations, and reject headerless pages. Georgia Medicaid uses separate P/NP status, PA
+and QLL columns beneath an explicit Preferred / Non-Preferred / PA / QLL header. Preserve
+those columns independently, with row boundaries from full-width rules; P/NP are copayment
+labels, not numerical tiers or automatic PA. CareSource Georgia shares the shaded tier-cell
+geometry already used by Anthem, but has numeric/OTC tiers and a wrapped Restrictions / Limits
+header. Extend only the explicitly selected source mode. Verify whole-source physical counts,
+exact target rows and negative fixtures before raising floors; keep omitted form/strength partial.
+
 Continuation specification (November 28): prioritize complete existing payer rosters, starting
 with Kentucky and shared national sources. Humana's explicit DRUG NAME / TIER / UTILIZATION
 MANAGEMENT REQUIREMENTS header and full-width physical rules delimit rows; require tiers 1–5

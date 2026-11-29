@@ -1037,13 +1037,16 @@ def parse_humana_words(words: list[tuple], boundaries: list[float]) -> list[dict
     return rows
 
 
-def parse_anthem_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
+def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: bool = False) -> list[dict[str, Any]]:
     """Select lists shade each tier cell, defining the entire physical drug row."""
     rows: list[dict[str, Any]] = []
     for header in [w for w in words if w[4] == "Tier" and w[1] < 110]:
         left, right = (30, 300) if header[0] < 300 else (310, 585)
         line = sorted([w for w in words if left <= w[0] < right and abs(w[1] - header[1]) < 2], key=lambda w: w[0])
-        if " ".join(w[4] for w in line) != "Drug Name Tier Notes":
+        expected = "Drug Name Tier Restrictions /" if caresource else "Drug Name Tier Notes"
+        if " ".join(w[4] for w in line) != expected:
+            continue
+        if caresource and not any(w[4] == "Limits" and header[1] < w[1] < header[3] + 20 and left <= w[0] < right for w in words):
             continue
         rects = sorted(set(tuple(round(v, 1) for v in r) for r in rectangles
                            if r[0] < header[0] < r[2] and 30 < r[2] - r[0] < 90 and r[1] > header[3] and r[3] < 760), key=lambda r: r[1])
@@ -1054,7 +1057,7 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple]) -> list[dict
                 if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi:
                     cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
             drug, tier_text, notes = [ruled_cell_text(c) for c in cells]
-            tier = re.fullmatch(r"Tier\s+([1-4])", tier_text)
+            tier = re.fullmatch(r"([1-4]|OTC)" if caresource else r"Tier\s+([1-4])", tier_text)
             if not tier:
                 if drug and not notes and not tier_text:
                     section = drug.strip("*")
@@ -1066,9 +1069,9 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple]) -> list[dict
     return rows
 
 
-def extract_ruled_plan_pdf(path: Path, humana: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
-    layout = "humana-premier-mupdf" if humana else "anthem-select-mupdf"
+    layout = "humana-premier-mupdf" if humana else "caresource-ga-mupdf" if caresource else "anthem-select-mupdf"
     rows: list[dict[str, Any]] = []
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
@@ -1078,7 +1081,7 @@ def extract_ruled_plan_pdf(path: Path, humana: bool) -> tuple[list[dict[str, Any
                 boundaries = [v for d in drawings if d["rect"].width > 500 for v in (d["rect"].y0, d["rect"].y1)]
                 found = parse_humana_words(page.get_text("words"), boundaries)
             else:
-                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None])
+                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None], caresource)
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1272,7 +1275,118 @@ def extract_texas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return rows, stats
 
 
+def parse_ohio_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
+    """Ohio UPDL: paired status columns end before authorization/criteria prose."""
+    rows: list[dict[str, Any]] = []
+    for header in [w for w in words if w[4] == "Preferred"]:
+        line = sorted([w for w in words if abs(w[1] - header[1]) < 1], key=lambda w: w[0])
+        if " ".join(w[4] for w in line) != "Preferred Agents Non-Preferred Agents":
+            continue
+        legend = ruled_cell_text([w for w in words if header[1] < w[1] < header[3] + 20])
+        if "no PA required unless noted" not in legend or "(PA required)" not in legend:
+            continue
+        middle = [r[0] for r in rectangles if r[2] - r[0] < 1 and 300 < r[0] < 500 and
+                  r[1] < (header[1] + header[3]) / 2 < r[3]]
+        if not middle:
+            continue
+        divider = middle[0]
+        end = min([w[1] for w in words if w[1] > header[3] and
+                   (w[4] == "Length" or w[4] in ["Criteria:", "Criteria"])] + [580])
+        intervals = sorted(set((round(r[1], 1), round(r[3], 1)) for r in rectangles
+                               if r[2] - r[0] < 1 and abs(r[0] - 36) < 1 and
+                               r[3] - r[1] > 3 and r[1] > header[3] and r[3] < end))
+        for lo, hi in intervals:
+            for left, right, status in [(37, divider, "Preferred"), (divider, 760, "Non-preferred")]:
+                drug = ruled_cell_text([w for w in words if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi])
+                if not drug:
+                    continue
+                flags = extract_flags(drug)
+                if status == "Non-preferred" and "PA" not in flags:
+                    flags.append("PA")
+                notes = status + ("; PA" if "PA" in flags else "")
+                rows.append({"drug": drug, "tier": None, "status": status, "notes": notes,
+                             "flags": flags, "raw": f"{drug} | {notes}"})
+    return rows
+
+
+def extract_ohio_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "ohio-updl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = parse_ohio_words(page.get_text("words"), [tuple(d["rect"]) for d in page.get_drawings()])
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
+def parse_georgia_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """Georgia's P/NP copayment cells and PA/QLL columns have independent meanings."""
+    header = next((candidate for candidate in words if candidate[4] == "Preferred" and
+                   ruled_cell_text([w for w in words if abs(w[1] - candidate[1]) < 1]) == "Preferred Non-Preferred PA QLL"), None)
+    if header is None:
+        return []
+    edges = sorted(set(round(y, 1) for y in boundaries if y >= header[3] - 1))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        if hi - lo < 3:
+            continue
+        cells: list[list[tuple]] = [[], [], [], [], []]
+        for w in words:
+            if 55 <= w[0] < 552 and lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 246 else 1 if w[0] < 307 else 2 if w[0] < 383 else 3 if w[0] < 487 else 4].append(w)
+        drug, preferred, nonpreferred, pa, ql = [ruled_cell_text(c) for c in cells]
+        if (preferred, nonpreferred) not in [("P", ""), ("", "NP")]:
+            if drug and not preferred and not nonpreferred and not pa and not ql:
+                section = drug
+            continue
+        if not drug:
+            continue
+        status = "P" if preferred else "NP"
+        notes = "; ".join(x for x in [status, pa, ql] if x)
+        flags = (["PA"] if re.match(r"PA\b", pa) else []) + (["QL"] if ql == "QLL" else [])
+        rows.append({"drug": drug, "tier": None, "status": status, "notes": notes,
+                     "flags": flags, "section": section, "raw": f"{drug} | {notes}"})
+    return rows
+
+
+def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "georgia-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            boundaries = [v for d in page.get_drawings() if d["rect"].width > 490 and d["rect"].height < 2
+                          for v in (d["rect"].y0, d["rect"].y1)]
+            found = parse_georgia_words(page.get_text("words"), boundaries)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
+        return extract_georgia_pdf(path)
+    if source_url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
+        return extract_ohio_pdf(path)
+    if source_url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
+        return extract_ruled_plan_pdf(path, humana=False, caresource=True)
     if source_url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
         return extract_texas_pdf(path)
     if source_url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":

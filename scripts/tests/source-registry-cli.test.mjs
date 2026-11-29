@@ -68,6 +68,38 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     assert.match(full.stdout, /MISSING_ARCHIVE/)
     assert.notEqual(run('--cached-regressions', '--check-registry').status, 0)
     assert.notEqual(run('--cached-regressions', '--only=legacy').status, 0)
+    const pins = readFileSync(join(root, 'scripts/data/source-registry.json'), 'utf8')
+    for (const flag of ['--live', '--build', '--archive-only', '--check-registry', '--cached-regressions'])
+      assert.notEqual(run('--replay-reviewed', flag).status, 0)
+    assert.notEqual(run('--replay-reviewed', '--only=legacy').status, 0)
+    writeFileSync(join(root, 'scripts/source_rows.py'), 'raise SystemExit(7)\n')
+    assert.notEqual(run('--replay-reviewed').status, 0)
+    rmSync(join(root, cache))
+    writeFileSync(join(root, 'scripts/source_rows.py'), 'pass\n')
+    assert.notEqual(run('--replay-reviewed').status, 0) // success without output is a failure
+    writeFileSync(join(root, 'scripts/source_rows.py'), `import hashlib, json, pathlib, sys
+pathlib.Path('replay-called').touch()
+registry = json.loads(pathlib.Path('scripts/data/source-registry.json').read_text())
+signature = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
+for url in sys.argv[1:]:
+    entry = next(r for r in registry if r['url'] == url)
+    output = dict(sha256=entry['sha256'], script_signature=signature, layout='fixture', rows=[{}, {}], stats={})
+    pathlib.Path('data-gathering/rows/' + entry['sha256'] + '.json').write_text(json.dumps(output))
+`)
+    writeFileSync(join(root, 'sources/reviewed.pdf'), 'drift')
+    assert.notEqual(run('--replay-reviewed').status, 0)
+    assert.throws(() => readFileSync(join(root, 'replay-called')))
+    writeFileSync(join(root, 'sources/reviewed.pdf'), bytes)
+    assert.equal(run('--replay-reviewed').status, 0)
+    const replayed = readFileSync(join(root, cache), 'utf8')
+    assert.equal(run('--replay-reviewed').status, 0)
+    assert.equal(readFileSync(join(root, cache), 'utf8'), replayed)
+    assert.equal(readFileSync(join(root, 'scripts/data/source-registry.json'), 'utf8'), pins)
+    const extractor = readFileSync(join(root, 'scripts/source_rows.py'), 'utf8')
+    writeFileSync(join(root, 'scripts/source_rows.py'), extractor + "\npathlib.Path(__file__).write_text('pass')\n")
+    const changedDuringReplay = run('--replay-reviewed')
+    assert.notEqual(changedDuringReplay.status, 0)
+    assert.match(changedDuringReplay.stderr, /Extractor changed during replay/)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

@@ -298,3 +298,14 @@ are p (preferred generic; legend p.3); Humana retains its exact rows and limit. 
 source matches plus one known potassium gap; no mismatch/ambiguity/skip/acceptance. All three
 sources pass floors. BCBSTX URL 200; Medicaid 403 is inconclusive, with archived evidence
 retained. Exact pages/dates and next Ohio/Georgia reader work are in the expansion notes.
+
+### Ohio / Georgia reader review — 2026-11-29
+
+Ohio UPDL July 1, 2026: 2,148 rows on 108 drug-table pages, floor 1,719; example legend and
+criteria-only pages excluded. Georgia Medicaid October 1, 2026: 2,326 rows on all 77 pages,
+floor 1,861; P/NP cells independently counted. CareSource Georgia July 1, 2026: 1,987 rows
+on 53 table pages, floor 1,590; numeric/OTC tier anchors match independently. No archive edition
+changed. Ohio potassium replacement is outside its UPDL. Georgia Medicaid omits exact forms
+and strengths; CareSource prints oral potassium ER tablets but omits clopidogrel form/strength.
+These omissions remain partial rather than inferred benefits. Source replay now has a tested
+serial CLI with archive preflight, immutable pins and strict post-extraction checks.

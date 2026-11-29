@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -79,8 +80,10 @@ export function sourceProblems(entry, archive, bytes, rowData, signature, archiv
 
 async function main() {
   const args = process.argv.slice(2)
-  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|archive-only|live)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
-  const cached = args.includes('--cached-regressions')
+  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|replay-reviewed|archive-only|live)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
+  const replay = args.includes('--replay-reviewed')
+  const cached = args.includes('--cached-regressions') || replay
+  if (replay && args.includes('--cached-regressions')) throw new Error('Choose replay or cached checks, not both')
   if (cached && args.some(a => ['--build', '--check-registry', '--archive-only', '--live'].includes(a))) throw new Error('Cached regression checks cannot be combined with other source modes')
   if (args.includes('--build') && args.includes('--live')) throw new Error('Live checks cannot update registry pins')
   const manifest = read('sources/manifest.json')
@@ -103,6 +106,19 @@ async function main() {
   if (!targets.length) throw new Error(cached ? 'No source with a reviewed row floor matches this selection' : 'No source matches --only')
   const signature = digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12)
   const archives = latestArchives(manifest)
+  if (replay) {
+    for (const entry of targets) {
+      const path = entry.savedPath ? resolve(root, entry.savedPath) : null
+      if (path && !path.startsWith(resolve(root, 'sources') + '/')) throw new Error('Archive path escapes sources/')
+      const bytes = path && existsSync(path) ? readFileSync(path) : null
+      const problems = sourceProblems(entry, archives.get(entry.url), bytes, null, signature, true)
+      if (problems.length) throw new Error(`Replay blocked for ${entry.url}: ${problems.join(', ')}`)
+    }
+    const result = spawnSync('python3', ['scripts/source_rows.py', ...targets.map(r => r.url)], { cwd: root, stdio: 'inherit' })
+    if (result.error || result.status !== 0) throw new Error(`Source replay failed: ${result.error?.message ?? result.status}`)
+    if (digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12) !== signature)
+      throw new Error('Extractor changed during replay; rerun with stable source code')
+  }
   const results = []
   for (const entry of targets) {
     const path = entry.savedPath ? resolve(root, entry.savedPath) : null
@@ -111,7 +127,7 @@ async function main() {
     const rowPath = resolve(root, `data-gathering/rows/${entry.sha256}.json`)
     const hasCache = existsSync(rowPath)
     const rows = hasCache ? JSON.parse(readFileSync(rowPath, 'utf8')) : null
-    const unavailable = cached && !hasCache
+    const unavailable = cached && !replay && !hasCache
     const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, signature, args.includes('--archive-only') || unavailable)
     if (args.includes('--live')) {
       try {
@@ -128,9 +144,9 @@ async function main() {
   const failed = results.filter((r) => r.problems.length).length
   const unvalidated = results.filter(r => r.unvalidatedReason && !r.problems.length).length
   const passed = results.length - failed - unvalidated
-  console.log(`${cached ? 'Cached source regressions: ' : ''}${results.length} documents: ${passed} pass, ${failed} need work.${cached ? ` ${unvalidated} UNVALIDATED (row cache unavailable); ${registry.filter(r => r.minRows > 0).length-targets.length} other row-requiring sources outside this command.` : ''} ${JSON.stringify(counts)}`)
+  console.log(`${replay ? 'Replayed source regressions: ' : cached ? 'Cached source regressions: ' : ''}${results.length} documents: ${passed} pass, ${failed} need work.${cached ? ` ${unvalidated} UNVALIDATED (row cache unavailable); ${registry.filter(r => r.minRows > 0).length-targets.length} other row-requiring sources outside this command.` : ''} ${JSON.stringify(counts)}`)
   const report = args.find((a) => a.startsWith('--report='))?.slice(9)
-  if (report) writeFileSync(resolve(root, report), JSON.stringify({ ...(cached ? { mode: 'cached-regressions', unvalidated } : {}), counts, results }, null, 2) + '\n')
+  if (report) writeFileSync(resolve(root, report), JSON.stringify({ ...(cached ? { mode: replay ? 'replay-reviewed' : 'cached-regressions', unvalidated } : {}), counts, results }, null, 2) + '\n')
   process.exitCode = failed ? 1 : 0
 }
 
