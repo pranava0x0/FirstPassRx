@@ -1,0 +1,277 @@
+{
+  "id": "ky-potassium",
+  "label": "KY · Potassium replacement",
+  "stateCode": "KY",
+  "region": "Kentucky",
+  "topicId": "potassium",
+  "topic": "Potassium replacement",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-11-28",
+  "capturedAt": "2026-11-28",
+  "payers": [
+    {
+      "id": "ky-medicaid",
+      "name": "Kentucky Medicaid",
+      "shortName": "KY Medicaid",
+      "aka": "Kentucky Medicaid single Preferred Drug List: fee-for-service and every Medicaid managed care plan (Aetna Better Health of Kentucky, Humana Healthy Horizons in Kentucky, Passport by Molina Healthcare, UnitedHealthcare Community Plan, WellCare of Kentucky), one PBM (MedImpact)",
+      "pbm": "MedImpact",
+      "productName": "Kentucky Medicaid Preferred Drug List",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Kentucky Medicaid Preferred Drug List (PDL), October 2026",
+      "formularyUrl": "https://kyportal.medimpact.com/sites/default/files/2023-12/kentucky-medicaid-pdl.pdf",
+      "sourceIds": [
+        "ky-medicaid-pdl-2026-10"
+      ]
+    },
+    {
+      "id": "anthem-ky",
+      "name": "Anthem Blue Cross and Blue Shield (Kentucky)",
+      "shortName": "Anthem KY",
+      "pbm": "CarelonRx",
+      "productName": "Anthem 2026 Select Drug List — Four Tier (Kentucky individual)",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "Anthem 2026 Select Drug List — Four Tier (Kentucky individual), effective October 1, 2026",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_KY_IND.pdf",
+      "sourceIds": [
+        "anthem-ky-select-2026"
+      ]
+    },
+    {
+      "id": "uhc-ky",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "potassium-chloride",
+      "name": "Oral potassium chloride",
+      "shortName": "Potassium chloride",
+      "plainName": "Potassium replacement (oral)",
+      "description": "Oral potassium chloride only. Extended-release tablets, capsules, packets and liquids have product-specific administration instructions; do not automatically interchange them. Excludes potassium citrate, bicarbonate and IV products.",
+      "plainDescription": "Replaces potassium when food changes or a lower water-pill dose are not enough. Your dose depends on blood tests.",
+      "indication": "Treatment and prevention of hypokalemia",
+      "sourceIds": [
+        "ky-medicaid-pdl-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride (oral ER tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq ER tablet",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": "Confirm the exact oral product with Kentucky Medicaid before prescribing.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Coverage unconfirmed — outside this PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The October 2026 Kentucky PDL has no potassium chloride row. This is not proof of noncoverage or PA. The representative oral ER-tablet product and dose are label context only; an exact-product benefit lookup is required. Preserved the original November 6 source capture date; reviewed archived bytes November 28.",
+      "sourceIds": [
+        "ky-medicaid-pdl-2026-10",
+        "label-potassium-er-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "ky-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ky-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "ky-medicaid"
+    },
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride (oral ER tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq ER tablet",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Anthem Select four-tier Kentucky edition, effective October 1, 2026 (page footer), PDF p.63: potassium chloride ER oral tablet extended release 10/20/8 mEq is Tier 1 with no Notes marker. The crystal ER tablet and ER capsule are separate rows. The 20 mEq ER tablet is explicitly listed; release forms are not automatic substitutes. Preserved the original November 6 source capture date; reviewed archived bytes November 28.",
+      "sourceIds": [
+        "anthem-ky-select-2026",
+        "label-potassium-er-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "anthem-ky-select-2026"
+      ],
+      "restrictionSourceIds": [
+        "anthem-ky-select-2026"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "anthem-ky"
+    },
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride (oral ER tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq ER tablet",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "January 1, 2026 commercial PDL, PDF p.33: potassium chloride crys ER, potassium chloride ER and potassium chloride oral are separate Tier 1 rows without a marker. The document omits exact strength and dosage form. The 20 mEq oral ER tablet is representative label context, not exact-product confirmation. Preserved the original November 6 source capture date; reviewed archived bytes November 28.",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026",
+        "label-potassium-er-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "uhc-ky"
+    },
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride (oral ER tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq ER tablet",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Humana Premier Rx PDP formulary 26402 v18, updated November 2, 2026, PDF p.57: potassium chloride 10/20 mEq TABLET ER is Tier 2 with no utilization-management marker; MO means Mail Order. PARTICLES/CRYSTALS tablets, ER capsules and oral liquids have separate rows. No interchangeability inferred. Preserved the original November 6 source capture date; reviewed archived bytes November 28.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11",
+        "label-potassium-er-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "ky-medicaid-pdl-2026-10",
+      "label": "Kentucky Medicaid Preferred Drug List (PDL), October 2026",
+      "publisher": "Kentucky Department for Medicaid Services (MedImpact, single PBM)",
+      "type": "gov",
+      "url": "https://kyportal.medimpact.com/sites/default/files/2023-12/kentucky-medicaid-pdl.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-06"
+    },
+    {
+      "id": "label-potassium-er-2026-11-28",
+      "label": "DailyMed: potassium chloride extended-release tablets, monitoring and dosing",
+      "publisher": "National Library of Medicine / DailyMed",
+      "type": "gov",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02707146-331f-4511-a187-0152fc8bca85",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "anthem-ky-select-2026",
+      "label": "Anthem 2026 Select Drug List — Four Tier (Kentucky individual), effective October 1, 2026",
+      "publisher": "Anthem Blue Cross and Blue Shield",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_KY_IND.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-06"
+    },
+    {
+      "id": "uhc-commercial-pdl-2026",
+      "label": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-11-06"
+    },
+    {
+      "id": "humana-premier-rx-pdp-2026-11",
+      "label": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-11-02",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
