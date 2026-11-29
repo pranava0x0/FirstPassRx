@@ -40,6 +40,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   fresh clones, collapsed rows, stale/wrong editions, failed pages and archive drift. Status:
   **Fixed for available reviewed caches**; 214 one-row-floor sources remain outside this mode.
 
+- **2026-11-28 · Maryland UHC PDP reader · names and scope corrected.** The generic reader
+  emitted glyph/brand-column text inside names, spilled wrapped names into adjacent rows and
+  read appendix content. A scoped four-column reader now yields 1,912 clean rows on pp.31–94,
+  matching physical tier anchors; appendices rejected. G-row reference brands no longer cause
+  false brand-presence contradictions. Existing PDP audit: 135 OK, seven ambiguous, zero
+  mismatches/skips. The broader MD audit still has unsupported Medicaid/Aetna sources and
+  other payer findings; those remain open. Status: **Reader fixed**, not blanket data acceptance.
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**

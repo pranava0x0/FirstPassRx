@@ -85,3 +85,12 @@ MassHealth's p.59 lists ER minocycline 105/135 mg without PA and 45/55/65/80/90/
 p.431's criteria contradict the latter for 55/65/80/115 mg. Preserve the strength-specific
 alphabetic findings, but explicitly flag the criteria conflict for confirmation. BCBSMA p.31's
 nitrofurantoin suspension is separate from macrocrystal capsules; split its product label.
+
+Independent continuation review checked the eight DC potassium/clopidogrel cells and their
+exact source scopes: three verified, five partial; source omissions remain partial and Medicaid
+potassium is unconfirmed. The audit retains 13 OK and one known gap, without acceptances.
+UHC commercial and AmeriHealth row totals match physical tier/status counts. Kaiser review
+found and fixed 166 omitted rows beside shaded headings (1,841 now match). Antibiotic conflict
+edits preserve the source contradictions and separate formulations; no additional cell change
+was required. Further reader/price findings and test evidence are in `docs/data-audit.md` and
+`docs/test-maintenance.md`.

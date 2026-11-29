@@ -126,3 +126,8 @@ Use `npm run sources:check-cached` alone for the fast local regression check (al
 run unit tests without PDF caches, but the printed UNVALIDATED count means source extraction
 was not checked. `npm run sources:check` is still the full strict validation command and fails
 for missing caches. No downloads or pin updates happen in either checker.
+
+Maryland Part D now has a reviewed 1,530-row floor: 1,912 clean rows on all 64 main formulary
+pages (31–94), matching independent tier anchors. The quantity-limit and non-Part-D appendices
+are excluded. This brings protected row sources to 50 and legacy one-row floors to 213.
+After the serial replay, all 50 protected caches pass; full gate: 296/510 pass, 214 need work.

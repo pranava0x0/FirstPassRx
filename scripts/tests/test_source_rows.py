@@ -280,6 +280,25 @@ class UhcRows(unittest.TestCase):
         self.assertEqual(rows[1]['section'], 'New class')
         self.assertEqual(P.parse_uhc_lines(lines[6:]), [])
 
+    def test_pdp_keeps_bold_brands_and_wrapped_names_but_rejects_appendices(self) -> None:
+        def line(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 20, y + 10, text, bold)
+        lines = [line(65, 78, 'Drug name'), line(359, 67, 'Brand'),
+                 line(414, 85, 'tier'), line(453, 73, 'Coverage rules'),
+                 line(55, 110, 'C1'), line(65, 109, 'clopidogrel 75 mg oral tablet'),
+                 line(380, 109, 'G'), line(428, 109, '1'), line(453, 109, 'QL'),
+                 line(65, 132, 'Cardiovascular drugs', True), line(65, 158, 'BRAND (Oral Capsule', True),
+                 line(65, 170, 'Extended Release)', True), line(380, 158, 'B'),
+                 line(428, 158, '3'), line(453, 158, 'PA;'), line(453, 170, 'QL')]
+        rows = P.parse_uhc_pdp_lines(lines, [(130, 150)])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75 mg oral tablet', 'BRAND (Oral Capsule Extended Release)'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '3'])
+        self.assertEqual([r['generic'] for r in rows], [True, False])
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['section'], 'Cardiovascular drugs')
+        for missing in ['tier', 'Brand', 'Coverage rules', 'Drug name']:
+            self.assertEqual(P.parse_uhc_pdp_lines([l for l in lines if l[4] != missing], []), [])
+
 
 if __name__ == '__main__':
     unittest.main()
