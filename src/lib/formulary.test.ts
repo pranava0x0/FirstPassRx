@@ -145,6 +145,29 @@ describe('a pick the plan document does not list is not shown as covered', () =>
   })
 })
 
+describe('potassium and clopidogrel cells follow their plan documents', () => {
+  it('lists brand Plavix as a PA item where a Medicaid PDL puts it in the non-preferred column', () => {
+    for (const [guideId, payerId] of [['ky-antiplatelets', 'ky-medicaid'], ['tx-antiplatelets', 'tx-medicaid']] as const) {
+      const r = getGuideView(guideId).getRecord(payerId, 'clopidogrel')
+      const plavix = r?.paRequired.find((p) => /plavix/i.test(p.drug))
+      expect(plavix?.outcome, `${guideId}/${payerId}`).toBe('pa')
+      expect(r?.verificationNote, `${guideId}/${payerId}`).not.toMatch(/No PA criterion is inferred/)
+    }
+  })
+
+  it('names the Florida Blue tier the way the guide legend does', () => {
+    for (const [guideId, classId] of [['fl-potassium', 'potassium-chloride'], ['fl-antiplatelets', 'clopidogrel']] as const) {
+      expect(getGuideView(guideId).getRecord('florida-blue', classId)?.tier, guideId).toBe('Tier 3 (Low-Cost Generic)')
+    }
+  })
+
+  it('does not deny the Klor-Con rows the Mass General Brigham formulary prints', () => {
+    const note = getGuideView('ma-potassium').getRecord('mgb', 'potassium-chloride')?.verificationNote
+    expect(note).toMatch(/Klor-Con brand tablets .* Tier 2 rows on PDF p\.50/)
+    expect(note).not.toMatch(/does not establish brand coverage/)
+  })
+})
+
 // Records that list one product as both covered and a barrier, found 2026-11-22 (most are
 // per-strength or per-indication splits that need the source re-read). Fix and delete; never add.
 const KNOWN_COVERED_AND_BARRIER = new Set([

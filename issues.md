@@ -2,6 +2,21 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · result card · a pick the plan list does not confirm read as covered — Fixed.**
+  130 cells whose tier or restriction says coverage is unconfirmed or "not a PDL class" (five
+  of them the new Medicaid potassium cells) were headed "Preferred option" and, under Coverage
+  detail, told the doctor the plan "is likely to cover" the drug. Root cause (code bug): the card
+  never read the wording the across-states view already treats as unconfirmed. Both now use
+  `coverageUnconfirmed()` in `src/lib/paRequest.ts`; the card is headed "Coverage not confirmed"
+  and repeats the plan note. Test in `ResultCard.test.tsx`.
+- **2026-11-29 · potassium and clopidogrel review · four cell corrections, one question open.**
+  Read all 64 new cells against the archived documents: picks, tiers and restrictions match.
+  Fixed: brand Plavix added as a PA item for Kentucky and Texas Medicaid (non-preferred column;
+  Texas PDL p.3 states the PA rule), Florida Blue tier named as its legend does, and the Mass
+  General Brigham note no longer denies the Klor-Con rows printed on p.50. Edits in
+  `scripts/data/review-fixes-2026-11-29-round2.json`; tests in `formulary.test.ts`. Open: the
+  across-states view shows every partial pick as Unknown, so clopidogrel reads "10% preferred"
+  across ten Medicaid plans whose lists name it as preferred.
 - **2026-11-29 · exact-label alternatives/barrier duplicates · Fixed for all six exact cases.**
   Four VA Anthem NSAIDs, TN adalimumab-adbm and NC fidaxomicin appeared in both lists.
   Removed only the alternatives; existing barriers and all matching citations remain.

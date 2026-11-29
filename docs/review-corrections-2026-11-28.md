@@ -122,3 +122,17 @@ Exact edits: `scripts/data/review-fixes-2026-11-29.json`, applied with
 Removals are one-time migrations: replay against the prior revision; reapplying to an already
 fixed revision fails without writing. Future recurring validation uses the source/cell audit
 and all-guide semantic tests. Build outputs are regenerated separately and repeat identically.
+
+## Potassium and clopidogrel, second pass (2026-11-29)
+
+All 64 new cells were read against the archived plan documents. Six edits in
+`scripts/data/review-fixes-2026-11-29-round2.json`: brand Plavix listed as a PA item for
+Kentucky Medicaid (PDL p.11) and Texas Medicaid (PDL p.75; rule on p.3), the two Florida Blue
+tiers named "Tier 3 (Low-Cost Generic)" as the legend on p.4 does, and the Mass General Brigham
+potassium note corrected for the Klor-Con rows on p.50. Adds are idempotent; the note rewrites
+are plain field sets, so a re-run changes nothing.
+
+Left as is: AmeriHealth Caritas DC and Kaiser Mid-Atlantic cover the 20 mEq tablet through the
+microencapsulated-crystals row, which is an ER tablet, so the pick name stands. UnitedHealthcare
+marks brand Plavix "E" (excluded, or PA in three other states); not added until the Kentucky
+plan's own exclusion list is read.
