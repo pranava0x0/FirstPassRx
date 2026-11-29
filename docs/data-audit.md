@@ -293,3 +293,12 @@ NC common-six rerun after the Prime reader repair: 260 OK, zero acceptances, fou
 pass or automatic data changes. Exact requested IDs: nc-acid-reflux, nc-thyroid,
 nc-oral-steroids, nc-antibiotics, nc-bph, nc-loop-diuretics. The earlier misspelled two IDs
 produced only a four-guide report; explicit scope validation now prevents that error.
+
+
+Reviewed-fix write specification (2026-11-29): when an exact label exists in both
+`alternatives` and `paRequired`, `removeItem` must specify `collection`. An omitted or invalid
+collection is an error. Any unmatched or invalid operation makes the entire batch fail
+without writing, including valid operations earlier in the batch. This prevents a duplicate
+alternative cleanup from deleting the PA barrier or partially applying a review file. The
+isolated CLI fixture verifies both failure atomicity and explicit removal preserving the
+barrier/citations. Unambiguous legacy removals retain their behavior.

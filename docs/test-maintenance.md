@@ -125,3 +125,7 @@ than accepting a partial success object. Reject task errors, invalid counts, inc
 totals and budget overruns. Require an explicit results path and optional explicit historical
 section; report validation does not claim a fresh browser run. UAT scripts and JSON matrices
 select script fixtures through test:changed, without unrelated application tests.
+
+Reviewed-removal fixtures use synthetic records with the same label in both collections;
+they assert barrier preservation and byte-identical input after a failed mixed batch. These
+checks cover update safety without locking tests to a live plan's current tier or inventory.
