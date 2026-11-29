@@ -1,6 +1,7 @@
 // Protect mineral products before the audit drops counterions from ordinary drug names.
 export function auditDrugText(text) {
-  const normalized = text.replace(/\bk[- ]?tab\b/g, 'ktab').replace(/\bcpcr\b/g, 'capsule er')
+  const normalized = text.replace(/\bpotassium cl\b/g, 'potassium chloride')
+    .replace(/\bk[- ]?tab\b/g, 'ktab').replace(/\bcpcr\b/g, 'capsule er')
     .replace(/\b(potassium|sodium|calcium|magnesium)[ -]+(chloride|citrate|bicarbonate|carbonate|phosphate|sulfate|oxide)\b/g, '$1$2')
   return /\bpotassiumchloride\b/.test(normalized) ? normalized.replace(/\bpack\b/g, 'packet') : normalized
 }
@@ -9,8 +10,8 @@ export function auditRowNames(row) {
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
-    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true)
+  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
+    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) || row.layout === 'texas-pdl-mupdf'
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
     if (!name) continue

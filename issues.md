@@ -1102,3 +1102,19 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   in the same note. AL common-six: 264 OK, four prior accepted, 12 NOT_FOUND, five ambiguities,
   zero mismatches or skips. MA common-six remains 485 OK, ten NOT_FOUND, two mismatches,
   19 ambiguities, zero skips. No new acceptance was added.
+
+- **2026-11-28 · source readers · Florida AHCA/Blue and Texas Performance had no rows.**
+  AHCA's HIC3 grid now preserves explicit product, generic name, ages and Yes/No/conditional
+  auto-PA text; 4,632 rows match physical maximum-age anchors on 81 pages. Missing minimum
+  age remains unknown. Florida Blue and TX Performance use short vertical rule segments to
+  close whole rows: 3,030 / 2,614 rows match independent tier anchors. Generic reference brands
+  remain reference-only; the auditor recognizes AHCA's potassium CL abbreviation. Status:
+  **Fixed for these archived editions**; Prime NC/IL layouts remain separate parser gaps.
+
+- **2026-11-28 · Texas source validation · prose was counted as preferred drugs.** The
+  generic parser returned 5,738 rows, including criteria and footer prose. A source-scoped
+  physical-cell reader returns 2,346 rows across all 74 main-table pages, with a 1,877 floor.
+  It derives varying class dividers from headers, preserves independent cell wrapping and
+  headerless continuation grids, and excludes clinical criteria/subclass/footer text. The
+  separate four-column appendices remain unsupported. Generic aliases on branded Texas rows
+  cannot contradict the independently listed generic. Status: **Main table fixed**.
