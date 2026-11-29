@@ -224,3 +224,20 @@ Reproduce: `node scripts/audit-cells.mjs --state=TX
 --guides=tx-potassium,tx-antiplatelets --no-extract`. Next prioritize Ohio (one Medicaid reader
 before its complete four-payer batch), then Georgia (Medicaid/CareSource readers). The repaired
 Anthem/UHC/Humana sources already support those batches; exact product review is still required.
+
+## Ohio continuation — November 29
+
+Two complete four-payer guides add eight cells: three verified, five partial. UPDL p.27 lists
+clopidogrel 75 mg as Preferred without a PA annotation, but omits form. Potassium replacement
+has no row; its representative ER tablet is explicitly unconfirmed, not denied or presumed PA.
+Anthem OH pp.57/64 lists the clopidogrel oral tablet (Tier 2, QL; omitted strength/limit) and
+potassium ER tablets 8/10/20 mEq (Tier 1, blank Notes). UHC's omitted forms/strengths remain
+partial. Humana's exact 75 mg and 20 mEq ER products retain the reviewed national evidence.
+New-cell audit: seven OK, one explicit Medicaid potassium NOT_FOUND; no mismatch, ambiguity,
+skip or acceptance. Original source access dates remain intact; review date November 29.
+All four sources pass reviewed floors; Ohio's live source returned 200. The priority reports
+now show 11 remaining jurisdictions for each ingredient.
+
+Reproduce: `node scripts/audit-cells.mjs --state=OH
+--guides=oh-potassium,oh-antiplatelets --no-extract`; replay its repaired source with
+`npm run sources:replay -- --only=oh-medicaid-updl-2026-07`.
