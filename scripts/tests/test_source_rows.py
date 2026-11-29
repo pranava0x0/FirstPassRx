@@ -206,5 +206,25 @@ class DistrictRows(unittest.TestCase):
         self.assertEqual(P.parse_amerihealth_words(words[3:], [125, 158, 182, 210], [278, 405]), [])
 
 
+class KaiserRows(unittest.TestCase):
+    def test_mixed_tiers_preserve_medical_benefit_and_wrapped_rows(self) -> None:
+        words = [word(170, 70, 'Name of drug'), word(380, 70, 'Drug Tier'),
+                 word(455, 70, 'Restrictions/Limits'), word(56, 87, 'furosemide'),
+                 word(358, 87, '1, 3'), word(450, 87, 'MB'),
+                 word(56, 110, 'potassium chloride'), word(358, 110, '1, 2, 3, MSD'),
+                 word(450, 110, 'MB'), word(56, 137, 'wrapped drug'),
+                 word(56, 149, 'oral tablet'), word(358, 137, '3'),
+                 word(450, 137, 'PA,'), word(450, 149, 'QL'),
+                 word(56, 170, 'invalid drug'), word(358, 170, 'MB')]
+        rows = P.parse_kaiser_words(words, [84, 104, 132, 165, 190], [356, 447])
+        self.assertEqual([r['drug'] for r in rows], ['furosemide', 'potassium chloride', 'wrapped drug oral tablet'])
+        self.assertEqual([r['tier'] for r in rows], ['1, 3', '1, 2, 3, MSD', '3'])
+        self.assertEqual(rows[0]['notes'], 'MB')
+        self.assertEqual(rows[0]['flags'], ['MB'])
+        self.assertEqual(rows[2]['flags'], ['PA', 'QL'])
+        self.assertEqual(P.parse_kaiser_words(words[3:], [84, 104, 132, 165], [356, 447]), [])
+        self.assertEqual(P.parse_kaiser_words(words, [84, 104, 132, 165], []), [])
+
+
 if __name__ == '__main__':
     unittest.main()

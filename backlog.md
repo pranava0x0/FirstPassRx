@@ -122,7 +122,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Full gate totals will be refreshed after the source repair pass.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS mixed tiers/MB now parse independently (1,675 rows). Full gate totals will be refreshed after the source repair pass.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in

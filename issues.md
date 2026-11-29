@@ -403,10 +403,11 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
 
 - **2026-11-24 · DC common-drug audit — extraction repaired 2026-11-28.**
   DC PDL now yields 1,963 rows and AmeriHealth 5,264; all four sources parse. Common-six rerun:
-  305 OK, 17 NOT_FOUND, four FLAG_MISMATCH, 19 AMBIGUOUS, zero skipped. Kaiser brand-only
+  After the Kaiser mixed-tier repair: 303 OK, 19 NOT_FOUND, ten FLAG_MISMATCH, 13 AMBIGUOUS, zero skipped. Kaiser brand-only
   absence claims still fall back to generic rows (Konvomep, Khindivi, Lasix ONYU, Soaanz).
-  Review product identity before accepting flags; its mixed numeric-tier/MB rows also need
-  a geometry reader. New DC potassium/clopidogrel: 13 OK, one explicit Medicaid potassium
+  Review product identity before accepting flags; mixed numeric-tier/MB rows now have
+  a tested geometry reader (1,675 rows). The ten mismatch checks are generic fallback matches,
+  not exact brand matches; no absence claim was automatically accepted. New DC potassium/clopidogrel: 13 OK, one explicit Medicaid potassium
   NOT_FOUND, zero skips/mismatches/ambiguities. No blanket acceptance added.
 
 - **CareFirst (MD/DC) extraction — FIXED 2026-11-28.** The PDF
