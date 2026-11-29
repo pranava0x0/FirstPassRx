@@ -68,3 +68,11 @@ The edits are in `scripts/data/review-fixes-2026-11-28-clinical.json`. Findings 
 (directions that come from the shared label table, doxycycline 20 mg in 31 cells, process notes
 shown to users, and three code findings) are listed in `issues.md` and `backlog.md`.
 The subsequent whole-dataset correction above resolves doxycycline 20 mg in 32 cells.
+
+Review code follow-up: committed guide deletion is now caught against the origin/main merge
+base; artifact changes select the secret scan and deterministic priority gates. Returning to a
+loaded guide invalidates an outstanding load while initial deep links still hydrate. Alternative
+prices now preserve captured vaginal forms, normalize paired trailing units, compare percent
+strengths, and keep RespiClick/Digihaler from borrowing HFA quotes. Ventolin sulfate/base spelling
+is scoped to the HFA rule and backed by the [official label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d92c5d6b-ff10-4087-36a2-1cfc464cb967).
+Source readers and remaining exact-product gaps are detailed in `docs/data-audit.md`.

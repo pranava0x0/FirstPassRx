@@ -629,3 +629,34 @@ describe('Dovato cash rule', () => {
     expect(goodRxPrice(name)?.price).not.toBe(3223)
   })
 })
+
+
+describe('alternative labels retain captured products and reject other strengths/devices', () => {
+  it.each(['Vagifem (estradiol vaginal insert)', 'Yuvafem 10 mcg', 'Jinteli 1-5 mg-mcg', 'Ventolin HFA 108 mcg/act'])('restores the captured GoodRx price for %s', name => {
+    expect(goodRxPrice(name, name)).not.toBeNull()
+  })
+  it('retains the exact vaginal cream Cost Plus capture', () => {
+    const name = 'estradiol vaginal cream 0.01%'
+    expect(costPlusPrice(name, name)).not.toBeNull()
+    expect(costPlusUrl(name, name)).toContain('estradiol-0_01-')
+  })
+  it.each(['tacrolimus 0.03% ointment', 'tretinoin 0.05% cream', 'tretinoin 0.1% cream'])('does not borrow a captured concentration for %s', name => {
+    expect(goodRxPrice(name, name)).toBeNull()
+    // A captured Cost Plus variant may be used, but the old concentration must never be shown.
+    const point = costPlusPrice(name, name)
+    if (point) expect(point.quantity).toContain(name.match(/\d+(?:\.\d+)?%/)![0])
+  })
+  it('keeps prices for the captured concentrations', () => {
+    expect(costPlusPrice('tacrolimus 0.1% ointment', 'tacrolimus 0.1% ointment')).not.toBeNull()
+    expect(costPlusPrice('tretinoin 0.025% cream', 'tretinoin 0.025% cream')).not.toBeNull()
+  })
+  it('withholds HFA price and product link from dry powder devices', () => {
+    for (const name of ['ProAir RespiClick', 'ProAir Digihaler']) {
+      expect(goodRxPrice(name, name)).toBeNull()
+      expect(costPlusPrice(name, name)).toBeNull()
+      expect(costPlusUrl(name, name)).toBeNull()
+      expect(goodRxUrl(name, name)).not.toContain('?')
+    }
+    expect(goodRxPrice('Olanzapine', '5 mg orally disintegrating tablet')).toBeNull()
+  })
+})
