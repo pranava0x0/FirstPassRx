@@ -94,3 +94,31 @@ found and fixed 166 omitted rows beside shaded headings (1,841 now match). Antib
 edits preserve the source contradictions and separate formulations; no additional cell change
 was required. Further reader/price findings and test evidence are in `docs/data-audit.md` and
 `docs/test-maintenance.md`.
+
+
+## November 29 source and role follow-up
+
+- NC Prime PDF p.28 prints generic levothyroxine tablets (including 50 mcg) at Tier 1;
+  the separate Synthroid brand row is Tier 2. Corrected the generic record and replaced
+  its incorrect combined-tier note; source access remains November 10. Archive SHA-256:
+  `8cbf7dcd446b5b8f655c6078b0c5ea96b253e8dcb95a00608a22b82c5c1d0e38`.
+- NC fidaxomicin 200 mg already had its correct PA/ST/QL barrier. Removed the exact duplicate
+  alternative. Four VA Anthem NSAIDs and TN adalimumab-adbm had the same duplicated role;
+  their existing step/PA barriers and matching source IDs remain unchanged. No product or
+  source citation is lost. Six resolved exception entries were removed; the remaining seven
+  pick/barrier cases remain under review. The generic invariant prevents new exact-label
+  alternative/barrier duplicates without pinning a future edition's tier.
+- Two exact cash-gap entries leave the covered-alternative ledger because those names now
+  appear only as barriers. No cash capture was added. Medication search retains the products;
+  generated canonical labeling changes for the adalimumab-adbm alias preserve its contexts.
+- Voquezna was already partial/unconfirmed; it remains unchanged. The tadalafil 2.5 mg
+  alternative was intentionally retained: the [label §2.6](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abcb2cda-9b3f-45f6-ad5f-c2370b0dd114)
+  specifies renal-adjusted BPH starting dosing (rechecked November 29). A match to the PAH
+  20 mg row does not establish its plan benefit. Prednisone solution and UHC E-tier findings
+  still need exact-product/source review; no blanket audit acceptances were added.
+
+Exact edits: `scripts/data/review-fixes-2026-11-29.json`, applied with
+`node scripts/apply-cell-fixes.mjs scripts/data/review-fixes-2026-11-29.json`.
+Removals are one-time migrations: replay against the prior revision; reapplying to an already
+fixed revision fails without writing. Future recurring validation uses the source/cell audit
+and all-guide semantic tests. Build outputs are regenerated separately and repeat identically.

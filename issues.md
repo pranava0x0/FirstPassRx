@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · exact-label alternatives/barrier duplicates · Fixed for all six exact cases.**
+  Four VA Anthem NSAIDs, TN adalimumab-adbm and NC fidaxomicin appeared in both lists.
+  Removed only the alternatives; existing barriers and all matching citations remain.
+  Added an all-guide semantic guard and removed six resolved exceptions. Seven broader
+  preferred-pick/barrier splits remain under review. NC generic levothyroxine's Tier 2
+  transcription also corrected to printed Tier 1, retaining the brand's Tier 2 finding.
+
 - **2026-11-29 · audit CLI scope · Fixed.** A mixed list of valid and misspelled requested
   guides silently omitted the unknown IDs, producing a partial report. Every explicit ID
   must now exist in the selected state. Unknown/repeated flags, empty values and values on

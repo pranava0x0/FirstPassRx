@@ -302,3 +302,9 @@ without writing, including valid operations earlier in the batch. This prevents 
 alternative cleanup from deleting the PA barrier or partially applying a review file. The
 isolated CLI fixture verifies both failure atomicity and explicit removal preserving the
 barrier/citations. Unambiguous legacy removals retain their behavior.
+
+After reviewed NC corrections, the six-guide audit is 261 OK, zero acceptances, four NOT_FOUND,
+31 FLAG_MISMATCH, nine ambiguous and 122 skipped. BCBS NC's remaining mismatch is the solution
+step flag on p.23; the other 30 are UHC findings, including E-tier versus not-printed semantics.
+All 122 skips are Medicaid. 806 alternative notes trigger the existing PA/step detectors across
+the dataset; these are unreviewed role candidates, not automatically valid migrations.

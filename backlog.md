@@ -12,16 +12,23 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 ## High
 
 - **Review NC common-six findings before further expansion** (high; 2026-11-29).
-  The repaired NC Prime reader exposes a Tier 2 vs printed Tier 1 levothyroxine pick (PDF
-  p.28), a no-PA fidaxomicin alternative with PA/ST/QL printed (p.10), and a Voquezna lookup
-  gap. Verify exact rows/indication before edits. The 2.5 mg tadalafil BPH alternative was
-  deliberately retained for renal-adjusted starting dosing (label §2.6); the audit
-  must not use PAH tadalafil 20 mg as its evidence or call the lower strength invalid. Separate UHC E-tier exclusions from true
-  “not printed” contradictions. Medicaid extraction gaps remain explicit. Reproduce with
-  `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
-  **Audit scope CLI DONE 2026-11-29:** every requested guide must exist in the selected
-  state; unknown/repeated flags, empty selectors and values on boolean flags fail before
-  extraction/output. Isolated CLI fixtures cover valid selection and rejected partial scopes.
+  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
+  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
+  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
+  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
+  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
+  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
+  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
+  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
+  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
+  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
+  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
+  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
+  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
+  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
+  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
+  arguments fail before extraction/output. Reviewed removals now require an explicit collection
+  for ambiguous labels; bad batches fail without partial writes.
 
 - **UI acceptance gate before further states** (high; 2026-11-29). Ohio/Georgia are the
   coverage checkpoint; pause new-state additions until the product-matching findings below
@@ -38,6 +45,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   - **Barrier wording:** distinguish exclusions, nonformulary and quantity limits from actual
     PA requirements; “Needs plan approval” and a PA request must not imply PA overcomes an
     exclusion. Preserve the source-specific next step.
+  - **Review potentially gated alternatives:** 806 current alternative notes trigger the existing
+    PA/step detectors. These are candidates, including conditional/brand-specific language,
+    not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
+    Ensure a confirmed gate has the correct badge and request action.
   - Extend deterministic UAT beyond the old six tasks: keyboard/empty search, comparison
     strength isolation, map unknowns, worksheet context isolation and incomplete exports.
     Existing raw process-note and hidden-direction tasks remain separately tracked below.

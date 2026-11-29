@@ -12,6 +12,14 @@ const getGuideView = (id: string) => {
 }
 
 describe('covered alternatives preserve route and indication', () => {
+  it('does not duplicate the same exact product as both an alternative and a plan barrier', () => {
+    for (const g of guides) for (const r of g.records) {
+      const barriers = new Set(r.paRequired.map(item => item.drug))
+      for (const alternative of r.alternatives ?? []) {
+        expect(barriers.has(alternative.drug), `${g.id}/${r.payerId}/${r.classId}: ${alternative.drug}`).toBe(false)
+      }
+    }
+  })
   it('lists products rather than absence placeholders as alternatives', () => {
     for (const g of guides) for (const r of g.records) for (const a of r.alternatives ?? []) {
       expect(a.drug, `${g.id}/${r.payerId}/${r.classId}`).not.toMatch(/^\s*\(?(?:none\b|n\/?a\b|not (?:listed|covered)\b|no (?:covered|preferred|alternatives?)\b|unknown\b|tbd\b)/i)
@@ -140,10 +148,6 @@ describe('a pick the plan document does not list is not shown as covered', () =>
 // Records that list one product as both covered and a barrier, found 2026-11-22 (most are
 // per-strength or per-indication splits that need the source re-read). Fix and delete; never add.
 const KNOWN_COVERED_AND_BARRIER = new Set([
-  'va-nsaids|anthem-commercial|nsaid-oral|celecoxib oral capsule',
-  'va-nsaids|anthem-commercial|nsaid-oral|diclofenac potassium oral capsule',
-  'va-nsaids|anthem-commercial|nsaid-oral|diclofenac-misoprostol oral tablet delayed release',
-  'va-nsaids|anthem-commercial|nsaid-oral|ibuprofen-famotidine oral tablet',
   'va-weight|sentara-commercial|aom-oral|Phentermine (weight management)',
   'md-lipids|kpmidatlantic|pcsk9|Evolocumab (Repatha)',
   'md-migraine|kpmidatlantic|gepant-acute|Rimegepant (Nurtec ODT)',
@@ -151,8 +155,6 @@ const KNOWN_COVERED_AND_BARRIER = new Set([
   'dc-weight|dc-medicaid|aom-oral|Phentermine (weight management)',
   'dc-migraine|kpmidatlantic|gepant-acute|Rimegepant (Nurtec ODT)',
   'mi-weight|bcbsm|aom-oral|Phentermine (weight management)',
-  'tn-immunology|tn-medicaid|tnf-inhibitor|adalimumab-adbm',
-  'nc-antibiotics|bcbs-nc|abx-cdiff|Fidaxomicin (tablet 200 mg, Dificid)',
 ])
 
 describe('KNOWN_COVERED_AND_BARRIER', () => {
