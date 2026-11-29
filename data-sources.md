@@ -314,3 +314,10 @@ Ohio potassium/clopidogrel (November 29): eight cells across the existing four-p
 three verified/five partial. Seven source matches plus the explicitly unconfirmed Medicaid
 potassium product; no mismatch/ambiguity/skip/acceptance. Exact rows and missing form/strength
 qualifications are in `docs/expansion-potassium-clopidogrel.md`; access dates preserved.
+
+Georgia potassium/clopidogrel (November 29): ten cells across the existing five-payer roster,
+four verified/six partial. All ten source checks match without mismatch/ambiguity/skip/acceptance.
+State Medicaid and CareSource/Anthem omitted forms/strengths remain partial; P/NP copayment
+labels are independent from PA. Exact pages and preserved capture dates are in the expansion
+notes. All repaired source URLs returned 200. State expansion is gated on the requested PR
+and UI/UAT review and backlog triage.

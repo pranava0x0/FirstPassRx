@@ -67,8 +67,8 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 | Montelukast Sodium | AL, CA, DC, FL, GA, IL, KY, MI, NC, NY, OH, PA, TN, TX, VA, WA | 7,927,762 |
 | Latanoprost | AL, CA, DC, FL, GA, IL, MA, MD, MI, NC, NY, OH, PA, TX, VA, WA | 7,021,759 |
 | Spironolactone | DC, GA, IL, KY, MA, MI, NC, OH, PA, TN, TX, VA, WA | 3,879,776 |
-| Potassium Chloride | CA, GA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 6,134,495 |
-| Clopidogrel Bisulfate | CA, GA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 5,410,648 |
+| Potassium Chloride | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 5,501,427 |
+| Clopidogrel Bisulfate | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 4,936,731 |
 | Donepezil Hcl | AL, FL, GA, IL, NY, TN, TX | 2,868,760 |
 | Glipizide | CA, IL | 1,300,531 |
 | Hydralazine Hcl | DC, GA | 330,765 |
