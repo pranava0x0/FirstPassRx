@@ -300,5 +300,41 @@ class UhcRows(unittest.TestCase):
             self.assertEqual(P.parse_uhc_pdp_lines([l for l in lines if l[4] != missing], []), [])
 
 
+class RuledPlanRows(unittest.TestCase):
+    def test_humana_requires_full_header_and_preserves_wrapped_names_and_limits(self) -> None:
+        words = [word(180, 40, 'DRUG'), word(215, 40, 'NAME'), word(406, 40, 'TIER'),
+                 word(470, 40, 'UTILIZATION'), word(470, 55, 'MANAGEMENT'), word(470, 70, 'REQUIREMENTS'),
+                 word(38, 90, 'clopidogrel 75 mg TABLET'), word(300, 89, 'MO'), word(416, 90, '1'), word(449, 90, 'QL(30 per 30 days)'),
+                 word(38, 113, 'BRAND 10 mg TABLET'), word(38, 125, 'EXTENDED RELEASE MO'),
+                 word(416, 118, '3'), word(460, 113, 'PA,'), word(460, 125, 'ST'),
+                 word(38, 670, 'footer'), word(416, 670, '4')]
+        rows = P.parse_humana_words(words, [84.7, 108, 145, 664, 690])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75 mg TABLET', 'BRAND 10 mg TABLET EXTENDED RELEASE'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'ST'])
+        self.assertEqual([r['generic'] for r in rows], [True, False])
+        self.assertEqual(P.parse_humana_words(words[6:], [84.7, 108, 145]), [])
+
+    def test_anthem_tier_rectangles_keep_wrapped_strengths_and_halves_separate(self) -> None:
+        words = []
+        rectangles = []
+        for left in [0, 279]:
+            words += [word(left + 34, 32, 'Drug'), word(left + 64, 32, 'Name'), word(left + 176, 32, 'Tier'),
+                      word(left + 220, 32, 'Notes'), word(left + 34, 60, 'potassium chloride er oral'),
+                      word(left + 34, 72, 'tablet extended release 10'), word(left + 34, 84, 'meq, 20 meq, 8 meq'),
+                      word(left + 174, 72, 'Tier'), word(left + 196, 72, '1'),
+                      word(left + 34, 103, 'clopidogrel oral tablet'), word(left + 174, 103, 'Tier'),
+                      word(left + 196, 103, '2'), word(left + 220, 103, 'QL')]
+            rectangles += [(left + 155.5, 52, left + 218, 98), (left + 155.5, 98, left + 218, 120)]
+        rows = P.parse_anthem_words(words, rectangles)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride er oral tablet extended release 10 meq, 20 meq, 8 meq')
+        self.assertEqual(rows[1]['drug'], 'clopidogrel oral tablet')
+        self.assertEqual(rows[1]['flags'], ['QL'])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Notes'], rectangles), [])
+        shifted = [(w[0], w[1] + 55, w[2], w[3] + 55, *w[4:]) for w in words]
+        self.assertEqual(len(P.parse_anthem_words(shifted, [(x0, y0 + 55, x1, y1 + 55) for x0, y0, x1, y1 in rectangles])), 4)
+
+
 if __name__ == '__main__':
     unittest.main()

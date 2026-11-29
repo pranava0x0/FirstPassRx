@@ -136,3 +136,19 @@ Cache-state distinction: only a physically absent row file is UNVALIDATED in cac
 An existing file containing JSON null (or another invalid extraction) is a failed extraction,
 not a fresh-clone omission; it must fail routine tests. Invalid JSON also fails. The strict
 checker continues to fail missing files. The CLI fixture reproduces this distinction.
+
+## Shared Humana and Anthem continuation, November 28
+
+Scoped physical-row readers now protect Humana Premier Rx (2,289 rows, floor 1,832), Anthem
+Select NY (2,385 / 1,908), GA (2,184 / 1,748), OH (2,361 / 1,889), VA (2,374 / 1,900), and KY
+(2,321 / 1,857). Each count matches independent tier-column anchors; Humana's additional
+non-Part-D appendix is excluded. The shaded Anthem tier cells preserve entire wrapped names,
+including potassium 8/10/20 mEq strengths. Fixtures cover both table halves, displaced headers,
+inline small-font indicators, left-aligned utilization text, and headerless/index rejection.
+California's single-column Anthem format remains a separate unsupported seam.
+
+Serial archive replay refreshed all 55 protected source caches. Registry generation produced
+identical bytes on a second run, with no archive edition/hash changes. Cached gate: 55/55 pass,
+208 one-row legacy floors remain. Full gate: 301/510 pass, 209 need work; overlapping counts
+164 missing extraction, 39 stale extractor, 40 below floor, 35 missing layout, one failed-page
+source and five missing archives. No source-side failure or clinical finding was accepted.

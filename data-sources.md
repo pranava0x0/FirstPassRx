@@ -244,3 +244,13 @@ Two MD seams remain closeable parser gaps, not empty benefits: the 33-page Medic
 33-page Aetna Standard guide (`sources/aetna-common6-2026-11.pdf`) has name-only lists and a
 separate exclusion/alternative section. Both archive replays still yield zero rows. Add scoped
 readers; do not interpret zero as no covered drugs or infer a numeric tier Aetna does not print.
+
+### Shared Humana / Anthem reader review — 2026-11-28
+
+Humana Premier Rx 26402 v18 (updated November 2, 2026) now yields 2,289 main-table rows;
+Anthem Select KY/GA/OH/VA/NY yield 2,321 / 2,184 / 2,361 / 2,374 / 2,385 rows. Independent
+physical tier anchors match all six. Full physical cells preserve wrapped strengths and PA/QL
+notes. Sources retain existing archive pins/capture dates. Five legacy one-row floors are now
+reviewed, and Kentucky's floor increased. All 55 protected sources pass after serial replay.
+Anthem California uses a different single-column table and still needs a scoped reader;
+zero parsed rows is a parser gap, not evidence of no coverage. Full gate: 209 checks open.

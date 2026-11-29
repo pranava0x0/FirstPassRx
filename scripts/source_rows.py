@@ -1000,7 +1000,101 @@ def extract_mhdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return rows, stats
 
 
+def ruled_cell_text(words: list[tuple]) -> str:
+    """Keep smaller inline indicators beside their text despite font-height offsets."""
+    lines: list[list[tuple]] = []
+    for word in sorted(words, key=lambda w: w[1]):
+        if not lines or word[1] - lines[-1][0][1] > 3:
+            lines.append([])
+        lines[-1].append(word)
+    return norm_space(" ".join(w[4] for line in lines for w in sorted(line, key=lambda w: w[0])))
+
+
+def parse_humana_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """Premier Rx: full-width rules close wrapped names and utilization cells."""
+    headings = {w[4]: w for w in words if w[1] < 85}
+    if not all(h in headings for h in ["DRUG", "NAME", "TIER", "UTILIZATION", "MANAGEMENT", "REQUIREMENTS"]):
+        return []
+    edges = sorted(set(round(y, 1) for y in boundaries if 84 <= y < 665))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 394 else 1 if w[0] < 444 else 2].append(w)
+        drug, tier, notes = [ruled_cell_text(c) for c in cells]
+        if not re.fullmatch(r"[1-5]", tier):
+            if drug and not tier and not notes:
+                section = drug
+            continue
+        if not drug or INDEX_LEADER_RE.search(drug):
+            continue
+        raw = norm_space(f"{drug} | tier {tier} | {notes}")
+        drug = re.sub(r"\s+(?:AV|BvsD|CI|DL|LA|MO|PDS)(?:,(?:AV|BvsD|CI|DL|LA|MO|PDS))*$", "", drug)
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                     "section": section, "generic": not drug.split()[0].isupper(), "raw": raw})
+    return rows
+
+
+def parse_anthem_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
+    """Select lists shade each tier cell, defining the entire physical drug row."""
+    rows: list[dict[str, Any]] = []
+    for header in [w for w in words if w[4] == "Tier" and w[1] < 110]:
+        left, right = (30, 300) if header[0] < 300 else (310, 585)
+        line = sorted([w for w in words if left <= w[0] < right and abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+        if " ".join(w[4] for w in line) != "Drug Name Tier Notes":
+            continue
+        rects = sorted(set(tuple(round(v, 1) for v in r) for r in rectangles
+                           if r[0] < header[0] < r[2] and 30 < r[2] - r[0] < 90 and r[1] > header[3] and r[3] < 760), key=lambda r: r[1])
+        section = ""
+        for x0, lo, x1, hi in rects:
+            cells: list[list[tuple]] = [[], [], []]
+            for w in words:
+                if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi:
+                    cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
+            drug, tier_text, notes = [ruled_cell_text(c) for c in cells]
+            tier = re.fullmatch(r"Tier\s+([1-4])", tier_text)
+            if not tier:
+                if drug and not notes and not tier_text:
+                    section = drug.strip("*")
+                continue
+            if drug and not INDEX_LEADER_RE.search(drug):
+                rows.append({"drug": drug, "tier": tier[1], "notes": notes, "flags": extract_flags(notes),
+                             "section": section, "generic": not drug.split()[0].isupper(),
+                             "raw": norm_space(f"{drug} | tier {tier[1]} | {notes}")})
+    return rows
+
+
+def extract_ruled_plan_pdf(path: Path, humana: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    layout = "humana-premier-mupdf" if humana else "anthem-select-mupdf"
+    rows: list[dict[str, Any]] = []
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            drawings = page.get_drawings()
+            if humana:
+                boundaries = [v for d in drawings if d["rect"].width > 500 for v in (d["rect"].y0, d["rect"].y1)]
+                found = parse_humana_words(page.get_text("words"), boundaries)
+            else:
+                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None])
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
+        return extract_ruled_plan_pdf(path, humana=True)
+    if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
+        return extract_ruled_plan_pdf(path, humana=False)
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
         return extract_mhdl_pdf(path)
     if "dc.fhsc.com/" in source_url and "DCRx_PDL_listing.pdf" in source_url:
