@@ -2935,7 +2935,9 @@ function strengthMismatch(point: PricePoint, strength: string | undefined, rule?
   }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
-  const havePair = comboPairs(point.quantity)
+  // A note in parentheses is not the captured strength: dabigatran's "(110mg/150mg priced the same)"
+  // read as a pair and hid the 75 mg price from every "75 mg / 110 mg / 150 mg" alternative.
+  const havePair = comboPairs(point.quantity.replace(/\([^)]*\)/g, ''))
   if (havePair.length === 1) {
     const wantPairs = comboPairs(strength)
     if (!wantPairs.length) return null

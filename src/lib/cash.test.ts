@@ -659,4 +659,9 @@ describe('alternative labels retain captured products and reject other strengths
     }
     expect(goodRxPrice('Olanzapine', '5 mg orally disintegrating tablet')).toBeNull()
   })
+  it('does not read a note in the captured quantity as a combination strength', () => {
+    const name = 'dabigatran etexilate (generic Pradaxa) 75 mg / 110 mg / 150 mg capsules'
+    expect(costPlusPrice(name, name)?.quantity).toContain('75mg')
+    expect(costPlusUrl(name, name)).toContain('dabigatran-etexilate-mesylate-75mg')
+  })
 })

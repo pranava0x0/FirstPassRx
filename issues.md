@@ -2,6 +2,11 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-28 · cash · a note in a captured quantity was read as a combination strength — Fixed.**
+  Dabigatran's Cost Plus quantity ends "(110mg/150mg priced the same...)"; `comboPairs` took that as a
+  110/150 pair, so all 11 "75 mg / 110 mg / 150 mg" alternative names lost the 75 mg price. Root cause:
+  code bug. `strengthMismatch` now ignores parenthetical notes when looking for a captured pair;
+  regression test in `src/lib/cash.test.ts`.
 - **2026-11-28 · antibiotic source conflicts · presentation corrected, benefit questions open.**
   DC PDL p.11 prints vancomycin solution in Preferred and PA; generic solution is omitted from
   actionable choices until exact-product confirmation, with both findings retained in detail.
