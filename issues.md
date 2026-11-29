@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · audit CLI scope · Fixed.** A mixed list of valid and misspelled requested
+  guides silently omitted the unknown IDs, producing a partial report. Every explicit ID
+  must now exist in the selected state. Unknown/repeated flags, empty values and values on
+  boolean flags fail before source extraction or output writes. Isolated CLI regression
+  covers the original failure, wrong-state IDs, malformed arguments and valid selection.
+
 - **2026-11-29 · North Carolina Prime reader · Fixed for the reviewed archive.** Rotated
   eight-column headings did not fit the existing Prime reader. A scoped physical-row reader
   now emits 2,444 products on 74 pages, including 124 literal-A conditional ACA rows. Numeric

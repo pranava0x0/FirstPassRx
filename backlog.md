@@ -13,13 +13,15 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 - **Review NC common-six findings before further expansion** (high; 2026-11-29).
   The repaired NC Prime reader exposes a Tier 2 vs printed Tier 1 levothyroxine pick (PDF
-  p.28), a no-PA fidaxomicin alternative with PA/ST/QL printed (p.10), a Voquezna lookup gap,
-  and a residual 2.5 mg tadalafil BPH alternative. Verify exact rows/indication before edits;
-  do not turn PAH tadalafil 20 mg into BPH evidence. Separate UHC E-tier exclusions from true
+  p.28), a no-PA fidaxomicin alternative with PA/ST/QL printed (p.10), and a Voquezna lookup
+  gap. Verify exact rows/indication before edits. The 2.5 mg tadalafil BPH alternative was
+  deliberately retained for renal-adjusted starting dosing (label §2.6); the audit
+  must not use PAH tadalafil 20 mg as its evidence or call the lower strength invalid. Separate UHC E-tier exclusions from true
   “not printed” contradictions. Medicaid extraction gaps remain explicit. Reproduce with
   `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
-  Also fix the CLI: a misspelled requested guide currently disappears silently from a mixed
-  valid/invalid list; require every requested guide and reject unknown flags before extraction.
+  **Audit scope CLI DONE 2026-11-29:** every requested guide must exist in the selected
+  state; unknown/repeated flags, empty selectors and values on boolean flags fail before
+  extraction/output. Isolated CLI fixtures cover valid selection and rejected partial scopes.
 
 - **UI acceptance gate before further states** (high; 2026-11-29). Ohio/Georgia are the
   coverage checkpoint; pause new-state additions until the product-matching findings below

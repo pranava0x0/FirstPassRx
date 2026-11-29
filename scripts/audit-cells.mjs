@@ -18,10 +18,18 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
 
 // ---------------------------------------------------------------- args
+const valueArgs = new Set(['state', 'guides', 'out'])
+const booleanArgs = new Set(['strict', 'no-extract', 'accept-remaining'])
+const seenArgs = new Set()
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const m = a.match(/^--([^=]+)(?:=(.*))?$/)
-    return m ? [m[1], m[2] ?? true] : [a, true]
+    if (!m || (!valueArgs.has(m[1]) && !booleanArgs.has(m[1]))) throw new Error(`Unknown argument: ${a}`)
+    if (seenArgs.has(m[1])) throw new Error(`Repeated argument: --${m[1]}`)
+    seenArgs.add(m[1])
+    if (valueArgs.has(m[1]) && !m[2]?.trim()) throw new Error(`--${m[1]} requires a nonempty value`)
+    if (booleanArgs.has(m[1]) && m[2] !== undefined) throw new Error(`--${m[1]} does not take a value`)
+    return [m[1], m[2] ?? true]
   }),
 )
 const state = String(args.state ?? 'MA').toUpperCase()
@@ -398,6 +406,15 @@ function runCheck({ kind, drug, claim, urls, index }) {
 const formulary = JSON.parse(readFileSync(join(ROOT, 'src/data/formulary.json'), 'utf8'))
 const prefix = `${state.toLowerCase()}-`
 const guides = formulary.guides.filter((g) => (wantGuides ? wantGuides.includes(g.id) : g.id.startsWith(prefix)))
+if (wantGuides) {
+  const selected = new Set(guides.map(g => g.id))
+  const missing = wantGuides.filter(id => !selected.has(id))
+  const wrongState = guides.filter(g => g.stateCode !== state).map(g => g.id)
+  if (missing.length || wrongState.length) {
+    console.error(`Invalid requested guides for ${state}: ${[...missing, ...wrongState].join(', ')}`)
+    process.exit(2)
+  }
+}
 if (!guides.length) {
   console.error(`no guides for state ${state}`)
   process.exit(2)
