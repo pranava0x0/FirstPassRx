@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible } from '../audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from '../audit-names.mjs'
 
 test('electrolytes survive salt removal without changing losartan potassium into potassium replacement', () => {
   assert.equal(auditDrugText('potassium chloride oral er tablet'), 'potassiumchloride oral er tablet')
@@ -38,4 +38,15 @@ test('a bare brand alias retains its source injection form and cannot match oral
   assert.equal(auditFormsCompatible(new Set(['oral']), new Set(['powder'])), true)
   assert.equal(auditFormsCompatible(new Set(['tablet']), new Set()), true)
   assert.equal(inheritAuditForms({ forms: new Set(['liquid']) }, source).forms.has('liquid'), true)
+})
+
+
+test('generic aliases cannot contradict absence of the named product', () => {
+  const alias = { match: 'exact', strengthMiss: false, via: 'alias', brandish: false, claim: 'absent' }
+  assert.equal(auditMatchConfidence(alias), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary' }), 'high')
+  assert.equal(auditMatchConfidence({ ...alias, claim: 'covered-nopa' }), 'high')
+  assert.equal(auditMatchConfidence({ ...alias, claim: 'pa', brandish: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', strengthMiss: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
 })

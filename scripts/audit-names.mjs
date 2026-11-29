@@ -34,3 +34,8 @@ export function auditFormsCompatible(a, b) {
   const [x, y] = [expandOral(a), expandOral(b)]
   return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
 }
+
+// A generic alias cannot establish that a named product is present on the list.
+export function auditMatchConfidence({ match, strengthMiss, via, brandish, claim }) {
+  return match === 'exact' && !strengthMiss && !(via === 'alias' && (brandish || claim === 'absent')) ? 'high' : 'low'
+}
