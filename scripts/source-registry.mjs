@@ -109,8 +109,9 @@ async function main() {
     if (path && !path.startsWith(resolve(root, 'sources') + '/')) throw new Error('Archive path escapes sources/')
     const bytes = path && existsSync(path) ? readFileSync(path) : null
     const rowPath = resolve(root, `data-gathering/rows/${entry.sha256}.json`)
-    const rows = existsSync(rowPath) ? JSON.parse(readFileSync(rowPath, 'utf8')) : null
-    const unavailable = cached && !rows
+    const hasCache = existsSync(rowPath)
+    const rows = hasCache ? JSON.parse(readFileSync(rowPath, 'utf8')) : null
+    const unavailable = cached && !hasCache
     const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, signature, args.includes('--archive-only') || unavailable)
     if (args.includes('--live')) {
       try {

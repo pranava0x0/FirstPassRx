@@ -46,6 +46,7 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     assert.notEqual(stale.status, 0)
     assert.match(stale.stdout, /STALE_EXTRACTOR/)
     for (const [changed, problem] of [
+      [null, 'MISSING_EXTRACTION'],
       [{ ...rows, sha256: 'another-edition' }, 'EXTRACTION_EDITION_DRIFT'],
       [{ ...rows, stats: { failed_pages: [7] } }, 'FAILED_PAGES'],
     ]) {
@@ -55,6 +56,8 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
       assert.ok(invalid.stdout.includes(problem))
     }
 
+    writeFileSync(join(root, cache), '{')
+    assert.notEqual(run('--cached-regressions').status, 0)
     rmSync(join(root, cache))
     writeFileSync(join(root, 'sources/reviewed.pdf'), 'changed bytes')
     assert.notEqual(run('--cached-regressions').status, 0)
