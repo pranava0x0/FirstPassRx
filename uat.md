@@ -107,3 +107,10 @@ Historical sections require explicit selection, for example
 `npm run uat:check -- --results=uat/interaction_costs.json --section=after_2026-10-27`.
 This validates the selected report, not its freshness or the current live app. No arguments
 fails; old saved results cannot silently stand in for a fresh run.
+
+
+Follow-up data check: NC thyroid/BCBS NC shows one preferred card at Tier 1 at mobile and
+desktop sizes. NC C. diff/BCBS NC shows exactly one fidaxomicin 200 mg card, marked PA
+Required, with its request button retained. No horizontal overflow at either size. The six
+cross-dataset duplicate alternatives are guarded semantically; this does not close the
+broader strength-comparison or gated-alternative review tasks.
