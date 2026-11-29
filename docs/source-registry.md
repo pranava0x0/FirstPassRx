@@ -83,3 +83,25 @@ Kaiser MAS mixed-tier repair (November 28): the source-specific ruled-table read
 retains tier `1, 3` and MB; broad potassium retains `1, 2, 3, MSD` and MB. No form-specific
 benefit is inferred from these mixed rows. The exact oral microencapsulated potassium row
 remains tier 1. Focused source gate and fourteen row-reader fixtures pass.
+
+## Review follow-up, November 28
+
+Replayed all 50 previously readable pinned source URLs serially after the reader changes.
+The full gate is now 295/510 passing, 215 needing work: 170 missing extractions, 40 stale
+outputs, 40 below floor, 36 without a layout, one failed-page source, five missing archives
+(counts overlap). The remaining stale outputs are not counted as successful validation.
+No bytes were fetched live, archive edition pins changed, or failed checks accepted.
+
+For each of the 49 current passing row-requiring documents, pin at least 80% (rounded up)
+of its observed rows, preserving any stronger reviewed floor. This raises 45 floors. These
+are regression baselines, not proof of complete extraction or exact-product coverage.
+Existing unsupported documents keep their open failures; never infer floors from stale,
+zero-row, failed-page or missing-archive outputs. Revisit a floor deliberately when a source
+changes layout or removes products; tests must never auto-lower it. The full gate uses local
+archive/caches, while CI retains scope parity and semantic fixtures.
+
+The reviewer also questioned resetting inherited generic tier columns after a rowless page.
+Checked all current populated generic `tiered` caches: none has a skipped page between its
+first and last extracted row. No archived reproduction was found; keep explicit-header/index
+isolation intact. `skipped_pages` remains available in reader statistics. Unsupported/empty
+sources remain open rather than serving as evidence that this edge case is safe.

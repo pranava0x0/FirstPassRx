@@ -35,3 +35,12 @@ test('registry ordering is independent of locale collation', () => {
   assert.deepEqual(buildRegistry({ guides: [guide] }, { entries: {} }, {}, {}).map(r => r.url),
     ['https://example.gov/Z', 'https://example.gov/a', 'https://example.gov/é'])
 })
+
+
+test('a populated but collapsed extraction fails a pinned row regression floor', () => {
+  const bytes = Buffer.from('same archived edition')
+  const sha256 = createHash('sha256').update(bytes).digest('hex')
+  const entry = { sha256, bytes: bytes.length, minRows: 3200 }
+  const rows = { sha256, script_signature: 'current', layout: 'tiered', rows: [{}, {}], stats: {} }
+  assert.deepEqual(sourceProblems(entry, { sha256 }, bytes, rows, 'current'), ['TOO_FEW_ROWS'])
+})
