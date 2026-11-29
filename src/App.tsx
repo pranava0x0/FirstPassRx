@@ -176,13 +176,21 @@ function CoverageDesk() {
       }
       return
     }
+    // Initial URL hydration owns its pending request until its guide replaces the defaults.
+    if (!hydrated.current && activeGuideId === defaultGuideId) return
     void switchGuide(activeGuideId)
   }, [activeGuideId])
 
   // Switching guide swaps the whole dataset (payers + classes differ), so reset the
   // selection to the new guide's defaults rather than carry a now-invalid payer/class.
   async function switchGuide(id: string, updateUrl = true, pick?: Pick): Promise<void> {
-    if (id === guide.id || loadingGuideId === id) return
+    if (id === guide.id) {
+      ++guideRequest.current
+      setLoadingGuideId(null)
+      setGuideLoadError(false)
+      return
+    }
+    if (loadingGuideId === id) return
     const request = ++guideRequest.current
     setLoadingGuideId(id)
     setGuideLoadError(false)

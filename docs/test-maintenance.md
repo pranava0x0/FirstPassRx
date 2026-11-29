@@ -80,3 +80,9 @@ a useful fetch/explicit-base instruction; never silently compare HEAD with itsel
 CLI test must commit a guide deletion and demonstrate failure after commit. Changed archive
 files select the secret scan; priority output files select offline priority validation;
 inventory code selects both CLI inventory and script fixtures. Ordinary prose remains cheap.
+
+Guide cancellation specification: if guide B is pending and selection returns to the already
+loaded guide A, increment the request token and clear loading/error state before returning.
+B's later success/failure must leave A's content, selection and URL intact. Keep duplicate
+requests for the same pending guide coalesced. A deferred-promise app test resolves B after
+returning to A; it must fail if B wins. This uses the existing request counter, not another loader.

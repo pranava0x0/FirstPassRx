@@ -66,6 +66,25 @@ describe('FirstPassRx app', () => {
       load.mockRestore()
     }
   })
+  it('returning to the loaded guide cancels a pending guide selection', async () => {
+    const other = await formulary.loadGuideView('tx-inhalers')
+    let finish!: (guide: formulary.GuideView) => void
+    const pending = new Promise<formulary.GuideView>((resolve) => { finish = resolve })
+    const load = vi.spyOn(formulary, 'loadGuideView').mockReturnValue(pending)
+    try {
+      render(<App />)
+      fireEvent.change(screen.getByLabelText(/^State$/), { target: { value: 'TX' } })
+      expect(load).toHaveBeenCalledWith('tx-inhalers')
+      fireEvent.change(screen.getByLabelText(/^State$/), { target: { value: 'MA' } })
+      expect(screen.getByLabelText(/^State$/)).toBeEnabled()
+      await act(async () => { finish(other); await pending })
+      expect(screen.getByLabelText(/^State$/)).toHaveValue('MA')
+      expect(window.location.search).toContain('guide=ma-inhalers')
+      expect(screen.queryByText(/^Loading$/)).not.toBeInTheDocument()
+    } finally {
+      load.mockRestore()
+    }
+  })
   it('renders the masthead and the persistent reference-only disclaimer', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FirstPassRx')
