@@ -96,7 +96,9 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   ProAir RespiClick shows the HFA price. Root cause: **code bug**. Status: **Open**.
 - **2026-11-28 · app · switching back to the loaded guide does not cancel a pending load.**
   `switchGuide` returns on `id === guide.id` before bumping `guideRequest`, so the earlier load
-  still resolves with a current token and moves the tabs. Root cause: **code bug**. Status: **Open**.
+  previously resolved with a current token and moved the tabs. Fixed with token invalidation on return,
+  preserving initial deep-link hydration. Deferred-load regression, all 28 app tests and live
+  DC↔MA navigation pass. Root cause: **code bug**. Status: **Fixed 2026-11-28**.
 - **2026-11-28 · tests · the inventory floor compares HEAD with itself on a clean checkout.**
   `check-inventory.mjs` defaults `--base` to `HEAD`, which only protects uncommitted work; a
   committed removal passed `npm test`. Fixed: default merge-base baseline fails closed if unavailable,
