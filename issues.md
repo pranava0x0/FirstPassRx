@@ -99,9 +99,10 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   still resolves with a current token and moves the tabs. Root cause: **code bug**. Status: **Open**.
 - **2026-11-28 · tests · the inventory floor compares HEAD with itself on a clean checkout.**
   `check-inventory.mjs` defaults `--base` to `HEAD`, which only protects uncommitted work; a
-  committed removal passes `npm test`. `test-plan.mjs` also selects no check for `sources/**`
-  (the secret scan), the generated priority docs, or the inventory scripts. Root cause: **test
-  bug**. Status: **Open**.
+  committed removal passed `npm test`. Fixed: default merge-base baseline fails closed if unavailable,
+  with a temporary-repository test covering a committed deletion. Archive changes select the
+  secret scan; priority outputs and inventory scripts select their gates. Root cause: **test
+  bug**. Status: **Fixed 2026-11-28**.
 - **2026-11-28 · archiver · guide-local IDs silently dropped different URLs.** `archive-sources`
   deduplicated reference IDs globally, even though references are scoped to guides. Two cited
   MassHealth URL editions were omitted and targeting their IDs refreshed another edition instead.
