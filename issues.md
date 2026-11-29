@@ -2,6 +2,15 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-28 · shared formulary readers · Humana missing, Anthem wrapped names split.**
+  Humana Premier Rx's ruled three-column table had no usable extraction. Anthem Select's
+  baseline-based parser moved trailing words into the following drug and dropped final
+  strengths. Scoped physical-row readers now match independent tier counts: Humana 2,289;
+  Anthem KY 2,321, GA 2,184, OH 2,361, VA 2,374, NY 2,385. Small inline indicators retain
+  their line position; no index or additional non-Part-D appendix is treated as a covered row.
+  Five legacy floors strengthened, KY floor raised; California's different single-column
+  Anthem format remains unsupported. Status: **Fixed for the reviewed editions**.
+
 - **2026-11-28 · cash · a note in a captured quantity was read as a combination strength — Fixed.**
   Dabigatran's Cost Plus quantity ends "(110mg/150mg priced the same...)"; `comboPairs` took that as a
   110/150 pair, so all 11 "75 mg / 110 mg / 150 mg" alternative names lost the 75 mg price. Root cause:

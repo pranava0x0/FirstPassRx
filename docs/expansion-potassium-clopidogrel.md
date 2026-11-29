@@ -5,6 +5,15 @@ existing payer products and archived editions. Rankings establish demand, not co
 
 ## Scope and approach
 
+Continuation specification (November 28): prioritize complete existing payer rosters, starting
+with Kentucky and shared national sources. Humana's explicit DRUG NAME / TIER / UTILIZATION
+MANAGEMENT REQUIREMENTS header and full-width physical rules delimit rows; require tiers 1–5
+inside the tier column and reject indexes. Anthem Select's two explicit Drug Name / Tier / Notes
+headers and shaded tier-cell rectangles delimit wrapped rows independently in each half.
+Preserve whole names, strengths and restriction notes; never split at the tier text's baseline.
+Success means physical tier-anchor counts match extracted rows, targeted drug rows retain all
+wrapped strengths, fixtures pass, and reviewed document floors protect subsequent replays.
+
 1. Broad electrolyte and P2Y12 guides cover more drugs but require more clinical and source work.
 2. Focused oral potassium chloride and clopidogrel guides close the measured gaps with fewer
    assumptions. Use this scope first; expand the clinical classes in a separately reviewed batch.
