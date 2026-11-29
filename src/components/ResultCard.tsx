@@ -5,7 +5,7 @@ import { useGuide } from '../lib/formulary'
 import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
 import { BoglBanner } from './BoglBanner'
 import { AppealAction, PrescribeOptions } from './PrescribeOptions'
-import { preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
+import { coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
 import { Citations } from './Citations'
 import { GlossaryTerm } from './GlossaryTerm'
 import { CashPriceBoxes } from './CashPriceBoxes'
@@ -63,7 +63,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
         {/* The answer — minimal. */}
         <div className="highlights">
           <h2 className="recommendation-label">
-            {record.noCoveredAgent ? '4. Coverage' : '4. Preferred option'}
+            {record.noCoveredAgent ? '4. Coverage' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
           </h2>
           {/* Verification describes coverage evidence only; it is not clinical guidance. */}
           <p className={`result__provenance is-${record.verification}`}>
@@ -182,6 +182,12 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                     <b>Doctor:</b> no drug in this class is covered on this plan's list: it is either
                     listed as excluded or not listed at all; the note above says which. Confirm
                     with the plan before requesting a formulary exception or using a cash price.
+                  </li>
+                ) : coverageUnconfirmed(record) ? (
+                  <li>
+                    <b>Doctor:</b> this plan's drug list does not confirm coverage for{' '}
+                    <strong>{displayName}</strong>.{' '}
+                    {record.preferredRestriction ?? 'Check with the plan before prescribing.'}
                   </li>
                 ) : record.boglActive ? (
                   <li>

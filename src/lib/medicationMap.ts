@@ -3,6 +3,7 @@ import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { productKey } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
+import { coverageUnconfirmed } from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -118,8 +119,6 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
   return options.filter((g) => topics.has(g.topicId)).map((g) => g.id)
 }
 
-const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
-
 function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
   if (!record || record.verification === 'example')
@@ -151,7 +150,7 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
-    const unconfirmed = record.verification !== 'verified' || UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · '))
+    const unconfirmed = record.verification !== 'verified' || coverageUnconfirmed(record)
     const status: MedStatus = f.item ? 'pa' : unconfirmed ? 'unknown' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
   })

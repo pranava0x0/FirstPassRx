@@ -24,6 +24,13 @@ function affirmativeRestriction(note: string): string {
   return note.replace(/\b(no|not|without)\s+[^;.,]*?(PA|prior auth\w*|step therapy|authorization)[^;.,]*/gi, ' ')
 }
 
+const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
+
+/** The plan document does not list or confirm the pick: the tier or restriction says so. */
+export function coverageUnconfirmed(record: FormularyRecord): boolean {
+  return UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · '))
+}
+
 export function preferredNeedsPa(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false
   if (record.preferredPaRequired !== undefined) return record.preferredPaRequired
