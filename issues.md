@@ -15,6 +15,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   macrocrystals name. These source conflicts remain open, with no blanket acceptance.
 
 
+- **2026-11-28 · cash review · dabigatran single-strength requests still borrowed 75 mg.**
+  Claude's list-price fix left pricing commentary in the single-amount comparison and removed
+  genuine parenthetical combination strengths. Regressions reproduced both failures. Normalize
+  only pricing commentary consistently; preserve genuine pairs, select pinned 110/150 mg
+  variants, and reject uncaptured 220 mg. Removed the obsolete equal-price annotation because
+  the newer pinned snapshot has distinct variant prices. Status: **Fixed**, no live price change.
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**

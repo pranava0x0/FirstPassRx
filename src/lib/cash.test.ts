@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm } from './cash'
+import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
 import { coveredCashNames, cashGapChanges } from './cashCoverage.mjs'
 import knownCashGaps from '../../scripts/data/cash-gaps.json'
 import costPlusSnapshot from '../data/costplus-prices.json'
@@ -658,6 +658,25 @@ describe('alternative labels retain captured products and reject other strengths
       expect(goodRxUrl(name, name)).not.toContain('?')
     }
     expect(goodRxPrice('Olanzapine', '5 mg orally disintegrating tablet')).toBeNull()
+  })
+  it('selects dabigatran single-strength variants rather than borrowing the 75 mg quote', () => {
+    for (const strength of ['110', '150']) {
+      const name = `dabigatran etexilate ${strength} mg capsules`
+      expect(costPlusPrice(name, name)?.quantity).toContain(`${strength}mg`)
+      expect(costPlusUrl(name, name)).not.toContain('75mg')
+    }
+    expect(costPlusPrice('dabigatran etexilate', '220 mg capsule')).toBeNull()
+    expect(costPlusUrl('dabigatran etexilate', '220 mg capsule')).toBeNull()
+  })
+  it('ignores explanatory price notes in single-strength comparisons', () => {
+    const point = { price: 1, quantity: '30 tablets, 5mg (10mg/20mg priced the same)' }
+    expect(strengthMismatch(point, '5 mg tablet')).toBeNull()
+    expect(strengthMismatch(point, '10 mg tablet')).toBe('10mg')
+  })
+  it('retains genuine captured combination strengths written in parentheses', () => {
+    const point = { price: 1, quantity: '28 tablets (1mg/0.5mg)' }
+    expect(strengthMismatch(point, '1 mg/0.5 mg tablet')).toBeNull()
+    expect(strengthMismatch(point, '2 mg/1 mg tablet')).toBe('1/2')
   })
   it('does not read a note in the captured quantity as a combination strength', () => {
     const name = 'dabigatran etexilate (generic Pradaxa) 75 mg / 110 mg / 150 mg capsules'
