@@ -49,3 +49,11 @@ test('archives, generated priority outputs and inventory code select their valid
   assert.deepEqual(testPlan(['scripts/check-inventory.mjs']).checks, ['check:inventory', 'test:scripts'])
   assert.deepEqual(testPlan(['docs/ordinary-notes.md']).checks, [])
 })
+
+
+test('UAT harness and saved matrices select script validation without unrelated app tests', () => {
+  const plan = testPlan(['scripts/uat-interactions.js', 'scripts/check-uat.mjs', 'uat/interaction_budgets.json'])
+  assert.equal(plan.full, false)
+  assert.deepEqual(plan.checks, ['test:scripts'])
+  assert.deepEqual(plan.tests, [])
+})

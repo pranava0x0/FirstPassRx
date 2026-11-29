@@ -119,3 +119,9 @@ or its pinned product link. Apply the existing form-suppression path to both ven
 an unpinned GoodRx lookup, and leave valid IR metformin and independently captured ER
 combination products intact. Do not generalize separate-strength form suppression to other
 molecules: their existing strength-specific variant/link selection remains authoritative.
+
+UAT saved-result validation: iterate the budget matrix, requiring every task and device rather
+than accepting a partial success object. Reject task errors, invalid counts, inconsistent
+totals and budget overruns. Require an explicit results path and optional explicit historical
+section; report validation does not claim a fresh browser run. UAT scripts and JSON matrices
+select script fixtures through test:changed, without unrelated application tests.

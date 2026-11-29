@@ -47,7 +47,8 @@
     "build:sources-map": "node scripts/build-sources-map.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -t",
-    "sources:replay": "node scripts/source-registry.mjs --replay-reviewed"
+    "sources:replay": "node scripts/source-registry.mjs --replay-reviewed",
+    "uat:check": "node scripts/check-uat.mjs"
   },
   "dependencies": {
     "jspdf": "4.2.1",
