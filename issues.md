@@ -1118,3 +1118,10 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   headerless continuation grids, and excludes clinical criteria/subclass/footer text. The
   separate four-column appendices remain unsupported. Generic aliases on branded Texas rows
   cannot contradict the independently listed generic. Status: **Main table fixed**.
+
+- **2026-11-29 · Ohio / Georgia source readers · Fixed for the reviewed editions.** Ohio's
+  paired status table and Georgia's independent P/NP/PA/QLL columns previously yielded zero
+  usable rows. Source-specific physical readers recover 2,148 / 2,326 rows. CareSource's
+  wrapped header and numeric/OTC tier cells recover 1,987 rows through an explicit mode of the
+  existing shaded-cell reader. Headerless/prose/criteria fixtures reject false drugs; Georgia
+  legend prose cannot be selected as its table header. Reviewed floors: 1,719 / 1,861 / 1,590.

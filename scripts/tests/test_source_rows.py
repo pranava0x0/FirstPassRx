@@ -301,6 +301,46 @@ class UhcRows(unittest.TestCase):
 
 
 class RuledPlanRows(unittest.TestCase):
+    def test_ohio_status_columns_stop_before_criteria_and_preserve_wrapped_names(self) -> None:
+        words = [word(42, 85, 'Preferred'), word(100, 85, 'Agents'), word(389, 85, 'Non-Preferred'), word(480, 85, 'Agents'),
+                 word(42, 100, '(no PA required unless noted)'), word(389, 100, '(PA required)'),
+                 word(42, 117, 'clopidogrel 75mg'), word(389, 117, 'clopidogrel 300mg'),
+                 word(42, 138, 'wrapped product'), word(42, 150, 'oral tablet PA'),
+                 word(36, 173, 'Length'), word(90, 173, 'of Authorization: 365 days'),
+                 word(42, 197, 'Treatment failure with preferred drug')]
+        rects = [(383.8, 84, 384.2, 115), (36, 116, 36.5, 135), (36, 135, 36.5, 168), (36, 190, 36.5, 220)]
+        rows = P.parse_ohio_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75mg', 'clopidogrel 300mg', 'wrapped product oral tablet PA'])
+        self.assertEqual([r['flags'] for r in rows], [[], ['PA'], ['PA']])
+        self.assertEqual(P.parse_ohio_words(words[4:], rects), [])
+        self.assertEqual(P.parse_ohio_words([w for w in words if w[4] != '(PA required)'], rects), [])
+
+    def test_georgia_nonpreferred_does_not_imply_pa_and_ql_is_independent(self) -> None:
+        words = [word(254, 197, 'Preferred'), word(310, 197, 'Non-Preferred'), word(429, 197, 'PA'), word(510, 197, 'QLL'),
+                 word(56, 213, 'potassium chloride generic'), word(274, 213, 'P'),
+                 word(56, 234, 'clopidogrel generic'), word(274, 234, 'P'), word(510, 234, 'QLL'),
+                 word(56, 254, 'NONPREFERRED'), word(339, 254, 'NP'),
+                 word(56, 274, 'RESTRICTED'), word(339, 274, 'NP'), word(429, 274, 'PA***')]
+        words.insert(0, word(80, 120, 'Preferred'))  # prose legend precedes the table header
+        rows = P.parse_georgia_words(words, [210, 230, 250, 270, 290])
+        self.assertEqual([r['flags'] for r in rows], [[], ['QL'], [], ['PA']])
+        self.assertEqual(rows[2]['status'], 'NP')
+        self.assertTrue(all(r['tier'] is None for r in rows))
+        self.assertEqual(P.parse_georgia_words(words[5:], [210, 230, 250, 270, 290]), [])
+
+    def test_caresource_requires_wrapped_header_and_preserves_numeric_otc_tiers(self) -> None:
+        words = [word(34, 32, 'Drug'), word(64, 32, 'Name'), word(176, 32, 'Tier'),
+                 word(220, 32, 'Restrictions'), word(285, 32, '/'), word(220, 47, 'Limits'),
+                 word(34, 68, 'potassium chloride oral'), word(34, 82, 'tablet extended release'),
+                 word(34, 96, '10 meq, 20 meq, 8 meq'), word(184, 82, '1'),
+                 word(34, 124, 'OTC PRODUCT'), word(176, 124, 'OTC'), word(220, 124, 'QL (30/30 days)')]
+        rects = [(155.5, 65, 218, 116), (155.5, 116, 218, 145)]
+        rows = P.parse_anthem_words(words, rects, caresource=True)
+        self.assertEqual([r['tier'] for r in rows], ['1', 'OTC'])
+        self.assertIn('20 meq, 8 meq', rows[0]['drug'])
+        self.assertEqual(P.parse_anthem_words(words, rects), [])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Limits'], rects, caresource=True), [])
+
     def test_texas_stops_before_new_section_criteria_and_footer_and_retains_wrapping(self) -> None:
         words = [word(100, 100, 'PREFERRED'), word(170, 100, 'AGENTS'), word(369, 100, 'NON-PREFERRED'), word(470, 100, 'AGENTS'),
                  word(78, 82, 'Treatment failure with preferred drug'),

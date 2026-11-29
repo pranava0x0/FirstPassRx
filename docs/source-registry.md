@@ -7,6 +7,12 @@ IDs, fetch tier, archive path/hash/size, observed layout and a required minimum 
 
 ## Reproduce
 
+Replay specification (November 29): `sources:replay` selects only reviewed floors (>1), with
+the existing optional `--only` selector. Preflight every pinned archive/hash before invoking
+the extractor once with the selected URLs in registry order, so the shared row index has one
+writer. Reject network/pin-update modes. Fail on extraction or validation errors; never update
+pins or raise floors automatically. A second run must reuse identical archived rows.
+
 ```sh
 npm run sources:build                 # explicitly update pins after reviewing source changes
 npm run sources:check-registry        # offline scope parity; included in npm test
@@ -175,3 +181,24 @@ Final continuation checkpoint: all 59 protected caches pass with the final extra
 registry rebuilds are byte-identical. Full gate: 305/510 pass, 205 need work. Legacy one-row
 floors: 204. Overlapping failures: 162 missing extraction, 38 stale extractor, 38 below floor,
 32 missing layout, one failed-page source and five missing archives. No archive hash changed.
+
+## Ohio / Georgia continuation — November 29
+
+Ohio UPDL extracts 2,148 rows on 108 drug-table pages, excluding the example legend and
+criteria-only pages; floor 1,719. Paired headers, their explicit PA legend and physical row
+borders are mandatory. The clopidogrel 75 mg row is Preferred; potassium replacement is
+outside this UPDL. Georgia Medicaid yields 2,326 rows on all 77 pages (floor 1,861), matching
+independent P/NP cell counts. P/NP copayment status does not imply PA; PA/QLL remain separate.
+CareSource Georgia yields 1,987 rows on 53 table pages (floor 1,590), matching numeric/OTC tier
+anchors. Its wrapped header and tier syntax are accepted only in the explicit CareSource mode.
+
+`npm run sources:replay [-- --only=<source-ID-or-URL>]` replays protected sources serially,
+after checking every pinned local archive. It cannot combine with live/pin-update modes and
+never changes pins or floors. Nonzero extractor exit, missing output despite a successful
+exit, corruption or failed final validation all fail. CLI fixtures verify preflight before
+execution, immutable pins, repeatable output, incompatible modes and the zero-output failure.
+
+The replay also rechecks the extractor's hash after execution, so another editor changing it
+mid-run cannot make an obsolete-signature pass look current. This is covered by a fixture that
+changes the extractor while it runs. All 62 protected sources pass; a subsequent stable replay
+preserved identical row bytes. Full source gate: 308/510 pass, 202 need work; 201 legacy floors.
