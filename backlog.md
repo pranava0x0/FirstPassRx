@@ -11,6 +11,24 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **UI acceptance gate before further states** (high; 2026-11-29). Ohio/Georgia are the
+  coverage checkpoint; pause new-state additions until the product-matching findings below
+  are fixed and rechecked. All six existing tasks worked at mobile/tablet/desktop sizes;
+  medication lookup, comparison, map detail and worksheet preview/reset were also exercised.
+  [Reproduction and remaining acceptance matrix](uat.md#2026-11-29-acceptance-audit).
+  - **Release-specific cash prices:** NYRx diabetes metformin ER (generic Glucophage XR)
+    displays the immediate-release metformin tablet capture. Require the exact release form
+    for amounts and vendor product links; retain ordinary IR and valid combination prices.
+  - **Exact product comparison:** comparing NY UHC immediate-release metformin 500/850/1000mg
+    also includes excluded/PA 625/750mg as the same product. Separate strength-specific
+    findings; do not make the request appear blocked by another strength's restriction.
+  - **Barrier wording:** distinguish exclusions, nonformulary and quantity limits from actual
+    PA requirements; “Needs plan approval” and a PA request must not imply PA overcomes an
+    exclusion. Preserve the source-specific next step.
+  - Extend deterministic UAT beyond the old six tasks: keyboard/empty search, comparison
+    strength isolation, map unknowns, worksheet context isolation and incomplete exports.
+    Existing raw process-note and hidden-direction tasks remain separately tracked below.
+
 - **Route/indication errors from PR #38 — DONE 2026-11-28.** Removed topical erythromycin
   from AL oral antibiotics, Medpura cream from DC oral steroids, and ED-strength tadalafil
   from MA BPH. A dataset-wide sweep also removed a PAH-only Adcirca alternative from NC BPH.

@@ -11,9 +11,9 @@
  * No Playwright dependency. With `npm run dev` open, run in the page console (or the in-app
  * browser's JS tool):
  *
- *   eval((await import('/scripts/uat-interactions.js?raw')).default); await runUatAll()
+ *   eval((await import('./scripts/uat-interactions.js?raw')).default); await runUatAll()
  *
- * Every task runs in its own freshly loaded iframe at each device size, with storage cleared.
+ * Every task runs from an explicit baseline in a fresh iframe; saved preferences are restored.
  *
  * Results go in uat/interaction_costs.json; budgets in uat/interaction_budgets.json.
  */
@@ -35,6 +35,15 @@
   function makeCounter() {
     const c = { taps: 0, swipes: 0, path: [] }
     c.reach = async (el, label) => {
+      await waitFor(() => {
+        if (document.querySelector('[aria-busy=true]')) return false
+        if (!el?.isConnected || !el.getClientRects().length) return false
+        for (let ancestor = el; ancestor; ancestor = ancestor.parentElement) {
+          const style = getComputedStyle(ancestor)
+          if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false
+        }
+        return true
+      })
       const vh = window.innerHeight
       const box = el.getBoundingClientRect()
       // A tall target (an opened panel) only needs its first lines on screen to be "seen".
@@ -65,6 +74,7 @@
       setter.call(el, value)
       el.dispatchEvent(new Event('change', { bubbles: true }))
       await sleep(250)
+      await waitFor(() => !document.querySelector('[aria-busy=true]'))
     }
     c.see = async (el, label) => {
       await c.reach(el, 'see: ' + label)
@@ -97,7 +107,7 @@
       run: async (c) => c.see(await waitFor(() => $('.recommendation-hero__name')), 'preferred drug'),
     },
     other_state_preferred: {
-      q: 'Preferred SGLT2/GLP-1 for the 3rd NY diabetes plan.',
+      q: 'Preferred first diabetes pill for the 3rd NY diabetes plan.',
       run: async (c) => {
         await pickState(c, 'NY', 'New York')
         await pickTopic(c, 'diabetes', 'Diabetes')
@@ -108,7 +118,10 @@
     second_class: {
       q: 'Preferred daily controller (2nd class) on the default plan.',
       run: async (c) => {
-        const tabs = await waitFor(() => document.querySelectorAll('#sec-class-title ~ .seg [role=tab]:not([aria-disabled])'))
+        const tabs = await waitFor(() => {
+          const matches = document.querySelectorAll('#sec-class-title ~ .seg [role=tab]:not([aria-disabled=true])')
+          return matches.length >= 2 ? matches : null
+        })
         await c.tap(tabs[1], 'class #2')
         await c.see(await waitFor(() => $('.recommendation-hero__name')), 'preferred drug')
       },
@@ -156,30 +169,44 @@
 
   /**
    * From the top-level page: run every task at each device size, each in a brand-new
-   * same-origin iframe with storage cleared first, so no task inherits another's picks
+   * same-origin iframe with a fixed baseline URL, so no task inherits another's picks
    * (the app remembers the last plan in localStorage and carries it in the URL).
    */
   window.runUatAll = async function runUatAll(
     devices = { mobile: [375, 812], tablet: [820, 1180], desktop: [1366, 900] },
+    source, // Optional already-loaded script for offline harness validation.
   ) {
-    const src = (await import('/scripts/uat-interactions.js?raw')).default
+    const src = source ?? (await import(new URL('scripts/uat-interactions.js?raw', document.baseURI).href)).default
     const out = {}
-    for (const [device, [w, h]] of Object.entries(devices)) {
-      out[device] = {}
-      for (const id of Object.keys(TASKS)) {
-        try { localStorage.clear() } catch {}
-        const f = document.createElement('iframe')
-        f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;border:0;z-index:99999;background:#fff`
-        f.src = '/'
-        document.body.appendChild(f)
-        await new Promise((r) => (f.onload = r))
-        await sleep(900)
-        f.contentWindow.eval(src)
-        out[device][id] = await f.contentWindow.runUatTask(id)
-        f.remove()
+    const savedPick = localStorage.getItem('fprx:last-pick')
+    try {
+      for (const [device, [w, h]] of Object.entries(devices)) {
+        out[device] = {}
+        for (const id of Object.keys(TASKS)) {
+          const f = document.createElement('iframe')
+          f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;border:0;z-index:99999;background:#fff`
+          // URL picks override remembered state; no unrelated origin storage is cleared.
+          f.src = new URL('?guide=ma-inhalers&plan=masshealth&class=saba', document.baseURI).href
+          try {
+            await new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error('iframe load timeout')), 15000)
+              f.onload = () => { clearTimeout(timer); resolve() }
+              f.onerror = () => { clearTimeout(timer); reject(new Error('iframe load failed')) }
+              document.body.appendChild(f)
+            })
+            f.contentWindow.eval(src)
+            out[device][id] = await f.contentWindow.runUatTask(id)
+          } catch (error) {
+            out[device][id] = { error: String(error) }
+          } finally {
+            f.remove()
+          }
+        }
       }
+    } finally {
+      if (savedPick === null) localStorage.removeItem('fprx:last-pick')
+      else localStorage.setItem('fprx:last-pick', savedPick)
     }
-    try { localStorage.clear() } catch {}
     return out
   }
 })()

@@ -103,3 +103,11 @@ in parentheses remain significant. A list including 75 mg retains the 75 mg capt
 110/150 mg request must select its own pinned Cost Plus variant and link; an uncaptured 220 mg
 request stays unpriced. Remove the obsolete “priced the same” note because the newer pinned
 snapshot has distinct variant prices. No live price or capture date is changed.
+
+
+UAT replay specification (2026-11-29): every task starts from an explicit MA/MassHealth/SABA
+URL regardless of remembered choices. Preserve unrelated local storage, restore the original
+last pick after the matrix, reject hidden/detached targets, wait for two actual class tabs,
+bound iframe loading and remove frames after every outcome. Small VM fixtures cover failure
+semantics rather than snapshotting UI copy or live dataset counts. Functional browser audit
+and numeric cold-load interaction budgets remain distinct; see uat.md for actual scope.
