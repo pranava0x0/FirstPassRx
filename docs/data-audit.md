@@ -262,3 +262,18 @@ a header-bearing tier table and a headerless continuation drops the latter. Pres
 tier columns only across whitespace-only pages; nonempty index/unsupported pages still clear
 them. The fixture must exercise both cases through the PDF driver. No archived document is
 claimed as a live reproduction of that edge case.
+
+Maryland UHC PDP review specification: the generic text reader's 1,883 rows include marginal
+C1 glyphs, Brand/Generic markers inside names, wrapped-name spillover and appendix content.
+Require the exact four-column Drug name / Brand or Generic / Drug tier / Coverage rules header.
+Read numeric tiers only from their column and G/B only from its column. Tier anchors start
+rows; preserve wrapped drug/limit lines and bold brand names. Full-width shaded section bands
+end rows; bold text alone does not. Reject quantity-limit and non-Part-D appendices without
+this complete header. Scope the reader to the pinned PDEX26PD0348627_001 edition. Its cover
+correctly says benefit year 2026, last updated October 1, 2025; these dates are not interchangeable.
+
+PDP identity rule: a G (generic) row's parenthetical “Generic Macrobid/Macrodantin” text is
+reference branding, not a separately listed brand. Keep these aliases out of exact brand
+matches, using the same rule already applied to Source+Rx generic reference names. Preserve
+actual B brand rows and their form qualifiers; fixture and live audit must show no false
+brand-presence contradiction. No coverage record or audit acceptance changes for this fix.

@@ -570,17 +570,55 @@ def parse_uhc_lines(lines: list[tuple]) -> list[dict[str, Any]]:
     return rows
 
 
-def extract_uhc_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def parse_uhc_pdp_lines(lines: list[tuple], bands: list[tuple[float, float]]) -> list[dict[str, Any]]:
+    """The pinned Maryland PDP's explicit four-column formulary, excluding appendices."""
+    header = next((l for l in lines if l[4].strip() == "Drug name" and l[1] < 100), None)
+    brand = next((l for l in lines if l[4].strip() == "Brand" and 350 < l[0] < 410 and l[1] < 100), None)
+    tier_header = next((l for l in lines if l[4].strip() == "tier" and 400 < l[0] < 450 and l[1] < 100), None)
+    coverage = next((l for l in lines if l[4].strip() == "Coverage rules" and l[0] > 450 and l[1] < 100), None)
+    if not all([header, brand, tier_header, coverage]):
+        return []
+    start, generic_x, tier_x, notes_x = header[0] - 1, brand[0] - 2, tier_header[0] - 2, coverage[0] - 2
+    body = [l for l in lines if start <= l[0] < 570 and header[1] + 25 < l[1] < 762]
+    anchors = sorted([l for l in body if tier_x < l[0] < notes_x and re.fullmatch(r"[1-5]", l[4].strip())], key=lambda l: l[1])
+    rows: list[dict[str, Any]] = []
+    for n, anchor in enumerate(anchors):
+        lo = anchor[1] - 2
+        hi = anchors[n + 1][1] - 2 if n + 1 < len(anchors) else 762
+        stop = min((top for top, _bottom in bands if lo < top < hi), default=hi)
+        content = sorted([l for l in body if lo <= l[1] < stop], key=lambda l: (round(l[1], 1), l[0]))
+        drug = norm_space(" ".join(l[4] for l in content if l[0] < generic_x))
+        generic = norm_space(" ".join(l[4] for l in content if generic_x <= l[0] < tier_x))
+        notes = norm_space(" ".join(l[4] for l in content if l[0] >= notes_x))
+        if not drug or generic not in {"G", "B"} or INDEX_LEADER_RE.search(drug):
+            continue
+        previous = [(top, bottom) for top, bottom in bands if bottom <= lo]
+        section = ""
+        if previous:
+            top, bottom = max(previous)
+            section = norm_space(" ".join(l[4] for l in body if l[0] < generic_x and top <= l[1] < bottom))
+        tier = anchor[4].strip()
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                     "section": section, "generic": generic == "G", "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+    return rows
+
+
+def extract_uhc_pdf(path: Path, part_d: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # installed independent PDF reader
     rows: list[dict[str, Any]] = []
-    layout = "uhc-commercial-mupdf"
+    layout = "uhc-md-pdp-mupdf" if part_d else "uhc-commercial-mupdf"
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
         for pn, page in enumerate(document, start=1):
             lines = [(*line["bbox"], "".join(s["text"] for s in line["spans"]),
                       any("Bold" in s["font"] for s in line["spans"]))
                      for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
-            found = parse_uhc_lines(lines)
+            if part_d:
+                bands = [(d["rect"].y0, d["rect"].y1) for d in page.get_drawings()
+                         if d.get("fill") is not None and d["rect"].width > 500 and d["rect"].height > 2]
+                found = parse_uhc_pdp_lines(lines, bands)
+            else:
+                found = parse_uhc_lines(lines)
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -979,6 +1017,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_kaiser_pdf(path)
     if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
         return extract_uhc_pdf(path)
+    if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
+        return extract_uhc_pdf(path, part_d=True)
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))

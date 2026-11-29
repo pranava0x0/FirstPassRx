@@ -9,7 +9,8 @@ export function auditRowNames(row) {
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const referenceOnly = ['sourcerx-mupdf', 'blueadvantage-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')
+  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
+    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true)
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
     if (!name) continue

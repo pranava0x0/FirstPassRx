@@ -229,3 +229,18 @@ Kaiser products omit exact form/strength; AmeriHealth clopidogrel also omits str
 remain partial. DC Medicaid potassium lies outside the PDL and coverage remains unconfirmed.
 AmeriHealth F is formulary status, not a numeric cost tier; potassium packets retain QL 150 EA
 per 30 days. CareFirst clopidogrel 300 mg loading tablets and injectable potassium were excluded.
+
+### Maryland archived-source validation review, November 28
+
+The existing UHC PDP edition (`PDEX26PD0348627_001`, archived as
+`sources/medicare-partd-next11-2026-10.pdf`) has 1,912 main-table rows on pp.31–94. Its cover
+says 2026 benefit year and last updated October 1, 2025. The four-column reader excludes the
+limits/non-Part-D appendices and keeps G/B out of drug names. Generic reference brand text
+does not establish brand coverage. Existing common-six PDP audit: 135 OK, seven ambiguous,
+zero mismatch/skips. No clinical records or audit acceptances changed.
+
+Two MD seams remain closeable parser gaps, not empty benefits: the 33-page Medicaid PDL
+(`sources/mdmedicaid-next11-2026-10.pdf`) uses Preferred/Non-Preferred columns, while the
+33-page Aetna Standard guide (`sources/aetna-common6-2026-11.pdf`) has name-only lists and a
+separate exclusion/alternative section. Both archive replays still yield zero rows. Add scoped
+readers; do not interpret zero as no covered drugs or infer a numeric tier Aetna does not print.

@@ -50,3 +50,12 @@ test('generic aliases cannot contradict absence of the named product', () => {
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', strengthMiss: true }), 'low')
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
 })
+
+
+test('PDP generic reference brands do not establish brand coverage', () => {
+  const generic = auditRowNames({ drug: 'Nitrofurantoin Monohydrate (Generic Macrobid)', layout: 'uhc-md-pdp-mupdf', generic: true })
+  assert.ok(!generic.includes('Generic Macrobid'))
+  assert.ok(generic.includes('Nitrofurantoin Monohydrate  '))
+  const brand = auditRowNames({ drug: 'MACROBID (Oral Capsule)', layout: 'uhc-md-pdp-mupdf', generic: false })
+  assert.ok(brand.includes('MACROBID  '))
+})
