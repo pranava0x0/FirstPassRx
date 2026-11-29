@@ -77,3 +77,9 @@ sources used by the MA/AL additions pass with current signatures. Full gate: 254
 256 need work; overlapping counts 179 missing extractions, 72 stale outputs, 41 below floor,
 37 without layout, one failed-page document and five missing archives. Source+Rx had a stale
 cache hiding rotated headings; the new reader retains physical PA/ST/limit columns.
+
+Kaiser MAS mixed-tier repair (November 28): the source-specific ruled-table reader yields
+1,675 rows on all 40 table pages (4–43), excluding seven intro/index pages. Furosemide now
+retains tier `1, 3` and MB; broad potassium retains `1, 2, 3, MSD` and MB. No form-specific
+benefit is inferred from these mixed rows. The exact oral microencapsulated potassium row
+remains tier 1. Focused source gate and fourteen row-reader fixtures pass.

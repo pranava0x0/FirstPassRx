@@ -213,3 +213,17 @@ lines extend them only within the table border. The PDL yields 1,963 rows on all
 Drug/Tier/Notes headers, physical columns and thin-rectangle row borders: 5,264 rows on 210
 pages; 22 index pages are excluded. F/NF/CO remain source codes; NF preserves the legend's
 PA requirement without inventing a numeric tier. Reviewed floors: 1,700 and 4,500.
+
+Kaiser MAS reader specification: when the archived Marketplace PDF has an explicit Name of
+drug / Drug Tier / Restrictions/Limits header, use physical column dividers and horizontal
+row rules. Preserve the complete tier cell, including comma-separated 1/2/3/MSD values;
+MB belongs only to restrictions, never tier or drug name. Wrapped names and restrictions
+remain in their row. Reject headerless/index pages and invalid tier cells. Fixture success:
+furosemide tier `1, 3` with MB, potassium `1, 2, 3, MSD` with MB, and wrapped PA/QL stay separate.
+This source-specific approach avoids changing tier inference for other payer layouts.
+
+Kaiser MAS mixed-tier repair (November 28): the source-specific ruled-table reader yields
+1,675 rows on all 40 table pages (4–43), excluding seven intro/index pages. Furosemide now
+retains tier `1, 3` and MB; broad potassium retains `1, 2, 3, MSD` and MB. No form-specific
+benefit is inferred from these mixed rows. The exact oral microencapsulated potassium row
+remains tier 1. Focused source gate and fourteen row-reader fixtures pass.

@@ -539,6 +539,64 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
     return parse_carefirst_words(page.get_text("words"), boundaries)
 
 
+def parse_kaiser_words(words: list[tuple], boundaries: list[float],
+                       columns: list[float]) -> list[dict[str, Any]]:
+    """Kaiser MAS ruled table: mixed cost tiers and MSD remain a single tier cell."""
+    header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+    if header is None or len(columns) != 2:
+        return []
+    line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+    if " ".join(w[4] for w in line) != "Name of drug Drug Tier Restrictions/Limits":
+        return []
+    edges = sorted(set(round(y, 1) for y in boundaries if y > header[1] + 3))
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < columns[0] else 1 if w[0] < columns[1] else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
+        if not re.fullmatch(r"(?:[1-4]|MSD)(?:,\s*(?:[1-4]|MSD))*", tier):
+            if drug and not tier and not notes:
+                section = drug
+            continue
+        if drug and not INDEX_LEADER_RE.search(drug):
+            rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                         "section": section, "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+    return rows
+
+
+def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # existing independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "kaiser-mas-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            words = page.get_text("words")
+            header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+            drawings = page.get_drawings()
+            boundaries = [d["rect"].y0 for d in drawings if d["rect"].width > 490 and d["rect"].height < 1]
+            columns = []
+            if header:
+                verticals = sorted(d["rect"].x0 for d in drawings if d["rect"].width < 1
+                    and d["rect"].y0 < header[1] + 5 < d["rect"].y1 and 280 < d["rect"].x0 < 500)
+                for x in verticals:
+                    if not columns or x - columns[-1] > 2:
+                        columns.append(x)
+            found = parse_kaiser_words(words, boundaries, columns)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def parse_dc_pdl_lines(lines: list[tuple], boundaries: list[float],
                        dividers: list[tuple[float, float, float]]) -> list[dict[str, Any]]:
     """Explicit two-column DC PDL tables; bullets start items, not arbitrary line breaks."""
@@ -862,6 +920,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_alabama_pdf(path, medicaid=True)
     if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
         return extract_alabama_pdf(path, medicaid=False)
+    if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
+        return extract_kaiser_pdf(path)
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))
