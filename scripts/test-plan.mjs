@@ -12,6 +12,7 @@ export function testPlan(paths) {
       if (path === 'docs/state-top-drugs.md') checks.add('top-drugs:check')
       continue
     }
+    if (/^uat\/.*\.json$/.test(path)) { checks.add('test:scripts'); continue }
     if (/^(?:docs\/|uat\/)|\.(?:md|pdf|png|jpg|svg)$/.test(path)) continue
     if (/^(?:package(?:-lock)?\.json|.*config\.[^/]+|\.github\/|src\/(?:data\/|types\/|App\.|main\.|test\/))/.test(path)) { full = true; continue }
     if (/^scripts\//.test(path)) {
@@ -27,7 +28,7 @@ export function testPlan(paths) {
       // Pure audit normalization is covered by script fixtures; the CLI stays conservative.
       if (/^scripts\/audit-(?:names|row-facts)\.mjs$/.test(path)) continue
       // Other data-mutating/extracting scripts have no complete association yet.
-      if (!/priorit|state-top-drugs|test-plan|test-changed|inventory|tests\/|build-seo|label-|dose-lib|check-dose|costplus|source-registry|source-row-floors/.test(path)) full = true
+      if (!/priorit|state-top-drugs|test-plan|test-changed|inventory|tests\/|build-seo|label-|dose-lib|check-dose|costplus|source-registry|source-row-floors|check-uat|uat-interactions/.test(path)) full = true
       continue
     }
     if (/^public\/(?:robots\.txt|sitemap\.xml|llms\.txt)$/.test(path)) { checks.add('build:seo:check'); continue }

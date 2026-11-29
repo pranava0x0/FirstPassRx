@@ -81,8 +81,13 @@ Also reaffirmed existing raw audit-note leakage and exclusion/PA wording concern
 in backlog before further expansion. Shared label directions remain unrendered, as previously
 recorded; do not expose them before clinical corrections.
 
-**Still untested:** actual PDF/clipboard export, keyboard-only autocomplete/empty results,
-all worksheet criteria branches and context switching, map deep-link reload, full newer-flow
+**Additional checks:** desktop keyboard ArrowDown/Enter selects clopidogrel; empty search
+shows an explicit no-match message. Ohio map deep link survives reload and works at mobile.
+Mobile incomplete copy and PDF contain the warning and synthetic directions; the downloaded
+two-page PDF was independently read. Hide/reopen and comparison/back preserve answers; the
+worksheet was cleared afterward. Original clipboard state restored.
+
+**Still untested:** all worksheet criteria branches and cross-plan context isolation, full newer-flow
 matrix at every device size, and moderated prescribing-staff acceptance. No clinical or
 full-accessibility signoff implied. Next UAT must cover these alongside the six legacy tasks.
 
@@ -90,3 +95,11 @@ Harness validation: `node --test scripts/tests/uat-interactions.test.mjs` exerci
 nodes, missing class tabs, task failures, iframe errors, cleanup and preference restoration.
 Run the page-console command above to regenerate numeric budgets; preserve the functional
 findings independently of interaction-cost output.
+
+Saved-result validation: save the raw `runUatAll()` object as JSON, then run
+`npm run uat:check -- --results=/absolute/path/results.json`. Every budgeted device/task must
+exist, have valid integer tap/swipe counts, no task error, a consistent total and no overrun.
+Historical sections require explicit selection, for example
+`npm run uat:check -- --results=uat/interaction_costs.json --section=after_2026-10-27`.
+This validates the selected report, not its freshness or the current live app. No arguments
+fails; old saved results cannot silently stand in for a fresh run.
