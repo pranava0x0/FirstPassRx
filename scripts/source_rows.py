@@ -630,7 +630,9 @@ def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
             words = page.get_text("words")
             header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
             drawings = page.get_drawings()
-            boundaries = [d["rect"].y0 for d in drawings if d["rect"].width > 490 and d["rect"].height < 1]
+            # Shaded class headings replace thin rules; both edges separate adjacent drugs.
+            boundaries = [y for d in drawings if d["rect"].width > 490
+                          for y in (d["rect"].y0, d["rect"].y1)]
             columns = []
             if header:
                 verticals = sorted(d["rect"].x0 for d in drawings if d["rect"].width < 1
@@ -1014,6 +1016,7 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
             ps = scan_page(page)
             det = detect_layout(ps)
             page_rows: list[dict[str, Any]] = []
+            text: Optional[str] = None
             if det:
                 layout, hy = det
                 if layout == "bcbs":
@@ -1040,7 +1043,9 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
             # CareFirst's plain text looks populated but its visitor coordinates collapse;
             # pypdf's layout mode can also divide by zero. Zero parsed rows is the trigger.
             if not page_rows:
-                tier_halves = None  # don't carry table columns through an index or language appendix
+                # Blank pages do not end a table; populated unsupported pages do.
+                if text is None or text.strip():
+                    tier_halves = None
                 page_rows = fallback_page(pn)
                 layout = "carefirst-mupdf"
             if not page_rows:

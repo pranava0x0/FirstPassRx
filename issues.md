@@ -22,6 +22,17 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   variants, and reject uncaptured 220 mg. Removed the obsolete equal-price annotation because
   the newer pinned snapshot has distinct variant prices. Status: **Fixed**, no live price change.
 
+- **2026-11-28 · independent Kaiser review · shaded headings hid 166 drugs.**
+  Whole-page tier-cell counting found 1,841 anchors versus 1,675 emitted rows. The extractor
+  ignored shaded rectangles that replace thin row borders, merging drugs on either side.
+  Both rectangle edges now close rows. Driver regression reproduced the loss; full replay
+  emits 1,841 rows, matching independent counts. Floor raised to 1,473. Status: **Fixed**.
+- **2026-11-28 · tier-reader continuation · blank-page reset covered.** A synthetic three-page
+  PDF-driver fixture reproduced lost headerless continuation after a blank page. Blank pages
+  now preserve inherited tier columns; nonempty index/unsupported pages still clear them.
+  No archived live reproduction has been found for nonempty section dividers; that case stays
+  open rather than carrying columns blindly. Status: **Blank-page case fixed**.
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**
