@@ -2500,7 +2500,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /\bdabigatran\b|\bpradaxa\b/i,
     goodRxSlug: 'pradaxa',
     costPlusPath: 'dabigatran-etexilate-mesylate-75mg-bottle-of-capsules-60-pradaxa',
-    costPlusPrice: { price: 19.28, quantity: '60 capsules, 75mg (generic for Pradaxa; 110mg/150mg priced the same per Cost Plus’s calculator)' },
+    costPlusPrice: { price: 19.28, quantity: '60 capsules, 75mg (generic for Pradaxa)' },
     pricesCapturedAt: '2026-08-21',
   },
   {
@@ -2917,17 +2917,22 @@ function comboPairs(text: string | undefined): string[] {
   })
 }
 
+function quantityWithoutPriceNotes(quantity: string): string {
+  return quantity.replace(/\([^)]*\b(?:priced?|costs?)\b[^)]*\)/gi, '')
+}
+
 /** The pick's own strength (e.g. "60mg", or a pair like "0.5/1") when it differs from the captured
  * one; true when the pick names only other strengths but no single one to switch to; null when
  * consistent or unknown. */
-function strengthMismatch(point: PricePoint, strength: string | undefined, rule?: CashLinkRule): string | true | null {
+export function strengthMismatch(point: PricePoint, strength: string | undefined, rule?: CashLinkRule): string | true | null {
   // A special tablet named only in the strength ("5 mg orally disintegrating tablet") is another
   // product than a plain-tablet capture.
   const special = /disintegrat|\bodt\b|chewable|vaginal|sublingual/i
   if (special.test(strength ?? '') && !special.test(point.quantity) &&
       !(rule?.capturedForm && special.test(rule.capturedForm) && new RegExp(rule.capturedForm, 'i').test(strength ?? ''))) return true
   const percent = (text: string | undefined) => [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => `${Number(m[1])}%`)
-  const havePercent = percent(point.quantity)
+  const capturedQuantity = quantityWithoutPriceNotes(point.quantity)
+  const havePercent = percent(capturedQuantity)
   const wantPercent = percent(strength)
   if (wantPercent.length && havePercent.length === 1) {
     if (wantPercent.includes(havePercent[0]!)) return null
@@ -2935,16 +2940,15 @@ function strengthMismatch(point: PricePoint, strength: string | undefined, rule?
   }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
-  // A note in parentheses is not the captured strength: dabigatran's "(110mg/150mg priced the same)"
-  // read as a pair and hid the 75 mg price from every "75 mg / 110 mg / 150 mg" alternative.
-  const havePair = comboPairs(point.quantity.replace(/\([^)]*\)/g, ''))
+  // Ignore pricing commentary, while retaining real captured strengths in parentheses.
+  const havePair = comboPairs(capturedQuantity)
   if (havePair.length === 1) {
     const wantPairs = comboPairs(strength)
     if (!wantPairs.length) return null
     if (wantPairs.includes(havePair[0] ?? '')) return null
     return wantPairs.length === 1 ? (wantPairs[0] ?? true) : true
   }
-  const have = amountsIn(point.quantity)
+  const have = amountsIn(capturedQuantity)
   const want = amountsIn(strength)?.map(amount => rule?.strengthAliases?.[amount] ?? amount)
   if (!have || !want || have.length !== 1 || !want.length) return null
   const captured = toMg(have[0] ?? '')
@@ -3023,7 +3027,7 @@ export function costPlusPrice(name: string, strength?: string): PricePoint | nul
     const variant = typeof want === 'string' && rule?.costPlusPath ? variantFor(rule.costPlusPath, want) : undefined
     if (typeof variant?.price !== 'number') return null
     if (variant.quantity) return { price: variant.price, quantity: variant.quantity, capturedAt: COST_PLUS.fetchedAt }
-    const have = amountsIn(point.quantity)?.[0] ?? ''
+    const have = amountsIn(quantityWithoutPriceNotes(point.quantity))?.[0] ?? ''
     const quantity = point.quantity.replace(new RegExp(`\\b${have.replace(/(mg|mcg)$/, '').replace('.', '\\.')}\\s*${have.replace(/^[\d.]+/, '')}\\b`, 'i'), String(want))
     return { price: variant.price, quantity, capturedAt: COST_PLUS.fetchedAt }
   }

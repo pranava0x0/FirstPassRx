@@ -96,3 +96,10 @@ captured Vagifem/Yuvafem, vaginal cream, Jinteli and Ventolin amounts while reta
 strengths, ODT mismatches and uncaptured devices as unpriced. Price amounts/dates stay pinned.
 Ventolin 108 mcg sulfate = 90 mcg base is supported by the official label:
 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d92c5d6b-ff10-4087-36a2-1cfc464cb967
+
+Dabigatran follow-up specification: normalize only parenthetical pricing commentary before
+all captured-strength comparisons (percentage, combination and single mass). Genuine strengths
+in parentheses remain significant. A list including 75 mg retains the 75 mg capture; a sole
+110/150 mg request must select its own pinned Cost Plus variant and link; an uncaptured 220 mg
+request stays unpriced. Remove the obsolete “priced the same” note because the newer pinned
+snapshot has distinct variant prices. No live price or capture date is changed.
