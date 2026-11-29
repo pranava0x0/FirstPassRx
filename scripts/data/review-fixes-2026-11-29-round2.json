@@ -1,0 +1,68 @@
+[
+  {
+    "guideId": "tx-antiplatelets",
+    "payerId": "tx-medicaid",
+    "classId": "clopidogrel",
+    "op": "addPaRequired",
+    "item": {
+      "drug": "Plavix (clopidogrel, brand)",
+      "outcome": "pa",
+      "reason": "Not preferred: PDL prior authorization required (PDL p.75; rule stated on p.3).",
+      "sourceIds": [
+        "tx-medicaid-pdl-2026-07"
+      ]
+    },
+    "why": "Brand Plavix is in the Non-Preferred Agents column on PDL p.75, and the PDL (p.3) requires prior authorization for those drugs; listed as a PA item."
+  },
+  {
+    "guideId": "ky-antiplatelets",
+    "payerId": "ky-medicaid",
+    "classId": "clopidogrel",
+    "op": "setField",
+    "field": "verificationNote",
+    "value": "October 2026 PDL, PDF p.11: clopidogrel tablet appears in Preferred. Strength is not printed; 75 mg is representative label context. Plavix tablet is in the Non-Preferred column. Preserved the original November 6 source capture date; reviewed archived bytes November 28.",
+    "why": "Plavix tablet is in the Non-Preferred column on PDL p.11; listed as a PA item, as this plan's other non-preferred products are."
+  },
+  {
+    "guideId": "ky-antiplatelets",
+    "payerId": "ky-medicaid",
+    "classId": "clopidogrel",
+    "op": "addPaRequired",
+    "item": {
+      "drug": "Plavix (clopidogrel, brand)",
+      "outcome": "pa",
+      "reason": "Not preferred: PA required (PDL p.11).",
+      "sourceIds": [
+        "ky-medicaid-pdl-2026-10"
+      ]
+    },
+    "why": "Plavix tablet is in the Non-Preferred column on PDL p.11; listed as a PA item, as this plan's other non-preferred products are."
+  },
+  {
+    "guideId": "fl-potassium",
+    "payerId": "florida-blue",
+    "classId": "potassium-chloride",
+    "op": "setField",
+    "field": "tier",
+    "value": "Tier 3 (Low-Cost Generic)",
+    "why": "Tier 3 is the Low-Cost Generic tier in this guide's legend (PDF p.4)."
+  },
+  {
+    "guideId": "fl-antiplatelets",
+    "payerId": "florida-blue",
+    "classId": "clopidogrel",
+    "op": "setField",
+    "field": "tier",
+    "value": "Tier 3 (Low-Cost Generic)",
+    "why": "Tier 3 is the Low-Cost Generic tier in this guide's legend (PDF p.4)."
+  },
+  {
+    "guideId": "ma-potassium",
+    "payerId": "mgb",
+    "classId": "potassium-chloride",
+    "op": "setField",
+    "field": "verificationNote",
+    "value": "Read archived plan row at PDF p.73. Potassium Chloride ER and Crys ER are Tier 2 with no PA/step notes; ER tablet and representative 20 mEq strength are inferred, because the generic rows omit exact form/strength. Klor-Con brand tablets and the 20 mEq packet have their own Tier 2 rows on PDF p.50. Different formulations need their own administration instructions. Source capture date is preserved.",
+    "why": "Klor-Con brand rows are listed at Tier 2 on PDF p.50; the earlier note said brand coverage was not established."
+  }
+]
