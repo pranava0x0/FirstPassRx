@@ -105,3 +105,9 @@ Checked all current populated generic `tiered` caches: none has a skipped page b
 first and last extracted row. No archived reproduction was found; keep explicit-header/index
 isolation intact. `skipped_pages` remains available in reader statistics. Unsupported/empty
 sources remain open rather than serving as evidence that this edge case is safe.
+
+Independent review correction: Kaiser MAS now emits 1,841 rows on 40 pages, matching direct
+tier-cell counts. Earlier 1,675-row output omitted drugs beside shaded class headings. A driver
+fixture and revised physical borders fix this; floor raised to 1,473. UHC (2,637) and AmeriHealth
+(5,264) matched independent tier/status counts. The blank-page inherited-column case is fixed
+with a synthetic driver regression; nonempty section-divider handling remains conservative.

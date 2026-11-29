@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 from types import SimpleNamespace
 
 SPEC = importlib.util.spec_from_file_location('source_rows', Path(__file__).parents[1] / 'source_rows.py')
@@ -57,6 +57,20 @@ class CareFirstRows(unittest.TestCase):
                 rows, stats = P.extract_pdf(Path('fixture.pdf'))
                 self.assertEqual(rows, [{'drug': 'atorvastatin', 'tier': '1', 'page': 1}])
                 self.assertEqual(stats['layouts'], {'carefirst-mupdf': 1})
+
+    def test_blank_page_preserves_inherited_tiers_but_index_clears_them(self) -> None:
+        for gap, expected in [('', ['first drug', 'third drug']), ('Index\nfirst drug .......... 2', ['first drug'])]:
+            with self.subTest(gap=gap):
+                texts = ['Drug Name          Tier          Requirements\nfirst drug          1', gap, 'third drug          2']
+                pages = [SimpleNamespace(extract_text=lambda *args, _text=t, **kwargs: _text) for t in texts]
+                document = MagicMock()
+                document.__getitem__.return_value = SimpleNamespace(get_text=lambda: gap)
+                modules = {'pypdf': SimpleNamespace(PdfReader=lambda _path: SimpleNamespace(pages=pages)),
+                           'fitz': SimpleNamespace(open=lambda _path: document)}
+                with patch.dict('sys.modules', modules), patch.object(P, 'scan_page', return_value=[]), \
+                     patch.object(P, 'detect_layout', return_value=None), patch.object(P, 'extract_carefirst_page', return_value=[]):
+                    rows, _stats = P.extract_pdf(Path('fixture.pdf'))
+                self.assertEqual([r['drug'] for r in rows], expected)
 
 
 class MassHealthAlphabeticRows(unittest.TestCase):
@@ -224,6 +238,28 @@ class KaiserRows(unittest.TestCase):
         self.assertEqual(rows[2]['flags'], ['PA', 'QL'])
         self.assertEqual(P.parse_kaiser_words(words[3:], [84, 104, 132, 165], [356, 447]), [])
         self.assertEqual(P.parse_kaiser_words(words, [84, 104, 132, 165], []), [])
+
+    def test_shaded_class_rectangles_close_rows_on_both_sides(self) -> None:
+        words = [word(170, 70, 'Name of drug'), word(380, 70, 'Drug Tier'),
+                 word(455, 70, 'Restrictions/Limits'), word(56, 90, 'first drug'),
+                 word(358, 90, '1'), word(56, 113, 'DIURETICS'),
+                 word(56, 140, 'second drug'), word(358, 140, '2')]
+        def drawing(x: float, y: float, width: float, height: float) -> dict:
+            return {'rect': SimpleNamespace(x0=x, y0=y, x1=x+width, y1=y+height,
+                                            width=width, height=height)}
+        drawings = [drawing(54, 84, 501, 0), drawing(54, 109, 501, 20),
+                    drawing(54, 164, 501, 0), drawing(356, 65, .8, 19), drawing(447, 65, .8, 19)]
+        page = SimpleNamespace(get_text=lambda _kind: words, get_drawings=lambda: drawings)
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch.dict('sys.modules', {'fitz': SimpleNamespace(open=lambda _path: document)}):
+            rows, stats = P.extract_kaiser_pdf(Path('fixture.pdf'))
+        self.assertEqual([r['drug'] for r in rows], ['first drug', 'second drug'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '2'])
+        self.assertEqual(rows[1]['section'], 'DIURETICS')
+        self.assertEqual(stats['table_pages'], 1)
 
 
 class UhcRows(unittest.TestCase):

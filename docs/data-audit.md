@@ -249,3 +249,16 @@ remain three separate Tier 1 entries. Reviewed floor 2,000; the prior 1,090-row 
 stale and reran to zero through pypdf. No clinical data or state-dependent E policy changed.
 Full 5,636 app + 48 script tests pass. Registry URL ordering now uses code points, independent
 of locale, with a mixed-case/non-ASCII fixture. Archive edition pins remain unchanged.
+
+November 28 independent reader review: UHC has 2,637 physical tier anchors and AmeriHealth
+5,264 status anchors, matching their emitted rows. Kaiser has 1,841 physical tier cells but
+emitted only 1,675 rows. Its shaded class-heading rectangles replace thin rules; excluding
+the rectangles merged adjacent rows into invalid multi-tier cells. Read both vertical edges
+of every full-width rectangle, including shaded headings. A driver fixture must recover drugs
+before/after the shaded heading, preserve their separate tiers and attach the new section.
+
+The inherited-header question also has a reproducible synthetic case: a blank page between
+a header-bearing tier table and a headerless continuation drops the latter. Preserve inherited
+tier columns only across whitespace-only pages; nonempty index/unsupported pages still clear
+them. The fixture must exercise both cases through the PDF driver. No archived document is
+claimed as a live reproduction of that edge case.
