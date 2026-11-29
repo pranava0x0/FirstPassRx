@@ -81,14 +81,18 @@ Also reaffirmed existing raw audit-note leakage and exclusion/PA wording concern
 in backlog before further expansion. Shared label directions remain unrendered, as previously
 recorded; do not expose them before clinical corrections.
 
-**Additional checks:** desktop keyboard ArrowDown/Enter selects clopidogrel; empty search
-shows an explicit no-match message. Ohio map deep link survives reload and works at mobile.
+**Additional checks:** mobile/tablet/desktop keyboard ArrowDown/Enter selects clopidogrel;
+empty search shows an explicit no-match message on all three. Lookup → Ohio comparison →
+back and clopidogrel map → Ohio detail also work without horizontal overflow on all sizes. Ohio map deep link survives reload and works at mobile.
 Mobile incomplete copy and PDF contain the warning and synthetic directions; the downloaded
 two-page PDF was independently read. Hide/reopen and comparison/back preserve answers; the
-worksheet was cleared afterward. Original clipboard state restored.
+worksheet was cleared afterward. Original clipboard state restored. At all three sizes,
+switching MassHealth → BCBSMA shows no entered synthetic directions, while returning to the
+MassHealth request restores the original answers. All synthetic worksheets cleared.
 
-**Still untested:** all worksheet criteria branches and cross-plan context isolation, full newer-flow
-matrix at every device size, and moderated prescribing-staff acceptance. No clinical or
+**Still untested:** all worksheet criteria branches (initial/renewal, ALL/ANY, missing policy
+and unavailable form), repeating exports at every device size, and moderated prescribing-staff
+acceptance. No clinical or
 full-accessibility signoff implied. Next UAT must cover these alongside the six legacy tasks.
 
 Harness validation: `node --test scripts/tests/uat-interactions.test.mjs` exercises hidden
