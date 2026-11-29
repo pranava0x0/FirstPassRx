@@ -202,3 +202,20 @@ The replay also rechecks the extractor's hash after execution, so another editor
 mid-run cannot make an obsolete-signature pass look current. This is covered by a fixture that
 changes the extractor while it runs. All 62 protected sources pass; a subsequent stable replay
 preserved identical row bytes. Full source gate: 308/510 pass, 202 need work; 201 legacy floors.
+
+
+North Carolina Prime reader specification (2026-11-29): the archived November 2026 Essential
+QHP-S grid has two eight-column panels with rotated headings. Require every heading and
+physical row/tier borders. Preserve literal tier A (conditional ACA benefit, not numeric Tier
+1). Map only printed indicator columns to SP/PA/ST/QL/LD; retain ACA separately. Reject an
+unrecognized grid or indicator rather than silently accepting partial extraction. Independent
+checks must include numeric and A tier anchors, all five indicator counts, first/last rows,
+wrapped names and exclusion of introductory examples/index pages. No payer coverage changes.
+
+Reviewed result: 2,444 rows, including 124 literal-A rows, on pp.9–82; floor 1,956. All six
+indicator counts match independent physical-column counts (see data-sources.md). All **63**
+protected source caches pass. Full gate: **309/510 pass, 201 require work**; overlapping flags:
+34 stale extractors, 34 below floor, 29 unsupported layouts, 162 missing extractions, one
+failed-page document and five missing archives. **200** legacy one-row floors remain.
+Row payloads and generated registry bytes are identical on repeat replay/build. The ignored
+operational index refreshes access timestamps; it is not a byte-stable published output.

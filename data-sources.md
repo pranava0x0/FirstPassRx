@@ -321,3 +321,25 @@ State Medicaid and CareSource/Anthem omitted forms/strengths remain partial; P/N
 labels are independent from PA. Exact pages and preserved capture dates are in the expansion
 notes. All repaired source URLs returned 200. State expansion is gated on the requested PR
 and UI/UAT review and backlog triage.
+
+
+### North Carolina Prime rotated grid — 2026-11-29
+
+The pinned November 2026 Essential QHP-S 4-Tier formulary now has a scoped physical-cell
+reader: **2,444 rows on all 74 table pages (PDF pp.9–82)**. Independent tier cells total
+1,108 Tier 1 + 407 Tier 2 + 280 Tier 3 + 525 Tier 4 + **124 literal A**. The A legend on PDF
+p.5 describes conditional ACA cost sharing; it is not a numeric tier or universal benefit.
+Indicators independently match PA 607, ST 317, QL 925, SP 559, LD 297 and ACA 162. All eight
+headings are required; unexpected indicator text or an unrecognized main grid fails closed.
+Wrapped potassium and clopidogrel rows, first/last products and literal-A controls checked.
+Front matter and the index remain excluded. Floor **1,956** protects 80% of the reviewed rows.
+The archive and coverage cells are unchanged; live source URL returned HTTP 200.
+
+Source: https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf
+
+NC Prime is now a closed reader gap. IL Prime, Anthem CA, MD Medicaid/Aetna and the separate
+Texas Medicaid appendices remain open. New state coverage remains behind the UAT backlog gate.
+
+The resulting NC common-six audit is **not a clean clinical validation**: it surfaces tier,
+PA and exact-product/indication findings queued at the top of backlog.md, plus unsupported
+Medicaid rows. No audit acceptances were added and no coverage claim was automatically changed.

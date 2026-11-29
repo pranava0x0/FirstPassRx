@@ -11,6 +11,16 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Review NC common-six findings before further expansion** (high; 2026-11-29).
+  The repaired NC Prime reader exposes a Tier 2 vs printed Tier 1 levothyroxine pick (PDF
+  p.28), a no-PA fidaxomicin alternative with PA/ST/QL printed (p.10), a Voquezna lookup gap,
+  and a residual 2.5 mg tadalafil BPH alternative. Verify exact rows/indication before edits;
+  do not turn PAH tadalafil 20 mg into BPH evidence. Separate UHC E-tier exclusions from true
+  “not printed” contradictions. Medicaid extraction gaps remain explicit. Reproduce with
+  `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
+  Also fix the CLI: a misspelled requested guide currently disappears silently from a mixed
+  valid/invalid list; require every requested guide and reject unknown flags before extraction.
+
 - **UI acceptance gate before further states** (high; 2026-11-29). Ohio/Georgia are the
   coverage checkpoint; pause new-state additions until the product-matching findings below
   are fixed and rechecked. All six existing tasks worked at mobile/tablet/desktop sizes;
@@ -147,7 +157,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 308/510 pass, 202 need work. All 62 reviewed row sources have real floors and routine cached regression checks; 201 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. Anthem CA, Prime NC/IL and MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 309/510 pass, 201 need work. All 63 reviewed row sources have real floors and routine cached regression checks; 200 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Anthem CA, Prime IL and MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
