@@ -85,7 +85,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   tests through a deterministic runner, while retaining the full suite before shipping.
   **DONE 2026-11-28:** removed the handwritten guide-order inventory; added Git-revision loss
   checks, generated-index parity, explicit missing-fixture failures and a conservative
-  `test:changed` runner with tested associations. Fixed daily SEO drift. Full audit and retained
+  `test:changed` runner with tested associations. Review follow-up: inventory defaults to the merge base with origin/main; committed-removal CLI regression and archive/priority-output associations added. Fixed daily SEO drift. Full audit and retained
   regression rationale: [test-maintenance.md](docs/test-maintenance.md). **Cash-gap ledger DONE:**
   replaced the count ceiling with exact-name additions/resolutions, shared by tests and the
   offline price validator. Future work: migrate behavior-only live-data fixtures selectively.

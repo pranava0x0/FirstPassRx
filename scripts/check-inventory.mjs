@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url'
 import { inventoryLosses } from './inventory-lib.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const base = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? 'HEAD'
+let base = process.argv.find((a) => a.startsWith('--base='))?.slice(7)
+if (!base) {
+  try {
+    base = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  } catch {
+    throw new Error('Cannot resolve inventory merge base with origin/main. Fetch origin/main and sufficient history, or pass --base=<reviewed-revision>.')
+  }
+}
 const before = JSON.parse(execFileSync('git', ['show', `${base}:src/data/formulary.json`], { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }))
 const after = JSON.parse(readFileSync(new URL('../src/data/formulary.json', import.meta.url), 'utf8'))
 const losses = inventoryLosses(before, after)

@@ -72,3 +72,11 @@ not-PDL-class tier uses the existing Unknown status, retaining its source and re
 Explicit alternative/barrier findings keep their own product evidence. Phrase-only detection
 misses empty restrictions; adding a new status would duplicate Unknown. Use the verification
 field plus explicit uncertainty wording, with small fixtures for counts and independent findings.
+
+Review follow-up specification: default inventory validation compares against the Git merge
+base of HEAD and origin/main, including on a clean checkout. Missing history must fail with
+a useful fetch/explicit-base instruction; never silently compare HEAD with itself. Explicit
+`--base` remains available for an intentional narrower comparison. A temporary-repository
+CLI test must commit a guide deletion and demonstrate failure after commit. Changed archive
+files select the secret scan; priority output files select offline priority validation;
+inventory code selects both CLI inventory and script fixtures. Ordinary prose remains cheap.

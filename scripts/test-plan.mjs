@@ -6,10 +6,17 @@ export function testPlan(paths) {
   let full = false
   let typecheck = false
   for (const path of paths) {
-    if (/^(?:docs\/|sources\/|uat\/)|\.(?:md|pdf|png|jpg|svg)$/.test(path)) continue
+    if (path.startsWith('sources/')) { tests.add('src/lib/redactSecrets.test.ts'); continue }
+    if (/^docs\/(?:priority-lists\.(?:json|md)|state-top-drugs\.md)$/.test(path)) {
+      checks.add('priorities:check')
+      if (path === 'docs/state-top-drugs.md') checks.add('top-drugs:check')
+      continue
+    }
+    if (/^(?:docs\/|uat\/)|\.(?:md|pdf|png|jpg|svg)$/.test(path)) continue
     if (/^(?:package(?:-lock)?\.json|.*config\.[^/]+|\.github\/|src\/(?:data\/|types\/|App\.|main\.|test\/))/.test(path)) { full = true; continue }
     if (/^scripts\//.test(path)) {
       checks.add('test:scripts')
+      if (/inventory/.test(path)) checks.add('check:inventory')
       if (/priorit|state-top-drugs/.test(path)) checks.add('priorities:check')
       if (/build-seo/.test(path)) checks.add('build:seo:check')
       if (/source-registry|source-row-floors/.test(path)) checks.add('sources:check-registry')
