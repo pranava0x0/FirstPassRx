@@ -277,3 +277,19 @@ reference branding, not a separately listed brand. Keep these aliases out of exa
 matches, using the same rule already applied to Source+Rx generic reference names. Preserve
 actual B brand rows and their form qualifiers; fixture and live audit must show no false
 brand-presence contradiction. No coverage record or audit acceptance changes for this fix.
+
+
+### Explicit scope validation (2026-11-29)
+
+The auditor validates command arguments and every requested guide before extracting any
+source or creating reports. A mixed valid/misspelled guide list must fail, as must a guide
+from another state, an empty selector, unknown/repeated flags or a value on a boolean flag.
+Validation in the CLI covers both direct invocation and the state wrapper. Wrapper-only
+validation would leave direct calls vulnerable to partial reports. An isolated temporary-repo
+fixture verifies failure without extraction/output and a valid selected-guide report.
+
+NC common-six rerun after the Prime reader repair: 260 OK, zero acceptances, four NOT_FOUND,
+33 FLAG_MISMATCH, nine ambiguous and 122 skipped. These are findings to review, not a clean
+pass or automatic data changes. Exact requested IDs: nc-acid-reflux, nc-thyroid,
+nc-oral-steroids, nc-antibiotics, nc-bph, nc-loop-diuretics. The earlier misspelled two IDs
+produced only a four-guide report; explicit scope validation now prevents that error.
