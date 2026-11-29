@@ -254,3 +254,11 @@ notes. Sources retain existing archive pins/capture dates. Five legacy one-row f
 reviewed, and Kentucky's floor increased. All 55 protected sources pass after serial replay.
 Anthem California uses a different single-column table and still needs a scoped reader;
 zero parsed rows is a parser gap, not evidence of no coverage. Full gate: 209 checks open.
+
+### Kentucky potassium / clopidogrel — 2026-11-28
+
+Eight cells across the existing four-payer roster; three verified, five partial. KY Medicaid
+potassium remains unconfirmed outside the PDL; omitted strength/form stays partial elsewhere.
+Exact pages, plan limits and effective-date correction are in
+`docs/expansion-potassium-clopidogrel.md`. Source audit: seven OK, one known potassium absence,
+zero skips/mismatches/acceptances. All four underlying sources pass reviewed row floors.

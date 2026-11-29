@@ -73,7 +73,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
   **Progress 2026-11-28:** Massachusetts potassium/clopidogrel added across all five payers
   (10 cells, seven verified, three partial). Alabama also added across three payers (six cells, four verified, two partial); its Medicaid
-  potassium coverage is explicitly unconfirmed. DC also added across all four payers (eight cells, three verified, five partial); DC Medicaid potassium remains unconfirmed. Both ingredient gaps now remain in 15 jurisdictions.
+  potassium coverage is explicitly unconfirmed. DC also added across all four payers (eight cells, three verified, five partial); DC Medicaid potassium remains unconfirmed. Kentucky adds eight cells across four payers (three verified, five partial), with its Medicaid potassium gap explicit. Both ingredient gaps now remain in 14 jurisdictions.
   Eight exact product names remain unpriced; no cash amounts invented.
   [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).

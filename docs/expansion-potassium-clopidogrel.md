@@ -135,3 +135,25 @@ mismatches or ambiguities. All four source gates and price-gap validation pass. 
 5,636 app tests and 44 script fixtures; production build and live 375×812 / 1280×800 checks
 pass. Kaiser row floor is 1,200 (1,554 current rows); mixed-tier legacy parsing remains queued.
 Both ingredient gaps now remain in 15 covered jurisdictions. No new prices or audit acceptances.
+
+## Kentucky continuation
+
+All four existing payers now have both cells: three verified, five partial. The October PDL
+lists clopidogrel tablet as Preferred on p.11 but omits strength, and has no potassium chloride
+row. Potassium remains an explicit exact-product lookup gap; no denial or PA is inferred.
+Anthem KY p.63 explicitly lists ER tablets 8/10/20 mEq, Tier 1; p.56 clopidogrel oral tablet is
+Tier 2 with QL but no strength or numerical limit. The edition's page footer says effective
+October 1, 2026; the new reference preserves that date rather than copying the older January
+metadata. UHC commercial pp.17/33 omit exact strengths/forms and remain partial. Humana v18
+pp.44/57 explicitly list clopidogrel 75 mg (Tier 1, QL 30/30 days) and potassium 10/20 mEq
+TABLET ER (Tier 2, blank utilization cell). Other release forms and 300 mg loading tablets are
+not presented as substitutes. Source access dates remain November 6; review/guide dates use
+November 28 local time.
+
+New-cell audit: seven OK, one unresolved Kentucky Medicaid potassium NOT_FOUND, zero
+mismatches, ambiguities, skips or acceptances. Existing whole-dataset route, indication,
+maintenance-dose, cash-gap and inventory guards apply to both guides. Offline prices pass;
+no new price spellings or cash claims added. The deterministic priority outputs now report
+14 missing jurisdictions for both ingredients: CA, FL, GA, IL, MD, MI, NC, NY, OH, PA, TN, TX,
+VA and WA. CLI: `node scripts/audit-cells.mjs --state=KY
+--guides=ky-potassium,ky-antiplatelets --no-extract`.
