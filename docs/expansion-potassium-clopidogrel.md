@@ -173,3 +173,20 @@ no new price spellings or cash claims added. The deterministic priority outputs 
 14 missing jurisdictions for both ingredients: CA, FL, GA, IL, MD, MI, NC, NY, OH, PA, TN, TX,
 VA and WA. CLI: `node scripts/audit-cells.mjs --state=KY
 --guides=ky-potassium,ky-antiplatelets --no-extract`.
+
+## Florida continuation
+
+Two complete four-payer guides add eight cells: six verified, two partial. AHCA p.9 explicitly
+lists POTASSIUM CL ER 20 MEQ TABLET / POTASSIUM CHLORIDE, and p.54 CLOPIDOGREL 75 MG TABLET;
+both have PA Required No and ages 0–999. No cost tier is inferred from the age columns.
+Florida Blue's November ValueScript edition lists the 20 mEq ER tablet on p.91 and clopidogrel
+75 mg on p.94, both Tier 3 with blank utilization cells. Parenthetical K-tab and Plavix are
+reference brands. UHC omits form/strength and stays partial; Humana's exact products and QL
+retain the previously reviewed evidence. All eight new checks match with zero mismatches,
+ambiguities, skips or acceptances. Source access dates remain November 13 or November 6 for
+shared documents; local guide/review date is November 28. All four sources pass their floors.
+The priority outputs now show 13 remaining jurisdictions for each ingredient.
+
+Reproduce: `node scripts/audit-cells.mjs --state=FL
+--guides=fl-potassium,fl-antiplatelets --no-extract`. All four source URL status probes returned
+HTTP 200; new claims still refer to the pinned archived editions rather than unreviewed live bytes.

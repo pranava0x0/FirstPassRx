@@ -279,3 +279,12 @@ footer prose. Exact product/status and first/last/continuation rows were reviewe
 column dividers must come from each class header. Four-column appendices pp.85–88 need a
 separate ingredient-aware reader; they are excluded, not accepted. Clinical PA criteria stay
 separate from the drug listing grid. The new potassium/clopidogrel batch uses main-table p.75.
+
+### Florida potassium / clopidogrel — 2026-11-28
+
+Eight cells across all four existing payers: six verified, two partial (UHC's omitted form /
+strength). AHCA's explicit oral ER-tablet and clopidogrel 75 mg rows say No PA; Florida Blue
+prints Tier 3 without a utilization marker; Humana retains its exact products and limit.
+All eight new-cell checks match, with zero mismatch/ambiguity/skips/acceptances. Four cited
+sources pass their reviewed floors; source URLs returned HTTP 200. Exact pages and retained
+capture dates are in `docs/expansion-potassium-clopidogrel.md`.
