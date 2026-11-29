@@ -227,3 +227,9 @@ Kaiser MAS mixed-tier repair (November 28): the source-specific ruled-table read
 retains tier `1, 3` and MB; broad potassium retains `1, 2, 3, MSD` and MB. No form-specific
 benefit is inferred from these mixed rows. The exact oral microencapsulated potassium row
 remains tier 1. Focused source gate and fourteen row-reader fixtures pass.
+
+Absence-match specification: when a named product is absent and only its parenthetical alias
+matches a generic ingredient row, that alias cannot establish an exact contradiction. Mark
+its match confidence low so a conflicting verdict becomes AMBIGUOUS, retaining source rows
+and fingerprints for review. An exact primary product match still produces FLAG_MISMATCH;
+covered/PA generic aliases keep their existing behavior. Do not turn these checks into OK.

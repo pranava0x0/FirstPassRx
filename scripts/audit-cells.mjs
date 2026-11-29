@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible } from './audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsStepIn } from './audit-row-facts.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -340,7 +340,7 @@ function runCheck({ kind, drug, claim, urls, index }) {
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
-      conf = tier === 'exact' && !miss && !(via === 'alias' && brandish) ? 'high' : 'low'
+      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))
       results.push({ target, rows, conf, tier, via })
