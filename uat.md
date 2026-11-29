@@ -1,5 +1,7 @@
 # UAT — interaction cost
 
+Last run: **2026-11-29**. Functional browser audit; historical interaction-cost totals retained.
+
 How many taps and swipes a prescriber needs to reach each key fact, cold from `/`, per device.
 Harness: [scripts/uat-interactions.js](scripts/uat-interactions.js) (runs inside the page, so no
 Playwright dependency). Results: [uat/interaction_costs.json](uat/interaction_costs.json).
@@ -10,11 +12,13 @@ Budgets: [uat/interaction_budgets.json](uat/interaction_budgets.json).
 With `npm run dev` open in a browser, run in the page console (or the in-app browser's JS tool):
 
 ```js
-eval((await import('/scripts/uat-interactions.js?raw')).default); await runUatAll()
+eval((await import('./scripts/uat-interactions.js?raw')).default); await runUatAll()
 ```
 
 Each task runs in its own freshly loaded, same-origin iframe at each device size, with
-`localStorage` cleared first (the app remembers the last plan). Compare totals to the budgets
+an explicit MA inhalers/MassHealth/SABA URL. Saved preferences are restored and unrelated
+storage is untouched. Loading fails after 15 seconds; every frame is removed even on failure.
+Hidden targets cannot pass. Compare totals to the budgets
 and update `uat/interaction_costs.json`.
 
 ## Tasks
@@ -47,3 +51,41 @@ and update `uat/interaction_costs.json`.
   Every other task unchanged with 248 guides (226 → 248). Mobile audit at 375px: no horizontal
   overflow; the small "source ↗" links got a 44px touch area.
 
+
+## 2026-11-29 acceptance audit
+
+Browser: local Vite `/FirstPassRx/`, data v0.9.7 (538 guides). No new interaction-cost numbers
+were generated: these are functional checks through real controls, not cold-load budget runs.
+Mobile 375×812, tablet 820×1180, desktop 1280×800; all six existing tasks passed at each size:
+
+| Task | Observed result on all three sizes |
+|---|---|
+| Default preferred | MA/MassHealth SABA displays Ventolin HFA |
+| Other state/plan | NY diabetes third plan displays metformin hydrochloride |
+| Second class | MA/MassHealth ICS displays Pulmicort Flexhaler |
+| PA barrier | Summary names generic albuterol and other barriers |
+| PA draft | Hero action opens the generic albuterol worksheet |
+| Cash price | Hero has both vendor amounts/links |
+
+Mobile and desktop screenshots inspected; no horizontal overflow in sampled guide, worksheet,
+lookup, comparison or map views. Worksheet: synthetic “TEST ONLY” directions appear in preview;
+Clear worksheet removes them. Comparison back action restores focus to its trigger. Lookup:
+clopidogrel autocomplete returns oral tablet and brand choices; GA/OH contexts are present.
+GA comparison retains both partial status and source limitations. Map: clopidogrel shows
+15/32 confirmed plans, 17 Unknown, eight states; OH detail has one verified and three partial
+plans, no invented cash amount. Partial rows do not inflate confirmed totals.
+
+**Found:** UAT-001 ER pricing and UAT-002 strength mixing in comparison (see issues.md).
+Also reaffirmed existing raw audit-note leakage and exclusion/PA wording concerns. These are
+in backlog before further expansion. Shared label directions remain unrendered, as previously
+recorded; do not expose them before clinical corrections.
+
+**Still untested:** actual PDF/clipboard export, keyboard-only autocomplete/empty results,
+all worksheet criteria branches and context switching, map deep-link reload, full newer-flow
+matrix at every device size, and moderated prescribing-staff acceptance. No clinical or
+full-accessibility signoff implied. Next UAT must cover these alongside the six legacy tasks.
+
+Harness validation: `node --test scripts/tests/uat-interactions.test.mjs` exercises hidden
+nodes, missing class tabs, task failures, iframe errors, cleanup and preference restoration.
+Run the page-console command above to regenerate numeric budgets; preserve the functional
+findings independently of interaction-cost output.
