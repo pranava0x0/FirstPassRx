@@ -86,3 +86,13 @@ loaded guide A, increment the request token and clear loading/error state before
 B's later success/failure must leave A's content, selection and URL intact. Keep duplicate
 requests for the same pending guide coalesced. A deferred-promise app test resolves B after
 returning to A; it must fail if B wins. This uses the existing request counter, not another loader.
+
+Alternative price specification: keep the full label as strength input. Captured rules may
+explicitly identify their special form (vaginal) and a source-backed strength spelling alias;
+never infer that support from words inside a regex's exclusion lookahead. Match percentage
+concentrations before mass units, normalize paired trailing units such as 1-5 mg-mcg, and
+keep dry-powder RespiClick/Digihaler names from borrowing HFA prices or deep links. Restore
+captured Vagifem/Yuvafem, vaginal cream, Jinteli and Ventolin amounts while retaining unknown
+strengths, ODT mismatches and uncaptured devices as unpriced. Price amounts/dates stay pinned.
+Ventolin 108 mcg sulfate = 90 mcg base is supported by the official label:
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d92c5d6b-ff10-4087-36a2-1cfc464cb967

@@ -93,7 +93,10 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   estradiol vaginal cream 0.01% lose prices they had on main. `comboPairs` misreads "1-5 mg-mcg"
   (Jinteli) and Ventolin HFA's 108 mcg sulfate strength no longer matches the 90 mcg base capture.
   Percent strengths and devices are still unchecked: tacrolimus 0.03% shows the 0.1% price and
-  ProAir RespiClick shows the HFA price. Root cause: **code bug**. Status: **Open**.
+  ProAir RespiClick showed the HFA price. Fixed with explicit captured-form metadata, paired-unit
+  parsing, percent concentration checks, a label-backed HFA mass alias and HFA/device separation.
+  Captured Vagifem/Yuvafem, vaginal cream, Jinteli and Ventolin regressions pass; uncaptured
+  concentrations/devices stay unpriced. Root cause: **code bug**. Status: **Fixed 2026-11-28**.
 - **2026-11-28 · app · switching back to the loaded guide does not cancel a pending load.**
   `switchGuide` returns on `id === guide.id` before bumping `guideRequest`, so the earlier load
   previously resolved with a current token and moved the tabs. Fixed with token invalidation on return,
