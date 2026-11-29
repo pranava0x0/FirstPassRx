@@ -539,6 +539,59 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
     return parse_carefirst_words(page.get_text("words"), boundaries)
 
 
+def parse_uhc_lines(lines: list[tuple]) -> list[dict[str, Any]]:
+    """UHC commercial two-half table; retain the explicit E and numeric tier cells."""
+    headers = sorted([l for l in lines if l[4].strip() == "Drug Name" and l[1] < 80], key=lambda l: l[0])
+    rows: list[dict[str, Any]] = []
+    for i, header in enumerate(headers):
+        start = header[0] - 1
+        end = headers[i + 1][0] - 12 if i + 1 < len(headers) else 580
+        tier_header = next((l for l in lines if start + 100 < l[0] < end and abs(l[1] - header[1]) < 2 and l[4].strip() == "Drug"), None)
+        notes_header = next((l for l in lines if start + 100 < l[0] < end and abs(l[1] - header[1]) < 2 and l[4].strip() == "Requirements"), None)
+        if tier_header is None or notes_header is None:
+            continue
+        tier_x, notes_x = tier_header[0] - 1, notes_header[0] - 1
+        body = [l for l in lines if start < l[0] < end and header[1] + 22 < l[1] < 728]
+        anchors = sorted([l for l in body if tier_x < l[0] < notes_x and re.fullmatch(r"[1-4E]", l[4].strip())], key=lambda l: l[1])
+        sections = [l for l in body if l[0] < tier_x and l[5]]
+        for n, anchor in enumerate(anchors):
+            lo = anchor[1] - 2
+            hi = anchors[n + 1][1] - 2 if n + 1 < len(anchors) else 728
+            stop = min((l[1] for l in sections if lo < l[1] < hi), default=hi)
+            row_lines = sorted([l for l in body if lo <= l[1] < stop and not l[5]], key=lambda l: (round(l[1], 1), l[0]))
+            drug = norm_space(" ".join(l[4] for l in row_lines if l[0] < tier_x))
+            notes = norm_space(" ".join(l[4] for l in row_lines if l[0] >= notes_x))
+            previous = [l for l in sections if l[1] < lo]
+            section = previous[-1][4].strip() if previous else ""
+            tier = anchor[4].strip()
+            if drug and not INDEX_LEADER_RE.search(drug):
+                rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
+                             "section": section, "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+    return rows
+
+
+def extract_uhc_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed independent PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "uhc-commercial-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            lines = [(*line["bbox"], "".join(s["text"] for s in line["spans"]),
+                      any("Bold" in s["font"] for s in line["spans"]))
+                     for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
+            found = parse_uhc_lines(lines)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+    return rows, stats
+
+
 def parse_kaiser_words(words: list[tuple], boundaries: list[float],
                        columns: list[float]) -> list[dict[str, Any]]:
     """Kaiser MAS ruled table: mixed cost tiers and MSD remain a single tier cell."""
@@ -922,6 +975,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_alabama_pdf(path, medicaid=False)
     if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
         return extract_kaiser_pdf(path)
+    if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
+        return extract_uhc_pdf(path)
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))

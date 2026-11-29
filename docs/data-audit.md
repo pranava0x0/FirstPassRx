@@ -233,3 +233,19 @@ matches a generic ingredient row, that alias cannot establish an exact contradic
 its match confidence low so a conflicting verdict becomes AMBIGUOUS, retaining source rows
 and fingerprints for review. An exact primary product match still produces FLAG_MISMATCH;
 covered/PA generic aliases keep their existing behavior. Do not turn these checks into OK.
+
+UHC commercial reader specification: the archived January 2026 PDL has two independent
+Drug Name / Drug Tier / Requirements & Limits columns. pypdf merges their glyph streams,
+so read PyMuPDF lines instead. Require explicit headers; accept only tier 1–4 or E in the
+tier column. A tier starts a row and subsequent wrapped name/limit lines stay within that
+half until the next tier or bold class heading. Exclude the marginal B/g symbols, headers,
+footer and index. Preserve E as a source code without inferring its state-specific meaning.
+Fixtures cover two halves, wrapped names/notes, class boundaries and headerless rejection.
+
+UHC January 2026 commercial verification: 2,637 rows on all 44 formulary pages (7–50);
+36 introductory/index pages excluded. Visual/text spot checks on p.17 preserve clopidogrel
+Tier 1, PLAVIX E, and separate olanzapine tablet/dispersible rows. Potassium rows on p.33
+remain three separate Tier 1 entries. Reviewed floor 2,000; the prior 1,090-row cache had been
+stale and reran to zero through pypdf. No clinical data or state-dependent E policy changed.
+Full 5,636 app + 48 script tests pass. Registry URL ordering now uses code points, independent
+of locale, with a mixed-case/non-ASCII fixture. Archive edition pins remain unchanged.
