@@ -18,6 +18,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   guides rather than inventory snapshots. Follow-up: two bumetanide oral-solution claims and
   periodontal-dose doxycycline in 32 infection alternatives are also corrected across 17
   jurisdictions, with valid doses/products retained. [Reviewed evidence and edits](docs/review-corrections-2026-11-28.md).
+- **Reviewed antibiotic source conflicts — DONE 2026-11-28.** Generic vancomycin solution
+  is printed in both DC PDL columns; removed it from actionable alternative/PA lists and kept
+  the conflict visible for exact-product confirmation. Preserved named brand barriers.
+  MassHealth minocycline remains strength-specific; flagged the conflicting p.431 criteria.
+  Split BCBSMA nitrofurantoin suspension from macrocrystal capsules. No source conflict was
+  accepted as verified. [Evidence](docs/review-corrections-2026-11-28.md).
 - **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
   These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
   and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows

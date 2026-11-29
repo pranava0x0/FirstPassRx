@@ -76,3 +76,12 @@ prices now preserve captured vaginal forms, normalize paired trailing units, com
 strengths, and keep RespiClick/Digihaler from borrowing HFA quotes. Ventolin sulfate/base spelling
 is scoped to the HFA rule and backed by the [official label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d92c5d6b-ff10-4087-36a2-1cfc464cb967).
 Source readers and remaining exact-product gaps are detailed in `docs/data-audit.md`.
+
+Antibiotic source-conflict specification: DC PDL p.11 lists generic vancomycin solution in
+both columns, with a Firvanq-reference qualifier only on the preferred row. Omit generic
+solution from actionable alternative/PA lists until the exact product is confirmed; retain
+both source findings in coverage detail and keep distinct named Firvanq/Vancocin barriers.
+MassHealth's p.59 lists ER minocycline 105/135 mg without PA and 45/55/65/80/90/115 mg with PA;
+p.431's criteria contradict the latter for 55/65/80/115 mg. Preserve the strength-specific
+alphabetic findings, but explicitly flag the criteria conflict for confirmation. BCBSMA p.31's
+nitrofurantoin suspension is separate from macrocrystal capsules; split its product label.

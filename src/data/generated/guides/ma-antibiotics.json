@@ -565,7 +565,7 @@
         {
           "drug": "Minocycline extended-release 45, 55, 65, 80, 90, 115 mg tablet and minocycline tablet",
           "outcome": "pa",
-          "reason": "PA. Criteria for ER tablets: inadequate response to minocycline immediate-release capsule and to minocycline ER 55, 65, 80, 105 or 115 mg covered without PA (Table 35 p. 431)",
+          "reason": "PA for these ER strengths and immediate-release tablet in the Alphabetic List p.59. ER 105/135 mg tablets and immediate-release capsules are separately listed without PA. Table 35 p.431 inconsistently describes ER 55/65/80/115 mg as available without PA; confirm exact-strength requirements with MassHealth before relying on those step criteria.",
           "sourceIds": [
             "masshealth-t35-common6-2026-11",
             "masshealth-mhdl-common6-2026-11"
@@ -601,7 +601,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read in MHDL A-Z (p. 38, 59, 79) and Table 35 (p. 420, criteria p. 427-431). Doxycycline hyclate 100 mg capsule is covered without PA. Sig is label knowledge; the List prints no sig. [Sonnet check 2026-11-25: unlisted brand names kept as PA under the List's p. 2 rule, which excepts 130 CMR 406.413(B) excluded drugs for adults. Pick coverage verified against the A-Z code (no PA); strengths and sigs are label-based, the List prints none.] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.]",
+      "verificationNote": "Read in MHDL A-Z (p. 38, 59, 79) and Table 35 (p. 420, criteria p. 427-431). Doxycycline hyclate 100 mg capsule is covered without PA. Sig is label knowledge; the List prints no sig. [Sonnet check 2026-11-25: unlisted brand names kept as PA under the List's p. 2 rule, which excepts 130 CMR 406.413(B) excluded drugs for adults. Pick coverage verified against the A-Z code (no PA); strengths and sigs are label-based, the List prints none.] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.] [Audit 2026-11-28: Preserved the strength-specific Alphabetic List findings and made its conflict with Table 35 p.431 explicit; neither source supports silently treating all minocycline ER strengths alike.]",
       "sourceIds": [
         "masshealth-t35-common6-2026-11",
         "masshealth-mhdl-common6-2026-11"
@@ -1327,7 +1327,7 @@
       "tier": "Tier 1",
       "alternatives": [
         {
-          "drug": "Nitrofurantoin macrocrystals (capsule 25, 50 mg; suspension 25 mg/5 mL)",
+          "drug": "Nitrofurantoin macrocrystals (capsule 25 or 50 mg)",
           "note": "Tier 1, no PA printed (p. 31)",
           "sourceIds": [
             "bcbsma-common6-2026-11"
@@ -1367,12 +1367,19 @@
           "sourceIds": [
             "bcbsma-common6-2026-11"
           ]
+        },
+        {
+          "drug": "Nitrofurantoin (oral suspension 25 mg/5 mL)",
+          "note": "Tier 1, no PA printed (p.31). Separate suspension formulation; follow its own label.",
+          "sourceIds": [
+            "bcbsma-common6-2026-11"
+          ]
         }
       ],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read URINARY ANTI-INFECTIVES on p. 31. Nitrofurantoin monohyd/macro caps 100 mg Tier 1, no flags. The 5-day course follows the brief; the Macrobid label lists 7 days, so the sig names both. Macrobid, Pivya, Orlynvah and Blujepa are NOT in this document; not recorded. Document p. 15 says: \"This isn't a complete list of covered medications, and inclusion on the list doesn't guarantee coverage.\" Tier meanings are not printed; tier numbers are as shown per drug. PA/QL flags read from the PyMuPDF text layer by row, not rendered. [Sonnet check 2026-11-25: sig changed to one regimen, 100 mg every 12 hours for 5 to 7 days. p. 31 confirms nitrofurantoin monohyd macro caps 100 mg, Tier 1, no PA/QL/ST/AGE. Legend (p. 15-16) defines only AGE, OTC, PA, QL, ST; it prints no tier meanings and no Specialty symbol.] [Audit 2026-11-28: Marked methenamine as prevention only: it does not treat an active UTI. PR 38 clinical review.]",
+      "verificationNote": "Read URINARY ANTI-INFECTIVES on p. 31. Nitrofurantoin monohyd/macro caps 100 mg Tier 1, no flags. The 5-day course follows the brief; the Macrobid label lists 7 days, so the sig names both. Macrobid, Pivya, Orlynvah and Blujepa are NOT in this document; not recorded. Document p. 15 says: \"This isn't a complete list of covered medications, and inclusion on the list doesn't guarantee coverage.\" Tier meanings are not printed; tier numbers are as shown per drug. PA/QL flags read from the PyMuPDF text layer by row, not rendered. [Sonnet check 2026-11-25: sig changed to one regimen, 100 mg every 12 hours for 5 to 7 days. p. 31 confirms nitrofurantoin monohyd macro caps 100 mg, Tier 1, no PA/QL/ST/AGE. Legend (p. 15-16) defines only AGE, OTC, PA, QL, ST; it prints no tier meanings and no Specialty symbol.] [Audit 2026-11-28: Marked methenamine as prevention only: it does not treat an active UTI. PR 38 clinical review.] [Audit 2026-11-28: BCBSMA p.31 lists macrocrystal capsules separately from nitrofurantoin oral suspension 25 mg/5 mL. Split their names so the suspension is not mislabeled macrocrystals; no dose interchangeability inferred.]",
       "sourceIds": [
         "bcbsma-common6-2026-11"
       ],

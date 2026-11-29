@@ -30,6 +30,31 @@ describe('covered alternatives preserve route and indication', () => {
       }
     }
   })
+  it('keeps contradictory solution coverage out of actionable choices', () => {
+    const r = getGuideView('dc-antibiotics').getRecord('dc-medicaid', 'abx-cdiff')
+    if (!r) throw new Error('Required fixture missing: dc-antibiotics/dc-medicaid/abx-cdiff')
+    expect(r.alternatives?.some(a => /vancomycin.*solution/i.test(a.drug))).toBe(false)
+    expect(r.paRequired.some(a => /^vancomycin oral solution$/i.test(a.drug))).toBe(false)
+    expect(r.paRequired.some(a => /^Firvanq/.test(a.drug))).toBe(true)
+    expect(r.verificationNote).toMatch(/Oral-solution coverage is unconfirmed/)
+  })
+
+  it('retains strength-specific minocycline findings with the criteria conflict visible', () => {
+    const r = getGuideView('ma-antibiotics').getRecord('masshealth', 'abx-tetracycline')
+    if (!r) throw new Error('Required fixture missing: ma-antibiotics/masshealth/abx-tetracycline')
+    expect(r.alternatives?.find(a => /minocycline extended-release/i.test(a.drug))?.drug).toMatch(/105 mg and 135 mg/)
+    expect(r.paRequired.find(a => /^Minocycline extended-release/.test(a.drug))?.reason).toMatch(/inconsistently/)
+  })
+
+  it('does not label the BCBSMA nitrofurantoin suspension as macrocrystals', () => {
+    const r = getGuideView('ma-antibiotics').getRecord('bcbsma', 'abx-uti')
+    if (!r) throw new Error('Required fixture missing: ma-antibiotics/bcbsma/abx-uti')
+    const suspension = r.alternatives?.find(a => /nitrofurantoin.*suspension/i.test(a.drug))
+    expect(suspension?.drug).toMatch(/25 mg\/5 mL/)
+    expect(suspension?.drug).not.toMatch(/macrocrystal/i)
+    expect(r.alternatives?.some(a => /macrocrystals.*capsule/i.test(a.drug))).toBe(true)
+  })
+
   it('excludes periodontal-dose doxycycline and unsupported oral bumetanide solution', () => {
     for (const g of guides) for (const r of g.records) {
       for (const a of r.alternatives ?? []) {

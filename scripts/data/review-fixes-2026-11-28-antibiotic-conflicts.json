@@ -1,0 +1,54 @@
+[
+  {
+    "guideId": "dc-antibiotics",
+    "payerId": "dc-medicaid",
+    "classId": "abx-cdiff",
+    "op": "removeItem",
+    "drug": "Vancomycin oral solution (generic for Firvanq)",
+    "why": "PDL p.11 prints vancomycin soln (generic for Firvanq) as Preferred and unqualified vancomycin soln as PA. Exact products cannot be reconciled from these rows. Oral-solution coverage is unconfirmed; confirm the product with the plan before choosing it. Removed generic solution from actionable covered/PA choices; retained the source conflict and separate named-brand barriers."
+  },
+  {
+    "guideId": "dc-antibiotics",
+    "payerId": "dc-medicaid",
+    "classId": "abx-cdiff",
+    "op": "removeItem",
+    "drug": "Vancomycin oral solution",
+    "why": "PDL p.11 prints vancomycin soln (generic for Firvanq) as Preferred and unqualified vancomycin soln as PA. Exact products cannot be reconciled from these rows. Oral-solution coverage is unconfirmed; confirm the product with the plan before choosing it. Removed generic solution from actionable covered/PA choices; retained the source conflict and separate named-brand barriers."
+  },
+  {
+    "guideId": "ma-antibiotics",
+    "payerId": "masshealth",
+    "classId": "abx-tetracycline",
+    "op": "editItem",
+    "drug": "Minocycline extended-release 45, 55, 65, 80, 90, 115 mg tablet and minocycline tablet",
+    "patch": {
+      "reason": "PA for these ER strengths and immediate-release tablet in the Alphabetic List p.59. ER 105/135 mg tablets and immediate-release capsules are separately listed without PA. Table 35 p.431 inconsistently describes ER 55/65/80/115 mg as available without PA; confirm exact-strength requirements with MassHealth before relying on those step criteria."
+    },
+    "why": "Preserved the strength-specific Alphabetic List findings and made its conflict with Table 35 p.431 explicit; neither source supports silently treating all minocycline ER strengths alike."
+  },
+  {
+    "guideId": "ma-antibiotics",
+    "payerId": "bcbsma",
+    "classId": "abx-uti",
+    "op": "editItem",
+    "drug": "Nitrofurantoin macrocrystals (capsule 25, 50 mg; suspension 25 mg/5 mL)",
+    "patch": {
+      "drug": "Nitrofurantoin macrocrystals (capsule 25 or 50 mg)"
+    },
+    "why": "BCBSMA p.31 lists macrocrystal capsules separately from nitrofurantoin oral suspension 25 mg/5 mL. Split their names so the suspension is not mislabeled macrocrystals; no dose interchangeability inferred."
+  },
+  {
+    "guideId": "ma-antibiotics",
+    "payerId": "bcbsma",
+    "classId": "abx-uti",
+    "op": "addAlternative",
+    "item": {
+      "drug": "Nitrofurantoin (oral suspension 25 mg/5 mL)",
+      "note": "Tier 1, no PA printed (p.31). Separate suspension formulation; follow its own label.",
+      "sourceIds": [
+        "bcbsma-common6-2026-11"
+      ]
+    },
+    "why": "BCBSMA p.31 lists macrocrystal capsules separately from nitrofurantoin oral suspension 25 mg/5 mL. Split their names so the suspension is not mislabeled macrocrystals; no dose interchangeability inferred."
+  }
+]

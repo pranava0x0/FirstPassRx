@@ -2,6 +2,14 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-28 · antibiotic source conflicts · presentation corrected, benefit questions open.**
+  DC PDL p.11 prints vancomycin solution in Preferred and PA; generic solution is omitted from
+  actionable choices until exact-product confirmation, with both findings retained in detail.
+  MassHealth p.59 minocycline strength-specific status conflicts with p.431 criteria; the
+  criteria note now explicitly asks for confirmation. BCBSMA suspension no longer carries the
+  macrocrystals name. These source conflicts remain open, with no blanket acceptance.
+
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**
