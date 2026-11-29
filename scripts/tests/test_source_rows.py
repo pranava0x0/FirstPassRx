@@ -14,6 +14,58 @@ def word(x: float, y: float, text: str) -> tuple:
 
 
 class CareFirstRows(unittest.TestCase):
+    def nc_grid(self) -> tuple[list[tuple], list[tuple]]:
+        words: list[tuple] = []
+        rects: list[tuple] = []
+        for left, name_left in [(195.6, 25.6), (479.1, 309.1)]:
+            words.extend([word(name_left+4, 132.5, 'Drug'), word(name_left+30, 132.5, 'Name')])
+            headers = [('Drug', 123), ('Tier', 102), ('Specialty', 103), ('Prior', 123),
+                       ('Review', 87), ('Restricted', 99), ('Access', 63), ('Quantity', 107),
+                       ('Limits', 77), ('ACA', 124), ('Limited', 112), ('Distribution', 58)]
+            offsets = [0, 0, 16, 32, 32, 48, 48, 64, 64, 80, 96, 96]
+            for (text, y), dx in zip(headers, offsets):
+                words.append((left + dx + .3, y, left + dx + 10.3, y + len(text)*1.5, text, 0, 0, 0))
+            rects.extend((left+dx, 48.2, left+dx, 146.8) for dx in range(0, 97, 16))
+            rects.append((name_left, 146.8, left, 146.8))
+            rects.extend([(left, 146.8, left, 190), (left, 190, left, 220)])
+        words.extend([word(30, 150, 'potassium'), word(30, 165, 'chloride'), word(201, 150, '1'),
+                      word(213, 150, '•'), word(30, 195, 'PREVENTIVE'), word(201, 195, 'A'),
+                      word(229, 195, '•'), word(277, 195, '•'), word(293, 195, '•'),
+                      word(315, 150, 'CLOPIDOGREL'), word(484, 150, '2'), word(529, 150, '•'), word(545, 150, '•')])
+        return words, rects
+
+    def test_nc_rotated_columns_preserve_letter_tier_and_separate_indicators(self) -> None:
+        words, rects = self.nc_grid()
+        rows = P.parse_north_carolina_words(words, rects)
+        self.assertEqual([r['tier'] for r in rows], ['1', 'A', '2'])
+        self.assertEqual(rows[0]['drug'], 'potassium chloride')
+        self.assertEqual(rows[0]['flags'], ['SP'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'LD'])
+        self.assertIn('ACA', rows[1]['notes'])
+        self.assertEqual(rows[2]['flags'], ['ST', 'QL'])
+
+    def test_nc_unknown_headers_missing_rules_and_unknown_indicators_fail_closed(self) -> None:
+        words, rects = self.nc_grid()
+        self.assertEqual(P.parse_north_carolina_words(words, []), [])
+        self.assertEqual(P.parse_north_carolina_words([w for w in words if w[4] != 'ACA'], rects), [])
+        bad = words + [word(229, 150, 'X')]
+        with self.assertRaisesRegex(ValueError, 'unexpected indicator'):
+            P.parse_north_carolina_words(bad, rects)
+
+    def test_nc_driver_does_not_silently_skip_an_unrecognized_main_grid(self) -> None:
+        words, rects = self.nc_grid()
+        for missing in ['ACA', 'Tier', 'Name']:
+            with self.subTest(missing=missing):
+                page = SimpleNamespace(get_text=lambda mode: [w for w in words if w[4] != missing],
+                                       get_drawings=lambda: [{'rect': r} for r in rects])
+                document = MagicMock()
+                document.__enter__.return_value = document
+                document.__iter__.return_value = iter([page])
+                document.__len__.return_value = 1
+                with patch('fitz.open', return_value=document):
+                    with self.assertRaisesRegex(ValueError, 'Unrecognized North Carolina formulary grid'):
+                        P.extract_prime_pdf(Path('fixture.pdf'), north_carolina=True)
+
     def test_ruled_rows_preserve_wrapped_drug_and_notes_without_contaminating_next_row(self) -> None:
         words = [word(90, 50, 'Drug'), word(120, 50, 'Name'), word(340, 50, 'Drug'),
                  word(370, 50, 'Tier'), word(410, 50, 'Requirements/Limits'),

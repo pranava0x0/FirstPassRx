@@ -1093,6 +1093,65 @@ def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -
     return rows, stats
 
 
+def parse_north_carolina_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
+    """NC Prime's rotated eight-column headers identify each independent indicator."""
+    heads = sorted([w for w in words if w[4] == 'Tier' and w[1] < 146], key=lambda w: w[0])
+    if len(heads) != 2:
+        return []
+    verticals = [r for r in rectangles if r[2]-r[0] < 1 and r[3]-r[1] > 3]
+    output = []
+    for h in heads:
+        bars = [r for r in verticals if r[1] < h[1] and r[3] > h[3]]
+        xs = sorted(set(round(r[0], 1) for r in bars))
+        before, after = [x for x in xs if x < h[0]], [x for x in xs if x > h[2]]
+        if not before or not after:
+            return []
+        left = max(before)
+        top = max(r[3] for r in bars if abs(r[0]-left) < 1)
+        starts = [r[0] for r in rectangles if r[3]-r[1] < 1 and r[2]-r[0] > 50 and abs(r[2]-left) < 1 and abs(r[1]-top) < 1]
+        if not starts:
+            return []
+        name_left = min(starts)
+        name_header = [w for w in words if name_left <= w[0] < left and 48 < w[1] and w[3] <= top+0.5]
+        if ruled_cell_text(name_header) != "Drug Name":
+            return []
+        edges = [left] + [x for x in xs if left < x < left+100]
+        if len(edges) != 7:
+            return []
+        # Seven narrow 16-point columns, including the unruled outer LD edge.
+        # Full rotated-header validation below limits this geometry to the NC edition.
+        edges += [left+112.1]
+        expected = [{'Drug','Tier'}, {'Specialty'}, {'Prior','Review'}, {'Restricted','Access'}, {'Quantity','Limits'}, {'ACA'}, {'Limited','Distribution'}]
+        for a,b,wanted in zip(edges, edges[1:], expected):
+            observed = {w[4] for w in words if a <= (w[0]+w[2])/2 < b and 48 < w[1] and w[3] <= top+0.5}
+            if observed != wanted:
+                return []
+        intervals = sorted(set((round(r[1],1),round(r[3],1)) for r in verticals if abs(r[0]-left)<1 and r[1]>=top-0.5))
+        section = ''
+        for lo,hi in intervals:
+            cells = [[] for _ in range(8)]
+            for w in words:
+                x = (w[0]+w[2])/2
+                if not (lo < (w[1]+w[3])/2 < hi and name_left <= x < edges[-1]):
+                    continue
+                column = sum(x >= edge for edge in edges[:-1])
+                cells[column].append(w)
+            text = [ruled_cell_text(cell) for cell in cells]
+            drug,tier = text[:2]
+            if not re.fullmatch('[1-4A]',tier):
+                if drug and not any(text[1:]):
+                    section = drug
+                continue
+            if not drug:
+                raise ValueError('North Carolina tier without drug')
+            if any(value not in ['', '•'] for value in text[2:]):
+                raise ValueError(f'unexpected indicator {text}')
+            notes = [label for value,label in zip(text[2:], ['Specialty (SP)','Prior Review (PA)','Restricted Access/Step Therapy (ST)','Quantity Limits (QL)','ACA','Limited Distribution (LD)']) if value]
+            flags = [flag for value,flag in zip(text[2:], ['SP','PA','ST','QL',None,'LD']) if value and flag]
+            output.append({'drug':drug,'tier':tier,'notes':'; '.join(notes),'flags':flags,'section':section,'generic':not drug.split()[0].isupper(),'raw':norm_space(' | '.join(text))})
+    return output
+
+
 def parse_prime_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
     """Prime guides use per-row vertical column rules, including unshaded rows."""
     headers = [w for w in words if w[1] < 100]
@@ -1129,14 +1188,20 @@ def parse_prime_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[
     return rows
 
 
-def extract_prime_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_prime_pdf(path: Path, north_carolina: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
     rows: list[dict[str, Any]] = []
-    layout = "prime-mupdf"
+    layout = "nc-prime-mupdf" if north_carolina else "prime-mupdf"
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
         for pn, page in enumerate(document, start=1):
-            found = parse_prime_words(page.get_text("words"), [tuple(d["rect"]) for d in page.get_drawings()])
+            words = page.get_text("words")
+            parser = parse_north_carolina_words if north_carolina else parse_prime_words
+            found = parser(words, [tuple(d["rect"]) for d in page.get_drawings()])
+            nc_grid = any(len([w for w in words if w[4] == header and w[1] < 146]) == 2
+                          for header in ["Tier", "Specialty", "Distribution"])
+            if north_carolina and not found and nc_grid:
+                raise ValueError(f"Unrecognized North Carolina formulary grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1381,6 +1446,8 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
+        return extract_prime_pdf(path, north_carolina=True)
     if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
         return extract_georgia_pdf(path)
     if source_url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":

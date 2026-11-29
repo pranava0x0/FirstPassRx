@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · North Carolina Prime reader · Fixed for the reviewed archive.** Rotated
+  eight-column headings did not fit the existing Prime reader. A scoped physical-row reader
+  now emits 2,444 products on 74 pages, including 124 literal-A conditional ACA rows. Numeric
+  anchors alone would miss those rows; independent counts now include A and all indicator
+  columns. PA/step/quantity limits remain separate; incomplete headers and unknown indicators
+  fail closed. Three source fixtures and full archived replay protect the new floor of 1,956.
+
 - **2026-11-29 · UAT-001 · release-specific prices · Fixed, high.** By plan → New York →
   Diabetes → NYRx → first diabetes pill: the “metformin ER (generic Glucophage XR)” alternative
   displays IR metformin GoodRx $29.63 / Cost+ $5.32 and IR product links. The plain metformin
