@@ -241,3 +241,24 @@ now show 11 remaining jurisdictions for each ingredient.
 Reproduce: `node scripts/audit-cells.mjs --state=OH
 --guides=oh-potassium,oh-antiplatelets --no-extract`; replay its repaired source with
 `npm run sources:replay -- --only=oh-medicaid-updl-2026-07`.
+
+## Georgia continuation — November 29
+
+Two complete five-payer guides add ten cells: four verified, six partial. Georgia Medicaid
+p.64 potassium chloride generic is P with blank PA/QLL cells; p.61 clopidogrel generic is P
+with QLL and blank PA. The source omits forms/strengths; both representative oral products
+stay partial, and the numerical clopidogrel limit needs a separate manual lookup. P indicates
+lower member copayment, not a numeric tier or automatic PA.
+CareSource p.32 explicitly lists oral ER potassium tablets 8/10/20 mEq, Tier 1 with blank
+restrictions; its p.17 clopidogrel row omits form/strength and remains partial. Anthem GA
+pp.54/60 has the same omissions and exact ER-tablet evidence as the scoped Ohio/Kentucky
+editions. UHC stays partial; Humana retains its exact national products and 30/30-day limit.
+All ten new-cell checks match, with no mismatch, ambiguity, skip or acceptance. Original access
+dates remain November 9 (state/CareSource/Anthem) or November 6 (shared sources); review date
+November 29. All sources pass floors; the three repaired state/payer source URLs returned 200.
+
+The generated priorities now leave ten jurisdictions: CA, IL, MD, MI, NC, NY, PA, TN, VA, WA.
+Further state expansion waits for the requested PR/conflict and UI/UAT review and backlog
+triage. Reproduce: `node scripts/audit-cells.mjs --state=GA
+--guides=ga-potassium,ga-antiplatelets --no-extract`; use `npm run sources:replay` for deterministic
+protected-source refresh and `npm test` for the complete fixture/data regression gates.
