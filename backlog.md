@@ -16,9 +16,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   are fixed and rechecked. All six existing tasks worked at mobile/tablet/desktop sizes;
   medication lookup, comparison, map detail and worksheet preview/reset were also exercised.
   [Reproduction and remaining acceptance matrix](uat.md#2026-11-29-acceptance-audit).
-  - **Release-specific cash prices:** NYRx diabetes metformin ER (generic Glucophage XR)
-    displays the immediate-release metformin tablet capture. Require the exact release form
-    for amounts and vendor product links; retain ordinary IR and valid combination prices.
+  - **Release-specific cash prices — DONE 2026-11-29:** NYRx diabetes metformin ER (generic Glucophage XR)
+    displayed the immediate-release capture. ER/XR/SR now suppress the IR amount and pinned
+    product link, including when release is in the separate strength field. IR and separately
+    captured ER combination controls pass; live mobile/desktop check confirmed the correction.
   - **Exact product comparison:** comparing NY UHC immediate-release metformin 500/850/1000mg
     also includes excluded/PA 625/750mg as the same product. Separate strength-specific
     findings; do not make the request appear blocked by another strength's restriction.

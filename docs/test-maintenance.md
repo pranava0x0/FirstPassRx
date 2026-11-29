@@ -111,3 +111,11 @@ last pick after the matrix, reject hidden/detached targets, wait for two actual 
 bound iframe loading and remove frames after every outcome. Small VM fixtures cover failure
 semantics rather than snapshotting UI copy or live dataset counts. Functional browser audit
 and numeric cold-load interaction budgets remain distinct; see uat.md for actual scope.
+
+
+Metformin release specification (UAT-001, 2026-11-29): an ER/XR/SR request named in the
+product label or separate preferred strength must not display the captured IR tablet amount
+or its pinned product link. Apply the existing form-suppression path to both vendors, retain
+an unpinned GoodRx lookup, and leave valid IR metformin and independently captured ER
+combination products intact. Do not generalize separate-strength form suppression to other
+molecules: their existing strength-specific variant/link selection remains authoritative.

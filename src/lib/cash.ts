@@ -2853,10 +2853,10 @@ function cashLinkRule(name: string): CashLinkRule | undefined {
 // drug's own page (which has a form picker), and the product-specific Cost Plus link is withheld.
 export function goodRxUrl(name: string, strength?: string): string {
   const rule = cashLinkRule(name)
-  const variant = priceSuppressedByForm(name) ? undefined : goodRxVariant(rule, name, strength)
+  const variant = priceSuppressedByForm(name, strength) ? undefined : goodRxVariant(rule, name, strength)
   if (variant) return `https://www.goodrx.com/${variant.path}`
   const base = `https://www.goodrx.com/${rule?.goodRxSlug ?? fallbackSlug(name)}`
-  if (!rule?.goodRxParams || priceSuppressedByForm(name)) return base
+  if (!rule?.goodRxParams || priceSuppressedByForm(name, strength)) return base
   // A pick at another strength: point the pinned link at the pick's own dosage, or drop the pin
   // when the pick names no single strength we can pin to.
   const captured = rule.goodRxPrice ?? rule.costPlusPrice
@@ -2875,7 +2875,7 @@ export function goodRxUrl(name: string, strength?: string): string {
 export function costPlusUrl(name: string, strength?: string): string | null {
   const rule = cashLinkRule(name)
   const path = rule?.costPlusPath
-  if (!path || priceSuppressedByForm(name) || COST_PLUS.paths[path.toLowerCase()]?.delisted) return null
+  if (!path || priceSuppressedByForm(name, strength) || COST_PLUS.paths[path.toLowerCase()]?.delisted) return null
   const want = rule.costPlusPrice ? strengthMismatch(rule.costPlusPrice, strength, rule) : null
   if (!want) return `https://www.costplusdrugs.com/medications/${path}/`
   // Cost Plus pages are per strength: link the pick's own strength, or none rather than another's.
@@ -2980,8 +2980,12 @@ const CAPSULE = /\b(capsules?|caps?)\b/i
 const NOT_ORAL_SOLID =
   /\b(solution|soln|recon|reconstituted|for oral suspension|suspension|concentrate|elixir|syrup|liquid|patch|transdermal|injection|injectable|intramuscular|subcutaneous|cartridge|pen|syringe|vial|spray|nasal|cream|gel|ointment|ring|respimat|aerosol|chewable|odt|orally disintegrating|cp24)\b/i
 
-function formConflict(name: string, point: PricePoint): boolean {
+function formConflict(name: string, point: PricePoint, strength?: string): boolean {
   const q = point.quantity
+  // The metformin capture is an IR tablet. ER/XR/SR in either the product name or
+  // preferred strength must not borrow that amount or its product-specific link.
+  const extendedRelease = /\b(?:er|xr|sr)\b|extended[ -]release/i
+  if (/\bmetformin\b|\bglucophage\b/i.test(name) && extendedRelease.test(`${name} ${strength ?? ''}`) && !extendedRelease.test(q)) return true
   if (/respiclick|digihaler/i.test(name) && /\bHFA\b/i.test(q)) return true
   if (TABLET.test(q)) return !TABLET.test(name) && (NOT_ORAL_SOLID.test(name) || CAPSULE.test(name))
   if (CAPSULE.test(q)) return !CAPSULE.test(name) && (NOT_ORAL_SOLID.test(name) || TABLET.test(name))
@@ -2989,18 +2993,18 @@ function formConflict(name: string, point: PricePoint): boolean {
 }
 
 /** True when a rule matches this name and has a price, but for a different dosage form. */
-export function priceSuppressedByForm(name: string): boolean {
+export function priceSuppressedByForm(name: string, strength?: string): boolean {
   const r = cashLinkRule(name)
-  return [r?.goodRxPrice, r?.costPlusPrice].some((p) => p !== undefined && formConflict(name, p))
+  return [r?.goodRxPrice, r?.costPlusPrice].some((p) => p !== undefined && formConflict(name, p, strength))
 }
 
-function priceFor(name: string, point: PricePoint | undefined): PricePoint | null {
-  return point && !formConflict(name, point) ? point : null
+function priceFor(name: string, point: PricePoint | undefined, strength?: string): PricePoint | null {
+  return point && !formConflict(name, point, strength) ? point : null
 }
 
 // The captured GoodRx price at the pick's own strength, when the pick names another strength.
 function goodRxVariant(rule: CashLinkRule | undefined, name: string, strength: string | undefined) {
-  const point = priceFor(name, rule?.goodRxPrice)
+  const point = priceFor(name, rule?.goodRxPrice, strength)
   const want = point ? strengthMismatch(point, strength, rule) : null
   if (typeof want !== 'string') return undefined
   return Object.entries(rule?.goodRxVariants ?? {}).find(([k]) => sameStrength(k, want))?.[1]
@@ -3008,7 +3012,7 @@ function goodRxVariant(rule: CashLinkRule | undefined, name: string, strength: s
 
 export function goodRxPrice(name: string, strength?: string): PricePoint | null {
   const rule = cashLinkRule(name)
-  const point = priceFor(name, rule?.goodRxPrice)
+  const point = priceFor(name, rule?.goodRxPrice, strength)
   if (!point || strengthMismatch(point, strength, rule) === null) return point
   const variant = goodRxVariant(rule, name, strength)
   return variant ? { price: variant.price, quantity: variant.quantity, capturedAt: variant.capturedAt } : null
@@ -3020,7 +3024,7 @@ export function goodRxPrice(name: string, strength?: string): PricePoint | null 
 // pick at another strength gets that strength's price when Cost Plus sells it, else none.
 export function costPlusPrice(name: string, strength?: string): PricePoint | null {
   const rule = cashLinkRule(name)
-  const point = priceFor(name, rule?.costPlusPrice)
+  const point = priceFor(name, rule?.costPlusPrice, strength)
   const snap = rule?.costPlusPath ? COST_PLUS.paths[rule.costPlusPath.toLowerCase()] : undefined
   const want = point ? strengthMismatch(point, strength, rule) : null
   if (point && want) {
