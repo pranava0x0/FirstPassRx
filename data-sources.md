@@ -309,3 +309,8 @@ changed. Ohio potassium replacement is outside its UPDL. Georgia Medicaid omits 
 and strengths; CareSource prints oral potassium ER tablets but omits clopidogrel form/strength.
 These omissions remain partial rather than inferred benefits. Source replay now has a tested
 serial CLI with archive preflight, immutable pins and strict post-extraction checks.
+
+Ohio potassium/clopidogrel (November 29): eight cells across the existing four-payer roster,
+three verified/five partial. Seven source matches plus the explicitly unconfirmed Medicaid
+potassium product; no mismatch/ambiguity/skip/acceptance. Exact rows and missing form/strength
+qualifications are in `docs/expansion-potassium-clopidogrel.md`; access dates preserved.
