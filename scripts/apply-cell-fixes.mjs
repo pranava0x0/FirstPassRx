@@ -8,7 +8,7 @@
 //   setAgentField   { field: "strength"|"sig"|..., value }            (preferredAgent)
 //   moveToAlternatives { drug, note }        paRequired item -> alternatives (no barrier)
 //   moveToPaRequired   { drug, outcome, reason }  alternative -> paRequired (barrier)
-//   removeItem      { drug }                 remove from paRequired or alternatives
+//   removeItem      { drug, collection? }    remove from paRequired or alternatives; specify if in both
 //   addAlternative  { item: {drug, note, sourceIds} }
 //   addPaRequired   { item: {drug, outcome, reason, sourceIds} }
 //   editItem        { drug, patch: {...} }   merge fields into the matching item
@@ -54,9 +54,16 @@ for (const file of files) {
         break
       }
       case 'removeItem': {
-        if (pa >= 0) r.paRequired.splice(pa, 1)
-        else if (alt >= 0) r.alternatives.splice(alt, 1)
-        else { problems.push(`${at}: not found`); continue }
+        if (fx.collection !== undefined && !['paRequired', 'alternatives'].includes(fx.collection)) {
+          problems.push(`${at}: invalid collection`); continue
+        }
+        if (pa >= 0 && alt >= 0 && !fx.collection) {
+          problems.push(`${at}: ambiguous removal; specify collection`); continue
+        }
+        const list = r[fx.collection ?? (pa >= 0 ? 'paRequired' : 'alternatives')] ?? []
+        const index = find(list)
+        if (index < 0) { problems.push(`${at}: not found in requested collection`); continue }
+        list.splice(index, 1)
         break
       }
       // Adds are idempotent: re-running a fixes file must not duplicate items.
@@ -82,5 +89,6 @@ for (const file of files) {
 }
 console.log(`cell fixes: applied ${applied}; problems ${problems.length}`)
 for (const p of problems) console.log(`  - ${p}`)
+if (problems.length) process.exit(1) // No partial batch writes, including dry runs.
 if (DRY) console.log('(dry run: nothing written)')
 else if (applied) writeValidatedFormulary(data)
