@@ -33,6 +33,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   No archived live reproduction has been found for nonempty section dividers; that case stays
   open rather than carrying columns blindly. Status: **Blank-page case fixed**.
 
+- **2026-11-28 · routine tests · reviewed cache regressions now checked.** `npm test` now
+  runs `sources:check-cached`: current protected row caches must meet archive/edition/signature,
+  layout, row-count and page-error invariants. Missing caches are explicitly UNVALIDATED rather
+  than passes; the strict full checker still fails those and legacy gaps. CLI fixtures cover
+  fresh clones, collapsed rows, stale/wrong editions, failed pages and archive drift. Status:
+  **Fixed for available reviewed caches**; 214 one-row-floor sources remain outside this mode.
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**

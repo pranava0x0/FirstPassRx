@@ -111,3 +111,18 @@ tier-cell counts. Earlier 1,675-row output omitted drugs beside shaded class hea
 fixture and revised physical borders fix this; floor raised to 1,473. UHC (2,637) and AmeriHealth
 (5,264) matched independent tier/status counts. The blank-page inherited-column case is fixed
 with a synthetic driver regression; nonempty section-divider handling remains conservative.
+
+Routine-test cache guard specification: add `sources:check-cached` for sources with reviewed
+floors greater than one. Validate archived bytes, extraction edition/signature/layout, row
+floor and failed pages whenever their row cache exists. Unavailable caches are explicitly
+UNVALIDATED, never counted as passing; archive drift still fails even without a cache. The
+command performs no extraction, network access or pin updates. Run it in `npm test` and the
+source-tool change associations. Full `sources:check` remains strict for all cited documents,
+including missing caches and the 214 legacy one-row-floor sources. Replaying every PDF during
+routine tests would add minutes and require PDF readers in fresh-clone test environments.
+
+Use `npm run sources:check-cached` alone for the fast local regression check (also in pretest).
+`--report=<path>` records both validated results and missing-cache reasons. Fresh clones can
+run unit tests without PDF caches, but the printed UNVALIDATED count means source extraction
+was not checked. `npm run sources:check` is still the full strict validation command and fails
+for missing caches. No downloads or pin updates happen in either checker.
