@@ -288,3 +288,13 @@ prints Tier 3 without a utilization marker; Humana retains its exact products an
 All eight new-cell checks match, with zero mismatch/ambiguity/skips/acceptances. Four cited
 sources pass their reviewed floors; source URLs returned HTTP 200. Exact pages and retained
 capture dates are in `docs/expansion-potassium-clopidogrel.md`.
+
+### Texas potassium / clopidogrel — 2026-11-28
+
+Six cells across all three existing payers: four verified, two partial. Medicaid clopidogrel
+omits strength/form; potassium supplementation remains outside this PDL. Potassium binders
+are excluded from the supplementation guide. BCBSTX's exact ER tablet and 75 mg clopidogrel
+are p (preferred generic; legend p.3); Humana retains its exact rows and limit. Five new-cell
+source matches plus one known potassium gap; no mismatch/ambiguity/skip/acceptance. All three
+sources pass floors. BCBSTX URL 200; Medicaid 403 is inconclusive, with archived evidence
+retained. Exact pages/dates and next Ohio/Georgia reader work are in the expansion notes.

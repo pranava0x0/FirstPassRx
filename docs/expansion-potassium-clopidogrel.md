@@ -190,3 +190,26 @@ The priority outputs now show 13 remaining jurisdictions for each ingredient.
 Reproduce: `node scripts/audit-cells.mjs --state=FL
 --guides=fl-potassium,fl-antiplatelets --no-extract`. All four source URL status probes returned
 HTTP 200; new claims still refer to the pinned archived editions rather than unreviewed live bytes.
+
+## Texas continuation
+
+Two complete three-payer guides add six cells: four verified, two partial. Texas Medicaid
+p.75 explicitly lists clopidogrel as Preferred, with no strength/form; 75 mg oral maintenance
+stays representative label context. Potassium chloride supplementation is not listed in this
+PDL. Potassium binders on the same page lower potassium and do not establish supplementation
+coverage. Both Medicaid cells remain partial, with no absence-inferred denial or invented PA.
+BCBSTX October Performance pp.75/77 explicitly list the 20 mEq ER tablet and clopidogrel 75 mg
+as p; the p.3 legend means preferred generic. Parenthetical brand names remain references.
+Humana's exact products and limit retain the reviewed national evidence.
+
+New-cell audit: five OK, one explicit Medicaid potassium NOT_FOUND, no mismatch, ambiguity,
+skip or acceptance. All three sources pass their floors. Source access dates remain November
+14 (Medicaid/BCBSTX) and November 6 (Humana); guide/review date is November 28. BCBSTX's live
+URL returned 200; Texas Medicaid returned 403, an inconclusive live check. Keep the intact,
+reviewed archived edition and do not claim live revalidation. The deterministic priority lists
+now leave 12 jurisdictions: CA, GA, IL, MD, MI, NC, NY, OH, PA, TN, VA and WA.
+
+Reproduce: `node scripts/audit-cells.mjs --state=TX
+--guides=tx-potassium,tx-antiplatelets --no-extract`. Next prioritize Ohio (one Medicaid reader
+before its complete four-payer batch), then Georgia (Medicaid/CareSource readers). The repaired
+Anthem/UHC/Humana sources already support those batches; exact product review is still required.
