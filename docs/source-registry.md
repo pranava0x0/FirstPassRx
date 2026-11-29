@@ -131,3 +131,8 @@ Maryland Part D now has a reviewed 1,530-row floor: 1,912 clean rows on all 64 m
 pages (31–94), matching independent tier anchors. The quantity-limit and non-Part-D appendices
 are excluded. This brings protected row sources to 50 and legacy one-row floors to 213.
 After the serial replay, all 50 protected caches pass; full gate: 296/510 pass, 214 need work.
+
+Cache-state distinction: only a physically absent row file is UNVALIDATED in cached mode.
+An existing file containing JSON null (or another invalid extraction) is a failed extraction,
+not a fresh-clone omission; it must fail routine tests. Invalid JSON also fails. The strict
+checker continues to fail missing files. The CLI fixture reproduces this distinction.

@@ -48,6 +48,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   mismatches/skips. The broader MD audit still has unsupported Medicaid/Aetna sources and
   other payer findings; those remain open. Status: **Reader fixed**, not blanket data acceptance.
 
+- **2026-11-28 · cached-source guard · JSON null was mistaken for a missing cache.**
+  The cached mode tested parsed-data truthiness, so a present file containing null could be
+  reported UNVALIDATED. It now distinguishes physical absence from corrupt/invalid extraction
+  data; null and malformed JSON fail. A temp-repository CLI regression reproduced the bypass.
+  Status: **Fixed**. The full strict source checker is unchanged.
+
 ## Fixed
 
 - **2026-11-28 · source extraction · DC PDL and AmeriHealth yielded no rows.**
