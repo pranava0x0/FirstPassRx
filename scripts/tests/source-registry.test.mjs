@@ -27,3 +27,11 @@ test('registry unifies duplicate URLs and requires rows only for claim sources',
   assert.equal(registry[1].minRows, 0)
   assert.equal(registry[0].sha256, null)
 })
+
+
+test('registry ordering is independent of locale collation', () => {
+  const urls = ['https://example.gov/a', 'https://example.gov/Z', 'https://example.gov/é']
+  const guide = { stateCode: 'MD', references: urls.map((url, i) => ({ id: String(i), url })), records: [] }
+  assert.deepEqual(buildRegistry({ guides: [guide] }, { entries: {} }, {}, {}).map(r => r.url),
+    ['https://example.gov/Z', 'https://example.gov/a', 'https://example.gov/é'])
+})

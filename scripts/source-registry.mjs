@@ -46,7 +46,7 @@ export function buildRegistry(formulary, manifest, rowIndex, floors) {
       }
     }
   }
-  return [...refs.values()].sort((a, b) => a.url.localeCompare(b.url)).map((r) => {
+  return [...refs.values()].sort((a, b) => a.url < b.url ? -1 : a.url > b.url ? 1 : 0).map((r) => {
     const archive = archives.get(r.url)
     const rows = rowIndex[r.url]
     const policy = hostPolicy(r.url)

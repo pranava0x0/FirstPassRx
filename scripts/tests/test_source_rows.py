@@ -226,5 +226,24 @@ class KaiserRows(unittest.TestCase):
         self.assertEqual(P.parse_kaiser_words(words, [84, 104, 132, 165], []), [])
 
 
+class UhcRows(unittest.TestCase):
+    def test_independent_halves_wrapping_and_class_boundaries(self) -> None:
+        def line(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 20, y + 10, text, bold)
+        lines = [line(38, 38, 'Drug Name'), line(198, 38, 'Drug'), line(230, 38, 'Requirements'),
+                 line(314, 38, 'Drug Name'), line(474, 38, 'Drug'), line(506, 38, 'Requirements'),
+                 line(29, 65, 'g'), line(38, 65, 'clopidogrel bisulfate oral'), line(209, 65, '1'),
+                 line(38, 85, 'New class', True), line(38, 105, 'wrapped drug'), line(38, 117, 'dispersible'),
+                 line(209, 105, '2'), line(230, 105, 'PA,'), line(230, 117, 'QL'),
+                 line(314, 65, 'PLAVIX'), line(485, 65, 'E'), line(506, 65, 'ST'),
+                 line(314, 87, 'next drug'), line(485, 87, '3'), line(38, 750, 'footer')]
+        rows = P.parse_uhc_lines(lines)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel bisulfate oral', 'wrapped drug dispersible', 'PLAVIX', 'next drug'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '2', 'E', '3'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['section'], 'New class')
+        self.assertEqual(P.parse_uhc_lines(lines[6:]), [])
+
+
 if __name__ == '__main__':
     unittest.main()
