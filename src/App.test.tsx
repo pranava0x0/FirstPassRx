@@ -342,7 +342,7 @@ describe('FirstPassRx app', () => {
     render(<App />)
     const card = document.querySelector('.rx-option-card.is-barrier') as HTMLElement
     await user.click(within(card).getByRole('button', { name: /request pa/i }))
-    // The total depends on whether the plan's own criteria exist for this drug (4 or 5 items).
+    // Policy and routing gaps stay visible in the checklist.
     const total = Number(card.querySelector('.pa-builder__score b')?.textContent?.match(/of (\d+)/)?.[1])
     expect(within(card).getByText(new RegExp(`0 of ${total}`))).toBeInTheDocument()
     await user.type(within(card).getByLabelText(/Diagnosis/), 'J45.40 moderate persistent asthma')
@@ -362,6 +362,32 @@ describe('FirstPassRx app', () => {
     await user.click(within(card).getByRole('button', {name:'Clear worksheet'}))
     expect(within(card).getByLabelText(/Diagnosis/)).toHaveValue('')
 
+  })
+
+  it('keeps exports incomplete when policy criteria and routing are unknown', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState({}, '', '/?guide=md-menopause&plan=carefirst&class=est-td')
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: 'Estradiol patch/gel — members age 70+ (High Risk Medication)' })
+    const card = heading.closest('.rx-option-card') as HTMLElement
+    await user.click(within(card).getByRole('button', { name: /request pa/i }))
+    const form = within(card)
+    await user.type(form.getByLabelText(/Diagnosis/), 'N95.1 TEST ONLY')
+    await user.type(form.getByLabelText(/Strength, form, directions/), 'TEST ONLY regimen')
+    await user.type(form.getByLabelText('Quantity', { exact: true }), '1')
+    await user.type(form.getByLabelText('Days supply', { exact: true }), '1')
+    await user.type(form.getByLabelText('Why this drug for this patient', { exact: true }), 'TEST ONLY — synthetic rationale for a worksheet acceptance check.')
+    for (const group of form.queryAllByRole('radiogroup', { name: /^Outcome for/ })) {
+      await user.click(within(group).getByRole('radio', { name: 'Not tried' }))
+    }
+    expect(card.querySelector('.pa-builder__score')).toHaveTextContent('4 of 6')
+    expect(form.getByText(/Approval criteria are not transcribed here/)).toBeVisible()
+    expect(form.getByText(/Intake channel and required form are not verified here/)).toBeVisible()
+    expect(form.getByRole('button', { name: /Copy incomplete draft/ })).toBeEnabled()
+    expect(form.getByRole('button', { name: /Download incomplete draft.*PDF/ })).toBeEnabled()
+    expect(card.querySelector('.pa-builder__letter')).toHaveTextContent(/INCOMPLETE DRAFT.*Confirm this plan's approval criteria.*Confirm the plan intake channel/)
+    await user.click(form.getByRole('button', { name: 'Clear worksheet' }))
+    expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
   })
 
   // Codex review on PR 19: the aka (e.g. "statewide PDL binds every Medicaid MCO") was only a
@@ -386,7 +412,7 @@ describe('FirstPassRx app', () => {
     render(<App />)
     const card = (await screen.findByRole('heading', { level: 5, name: /Fluticasone propionate HFA/ })).closest('.rx-option-card') as HTMLElement
     await user.click(within(card).getByRole('button', { name: /request pa/i }))
-    expect(within(card).getByText(/approves when ANY ONE/)).toBeInTheDocument()
+    expect(within(card).getByText(/Document at least ONE/)).toBeInTheDocument()
     expect(card.querySelector('.pa-criteria')).toHaveTextContent(/BOTH Arnuity Ellipta and QVAR RediHaler/)
     expect(card.querySelector('.pa-builder__send-line')).toHaveTextContent('fax 844-403-1029')
     expect(card.querySelector('datalist option[value^="J45.40"]')).not.toBeNull()

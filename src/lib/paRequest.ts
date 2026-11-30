@@ -184,7 +184,7 @@ export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' =
             done: criteriaDone(input, criteriaMode),
           },
         ]
-      : []
+      : [{ id: 'criteria', label: "Confirm this plan's approval criteria for the request", done: false }]
   return [
     ...planCriteria,
     {
@@ -268,9 +268,9 @@ export function buildPaRequest(
     input.expedited ? 'EXPEDITED REVIEW REQUESTED' : 'Standard review',
     `To: ${payer.name}${payer.pbm ? ` (pharmacy benefit: ${payer.pbm})` : ''} — Pharmacy Prior Authorization`,
     `Plan: ${payer.productName} (${payer.formularyId})`,
-    ...(payer.paSubmission
+    ...(submissionLine(payer)
       ? [`Send to: ${submissionLine(payer)}${sourceUrls.submission?.length ? ` (source: ${sourceUrls.submission.join(', ')})` : ''}`]
-      : []),
+      : ['Send to: [Confirm the plan intake channel and required form]']),
     'Date: [Date]',
     '',
     'Patient: [Patient name] · DOB: [DOB] · Member ID: [Member ID]',
@@ -289,8 +289,8 @@ export function buildPaRequest(
   if (input.criteria.length > 0) {
     lines.push(
       item.criteriaMode === 'all'
-        ? "PLAN'S APPROVAL CRITERIA (all required) — addressed:"
-        : "PLAN'S APPROVAL CRITERIA (any one qualifies) — addressed:",
+        ? "PLAN'S APPROVAL CRITERIA (document all listed criteria) — addressed:"
+        : "PLAN'S APPROVAL CRITERIA (document at least one path) — addressed:",
     )
     input.criteria.forEach((c, i) => {
       const status = c.status === 'met' ? 'MET' : c.status === 'not-met' ? 'Not met' : '[met / not met]'
@@ -299,6 +299,8 @@ export function buildPaRequest(
     })
     if (sourceUrls.criteria?.length) lines.push(`Criteria source: ${sourceUrls.criteria.join(', ')}`)
     lines.push('')
+  } else {
+    lines.push('Plan approval criteria: [Confirm the current policy for this drug, indication and initial or renewal request]', '')
   }
 
   if (input.steps.length > 0) {
