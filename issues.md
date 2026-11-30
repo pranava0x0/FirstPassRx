@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · Kaiser California reader · Fixed.** MAS header and full-width border rules
+  skipped California's multiline/per-column table. Reused cell parsing with a scoped header
+  and physical border rule, rejecting populated unknown tiers and unreadable grids. All 3,241
+  products match independent tier/indicator counts; floor 2,593. Common-six Kaiser: 55 OK,
+  three missing matches, four ambiguities, zero skips. Code bug; no coverage claims changed.
+
 - **2026-11-29 · Formulary Navigator JSON reader · Fixed for the consistent Anthem archive.**
   JSON source bytes were always marked unsupported. Added a scoped profile/NDC/tier/boolean
   contract and exact-product grouping with retained NDCs. Anthem VA: 40,265 groups / 169,059

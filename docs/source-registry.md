@@ -339,3 +339,23 @@ All 67 reviewed archives pass serial replay. Two isolated Anthem JSON refreshes 
 identical row/index bytes. Full strict gate: 313/510 pass, 197 need work; Aetna stays blocked,
 with no acceptance or changed pin. The VA audit reads 19 formerly unsupported HealthKeepers
 checks (15 OK, three NOT_FOUND, one mismatch); its other document scopes remain unsupported.
+
+
+## Kaiser California table geometry, November 29
+
+California's three-column table has a multiline header and thin rules drawn per column;
+Kaiser MAS has a different header and full-width borders. Reuse cell parsing with scoped
+header/column validation and collect California's drug-column rules. Unknown populated tiers
+or an identifiable unreadable table fail. Introductory examples and the alphabetic index stay
+outside the main-table scope.
+
+All 3,241 products on 88 pages (12–99) independently match tiers 1: 2,031, 2: 868, 4: 342;
+MB 862, QL 462 and LD 14 also match. The preliminary 3,145 count omitted the first main-table
+page and low-positioned words; full-page header/border checks resolved the difference.
+Floor 1 → 2,593. Common-six Kaiser checks: 55 OK, three NOT_FOUND, four ambiguities, zero
+skips. Medi-Cal still accounts for 96 skipped California checks. No source pins, clinical
+records or audit acceptances changed. Protected sources 67 → 68; legacy floors 196 → 195.
+
+Validation: 44 reader fixtures, all 68 reviewed archived replays and the full suite (5,778 app
+tests) pass. Isolated double extraction and double registry builds produce identical bytes.
+Full strict gate: 314/510 pass, 196 need work; the outstanding gaps remain visible.

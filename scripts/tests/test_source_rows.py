@@ -685,6 +685,38 @@ class RuledPlanRows(unittest.TestCase):
         shifted = [(w[0], w[1] + 55, w[2], w[3] + 55, *w[4:]) for w in words]
         self.assertEqual(len(P.parse_anthem_words(shifted, [(x0, y0 + 55, x1, y1 + 55) for x0, y0, x1, y1 in rectangles])), 4)
 
+    def test_kaiser_ca_multiline_header_and_individual_column_rules(self) -> None:
+        words = [word(126, 36, 'Prescription'), word(197, 36, 'Drug'), word(227, 36, 'Name'),
+                 word(354, 30, 'Drug'), word(357, 43, 'Tier'), word(428, 30, 'Coverage'),
+                 word(398, 43, 'Requirements/Limits'), word(48, 62, 'PENICILLIN G'),
+                 word(48, 75, 'SOLN 20000 UNIT/ML'), word(348, 69, '2'), word(398, 62, 'MB'),
+                 word(48, 95, 'clopidogrel tabs 75 mg'), word(348, 95, '1'), word(398, 95, 'QL')]
+        rows = P.parse_kaiser_words(words, [58, 87, 114], [342.7, 392.4], california=True)
+        self.assertEqual([r['tier'] for r in rows], ['2', '1'])
+        self.assertEqual(rows[0]['drug'], 'PENICILLIN G SOLN 20000 UNIT/ML')
+        self.assertEqual(rows[0]['flags'], ['MB'])
+        self.assertEqual(rows[1]['flags'], ['QL'])
+        with self.assertRaisesRegex(ValueError, 'Unexpected California Kaiser tier'):
+            P.parse_kaiser_words([(w[0], w[1], w[2], w[3], '7' if w[4] == '2' else w[4], *w[5:]) for w in words], [58, 87, 114], [342.7, 392.4], california=True)
+        self.assertEqual(P.parse_kaiser_words(words, [58, 87, 114], [342.7, 392.4]), [])
+        for missing in ['Coverage', 'Prescription', 'Tier']:
+            self.assertEqual(P.parse_kaiser_words([w for w in words if w[4] != missing], [58, 87, 114], [342.7, 392.4], california=True), [])
+
+    def test_kaiser_ca_dispatch_and_unreadable_main_grid_fail_closed(self) -> None:
+        url = 'https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf'
+        with patch.object(P, 'extract_kaiser_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), url)
+            reader.assert_called_once_with(Path('fixture.pdf'), california=True)
+        page = SimpleNamespace(get_text=lambda mode: [word(126, 36, 'Prescription'),
+            word(398, 43, 'Requirements/Limits')], get_drawings=lambda: [])
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Unrecognized California Kaiser grid'):
+                P.extract_kaiser_pdf(Path('fixture.pdf'), california=True)
+
     def test_california_anthem_full_width_grid_preserves_wrapped_products_and_flags(self) -> None:
         words = [word(34, 40, 'Prescription'), word(108, 40, 'Drug'), word(140, 40, 'Name'),
                  word(366, 40, 'Drug'), word(397, 40, 'Tier'),
