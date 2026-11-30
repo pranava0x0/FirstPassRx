@@ -39,13 +39,14 @@ const SECRETS = [
   ['AWS key id', /\bAKIA[0-9A-Z]{16}\b/],
   ['credential assigned in code', /\b(?:api[_-]?key|secret|password|passwd|token)\b["']?\s*[:=]\s*["'][^"'\s]{16,}["']/i],
 ]
-const LOCAL_PATH = /\/(?:Users|home)\/[A-Za-z0-9._-]+\//
+// A path that starts a token, not "/home/" in the middle of a URL (".../portal/home/pharmacy/").
+const LOCAL_PATH = /(?:^|[\s"'`(=:,[<>]|file:\/\/)(\/(?:Users|home)\/[A-Za-z0-9._-]+\/)/
 // `added` is [{ file, line }] for every line the push adds.
 export function contentProblems(added) {
   const problems = []
   for (const { file, line } of added) {
     for (const [what, re] of SECRETS) if (re.test(line)) problems.push(`${file}: ${what}`)
-    if (LOCAL_PATH.test(line)) problems.push(`${file}: machine-local path (${line.match(LOCAL_PATH)[0]})`)
+    if (LOCAL_PATH.test(line)) problems.push(`${file}: machine-local path (${line.match(LOCAL_PATH)[1]})`)
   }
   return [...new Set(problems)]
 }
@@ -61,12 +62,14 @@ export function addedLines(diff) {
 }
 
 // pre-push stdin: "<local ref> <local sha> <remote ref> <remote sha>" per ref being pushed.
-export function pushedBranch(stdin) {
+// Deletes and tags carry nothing to test.
+export function pushedRefs(stdin) {
+  const refs = []
   for (const row of stdin.split('\n')) {
-    const [, localSha, remoteRef] = row.trim().split(/\s+/)
-    if (remoteRef?.startsWith('refs/heads/') && !/^0+$/.test(localSha ?? '0')) return remoteRef.slice('refs/heads/'.length)
+    const [, sha, remoteRef] = row.trim().split(/\s+/)
+    if (remoteRef?.startsWith('refs/heads/') && !/^0+$/.test(sha ?? '0')) refs.push({ branch: remoteRef.slice('refs/heads/'.length), sha })
   }
-  return null
+  return refs
 }
 
 function git(...args) {
@@ -84,22 +87,28 @@ function main() {
     if (!ok) failures.push(name)
   }
 
-  let base = args.find((a) => a.startsWith('--base='))?.slice(7)
+  let bases = [args.find((a) => a.startsWith('--base='))?.slice(7)].filter(Boolean)
   if (args.includes('--hook')) {
-    const branch = pushedBranch(readFileSync(0, 'utf8'))
-    if (!branch) return // deleting a branch or pushing a tag: nothing to check
-    base = `origin/${branch}`
+    const refs = pushedRefs(readFileSync(0, 'utf8'))
+    if (!refs.length) return // deleting a branch or pushing a tag: nothing to check
+    // The tests run on the checked-out tree, so they can only vouch for a push of HEAD.
+    const head = git('rev-parse', 'HEAD').out
+    const elsewhere = refs.filter((r) => r.sha !== head).map((r) => r.branch)
+    report(!elsewhere.length, 'the commit being pushed is the one checked out',
+      elsewhere.length ? `NOT CHECKED: ${elsewhere.join(', ')} would receive a commit other than HEAD; check that branch out and push from there` : '')
+    bases = refs.map((r) => `origin/${r.branch}`)
   }
-  base ??= git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}').out || 'origin/main'
-  if (!/^origin\/[\w./-]+$/.test(base)) throw new Error('--base must name a branch on origin, like origin/main')
-  const branch = base.slice('origin/'.length)
+  if (!bases.length) bases = [git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}').out || 'origin/main']
+  for (const b of bases) if (!/^origin\/[\w./-]+$/.test(b)) throw new Error('--base must name a branch on origin, like origin/main')
 
-  if (!args.includes('--no-fetch')) git('fetch', '--quiet', 'origin', branch)
   // A branch that does not exist on origin yet is compared with main.
-  const target = git('rev-parse', '--verify', '--quiet', `${base}^{commit}`).ok ? base : 'origin/main'
-  if (target === base) {
-    const behind = Number(git('rev-list', '--count', `HEAD..${base}`).out)
-    report(behind === 0, `up to date with ${base}`, behind ? `${behind} commits there are not here; rebase onto it, never force-push over it` : '')
+  let target = 'origin/main'
+  for (const b of bases) {
+    if (!args.includes('--no-fetch')) git('fetch', '--quiet', 'origin', b.slice('origin/'.length))
+    if (!git('rev-parse', '--verify', '--quiet', `${b}^{commit}`).ok) continue
+    target = b
+    const behind = Number(git('rev-list', '--count', `HEAD..${b}`).out)
+    report(behind === 0, `up to date with ${b}`, behind ? `${behind} commits there are not here; rebase onto it, never force-push over it` : '')
   }
 
   const dirty = git('status', '--porcelain', '--untracked-files=no').out

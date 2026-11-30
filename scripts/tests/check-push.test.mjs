@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addedLines, contentProblems, messageProblems, needsRowCheck, pushedBranch } from '../check-push.mjs'
+import { addedLines, contentProblems, messageProblems, needsRowCheck, pushedRefs } from '../check-push.mjs'
 
 test('a tool attribution trailer or footer fails the push', () => {
   const commit = (message) => [{ sha: 'abcdef1234', message }]
@@ -23,6 +23,10 @@ test('added lines are scanned for credentials and machine paths, removed lines a
   assert.deepEqual(problems.map((p) => p.split(':')[0]), ['a.js', 'a.js'])
   assert.match(problems[0], /GitHub token/)
   assert.match(problems[1], /machine-local path/)
+  // "/home/" inside a URL path is not a home directory (a real registry URL tripped this).
+  const url = { file: 'r.json', line: '"url": "https://provider.example.com/ProviderHome/portal/home/pharmacy/formularies/x.pdf"' }
+  assert.deepEqual(contentProblems([url]), [])
+  assert.equal(contentProblems([{ file: 'r.md', line: `see file://${home}/notes.md` }]).length, 1)
 })
 
 test('a reader, floor or manifest change asks for the row check; a UI change does not', () => {
@@ -31,9 +35,11 @@ test('a reader, floor or manifest change asks for the row check; a UI change doe
   assert.equal(needsRowCheck(['src/components/ResultCard.tsx', 'src/data/formulary.json']), false)
 })
 
-test('the hook reads the branch being pushed and ignores deletes and tags', () => {
+test('the hook reads every branch being pushed and ignores deletes and tags', () => {
   const zero = '0'.repeat(40)
-  assert.equal(pushedBranch(`refs/heads/work ${'a'.repeat(40)} refs/heads/burndown/rolling ${'b'.repeat(40)}\n`), 'burndown/rolling')
-  assert.equal(pushedBranch(`(delete) ${zero} refs/heads/old ${'b'.repeat(40)}\n`), null)
-  assert.equal(pushedBranch(`refs/tags/v1 ${'a'.repeat(40)} refs/tags/v1 ${zero}\n`), null)
+  const a = 'a'.repeat(40)
+  assert.deepEqual(pushedRefs(`refs/heads/work ${a} refs/heads/burndown/rolling ${'b'.repeat(40)}\nrefs/heads/x ${'c'.repeat(40)} refs/heads/x ${zero}\n`),
+    [{ branch: 'burndown/rolling', sha: a }, { branch: 'x', sha: 'c'.repeat(40) }])
+  assert.deepEqual(pushedRefs(`(delete) ${zero} refs/heads/old ${'b'.repeat(40)}\n`), [])
+  assert.deepEqual(pushedRefs(`refs/tags/v1 ${a} refs/tags/v1 ${zero}\n`), [])
 })

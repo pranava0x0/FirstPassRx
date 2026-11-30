@@ -18,4 +18,11 @@ for (const name of ['pre-push']) {
   copyFileSync(resolve(root, 'scripts/hooks', name), to)
   chmodSync(to, 0o755)
   console.log(`Installed ${name} hook.`)
+  // With core.hooksPath set, git runs that directory's hook instead; it must hand over to ours.
+  let custom = ''
+  try { custom = execFileSync('git', ['config', '--get', 'core.hooksPath'], { cwd: root, encoding: 'utf8' }).trim() } catch { /* not set */ }
+  if (custom && !existsSync(resolve(root, custom, name))) {
+    console.error(`core.hooksPath is ${custom} and has no ${name} hook, so git will not run the one just installed.`)
+    process.exitCode = 1
+  }
 }
