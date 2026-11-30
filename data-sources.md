@@ -413,3 +413,18 @@ The scoped multiline-header/column-rule reader recovers 3,241 rows on every main
 Floor 2,593. Common-six: 55 OK, three missing matches, four ambiguities, no Kaiser skips;
 Medi-Cal's 96 checks remain unsupported. Exact source bytes and record claims are unchanged.
 Two parser/driver fixtures protect wrapped names, header/column recognition and tier failures.
+
+### Washington Apple Health workbook — 2026-11-30 preflight
+
+Pinned `sources/wa-medicaid-common6-2026-11.bin` is a real XLSX (PDL and KEY sheets),
+not an empty source. PDL has 126,334 populated identifier rows: 98,448 NDC, 19,201 UPC,
+8,685 HRI. Coverage type is CP 72,931; CA 11,937; CM 11,111; NC 20,130; blank 10,225.
+Pharmacy PA is Y 15,981; N 107,345; conditional C 2,985; blank 23. The KEY explicitly
+distinguishes pharmacy-only, medical-only, both, noncovered and policy-dependent PA.
+KEY's later column ordering differs from the PDL header, so use named headers, not offsets.
+
+Reader remains unsupported and its floor remains unreviewed. A valid implementation must
+stream the 112 MB sheet XML, retain identifier type/strength/form and benefit scope, reject
+unknown coverage, and handle conditional policy gates without converting them to blanket PA
+or unrestricted coverage. Do not run the generic HTML/PDF reader or raise the floor merely
+from workbook row counts. No need to re-fetch this pinned edition to establish its format.
