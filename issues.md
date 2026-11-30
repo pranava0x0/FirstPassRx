@@ -2,6 +2,16 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · barrier actions · nonformulary findings offered routine PA — Fixed.**
+  The hero called every barrier "Needs plan approval" and opened the first item's PA worksheet,
+  even when it was unlisted or excluded. Root cause: code bug, treating all `paRequired` outcomes
+  as PA. The neutral summary now opens the first actual PA/step item; nonformulary cards keep
+  the source finding, direct readers to exact-benefit/exception confirmation, and retain only
+  the after-denial appeal. Their badge no longer invents an exclusion from absence.
+  Mixed-list/open-signal and all-nonformulary regressions pass. NY Excellus SGLT2 checked at
+  375×812 and 1280×800; MassHealth albuterol's true PA shortcut still opens its worksheet.
+
+
 - **2026-11-29 · Ohio UPDL reader · tables read twice, headings filed as drugs — Fixed.** Where
   two class tables share a page, each was read to the page end: 2,148 rows, 621 of them repeats.
   Root cause (code bug): the table end ignored the next heading. Now 1,453 distinct rows; only

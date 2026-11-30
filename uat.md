@@ -133,3 +133,15 @@ Checked at 375 px and at desktop width, no horizontal overflow, no console error
 | Compare plans, NY UHC metformin 500/850/1000 mg (UAT-002) | "First-pass option · Tier 1"; the 625/750 mg exclusion no longer appears |
 
 Not retested this pass: PA worksheet, cash-price links, tablet width for the four checks above.
+
+
+## 2026-11-29 nonformulary action follow-up
+
+NY diabetes → Excellus commercial → SGLT2 at 375×812 and 1280×800: three option cards,
+zero PA request buttons, intact source reasons, Nonformulary badges and benefit/exception
+next steps. No horizontal overflow; shortened the first badge after a mobile screenshot
+showed the drug name squeezed. MassHealth SABA hero shortcut still opens exactly one
+worksheet for generic albuterol. Mixed nonformulary-then-PA ordering has an integration
+regression to ensure the shortcut opens the actual PA item. Quantity-only `pa` records and
+all worksheet branches remain open; this was a targeted functional check, not a fresh
+interaction-budget run.
