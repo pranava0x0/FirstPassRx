@@ -78,22 +78,24 @@ export function rowShapeProblems(rows) {
   return problems
 }
 
+export function rowCacheProblems(entry, rowData, signature) {
+  if (!rowData) return ['MISSING_EXTRACTION']
+  const problems = []
+  if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
+  if (!signature || rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
+  if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
+  else problems.push(...rowShapeProblems(rowData.rows))
+  if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
+  if (rowData.stats?.failed_pages?.length) problems.push('FAILED_PAGES')
+  return problems
+}
+
 export function sourceProblems(entry, archive, bytes, rowData, signature, archiveOnly = false) {
   const problems = []
   if (!entry.sha256 || !archive || !bytes) problems.push('MISSING_ARCHIVE')
   else {
     if (archive.sha256 !== entry.sha256 || digest(bytes) !== entry.sha256 || bytes.length !== entry.bytes) problems.push('ARCHIVE_DRIFT')
-    if (!archiveOnly && entry.minRows > 0) {
-      if (!rowData) problems.push('MISSING_EXTRACTION')
-      else {
-        if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
-        if (rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
-        if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
-        else problems.push(...rowShapeProblems(rowData.rows))
-        if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
-        if (rowData.stats?.failed_pages?.length) problems.push('FAILED_PAGES')
-      }
-    }
+    if (!archiveOnly && entry.minRows > 0) problems.push(...rowCacheProblems(entry, rowData, signature))
   }
   return problems
 }

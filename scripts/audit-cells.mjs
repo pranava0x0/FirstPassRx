@@ -14,9 +14,15 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
+import { rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
+const readerPath = join(ROOT, 'scripts/source_rows.py')
+const readerSignature = existsSync(readerPath) ? createHash('sha256').update(readFileSync(readerPath)).digest('hex').slice(0, 12) : null
+const registryPath = join(ROOT, 'scripts/data/source-registry.json')
+const sourcePins = new Map((existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : []).map(entry => [entry.url, entry]))
+const sourceIssues = new Map()
 
 // ---------------------------------------------------------------- args
 const valueArgs = new Set(['state', 'guides', 'out'])
@@ -198,6 +204,15 @@ function loadSource(url, index) {
   if (f && existsSync(f)) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
+      const pin = sourcePins.get(url)
+      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, readerSignature) : ['UNPINNED_SOURCE']
+      if (pin?.sha256 && pin.sha256 !== e.sha256) problems.unshift('INDEX_EDITION_DRIFT')
+      if (problems.length) {
+        sourceIssues.set(url, problems)
+        console.warn(`Ignored source cache: ${problems.join(', ')} — ${url}`)
+        sourceCache.set(url, null)
+        return null
+      }
       const rows = d.rows.map((r, i) => {
         const names = auditRowNames({ ...r, layout: d.layout })
         const original = nameKey(r.drug)
@@ -343,7 +358,10 @@ function runCheck({ kind, drug, claim, urls, index }) {
   const sources = urls.map((u) => loadSource(u, index)).filter(Boolean)
   const editions = sources.map(src => [src.url, src.sha256, src.layout])
   check.sourceFingerprint = fingerprint(editions)
-  if (!sources.length) return { ...check, reason: 'no extractable source rows (unsupported layout or fetch failed)' }
+  if (!sources.length) {
+    const problems = [...new Set(urls.flatMap(url => sourceIssues.get(url) ?? []))]
+    return { ...check, reason: `no extractable source rows (${problems.length ? problems.join(', ') : 'unsupported layout or fetch failed'})` }
+  }
   const { primary: splitPrimary, combined, fallback, nums } = parseTargets(drug)
   let primary = splitPrimary
   const brandish = /\bbrand\b/i.test(drug) && !/\bgeneric\b/i.test(drug)
@@ -571,7 +589,8 @@ lines.push('')
 mkdirSync(outDir, { recursive: true })
 writeFileSync(
   join(outDir, 'report.json'),
-  JSON.stringify({ generated_at: new Date().toISOString(), state, guides: guides.map((g) => g.id), totals: overall, cells }, null, 1),
+  JSON.stringify({ generated_at: new Date().toISOString(), state, guides: guides.map((g) => g.id), totals: overall,
+    sourceIssues: Object.fromEntries(sourceIssues), cells }, null, 1),
 )
 writeFileSync(join(outDir, 'summary.md'), lines.join('\n'))
 console.log(`wrote ${join(outDir, 'report.json')} and summary.md`)
