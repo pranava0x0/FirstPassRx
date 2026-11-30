@@ -197,3 +197,18 @@ NY UHC menopause: patch, progestogen and vaginal views all have zero BOGL banner
 source review. Mobile patch (375×812) and desktop vaginal (1280×800) screenshots preserve
 the selected generic headings, plan tiers and actual brand coverage barriers without overflow.
 App regressions cover all three; genuine MassHealth Ventolin brand requirement still renders.
+
+## 2026-11-30 metformin strength comparison
+
+First verified existing UHC behavior: its 500/850/1000 mg comparison has only First-pass
+option; its 625/750 mg comparison has only the sourced barrier. The second plan exposed a
+remaining failure: NYRx showed its 500 mg listing as a first-pass answer to 625/750 mg.
+After correction, the UHC barrier remains and NYRx explicitly reports unknown coverage,
+with one total finding instead of two. DOM and screenshots checked at 375×812 and 1280×800
+without overflow. No worksheet or patient input. Tests cover both directions and cross-plan
+unknown, mass-unit conversions, dimension mismatches and concentration ratios. Listings
+with no explicit strength remain visible as written; this does not certify complex regimens
+or every range/concentration notation.
+
+Full suite after the comparison correction: 5,791 app tests passed, plus script/Python fixtures.
+Focused lookup/comparison tests: 17 passed. Typecheck passed. No canonical data changed.

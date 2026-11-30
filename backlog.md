@@ -96,9 +96,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     displayed the immediate-release capture. ER/XR/SR now suppress the IR amount and pinned
     product link, including when release is in the separate strength field. IR and separately
     captured ER combination controls pass; live mobile/desktop check confirmed the correction.
-  - **Exact product comparison:** comparing NY UHC immediate-release metformin 500/850/1000mg
-    also includes excluded/PA 625/750mg as the same product. Separate strength-specific
-    findings; do not make the request appear blocked by another strength's restriction.
+  - **Exact product comparison — DONE 2026-11-30:** existing UHC strength separation passes
+    live in both directions. Fixed the remaining cross-plan fallback: NYRx's only 500 mg
+    listing no longer implies coverage for a 625/750 mg query. Disjoint named strengths
+    return unknown; mass units and concentration ratios compare with their dimensions.
+    Two-plan regressions and mobile/desktop checks pass. Unnamed-strength listings keep
+    their source wording; complex ranges/regimens remain a separate matching limitation.
   - **Barrier wording — nonformulary action DONE 2026-11-29:** neutral coverage-barrier summary,
     no routine PA action on nonformulary/unlisted findings, and exact-benefit/exception next step.
     PA/step shortcuts skip nonformulary entries. Source reasons remain verbatim; absence no longer

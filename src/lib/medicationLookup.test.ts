@@ -128,4 +128,24 @@ describe('a barrier on other strengths (UAT-002)', () => {
   it('keeps every listing when the question names no strength', () => {
     expect(productFindings(ny, 'metformin hydrochloride oral tablet').length).toBe(2)
   })
+
+  it('does not substitute a plan’s only named strength for a disjoint request', () => {
+    const otherPlan = { ...ny, paRequired: [] }
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 625mg/750mg')).toEqual([])
+    expect(productFindings(ny, 'metformin hcl oral tablet 250mg')).toEqual([])
+  })
+
+  it('does not equate a value in a different unit dimension or the wrong mass scale', () => {
+    const otherPlan = { ...ny, paRequired: [] }
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 0.5 mcg')).toEqual([])
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 500 mL')).toEqual([])
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 0.5 g').map(r => r.label)).toEqual(['First-pass option'])
+  })
+
+  it('compares concentrations as ratios rather than sharing their volume token', () => {
+    const liquid = { ...ny, preferredAgent: { ...ny.preferredAgent, inn: 'metformin hydrochloride oral solution', brand: null, strength: '100 mg/5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 200 mg/5 mL')).toEqual([])
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 20 mg/mL').map(r => r.label)).toEqual(['First-pass option'])
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 0.02 g/mL').map(r => r.label)).toEqual(['First-pass option'])
+  })
 })

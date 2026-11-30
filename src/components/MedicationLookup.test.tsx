@@ -59,3 +59,20 @@ it('matches one product under each plan\'s own wording and marks a missing listi
   regions = screen.getByRole('region', { name: 'Plan comparison' }).querySelectorAll('section')
   expect(within(regions[1]!).getByText(/Not listed by this plan.*unknown/)).toBeVisible()
 })
+
+it.each([
+  ['metformin hydrochloride · immediate-release oral tablet, 500mg/850mg/1000mg', 'First-pass option', 'PA required'],
+  ['metformin hcl oral tablet 625mg/750mg', 'PA required', 'First-pass option'],
+])('keeps the NY UHC comparison scoped to %s', async (drug, present, absent) => {
+  render(<PlanComparison start={{ drug, guideId: 'ny-diabetes', classId: 'metformin-oral', payerId: 'ny-uhc-commercial' }} back={() => {}} />)
+  const plan = await screen.findByLabelText('First plan')
+  const region = plan.closest('section')!
+  expect(within(region).getByText(present, { selector: 'strong' })).toBeVisible()
+  expect(within(region).queryByText(absent, { selector: 'strong' })).not.toBeInTheDocument()
+  expect(region.querySelectorAll('.med-finding')).toHaveLength(1)
+  if (drug.includes('625mg')) {
+    const other = (await screen.findByLabelText('Second plan')).closest('section')!
+    expect(within(other).getByText(/Not listed by this plan.*unknown/)).toBeVisible()
+    expect(other.querySelectorAll('.med-finding')).toHaveLength(0)
+  }
+})
