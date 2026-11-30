@@ -2,6 +2,14 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Audit formulation matching · Fixed for observed cases.** A shared vaginal
+  or oral route masked different dosage forms; insert was itself classified as the vaginal
+  route. Separated insert and require compatible explicit forms/routes. Solid preference now
+  retains unnamed-form rows rather than manufacturing a capsule-only contradiction. Strength
+  mismatch detection includes mEq, preventing 40 mEq evidence from contradicting 20 mEq.
+  CLI regressions pass; MA audit 2,222 OK / four mismatches / 216 ambiguous, zero accepted.
+  Unknown source forms, grouped labels and release mechanisms still require review.
+
 - **2026-11-30 · NY UHC inverse BOGL banners · Fixed.** Three menopause records selected
   the covered generic but enabled a brand-required banner. PDL pp.37/39/40 list the generics
   at tiers 1/2/2 and corresponding brands CLIMARA/PROMETRIUM/VAGIFEM as E. Cleared only
