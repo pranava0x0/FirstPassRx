@@ -11,6 +11,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Aetna VA JSON has contradictory NDC coverage** (high; 2026-11-29). Pinned v37 lists
+  dapagliflozin NDCs 33342058607 / 33342058507 as both Preferred/QL and State PDL Non-Preferred/
+  no QL. Reader now fails closed; needs a corrected publisher edition and reviewed pin update.
+  Do not re-gather the same archive or choose a variant. See data-sources.md for the exact seam.
+
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
   TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
@@ -207,7 +212,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 312/510 pass, 198 need work. All 66 reviewed row sources have real floors and routine cached regression checks; 197 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 313/510 pass, 197 need work. All 67 reviewed row sources have real floors and routine cached regression checks; 196 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in

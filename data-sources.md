@@ -388,3 +388,19 @@ independently counted 27 headers). Reviewed beginning/end/continuation rows and 
 columns; floor raised to 1,166 as a regression baseline. No source bytes, captures, records or
 reader code changed. Both common-six BCBS archives already exist under current registry paths;
 source-ID naming differences were mistaken for absent files. Both source gates pass.
+
+
+### Virginia structured formularies — 2026-11-29
+
+- Anthem Cardinal Care JSON v78: all 169,059 NDCs retained in 40,265 identical-product/tier/gate
+  groups, independently counted. Explicit booleans remain separate from preferred status.
+  Floor 32,212; profile, type, conflict and atomic-write fixtures protect the new reader.
+- Aetna Better Health VA JSON v37: **source-side contradiction, not an extraction gap**.
+  Dapagliflozin NDCs 33342058607 / 33342058507 have both Preferred with QL and State PDL
+  Non-Preferred without QL entries. The reader rejects this archive before writing output.
+  Do not repeatedly re-gather this pinned edition or discard one variant. Needs a corrected
+  publisher edition, source review and explicit pin update; no reviewed floor added.
+
+Sources: existing pinned `fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json`
+and `fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json`. No network refresh,
+source bytes, capture dates, canonical coverage records or acceptance entries changed.

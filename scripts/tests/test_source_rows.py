@@ -1,5 +1,7 @@
 import importlib.util
+import json
 from pathlib import Path
+from typing import Optional
 import unittest
 from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
@@ -12,6 +14,76 @@ SPEC.loader.exec_module(P)
 
 def word(x: float, y: float, text: str) -> tuple:
     return (x, y, x + len(text) * 5, y + 10, text, 0, 0, 0)
+
+
+class FormularyNavigatorJson(unittest.TestCase):
+    def payload(self, records: Optional[list[dict]] = None) -> bytes:
+        item = {'ndc': '00000000001', 'ndc_label_name': 'Example Tablet 10 MG Oral',
+                'drug_tier': 'Preferred', 'prior_authorization': False, 'step_therapy': False,
+                'quantity_limit': True, 'otc': False}
+        return json.dumps({'Profile_Information': {'public_name': 'Fixture', 'formulary_version': 1},
+                           'Drug_Information': records if records is not None else [item]}).encode()
+
+    def test_json_groups_only_identical_products_and_retains_ndcs_and_independent_gates(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        second = {**first, 'ndc': '00000000002'}
+        third = {**first, 'ndc': '00000000003', 'ndc_label_name': 'Example Tablet 20 MG Oral',
+                 'drug_tier': 'Non-Preferred', 'prior_authorization': True, 'step_therapy': True}
+        rows, stats = P.extract_formulary_json(self.payload([first, second, third]), 'Fixture')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['ndcs'], ['00000000001', '00000000002'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'ST', 'QL'])
+        self.assertEqual(rows[1]['tier'], 'Non-Preferred')
+        self.assertEqual(stats['input_records'], 3)
+        self.assertEqual(stats['unique_ndcs'], 3)
+
+    def test_json_does_not_infer_pa_from_nonpreferred_or_merge_coverage_conflicts(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        row = {**first, 'drug_tier': 'State PDL Non-Preferred'}
+        rows, _ = P.extract_formulary_json(self.payload([row]), 'Fixture')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        alias = {**first, 'ndc_label_name': 'Example Alternative Label'}
+        rows, stats = P.extract_formulary_json(self.payload([first, alias]), 'Fixture')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(stats['unique_ndcs'], 1)
+        with self.assertRaisesRegex(ValueError, 'conflicting coverage.*00000000001'):
+            P.extract_formulary_json(self.payload([first, {**alias, 'prior_authorization': True}]), 'Fixture')
+
+    def test_json_rejects_wrong_profile_missing_empty_or_malformed_fields(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'profile'):
+            P.extract_formulary_json(self.payload(), 'Another plan')
+        with self.assertRaisesRegex(ValueError, 'Drug_Information'):
+            P.extract_formulary_json(self.payload([]), 'Fixture')
+        first = json.loads(self.payload())['Drug_Information'][0]
+        for key, value in [('ndc', '123'), ('ndc', '٠٠٠٠٠٠٠٠٠٠١'), ('ndc_label_name', ''), ('drug_tier', 'Unknown tier'),
+                           ('prior_authorization', 'false'), ('quantity_limit', None)]:
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    P.extract_formulary_json(self.payload([{**first, key: value}]), 'Fixture')
+        del first['step_therapy']
+        with self.assertRaises(ValueError):
+            P.extract_formulary_json(self.payload([first]), 'Fixture')
+
+    def test_json_driver_scopes_identity_to_cited_url_and_writes_only_after_validation(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json'
+        payload = self.payload().replace(b'Fixture', b'VA Anthem Cardinal Care Formulary')
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / 'source.bin'
+            source.write_bytes(payload)
+            sha = P.sha256_bytes(payload)
+            index: dict = {}
+            with patch.object(P, 'fetch', return_value=(source, sha, '2026-11-29T00:00:00Z')):
+                P.process(url, root, True, index)
+            self.assertEqual(index[url]['rows'], 1)
+            self.assertEqual(index[url]['layout'], 'formularynavigator-json')
+            source.write_bytes(self.payload())
+            with patch.object(P, 'fetch', return_value=(source, 'bad', '2026-11-29T00:00:00Z')):
+                with self.assertRaisesRegex(ValueError, 'profile'):
+                    P.process(url, root, True, index)
+            self.assertFalse((root / 'bad.json').exists())
+            self.assertEqual(index[url]['sha256'], sha)
 
 
 class SourceFetchReplay(unittest.TestCase):
