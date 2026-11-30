@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · California Anthem reader · Fixed.** Its full-width table and multiline
+  header were rejected by the two-half Select reader. Reuse physical tier cells with a scoped
+  header; preserve OC/$0 annotations, reject unknown tiers and identifiable unreadable grids.
+  All 2,195 rows match independent tier counts; floor 1 → 1,756. Two reader/driver fixtures and
+  common-six audit cover the change (86 OK, one ambiguity, no Anthem skips). Code bug; no
+  coverage claims changed.
+
 - **2026-11-29 · Ohio audit BvG aliases · Fixed.** UPDL glossary p.3 defines BvG as brand
   preferred over generic, but the matcher treated parenthetical ingredients as generic coverage
   evidence. Root cause: code bug. BvG rows now contribute only brand names; source AR/PA/ST

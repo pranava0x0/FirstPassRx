@@ -370,3 +370,12 @@ accepted. Only Ohio Medicaid changed: 524 OK, 31 NOT_FOUND, 18 mismatches, 55 am
 This is 18 fewer unresolved findings, not a cleared state. Procentra and Protonix AR rows
 still need age-rule handling; one fluticasone/salmeterol Diskus claim remains ambiguous.
 Canonical records, source rows and archive bytes are unchanged.
+
+
+### California Anthem Select — 2026-11-29
+
+Full-width physical tier cells now recover all 2,195 rows on 91 pages, matching independent
+numeric tier and PA/ST/SP/LD counts. Preserve OC/$0 tier annotations in notes. Reviewed floor
+1,756; exact California header and unknown-tier failures have regression tests. No source bytes,
+capture dates or coverage records changed. Common-six: Anthem 86 OK, one ambiguity, zero skips;
+Kaiser/Medi-Cal remain open (158 skipped checks). See docs/source-registry.md for exact counts.

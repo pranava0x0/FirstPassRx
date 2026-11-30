@@ -613,6 +613,43 @@ class RuledPlanRows(unittest.TestCase):
         shifted = [(w[0], w[1] + 55, w[2], w[3] + 55, *w[4:]) for w in words]
         self.assertEqual(len(P.parse_anthem_words(shifted, [(x0, y0 + 55, x1, y1 + 55) for x0, y0, x1, y1 in rectangles])), 4)
 
+    def test_california_anthem_full_width_grid_preserves_wrapped_products_and_flags(self) -> None:
+        words = [word(34, 40, 'Prescription'), word(108, 40, 'Drug'), word(140, 40, 'Name'),
+                 word(366, 40, 'Drug'), word(397, 40, 'Tier'),
+                 word(430, 33, 'Coverage'), word(489, 33, 'Requirements'),
+                 word(430, 47, 'and'), word(456, 47, 'Limits'),
+                 word(34, 68, 'BRAND oral tablet'), word(34, 81, '(ingredient 10 mg)'),
+                 word(380, 68, 'Tier'), word(400, 68, '4;'), word(411, 68, 'OC'), word(430, 68, 'PA; SP; QL'),
+                 word(430, 81, '(1 tablet per day)'),
+                 word(34, 104, 'generic oral tablet'), word(380, 104, 'Tier'), word(400, 104, '1')]
+        rectangles = [(356.5, 65.5, 428, 98), (356.5, 98, 428, 120)]
+        rows = P.parse_anthem_words(words, rectangles, california=True)
+        self.assertEqual([r['tier'] for r in rows], ['4', '1'])
+        self.assertEqual(rows[0]['drug'], 'BRAND oral tablet (ingredient 10 mg)')
+        self.assertEqual(rows[0]['flags'], ['PA', 'SP', 'QL'])
+        self.assertIn('(1 tablet per day)', rows[0]['notes'])
+        self.assertIn('OC', rows[0]['notes'])
+        self.assertEqual(rows[1]['notes'], '')
+        with self.assertRaisesRegex(ValueError, 'Unexpected California Anthem tier'):
+            P.parse_anthem_words([(w[0], w[1], w[2], w[3], '7;' if w[4] == '4;' else w[4], *w[5:]) for w in words], rectangles, california=True)
+        self.assertEqual(P.parse_anthem_words(words, rectangles), [])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Limits'], rectangles, california=True), [])
+
+    def test_california_anthem_dispatch_and_unreadable_grid_fail_closed(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf'
+        with patch.object(P, 'extract_ruled_plan_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), url)
+            reader.assert_called_once_with(Path('fixture.pdf'), humana=False, california=True)
+        page = SimpleNamespace(get_text=lambda mode: [word(34, 40, 'Prescription'),
+            word(397, 40, 'Tier')], get_drawings=lambda: [])
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Unrecognized California Anthem grid'):
+                P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
+
 
 if __name__ == '__main__':
     unittest.main()
