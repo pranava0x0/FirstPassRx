@@ -379,3 +379,12 @@ numeric tier and PA/ST/SP/LD counts. Preserve OC/$0 tier annotations in notes. R
 1,756; exact California header and unknown-tier failures have regression tests. No source bytes,
 capture dates or coverage records changed. Common-six: Anthem 86 OK, one ambiguity, zero skips;
 Kaiser/Medi-Cal remain open (158 skipped checks). See docs/source-registry.md for exact counts.
+
+
+### Alabama older cited PDL — 2026-11-29
+
+July 1 edition: the existing repaired reader yields 1,457 rows on every table page (2–28,
+independently counted 27 headers). Reviewed beginning/end/continuation rows and three status
+columns; floor raised to 1,166 as a regression baseline. No source bytes, captures, records or
+reader code changed. Both common-six BCBS archives already exist under current registry paths;
+source-ID naming differences were mistaken for absent files. Both source gates pass.
