@@ -80,6 +80,49 @@ test('nonformulary status and opaque source notes cannot validate clean coverage
   }
 })
 
+test('nonformulary claims verify their designation, absence and PA assertions independently', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-nf-'))
+  try {
+    mkdirSync(join(root, 'scripts'))
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/class.html'
+    const claims = [
+      ['atorvastatin', 'Tier 3 non-formulary; prior authorization icon shown', 'FLAG_MISMATCH'],
+      ['rosuvastatin', 'Tier 3 non-formulary', 'OK'],
+      ['simvastatin', 'Not listed on PDL', 'FLAG_MISMATCH'],
+      ['pravastatin', 'Nonformulary', 'NOT_FOUND'],
+      ['lovastatin', 'Nonformulary', 'FLAG_MISMATCH'],
+      ['pitavastatin', 'Nonformulary', 'AMBIGUOUS'],
+      ['Examplebrand (rosuvastatin)', 'Nonformulary', 'AMBIGUOUS'],
+    ]
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'clopidogrel', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
+          tier: 'Tier 3 /Non-Formulary Drug', preferredRestriction: 'Non-formulary; an exception request may be submitted; no PA icon',
+          coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'],
+          paRequired: claims.map(([drug, reason]) => ({ drug, reason, outcome: 'nonformulary', sourceIds: ['pdl'] })) },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    const products = ['clopidogrel', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'lovastatin', 'pitavastatin']
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ layout: 'highmark-results-html',
+      rows: products.map(drug => ({ drug: `${drug} tablet 10 mg`, tier: '3', flags: [], raw: drug,
+        ...(drug === 'pitavastatin' ? {} : { formularyStatus: drug === 'lovastatin' ? 'formulary' : 'nonformulary' }) })) }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const allChecks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    assert.equal(allChecks[0].claim, 'nonformulary')
+    assert.equal(allChecks[0].status, 'OK', 'an exception route must not become a PA flag claim')
+    const checks = allChecks.slice(1)
+    assert.deepEqual(checks.map(c => c.status), claims.map(c => c[2]), JSON.stringify(checks))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('Ohio BvG preference does not contradict generic PA or establish missing generic coverage', () => {
   const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-bvg-'))
   try {

@@ -45,5 +45,5 @@ export function auditFormsCompatible(a, b) {
 
 // A generic alias cannot establish that a named product is present on the list.
 export function auditMatchConfidence({ match, strengthMiss, via, brandish, claim }) {
-  return match === 'exact' && !strengthMiss && !(via === 'alias' && (brandish || claim === 'absent')) ? 'high' : 'low'
+  return match === 'exact' && !strengthMiss && !(via === 'alias' && (brandish || claim === 'absent' || claim === 'nonformulary')) ? 'high' : 'low'
 }
