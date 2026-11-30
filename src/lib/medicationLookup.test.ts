@@ -100,3 +100,25 @@ describe('one product across spellings (Dovato showed only Texas, 2026-11-22)', 
     expect(productFindings(tnRec, 'Dovato (dolutegravir-lamivudine)').map((h) => h.matched)).toContain('Dovato® tabs')
   })
 })
+
+describe('a barrier on other strengths (UAT-002)', () => {
+  const ny = (rawData as Formulary).guides
+    .find((g) => g.id === 'ny-diabetes')!
+    .records.find((r) => r.payerId === 'ny-uhc-commercial' && r.classId === 'metformin-oral')!
+  const pick = preferredLabel(ny.preferredAgent)
+
+  it('leaves the 625/750 mg exclusion off the 500/850/1000 mg tablets the plan lists', () => {
+    const rows = productFindings(ny, pick)
+    expect(rows.map((r) => r.label)).toEqual(['First-pass option'])
+    expect(rows.some((r) => /625/.test(r.matched))).toBe(false)
+  })
+
+  it('still shows that exclusion when the 625 mg tablet is what was asked for', () => {
+    const rows = productFindings(ny, 'metformin hcl oral tablet 625mg/750mg')
+    expect(rows.map((r) => r.label)).toEqual(['PA required'])
+  })
+
+  it('keeps every listing when the question names no strength', () => {
+    expect(productFindings(ny, 'metformin hydrochloride oral tablet').length).toBe(2)
+  })
+})
