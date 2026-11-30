@@ -422,3 +422,42 @@ gastric/osmotic metformin, dapagliflozin brand/generic and a grouped doxycycline
 
 Full suite passed after the unnamed-form runtime correction: 5,796 app tests plus script
 fixtures and 58 Python tests. Explicit-form controls were also rerun in the focused CLI suite.
+
+## All-state read-only audit checkpoint (2026-11-30)
+
+Ran every current guide in all 18 existing states with `--no-extract`, after the confidence
+and source-cache corrections. No fetches, clinical edits or audit acceptances. These commands
+completed successfully; this is not a strict clean-data pass. Findings need exact-source
+review: unmatched products, source omissions and remaining matching defects can all contribute.
+Do not bulk reclassify or accept them.
+
+| State | OK | Missing | Mismatch | Age | Ambiguous | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AL | 949 | 53 | 20 | 1 | 339 | 24 |
+| CA | 666 | 70 | 5 | 0 | 150 | 470 |
+| DC | 1481 | 79 | 17 | 1 | 460 | 0 |
+| FL | 1351 | 84 | 104 | 0 | 427 | 1 |
+| GA | 1798 | 134 | 84 | 9 | 506 | 2 |
+| IL | 756 | 53 | 12 | 1 | 176 | 4185 |
+| KY | 1337 | 143 | 101 | 0 | 633 | 1 |
+| MA | 1887 | 82 | 3 | 2 | 552 | 35 |
+| MD | 1487 | 158 | 92 | 0 | 465 | 1828 |
+| MI | 704 | 26 | 80 | 0 | 254 | 1163 |
+| NC | 1056 | 30 | 81 | 0 | 326 | 759 |
+| NY | 798 | 70 | 145 | 0 | 172 | 1666 |
+| OH | 1481 | 134 | 97 | 0 | 500 | 1 |
+| PA | 483 | 46 | 5 | 0 | 210 | 1690 |
+| TN | 704 | 26 | 80 | 0 | 254 | 1458 |
+| TX | 1249 | 107 | 19 | 0 | 341 | 0 |
+| VA | 415 | 40 | 5 | 0 | 54 | 3168 |
+| WA | 704 | 26 | 80 | 0 | 254 | 1225 |
+| **Total** | **19306** | **1361** | **1030** | **14** | **6073** | **17676** |
+
+Accepted: 0. Reproduce a state's detailed findings with
+`node scripts/audit-cells.mjs --state=NY --no-extract --out=data-gathering/audit-ny`.
+Reports under data-gathering are ignored; this committed table is the durable checkpoint.
+The full source-document gate remains 444/510 pass with 66 gaps, independently of these
+claim-level findings. There are 198 explicitly protected row sources and 65 unreviewed ones.
+
+No subagents or Workflow runs were used in this session; bounded local reads, fixtures and
+physical source counts supplied the evidence. There is no agent-run retrospective to log.

@@ -123,6 +123,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     retains its actual PA worksheet despite the cited guideline's Non-Formulary title.
     Negative icon descriptions cannot swallow a later explicit PA clause. Genuine
     nonformulary entries still lack routine PA actions; mobile/desktop checked.
+  - **All-state source-audit baseline — captured 2026-11-30:** every current guide in 18
+    states scanned with no extraction/acceptances. 1,030 mismatches, 6,073 ambiguous, 1,361
+    missing and 17,676 skipped checks remain review inputs, not confirmed clinical errors.
+    NY/FL/KY/OH lead mismatch counts. Durable state totals: docs/data-audit.md; reproduce
+    exact findings with the state auditor before editing any record.
   - **Unnamed source form — DONE 2026-11-30:** entirely unnamed source forms cannot
     validate or contradict an explicitly formulated product. Bare levothyroxine vs solution
     remains ambiguous; explicit source-form controls verify. Latest MA audit: 1,887 OK,
