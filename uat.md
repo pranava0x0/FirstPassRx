@@ -212,3 +212,17 @@ or every range/concentration notation.
 
 Full suite after the comparison correction: 5,791 app tests passed, plus script/Python fixtures.
 Focused lookup/comparison tests: 17 passed. Typecheck passed. No canonical data changed.
+
+## 2026-11-30 preferred raloxifene PA action (PR review)
+
+IL osteoporosis / Aetna Better Health / SERM: the preferred generic is Non-Preferred
+(PA required). Its guideline title and a negative icon description incorrectly hid the
+worksheet. After scoped detection fixes, one Request PA control opens the raloxifene initial
+worksheet at 375×812 and 1280×800; DOM and screenshots inspected without overflow. Unknown
+criteria/routing remain unresolved at 0/6. The separate Evista nonformulary card has zero
+routine PA controls. Closed the worksheet; no synthetic/patient inputs or exports used.
+Pure tests cover the real title, genuine nonformulary plus that title, negative criteria icon
+and a later affirmative clause. App regression opens this exact preferred-item worksheet.
+Review finding 4735403889 addressed without changing source reasons or clinical records.
+
+Validation: 25 focused tests and full 5,796-test app suite plus script/Python fixtures passed.

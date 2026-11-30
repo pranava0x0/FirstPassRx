@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Preferred raloxifene PA action · Fixed (PR #43 review).** Aetna Better
+  Health IL explicitly requires PA, but a Non-Formulary Medications PA Guideline title
+  changed the inferred outcome. A negative icon description also swallowed the later PA
+  clause. Ignore the source title only during detection and bound negation at parentheses/
+  dashes; retain original reasons. Real nonformulary findings still have no routine PA.
+  Pure/app regressions and live mobile/desktop request opening pass.
+
 - **2026-11-30 · Low-confidence audit successes · Fixed (PR #43 review).** Agreement
   with a different strength or fuzzy product match bypassed uncertainty when the row verdict
   was OK, including nonformulary designations. Every low-confidence result is now ambiguous.

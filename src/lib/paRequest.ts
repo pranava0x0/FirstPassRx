@@ -21,7 +21,7 @@ import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/for
 // Drop negated clauses ("no PA under 25", "no PA or step therapy required for the plain tablet")
 // so a note that requires sign-off for one group and not another still counts as requiring it.
 function affirmativeRestriction(note: string): string {
-  return note.replace(/\b(no|not|without)\s+[^;.,]*?(PA|prior auth\w*|step therapy|authorization)[^;.,]*/gi, ' ')
+  return note.replace(/\b(no|not|without)\s+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
 }
 
 const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
@@ -47,7 +47,10 @@ export function preferredNeedsPa(record: FormularyRecord): boolean {
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
+  // A source title describes the policy, not the named drug's formulary status.
+  // Keep the original reason in the worksheet; remove only this title from detection.
   const note = affirmativeRestriction(record.preferredRestriction ?? '')
+    .replace(/\bNon[- ]Formulary Medications(?:\s+PA)?\s+(?:Guideline|Policy)\b/gi, ' ')
   if (/\b(exception|non-?formulary|TAR)\b/i.test(note)) return 'nonformulary'
   if (/\bstep\b/i.test(note) && !/\b(PA|prior auth\w*|authorization)\b/i.test(note)) return 'step'
   return 'pa'

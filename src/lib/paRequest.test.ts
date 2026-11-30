@@ -294,6 +294,7 @@ describe('preferredNeedsPa', () => {
     ['Clinical criteria apply to all drugs in this class (PDL red note, page 19).', true],
     ['Covered with clinical criteria (DUR table, page 75): BMI of 40 kg/m2 or greater', true],
     ['QL (quantity limit)', false],
+    ['No Clinical Criteria icon', false],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
@@ -324,5 +325,13 @@ describe('preferredOutcome', () => {
     ['Non-formulary: exception required', 'nonformulary'],
     ['Not on the CDL: TAR required', 'nonformulary'],
     ['Step therapy and PA required', 'pa'],
+    ["Coded Non-Preferred on this PDL — prior authorization is required per the plan's Non-Formulary Medications PA Guideline; no agent in this class is granted clean Preferred status.", 'pa'],
+    ['Non-formulary: PA required under the Non-Formulary Medications PA Guideline', 'nonformulary'],
   ])('%s -> %s', (note, want) => expect(preferredOutcome(r(note))).toBe(want))
+})
+
+it('does not let a negative icon description swallow a later explicit PA requirement', () => {
+  const note = "Coded Non-Preferred on this PDL (only an 'Included NDCs' restriction icon, no Clinical Criteria icon) — prior authorization is required per the plan's Non-Formulary Medications PA Guideline; no agent in this class is granted clean Preferred status."
+  expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true)
+  expect(preferredNeedsPa({ ...record, preferredRestriction: 'No criteria icon — prior authorization required.' })).toBe(true)
 })
