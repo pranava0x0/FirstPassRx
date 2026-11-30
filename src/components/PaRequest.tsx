@@ -6,6 +6,7 @@ import {
   buildPaRequest,
   emptyPaRequest,
   paChecklist,
+  partitionPaCriteria,
   responseClock,
   submissionLine,
   type CriterionStatus,
@@ -47,6 +48,7 @@ export function PaRequest({
   const { id: guideId, stateCode, resolveSources } = useGuide()
   const submissionSources = resolveSources(payer.paSubmission?.sourceIds ?? [])
   const criteriaSources = resolveSources(item.criteriaSourceIds ?? [])
+  const renewalNotes = partitionPaCriteria(item.criteria).renewal
   const [input, setInput, clear] = usePaDraft(JSON.stringify([guideId, record.classId, payer.id, item.drug, item.reason]), () => emptyPaRequest(record, item))
   const [pdfError, setPdfError] = useState(false)
   const { copied, copy } = useCopyToClipboard()
@@ -83,9 +85,10 @@ export function PaRequest({
     <div className="pa-builder">
       <header className="pa-builder__head">
         <p className="pa-builder__title">
-          PA request: {item.drug} <span className="pa-builder__for">for {payer.shortName}</span>
+          Initial PA request: {item.drug} <span className="pa-builder__for">for {payer.shortName}</span>
         </p>
       </header>
+      <p className="pa-builder__send-note">Initial request worksheet. For renewals, confirm the current renewal policy and required plan form.</p>
       {payer.paSubmission && routingKnown ? (
         <div className="pa-builder__send">
           <p className="pa-builder__send-label">Send to</p>
@@ -166,7 +169,14 @@ export function PaRequest({
             </div>
           ))}
         </fieldset>
-      ) : <p className="pa-builder__send-note">Approval criteria are not transcribed here. Check the current policy for this drug, indication and initial or renewal request.</p>}
+      ) : <p className="pa-builder__send-note">Approval criteria are not transcribed here. Check the current policy for this drug, indication and initial request.</p>}
+      {renewalNotes.length ? (
+        <div className="pa-builder__send-note">
+          <p>Renewal policy notes — reference only</p>
+          <ul>{renewalNotes.map(text => <li key={text}>{text}</li>)}</ul>
+          <SourceLine sources={criteriaSources} />
+        </div>
+      ) : null}
 
       <p className="pa-section">Diagnosis and prescription</p>
       <div className="pa-builder__grid">

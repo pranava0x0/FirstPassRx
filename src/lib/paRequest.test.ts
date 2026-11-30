@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
+import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import { preferredNeedsPa, preferredOutcome, buildPaRequest, emptyPaRequest, paChecklist, preferredAlternatives, responseClock, submissionLine } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
@@ -145,6 +145,44 @@ const criteriaItem: PaItem = {
 }
 
 describe('plan criteria crosswalk', () => {
+  it('retains every current labeled renewal clause as a reference rather than an initial answer', () => {
+    let checked = 0
+    for (const guide of (data as unknown as Formulary).guides) for (const row of guide.records) {
+      const items = [...row.paRequired, { ...item, criteria: row.preferredCriteria }]
+      for (const sourceItem of items) {
+        const renewal = sourceItem.criteria?.filter(text => /^(?:Renewal|Reauthorization)\b/i.test(text)) ?? []
+        if (!renewal.length) continue
+        checked++
+        const input = emptyPaRequest(row, sourceItem)
+        for (const text of renewal) {
+          expect(input.criteria.map(c => c.text)).not.toContain(text)
+          const letter = buildPaRequest(row, sourceItem, payer('commercial-employer'), drugClass, input)
+          expect(letter.slice(letter.indexOf('RENEWAL POLICY NOTES'))).toContain(text)
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  it('keeps explicitly labeled renewal clauses out of initial ALL and ANY readiness', () => {
+    const phased = { ...criteriaItem, criteria: ['Initial diagnosis documented', 'Renewal: positive response', 'Reauthorization requires monitoring'] }
+    const input = emptyPaRequest(record, phased)
+    expect(input.criteria.map(c => c.text)).toEqual(['Initial diagnosis documented'])
+    const evidenced = { ...input, criteria: input.criteria.map(c => ({ ...c, status: 'met' as const, evidence: 'TEST ONLY dated evidence' })) }
+    for (const mode of ['all', 'any'] as const) {
+      expect(paChecklist(input, mode).find(c => c.id === 'criteria')?.done).toBe(false)
+      expect(paChecklist(evidenced, mode).find(c => c.id === 'criteria')?.done).toBe(true)
+    }
+    const letter = buildPaRequest(record, phased, payer('commercial-employer'), drugClass, evidenced)
+    expect(letter).toContain('Request type: Initial authorization')
+    expect(letter).toContain('RENEWAL POLICY NOTES (reference only):\nRenewal: positive response\nReauthorization requires monitoring')
+    expect(letter).not.toMatch(/Renewal: positive response: MET/)
+    const renewalOnly = emptyPaRequest(record, { ...phased, criteria: ['Renewal only: documented response'] })
+    expect(renewalOnly.criteria).toEqual([])
+    expect(paChecklist(renewalOnly).find(c => c.id === 'criteria')?.done).toBe(false)
+    expect(emptyPaRequest(record, { ...phased, criteria: ['History of renewal denial documented'] }).criteria).toHaveLength(1)
+  })
+
   it('keeps unknown policy criteria unresolved even after generic fields are filled', () => {
     const unknown = paChecklist(emptyPaRequest(record, item)).find((c) => c.id === 'criteria')
     expect(unknown?.done).toBe(false)
