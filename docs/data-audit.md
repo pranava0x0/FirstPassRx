@@ -161,18 +161,24 @@ summary you hand back.
 
 ## Reviewed false positives (`scripts/data/audit-accepted.json`)
 
-After agents review every flagged check and the real errors are fixed with
+After every flagged check is reviewed and the real errors are fixed with
 `scripts/apply-cell-fixes.mjs`, record what is left as reviewed:
 
 ```bash
 node scripts/audit-cells.mjs --state=MA --no-extract --accept-remaining
 ```
 
-Each accepted entry is keyed on guide, payer, class, check kind, drug, status
-and the matched source row's raw text, so a re-run reports it as `ACCEPTED`
-instead of re-flagging it, and any change to the source row (a reissued list)
-flags it again automatically. Only run `--accept-remaining` after a review has
-cleared every remaining flag.
+Each current accepted entry binds guide, payer, class, check kind, drug and status to two
+SHA-256 fingerprints. `claimFingerprint` includes the expectation, complete claim text and
+tier. `sourceFingerprint` includes source URL/edition/layout and every matched decoded row
+plus derived audit facts, including rows beyond the six-row report preview. Changing the
+claim, decoded flags or archive edition invalidates reuse even if raw text and verdict stay
+the same. Unchanged synthetic reviews reuse successfully across separate CLI runs.
+
+The 274 older raw-only entries remain review history; they cannot establish what claim and
+parsed facts were originally reviewed and are no longer reused. Re-review currently recurring
+findings; do not backfill fingerprints from current data or bulk-accept them to restore old
+counts. Only run `--accept-remaining` after review has cleared every remaining flag.
 
 MA, 2026-10-22: 2,020 checks → 36 real errors fixed (22 MassHealth, 14
 commercial), 125 reviewed false positives accepted, 0 open, 35 skipped

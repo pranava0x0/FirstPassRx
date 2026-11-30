@@ -8,6 +8,7 @@
 // Statuses: OK, NOT_FOUND, FLAG_MISMATCH, AGE_QUALIFIED, AMBIGUOUS, plus SKIPPED (no extractable source
 // or non-specific drug text) so skipped coverage is visible rather than silently "clean".
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -209,7 +210,7 @@ function loadSource(url, index) {
             if (!tokIndex.has(t)) tokIndex.set(t, new Set())
             tokIndex.get(t).add(r.i)
           }
-      src = { url, layout: d.layout, rows, tokIndex }
+      src = { url, sha256: d.sha256 ?? e.sha256, layout: d.layout, rows, tokIndex }
     }
   }
   sourceCache.set(url, src)
@@ -307,12 +308,18 @@ function evalRow(claim, r, ctx = {}) {
 
 const RANK = { FLAG_MISMATCH: 5, AMBIGUOUS: 4, AGE_QUALIFIED: 3, NOT_FOUND: 2, OK: 1, ACCEPTED: 1, SKIPPED: 0 }
 
-// Reviewed false positives (scripts/data/audit-accepted.json). Keyed on the check AND every matched
-// source row's raw text, so a change to any matched row re-flags the check automatically.
+// Reviews bind the exact claim and all matched parsed facts/editions. Old raw-only reviews
+// remain in the ledger as history; their original claim/facts cannot be reconstructed safely.
 const ACCEPTED_FILE = resolve(ROOT, 'scripts/data/audit-accepted.json')
 const acceptedList = existsSync(ACCEPTED_FILE) ? JSON.parse(readFileSync(ACCEPTED_FILE, 'utf8')) : []
-const acceptKey = (c) => [c.guide, c.payer, c.class, c.kind, c.drug, c.status, c.raw ?? ''].join('|')
-const accepted = new Set(acceptedList.map(acceptKey))
+const fingerprint = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+const acceptKey = c => /^[a-f0-9]{64}$/.test(c.claimFingerprint ?? '') && /^[a-f0-9]{64}$/.test(c.sourceFingerprint ?? '')
+  ? JSON.stringify([c.guide, c.payer, c.class, c.kind, c.drug, c.status, c.claimFingerprint, c.sourceFingerprint])
+  : null
+const reviewKeys = acceptedList.map(acceptKey).filter(key => key !== null)
+const accepted = new Set(reviewKeys)
+if (reviewKeys.length < acceptedList.length)
+  console.warn(`${acceptedList.length - reviewKeys.length} historical audit reviews lack claim/source fingerprints; pending re-review`)
 const worst = (statuses) => statuses.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), 'SKIPPED')
 
 function slimRow(r, src) {
@@ -330,9 +337,12 @@ function slimRow(r, src) {
 
 /** Run one claim against every extractable source for the item. */
 function runCheck({ kind, drug, claim, urls, index }) {
-  const check = { kind, drug, claim: claim.expect, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
+  const check = { kind, drug, claim: claim.expect, claimFingerprint: fingerprint([claim.expect, claim.text ?? '', claim.tier ?? null]),
+    sourceFingerprint: null, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
   if (NONSPECIFIC_RE.test(drug)) return { ...check, reason: 'non-specific drug text (class/other)' }
   const sources = urls.map((u) => loadSource(u, index)).filter(Boolean)
+  const editions = sources.map(src => [src.url, src.sha256, src.layout])
+  check.sourceFingerprint = fingerprint(editions)
   if (!sources.length) return { ...check, reason: 'no extractable source rows (unsupported layout or fetch failed)' }
   const { primary: splitPrimary, combined, fallback, nums } = parseTargets(drug)
   let primary = splitPrimary
@@ -372,6 +382,8 @@ function runCheck({ kind, drug, claim, urls, index }) {
   const found = results.filter((x) => x.rows.length)
   if (!found.length && fallback.length) results = results.concat(evalTargets(fallback, 'alias'))
   const foundAll = results.filter((x) => x.rows.length)
+  check.sourceFingerprint = fingerprint([editions, foundAll.flatMap(res =>
+    res.rows.map(({ r, src }) => [src.url, r.i, r.row, r.facts]))])
   check.targets = results.map((x) => ({ name: x.target.label, via: x.via, match: x.tier ?? 'none', rows: x.rows.length }))
 
   if (claim.expect === 'absent' && brandish && foundAll.every((x) => x.via === 'alias')) {
@@ -490,7 +502,7 @@ for (const g of guides) {
     }
     for (const c of checks) {
       if (c.status === 'OK' || c.status === 'SKIPPED') continue
-      const key = acceptKey({ guide: g.id, payer: rec.payerId, class: rec.classId, kind: c.kind, drug: c.drug, status: c.status, raw: (c.fingerprint ?? []).join(' || ') })
+      const key = acceptKey({ guide: g.id, payer: rec.payerId, class: rec.classId, ...c })
       if (accepted.has(key)) Object.assign(c, { status: 'ACCEPTED', reason: `reviewed false positive (${c.status}): ${c.reason}` })
     }
     cells.push({
@@ -570,7 +582,9 @@ if (args['accept-remaining']) {
   for (const c of cells)
     for (const ch of c.checks)
       if (!['OK', 'SKIPPED', 'ACCEPTED'].includes(ch.status))
-        add.push({ guide: c.guide, payer: c.payer, class: c.class, kind: ch.kind, drug: ch.drug, status: ch.status, raw: (ch.fingerprint ?? []).join(' || '), reason: ch.reason, reviewed: today })
+        add.push({ guide: c.guide, payer: c.payer, class: c.class, kind: ch.kind, drug: ch.drug, status: ch.status,
+          claimFingerprint: ch.claimFingerprint, sourceFingerprint: ch.sourceFingerprint,
+          raw: (ch.fingerprint ?? []).join(' || '), reason: ch.reason, reviewed: today })
   writeFileSync(ACCEPTED_FILE, JSON.stringify([...acceptedList, ...add], null, 1) + '\n')
   console.log(`accepted ${add.length} reviewed checks -> ${ACCEPTED_FILE}`)
 }
