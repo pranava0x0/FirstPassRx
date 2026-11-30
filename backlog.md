@@ -119,6 +119,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
     Ensure a confirmed gate has the correct badge and request action.
+  - **Preferred-item PA action — DONE 2026-11-30 (PR review):** IL Aetna raloxifene
+    retains its actual PA worksheet despite the cited guideline's Non-Formulary title.
+    Negative icon descriptions cannot swallow a later explicit PA clause. Genuine
+    nonformulary entries still lack routine PA actions; mobile/desktop checked.
   - **Low-confidence audit success — DONE 2026-11-30 (PR review):** an agreeing source row
     cannot validate another strength or a fuzzy product match. Strict regression covers
     different/exact nonformulary strengths. MA now has 459 ambiguous checks (243 formerly

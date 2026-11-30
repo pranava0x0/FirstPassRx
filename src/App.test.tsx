@@ -390,6 +390,16 @@ describe('FirstPassRx app', () => {
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
   })
 
+  it('retains the preferred raloxifene PA worksheet when a cited guideline title says Non-Formulary', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState({}, '', '/?guide=il-osteoporosis&plan=aetna-better-health-il&class=serm')
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: /^raloxifene$/ })
+    const hero = heading.closest('.doc') as HTMLElement
+    await user.click(within(hero).getByRole('button', { name: /request pa/i }))
+    expect(within(hero).getByText(/^Initial PA request: raloxifene/)).toBeVisible()
+  })
+
   it('shows the source-confirmed Tier 4 Provera as an alternative without a PA request', async () => {
     window.history.replaceState({}, '', '/?guide=ny-menopause&plan=ny-uhc-commercial&class=progestogen')
     render(<App />)
