@@ -57,6 +57,17 @@ test('generic aliases cannot contradict absence of the named product', () => {
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
 })
 
+test('a shared route does not erase a known dosage-form difference', () => {
+  const forms = (...items) => new Set(items)
+  assert.equal(auditFormsCompatible(forms('vaginal', 'insert'), forms('vaginal', 'topical')), false)
+  assert.equal(auditFormsCompatible(forms('oral', 'tablet'), forms('oral', 'capsule')), false)
+  assert.equal(auditFormsCompatible(forms('oral', 'liquid'), forms('inhal', 'liquid')), false)
+  assert.equal(auditFormsCompatible(forms('vaginal', 'tablet'), forms('oral', 'tablet')), false)
+  assert.equal(auditFormsCompatible(forms('vaginal'), forms('vaginal', 'insert')), true)
+  assert.equal(auditFormsCompatible(forms('oral'), forms('oral', 'tablet')), true)
+  assert.equal(auditFormsCompatible(forms('oral'), forms('inject')), false)
+})
+
 
 test('PDP generic reference brands do not establish brand coverage', () => {
   const generic = auditRowNames({ drug: 'Nitrofurantoin Monohydrate (Generic Macrobid)', layout: 'uhc-md-pdp-mupdf', generic: true })

@@ -327,3 +327,23 @@ the separate source-registry gate; the auditor does not re-download or re-hash a
 MHDL Table 3 had 35 old rows but no archive/pin. A live targeted read still has 35 rows, but
 fresh extraction alone cannot validate that source edition. Keep it unpinned until the
 archive is captured, scanned and reviewed; do not substitute cached rows for provenance.
+
+## Route/form separation and unnamed generic evidence (2026-11-30)
+
+Spec: when both product labels name a dosage form, a shared route cannot override disjoint
+forms. Vaginal insert and cream must not match; neither may oral tablet/capsule or oral vs
+inhaled liquid. A route-only oral name still allows oral solids/liquids/powders. An entirely
+unknown form remains a candidate, rather than an asserted incompatible form. With no claim
+form and some named solids, remove explicitly non-solid rows but retain unnamed-form rows.
+Conflicting facts must remain ambiguous. If no named strength matches, mEq differences have
+the same low confidence as mg/mcg differences.
+
+Pure and isolated CLI regressions first reproduced the errors and now pass (15 tests).
+MA audit after correction: 2,222 OK / 82 NOT_FOUND / four FLAG_MISMATCH / two AGE_QUALIFIED /
+216 AMBIGUOUS / 35 SKIPPED / zero ACCEPTED. Cream no longer contradicts the Imvexxy insert
+absence claim; generic statin evidence is no longer discarded in favor of a named capsule.
+A newly exposed potassium 20/40 mEq false mismatch led to the explicit mEq regression.
+No data changes or blanket reviews. Remaining four mismatches include gastric/osmotic
+metformin, brand/generic dapagliflozin, Tirosint-SOL versus an unnamed-form generic, and a
+grouped doxycycline label. These are review inputs, not four confirmed clinical errors.
+Full suite: 5,786 app tests plus script/Python fixtures pass.

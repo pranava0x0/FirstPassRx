@@ -73,7 +73,8 @@ for (const [cls, words] of Object.entries({
   oral: 'oral',
   powder: 'powder packet packets',
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
-  vaginal: 'vaginal insert',
+  vaginal: 'vaginal',
+  insert: 'insert inserts',
   inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
   eye: 'ophthalmic ophth',
   nasal: 'nasal',
@@ -272,7 +273,7 @@ function narrowByStrength(rows, nums) {
   const best = Math.max(...scored.map((x) => x[1]))
   if (best) return scored.filter((x) => x[1] === best).map((x) => x[0])
   // named strengths appear in no row: the rows are other strengths, so a verdict on them is only a hint
-  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|%|unit|gm)/i.test(r.row.drug))
+  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(r.row.drug))
   const out = [...rows]
   out.strengthMiss = strengthMiss
   return out
@@ -282,7 +283,9 @@ function narrowByStrength(rows, nums) {
 function preferSolids(rows, targetForms) {
   if (targetForms.size || rows.length < 2) return rows
   const solid = rows.filter((r) => r.keys.some((k) => k.forms.has('tablet') || k.forms.has('capsule')))
-  return solid.length ? solid : rows
+  // A bare generic row is not evidence of a non-solid formulation. Preserve it when
+  // removing explicitly named solutions/injections, so conflicting facts stay visible.
+  return solid.length ? rows.filter(r => solid.includes(r) || r.keys.every(k => !k.forms.size)) : rows
 }
 
 // ---------------------------------------------------------------- claim evaluation

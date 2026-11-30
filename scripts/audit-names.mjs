@@ -38,9 +38,19 @@ export function inheritAuditForms(alias, original) {
 
 export function auditFormsCompatible(a, b) {
   if (!a.size || !b.size) return true
-  const expandOral = (f) => f.size === 1 && f.has('oral') ? new Set([...f, 'tablet', 'capsule', 'liquid', 'powder']) : f
-  const [x, y] = [expandOral(a), expandOral(b)]
-  return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
+  if (a.has('vaginal') !== b.has('vaginal')) return false
+  const routes = new Set(['oral', 'vaginal', 'eye', 'nasal', 'inhal'])
+  const routeA = [...a].filter(f => routes.has(f))
+  const routeB = [...b].filter(f => routes.has(f))
+  if (routeA.length && routeB.length && !routeA.some(f => routeB.includes(f))) return false
+  const formA = [...a].filter(f => !routes.has(f))
+  const formB = [...b].filter(f => !routes.has(f))
+  if (formA.length && formB.length) return formA.some(f => formB.includes(f))
+  const oralForms = new Set(['tablet', 'capsule', 'liquid', 'powder'])
+  if (!formA.length && a.has('oral')) return !formB.length || formB.some(f => oralForms.has(f))
+  if (!formB.length && b.has('oral')) return !formA.length || formA.some(f => oralForms.has(f))
+  // A route-only label leaves the dosage form unspecified.
+  return routeA.length > 0 && routeB.length > 0
 }
 
 // A generic alias cannot establish that a named product is present on the list.

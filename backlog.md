@@ -116,6 +116,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
     Ensure a confirmed gate has the correct badge and request action.
+  - **Audit formulation matching — observed cases DONE 2026-11-30:** shared routes no
+    longer erase known forms; unnamed-form generic rows survive solid preference; mEq
+    strength misses remain uncertain. MA audit has four mismatches, 216 ambiguous and no
+    accepted findings. Unknown source forms, grouped names and release mechanisms remain.
   - **Nonformulary audit semantics — DONE 2026-11-30:** designation, literal absence and
     PA/ST assertions now stay distinct. Highmark six-guide checks: 216 OK, 38 ambiguous, no
     mismatch/skip/acceptance. Tadalafil record was correct; exception routing caused a false PA

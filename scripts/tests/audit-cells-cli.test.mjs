@@ -271,3 +271,44 @@ test('Ohio BvG preference does not contradict generic PA or establish missing ge
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('route and solid preferences cannot substitute another formulation or hide unknown forms', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-forms-'))
+  try {
+    for (const dir of ['scripts/data', 'src/data', 'data-gathering/rows']) mkdirSync(join(root, dir), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'ma-example', stateCode: 'MA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'vaginal', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
+          coverageSourceIds: ['pdl'], alternatives: [
+            { drug: 'rosuvastatin', note: 'No PA', sourceIds: ['pdl'] },
+            { drug: 'potassium chloride (oral powder packet 20 mEq)', note: 'No PA', sourceIds: ['pdl'] },
+          ],
+          paRequired: [{ drug: 'estradiol vaginal insert', reason: 'Not listed', outcome: 'nonformulary', sourceIds: ['pdl'] }] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    const products = [
+      ['clopidogrel', []], ['estradiol vaginal cream', []],
+      ['rosuvastatin', []], ['rosuvastatin capsule', ['PA']], ['rosuvastatin solution', ['PA']],
+      ['potassium chloride 40 mEq powder packet', ['PA']],
+    ]
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature,
+      layout: 'fixture', rows: products.map(([drug, flags]) => ({ drug, flags, tier: '1', raw: drug })) }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=MA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    const insert = checks.find(c => c.drug === 'estradiol vaginal insert')
+    assert.equal(insert.status, 'OK', JSON.stringify(insert))
+    assert.equal(insert.matched.length, 0, 'cream cannot contradict the absence of an insert')
+    const statin = checks.find(c => c.drug === 'rosuvastatin')
+    assert.equal(statin.status, 'AMBIGUOUS', JSON.stringify(statin))
+    assert.deepEqual(statin.matched.map(r => r.raw).sort(), ['rosuvastatin', 'rosuvastatin capsule'])
+    assert.equal(checks.find(c => c.drug.startsWith('potassium')).status, 'AMBIGUOUS', 'a different mEq strength is not exact evidence')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
