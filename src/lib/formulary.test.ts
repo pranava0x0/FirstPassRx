@@ -1,18 +1,176 @@
 import { describe, it, expect } from 'vitest'
 import rawData from '../data/formulary.json'
+import generatedIndex from '../data/generated/index.json'
 import type { Formulary } from '../types/formulary'
 import { buildGuideView, meta } from './formulary'
 
 const guides = (rawData as Formulary).guides.map(buildGuideView)
-const getGuideView = (id: string) => guides.find((guide) => guide.id === id) ?? guides[0]!
+const getGuideView = (id: string) => {
+  const guide = guides.find((g) => g.id === id)
+  if (!guide) throw new Error(`Required fixture guide is missing: ${id}`)
+  return guide
+}
+
+describe('covered alternatives preserve route and indication', () => {
+  it('does not duplicate the same exact product as both an alternative and a plan barrier', () => {
+    for (const g of guides) for (const r of g.records) {
+      const barriers = new Set(r.paRequired.map(item => item.drug))
+      for (const alternative of r.alternatives ?? []) {
+        expect(barriers.has(alternative.drug), `${g.id}/${r.payerId}/${r.classId}: ${alternative.drug}`).toBe(false)
+      }
+    }
+  })
+  it('lists products rather than absence placeholders as alternatives', () => {
+    for (const g of guides) for (const r of g.records) for (const a of r.alternatives ?? []) {
+      expect(a.drug, `${g.id}/${r.payerId}/${r.classId}`).not.toMatch(/^\s*\(?(?:none\b|n\/?a\b|not (?:listed|covered)\b|no (?:covered|preferred|alternatives?)\b|unknown\b|tbd\b)/i)
+    }
+  })
+  it('keeps potassium replacement and clopidogrel maintenance products in their defined scope', () => {
+    for (const g of guides) for (const r of g.records) {
+      const names = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      if (r.classId === 'potassium-chloride') for (const name of names) {
+        expect(name, `${g.id}/${r.payerId}`).toMatch(/potassium chloride|klor.con|k.tab/i)
+        expect(name, `${g.id}/${r.payerId}`).not.toMatch(/intravenous|\bIV\b|inject|citrate|bicarbonate/i)
+      }
+      if (r.classId === 'clopidogrel') {
+        expect(r.preferredAgent.strength, `${g.id}/${r.payerId}`).toMatch(/^75\s*mg\b/)
+        for (const name of names) expect(name, `${g.id}/${r.payerId}`).not.toMatch(/300\s*mg|prasugrel|ticagrelor|aspirin/i)
+      }
+    }
+  })
+  it('keeps contradictory solution coverage out of actionable choices', () => {
+    const r = getGuideView('dc-antibiotics').getRecord('dc-medicaid', 'abx-cdiff')
+    if (!r) throw new Error('Required fixture missing: dc-antibiotics/dc-medicaid/abx-cdiff')
+    expect(r.alternatives?.some(a => /vancomycin.*solution/i.test(a.drug))).toBe(false)
+    expect(r.paRequired.some(a => /^vancomycin oral solution$/i.test(a.drug))).toBe(false)
+    expect(r.paRequired.some(a => /^Firvanq/.test(a.drug))).toBe(true)
+    expect(r.verificationNote).toMatch(/Oral-solution coverage is unconfirmed/)
+  })
+
+  it('retains strength-specific minocycline findings with the criteria conflict visible', () => {
+    const r = getGuideView('ma-antibiotics').getRecord('masshealth', 'abx-tetracycline')
+    if (!r) throw new Error('Required fixture missing: ma-antibiotics/masshealth/abx-tetracycline')
+    expect(r.alternatives?.find(a => /minocycline extended-release/i.test(a.drug))?.drug).toMatch(/105 mg and 135 mg/)
+    expect(r.paRequired.find(a => /^Minocycline extended-release/.test(a.drug))?.reason).toMatch(/inconsistently/)
+  })
+
+  it('does not label the BCBSMA nitrofurantoin suspension as macrocrystals', () => {
+    const r = getGuideView('ma-antibiotics').getRecord('bcbsma', 'abx-uti')
+    if (!r) throw new Error('Required fixture missing: ma-antibiotics/bcbsma/abx-uti')
+    const suspension = r.alternatives?.find(a => /nitrofurantoin.*suspension/i.test(a.drug))
+    expect(suspension?.drug).toMatch(/25 mg\/5 mL/)
+    expect(suspension?.drug).not.toMatch(/macrocrystal/i)
+    expect(r.alternatives?.some(a => /macrocrystals.*capsule/i.test(a.drug))).toBe(true)
+  })
+
+  it('excludes periodontal-dose doxycycline and unsupported oral bumetanide solution', () => {
+    for (const g of guides) for (const r of g.records) {
+      for (const a of r.alternatives ?? []) {
+        if (r.classId === 'abx-tetracycline') expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/doxycycline.*(?:\b20\s*mg\b|\b20\s*[,/])/i)
+        expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/bumetanide(?:(?!furosemide|torsemide).)*oral solution/i)
+      }
+    }
+  })
+
+  it('does not offer topical erythromycin or Medpura cream in oral classes', () => {
+    for (const g of guides) for (const r of g.records) {
+      const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      for (const name of covered) {
+        if (r.classId === 'abx-macrolide') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/erythromycin.*\b2\s*%/i)
+        if (r.classId === 'oral-corticosteroid') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/medpura\s+hydrocortisone/i)
+      }
+    }
+  })
+
+  it('keeps ED-only and PAH tadalafil products out of BPH alternatives', () => {
+    for (const g of guides) for (const r of g.records.filter((r) => r.classId === 'bph-pde5')) {
+      for (const a of r.alternatives ?? []) {
+        expect(a.drug, `${g.id}/${r.payerId}`).not.toMatch(/\badcirca\b|\bPAH\b|tadalafil.*\b(?:10|20)\s*(?:mg|[,/])/i)
+      }
+    }
+  })
+
+  it('keeps H. pylori antibiotic kits out of acid-suppression alternatives', () => {
+    const kit = /amoxicillin|clarithromycin|metronidazole|rifabutin|bismuth|helidac|pylera|talicia/i
+    for (const g of guides) for (const r of g.records.filter((r) => ['ppi', 'h2ra', 'pcab'].includes(r.classId))) {
+      for (const a of r.alternatives ?? []) expect(a.drug, `${g.id}/${r.payerId}/${r.classId}`).not.toMatch(kit)
+    }
+  })
+
+  it('does not offer prazosin for BPH or an oral bumetanide solution', () => {
+    for (const g of guides) for (const r of g.records) {
+      const covered = [r.preferredAgent.inn, ...(r.alternatives ?? []).map((a) => a.drug)]
+      for (const name of covered) {
+        if (r.classId === 'bph-alpha') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/\bprazosin\b/i)
+        if (r.classId === 'loop-diuretic') expect(name, `${g.id}/${r.payerId}`).not.toMatch(/bumetanide[^;]*solution/i)
+      }
+    }
+  })
+
+  it('does not offer PA-flagged deflazacort as a covered BCBSMA steroid alternative', () => {
+    // North Carolina Medicaid legitimately prefers brand Emflaza and puts the generics on PA, so
+    // this is the one cell where the same generic rows sat on both sides.
+    const r = getGuideView('ma-oral-steroids').getRecord('bcbsma', 'oral-corticosteroid')
+    expect(r).toBeDefined()
+    for (const a of r?.alternatives ?? []) expect(a.drug).not.toMatch(/deflazacort/i)
+  })
+})
+
+describe('a pick the plan document does not list is not shown as covered', () => {
+  // ResultCard falls back to "covered" when tier and preferredRestriction are both empty, and
+  // the across-states view counts a pick with no restriction as preferred with no PA.
+  it('gives the unlisted BCBS Alabama vonoprazan pick a tier and a restriction', () => {
+    const r = getGuideView('al-acid-reflux').getRecord('bcbs-al-commercial', 'pcab')
+    expect(r?.tier).toBeTruthy()
+    expect(r?.preferredRestriction).toMatch(/coverage not confirmed/i)
+  })
+
+  it('says coverage is not confirmed where Tufts, Harvard Pilgrim and DC Medicaid do not list the pick', () => {
+    const cells: [string, string, string][] = [
+      ['ma-acid-reflux', 'tufts', 'ppi'], ['ma-acid-reflux', 'tufts', 'h2ra'],
+      ['ma-acid-reflux', 'harvardpilgrim', 'ppi'], ['ma-acid-reflux', 'harvardpilgrim', 'h2ra'],
+      ['dc-bph', 'dc-medicaid', 'bph-pde5'],
+    ]
+    for (const [guideId, payerId, classId] of cells) {
+      expect(getGuideView(guideId).getRecord(payerId, classId)?.preferredRestriction, `${guideId}/${payerId}/${classId}`).toMatch(/coverage not confirmed/i)
+    }
+  })
+
+  it('reads one Kaiser Mid-Atlantic formulary the same way in DC and Maryland', () => {
+    for (const classId of getGuideView('dc-acid-reflux').activeClasses.map((c) => c.id)) {
+      const dc = getGuideView('dc-acid-reflux').getRecord('kpmidatlantic', classId)
+      const md = getGuideView('md-acid-reflux').getRecord('kpmidatlantic', classId)
+      if (dc && md) expect(Boolean(dc.noCoveredAgent), classId).toBe(Boolean(md.noCoveredAgent))
+    }
+  })
+})
+
+describe('potassium and clopidogrel cells follow their plan documents', () => {
+  it('lists brand Plavix as a PA item where a Medicaid PDL puts it in the non-preferred column', () => {
+    for (const [guideId, payerId] of [['ky-antiplatelets', 'ky-medicaid'], ['tx-antiplatelets', 'tx-medicaid']] as const) {
+      const r = getGuideView(guideId).getRecord(payerId, 'clopidogrel')
+      const plavix = r?.paRequired.find((p) => /plavix/i.test(p.drug))
+      expect(plavix?.outcome, `${guideId}/${payerId}`).toBe('pa')
+      expect(r?.verificationNote, `${guideId}/${payerId}`).not.toMatch(/No PA criterion is inferred/)
+    }
+  })
+
+  it('names the Florida Blue tier the way the guide legend does', () => {
+    for (const [guideId, classId] of [['fl-potassium', 'potassium-chloride'], ['fl-antiplatelets', 'clopidogrel']] as const) {
+      expect(getGuideView(guideId).getRecord('florida-blue', classId)?.tier, guideId).toBe('Tier 3 (Low-Cost Generic)')
+    }
+  })
+
+  it('does not deny the Klor-Con rows the Mass General Brigham formulary prints', () => {
+    const note = getGuideView('ma-potassium').getRecord('mgb', 'potassium-chloride')?.verificationNote
+    expect(note).toMatch(/Klor-Con brand tablets .* Tier 2 rows on PDF p\.50/)
+    expect(note).not.toMatch(/does not establish brand coverage/)
+  })
+})
 
 // Records that list one product as both covered and a barrier, found 2026-11-22 (most are
 // per-strength or per-indication splits that need the source re-read). Fix and delete; never add.
 const KNOWN_COVERED_AND_BARRIER = new Set([
-  'va-nsaids|anthem-commercial|nsaid-oral|celecoxib oral capsule',
-  'va-nsaids|anthem-commercial|nsaid-oral|diclofenac potassium oral capsule',
-  'va-nsaids|anthem-commercial|nsaid-oral|diclofenac-misoprostol oral tablet delayed release',
-  'va-nsaids|anthem-commercial|nsaid-oral|ibuprofen-famotidine oral tablet',
   'va-weight|sentara-commercial|aom-oral|Phentermine (weight management)',
   'md-lipids|kpmidatlantic|pcsk9|Evolocumab (Repatha)',
   'md-migraine|kpmidatlantic|gepant-acute|Rimegepant (Nurtec ODT)',
@@ -20,8 +178,6 @@ const KNOWN_COVERED_AND_BARRIER = new Set([
   'dc-weight|dc-medicaid|aom-oral|Phentermine (weight management)',
   'dc-migraine|kpmidatlantic|gepant-acute|Rimegepant (Nurtec ODT)',
   'mi-weight|bcbsm|aom-oral|Phentermine (weight management)',
-  'tn-immunology|tn-medicaid|tnf-inhibitor|adalimumab-adbm',
-  'nc-antibiotics|bcbs-nc|abx-cdiff|Fidaxomicin (tablet 200 mg, Dificid)',
 ])
 
 describe('KNOWN_COVERED_AND_BARRIER', () => {
@@ -53,513 +209,10 @@ describe('Virginia is never a bare "VA"', () => {
 })
 
 describe('guides + global meta', () => {
-  it('ships every guide in the expected order', () => {
-    expect(guides.map((g) => g.id)).toEqual([
-      'ma-inhalers',
-      'md-menopause',
-      'ny-ace',
-      'va-diabetes',
-      'ny-nsaids',
-      'il-nsaids',
-      'va-ace',
-      'ny-inhalers',
-      'ny-menopause',
-      'ny-diabetes',
-      'md-inhalers',
-      'md-ace',
-      'md-diabetes',
-      'md-nsaids',
-      'va-inhalers',
-      'va-menopause',
-      'va-nsaids',
-      'ma-ace',
-      'ma-diabetes',
-      'ma-menopause',
-      'ma-nsaids',
-      'il-inhalers',
-      'il-ace',
-      'il-diabetes',
-      'il-menopause',
-      'ny-ssris',
-      'ma-ssris',
-      'md-ssris',
-      'va-ssris',
-      'il-ssris',
-      'il-osteoporosis',
-      'ny-osteoporosis',
-      'ma-osteoporosis',
-      'md-osteoporosis',
-      'va-osteoporosis',
-      'al-ssris',
-      'al-inhalers',
-      'al-menopause',
-      'al-ace',
-      'al-diabetes',
-      'al-nsaids',
-      'al-osteoporosis',
-      'pa-ssris',
-      'pa-inhalers',
-      'pa-ace',
-      'pa-diabetes',
-      'pa-menopause',
-      'pa-nsaids',
-      'pa-osteoporosis',
-      'ca-ssris',
-      'ca-inhalers',
-      'ca-ace',
-      'ca-diabetes',
-      'ca-menopause',
-      'ca-nsaids',
-      'ca-osteoporosis',
-      'al-doac',
-      'tx-ssris',
-      'ny-doac',
-      'pa-doac',
-      'ca-doac',
-      'ma-doac',
-      'md-doac',
-      'va-doac',
-      'il-doac',
-      'ma-adhd',
-      'ma-lipids',
-      'ma-weight',
-      'ma-migraine',
-      'ny-adhd',
-      'ny-lipids',
-      'ny-weight',
-      'ny-migraine',
-      'pa-adhd',
-      'pa-lipids',
-      'pa-weight',
-      'pa-migraine',
-      'ca-adhd',
-      'ca-lipids',
-      'ca-weight',
-      'ca-migraine',
-      'al-adhd',
-      'al-lipids',
-      'al-weight',
-      'al-migraine',
-      'va-adhd',
-      'va-lipids',
-      'va-weight',
-      'va-migraine',
-      'il-adhd',
-      'il-lipids',
-      'il-weight',
-      'il-migraine',
-      'md-adhd',
-      'md-lipids',
-      'md-weight',
-      'md-migraine',
-      'tx-inhalers',
-      'tx-menopause',
-      'tx-ace',
-      'tx-diabetes',
-      'tx-nsaids',
-      'tx-osteoporosis',
-      'tx-doac',
-      'tx-adhd',
-      'tx-lipids',
-      'tx-weight',
-      'tx-migraine',
-      'dc-inhalers',
-      'dc-menopause',
-      'dc-ace',
-      'dc-diabetes',
-      'dc-nsaids',
-      'dc-osteoporosis',
-      'dc-doac',
-      'dc-ssris',
-      'dc-adhd',
-      'dc-lipids',
-      'dc-weight',
-      'dc-migraine',
-      'fl-inhalers',
-      'fl-menopause',
-      'fl-ace',
-      'fl-diabetes',
-      'fl-nsaids',
-      'fl-osteoporosis',
-      'fl-doac',
-      'fl-ssris',
-      'fl-adhd',
-      'fl-lipids',
-      'fl-weight',
-      'fl-migraine',
-      'oh-inhalers',
-      'oh-menopause',
-      'oh-ace',
-      'oh-diabetes',
-      'oh-nsaids',
-      'oh-osteoporosis',
-      'oh-doac',
-      'oh-ssris',
-      'oh-adhd',
-      'oh-lipids',
-      'oh-weight',
-      'oh-migraine',
-      'nc-inhalers',
-      'nc-menopause',
-      'nc-ace',
-      'nc-diabetes',
-      'nc-nsaids',
-      'nc-osteoporosis',
-      'nc-doac',
-      'nc-ssris',
-      'nc-adhd',
-      'nc-lipids',
-      'nc-weight',
-      'nc-migraine',
-      'mi-inhalers',
-      'mi-menopause',
-      'mi-ace',
-      'mi-diabetes',
-      'mi-nsaids',
-      'mi-osteoporosis',
-      'mi-doac',
-      'mi-ssris',
-      'mi-adhd',
-      'mi-lipids',
-      'mi-weight',
-      'mi-migraine',
-      'ga-inhalers',
-      'ga-menopause',
-      'ga-ace',
-      'ga-diabetes',
-      'ga-nsaids',
-      'ga-osteoporosis',
-      'ga-doac',
-      'ga-ssris',
-      'ga-adhd',
-      'ga-lipids',
-      'ga-weight',
-      'ga-migraine',
-      'wa-inhalers',
-      'wa-menopause',
-      'wa-ace',
-      'wa-diabetes',
-      'wa-nsaids',
-      'wa-osteoporosis',
-      'wa-doac',
-      'wa-ssris',
-      'wa-adhd',
-      'wa-lipids',
-      'wa-weight',
-      'wa-migraine',
-      'tn-inhalers',
-      'tn-menopause',
-      'tn-ace',
-      'tn-diabetes',
-      'tn-nsaids',
-      'tn-osteoporosis',
-      'tn-doac',
-      'tn-ssris',
-      'tn-adhd',
-      'tn-lipids',
-      'tn-weight',
-      'tn-migraine',
-      'ma-antipsychotics',
-      'ma-antidepressants',
-      'ma-dermatology',
-      'ma-sleep-anxiety',
-      'ma-immunology',
-      'ma-pain',
-      'ma-testosterone',
-      'ma-oab',
-      'ma-hypertension',
-      'ma-hiv',
-      'ma-hepatitis-c',
-      'ny-antipsychotics',
-      'ny-antidepressants',
-      'ny-dermatology',
-      'ny-sleep-anxiety',
-      'ny-immunology',
-      'ny-pain',
-      'ny-testosterone',
-      'ny-oab',
-      'ny-hypertension',
-      'ny-hiv',
-      'ny-hepatitis-c',
-      'ca-antipsychotics',
-      'ca-antidepressants',
-      'ca-dermatology',
-      'ca-sleep-anxiety',
-      'ca-immunology',
-      'ca-pain',
-      'ca-testosterone',
-      'ca-oab',
-      'ca-hypertension',
-      'ca-hiv',
-      'ca-hepatitis-c',
-      'tx-antipsychotics',
-      'tx-antidepressants',
-      'tx-dermatology',
-      'tx-sleep-anxiety',
-      'tx-immunology',
-      'tx-pain',
-      'tx-testosterone',
-      'tx-oab',
-      'tx-hypertension',
-      'tx-hiv',
-      'tx-hepatitis-c',
-      'fl-antipsychotics',
-      'fl-antidepressants',
-      'fl-dermatology',
-      'fl-sleep-anxiety',
-      'fl-immunology',
-      'fl-pain',
-      'fl-testosterone',
-      'fl-oab',
-      'fl-hypertension',
-      'fl-hiv',
-      'fl-hepatitis-c',
-      'pa-antipsychotics',
-      'pa-antidepressants',
-      'pa-dermatology',
-      'pa-sleep-anxiety',
-      'pa-immunology',
-      'pa-pain',
-      'pa-testosterone',
-      'pa-oab',
-      'pa-hypertension',
-      'pa-hiv',
-      'pa-hepatitis-c',
-      'il-antipsychotics',
-      'il-antidepressants',
-      'il-dermatology',
-      'il-sleep-anxiety',
-      'il-immunology',
-      'il-pain',
-      'il-testosterone',
-      'il-oab',
-      'il-hypertension',
-      'il-hiv',
-      'il-hepatitis-c',
-      'oh-antipsychotics',
-      'oh-antidepressants',
-      'oh-dermatology',
-      'oh-sleep-anxiety',
-      'oh-immunology',
-      'oh-pain',
-      'oh-testosterone',
-      'oh-oab',
-      'oh-hypertension',
-      'oh-hiv',
-      'oh-hepatitis-c',
-      'ga-antipsychotics',
-      'ga-antidepressants',
-      'ga-dermatology',
-      'ga-sleep-anxiety',
-      'ga-immunology',
-      'ga-pain',
-      'ga-testosterone',
-      'ga-oab',
-      'ga-hypertension',
-      'ga-hiv',
-      'ga-hepatitis-c',
-      'nc-antipsychotics',
-      'nc-antidepressants',
-      'nc-dermatology',
-      'nc-sleep-anxiety',
-      'nc-immunology',
-      'nc-pain',
-      'nc-testosterone',
-      'nc-oab',
-      'nc-hypertension',
-      'nc-hiv',
-      'nc-hepatitis-c',
-      'mi-antipsychotics',
-      'mi-antidepressants',
-      'mi-dermatology',
-      'mi-sleep-anxiety',
-      'mi-immunology',
-      'mi-pain',
-      'mi-testosterone',
-      'mi-oab',
-      'mi-hypertension',
-      'mi-hiv',
-      'mi-hepatitis-c',
-      'va-antipsychotics',
-      'va-antidepressants',
-      'va-dermatology',
-      'va-sleep-anxiety',
-      'va-immunology',
-      'va-pain',
-      'va-testosterone',
-      'va-oab',
-      'va-hypertension',
-      'va-hiv',
-      'va-hepatitis-c',
-      'wa-antipsychotics',
-      'wa-antidepressants',
-      'wa-dermatology',
-      'wa-sleep-anxiety',
-      'wa-immunology',
-      'wa-pain',
-      'wa-testosterone',
-      'wa-oab',
-      'wa-hypertension',
-      'wa-hiv',
-      'wa-hepatitis-c',
-      'tn-antipsychotics',
-      'tn-antidepressants',
-      'tn-dermatology',
-      'tn-sleep-anxiety',
-      'tn-immunology',
-      'tn-pain',
-      'tn-testosterone',
-      'tn-oab',
-      'tn-hypertension',
-      'tn-hiv',
-      'tn-hepatitis-c',
-      'md-antipsychotics',
-      'md-antidepressants',
-      'md-dermatology',
-      'md-sleep-anxiety',
-      'md-immunology',
-      'md-pain',
-      'md-testosterone',
-      'md-oab',
-      'md-hypertension',
-      'md-hiv',
-      'md-hepatitis-c',
-      'al-antipsychotics',
-      'al-antidepressants',
-      'al-dermatology',
-      'al-sleep-anxiety',
-      'al-immunology',
-      'al-pain',
-      'al-testosterone',
-      'al-oab',
-      'al-hypertension',
-      'al-hiv',
-      'al-hepatitis-c',
-      'dc-antipsychotics',
-      'dc-antidepressants',
-      'dc-dermatology',
-      'dc-sleep-anxiety',
-      'dc-immunology',
-      'dc-pain',
-      'dc-testosterone',
-      'dc-oab',
-      'dc-hypertension',
-      'dc-hiv',
-      'dc-hepatitis-c',
-      'ky-inhalers',
-      'ky-menopause',
-      'ky-ace',
-      'ky-diabetes',
-      'ky-nsaids',
-      'ky-osteoporosis',
-      'ky-doac',
-      'ky-ssris',
-      'ky-adhd',
-      'ky-lipids',
-      'ky-weight',
-      'ky-migraine',
-      'ky-antipsychotics',
-      'ky-antidepressants',
-      'ky-dermatology',
-      'ky-sleep-anxiety',
-      'ky-immunology',
-      'ky-pain',
-      'ky-testosterone',
-      'ky-oab',
-      'ky-hypertension',
-      'ky-hiv',
-      'ky-hepatitis-c',
-      'ky-acid-reflux',
-      'ky-thyroid',
-      'ky-oral-steroids',
-      'ky-antibiotics',
-      'ky-bph',
-      'ky-loop-diuretics',
-      'oh-acid-reflux',
-      'oh-thyroid',
-      'oh-oral-steroids',
-      'oh-antibiotics',
-      'oh-bph',
-      'oh-loop-diuretics',
-      'ga-acid-reflux',
-      'ga-thyroid',
-      'ga-oral-steroids',
-      'ga-antibiotics',
-      'ga-bph',
-      'ga-loop-diuretics',
-      'nc-acid-reflux',
-      'nc-thyroid',
-      'nc-oral-steroids',
-      'nc-antibiotics',
-      'nc-bph',
-      'nc-loop-diuretics',
-      'tn-acid-reflux',
-      'tn-thyroid',
-      'tn-oral-steroids',
-      'tn-antibiotics',
-      'tn-bph',
-      'tn-loop-diuretics',
-      'mi-acid-reflux',
-      'mi-thyroid',
-      'mi-oral-steroids',
-      'mi-antibiotics',
-      'mi-bph',
-      'mi-loop-diuretics',
-      'fl-acid-reflux',
-      'fl-thyroid',
-      'fl-oral-steroids',
-      'fl-antibiotics',
-      'fl-bph',
-      'fl-loop-diuretics',
-      'tx-acid-reflux',
-      'tx-thyroid',
-      'tx-oral-steroids',
-      'tx-antibiotics',
-      'tx-bph',
-      'tx-loop-diuretics',
-      'pa-acid-reflux',
-      'pa-thyroid',
-      'pa-oral-steroids',
-      'pa-antibiotics',
-      'pa-bph',
-      'pa-loop-diuretics',
-      'il-acid-reflux',
-      'il-thyroid',
-      'il-oral-steroids',
-      'il-antibiotics',
-      'il-bph',
-      'il-loop-diuretics',
-      'ny-acid-reflux',
-      'ny-thyroid',
-      'ny-oral-steroids',
-      'ny-antibiotics',
-      'ny-bph',
-      'ny-loop-diuretics',
-      'ca-acid-reflux',
-      'ca-thyroid',
-      'ca-oral-steroids',
-      'ca-antibiotics',
-      'ca-bph',
-      'ca-loop-diuretics',
-      'va-acid-reflux',
-      'va-thyroid',
-      'va-oral-steroids',
-      'va-antibiotics',
-      'va-bph',
-      'va-loop-diuretics',
-      'wa-acid-reflux',
-      'wa-thyroid',
-      'wa-oral-steroids',
-      'wa-antibiotics',
-      'wa-bph',
-      'wa-loop-diuretics',
-      'md-acid-reflux',
-      'md-thyroid',
-      'md-oral-steroids',
-      'md-antibiotics',
-      'md-bph',
-      'md-loop-diuretics',
-    ])
+  it('indexes every canonical guide once, preserving the canonical order', () => {
+    const ids = guides.map((g) => g.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(generatedIndex.guides.map((g) => g.id)).toEqual(ids)
   })
 
   it('defaults to a guide that exists', () => {

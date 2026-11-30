@@ -2,10 +2,11 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 // Full-app renders run slowly while 16 other test files share the CPU (504 guides as of
 // 2026-11-21); each passes in under 5 s alone, but a different one hit the default 5 s cap per run.
 vi.setConfig({ testTimeout: 15000 })
-import { render, screen, within, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, within, fireEvent, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import App from './App'
+import * as formulary from './lib/formulary'
 
 /** The preferred-agent name is the level-3 heading in the recommendation hero box. */
 function agentHeading() {
@@ -48,6 +49,41 @@ describe('FirstPassRx app', () => {
   beforeEach(() => {
     window.localStorage.clear()
     window.history.replaceState({}, '', '/')
+  })
+  it('does not write a late guide selection into another view after unmount', async () => {
+    let finish!: (guide: formulary.GuideView) => void
+    const pending = new Promise<formulary.GuideView>((resolve) => { finish = resolve })
+    const load = vi.spyOn(formulary, 'loadGuideView').mockReturnValue(pending)
+    try {
+      const { unmount } = render(<App />)
+      fireEvent.change(screen.getByLabelText(/^State$/), { target: { value: 'TX' } })
+      expect(load).toHaveBeenCalledWith('tx-inhalers')
+      unmount()
+      window.history.replaceState({}, '', '/?guide=ma-inhalers&class=icslaba')
+      await act(async () => { finish(formulary.getDefaultGuideView()); await pending })
+      expect(window.location.search).toBe('?guide=ma-inhalers&class=icslaba')
+    } finally {
+      load.mockRestore()
+    }
+  })
+  it('returning to the loaded guide cancels a pending guide selection', async () => {
+    const other = await formulary.loadGuideView('tx-inhalers')
+    let finish!: (guide: formulary.GuideView) => void
+    const pending = new Promise<formulary.GuideView>((resolve) => { finish = resolve })
+    const load = vi.spyOn(formulary, 'loadGuideView').mockReturnValue(pending)
+    try {
+      render(<App />)
+      fireEvent.change(screen.getByLabelText(/^State$/), { target: { value: 'TX' } })
+      expect(load).toHaveBeenCalledWith('tx-inhalers')
+      fireEvent.change(screen.getByLabelText(/^State$/), { target: { value: 'MA' } })
+      expect(screen.getByLabelText(/^State$/)).toBeEnabled()
+      await act(async () => { finish(other); await pending })
+      expect(screen.getByLabelText(/^State$/)).toHaveValue('MA')
+      expect(window.location.search).toContain('guide=ma-inhalers')
+      expect(screen.queryByText(/^Loading$/)).not.toBeInTheDocument()
+    } finally {
+      load.mockRestore()
+    }
   })
   it('renders the masthead and the persistent reference-only disclaimer', () => {
     render(<App />)
@@ -199,7 +235,7 @@ describe('FirstPassRx app', () => {
 
     // Masthead, class legend, plan list, and the result all swap to the menopause guide.
     expect(selectedText(/^Condition$/)).toMatch(/Menopause HT/i)
-    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 15000 })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: /Maryland Medicaid/i })).toBeInTheDocument()
     expect(agentHeading()).toHaveTextContent(/Estradiol/i)
     // Inhaler-specific plans are gone.
@@ -279,7 +315,7 @@ describe('FirstPassRx app', () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
     await user.click(screen.getByRole('tab', { name: /Daily combo controller/ }))
-    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 5000 })
+    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 15000 })
     expect(window.location.search).toMatch(/guide=ma-inhalers/)
     const link = window.location.search
     unmount()

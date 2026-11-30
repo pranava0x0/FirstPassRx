@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { readerNote } from '../lib/readerNote'
 import { GuideProvider, guideOptions, loadGuideView, type GuideView } from '../lib/formulary'
 import { productFindings } from '../lib/medicationLookup'
 import catalogUrl from '../data/generated/medications.json?url'
@@ -185,7 +186,7 @@ function Coverage({
             {record.verification === 'verified' ? 'Verified' : 'Partially verified'}{' '}
             · Reviewed {record.lastReviewed}
           </p>
-          {record.verification !== 'verified' && <p>{record.verificationNote}</p>}
+          {record.verification !== 'verified' && <p>{readerNote(record.verificationNote)}</p>}
           <p>
             {guide.resolveSources(row.sources).map((s) => (
               <a key={s.id} href={s.url} target="_blank" rel="noreferrer">

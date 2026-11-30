@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, KNOWN_UNPRICED_GAP } from './cash'
+import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
+import { coveredCashNames, cashGapChanges } from './cashCoverage.mjs'
+import knownCashGaps from '../../scripts/data/cash-gaps.json'
 import costPlusSnapshot from '../data/costplus-prices.json'
 import rawData from '../data/formulary.json'
 import type { Formulary } from '../types/formulary'
@@ -151,30 +153,14 @@ describe('cash price links', () => {
 /** Every drug name a live cell can render: the preferred agent + its covered alternatives,
  * across active (non-comingSoon) classes only -- what a user can actually see today. */
 function coveredDrugNames(): string[] {
-  const names = new Set<string>()
-  for (const guide of guides) {
-    const activeClassIds = new Set(guide.classes.filter((c) => !c.comingSoon).map((c) => c.id))
-    for (const record of guide.records) {
-      if (!activeClassIds.has(record.classId)) continue
-      names.add(record.preferredAgent.inn)
-      if (record.preferredAgent.brand) names.add(record.preferredAgent.brand)
-      for (const alt of record.alternatives ?? []) names.add(alt.drug)
-    }
-  }
-  return [...names]
+  return coveredCashNames(guides)
 }
 
 describe('cash price coverage across the live formulary', () => {
-  // Baseline as of 2026-07-01 (see issues.md): 72 covered-drug name variants have no explicit
-  // cash-link rule yet and fall to the generic slug guesser -- all from the MD menopause gap
-  // (Premarin/Prempro/Duavee/Bijuva family, vaginal rings, non-inhaler respiratory drugs). The
-  // NY ACE inhibitor guide's 4 names (lisinopril, benazepril, enalapril, ramipril) now have
-  // explicit rules. KNOWN_UNPRICED_GAP is exported from cash.ts (shared with
-  // validate-prices.mjs) so the two never drift out of sync.
-
-  it('does not silently grow the set of covered drugs without an explicit cash-link rule', () => {
+  it('reports the exact new or resolved cash-rule gaps, even when the total is unchanged', () => {
     const unmatched = coveredDrugNames().filter((name) => !hasCashLinkRule(name))
-    expect(unmatched.length).toBeLessThanOrEqual(KNOWN_UNPRICED_GAP)
+    expect(cashGapChanges(unmatched, knownCashGaps)).toEqual({ added: [], resolved: [] })
+    expect(knownCashGaps).toEqual([...new Set(knownCashGaps)].sort())
   })
 
   it('every explicit cash-link rule carries a captured-at date', () => {
@@ -418,6 +404,27 @@ describe('no covered name borrows a price captured for a different dosage form',
 
 // Codex review, PR 22: a suppressed cross-form price must not keep the other form's deep links.
 describe('form-conflicting names drop the captured product links', () => {
+  it.each([
+    ['metformin ER (generic Glucophage XR)', undefined],
+    ['metformin hydrochloride extended-release tablet 500 mg', undefined],
+    ['Glucophage XR', undefined],
+    ['metformin', '500 mg ER tablet'],
+    ['metformin', '500 mg sustained-release (SR) tablet'],
+  ])('%s %s cannot borrow an immediate-release capture', (name, strength) => {
+    expect(priceSuppressedByForm(name, strength)).toBe(true)
+    expect(goodRxPrice(name, strength)).toBeNull()
+    expect(costPlusPrice(name, strength)).toBeNull()
+    expect(goodRxUrl(name, strength)).not.toContain('?')
+    expect(costPlusUrl(name, strength)).toBeNull()
+  })
+
+  it('retains immediate-release metformin and independently captured ER combination prices', () => {
+    expect(goodRxPrice('metformin', '500 mg immediate-release tablet')?.price).toBe(29.63)
+    expect(costPlusPrice('metformin', '500 mg immediate-release tablet')).not.toBeNull()
+    expect(costPlusPrice('Xigduo XR (dapagliflozin-metformin)')).not.toBeNull()
+    expect(costPlusUrl('Xigduo XR (dapagliflozin-metformin)')).toContain('extended-release')
+  })
+
   it('Premarin vaginal cream gets no tablet params and no Cost Plus tablet link', () => {
     const name = 'Premarin vaginal cream'
     expect(priceSuppressedByForm(name)).toBe(true)
@@ -641,5 +648,60 @@ describe('Dovato cash rule', () => {
     'Darunavir-cobicistat-FTC-TAF (Symtuza), rilpivirine-FTC-TAF (Odefsey), dolutegravir-rilpivirine (Juluca)',
   ])('never prices sibling dolutegravir product %s as Dovato', (name) => {
     expect(goodRxPrice(name)?.price).not.toBe(3223)
+  })
+})
+
+
+describe('alternative labels retain captured products and reject other strengths/devices', () => {
+  it.each(['Vagifem (estradiol vaginal insert)', 'Yuvafem 10 mcg', 'Jinteli 1-5 mg-mcg', 'Ventolin HFA 108 mcg/act'])('restores the captured GoodRx price for %s', name => {
+    expect(goodRxPrice(name, name)).not.toBeNull()
+  })
+  it('retains the exact vaginal cream Cost Plus capture', () => {
+    const name = 'estradiol vaginal cream 0.01%'
+    expect(costPlusPrice(name, name)).not.toBeNull()
+    expect(costPlusUrl(name, name)).toContain('estradiol-0_01-')
+  })
+  it.each(['tacrolimus 0.03% ointment', 'tretinoin 0.05% cream', 'tretinoin 0.1% cream'])('does not borrow a captured concentration for %s', name => {
+    expect(goodRxPrice(name, name)).toBeNull()
+    // A captured Cost Plus variant may be used, but the old concentration must never be shown.
+    const point = costPlusPrice(name, name)
+    if (point) expect(point.quantity).toContain(name.match(/\d+(?:\.\d+)?%/)![0])
+  })
+  it('keeps prices for the captured concentrations', () => {
+    expect(costPlusPrice('tacrolimus 0.1% ointment', 'tacrolimus 0.1% ointment')).not.toBeNull()
+    expect(costPlusPrice('tretinoin 0.025% cream', 'tretinoin 0.025% cream')).not.toBeNull()
+  })
+  it('withholds HFA price and product link from dry powder devices', () => {
+    for (const name of ['ProAir RespiClick', 'ProAir Digihaler']) {
+      expect(goodRxPrice(name, name)).toBeNull()
+      expect(costPlusPrice(name, name)).toBeNull()
+      expect(costPlusUrl(name, name)).toBeNull()
+      expect(goodRxUrl(name, name)).not.toContain('?')
+    }
+    expect(goodRxPrice('Olanzapine', '5 mg orally disintegrating tablet')).toBeNull()
+  })
+  it('selects dabigatran single-strength variants rather than borrowing the 75 mg quote', () => {
+    for (const strength of ['110', '150']) {
+      const name = `dabigatran etexilate ${strength} mg capsules`
+      expect(costPlusPrice(name, name)?.quantity).toContain(`${strength}mg`)
+      expect(costPlusUrl(name, name)).not.toContain('75mg')
+    }
+    expect(costPlusPrice('dabigatran etexilate', '220 mg capsule')).toBeNull()
+    expect(costPlusUrl('dabigatran etexilate', '220 mg capsule')).toBeNull()
+  })
+  it('ignores explanatory price notes in single-strength comparisons', () => {
+    const point = { price: 1, quantity: '30 tablets, 5mg (10mg/20mg priced the same)' }
+    expect(strengthMismatch(point, '5 mg tablet')).toBeNull()
+    expect(strengthMismatch(point, '10 mg tablet')).toBe('10mg')
+  })
+  it('retains genuine captured combination strengths written in parentheses', () => {
+    const point = { price: 1, quantity: '28 tablets (1mg/0.5mg)' }
+    expect(strengthMismatch(point, '1 mg/0.5 mg tablet')).toBeNull()
+    expect(strengthMismatch(point, '2 mg/1 mg tablet')).toBe('1/2')
+  })
+  it('does not read a note in the captured quantity as a combination strength', () => {
+    const name = 'dabigatran etexilate (generic Pradaxa) 75 mg / 110 mg / 150 mg capsules'
+    expect(costPlusPrice(name, name)?.quantity).toContain('75mg')
+    expect(costPlusUrl(name, name)).toContain('dabigatran-etexilate-mesylate-75mg')
   })
 })

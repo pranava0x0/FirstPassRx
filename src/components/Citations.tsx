@@ -1,4 +1,5 @@
 import type { Reference } from '../types/formulary'
+import { readerNote } from '../lib/readerNote'
 
 /** The source byline that closes every result — the trust mechanism (UpToDate/ProPublica model). */
 export function Citations({
@@ -32,7 +33,7 @@ export function Citations({
         ))}
       </ol>
       <p className="cites__foot">
-        {verificationNote} · captured {capturedAt} · verify at point of care.
+        {readerNote(verificationNote)} · captured {capturedAt} · verify at point of care.
       </p>
     </section>
   )

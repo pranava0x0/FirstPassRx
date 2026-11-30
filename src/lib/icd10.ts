@@ -10,7 +10,7 @@ export const ICD10_RELEASE = {
   version: 'ICD-10-CM FY2027 (effective 2026-10-01)',
   source: 'https://www.cms.gov/files/zip/2027-code-descriptions-tabular-order.zip',
   file: 'icd10cm_order_2027.txt',
-  checkedAt: '2026-10-21',
+  checkedAt: '2026-11-28',
 }
 
 export interface Icd10Option {
@@ -125,6 +125,15 @@ const BPH: Icd10Option[] = [
 ]
 
 export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
+  'potassium-chloride': [{ code: 'E87.6', label: 'Hypokalemia' }],
+  // A diagnosis suggestion, not an assumption about the patient's history or indication.
+  // Coronary disease first: it is the commonest reason for the 75 mg maintenance dose. The label's
+  // other indications (old MI I25.2, prior stroke Z86.73, coronary stent Z95.5) wait for a check
+  // against the fiscal-year order file (scripts/check-icd10.mjs).
+  clopidogrel: [
+    { code: 'I25.10', label: 'Atherosclerotic heart disease of native coronary artery without angina pectoris' },
+    { code: 'I73.9', label: 'Peripheral vascular disease, unspecified' },
+  ],
   // Class-wide lists hold only what every agent in the class is labeled for; DRUG_ICD10 below adds
   // each drug's other indications (paliperidone is not labeled for bipolar or MDD).
   'antipsychotic-oral': [SCZ],

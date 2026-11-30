@@ -24,7 +24,7 @@ import { tmpdir } from 'node:os'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { stateSourceId } from './source-id.mjs'
+import { stateSourceId, guideSourceTargets, sourceOption } from './source-id.mjs'
 import { hostPolicy } from './source-hosts.mjs'
 import { redactSecrets } from './redact-secrets.mjs'
 
@@ -32,9 +32,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = join(ROOT, 'sources')
 const MANIFEST = join(SRC_DIR, 'manifest.json')
 const args = process.argv.slice(2)
-const TIMEOUT = Number((args.find((a) => a.startsWith('--timeout=')) || '').split('=')[1]) || 30000
+const TIMEOUT = Number(sourceOption(args, 'timeout')) || 30000
 // --only=<substring>: archive just the targets whose id or URL contains it (targeted re-runs).
-const ONLY = (args.find((a) => a.startsWith('--only=')) || '').split('=')[1] || ''
+const ONLY = sourceOption(args, 'only')
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
   'Chrome/124.0 Safari/537.36 FirstPassRx-source-archiver/1.0'
@@ -51,10 +51,7 @@ const now = () => new Date().toISOString()
 // that introduced this script; a fixed-length replacement was the exact bug they caught.
 // ---- collect the sources to archive (deduped by id) ----
 const formulary = JSON.parse(readFileSync(join(ROOT, 'src/data/formulary.json'), 'utf8'))
-const targets = new Map() // id -> { id, label, url }
-for (const g of formulary.guides) {
-  for (const r of g.references) if (!targets.has(r.id)) targets.set(r.id, { id: r.id, label: r.label, url: r.url })
-}
+const targets = guideSourceTargets(formulary.guides)
 try {
   const idx = JSON.parse(readFileSync(join(ROOT, 'src/data/state-index.json'), 'utf8'))
   for (const s of idx.states)

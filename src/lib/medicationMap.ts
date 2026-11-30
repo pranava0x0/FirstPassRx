@@ -3,6 +3,7 @@ import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { productKey } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
+import { coverageUnconfirmed } from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -11,8 +12,8 @@ import { productFindings } from './medicationLookup'
  *  - pa:           needs PA, step therapy or another plan review
  *  - nonformulary: the plan's list says it is not covered
  *  - notListed:    the plan's record in this class does not name it. Absence is not exclusion.
- *  - unknown:      we hold no confirmed answer (illustrative record, or the document itself says
- *                  coverage is not confirmed)
+ *  - unknown:      we hold no confirmed answer (illustrative/partial pick, or the document
+ *                  itself says coverage is not confirmed)
  */
 export type MedStatus = 'preferred' | 'alternative' | 'pa' | 'nonformulary' | 'notListed' | 'unknown'
 
@@ -118,8 +119,6 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
   return options.filter((g) => topics.has(g.topicId)).map((g) => g.id)
 }
 
-const UNCONFIRMED = /coverage is not confirmed|does not confirm coverage|coverage not confirmed/i
-
 function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
   if (!record || record.verification === 'example')
@@ -151,7 +150,10 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
-    const status: MedStatus = f.item ? 'pa' : UNCONFIRMED.test(record.preferredRestriction ?? '') ? 'unknown' : 'preferred'
+    // A partly verified pick the plan lists (strength or form not printed, say) is still that
+    // plan's preferred product, as its own card shows; only a pick the list does not confirm is
+    // unknown. The cell keeps its verification level, and a state earns its star on verified cells.
+    const status: MedStatus = f.item ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
@@ -218,7 +220,7 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
         region: regions.get(stateCode) ?? stateCode,
         plans: sorted,
         best: best(plans.map((p) => p.status)),
-        allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred'),
+        allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred' && p.cells.some((c) => c.status === 'preferred' && c.verification === 'verified')),
         counts,
       }
     })

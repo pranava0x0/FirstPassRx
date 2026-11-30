@@ -11,6 +11,169 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
+  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
+  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
+  because their labels have not been checked against the FY2027 order file. Download
+  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
+  the same test the other codes have.
+- **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
+  2026-11-29). From the PR #38 clinical review: omeprazole 40 mg for gastric ulcer, furosemide
+  patient text, "do not stop suddenly" on oral steroids, levothyroxine spacing from calcium and
+  iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
+  spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
+  nothing wrong is on screen; they must be right before the copy-sig control returns.
+- **UHC Kentucky brand Plavix** (medium; 2026-11-29). The cell lists generic clopidogrel at
+  Tier 1 (UHC PDL p.17) and no PA item. The review saw brand Plavix marked "E" on that list but
+  the row was not re-read. Read it, and add brand Plavix as excluded if the page says so, as was
+  done for Kentucky and Texas Medicaid.
+- **BCBS Alabama common-six archives are not on disk** (medium; 2026-11-29). The manifest entries
+  for `bcbs-al-commercial` and `bcbs-al-medicare` have no `saved_path`, so their cells cannot be
+  audited against a frozen copy. Re-run `npm run archive-sources -- --only=<url>` for both.
+- **Humana Premier Rx PDP p.83 table is skipped by the reader** (low; 2026-11-29). One page of
+  the three-column table yields no rows; the 2,289-row count matches the tier index without it,
+  so check whether the page is an appendix before changing the reader.
+- **Ohio UPDL cells holding two products** (low; 2026-11-29). About eight ruled cells merge two
+  drugs on one line. Status is right for both; split them only with a rule that cannot invent a
+  row.
+- **Audit queues after the reader fixes** (medium; 2026-11-29). `audit-cells --state=OH` leaves
+  122 Ohio Medicaid findings (21 mismatches, mostly a brand-preferred "BvG" row matched to a
+  generic the record correctly lists as PA) and `--state=TX` 141 Texas Medicaid findings. Teach
+  the matcher that a BvG row covers the brand only, then review what is left.
+
+- **Review NC common-six findings before further expansion** (high; 2026-11-29).
+  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
+  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
+  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
+  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
+  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
+  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
+  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
+  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
+  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
+  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
+  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
+  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
+  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
+  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
+  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
+  arguments fail before extraction/output. Reviewed removals now require an explicit collection
+  for ambiguous labels; bad batches fail without partial writes.
+
+- **UI acceptance gate before further states** (high; 2026-11-29). Ohio/Georgia are the
+  coverage checkpoint; pause new-state additions until the product-matching findings below
+  are fixed and rechecked. All six existing tasks worked at mobile/tablet/desktop sizes;
+  medication lookup, comparison, map detail and worksheet preview/reset were also exercised.
+  [Reproduction and remaining acceptance matrix](uat.md#2026-11-29-acceptance-audit).
+  - **Release-specific cash prices — DONE 2026-11-29:** NYRx diabetes metformin ER (generic Glucophage XR)
+    displayed the immediate-release capture. ER/XR/SR now suppress the IR amount and pinned
+    product link, including when release is in the separate strength field. IR and separately
+    captured ER combination controls pass; live mobile/desktop check confirmed the correction.
+  - **Exact product comparison:** comparing NY UHC immediate-release metformin 500/850/1000mg
+    also includes excluded/PA 625/750mg as the same product. Separate strength-specific
+    findings; do not make the request appear blocked by another strength's restriction.
+  - **Barrier wording:** distinguish exclusions, nonformulary and quantity limits from actual
+    PA requirements; “Needs plan approval” and a PA request must not imply PA overcomes an
+    exclusion. Preserve the source-specific next step.
+  - **Review potentially gated alternatives:** 806 current alternative notes trigger the existing
+    PA/step detectors. These are candidates, including conditional/brand-specific language,
+    not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
+    Ensure a confirmed gate has the correct badge and request action.
+  - Extend deterministic UAT beyond the old six tasks: keyboard/empty search, comparison
+    strength isolation, map unknowns, worksheet context isolation and incomplete exports.
+    Existing raw process-note and hidden-direction tasks remain separately tracked below.
+
+- **Route/indication errors from PR #38 — DONE 2026-11-28.** Removed topical erythromycin
+  from AL oral antibiotics, Medpura cream from DC oral steroids, and ED-strength tadalafil
+  from MA BPH. A dataset-wide sweep also removed a PAH-only Adcirca alternative from NC BPH.
+  Retained valid oral products and plan barriers. Added semantic regression guards across all
+  guides rather than inventory snapshots. Follow-up: two bumetanide oral-solution claims and
+  periodontal-dose doxycycline in 32 infection alternatives are also corrected across 17
+  jurisdictions, with valid doses/products retained. [Reviewed evidence and edits](docs/review-corrections-2026-11-28.md).
+- **Reviewed antibiotic source conflicts — DONE 2026-11-28.** Generic vancomycin solution
+  is printed in both DC PDL columns; removed it from actionable alternative/PA lists and kept
+  the conflict visible for exact-product confirmation. Preserved named brand barriers.
+  MassHealth minocycline remains strength-specific; flagged the conflicting p.431 criteria.
+  Split BCBSMA nitrofurantoin suspension from macrocrystal capsules. No source conflict was
+  accepted as verified. [Evidence](docs/review-corrections-2026-11-28.md).
+- **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
+  These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
+  and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
+  them: omeprazole 20 mg is given for "ulcer healing" (label gastric ulcer dose is 40 mg);
+  furosemide's patient text says "one pill in the morning" against a 20 to 80 mg sig; steroid
+  patient text has no "do not stop suddenly"; levothyroxine has no 4-hour spacing from calcium,
+  iron and antacids; vonoprazan's short text gives 20 mg for 8 weeks to everyone; liothyronine
+  reads as a 25 mcg monotherapy start; doxycycline and ciprofloxacin omit cation spacing;
+  doxycycline tablet picks say "capsule" in nine cells.
+- **Sub-antimicrobial doxycycline 20 mg in the tetracycline class — DONE 2026-11-28.**
+  Whole-dataset sweep found 32 alternatives across 17 jurisdictions. Removed the periodontal
+  dose while retaining separately listed infection-treatment doses; added an all-guide semantic
+  guard. Exact edit log and primary label evidence are in the review-corrections notes.
+
+- **Process notes are shown to users** (medium). "Coverage detail & full sources" prints
+  `verificationNote` verbatim, including "[Sonnet check ...]" in 2,341 of 6,420 cells, "[Audit
+  ...]", "per the brief" and "Human to confirm". Either render only the first sentence group or
+  move the audit trail to a field the card does not show.
+- **Across-states unconfirmed coverage — DONE 2026-11-28.** Partial preferred picks and
+  explicit unconfirmed/non-PDL tiers now use Unknown, retaining source and review context.
+  They do not inflate preferred/no-PA counts or earn a star. Explicit alternative/barrier
+  evidence remains independent. Verified in the real Alabama tamsulosin view: 2/3 confirmed
+  plans, Medicaid Unknown. Behavior fixtures now set verification explicitly instead of
+  borrowing changing live capture status; added an Unknown/no-confetti UI case.
+
+- **Clarify the generic candidate list — DONE 2026-11-28.** Renamed it "FDA generic-approval
+  research candidates" and marked every row's market availability Unverified. Approval is a
+  research filter; marketed-product, launch, stock and exact-plan verification remain in the
+  existing generic-switch audit task before any actionable substitution list is published.
+
+- **Prescribing priorities and deterministic replay** (high; requested 2026-11-28; Impact high,
+  Effort medium, Cost public data only). Build national top-10 prescriptions, top-10 treated
+  conditions with observed associated prescriptions, top-10 reviewed substitution candidates,
+  and top drugs per state. Record actual ranked lists and coverage gaps, then use them to
+  prioritize existing and new work. Add pinned-source fetch, offline regeneration and validation
+  scripts. **DONE 2026-11-28:** pinned AHRQ MEPS/CMS/FDA inputs, weighted condition–prescription
+  linkage, all-age top 10, 55 state/territory Part D lists, FDA A-code candidate pairs, offline
+  checks and fixture tests. [Actual ranked lists](docs/priority-lists.md),
+  [specification and rerun commands](docs/prescribing-priorities.md). No payer claims inferred.
+  Matching uses all 1,968 CMS generic names, excludes standalone counterions/diluents, and
+  recognizes “with” combinations; sparse source class names remain explicitly uncertain.
+- **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
+  jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
+  montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
+  supplementation to the existing antiplatelet/gout/oral-controller/glaucoma/MRA/dementia batch;
+  begin with existing payer sources and verify exact forms. Smaller gaps: glipizide CA/IL,
+  hydralazine DC/GA. All national top-ten ingredients now have mentions in every covered state.
+  **Progress 2026-11-28:** Massachusetts potassium/clopidogrel added across all five payers
+  (10 cells, seven verified, three partial). Alabama also added across three payers (six cells, four verified, two partial); its Medicaid
+  potassium coverage is explicitly unconfirmed. DC also added across all four payers (eight cells, three verified, five partial); DC Medicaid potassium remains unconfirmed. Kentucky adds eight cells across four payers (three verified, five partial), with its Medicaid potassium gap explicit. Florida adds eight cells (six verified, two partial); all eight source checks match. Texas adds six cells (four verified, two partial); its Medicaid potassium gap stays explicit. Ohio adds eight cells (three verified, five partial), retaining its explicit Medicaid potassium gap. Georgia adds ten cells across all five payers (four verified, six partial), with exact forms/strengths left partial where omitted. Both ingredient gaps now remain in 10 jurisdictions.
+  Eight exact product names remain unpriced; no cash amounts invented.
+  [Scope and source review](docs/expansion-potassium-clopidogrel.md).
+  [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
+- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
+  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
+  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
+  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
+  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
+  and state requirements; do not treat approval as immediate substitutability or savings.
+  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
+  brands or other-molecule switches require clinician review and separate sourced criteria.
+- **Test maintenance and change associations** (high; requested 2026-11-28; Impact medium,
+  Effort medium, Cost none). Audit brittle inventory/order/count assertions; replace duplication
+  with meaningful invariants and an accidental-loss gate. Associate file changes with relevant
+  tests through a deterministic runner, while retaining the full suite before shipping.
+  **DONE 2026-11-28:** removed the handwritten guide-order inventory; added Git-revision loss
+  checks, generated-index parity, explicit missing-fixture failures and a conservative
+  `test:changed` runner with tested associations. Review follow-up: inventory defaults to the merge base with origin/main; committed-removal CLI regression and archive/priority-output associations added. Fixed daily SEO drift. Full audit and retained
+  regression rationale: [test-maintenance.md](docs/test-maintenance.md). **Cash-gap ledger DONE:**
+  replaced the count ceiling with exact-name additions/resolutions, shared by tests and the
+  offline price validator. Future work: migrate behavior-only live-data fixtures selectively.
+- **Remove non-product alternatives — DONE 2026-11-28** (medium). The new cash-gap ledger exposes
+  `il-acid-reflux/il-medicaid/pcab` with an alternative named `(none on PDL)`. Represent no
+  alternatives as an empty collection and keep the source's absence note in coverage detail.
+  Swept all alternative names: only this placeholder matched. Removed it, retained the source
+  note in coverage detail, resolved its exact cash-gap entry, and added a semantic guard over
+  all alternatives. Empty collections now represent no alternatives.
+
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
   108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn
@@ -30,7 +193,34 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 - **Source registry + `npm run sources:check`** (high; Effort low). One row per cited document
   (state, payer, URL, fetch tier, layout, min rows, sha256); fails on a missing archive, zero rows or
   a reissue. The KY Medicaid PDL was reissued after 2026-11-03 and nothing flagged it.
+  **Tooling DONE 2026-11-28:** 508 URL pins with state/payer scopes, archive/hash/row/signature
+  checks and optional live reissue detection. Recovered 7 missing archive editions (503/508
+  now present); fixed colliding guide-local source IDs and truncated URL selectors. The full
+  gate exposes 263 documents needing extraction/review; source-side failures stay open rather
+  than being accepted. [Commands and exact gaps](docs/source-registry.md).
+  **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
+  all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 309/510 pass, 201 need work. All 63 reviewed row sources have real floors and routine cached regression checks; 200 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Anthem CA, Prime IL and MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
+  Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+- **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
+  issues.md). When pypdf parses no rows or its font/layout reader fails, use the already
+  installed PyMuPDF reader for the explicit CareFirst Drug Name / Drug Tier / Requirements
+  table. Read row boundaries from horizontal rules and columns from the headers; preserve
+  wrapped names and notes, never use index page numbers as tiers. Verify with coordinate
+  fixtures and a live CLI extraction: 3,968 rows on 175 table pages. DC common-six CareFirst:
+  87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS, no mismatches or skips. Review the remaining 7 checks;
+  keep the other DC payers' unaudited sources visible. [Reproduction](docs/data-audit.md).
+
+- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
+  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
+  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
+  keeping sibling-product statements separate; no clinical claim was changed. Review exact
+  products/policies rather than accepting all.
+  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
+  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
+  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
+  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
 
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
 
@@ -49,9 +239,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   PA'd, so the PA value is in the brand-only products each class description names: Voquezna
   (vonoprazan), Dexilant, Tirosint/Tirosint-SOL and the levothyroxine solutions, desiccated thyroid,
   Rayos/Hemady, Doryx/Solodyn/Seysara/Nuzyra, Baxdela, Pivya/Orlynvah/Blujepa, Dificid/Vowst/Firvanq,
-  Entadfi/Jalyn, tadalafil for BPH (often ED-excluded), Furoscix/Soaanz/Edecrin. Done: KY (2026-11-06).
-  Reusable state-neutral checkpoints: `uhc.json`, `humana-premier-rx-pdp.json` in that dir. Next:
-  the other 17 states, one per daily run (queue item 0 in docs/daily-burndown.md). Added 2026-11-06.
+  Entadfi/Jalyn, tadalafil for BPH (often ED-excluded), Furoscix/Soaanz/Edecrin.
+  **DONE across all 18 covered jurisdictions as of 2026-11-25**, confirmed by the 2026-11-28
+  priority replay: all national top-ten ingredients are now mentioned in every covered state.
+  This is breadth completion, not resolution of the source-audit issues. Next: the measured
+  top-50 gaps above. Reusable state-neutral checkpoints: `uhc.json`, `humana-premier-rx-pdp.json`
+  in that dir. Added 2026-11-06; status reconciled 2026-11-28.
   Left out of the first cut, from the research pass (medium): an **H. pylori kit** class (Talicia,
   Pylera, Helidac, Voquezna Triple/Dual Pak; all brand-only, often PA or excluded); **tegoprazan**
   (second P-CAB, NDA filed 2026-01, decision expected about 2027-01: add to `pcab` when approved);
@@ -59,7 +252,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   and **Nuzolvence** (zoliflodacin, oral gonorrhea, 2025-12) as UTI/STI antibiotic picks with PA;
   desiccated thyroid is under FDA enforcement and some PBMs are dropping it in 2026, so re-check
   `thyroid-t3-ndt` cells at each refresh. Fidaxomicin now has an AB-rated generic (BOGL check).
-- **Strength-aware cash lookup** — DONE 2026-11-02 for the pick card: `ResultCard` passes `agent.strength`; a GoodRx price captured at another single strength is hidden (205 cells) and the link re-pinned to the pick's dosage/form; Cost Plus prices the pick's own strength from the price-list variants (64 cells) or hides it (131). Still open: alternatives in `PrescribeOptions` carry no strength. Original note (high; Impact high, Effort medium, Cost none). `ResultCard` and
+- **Strength-aware cash lookup** — DONE 2026-11-02 for the pick card: `ResultCard` passes `agent.strength`; a GoodRx price captured at another single strength is hidden (205 cells) and the link re-pinned to the pick's dosage/form; Cost Plus prices the pick's own strength from the price-list variants (64 cells) or hides it (131). **Alternatives DONE 2026-11-28; review follow-up fixed:** captured vaginal prices, mixed mass units and Ventolin salt/base aliases retain their own amounts; percentage concentrations and RespiClick/Digihaler cannot borrow the captured other product. `PrescribeOptions` passes the full product label to the same strength/form checks for amounts and links. A mismatched GoodRx amount is hidden; Cost Plus selects a captured variant or hides the amount. Confirmed with unit tests and the real AL tadalafil 2.5 mg view at mobile and desktop. Original note (high; Impact high, Effort medium, Cost none). `ResultCard` and
   `PrescribeOptions` look prices up by `agent.inn` alone, so a pick at a different strength than
   the captured product shows the wrong price (Codex flagged cyclobenzaprine 5 vs 10 mg, baclofen,
   MGB hydrocodone 2.5/325 in one review). Pass `agent.strength` into `goodRxPrice/costPlusPrice`

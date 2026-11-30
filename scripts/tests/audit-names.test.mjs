@@ -1,0 +1,67 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from '../audit-names.mjs'
+
+test('electrolytes survive salt removal without changing losartan potassium into potassium replacement', () => {
+  assert.equal(auditDrugText('potassium chloride oral er tablet'), 'potassiumchloride oral er tablet')
+  assert.equal(auditDrugText('potassium citrate'), 'potassiumcitrate')
+  assert.equal(auditDrugText('sodium chloride/potassium chloride'), 'sodiumchloride/potassiumchloride')
+  assert.equal(auditDrugText('losartan potassium'), 'losartan potassium')
+  assert.equal(auditDrugText('k-tab tablet'), 'ktab tablet')
+  assert.equal(auditDrugText('potassium chloride cpcr'), 'potassiumchloride capsule er')
+  assert.equal(auditDrugText('potassium chloride pack 20meq'), 'potassiumchloride packet 20meq')
+  assert.equal(auditDrugText('potassium cl er 20 meq tablet'), 'potassiumchloride er 20 meq tablet')
+  assert.equal(auditDrugText('tablet starter pack'), 'tablet starter pack')
+})
+
+test('a brand PA row cannot supply an exact generic alias; ordinary aliases still work', () => {
+  const row = { drug: 'Plavix (clopidogrel)', notes: '#, A90', section: 'MassHealth Alphabetic List' }
+  assert.ok(!auditRowNames(row).includes('clopidogrel'))
+  assert.ok(auditRowNames(row).some((name) => name.trim() === 'Plavix'))
+  assert.ok(auditRowNames({ ...row, notes: '', section: '' }).includes('clopidogrel'))
+  assert.ok(!auditRowNames({ ...row, section: '', pa: '' }).includes('clopidogrel'))
+})
+
+test('explicit product rows outrank reference-only parenthetical brands in SourceRx', () => {
+  const prime = auditRowNames({ drug: 'clopidogrel bisulfate tab 75 mg (Plavix)', layout: 'prime-mupdf' })
+  assert.ok(!prime.includes('Plavix'))
+  const texas = auditRowNames({ drug: 'PLAVIX (clopidogrel)', layout: 'texas-pdl-mupdf', status: 'Non-preferred' })
+  assert.ok(!texas.includes('clopidogrel'))
+  assert.ok(texas.includes('PLAVIX  '))
+  const generic = auditRowNames({ drug: 'dexlansoprazole cap 30 mg (Dexilant)', layout: 'sourcerx-mupdf' })
+  assert.ok(!generic.includes('Dexilant'))
+  assert.ok(generic.includes('dexlansoprazole cap 30 mg  '))
+  const brand = auditRowNames({ drug: 'DEXILANT - dexlansoprazole cap 30 mg', layout: 'sourcerx-mupdf' })
+  assert.ok(brand.includes('DEXILANT'))
+})
+
+test('a bare brand alias retains its source injection form and cannot match oral tablets', () => {
+  const source = { forms: new Set(['inject']) }
+  const alias = inheritAuditForms({ forms: new Set() }, source)
+  assert.equal(auditFormsCompatible(new Set(['tablet']), alias.forms), false)
+  assert.equal(auditFormsCompatible(new Set(['oral']), alias.forms), false)
+  assert.equal(auditFormsCompatible(new Set(['powder']), new Set(['tablet', 'inject', 'liquid'])), false)
+  assert.equal(auditFormsCompatible(new Set(['oral']), new Set(['powder'])), true)
+  assert.equal(auditFormsCompatible(new Set(['tablet']), new Set()), true)
+  assert.equal(inheritAuditForms({ forms: new Set(['liquid']) }, source).forms.has('liquid'), true)
+})
+
+
+test('generic aliases cannot contradict absence of the named product', () => {
+  const alias = { match: 'exact', strengthMiss: false, via: 'alias', brandish: false, claim: 'absent' }
+  assert.equal(auditMatchConfidence(alias), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary' }), 'high')
+  assert.equal(auditMatchConfidence({ ...alias, claim: 'covered-nopa' }), 'high')
+  assert.equal(auditMatchConfidence({ ...alias, claim: 'pa', brandish: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', strengthMiss: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
+})
+
+
+test('PDP generic reference brands do not establish brand coverage', () => {
+  const generic = auditRowNames({ drug: 'Nitrofurantoin Monohydrate (Generic Macrobid)', layout: 'uhc-md-pdp-mupdf', generic: true })
+  assert.ok(!generic.includes('Generic Macrobid'))
+  assert.ok(generic.includes('Nitrofurantoin Monohydrate  '))
+  const brand = auditRowNames({ drug: 'MACROBID (Oral Capsule)', layout: 'uhc-md-pdp-mupdf', generic: false })
+  assert.ok(brand.includes('MACROBID  '))
+})
