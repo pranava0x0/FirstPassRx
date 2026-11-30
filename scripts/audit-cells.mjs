@@ -279,6 +279,7 @@ function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
+  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: 'source row has an unresolved policy note, change notice or special status' }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
@@ -287,6 +288,7 @@ function evalRow(claim, r, ctx = {}) {
     return { status: 'OK', reason: 'restriction present in source' }
   }
   // covered, no PA claimed
+  if (f.nonformulary) return { status: 'AMBIGUOUS', reason: 'source lists this product as non-formulary; confirm exact benefit coverage' }
   if (claim.tier && f.tier && claim.tier !== f.tier) return { status: 'FLAG_MISMATCH', reason: `record tier ${claim.tier}; source tier ${f.tier}` }
   if (f.hasPa && !f.conditional) return { status: 'FLAG_MISMATCH', reason: 'record says no PA; source row has PA' }
   if (f.ageCond) return saysAge(txt) ? { status: 'OK', reason: 'age-limited PA acknowledged' } : { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}"); record silent on age` }

@@ -44,6 +44,8 @@ export function rowFacts(row) {
     ageLimit,
     step,
     brandPaMarker,
+    nonformulary: row.formularyStatus === 'nonformulary',
+    requiresPolicyReview: row.requiresPolicyReview === true,
     tier: numericTier,
     paText,
   }

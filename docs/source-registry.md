@@ -359,3 +359,32 @@ records or audit acceptances changed. Protected sources 67 → 68; legacy floors
 Validation: 44 reader fixtures, all 68 reviewed archived replays and the full suite (5,778 app
 tests) pass. Isolated double extraction and double registry builds produce identical bytes.
 Full strict gate: 314/510 pass, 196 need work; the outstanding gaps remain visible.
+
+## Highmark Formulary Navigator class results, November 30
+
+The 127 cited result pages for site 8103967260 contain real five-cell drug tables; the
+MassHealth-specific HTML reader returned no rows. A source-scoped reader now validates the
+exact headers, one result table, publisher-declared result count and known icon/title pairs.
+Only the primary brand/generic label becomes the drug name. Secondary generic references
+are retained separately, outside audit matching; mobile class copies and legends are excluded.
+Unexpected icons, changed titles, malformed cells or count mismatches fail before row writes.
+
+Independent per-page checks match all 2,788 result rows and PA 1,372 / QL 1,142 / day-limit 379
+markers. Numeric tiers: 1 = 839, 2 = 207, 3 = 1,738; four status cells are nonnumeric (three
+member-note icons, one special tier). All literal status/notes remain in the extracted rows.
+Tier 3's literal Non-Formulary label does not establish clean coverage. The auditor leaves such
+coverage claims ambiguous; it also leaves 201 rows with opaque member/change/special-status
+notes for policy review. No source claims or acceptance entries have been rewritten.
+
+113 multirow floors now protect 80% of their observed rows (at least two). The 14 single-product
+pages keep a one-row floor and remain outside multirow replay selection; the full source gate
+still checks their current caches. The search landing page has no product table and remains
+unsupported. Reviewed multirow sources 68 → 181; one-row sources 195 → 82. This count includes
+14 known legitimate singleton result pages and does not mean 82 unsupported documents.
+Two complete isolated extractions produce identical bytes for 127 row files plus their index.
+
+Validation: all 181 reviewed archived sources replay with zero failures. Full strict gate
+441/510 pass, 69 need work. Six Pennsylvania-guide audit: Highmark 103 OK, 34 ambiguous,
+117 mismatches, zero skips or acceptances. Of the mismatches, 116 come from the auditor
+conflating explicit nonformulary status with physical absence; one PA mismatch needs source
+review. These are triage findings, not 117 proven data errors. Registry builds are byte-stable.

@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Highmark result-table extraction · Fixed for 127 archived pages.** The
+  MassHealth HTML reader ignored Highmark's image-backed status cells. Scoped five-cell
+  parsing now validates result totals and literal icon meanings, without importing legends or
+  mobile class text. All 2,788 result rows and per-page PA/QL/day-limit counts match. 113 real
+  multirow floors added. Unknown statuses and opaque policy notes remain ambiguous in audits;
+  secondary generic labels cannot validate generic coverage. Code bug; no clinical edits.
+
 - **2026-11-30 · Worksheet readiness without policy or routing · Fixed.** Unknown approval
   criteria previously vanished from the checklist, allowing a generic draft to appear complete.
   Unknown criteria now remain unresolved; unverified intake/form routing adds its own pending
