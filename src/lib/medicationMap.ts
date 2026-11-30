@@ -150,8 +150,10 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
-    const unconfirmed = record.verification !== 'verified' || coverageUnconfirmed(record)
-    const status: MedStatus = f.item ? 'pa' : unconfirmed ? 'unknown' : 'preferred'
+    // A partly verified pick the plan lists (strength or form not printed, say) is still that
+    // plan's preferred product, as its own card shows; only a pick the list does not confirm is
+    // unknown. The cell keeps its verification level, and a state earns its star on verified cells.
+    const status: MedStatus = f.item ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
@@ -218,7 +220,7 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
         region: regions.get(stateCode) ?? stateCode,
         plans: sorted,
         best: best(plans.map((p) => p.status)),
-        allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred'),
+        allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred' && p.cells.some((c) => c.status === 'preferred' && c.verification === 'verified')),
         counts,
       }
     })

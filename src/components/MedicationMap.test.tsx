@@ -68,7 +68,8 @@ it('does not star a state whose preferred picks are only partially verified', as
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   window.history.replaceState({}, '', '/?med=biktarvy')
   render(<MedicationMap />)
-  expect(await screen.findByRole('button', { name: /^Virginia: Covered, no PA on 0 of 9/ })).toBeVisible()
+  // The plans do list the product, so they count; the star waits for fully verified cells.
+  expect(await screen.findByRole('button', { name: /^Virginia: Covered, no PA on 9 of 9/ })).toBeVisible()
   expect(screen.queryByRole('button', { name: /★/ })).toBeNull()
   expect(document.querySelector('.confetti')).toBeNull()
 })

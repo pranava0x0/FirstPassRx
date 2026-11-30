@@ -112,14 +112,24 @@ describe('status of one plan', () => {
     const g = tnWith((r) => { r.preferredRestriction = 'Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.' })
     expect(uhc(g).status).toBe('unknown')
   })
-  it('partial picks with empty restrictions stay unknown and never earn an all-preferred star', () => {
-    const g = tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = undefined })
+  it('a partly verified pick the plan lists counts as preferred but never earns an all-preferred star', () => {
+    const g = tnWith((r) => { r.verification = 'partial'; r.tier = 'Preferred generic - no PA required'; r.preferredRestriction = undefined })
     const plan = uhc(g)
-    expect(plan.status).toBe('unknown')
+    expect(plan.status).toBe('preferred')
+    expect(plan.cells[0]!.verification).toBe('partial')
     expect(plan.cells[0]!.sources.length).toBeGreaterThan(0)
     const state = buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [g]).states[0]!
-    expect(state.counts.unknown).toBeGreaterThan(0)
     expect(state.allPreferred).toBe(false)
+  })
+  it('a pick whose tier says the list does not carry it stays unknown at any verification level', () => {
+    for (const verification of ['partial', 'verified'] as const)
+      for (const tier of ['Not on PDL', 'Not printed for the tablet (the packet is Tier 2)', 'E (may be excluded from coverage)', 'Not listed in guide']) {
+        const g = tnWith((r) => { r.verification = verification; r.tier = tier; r.preferredRestriction = undefined })
+        expect(uhc(g).status, `${verification} ${tier}`).toBe('unknown')
+      }
+    // The tier is missing, not the product.
+    const stated = tnWith((r) => { r.verification = 'partial'; r.tier = 'Not stated on PDL (no tier column; PA flag only)'; r.preferredRestriction = undefined })
+    expect(uhc(stated).status).toBe('preferred')
   })
   it('explicit non-PDL or unconfirmed tiers do not become preferred even if metadata says verified', () => {
     for (const tier of ['Not a PDL class', 'Coverage unconfirmed — outside this PDL reference tool']) {
