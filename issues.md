@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Stale audit acceptances reused after claim/fact changes · Fixed.** Identity,
+  verdict and raw source text did not bind the reviewed claim or decoded flags/edition.
+  Acceptances now require both claim and complete matched-source fingerprints. Unchanged
+  reviews reuse; changed claim, same-raw decoded flags and reissued archives invalidate reuse.
+  All 274 historical entries stay in the ledger as history and require fresh review when
+  findings recur; none were backfilled or newly accepted. Code bug; clinical data unchanged.
+
 - **2026-11-30 · Renewal evidence required for initial PA requests · Fixed for labeled clauses.**
   Initial ALL sets included explicitly labeled renewal/reauthorization statements. Those
   statements now remain verbatim reference notes with source links, outside initial ALL/ANY

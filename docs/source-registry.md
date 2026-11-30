@@ -403,3 +403,12 @@ already-correct record.
 The same six-guide Highmark audit now yields 216 OK, 38 ambiguous, zero mismatches/skips or
 acceptances. No clinical edits or review acceptances were used. The 38 findings still need
 exact policy/name/strength review. Other payers in this audit retain 288 unsupported checks.
+
+### Acceptance review boundaries, November 30
+
+Raw source text alone no longer carries an older review across changes to claimed tier/reason
+or decoded row facts. New claim/source fingerprints bind all matched rows and their archive
+editions. The 274 older entries remain history and are not silently migrated. MA rerun:
+2,221 OK, seven mismatches, 82 missing, two age-qualified, 214 ambiguities and 35 skipped;
+zero accepted. Highmark six-guide result remains 216 OK / 38 ambiguous, with zero acceptances.
+No clinical records or real acceptance ledger entries were changed.

@@ -123,6 +123,54 @@ test('nonformulary claims verify their designation, absence and PA assertions in
   }
 })
 
+test('acceptances require the same reviewed claim, parsed facts and source edition', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-review-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    const record = { payerId: 'p', classId: 'clopidogrel', verification: 'verified', tier: 'Tier 1',
+      preferredAgent: { inn: 'clopidogrel' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [] }
+    const writeClaim = () => writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [record] },
+    ] }))
+    const row = { drug: 'clopidogrel tablet 75 mg', tier: '3', flags: [], raw: 'unchanged raw source text' }
+    const writeSource = (edition = 'fixture') => {
+      writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: edition } }))
+      writeFileSync(join(root, `data-gathering/rows/${edition}.json`), JSON.stringify({ layout: 'fixture', rows: [row] }))
+    }
+    const ledger = join(root, 'scripts/data/audit-accepted.json')
+    writeFileSync(ledger, JSON.stringify([{ guide: 'pa-example', payer: 'p', class: 'clopidogrel', kind: 'preferred',
+      drug: 'clopidogrel', status: 'FLAG_MISMATCH', raw: row.raw, reason: 'Historical review', reviewed: '2026-11-01' }]))
+    writeClaim(); writeSource()
+    const run = (...extra) => {
+      const result = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output', ...extra], { cwd: root, encoding: 'utf8' })
+      assert.equal(result.status, 0, result.stderr)
+      return JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks[0]
+    }
+    assert.equal(run().status, 'FLAG_MISMATCH', 'legacy review cannot silently authorize a current claim')
+    run('--accept-remaining') // Review only the synthetic fixture in this disposable directory.
+    const accepted = JSON.parse(readFileSync(ledger, 'utf8')).at(-1)
+    assert.match(accepted.claimFingerprint, /^[a-f0-9]{64}$/)
+    assert.match(accepted.sourceFingerprint, /^[a-f0-9]{64}$/)
+    assert.equal(run().status, 'ACCEPTED')
+    record.tier = 'Tier 2'; writeClaim()
+    assert.equal(run().status, 'FLAG_MISMATCH', 'changed claim still has the same verdict, but was not reviewed')
+    record.tier = 'Tier 1'; writeClaim()
+    assert.equal(run().status, 'ACCEPTED')
+    row.flags.push('QL'); writeSource()
+    assert.equal(run().status, 'FLAG_MISMATCH', 'changed decoded flags must invalidate review even with identical raw text')
+    row.flags = []; writeSource('reissued')
+    assert.equal(run().status, 'FLAG_MISMATCH', 'a different source edition must be reviewed')
+    assert.equal(JSON.parse(readFileSync(ledger, 'utf8'))[0].reason, 'Historical review')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('Ohio BvG preference does not contradict generic PA or establish missing generic coverage', () => {
   const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-bvg-'))
   try {

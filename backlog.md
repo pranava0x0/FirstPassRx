@@ -11,6 +11,13 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Audit acceptance fingerprints — DONE 2026-11-30.** Reuse now requires the reviewed
+  claim and all matched parsed source facts/editions to agree. Regression covers unchanged
+  reuse, changed claim, same-raw changed flags and changed edition. The 274 raw-only historical
+  entries remain history; re-review currently recurring findings rather than backfill hashes.
+  Current MA audit: 2,221 OK, seven mismatches, 82 missing matches, two age-qualified, 214
+  ambiguities, 35 skips and zero acceptances. These are review findings, not all clinical errors.
+
 - **Aetna VA JSON has contradictory NDC coverage** (high; 2026-11-29). Pinned v37 lists
   dapagliflozin NDCs 33342058607 / 33342058507 as both Preferred/QL and State PDL Non-Preferred/
   no QL. Reader now fails closed; needs a corrected publisher edition and reviewed pin update.
