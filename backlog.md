@@ -98,7 +98,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   - **Missing-policy/routing readiness — DONE 2026-11-30:** unresolved criteria and intake/form
     routing remain pending, visible and present in incomplete copy/PDF exports. Synthetic
     Maryland CareFirst case stays 4/6; mobile/desktop and PDF text checked. ALL/ANY copy no
-    longer promises approval. Renewal-in-ALL remains separately open below.
+    longer promises approval. Labeled renewal clauses are separated from initial requirements below.
   - Extend deterministic UAT beyond the old six tasks: keyboard/empty search, comparison
     strength isolation, map unknowns, worksheet context isolation and incomplete exports.
     Existing raw process-note and hidden-direction tasks remain separately tracked below.
@@ -1498,7 +1498,13 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 - **build-seo --check fails every new day with no data change** (medium): `scripts/build-seo.mjs` stamps today into sitemap lastmod and llms.txt "as of", so the pretest check goes stale at midnight. Derive the date from the newest guide `asOf`/capture date instead. Found by the 2026-10-28 burndown.
 
-- **PA checklists: reauthorization lines inside initial-approval "all" sets (medium, 2026-11-02).** 21 paRequired items outside MD/AL/DC carry a "Reauthorization: …" criterion in a `criteriaMode: "all"` set, so `criteriaDone()` makes an initial request require renewal evidence. Codex flagged the same shape for Alabama's pediatric stable-therapy item (fixed in PR #27 by folding it into the trial statement). Either strip renewal lines at apply time or add a per-criterion `phase: "renewal"` the checklist skips.
+- **PA checklists: renewal clauses inside initial ALL sets — DONE 2026-11-30.** All 21
+  affected `paRequired` items now keep explicitly labeled Renewal / Reauthorization clauses
+  outside initial ALL/ANY scoring. Verbatim notes and source links stay visible and in
+  copy/PDF. The worksheet and letter explicitly identify an initial request. A renewal-only
+  excerpt cannot satisfy initial-policy readiness. Dataset guard covers every labeled clause;
+  Illinois LAI checked live at mobile/desktop and its two-page PDF independently read. A full
+  renewal workflow and unlabeled conditional policy branches still need separate curation.
 
 - **(low, 2026-11-04) Two strength gaps left after the combination-pricing pass.** QVAR 40 mcg (3 cells):
   GoodRx won't pin 40 mcg and Cost Plus carries no beclomethasone. Estradiol 0.025 mg weekly patch, Cost

@@ -390,6 +390,28 @@ describe('FirstPassRx app', () => {
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
   })
 
+  it('shows renewal clauses as reference notes rather than initial-request requirements', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState({}, '', '/?guide=il-antipsychotics&plan=il-medicaid&class=antipsychotic-lai')
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: 'Invega Sustenna (paliperidone palmitate)' })
+    const card = heading.closest('.rx-option-card') as HTMLElement
+    await user.click(within(card).getByRole('button', { name: /request pa/i }))
+    const form = within(card)
+    expect(form.getByText(/Initial request worksheet/)).toBeVisible()
+    expect(form.getAllByRole('radiogroup', { name: /^Criterion/ })).toHaveLength(3)
+    expect(card.querySelector('.pa-criteria')).not.toHaveTextContent('Renewal:')
+    expect(form.getByText('Renewal: documented adherence and clinical response to the LAI (renewal every 6 months).', { exact: true })).toBeVisible()
+    for (let i = 1; i <= 3; i++) {
+      await user.click(within(form.getByRole('radiogroup', { name: `Criterion ${i}: met or not` })).getByRole('radio', { name: 'Met' }))
+      await user.type(form.getByLabelText(`Chart evidence for criterion ${i}`), 'TEST ONLY dated evidence')
+    }
+    expect(card.querySelector('.pa-builder__check li')).toHaveClass('is-done')
+    expect(card.querySelector('.pa-builder__letter')).toHaveTextContent('RENEWAL POLICY NOTES (reference only):')
+    await user.click(form.getByRole('button', { name: 'Clear worksheet' }))
+    expect(card.querySelector('.pa-builder__check li')).not.toHaveClass('is-done')
+  })
+
   // Codex review on PR 19: the aka (e.g. "statewide PDL binds every Medicaid MCO") was only a
   // tooltip after the picker compaction, invisible on touch devices.
   it('shows the plan alias / coverage scope as visible text', async () => {

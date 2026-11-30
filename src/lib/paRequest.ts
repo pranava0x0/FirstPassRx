@@ -137,9 +137,20 @@ export function preferredAlternatives(record: FormularyRecord, item: PaItem): st
   )
 }
 
+/** Keep explicitly labeled renewal clauses verbatim, outside this initial-request checklist. */
+export function partitionPaCriteria(criteria: readonly string[] = []): { initial: string[]; renewal: string[] } {
+  const initial: string[] = []
+  const renewal: string[] = []
+  for (const text of criteria) {
+    const target = /^(?:renewal(?:\s+only)?\s*:|reauthorization\s+requires\b)/i.test(text.trim()) ? renewal : initial
+    target.push(text)
+  }
+  return { initial, renewal }
+}
+
 export function emptyPaRequest(record: FormularyRecord, item: PaItem): PaRequestInput {
   return {
-    criteria: (item.criteria ?? []).map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
+    criteria: partitionPaCriteria(item.criteria).initial.map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
     diagnosis: '',
     regimen: '',
     quantity: '',
@@ -268,6 +279,7 @@ export function buildPaRequest(
     input.expedited ? 'EXPEDITED REVIEW REQUESTED' : 'Standard review',
     `To: ${payer.name}${payer.pbm ? ` (pharmacy benefit: ${payer.pbm})` : ''} — Pharmacy Prior Authorization`,
     `Plan: ${payer.productName} (${payer.formularyId})`,
+    'Request type: Initial authorization',
     ...(submissionLine(payer)
       ? [`Send to: ${submissionLine(payer)}${sourceUrls.submission?.length ? ` (source: ${sourceUrls.submission.join(', ')})` : ''}`]
       : ['Send to: [Confirm the plan intake channel and required form]']),
@@ -300,7 +312,14 @@ export function buildPaRequest(
     if (sourceUrls.criteria?.length) lines.push(`Criteria source: ${sourceUrls.criteria.join(', ')}`)
     lines.push('')
   } else {
-    lines.push('Plan approval criteria: [Confirm the current policy for this drug, indication and initial or renewal request]', '')
+    lines.push('Plan approval criteria: [Confirm the current policy for this drug, indication and initial request]', '')
+  }
+
+  const renewalNotes = partitionPaCriteria(item.criteria).renewal
+  if (renewalNotes.length) {
+    lines.push('RENEWAL POLICY NOTES (reference only):', ...renewalNotes)
+    if (sourceUrls.criteria?.length) lines.push(`Renewal notes source: ${sourceUrls.criteria.join(', ')}`)
+    lines.push('')
   }
 
   if (input.steps.length > 0) {

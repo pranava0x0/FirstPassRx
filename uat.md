@@ -168,3 +168,17 @@ stays 0/5; adding its evidence and the generic fields/step answers reaches 5/5 w
 Invega Sustenna reproduces the known renewal-in-ALL issue: the fourth radio group requires
 renewal response documentation alongside initial diagnosis/age/tolerance. No synthetic inputs
 were entered in that worksheet. This remains a separately tracked phase-scope correction.
+
+## 2026-11-30 initial-request phase correction
+
+Illinois Medicaid LAI / Invega Sustenna: three initial criterion groups, followed by the
+verbatim renewal clause as a sourced reference note. At 375×812 and 1280×800, evidence for
+all three completes the criteria item (1/6); unknown routing and generic fields stay pending.
+Copy and the independently read two-page PDF say “Request type: Initial authorization” and
+preserve the renewal note under a reference-only heading, without a MET/Not-met answer.
+No overflow at either size; screenshots inspected. Clear restores 0/6; clipboard restored.
+
+Pure tests cover initial ALL/ANY scoring, renewal-only excerpts and incidental mentions of
+renewal that must remain initial text. A dataset guard checks every currently labeled renewal
+clause, including preferred-agent criteria. This closes the observed initial-request blocker;
+it does not implement or certify renewal requests or unstructured conditional policy branches.

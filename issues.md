@@ -2,6 +2,14 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Renewal evidence required for initial PA requests · Fixed for labeled clauses.**
+  Initial ALL sets included explicitly labeled renewal/reauthorization statements. Those
+  statements now remain verbatim reference notes with source links, outside initial ALL/ANY
+  scoring. Worksheet and exports state initial authorization. Renewal-only excerpts keep the
+  initial-policy check unresolved. Illinois Sustenna has three initial radio groups; evidenced
+  initial criteria complete the criteria check without renewal answers. Clipboard/PDF and
+  mobile/desktop checked; synthetic answers cleared. Code bug, no source/data rewrite.
+
 - **2026-11-30 · Audit conflated nonformulary status with absence · Fixed.** All nonformulary
   items were treated as claims of physical absence. Now explicit source designations, actual
   absence claims and PA/ST assertions are checked separately. A missing row or generic alias
