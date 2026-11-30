@@ -428,3 +428,13 @@ stream the 112 MB sheet XML, retain identifier type/strength/form and benefit sc
 unknown coverage, and handle conditional policy gates without converting them to blanket PA
 or unrestricted coverage. Do not run the generic HTML/PDF reader or raise the floor merely
 from workbook row counts. No need to re-fetch this pinned edition to establish its format.
+
+### Highmark class-result HTML — 2026-11-30
+
+All 127 cited site-8103967260 result pages now parse their literal product/status/restriction
+cells. All 2,788 rows match each page's displayed count; independent per-page PA/QL/day-limit
+counts also agree. 113 multirow floors raised; 14 genuine singleton pages retain floor 1.
+The landing page still has no result table. Secondary generic labels are references, not
+independent generic coverage evidence. Tier-3 nonformulary status and 201 opaque policy-note
+rows cannot establish unrestricted coverage. Follow up those notes from their policies before
+changing clinical claims; do not convert audit findings into blanket acceptances.

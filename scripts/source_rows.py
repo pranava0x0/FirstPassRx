@@ -23,6 +23,7 @@ import time
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Optional
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, site.getusersitepackages())
 
@@ -1781,6 +1782,146 @@ def extract_mhdl_html(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return rows, {"layouts": {"mhdl": 1}, "table": table}
 
 
+class HighmarkParser(HTMLParser):
+    """Only the five physical result cells; legends and mobile class copies are not drugs."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.active = False
+        self.tables = 0
+        self.cells: list[dict[str, Any]] = []
+        self.cell: Optional[dict[str, Any]] = None
+        self.headers: list[str] = []
+        self.rows: list[list[dict[str, Any]]] = []
+        self.page_text: list[str] = []
+        self.skip = 0
+        self.span_depth = 0
+        self.name_depth: Optional[int] = None
+        self.name_buf: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        a = dict(attrs)
+        if tag in ('script', 'style'):
+            self.skip += 1
+        if self.skip:
+            return
+        if tag == 'table':
+            if self.active:
+                raise ValueError('Nested Highmark result table')
+            self.active = a.get('id') == 'tblResults'
+            self.tables += int(self.active)
+        if not self.active:
+            return
+        if tag == 'tr':
+            self.cells = []
+        elif tag in ('th', 'td'):
+            self.cell = {'kind': tag, 'text': [], 'images': [], 'names': []}
+        elif tag == 'span':
+            self.span_depth += 1
+            if self.cell is not None and a.get('class') in ('brandName', 'genericName'):
+                self.name_depth = self.span_depth
+                self.name_buf = []
+        elif tag == 'img' and self.cell is not None:
+            self.cell['images'].append(a)
+        elif tag == 'br' and self.cell is not None:
+            self.cell['text'].append(' ')
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ('script', 'style'):
+            self.skip = max(0, self.skip - 1)
+            return
+        if not self.active or self.skip:
+            return
+        if tag == 'span':
+            if self.name_depth == self.span_depth and self.cell is not None:
+                name = norm_space(''.join(self.name_buf))
+                if name:
+                    self.cell['names'].append(name)
+                self.name_depth = None
+            self.span_depth -= 1
+        elif tag in ('th', 'td') and self.cell is not None:
+            self.cell['text'] = norm_space(' '.join(self.cell['text']))
+            self.cells.append(self.cell)
+            self.cell = None
+        elif tag == 'tr' and self.cells:
+            if all(c['kind'] == 'th' for c in self.cells):
+                self.headers = [c['text'] for c in self.cells]
+            elif all(c['kind'] == 'td' for c in self.cells):
+                self.rows.append(self.cells)
+            else:
+                raise ValueError('Mixed Highmark header/product row')
+        elif tag == 'table':
+            self.active = False
+
+    def handle_data(self, data: str) -> None:
+        if self.skip:
+            return
+        self.page_text.append(data)
+        if self.active and self.cell is not None:
+            self.cell['text'].append(data)
+            if self.name_depth is not None:
+                self.name_buf.append(data)
+
+
+def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    parser = HighmarkParser()
+    parser.feed(text)
+    parser.close()
+    expected = ['Brand Name Generic Name', 'Therapeutic Class Sub-Class', 'Dose/Strength', 'Status', 'Notes & Restrictions']
+    counts = re.findall(r'\b(\d+) drug\(s\) found\b', norm_space(' '.join(parser.page_text)))
+    if parser.tables != 1 or parser.headers != expected or len(counts) != 1:
+        raise ValueError('Unrecognized Highmark result table or count')
+    if not parser.rows or len(parser.rows) != int(counts[0]):
+        raise ValueError('Highmark displayed total differs from extracted product rows')
+    # Literal icon titles from this plan's archived tier/restriction legends.
+    icons = {
+        'icon_set1_T1.gif': ('Tier 1/ Formulary Generic Drug', ''),
+        'icon_set1_T2.gif': ('Tier 2 / Formulary Brand Drug', ''),
+        'icon_set1_T3.gif': ('Tier 3 /Non-Formulary Drug', ''),
+        'icon_set1_PA.gif': ('Prior Authorization', 'PA'),
+        'icon_set1_QL.gif': ('Quantity Limit', 'QL'),
+        'icon_days_supply_limit.gif': ('Day Supply Limit', 'DL'),
+        'icon_set1_SPT.gif': ('Specialty Tier', 'SP'),
+        'icon_set1_SPP.gif': ('Specialty Pharmacy', 'SP'),
+        'icon_restriction_note_1.gif': ('Member Note', ''),
+        'icon_binoculars.gif': ('Market Watch', ''),
+        'icon_Upcoming_Change.gif': ('Upcoming Changes', ''),
+        'icon_Copay_Armor_Icon.gif': ('Copay Armor', ''),
+        'ZZ_HPMP_generic_cost.gif': ('Low-Cost Generic Rx', ''),
+        'icon_asterisk.gif': ('Special Tier', ''),
+    }
+    rows: list[dict[str, Any]] = []
+    for cells in parser.rows:
+        if len(cells) != 5 or not cells[0]['names'] or not cells[0]['text'].startswith(cells[0]['names'][0]):
+            raise ValueError('Unreadable Highmark product cells')
+        if len(cells[3]['images']) != 1 or cells[3]['text']:
+            raise ValueError('Unreadable Highmark status cell')
+        titles: list[str] = []
+        flags: list[str] = []
+        for img in cells[3]['images'] + cells[4]['images']:
+            filename = (img.get('src') or '').rsplit('/', 1)[-1]
+            if filename not in icons:
+                raise ValueError(f'Unknown Highmark status/restriction icon: {filename}')
+            title, flag = icons[filename]
+            if img.get('title') != title and not (filename == 'icon_restriction_note_1.gif' and not img.get('title')):
+                raise ValueError(f'Changed Highmark icon meaning: {filename}')
+            titles.append(title)
+            if flag and flag not in flags:
+                flags.append(flag)
+        status = titles[0]
+        match = re.fullmatch(r'Tier ([123])\s*/\s*(?:Non-)?Formulary (?:Generic |Brand )?Drug', status)
+        tier = match[1] if match else ''
+        review = not tier or bool(cells[4]['text']) or any(t in titles for t in ['Member Note', 'Market Watch', 'Upcoming Changes', 'Special Tier'])
+        drug = cells[0]['names'][0]
+        notes = '; '.join([cells[4]['text'], *titles[1:]]).strip('; ')
+        rows.append({'drug': drug, 'genericReference': '; '.join(cells[0]['names'][1:]),
+                     'tier': tier, 'status': status, 'formularyStatus': 'nonformulary' if tier == '3' else 'formulary' if tier else 'unknown',
+                     'notes': notes, 'flags': flags, 'requiresPolicyReview': review,
+                     'section': cells[1]['text'], 'doseStrength': cells[2]['text'],
+                     'raw': f'{drug} | {cells[2]["text"]} | {status} | {notes}'})
+    return rows, {'layouts': {'highmark-results-html': 1}, 'declared_rows': int(counts[0])}
+
+
 # ---------------------------------------------------------------- driver
 
 def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1842,7 +1983,12 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
     elif data[:5] == b"%PDF-":
         rows, stats = extract_pdf(path, source_url=url)
     elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
-        rows, stats = extract_mhdl_html(path)
+        location = urlsplit(url)
+        query = parse_qs(location.query)
+        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
+            rows, stats = extract_highmark_html(data.decode('utf-8'))
+        else:
+            rows, stats = extract_mhdl_html(path)
     else:
         rows, stats = [], {"layouts": {}, "note": "unsupported content type"}
     layout = ",".join(sorted(stats.get("layouts", {}))) or "none"

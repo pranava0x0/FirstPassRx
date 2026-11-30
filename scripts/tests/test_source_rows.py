@@ -16,6 +16,63 @@ def word(x: float, y: float, text: str) -> tuple:
     return (x, y, x + len(text) * 5, y + 10, text, 0, 0, 0)
 
 
+class HighmarkHtml(unittest.TestCase):
+    def fixture(self) -> str:
+        return '''<html><p>2 drug(s) found</p><table id="tblResults"><tr>
+        <th>Brand Name<br>Generic Name</th><th>Therapeutic Class<br>Sub-Class</th>
+        <th>Dose/Strength</th><th>Status</th><th>Notes &amp; Restrictions</th></tr>
+        <tr><td><span class="brandName">Example Brand Tablet 10 Mg</span>
+        <span class="genericName">reference generic</span><a>mobile class</a></td>
+        <td>Class / Subclass</td><td>Tablet 10 mg</td>
+        <td><img src="images/icon_set1_T3.gif" title="Tier 3 /Non-Formulary Drug"></td>
+        <td><img src="/images/icon_set1_QL.gif" title="Quantity Limit"></td></tr>
+        <tr><td><span class="genericName">Example Generic Tablet 20 Mg</span></td>
+        <td>Class / Subclass</td><td>Tablet 20 mg</td>
+        <td><img src="images/icon_set1_T1.gif" title="Tier 1/ Formulary Generic Drug"></td>
+        <td><img src="/images/icon_set1_PA.gif" title="Prior Authorization">
+        <img src="images/icon_restriction_note_1.gif"></td></tr></table>
+        <table id="tblRestrictionDefinition"><tr><td><img src="images/icon_set1_PA.gif"
+        title="Prior Authorization">Legend, not another drug</td></tr></table></html>'''
+
+    def test_result_cells_keep_product_status_and_independent_icons(self) -> None:
+        rows, stats = P.extract_highmark_html(self.fixture())
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'Example Brand Tablet 10 Mg')
+        self.assertEqual(rows[0]['genericReference'], 'reference generic')
+        self.assertNotIn('mobile class', rows[0]['drug'])
+        self.assertEqual(rows[0]['tier'], '3')
+        self.assertEqual(rows[0]['formularyStatus'], 'nonformulary')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+        self.assertEqual(stats['declared_rows'], 2)
+
+    def test_unknown_icons_headers_counts_and_unreadable_rows_fail_closed(self) -> None:
+        for bad in [self.fixture().replace('2 drug(s)', '3 drug(s)'),
+                    self.fixture().replace('Dose/Strength', 'Unknown column'),
+                    self.fixture().replace('icon_set1_T3.gif', 'unknown.gif'),
+                    self.fixture().replace('Tier 3 /Non-Formulary Drug', 'Changed tier meaning'),
+                    self.fixture().replace('class="brandName"', 'class="unknownName"'),
+                    self.fixture().replace('<td>Tablet 10 mg</td>', '')]:
+            with self.subTest(bad=bad[:80]), self.assertRaises(ValueError):
+                P.extract_highmark_html(bad)
+
+    def test_scoped_driver_and_failed_extraction_do_not_write_rows(self) -> None:
+        url = 'https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&targetScreen=3&drugBrandListBaseTC=fixture'
+        with TemporaryDirectory() as d:
+            out = Path(d); archive = out / 'fixture.html'; archive.write_text(self.fixture())
+            index = {}
+            with patch.object(P, 'fetch', return_value=(archive, 'fixture', 'capture')):
+                P.process(url, out, True, index)
+                self.assertEqual(index[url]['layout'], 'highmark-results-html')
+                (out / 'fixture.json').unlink(); index.clear()
+                archive.write_text(self.fixture().replace('2 drug(s)', '3 drug(s)'))
+                with self.assertRaises(ValueError):
+                    P.process(url, out, True, index)
+            self.assertEqual(index, {})
+            self.assertFalse((out / 'fixture.json').exists())
+
+
 class FormularyNavigatorJson(unittest.TestCase):
     def payload(self, records: Optional[list[dict]] = None) -> bytes:
         item = {'ndc': '00000000001', 'ndc_label_name': 'Example Tablet 10 MG Oral',
