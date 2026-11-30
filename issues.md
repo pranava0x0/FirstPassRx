@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Cell auditor trusted invalid cached rows · Fixed.** Extraction failure or
+  `--no-extract` could leave nonempty stale/wrong-edition/below-floor rows supplying verdicts.
+  The auditor now shares registry cache validation, rejects unpinned sources, and reports
+  reason codes in `sourceIssues` and skipped checks. Strict all-skipped fixtures fail. Live MA
+  found an unpinned 35-row Table 3 cache; a fresh read does not establish an archive pin.
+  Highmark six-guide counts stay 216 OK / 38 ambiguous. Code bug; no claim edits.
+
 - **2026-11-30 · Stale audit acceptances reused after claim/fact changes · Fixed.** Identity,
   verdict and raw source text did not bind the reviewed claim or decoded flags/edition.
   Acceptances now require both claim and complete matched-source fingerprints. Unchanged

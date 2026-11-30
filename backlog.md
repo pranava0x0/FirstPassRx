@@ -11,6 +11,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Cell-audit cache provenance — DONE 2026-11-30.** The auditor reuses registry checks for
+  pinned edition, current reader, floor, layout, row shape and failed pages. Invalid nonempty
+  caches supply no facts; reports expose reason codes and strict all-skipped runs fail.
+  MHDL Table 3's old 35-row cache has no archive pin and is now ignored until archived/reviewed.
+
 - **Audit acceptance fingerprints — DONE 2026-11-30.** Reuse now requires the reviewed
   claim and all matched parsed source facts/editions to agree. Regression covers unchanged
   reuse, changed claim, same-raw changed flags and changed edition. The 274 raw-only historical

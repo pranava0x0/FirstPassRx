@@ -314,3 +314,16 @@ After reviewed NC corrections, the six-guide audit is 261 OK, zero acceptances, 
 step flag on p.23; the other 30 are UHC findings, including E-tier versus not-printed semantics.
 All 122 skips are Medicaid. 806 alternative notes trigger the existing PA/step detectors across
 the dataset; these are unreviewed role candidates, not automatically valid migrations.
+
+## Cache provenance inside audits (2026-11-30)
+
+`--no-extract` skips extraction, not validation. A nonempty cache must agree with the pinned
+registry edition and index, current `source_rows.py` signature, reviewed row floor, recognized
+layout, row-shape guards and failed-page checks. The auditor and registry share the same cache
+validator. Invalid cached facts are ignored; `report.json.sourceIssues` identifies the URL and
+reason codes, and a wholly skipped strict audit exits nonzero. Archive byte integrity remains
+the separate source-registry gate; the auditor does not re-download or re-hash all archives.
+
+MHDL Table 3 had 35 old rows but no archive/pin. A live targeted read still has 35 rows, but
+fresh extraction alone cannot validate that source edition. Keep it unpinned until the
+archive is captured, scanned and reviewed; do not substitute cached rows for provenance.
