@@ -368,3 +368,20 @@ or skipped/accepted. The count/fact review closes extraction floors, not these c
 
 CountyCare checkpoint validation: full suite passed (5,791 app tests plus script/Python
 fixtures); production build passed with the existing large-chunk warning. No dependency changes.
+
+## Successful rows still require a confident product/strength match (2026-11-30)
+
+PR #43 review found that a nonformulary 10 mg row could validate a 20 mg claim because
+only non-OK verdicts were downgraded for low match confidence. Spec: no low-confidence
+match can establish a claim, even when the candidate row agrees. All such outcomes remain
+ambiguous; exact source facts remain visible. No audit acceptance or clinical record changed.
+
+Regression first reproduced false OK. Isolated --strict now exits 1 for 20 mg with only
+10 mg evidence and 0 after the claim is changed to the actual 10 mg source strength.
+MA: 1,979 OK / 82 missing / four mismatches / two age-qualified / 459 ambiguous / 35 skipped.
+Highmark six guides: 186 OK / 68 ambiguous / no mismatch, missing or accepted (288 other-payer
+checks skipped). The higher ambiguity counts reveal uncertainty previously hidden by an OK
+verdict; these are not newly confirmed clinical errors.
+
+Full validation after the confidence correction: 5,791 app tests, script fixtures and
+49 reader tests passed; all 184 protected source caches pass. Review finding 4735435376 addressed.

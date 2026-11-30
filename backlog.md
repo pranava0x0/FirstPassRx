@@ -119,6 +119,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
     Ensure a confirmed gate has the correct badge and request action.
+  - **Low-confidence audit success — DONE 2026-11-30 (PR review):** an agreeing source row
+    cannot validate another strength or a fuzzy product match. Strict regression covers
+    different/exact nonformulary strengths. MA now has 459 ambiguous checks (243 formerly
+    false-confidence OK), four mismatches; no acceptances. Review these against exact sources.
   - **Audit formulation matching — observed cases DONE 2026-11-30:** shared routes no
     longer erase known forms; unnamed-form generic rows survive solid preference; mEq
     strength misses remain uncertain. MA audit has four mismatches, 216 ambiguous and no

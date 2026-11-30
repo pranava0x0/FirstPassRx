@@ -421,7 +421,9 @@ function runCheck({ kind, drug, claim, urls, index }) {
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
-    if (res.conf === 'low' && status !== 'OK') {
+    // Agreement with another strength or a fuzzy alias cannot prove this claim,
+    // even when that other row happens to carry the expected designation/flags.
+    if (res.conf === 'low') {
       reason = `(low-confidence ${res.tier} name/strength match) ${reason}`
       status = 'AMBIGUOUS'
     }

@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Low-confidence audit successes · Fixed (PR #43 review).** Agreement
+  with a different strength or fuzzy product match bypassed uncertainty when the row verdict
+  was OK, including nonformulary designations. Every low-confidence result is now ambiguous.
+  Isolated strict CLI regression fails for 20 mg backed only by 10 mg, while exact 10 mg
+  passes. MA now 1,979 OK / 459 ambiguous / four mismatches; no data edits or acceptances.
+
 - **2026-11-30 · CountyCare zero-row BCBS fallback · Fixed.** Both cited January/July
   editions use Preferred / Preferred-PA, not the generic BCBS label structure. Source-scoped
   physical tier cells now recover 1,887 / 1,871 rows with independently matching status and
