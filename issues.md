@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · MassHealth Table 3 missing archive · Fixed.** The old manifest fetch timed
+  out while a separate cache retained 35 rows. Targeted archival capture now succeeds (200),
+  passes the secret scan, and matches all older parsed facts. Independent physical row count
+  35, PA count 28; regression floor 28. Archive/index/registry agree. Source availability gap;
+  clinical records and dates unchanged. Four other archive gaps remain.
+
 - **2026-11-30 · Cell auditor trusted invalid cached rows · Fixed.** Extraction failure or
   `--no-extract` could leave nonempty stale/wrong-edition/below-floor rows supplying verdicts.
   The auditor now shares registry cache validation, rejects unpinned sources, and reports
