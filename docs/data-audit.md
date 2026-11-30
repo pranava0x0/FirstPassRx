@@ -385,3 +385,22 @@ verdict; these are not newly confirmed clinical errors.
 
 Full validation after the confidence correction: 5,791 app tests, script fixtures and
 49 reader tests passed; all 184 protected source caches pass. Review finding 4735435376 addressed.
+
+## Explicit reviewed singleton floors (2026-11-30)
+
+Spec: minRows=1 is reviewed only when source-row-floors.json explicitly contains that URL
+with value 1. The implicit legacy default does not confer review. Multirow selection remains
+unchanged. Both cached and replay modes use this same selection and retain every provenance,
+archive, shape, signature and minimum-row check. A valid singleton passes; collapse to zero
+fails; an unreviewed legacy URL remains outside the protected set.
+
+Added explicit floor 1 for the 14 Highmark result pages previously independently reviewed
+as single-product pages; none changed source pins or clinical records. Cached check now
+passes 198 documents with 65 other row sources outside its scope. Registry builds are
+byte-identical. Reader signature unchanged by this gate-only correction.
+
+The expanded replay passed all 198 archived documents with zero unvalidated caches or
+failures. The other 65 row sources remain explicitly outside the reviewed regression set.
+
+Full suite after singleton gate integration passed: 5,796 app tests, script fixtures and
+58 Python tests. The protected-set expansion adds checks; it does not waive legacy failures.

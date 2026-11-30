@@ -125,7 +125,11 @@ async function main() {
   if (JSON.stringify(scopes(registry)) !== JSON.stringify(scopes(current))) throw new Error('Source registry scopes are stale; sources:build and review')
   if (args.includes('--check-registry')) { console.log(`Registry scopes match ${registry.length} cited documents.`); return }
   const only = args.find((a) => a.startsWith('--only='))?.slice(7)
-  const targets = registry.filter((r) => (!cached || r.minRows > 1) && (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
+  // Explicit one-row floors represent reviewed singleton documents. The default one-row
+  // floor is only a legacy placeholder and must not silently become a reviewed source.
+  const reviewedFloors = read('scripts/data/source-row-floors.json')
+  const targets = registry.filter((r) => (!cached || r.minRows > 1 || (r.minRows === 1 && reviewedFloors[r.url] === 1)) &&
+    (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
   if (!targets.length) throw new Error(cached ? 'No source with a reviewed row floor matches this selection' : 'No source matches --only')
   const signature = digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12)
   const archives = latestArchives(manifest)
