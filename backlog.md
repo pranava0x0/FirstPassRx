@@ -104,6 +104,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step shortcuts skip nonformulary entries. Source reasons remain verbatim; absence no longer
     earns an "Excluded" badge. Mobile/desktop checked. Quantity-only items misfiled as `pa` still
     require source-by-source review; no automatic reclassification.
+  - **Inverse BOGL banners — NY UHC DONE 2026-11-30:** patch, progesterone and vaginal
+    tablet records described ordinary generic preference but enabled brand-required warnings.
+    Checked all three generic/brand pairs against pinned PDL pp.37/39/40, cleared those flags,
+    and retained the genuine MassHealth BOGL control. Other source-specific BOGL reviews remain.
   - **Cost-tier-only PA action — Provera DONE 2026-11-30:** NY UHC menopause's brand
     medroxyprogesterone row is Tier 4 with no PA/ST/QL symbol in the pinned January PDL,
     p.39. Moved that item to alternatives; source IDs and actual capture date retained.
