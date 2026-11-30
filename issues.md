@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Comparison substitutes disjoint strengths · Fixed.** UHC's own strength
+  split was already correct, but NYRx's only 500 mg listing appeared as covered for a
+  625/750 mg query. Strength filtering now applies to every finding/plan, even without
+  a matching opposite-role row. Disjoint named strengths return unknown. Unit-aware mass
+  and concentration comparisons prevent false numerical equivalence. No clinical data edits.
+
 - **2026-11-30 · Audit formulation matching · Fixed for observed cases.** A shared vaginal
   or oral route masked different dosage forms; insert was itself classified as the vaginal
   route. Separated insert and require compatible explicit forms/routes. Solid preference now
