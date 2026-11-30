@@ -182,3 +182,11 @@ Pure tests cover initial ALL/ANY scoring, renewal-only excerpts and incidental m
 renewal that must remain initial text. A dataset guard checks every currently labeled renewal
 clause, including preferred-agent criteria. This closes the observed initial-request blocker;
 it does not implement or certify renewal requests or unstructured conditional policy branches.
+
+## 2026-11-30 Provera cost-tier correction
+
+NY / UHC commercial / menopause / progestogen: six option cards. PROVERA is an Alternative
+with Tier 4 and Compare plans only, without PA request/appeal controls. Checked DOM and
+screenshots at 375×812 and 1280×800; no horizontal overflow. Final coverage wording states
+that the cited row has no restriction flags. This source-specific correction does not resolve
+other misfiled quantity-only or cost-tier candidates.

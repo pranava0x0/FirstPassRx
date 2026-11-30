@@ -9,7 +9,7 @@
   "unitNoun": "medication",
   "tagline": "",
   "dataStatus": "mixed",
-  "lastUpdated": "2026-07-06",
+  "lastUpdated": "2026-11-30",
   "capturedAt": "2026-07-06",
   "payers": [
     {
@@ -977,6 +977,13 @@
           "sourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ]
+        },
+        {
+          "drug": "PROVERA (brand medroxyprogesterone)",
+          "note": "Tier 4; the cited row has no restriction flags.",
+          "sourceIds": [
+            "ny-uhc-commercial-menopause-ht-source-2026-07"
+          ]
         }
       ],
       "paRequired": [
@@ -987,20 +994,12 @@
           "sourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ]
-        },
-        {
-          "drug": "PROVERA (brand medroxyprogesterone)",
-          "outcome": "pa",
-          "reason": "Tier 4 (highest cost) per the PDL, marked '4' with no further QL/PA flag in the source text -- included here as the highest-cost brand path when generic is preferred; note: not formally PA-flagged, but Tier 4 is the plan's designated highest-cost tier",
-          "sourceIds": [
-            "ny-uhc-commercial-menopause-ht-source-2026-07"
-          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2 (mid-range cost) for generic micronized progesterone",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'progesterone oral -- 2' (Tier 2, no restriction); 'PROMETRIUM -- E' (excluded/PA flag); 'medroxyprogesterone acetate oral -- 1' (Tier 1); 'PROVERA -- 4' (Tier 4, highest-cost, no explicit PA symbol in text but placed at the plan's top cost tier); 'megestrol acetate oral tablet -- 1' (Tier 1); 'progesterone intramuscular -- 1' (Tier 1). Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' PROVERA's Tier 4 placement is read verbatim; whether it also requires formal PA was not separately confirmed beyond the tier symbol, so this line is marked partial-confidence within an otherwise verified record.",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'progesterone oral -- 2' (Tier 2, no restriction); 'PROMETRIUM -- E' (excluded/PA flag); 'medroxyprogesterone acetate oral -- 1' (Tier 1); 'PROVERA -- 4' (Tier 4, no PA, ST or QL flag); 'megestrol acetate oral tablet -- 1' (Tier 1); 'progesterone intramuscular -- 1' (Tier 1). Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' PROVERA's row was rechecked against the pinned January 2026 PDL on November 30, 2026: Tier 4 without a PA, ST or QL flag. It is a covered alternative, not a PA finding; cost tier alone does not establish a restriction. Other findings retain their original source review.",
       "sourceIds": [
         "ny-uhc-commercial-menopause-ht-source-2026-07"
       ],
@@ -1010,7 +1009,7 @@
       "restrictionSourceIds": [
         "ny-uhc-commercial-menopause-ht-source-2026-07"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-11-30"
     },
     {
       "payerId": "ny-uhc-commercial",

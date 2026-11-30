@@ -136,3 +136,17 @@ Left as is: AmeriHealth Caritas DC and Kaiser Mid-Atlantic cover the 20 mEq tabl
 microencapsulated-crystals row, which is an ER tablet, so the pick name stands. UnitedHealthcare
 marks brand Plavix "E" (excluded, or PA in three other states); not added until the Kentucky
 plan's own exclusion list is read.
+
+## NY UHC Provera role (2026-11-30)
+
+The archived January 1, 2026 commercial PDL (`sources/state-ny-fb81ab3b0f119bcd.pdf`,
+SHA `1b53203d7ddcc0205ed3da35a6226e977ae062c19b72ac163f7c523fccd69ee5`) p.39
+prints PROVERA at Tier 4 without restriction symbols. Independently checked physical page
+text and the reviewed 2,637-row extraction. Live URL returns HTTP 200. Moved its single
+NY menopause/progestogen item from PA findings to alternatives, retaining its name/citation.
+Data v0.9.8; only this row's review and guide update date advance. July capture remains.
+The note explicitly limits November's review to Provera; other findings are unchanged.
+
+Focused app test first failed on the barrier class, then passed with no request action.
+Mobile 375×812 and desktop 1280×800 show Alternative, Tier 4 and Compare plans only, without
+overflow. Full suite: 5,783 tests passed. Split and SEO generators rerun without further changes.

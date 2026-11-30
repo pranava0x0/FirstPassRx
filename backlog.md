@@ -104,6 +104,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step shortcuts skip nonformulary entries. Source reasons remain verbatim; absence no longer
     earns an "Excluded" badge. Mobile/desktop checked. Quantity-only items misfiled as `pa` still
     require source-by-source review; no automatic reclassification.
+  - **Cost-tier-only PA action — Provera DONE 2026-11-30:** NY UHC menopause's brand
+    medroxyprogesterone row is Tier 4 with no PA/ST/QL symbol in the pinned January PDL,
+    p.39. Moved that item to alternatives; source IDs and actual capture date retained.
+    Focused regression and mobile/desktop card checks pass. Other candidates remain open.
   - **Review potentially gated alternatives:** 806 current alternative notes trigger the existing
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
