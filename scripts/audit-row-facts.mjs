@@ -50,12 +50,24 @@ export function rowFacts(row) {
 }
 
 
+// Drop only the part of a sentence about sibling products: "PA for this strength, its other
+// formulations need no PA" still claims PA for the named product. A sibling statement runs to the
+// end of its sentence or to a contrast word, so "its other products, including X, need PA" goes whole.
+const SIBLING = /\b(?:the plan['’]s|its)\s+other\b.*\b(?:products?|drugs?|brands?|formulations?)\b/i
+function withoutSiblingStatement(clause) {
+  return clause.split(/\b(?:but|while|whereas)\b/i).map((segment) => {
+    const parts = segment.split(',')
+    const at = parts.findIndex((part) => SIBLING.test(part))
+    return (at < 0 ? parts : parts.slice(0, at)).join(',')
+  }).join(' ')
+}
+
 // Keep claims about the named product separate from negation, brands and sibling products.
 export function affirmative(txt) {
   return String(txt ?? '')
     .split(/[;.]/)
     .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
-    .filter((c) => !/\b(?:the plan['’]s|its)\s+other\b.*\b(?:products?|drugs?|brands?|formulations?)\b/i.test(c))
+    .map(withoutSiblingStatement)
     .join('; ')
     .replace(
       /\b(no|not|without)\b(?:[\s,/]+[\w'"#$%-]+){0,5}?[\s,/]+(?:PA|ST|prior auth\w*|step therapy|authorization)\b(?:\s*(?:,|or|and|\/)\s*(?:PA|ST|step therapy|prior auth\w*|authorization|QL|flag))*/gi,

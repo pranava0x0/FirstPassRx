@@ -27,4 +27,8 @@ test('PA about sibling products does not restrict the named product', () => {
   assert.equal(claimsPaIn('No PA; its other formulations require PA'), false)
   assert.equal(claimsPaIn("PA required for this product; the plan's other products need PA too"), true)
   assert.equal(claimsStepIn('Step therapy required for this product; its other drugs are unrestricted'), true)
+  // One sentence can hold the product's own claim and a sibling statement.
+  assert.equal(claimsPaIn('PA required for this strength, its other formulations need no PA'), true)
+  assert.equal(claimsPaIn('Its other formulations need no PA, but this strength requires PA'), true)
+  assert.equal(claimsPaIn('No flag on this row, its other products, including the kit, need PA'), false)
 })

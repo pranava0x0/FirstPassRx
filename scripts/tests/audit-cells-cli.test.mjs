@@ -39,6 +39,10 @@ test('audit CLI rejects partial, wrong-state and malformed scope before extracti
     const valid = run(['--state=NC', '--guides=nc-real', '--no-extract'])
     assert.equal(valid.status, 0, valid.stderr)
     assert.deepEqual(JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).guides, ['nc-real'])
+    // Nothing in this fixture can be read, so a strict run must not pass on zero mismatches.
+    const strict = run(['--state=NC', '--guides=nc-real', '--no-extract', '--strict'])
+    assert.equal(strict.status, 1, strict.stdout)
+    assert.match(strict.stderr, /checks skipped against 0 read/)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

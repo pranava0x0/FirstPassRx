@@ -11,7 +11,7 @@
 //   removeItem      { drug, collection? }    remove from paRequired or alternatives; specify if in both
 //   addAlternative  { item: {drug, note, sourceIds} }
 //   addPaRequired   { item: {drug, outcome, reason, sourceIds} }
-//   editItem        { drug, patch: {...} }   merge fields into the matching item
+//   editItem        { drug, patch: {...}, collection? }   merge fields into the matching item; specify if in both
 // Every applied fix appends "[Audit 2026-xx-xx: why]" to the record's verificationNote. Drug
 // names must match exactly; unmatched fixes are reported and nothing is guessed. Writes are
 // validated (scripts/write-formulary.mjs) so a bad fix cannot land.
@@ -35,6 +35,10 @@ for (const file of files) {
     const g = data.guides.find((x) => x.id === fx.guideId)
     const r = g?.records.find((x) => x.payerId === fx.payerId && x.classId === fx.classId)
     if (!r) { problems.push(`${at}: no such record`); continue }
+    if (typeof fx.why !== 'string' || !fx.why.trim()) { problems.push(`${at}: missing why`); continue }
+    if (['setField', 'setAgentField'].includes(fx.op) && (typeof fx.field !== 'string' || !('value' in fx))) {
+      problems.push(`${at}: needs field and value`); continue
+    }
     const find = (list) => (list ?? []).findIndex((x) => x.drug === fx.drug)
     const pa = find(r.paRequired)
     const alt = find(r.alternatives)
@@ -43,12 +47,14 @@ for (const file of files) {
       case 'setAgentField': r.preferredAgent[fx.field] = fx.value; break
       case 'moveToAlternatives': {
         if (pa < 0) { problems.push(`${at}: not in paRequired`); continue }
+        if (alt >= 0) { problems.push(`${at}: already in alternatives; remove one instead`); continue }
         const [it] = r.paRequired.splice(pa, 1)
         ;(r.alternatives ??= []).push({ drug: it.drug, note: fx.note, sourceIds: it.sourceIds })
         break
       }
       case 'moveToPaRequired': {
         if (alt < 0) { problems.push(`${at}: not in alternatives`); continue }
+        if (pa >= 0) { problems.push(`${at}: already in paRequired; remove one instead`); continue }
         const [it] = r.alternatives.splice(alt, 1)
         r.paRequired.push({ drug: it.drug, outcome: fx.outcome, reason: fx.reason, sourceIds: it.sourceIds })
         break
@@ -76,14 +82,21 @@ for (const file of files) {
         r.paRequired.push(fx.item)
         break
       case 'editItem': {
-        const list = pa >= 0 ? r.paRequired : alt >= 0 ? r.alternatives : null
-        if (!list) { problems.push(`${at}: not found`); continue }
-        Object.assign(list[pa >= 0 ? pa : alt], fx.patch)
+        if (fx.collection !== undefined && !['paRequired', 'alternatives'].includes(fx.collection)) {
+          problems.push(`${at}: invalid collection`); continue
+        }
+        if (pa >= 0 && alt >= 0 && !fx.collection) {
+          problems.push(`${at}: ambiguous edit; specify collection`); continue
+        }
+        const list = r[fx.collection ?? (pa >= 0 ? 'paRequired' : 'alternatives')] ?? []
+        const index = find(list)
+        if (index < 0) { problems.push(`${at}: not found`); continue }
+        Object.assign(list[index], fx.patch)
         break
       }
       default: problems.push(`${at}: unknown op`); continue
     }
-    if (!r.verificationNote.includes(fx.why)) r.verificationNote = `${r.verificationNote} [Audit ${today}: ${fx.why}]`
+    if (!(r.verificationNote ?? '').includes(fx.why)) r.verificationNote = `${r.verificationNote ?? ''} [Audit ${today}: ${fx.why}]`
     applied++
   }
 }
