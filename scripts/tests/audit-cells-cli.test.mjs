@@ -101,6 +101,7 @@ test('nonformulary claims verify their designation, absence and PA assertions in
       ['lovastatin', 'Nonformulary', 'FLAG_MISMATCH'],
       ['pitavastatin', 'Nonformulary', 'AMBIGUOUS'],
       ['Examplebrand (rosuvastatin)', 'Nonformulary', 'AMBIGUOUS'],
+      ['fluvastatin tablet 20 mg', 'Tier 3 non-formulary', 'AMBIGUOUS'],
     ]
     writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
       { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [
@@ -112,7 +113,7 @@ test('nonformulary claims verify their designation, absence and PA assertions in
     ] }))
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
-    const products = ['clopidogrel', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'lovastatin', 'pitavastatin']
+    const products = ['clopidogrel', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'lovastatin', 'pitavastatin', 'fluvastatin']
     writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'highmark-results-html',
       rows: products.map(drug => ({ drug: `${drug} tablet 10 mg`, tier: '3', flags: [], raw: drug,
         ...(drug === 'pitavastatin' ? {} : { formularyStatus: drug === 'lovastatin' ? 'formulary' : 'nonformulary' }) })) }))
@@ -123,6 +124,16 @@ test('nonformulary claims verify their designation, absence and PA assertions in
     assert.equal(allChecks[0].status, 'OK', 'an exception route must not become a PA flag claim')
     const checks = allChecks.slice(1)
     assert.deepEqual(checks.map(c => c.status), claims.map(c => c[2]), JSON.stringify(checks))
+    const data = JSON.parse(readFileSync(join(root, 'src/data/formulary.json'), 'utf8'))
+    const record = data.guides[0].records[0]
+    record.paRequired = record.paRequired.filter(item => item.drug.startsWith('fluvastatin'))
+    const strict = () => {
+      writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify(data))
+      return spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--strict', '--out=output'], { cwd: root, encoding: 'utf8' })
+    }
+    assert.equal(strict().status, 1, 'strict audit must fail when only another strength agrees')
+    record.paRequired[0].drug = 'fluvastatin tablet 10 mg'
+    assert.equal(strict().status, 0, 'the exact nonformulary strength remains verifiable')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
