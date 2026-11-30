@@ -9,7 +9,7 @@ describe('readerNote', () => {
     expect(readerNote('BELSOMRA is Tier 3, QL 30. [Sonnet check 2026-10-30: reworded absence reasons; p.7 says unlisted drugs may still be covered]'))
       .toBe('BELSOMRA is Tier 3, QL 30. Reviewed 2026-10-30: reworded absence reasons; p.7 says unlisted drugs may still be covered.')
     expect(readerNote("Tier 1 on the national list. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL; Sonnet-checked in the NY pass. Outside NY its 'E' means may be excluded.]"))
-      .toBe("Tier 1 on the national list. Same document as another guide: same national UHC commercial PDL; Outside NY its 'E' means may be excluded.")
+      .toBe("Tier 1 on the national list. Same document as another guide: same national UHC commercial PDL; reviewed in the NY pass. Outside NY its 'E' means may be excluded.")
     expect(readerNote('Preferred on the PDL. [Copied 2026-11-02 from the DMAS PDL record: this plan\'s own drug list was not re-read.]'))
       .toBe("Preferred on the PDL. Copied 2026-11-02 from the DMAS PDL record: this plan's own drug list was not re-read.")
     expect(readerNote('Famotidine 20 mg Tier 1. [Audit 2026-11-22: [Reused] same national Wellcare Value Script PDP document as the il-* records]'))
@@ -21,6 +21,13 @@ describe('readerNote', () => {
   it('keeps a correction that reverses the first reading (UHC Kentucky famotidine)', () => {
     const record = formulary.guides.find((g) => g.id === 'ky-acid-reflux')!.records.find((r) => r.payerId === 'uhc-ky' && r.classId === 'h2ra')!
     expect(readerNote(record.verificationNote)).toMatch(/Reviewed 2026-11-06: Pick changed from the suspension to the 20 mg tablet/)
+  })
+  // Cutting the clause that names the model also cut the caveat in it, and broke on a decimal.
+  it('rewords a model name and keeps the sentence around it', () => {
+    expect(readerNote('The PDL does not print AB-rating, so the BOGL flag is a judgment and needs Sonnet/HFS confirmation.'))
+      .toBe('The PDL does not print AB-rating, so the BOGL flag is a judgment and needs HFS confirmation.')
+    expect(readerNote('Tier 1. Sonnet check should confirm the 0.025 mg patch; QL 8 per 28 days.'))
+      .toBe('Tier 1. Review should confirm the 0.025 mg patch; QL 8 per 28 days.')
   })
   it('keeps brackets that are part of the finding', () => {
     for (const note of ['fluoxetine IR [generic Prozac] is preferred.', 'Symbicort [QL] and Advair [PA, QL] are listed.'])

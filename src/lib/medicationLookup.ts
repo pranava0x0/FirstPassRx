@@ -60,7 +60,10 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   // strength the plan lists freely, leave other strengths' barriers off; asked about the barred
   // strength, leave the other strengths' free listing off. Anything else stays as the plan wrote it.
   const asked = strengths(label)
-  const shared = (l: string) => [...strengths(l)].some((n) => asked.has(n))
+  // The same dose in the other unit (0.1 mg, 100 mcg) counts as the same strength, so a barrier
+  // written in mcg is not dropped because the question was asked in mg.
+  const same = (n: number) => [n, n * 1000, n / 1000].some((x) => [...asked].some((a) => Math.abs(a - x) < 1e-9 * Math.max(1, a)))
+  const shared = (l: string) => [...strengths(l)].some(same)
   const other = (l: string) => strengths(l).size > 0 && !shared(l)
   const barred = (f: Finding) => BARRIER.has(f.label)
   if (all.some((f) => !barred(f) && shared(f.matched))) return all.filter((f) => !(barred(f) && other(f.matched)))

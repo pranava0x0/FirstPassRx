@@ -118,6 +118,13 @@ describe('a barrier on other strengths (UAT-002)', () => {
     expect(rows.map((r) => r.label)).toEqual(['PA required'])
   })
 
+  it('keeps a barrier written for the same dose in another unit', () => {
+    const item = ny.paRequired.find((i) => /625/.test(i.drug))!
+    const grams = { ...ny, paRequired: [{ ...item, drug: item.drug.replace(/625\s*mg\s*\/\s*750\s*mg/i, '0.5 g') }] }
+    expect(grams.paRequired[0]!.drug).toMatch(/0\.5 g/)
+    expect(productFindings(grams, pick).map((r) => r.label)).toContain('PA required')
+  })
+
   it('keeps every listing when the question names no strength', () => {
     expect(productFindings(ny, 'metformin hydrochloride oral tablet').length).toBe(2)
   })
