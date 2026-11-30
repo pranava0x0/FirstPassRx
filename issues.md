@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Reviewed singleton regression coverage · Fixed.** The cached/replay
+  commands selected only floors above one, excluding 14 reviewed Highmark result pages
+  that genuinely contain one product. Explicit floor-one entries now join the reviewed
+  set; default legacy placeholders remain excluded. Fixture proves valid singleton pass,
+  zero-row collapse failure and legacy exclusion. Cached gate now covers 198 documents.
+
 - **2026-11-30 · Preferred raloxifene PA action · Fixed (PR #43 review).** Aetna Better
   Health IL explicitly requires PA, but a Non-Formulary Medications PA Guideline title
   changed the inferred outcome. A negative icon description also swallowed the later PA
