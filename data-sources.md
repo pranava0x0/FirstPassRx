@@ -481,3 +481,22 @@ pass, 66 need work, four missing archives. 79 one-row floors remain including th
 singletons. CountyCare six-guide audit: 103 OK / 11 ambiguous / one missing / zero mismatch
 or skipped/accepted; other IL payers still have reader gaps. Do not infer clean clinical
 coverage from the extractor's row-count pass.
+
+### Next reader queue by affected checks — 2026-11-30
+
+The read-only 18-state audit identifies the highest-volume remaining source seams below.
+Counts are skipped claim checks citing that URL, not confirmed data errors; a check may cite
+more than one URL. Reuse the pinned archives and inspect each format before changing data.
+
+| Source / registry ID | Affected checks |
+| --- | ---: |
+| Virginia English PDL / `anthem-healthkeepers-plus-cardinal-care-formulary-2026` | 1,447 |
+| Maryland Medicaid / `md-pdl-2026` | 1,071 |
+| TennCare / `tn-medicaid-newtopics-2026-10` | 1,058 |
+| Wellcare Value Script / `wellcare-value-script-ace-inhibitors-source-2026-07-07` | 1,008 |
+| IBX Select / `ibx-commercial-ace-source-2026-07` | 810 |
+| Illinois HFS / `il-hfs-pdl-2026-07` | 805 |
+
+This ranks existing backlog work; none of these seams was repaired or re-gathered in this pass.
+The separate VA Aetna JSON contradiction and Washington workbook benefit semantics retain
+their documented stop rules. No new source fetch, clinical edit or acceptance from this ranking.
