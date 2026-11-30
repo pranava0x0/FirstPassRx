@@ -13,5 +13,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    // The push check runs this suite while other sessions use the machine; 5 s was too tight
+    // for tests that load a topic's guides in every state.
+    testTimeout: 20000,
   },
 })

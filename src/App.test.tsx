@@ -235,7 +235,7 @@ describe('FirstPassRx app', () => {
 
     // Masthead, class legend, plan list, and the result all swap to the menopause guide.
     expect(selectedText(/^Condition$/)).toMatch(/Menopause HT/i)
-    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 15000 })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: /Maryland Medicaid/i })).toBeInTheDocument()
     expect(agentHeading()).toHaveTextContent(/Estradiol/i)
     // Inhaler-specific plans are gone.
@@ -315,7 +315,7 @@ describe('FirstPassRx app', () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
     await user.click(screen.getByRole('tab', { name: /Daily combo controller/ }))
-    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 5000 })
+    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 15000 })
     expect(window.location.search).toMatch(/guide=ma-inhalers/)
     const link = window.location.search
     unmount()
