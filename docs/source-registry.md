@@ -236,3 +236,32 @@ operational index refreshes access timestamps; it is not a byte-stable published
 - `sources:build` keeps the reviewed layout for an unchanged url + sha when the row cache is
   absent, so a fresh clone no longer rewrites every layout to "unknown".
 
+
+
+## Illinois Prime legacy floor, November 29
+
+Reader contract: the pinned IL six-tier Marketplace edition has the exact header "Drug Name
+Tier Coverage Requirements and Limits". Read each physical ruled tier-cell interval, keeping
+wrapped drug names and limits in separate cells. A main grid with a missing header/rule fails;
+the introduction's left-aligned coverage heading and the alphabetic index are not drug tables.
+Success requires agreement with an independent tier/indicator count, not just a larger row count.
+
+Recovered 3,768 rows on all 136 main-table pages (PDF 16–151); floor 1 → 3,015. Independent
+word-position counts match every tier: 631 / 1,033 / 369 / 1,041 / 472 / 222 for tiers 1–6.
+Independent indicator counts match PA 717, QL 1,354, LD 258 and SP 250. Count word centres,
+not just top coordinates: first-row limit text starts slightly above the physical cell border.
+Reviewed wrapped hydrocodone/ibuprofen, generic versus brand Synthroid, clopidogrel and
+potassium rows. No archive hash, capture date or coverage claim changed. Registry generation
+run twice produces identical bytes. Three synthetic reader/driver regressions cover wrapped
+rows, absent headers/rules, dispatch and introduction isolation.
+
+The common-six IL audit now reads every BCBS Illinois check: 84 OK, two NOT_FOUND, two
+ambiguous, zero skipped. This does not clear the state: its seven other payers still have 927
+skipped checks. Missing drug names and generic/brand thyroid matching require review; no
+acceptances were created. Protected sources increase 63 → 64; legacy one-row floors 200 → 199.
+
+All 64 reviewed archives replay successfully with the new reader signature. Re-extracting IL
+again preserves identical JSON bytes. Full strict gate: 310/510 pass, 200 need work, with
+33 stale extractions, 33 below-floor results, 29 missing layouts, 162 missing extractions,
+one failed-page source and five missing archives (overlapping categories). No legacy failures
+were allowlisted. App tests: 5,778 passed; script fixtures and all 44 Python checks passed.

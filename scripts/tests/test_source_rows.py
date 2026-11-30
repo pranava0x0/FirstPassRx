@@ -14,6 +14,64 @@ def word(x: float, y: float, text: str) -> tuple:
 
 
 class CareFirstRows(unittest.TestCase):
+    def illinois_grid(self) -> tuple[list[tuple], list[tuple]]:
+        words = [word(26, 57, 'Drug'), word(51, 57, 'Name'), word(382, 57, 'Tier'),
+                 word(423, 57, 'Coverage'), word(470, 57, 'Requirements'),
+                 word(536, 57, 'and'), word(556, 57, 'Limits'),
+                 word(30, 80, 'Pain medicines'),
+                 word(30, 108, 'celecoxib cap 50 mg'), word(387, 105, '1'),
+                 word(434, 104, 'QL (60 capsules/30 days)'),
+                 word(30, 133, 'HYDROCODONE/IBUPROFEN (hydrocodone-ibuprofen'),
+                 word(30, 145, 'tab 5-200 mg)'), word(387, 130, '4'),
+                 word(434, 131, 'PA, QL (120 tablets/30 days)'),
+                 word(30, 170, 'ibuprofen tab 400 mg'), word(387, 167, '1'),
+                 word(30, 710, 'KEY PA = Prior Authorization')]
+        rects = [(x, lo, x, hi) for x in [362.1, 418.2] for lo, hi in
+                 [(48.2, 71.3), (104.9, 130), (130, 166), (166, 190)]]
+        return words, rects
+
+    def test_illinois_prime_header_keeps_physical_products_and_limits(self) -> None:
+        words, rects = self.illinois_grid()
+        rows = P.parse_prime_words(words, rects)
+        self.assertEqual([r['tier'] for r in rows], ['1', '4', '1'])
+        self.assertEqual(rows[1]['drug'], 'HYDROCODONE/IBUPROFEN (hydrocodone-ibuprofen tab 5-200 mg)')
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[2]['notes'], '')
+        self.assertFalse(any('KEY' in r['drug'] or 'Pain medicines' in r['drug'] for r in rows))
+
+    def test_illinois_prime_requires_complete_header_and_physical_rules(self) -> None:
+        words, rects = self.illinois_grid()
+        for missing in ['Coverage', 'Requirements', 'Tier']:
+            with self.subTest(missing=missing):
+                self.assertEqual(P.parse_prime_words([w for w in words if w[4] != missing], rects), [])
+        self.assertEqual(P.parse_prime_words(words, []), [])
+
+    def test_illinois_driver_fails_on_unreadable_grid_and_dispatches_pinned_url(self) -> None:
+        words, rects = self.illinois_grid()
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        for missing in ['Tier', 'Name', 'rules']:
+            with self.subTest(missing=missing):
+                page = SimpleNamespace(get_text=lambda mode: [w for w in words if w[4] != missing],
+                    get_drawings=lambda: [] if missing == 'rules' else [{'rect': r} for r in rects])
+                document.__iter__.return_value = iter([page])
+                with patch('fitz.open', return_value=document):
+                    with self.assertRaisesRegex(ValueError, 'Unrecognized Prime formulary grid'):
+                        P.extract_prime_pdf(Path('fixture.pdf'))
+        # The introduction also has a "Coverage Requirements and Limits" heading at the left.
+        page = SimpleNamespace(get_text=lambda mode: [word(30, 60, 'Coverage'),
+            word(80, 60, 'Requirements'), word(150, 60, 'Limits')], get_drawings=lambda: [])
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            rows, stats = P.extract_prime_pdf(Path('fixture.pdf'))
+        self.assertEqual(rows, [])
+        self.assertEqual(stats['skipped_pages'], [1])
+        url = 'https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf'
+        with patch.object(P, 'extract_prime_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), source_url=url)
+            reader.assert_called_once_with(Path('fixture.pdf'))
+
     def nc_grid(self) -> tuple[list[tuple], list[tuple]]:
         words: list[tuple] = []
         rects: list[tuple] = []
