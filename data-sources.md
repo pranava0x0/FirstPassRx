@@ -453,3 +453,31 @@ Full source gate: 442/510 pass, 68 need work, four missing archives. All 182 rev
 sources pass current-cache checks. Double archived extraction and registry builds are byte
 identical. MA audit remains 2,221 OK / seven mismatches / 82 missing / two age-qualified /
 214 ambiguous / 35 skipped / zero acceptances. The Table 3 cache now passes provenance.
+
+### CountyCare January/July physical status cells — 2026-11-30
+
+The two cited editions were incorrectly routed to the label-based BCBS reader, yielding zero
+rows. Exact source URLs now reuse the three-column cell reader with literal Preferred /
+Preferred-PA statuses. Tier-cell rectangles bound each complete drug and notes row; unknown
+or missing cells fail extraction. Pages 17–87 are the 71 table pages in each edition.
+
+| Edition / archive | Rows | Preferred / Preferred-PA | PA / QL / ST / SP / AGE / OTC | Floor |
+| --- | ---: | --- | --- | ---: |
+| January / `countycare-newtopics-2026-10.pdf` | 1,887 | 1,727 / 160 | 222 / 447 / 14 / 157 / 213 / 145 | 1,510 |
+| July / `countycare-next11-2026-10.pdf` | 1,871 | 1,710 / 161 | 222 / 445 / 15 / 153 / 209 / 140 | 1,497 |
+
+Independent physical tier-word counts agree on every page; independent notes-cell tokens plus
+Preferred-PA status agree on every flag total. The p.13/16 legend confirms capitalized brands,
+lowercase generics and the literal restriction abbreviations. Generic reference brands cannot
+establish their own coverage. AGE is retained as an age limit; it does not become a PA flag.
+Pinned archive SHA-256s: January `afe9807943db7be60692e68faabfad3e88f2241552a97ac058a61e3d6e65aa2b`;
+July `29875a006bab3529dfd7c3c31f8c1b48484f9649bb606cbe66628d6cf2df4031`.
+Double isolated extraction gives identical rows/stats/signatures; capture timestamps differ
+by invocation. Registry builds are byte-identical. No clinical record or capture date changes.
+
+All 184 reviewed multirow sources replay successfully; 14 legitimate Highmark singleton
+pages refreshed separately after the shared-reader signature changed. Full gate: 444/510
+pass, 66 need work, four missing archives. 79 one-row floors remain including those 14
+singletons. CountyCare six-guide audit: 103 OK / 11 ambiguous / one missing / zero mismatch
+or skipped/accepted; other IL payers still have reader gaps. Do not infer clean clinical
+coverage from the extractor's row-count pass.

@@ -319,7 +319,7 @@ function evalRow(claim, r, ctx = {}) {
   if (f.ageCond) return saysAge(txt) ? { status: 'OK', reason: 'age-limited PA acknowledged' } : { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}"); record silent on age` }
   if (f.qtyCond) return saysQty(txt) ? { status: 'OK', reason: 'quantity-conditional PA acknowledged' } : { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}"); record silent` }
   if (f.otherCond) return { status: 'AMBIGUOUS', reason: `source PA has a condition ("${f.paText.slice(0, 90)}")` }
-  if (f.ageLimit && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: 'source row has an age limit (AL); record silent on age' }
+  if (f.ageLimit && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: 'source row has an age limit (AL/AGE); record silent on age' }
   if (f.step && !claimsStepIn(txt)) return { status: 'FLAG_MISMATCH', reason: 'record says no step therapy; source row has ST' }
   return { status: 'OK', reason: 'consistent with source row' }
 }

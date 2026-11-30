@@ -294,6 +294,35 @@ class CareFirstRows(unittest.TestCase):
         words = [word(90, 10, 'atorvastatin ........ 49'), word(350, 10, 'Tier 1')]
         self.assertEqual(P.parse_carefirst_words(words, [1, 30]), [])
 
+    def test_countycare_literal_status_and_wrapped_limits_stay_in_their_cells(self) -> None:
+        words = [word(80, 50, 'Drug'), word(110, 50, 'Name'), word(350, 50, 'Drug'), word(380, 50, 'Tier'),
+                 word(424, 50, 'Requirements/Limits'), word(80, 80, 'atorvastatin'), word(350, 80, 'Preferred'),
+                 word(424, 80, 'QL'), word(80, 110, 'ROSUVASTATIN'), word(350, 110, 'Preferred-PA'),
+                 word(424, 110, 'AGE (Min 6,'), word(424, 125, 'Max 18)')]
+        self.assertEqual(P.parse_carefirst_words(words, [70, 100, 140]), [])
+        rows = P.parse_carefirst_words(words, [70, 100, 140], preferred_tiers=True)
+        self.assertEqual([r['tier'] for r in rows], ['Preferred', 'Preferred-PA'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'AGE'])
+        self.assertEqual(rows[1]['notes'], 'AGE (Min 6, Max 18)')
+
+    def test_countycare_rejects_unknown_or_missing_physical_tier_cells(self) -> None:
+        import fitz
+        for status in ['Unknown', None]:
+            page = MagicMock()
+            page.get_text.return_value = [word(80, 50, 'Drug'), word(110, 50, 'Name'), word(350, 50, 'Drug'),
+                                          word(380, 50, 'Tier'), word(424, 50, 'Requirements/Limits'), word(80, 80, 'drug')]
+            if status:
+                page.get_text.return_value.append(word(350, 80, status))
+            page.get_drawings.return_value = [{'items': [('re', fitz.Rect(350, 70, 424, 100))]}] if status else []
+            document = MagicMock()
+            document.__enter__.return_value = document
+            document.__len__.return_value = 1
+            document.__iter__.return_value = iter([page])
+            with patch.object(fitz, 'open', return_value=document):
+                with self.assertRaisesRegex(ValueError, 'CountyCare tier cells?'):
+                    P.extract_countycare_pdf(Path('fixture.pdf'))
+
     def test_generic_tiered_parser_still_skips_compact_and_spaced_index_leaders(self) -> None:
         for dots in ['.......', '. . . . .']:
             rows, _ = P.parse_tiered_page(f'Drug Name                       Tier   Requirements\ndoxycycline {dots}          3\n', None)

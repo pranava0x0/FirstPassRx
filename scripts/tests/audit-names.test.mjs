@@ -89,3 +89,9 @@ test('Ohio BvG names establish the brand only, preserving separate generic evide
   assert.ok(patch.every(n => !/buprenorphine/.test(n)))
   assert.ok(patch.some(n => /Butrans/.test(n)))
 })
+
+test('CountyCare generic reference brands are not independent brand coverage evidence', () => {
+  const row = { drug: 'amphetamine cap er (generic of ADDERALL XR)', layout: 'countycare-mupdf', generic: true }
+  assert.ok(!auditRowNames(row).includes('generic of ADDERALL XR'))
+  assert.ok(auditRowNames(row).some(n => n.trim() === 'amphetamine cap er'))
+})

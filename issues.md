@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · CountyCare zero-row BCBS fallback · Fixed.** Both cited January/July
+  editions use Preferred / Preferred-PA, not the generic BCBS label structure. Source-scoped
+  physical tier cells now recover 1,887 / 1,871 rows with independently matching status and
+  restriction counts; unknown or missing cells fail closed. Generic reference brands and
+  literal AGE flags retain their proper meaning. No clinical edits.
+
 - **2026-11-30 · Comparison substitutes disjoint strengths · Fixed.** UHC's own strength
   split was already correct, but NYRx's only 500 mg listing appeared as covered for a
   625/750 mg query. Strength filtering now applies to every finding/plan, even without

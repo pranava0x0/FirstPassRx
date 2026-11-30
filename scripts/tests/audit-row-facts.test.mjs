@@ -46,3 +46,9 @@ test('PA about sibling products does not restrict the named product', () => {
   assert.equal(claimsPaIn('Its other formulations need no PA, but this strength requires PA'), true)
   assert.equal(claimsPaIn('No flag on this row, its other products, including the kit, need PA'), false)
 })
+
+test('a literal AGE flag remains an age restriction even without a PA flag', () => {
+  const facts = rowFacts({ flags: ['AGE'], notes: 'AGE (Min 6, Max 18)' })
+  assert.equal(facts.ageLimit, true)
+  assert.equal(facts.hasPa, false)
+})
