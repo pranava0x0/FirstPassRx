@@ -438,3 +438,18 @@ The landing page still has no result table. Secondary generic labels are referen
 independent generic coverage evidence. Tier-3 nonformulary status and 201 opaque policy-note
 rows cannot establish unrestricted coverage. Follow up those notes from their policies before
 changing clinical claims; do not convert audit findings into blanket acceptances.
+
+### MassHealth Table 3 archive recovery — 2026-11-30
+
+The old 35-row cache was usable data without an archive pin; the old manifest attempt timed
+out. The targeted archiver now receives HTTP 200 and saves `sources/masshealth-t3-common6-2026-11.html`
+with no secrets found. Table title matches the cited gastrointestinal H2/PPI/GERD source.
+All 35 decoded rows equal the older cached facts; independent physical a1/a2/a3/a6 columns
+also each contain 35 cells. PA 28. Reviewed floor 28; archive SHA
+`68168b0634020fa8b869bfcb21c4f7d2bfe23f9720adf2c536cce599a2f62768`.
+Archive date is new; clinical records and their capture/review dates are unchanged.
+
+Full source gate: 442/510 pass, 68 need work, four missing archives. All 182 reviewed row
+sources pass current-cache checks. Double archived extraction and registry builds are byte
+identical. MA audit remains 2,221 OK / seven mismatches / 82 missing / two age-qualified /
+214 ambiguous / 35 skipped / zero acceptances. The Table 3 cache now passes provenance.

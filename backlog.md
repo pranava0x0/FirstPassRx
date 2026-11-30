@@ -11,10 +11,15 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Missing MassHealth Table 3 archive — DONE 2026-11-30.** Targeted secret-scanning archiver
+  recovered the actual gastrointestinal table (HTTP 200); all 35 parsed rows match the older
+  cache exactly. Physical headers independently count 35 rows, with 28 PA indicators. Floor
+  28; current cache/registry pins agree. Missing archives 5 → 4. Clinical records/dates unchanged.
+
 - **Cell-audit cache provenance — DONE 2026-11-30.** The auditor reuses registry checks for
   pinned edition, current reader, floor, layout, row shape and failed pages. Invalid nonempty
   caches supply no facts; reports expose reason codes and strict all-skipped runs fail.
-  MHDL Table 3's old 35-row cache has no archive pin and is now ignored until archived/reviewed.
+  MHDL Table 3's archive was recovered and reviewed below.
 
 - **Audit acceptance fingerprints — DONE 2026-11-30.** Reuse now requires the reviewed
   claim and all matched parsed source facts/editions to agree. Regression covers unchanged
@@ -232,7 +237,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 441/510 pass, 69 need work. All 181 reviewed multirow sources have real floors and routine cached regression checks; 82 one-row floors remain, including 14 genuine singleton Highmark results. Highmark now reads all 127 result pages (2,788 rows); opaque notes and nonformulary coverage claims remain unresolved. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 442/510 pass, 68 need work. All 182 reviewed multirow sources have real floors and routine cached regression checks; 81 one-row floors remain, including 14 genuine singleton Highmark results. Highmark now reads all 127 result pages (2,788 rows); opaque notes and nonformulary coverage claims remain unresolved. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in

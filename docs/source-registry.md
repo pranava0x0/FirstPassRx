@@ -412,3 +412,12 @@ editions. The 274 older entries remain history and are not silently migrated. MA
 2,221 OK, seven mismatches, 82 missing, two age-qualified, 214 ambiguities and 35 skipped;
 zero accepted. Highmark six-guide result remains 216 OK / 38 ambiguous, with zero acceptances.
 No clinical records or real acceptance ledger entries were changed.
+
+### Table 3 archival pin, November 30
+
+Captured and secret-scanned the cited MassHealth gastrointestinal table after a previous
+manifest timeout. The saved edition has 35 physical drug rows and 28 PA indicators, and all
+parsed facts equal the older 35-row cache. Floor 1 → 28. Archive integrity, current reader,
+rows, layout and index now agree. No clinical record or capture-date change. Double row
+extraction and registry generation are stable. Full gate 442/510 pass; 68 need work, including
+four absent archives. Protected multirow sources 181 → 182; one-row floors 82 → 81.
