@@ -123,10 +123,14 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     retains its actual PA worksheet despite the cited guideline's Non-Formulary title.
     Negative icon descriptions cannot swallow a later explicit PA clause. Genuine
     nonformulary entries still lack routine PA actions; mobile/desktop checked.
+  - **Unnamed source form — DONE 2026-11-30:** entirely unnamed source forms cannot
+    validate or contradict an explicitly formulated product. Bare levothyroxine vs solution
+    remains ambiguous; explicit source-form controls verify. Latest MA audit: 1,887 OK,
+    three mismatches, 552 ambiguous, no acceptances. Route-only and grouped labels remain.
   - **Low-confidence audit success — DONE 2026-11-30 (PR review):** an agreeing source row
     cannot validate another strength or a fuzzy product match. Strict regression covers
-    different/exact nonformulary strengths. MA now has 459 ambiguous checks (243 formerly
-    false-confidence OK), four mismatches; no acceptances. Review these against exact sources.
+    different/exact nonformulary strengths. The checkpoint exposed 243 formerly
+    false-confidence OK checks. Latest counts include the unnamed-form review above; no acceptances.
   - **Audit formulation matching — observed cases DONE 2026-11-30:** shared routes no
     longer erase known forms; unnamed-form generic rows survive solid preference; mEq
     strength misses remain uncertain. MA audit has four mismatches, 216 ambiguous and no

@@ -54,6 +54,7 @@ test('generic aliases cannot contradict absence of the named product', () => {
   assert.equal(auditMatchConfidence({ ...alias, claim: 'covered-nopa' }), 'high')
   assert.equal(auditMatchConfidence({ ...alias, claim: 'pa', brandish: true }), 'low')
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', strengthMiss: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', formMiss: true }), 'low')
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
 })
 

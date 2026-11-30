@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Unnamed source-form confidence · Fixed for entirely unnamed forms.**
+  A bare levothyroxine row could validate a solution claim or contradict Tirosint-SOL's PA.
+  Explicit claim forms matched only to unnamed source forms now remain low-confidence and
+  ambiguous. Candidate facts remain visible; explicit generic solution and named Tirosint-SOL
+  controls still verify. MA: 1,887 OK / three mismatches / 552 ambiguous; no data edits.
+  Route-only source labels and complex grouped products remain review limitations.
+
 - **2026-11-30 · Reviewed singleton regression coverage · Fixed.** The cached/replay
   commands selected only floors above one, excluding 14 reviewed Highmark result pages
   that genuinely contain one product. Explicit floor-one entries now join the reviewed
