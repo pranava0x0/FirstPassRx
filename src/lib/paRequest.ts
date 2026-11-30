@@ -21,7 +21,7 @@ import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/for
 // Drop negated clauses ("no PA under 25", "no PA or step therapy required for the plain tablet")
 // so a note that requires sign-off for one group and not another still counts as requiring it.
 function affirmativeRestriction(note: string): string {
-  return note.replace(/\b(no|not|without)\s+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
+  return note.replace(/\b(no|not|without)[\s\u2010\u2011-]+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
 }
 
 const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
