@@ -862,9 +862,14 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   the correction.** Deleting every `[Sonnet check ...]`/`[Audit ...]` entry left UHC Kentucky's
   famotidine card saying "the pick is the suspension rather than the tablet" above a tablet pick.
   `readerNote()` (`src/lib/readerNote.ts`) keeps what an entry says ("Reviewed 2026-11-06: ...")
-  and drops how the review ran: model names, script paths, checkpoint names, `[Sig set ...]`. A
-  dataset-wide test fails if a model name or raw tag reaches the page or a note empties out. Add
-  a new tag shape there when a script starts writing one.
+  and drops how the review ran: script paths, checkpoint names, `[Sig set ...]`. A model name is
+  reworded ("Sonnet check" → "review"), never cut with its sentence: the sentence usually holds a
+  caveat too. A dataset-wide test fails if a model name or raw tag reaches the page or a note
+  empties out. Add a new tag shape there when a script starts writing one.
+- **The push check caught what a clean `npm test` had just missed, and the review caught the
+  check.** Three app tests timed out at 5 s only when another process was busy (now 20 s). The
+  machine-path rule matched "/home/" inside a formulary URL; the hook tested HEAD whatever commit
+  was being pushed. A gate needs its own review and a run under load before it is trusted.
 - **A barrier printed for named strengths belongs to those strengths (UAT-002).** The product key
   ignores strength, so "Compare plans" on metformin 500/850/1000 mg showed UHC's 625/750 mg
   exclusion. `productFindings()` now leaves a barrier off when the plan lists the asked strengths
