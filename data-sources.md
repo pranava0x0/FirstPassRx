@@ -355,3 +355,18 @@ explicitly. No source bytes or capture dates changed. See docs/source-registry.m
 BCBS Illinois common-six audit: 84 OK, two absent matches, two thyroid ambiguities, no skips;
 other IL payers remain unsupported (927 skipped checks). No source finding was accepted.
 Anthem CA and Maryland Medicaid/Aetna remain separate closeable reader gaps.
+
+
+### Ohio BvG audit identity — 2026-11-29
+
+UPDL glossary p.3 explicitly defines BvG as brand preferred over generic. For this layout,
+BvG rows contribute the bare brand, not the parenthetical ingredient alias. Remove the legend
+markers from the name key, retain the raw row's forms and separate restriction flags, and
+require independent generic evidence. An absent generic must remain NOT_FOUND; Tresiba U-100
+step wording must not match the U-200 PA row. Both have isolated CLI regressions.
+
+Full Ohio audit: 1,785 OK, 63 NOT_FOUND, 185 mismatches, 179 ambiguous, one skipped; zero
+accepted. Only Ohio Medicaid changed: 524 OK, 31 NOT_FOUND, 18 mismatches, 55 ambiguous.
+This is 18 fewer unresolved findings, not a cleared state. Procentra and Protonix AR rows
+still need age-rule handling; one fluticasone/salmeterol Diskus claim remains ambiguous.
+Canonical records, source rows and archive bytes are unchanged.

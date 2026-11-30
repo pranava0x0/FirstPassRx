@@ -65,3 +65,16 @@ test('PDP generic reference brands do not establish brand coverage', () => {
   const brand = auditRowNames({ drug: 'MACROBID (Oral Capsule)', layout: 'uhc-md-pdp-mupdf', generic: false })
   assert.ok(brand.includes('MACROBID  '))
 })
+
+test('Ohio BvG names establish the brand only, preserving separate generic evidence', () => {
+  const row = { drug: 'Symbicort (budesonide/formoterol) BvG', layout: 'ohio-updl-mupdf' }
+  const names = auditRowNames(row)
+  assert.ok(names.some(n => n.trim() === 'Symbicort'))
+  assert.ok(names.every(n => !/budesonide|formoterol|BvG/.test(n)))
+  const generic = auditRowNames({ drug: 'budesonide/formoterol', layout: row.layout })
+  assert.ok(generic.includes('budesonide/formoterol'))
+  assert.ok(auditRowNames({ ...row, layout: 'another-layout' }).includes('budesonide/formoterol'))
+  const patch = auditRowNames({ drug: 'Butrans (buprenorphine TD patch) BvG PA', layout: row.layout })
+  assert.ok(patch.every(n => !/buprenorphine/.test(n)))
+  assert.ok(patch.some(n => /Butrans/.test(n)))
+})

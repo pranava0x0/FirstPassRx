@@ -40,6 +40,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   122 Ohio Medicaid findings (21 mismatches, mostly a brand-preferred "BvG" row matched to a
   generic the record correctly lists as PA) and `--state=TX` 141 Texas Medicaid findings. Teach
   the matcher that a BvG row covers the brand only, then review what is left.
+  **BvG matcher DONE 2026-11-29:** source legend checked on p.3; parenthetical ingredients no
+  longer establish generic coverage. AR/PA/ST markers do not contaminate brand name matching;
+  U-100/U-200 isolation has a CLI regression. Ohio Medicaid now has 104 unresolved checks
+  (18 mismatches, 31 NOT_FOUND, 55 ambiguous); no other payer changed and no acceptances added.
+  Procentra/Protonix AR rows need age-rule review, and the Diskus combination remains ambiguous.
 
 - **Review NC common-six findings before further expansion** (high; 2026-11-29).
   **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid

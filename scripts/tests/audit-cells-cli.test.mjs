@@ -47,3 +47,43 @@ test('audit CLI rejects partial, wrong-state and malformed scope before extracti
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('Ohio BvG preference does not contradict generic PA or establish missing generic coverage', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-bvg-'))
+  try {
+    mkdirSync(join(root, 'scripts'))
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/ohio.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'oh-example', stateCode: 'OH', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'oh-medicaid', classId: 'icslaba', verification: 'verified',
+          preferredAgent: { inn: 'budesonide/formoterol', brand: 'Symbicort' },
+          alternatives: [{ drug: 'Tresiba U-100 (insulin degludec)', note: 'Preferred; step therapy required', sourceIds: ['pdl'] }],
+          coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [
+            { drug: 'budesonide/formoterol', outcome: 'pa', reason: 'PA required', sourceIds: ['pdl'] },
+          ] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    const brand = { drug: 'Symbicort (budesonide/formoterol) BvG', status: 'Preferred', flags: [], page: 1 }
+    const generic = { drug: 'budesonide/formoterol', status: 'Non-preferred', flags: ['PA'], page: 1 }
+    for (const rows of [[brand, generic], [brand]]) {
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ layout: 'ohio-updl-mupdf', rows: [...rows,
+        { drug: 'Tresiba U-100 (insulin degludec) BvG ST', status: 'Preferred', flags: ['ST'], page: 1, raw: 'U-100 step' },
+        { drug: 'Tresiba U-200 (insulin degludec) BvG', status: 'Non-preferred', flags: ['PA'], page: 1, raw: 'U-200 PA' },
+      ] }))
+      const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=OH', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+      assert.equal(run.status, 0, run.stderr)
+      const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+      assert.equal(checks[0].status, 'OK', JSON.stringify(checks[0]))
+      assert.equal(checks[1].status, rows.length === 2 ? 'OK' : 'NOT_FOUND', JSON.stringify(checks[1]))
+      assert.equal(checks[2].status, 'OK', JSON.stringify(checks[2]))
+      assert.deepEqual(checks[2].matched.map(m => m.raw), ['U-100 step'])
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
