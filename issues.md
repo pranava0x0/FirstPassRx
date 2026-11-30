@@ -2,6 +2,17 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · Formulary Navigator JSON reader · Fixed for the consistent Anthem archive.**
+  JSON source bytes were always marked unsupported. Added a scoped profile/NDC/tier/boolean
+  contract and exact-product grouping with retained NDCs. Anthem VA: 40,265 groups / 169,059
+  NDCs, independently matching totals and weighted flags; reviewed floor 32,212. Wrong profiles,
+  malformed flags and conflicting NDC coverage fail before writing. Code bug; no clinical edits.
+- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side.** Pinned v37 gives the
+  same dapagliflozin NDCs 33342058607 / 33342058507 incompatible preferred and QL statuses.
+  The new reader refuses these bytes rather than deleting a variant. Keep unreviewed until a
+  corrected publisher edition is obtained and pins deliberately updated. Evidence/stop rule:
+  data-sources.md, Virginia structured formularies. No false validation pass granted.
+
 - **2026-11-29 · California Anthem reader · Fixed.** Its full-width table and multiline
   header were rejected by the two-half Select reader. Reuse physical tier cells with a scoped
   header; preserve OC/$0 annotations, reject unknown tiers and identifiable unreadable grids.

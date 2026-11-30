@@ -311,3 +311,31 @@ The BCBS Alabama common-six archive backlog note was stale: registry source IDs 
 `sources/state-al-047b74f2fa1f6351.pdf` (Source+Rx) and
 `sources/state-al-2813052508ec5c17.pdf` (Blue Advantage). Both archive hashes and reviewed rows
 pass; there is no need to download those editions again under their old reference names.
+
+
+## Formulary Navigator JSON, November 29
+
+Two cited Virginia JSON URLs now have a scoped contract: require the pinned public profile,
+nonempty Drug_Information, eleven-digit ASCII NDC strings, literal known tiers and boolean
+PA/ST/QL/OTC fields. Group only identical product labels, tiers and gates, retaining every NDC.
+Keep false PA separate from non-preferred status; never infer PA from that tier alone. Reject
+conflicting coverage for one NDC before writing rows or changing its index entry.
+
+Anthem Cardinal Care v78 (October 1, 2026) yields 40,265 product groups from all 169,059 unique
+NDCs. Independent distinct-tuples counting matches the group total. NDC-weighted tiers match
+90,890 Preferred / 78,169 Non-Preferred; weighted gates match PA 28,223, ST 0, QL 30,899 and
+OTC 46,714. Product-group floor 32,212 replaces the one-row presence check. Four fixtures cover
+identity, grouping/traceability, flags, malformed inputs, conflicting NDCs and atomic driver writes.
+Protected sources 66 → 67; legacy floors 197 → 196. Existing clinical records are untouched.
+
+Aetna Better Health VA v37 (November 1, 2026) fails closed: NDCs 33342058607 and 33342058507
+are each listed under both Dapagliflozin and Dapagliflozin Propanediol, with Preferred/QL versus
+State PDL Non-Preferred/no-QL status. Twelve further duplicate NDCs only vary label text.
+Do not drop the contradictory records or select a winner. No output or reviewed floor is
+created for this archive; it remains a source-side conflict requiring a corrected edition and
+reviewed pin update. This is not an empty benefit or another unsupported-JSON parser gap.
+
+All 67 reviewed archives pass serial replay. Two isolated Anthem JSON refreshes retain
+identical row/index bytes. Full strict gate: 313/510 pass, 197 need work; Aetna stays blocked,
+with no acceptance or changed pin. The VA audit reads 19 formerly unsupported HealthKeepers
+checks (15 OK, three NOT_FOUND, one mismatch); its other document scopes remain unsupported.

@@ -35,6 +35,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_SIGNATURE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 DEFAULT_OUT = "data-gathering/rows"
 FLAG_RE = re.compile(r"(?<![A-Za-z])(PA|ST|QL|SP|AL|AGE|OTC|HCD|MC|NF|DL|LA|HD|LD|MB)(?![A-Za-z])")
+FORMULARYNAV_JSON = {
+    "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json": "Aetna_Better_Health_of_Virginia",
+    "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json": "VA Anthem Cardinal Care Formulary",
+}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -1762,6 +1766,50 @@ def extract_mhdl_html(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
 
 # ---------------------------------------------------------------- driver
 
+def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Group identical NDC products without merging strengths, tiers or utilization gates."""
+    document = json.loads(data)
+    profile = document.get("Profile_Information") if isinstance(document, dict) else None
+    if not isinstance(profile, dict) or profile.get("public_name") != expected_name:
+        raise ValueError("Unexpected Formulary Navigator profile")
+    records = document.get("Drug_Information")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Missing or empty Drug_Information")
+    gates = {"prior_authorization": "PA", "step_therapy": "ST", "quantity_limit": "QL", "otc": "OTC"}
+    groups: dict[tuple, dict[str, Any]] = {}
+    ndc_facts: dict[str, tuple] = {}
+    tiers: dict[str, int] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("Invalid formulary drug record")
+        ndc, label, tier = (record.get(k) for k in ["ndc", "ndc_label_name", "drug_tier"])
+        if not isinstance(ndc, str) or not re.fullmatch(r"[0-9]{11}", ndc):
+            raise ValueError("Expected an eleven-digit NDC string")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f"Missing product name for NDC {ndc}")
+        if tier not in ["Preferred", "Non-Preferred", "State PDL Non-Preferred"]:
+            raise ValueError(f"Unexpected tier for NDC {ndc}: {tier}")
+        if any(type(record.get(k)) is not bool for k in gates):
+            raise ValueError(f"Missing or non-boolean utilization flag for NDC {ndc}")
+        facts = (tier, *(record[k] for k in gates))
+        if ndc in ndc_facts and ndc_facts[ndc] != facts:
+            raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+        ndc_facts[ndc] = facts
+        tiers[tier] = tiers.get(tier, 0) + 1
+        key = (label, *facts)
+        if key not in groups:
+            flags = [flag for k, flag in gates.items() if record[k]]
+            notes = "; ".join([tier, *flags])
+            groups[key] = {"drug": label, "tier": tier, "status": tier, "notes": notes,
+                           "flags": flags, "section": expected_name, "raw": f"{label} | {notes}", "ndcs": set()}
+        groups[key]["ndcs"].add(ndc)
+    rows = list(groups.values())
+    for row in rows:
+        row["ndcs"] = sorted(row["ndcs"])
+    return rows, {"layouts": {"formularynavigator-json": 1}, "profile": profile,
+                  "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+
+
 def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: bool = False) -> None:
     path, sha, fetched_at = fetch(url, out_dir, refresh, index, live)
     rows_file = out_dir / f"{sha}.json"
@@ -1772,7 +1820,9 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
             index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"]}
             return
     data = path.read_bytes()
-    if data[:5] == b"%PDF-":
+    if url in FORMULARYNAV_JSON:
+        rows, stats = extract_formulary_json(data, FORMULARYNAV_JSON[url])
+    elif data[:5] == b"%PDF-":
         rows, stats = extract_pdf(path, source_url=url)
     elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
         rows, stats = extract_mhdl_html(path)
