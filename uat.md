@@ -1,6 +1,6 @@
 # UAT — interaction cost
 
-Last run: **2026-11-29**. Functional browser audit; historical interaction-cost totals retained.
+Last run: **2026-11-29** (second pass, after the PR #38 review fixes). All 18 device × task counts at budget (`after_2026-11-29` in the results file).
 
 How many taps and swipes a prescriber needs to reach each key fact, cold from `/`, per device.
 Harness: [scripts/uat-interactions.js](scripts/uat-interactions.js) (runs inside the page, so no
@@ -76,7 +76,7 @@ GA comparison retains both partial status and source limitations. Map: clopidogr
 plans, no invented cash amount. Partial rows do not inflate confirmed totals.
 
 **Found:** UAT-001 ER pricing (fixed and rechecked at mobile/desktop; unpinned GoodRx
-lookup only, IR hero prices retained) and UAT-002 strength mixing in comparison (open; see issues.md).
+lookup only, IR hero prices retained) and UAT-002 strength mixing in comparison (fixed in the second pass below).
 Also reaffirmed existing raw audit-note leakage and exclusion/PA wording concerns. These are
 in backlog before further expansion. Shared label directions remain unrendered, as previously
 recorded; do not expose them before clinical corrections.
@@ -114,3 +114,22 @@ desktop sizes. NC C. diff/BCBS NC shows exactly one fidaxomicin 200 mg card, mar
 Required, with its request button retained. No horizontal overflow at either size. The six
 cross-dataset duplicate alternatives are guarded semantically; this does not close the
 broader strength-comparison or gated-alternative review tasks.
+
+## 2026-11-29 second pass (after the PR #38 review fixes)
+
+Harness: all 18 device × task counts equal their budgets (`npm run uat:check --
+--section=after_2026-11-29`, no problems). The harness's `pickState`/`pickTopic` now wait for the
+picker to render; before that, a task whose first step was a state change timed out on a cold
+load. Clear `localStorage` first and run with the pane visible and nothing else using the page:
+a run started while the pane was hidden failed every task with no app-side cause (tooling).
+
+Checked at 375 px and at desktop width, no horizontal overflow, no console errors:
+
+| Area | Result |
+|---|---|
+| Result card, Kentucky UHC famotidine (tier says not confirmed) | Heading reads "Coverage not confirmed"; no "preferred" claim |
+| Coverage detail notes | No model names, tags or script paths; the 2026-11-06 correction reads "Reviewed 2026-11-06: Pick changed from the suspension to the 20 mg tablet" |
+| Across states, clopidogrel | 32 of 32 plans preferred in 8 states; only Texas carries the star (every cell verified) |
+| Compare plans, NY UHC metformin 500/850/1000 mg (UAT-002) | "First-pass option · Tier 1"; the 625/750 mg exclusion no longer appears |
+
+Not retested this pass: PA worksheet, cash-price links, tablet width for the four checks above.
