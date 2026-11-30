@@ -2,6 +2,16 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · Ohio audit BvG aliases · Fixed.** UPDL glossary p.3 defines BvG as brand
+  preferred over generic, but the matcher treated parenthetical ingredients as generic coverage
+  evidence. Root cause: code bug. BvG rows now contribute only brand names; source AR/PA/ST
+  markers stay out of name keys, while forms still inherit from the raw row and restriction
+  facts remain intact. CLI fixtures cover separate generic PA evidence, absent generics and
+  U-100 step versus U-200 PA. Ohio Medicaid: 506 → 524 OK; unresolved 122 → 104, with zero
+  acceptances and no other payer changed. Two formerly ambiguous AR rows now need explicit
+  age-rule review (Procentra/Protonix); one inhaler combination becomes ambiguous rather than
+  borrowing brand evidence. No coverage records changed.
+
 - **2026-11-29 · source replay dates · unchanged bytes re-stamped — Fixed.**
   The second Illinois replay changed only `fetched_at`; `fetch()` always returned today's
   timestamp for archive bytes, even when the prior source hash matched. Root cause: code bug.

@@ -7,6 +7,12 @@ export function auditDrugText(text) {
 }
 
 export function auditRowNames(row) {
+  // Ohio glossary p.3: BvG is brand preferred over generic. Ingredient text identifies the
+  // brand; it cannot establish the generic's coverage. Strip the legend markers, which are
+  // separate flags, so e.g. ST does not stop a U-100 row matching its brand. Forms still inherit.
+  if (row.layout === 'ohio-updl-mupdf' && /\bBvG\b/i.test(row.drug ?? ''))
+    return [row.drug.replace(/\([^)]*\)/g, ' ').replace(/\b(?:BvG|AR|PA|ST)\b/gi, ' ')]
+
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')

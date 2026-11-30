@@ -271,3 +271,7 @@ were allowlisted. App tests: 5,778 passed; script fixtures and all 44 Python che
 The corrected IL replay was run twice in an isolated output directory: both full JSON hashes
 are identical (`cffeac33…`). The frozen-clock fixture also proves a changed edition gets a
 new timestamp. All 45 Python checks and script fixtures pass.
+
+After the timestamp correction, all 64 protected archives replayed successfully again with
+zero unavailable caches or failures. Legacy sources remain outside the reviewed replay;
+the full gate still fails their unresolved validation gaps.
