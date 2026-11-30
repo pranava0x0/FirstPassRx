@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { sourceProblems, buildRegistry } from '../source-registry.mjs'
+import { sourceProblems, buildRegistry, rowShapeProblems } from '../source-registry.mjs'
 
 test('source checks distinguish missing bytes, a reissue, stale extraction and zero rows', () => {
   const bytes = Buffer.from('fixture')
@@ -43,4 +43,30 @@ test('a populated but collapsed extraction fails a pinned row regression floor',
   const entry = { sha256, bytes: bytes.length, minRows: 3200 }
   const rows = { sha256, script_signature: 'current', layout: 'tiered', rows: [{}, {}], stats: {} }
   assert.deepEqual(sourceProblems(entry, { sha256 }, bytes, rows, 'current'), ['TOO_FEW_ROWS'])
+})
+
+
+test('a row floor cannot be met by reading the same table twice or by headings', () => {
+  const row = (drug, page = 49) => ({ drug, page, raw: `${drug} | Preferred` })
+  const table = ['citalopram tab, soln', 'escitalopram tab, soln', 'paroxetine IR tab, soln', 'sertraline soln, tab'].map((d) => row(d))
+  assert.deepEqual(rowShapeProblems(table), [])
+  assert.deepEqual(rowShapeProblems([...table, ...table]), ['DUPLICATE_ROWS'])
+  assert.deepEqual(rowShapeProblems([...table, row('Preferred Agents (no PA required unless noted)')]), ['HEADING_ROWS'])
+  // The same product on another page, or one repeat in a long list, is a normal PDL.
+  const long = Array.from({ length: 30 }, (_, i) => row(`product ${i} tablet`))
+  assert.deepEqual(rowShapeProblems([...long, row('product 3 tablet'), row('product 3 tablet', 50)]), [])
+  const bytes = Buffer.from('edition')
+  const sha256 = createHash('sha256').update(bytes).digest('hex')
+  const rows = { sha256, script_signature: 'current', layout: 'ohio-updl-mupdf', rows: [...table, ...table], stats: {} }
+  assert.deepEqual(sourceProblems({ sha256, bytes: bytes.length, minRows: 6 }, { sha256 }, bytes, rows, 'current'), ['DUPLICATE_ROWS'])
+})
+
+test('a rebuild without the local row cache keeps the layout reviewed for the same edition', () => {
+  const url = 'https://example.gov/formulary'
+  const guide = { stateCode: 'OH', references: [{ id: 'f', url }], records: [{ payerId: 'p', sourceIds: ['f'], coverageSourceIds: ['f'] }] }
+  const manifest = { entries: { f: { ok: true, url, saved_path: 'sources/f.pdf', sha256: 'abc', bytes: 1 } } }
+  const previous = [{ url, sha256: 'abc', layout: 'ohio-updl-mupdf' }]
+  assert.equal(buildRegistry({ guides: [guide] }, manifest, {}, {}, previous)[0].layout, 'ohio-updl-mupdf')
+  assert.equal(buildRegistry({ guides: [guide] }, manifest, {}, {}, [{ ...previous[0], sha256: 'older' }])[0].layout, 'unknown')
+  assert.equal(buildRegistry({ guides: [guide] }, manifest, { [url]: { sha256: 'abc', layout: 'tiered' } }, {}, previous)[0].layout, 'tiered')
 })

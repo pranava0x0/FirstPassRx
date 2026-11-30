@@ -219,3 +219,20 @@ protected source caches pass. Full gate: **309/510 pass, 201 require work**; ove
 failed-page document and five missing archives. **200** legacy one-row floors remain.
 Row payloads and generated registry bytes are identical on repeat replay/build. The ignored
 operational index refreshes access timestamps; it is not a byte-stable published output.
+
+## Reader review — November 29
+
+- Ohio UPDL: a table now ends at the next heading. 2,148 rows (621 repeats) became 1,453
+  distinct rows; floor 1,719 → 1,162.
+- Texas PDL: the page cut comes from the footer, recovering seven last-row products; 2,353 rows,
+  floor 1,882.
+- Generic PDL columns: a "Preferred Agents" / "Non-Preferred Agents" heading repeated inside a
+  criteria table is no longer a product.
+- A floor cannot see an inflated count, so the check also reports `DUPLICATE_ROWS` (over 10% of
+  named rows repeat page + raw text) and `HEADING_ROWS`.
+- `sources:replay` re-extracts (`--refresh`) instead of validating cached rows.
+  `sources:check-cached` prints `NOT CHECKED: N of M documents` when the gitignored row cache is
+  absent; add `--require-rows` to make that an error, as the push check does.
+- `sources:build` keeps the reviewed layout for an unchanged url + sha when the row cache is
+  absent, so a fresh clone no longer rewrites every layout to "unknown".
+
