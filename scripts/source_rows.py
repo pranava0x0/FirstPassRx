@@ -498,7 +498,8 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
 
 
 def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_tiers: bool = False,
-                          column_edges: Optional[tuple[float, float]] = None) -> list[dict[str, Any]]:
+                          column_edges: Optional[tuple[float, float]] = None,
+                          preferred_tiers: bool = False) -> list[dict[str, Any]]:
     """CareFirst's three-column ruled table; coordinates use a top-left origin.
 
     Only an explicit header starts a table. Rules close whole rows, preserving wrapped
@@ -526,7 +527,8 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_t
                 cells[0 if w[0] < tier_x else 1 if w[0] < notes_x else 2].append(w)
         text = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
         drug, tier_text, notes = text
-        match = re.fullmatch(r"([1-6])" if numeric_tiers else r"Tier\s+([0-6])|M", tier_text)
+        pattern = r"(Preferred(?:-PA)?)" if preferred_tiers else r"([1-6])" if numeric_tiers else r"Tier\s+([0-6])|M"
+        match = re.fullmatch(pattern, tier_text)
         if not match:
             if drug and not tier_text and not notes and drug.isupper():
                 section = drug
@@ -534,8 +536,12 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_t
         if not drug or INDEX_LEADER_RE.search(drug):
             continue
         tier = match.group(1) or "M"
-        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
-                     "section": section, "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+        flags = extract_flags(notes)
+        if preferred_tiers and tier == "Preferred-PA" and "PA" not in flags:
+            flags.insert(0, "PA")
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags,
+                     "section": section, "generic": drug[:1].islower() if preferred_tiers else True,
+                     "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
     return rows
 
 
@@ -546,6 +552,42 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
             if item[0] == "l" and abs(item[1].y - item[2].y) < 1 and abs(item[1].x - item[2].x) > 400:
                 boundaries.append(item[1].y)
     return parse_carefirst_words(page.get_text("words"), boundaries)
+
+
+def extract_countycare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Literal statuses in the two pinned CountyCare editions, bounded by physical tier cells."""
+    import fitz  # type: ignore
+    rows: list[dict[str, Any]] = []
+    layout = "countycare-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            words = page.get_text("words")
+            header = next((w for w in words if w[4] == "Requirements/Limits" and w[1] < 100), None)
+            if header is None:
+                stats["skipped_pages"].append(pn)
+                continue
+            line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+            if " ".join(w[4] for w in line) != "Drug Name Drug Tier Requirements/Limits":
+                raise ValueError(f"Unrecognized CountyCare header on page {pn}")
+            tier_x, notes_x = line[2][0], header[0]
+            bands = {(round(item[1].y0, 1), round(item[1].y1, 1))
+                     for drawing in page.get_drawings() for item in drawing["items"]
+                     if item[0] == "re" and abs(item[1].x0 - tier_x) < 1 and abs(item[1].x1 - notes_x) < 1
+                     and item[1].y0 > header[3] and item[1].height > 5}
+            found: list[dict[str, Any]] = []
+            for lo, hi in sorted(bands):
+                cell = parse_carefirst_words(words, [lo, hi], column_edges=(tier_x, notes_x), preferred_tiers=True)
+                if len(cell) != 1:
+                    raise ValueError(f"Unrecognized CountyCare tier cell on page {pn}, y={lo}")
+                cell[0]["page"] = pn
+                found.extend(cell)
+            if not found:
+                raise ValueError(f"Missing CountyCare tier cells on page {pn}")
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
 
 
 def parse_uhc_lines(lines: list[tuple]) -> list[dict[str, Any]]:
@@ -1491,6 +1533,11 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url in {
+        "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
+        "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
+    }:
+        return extract_countycare_pdf(path)
     if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
         return extract_prime_pdf(path, north_carolina=True)
     if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":

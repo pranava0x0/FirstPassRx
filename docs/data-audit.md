@@ -347,3 +347,24 @@ No data changes or blanket reviews. Remaining four mismatches include gastric/os
 metformin, brand/generic dapagliflozin, Tirosint-SOL versus an unnamed-form generic, and a
 grouped doxycycline label. These are review inputs, not four confirmed clinical errors.
 Full suite: 5,786 app tests plus script/Python fixtures pass.
+
+## CountyCare preferred-status grid (2026-11-30)
+
+Spec: only the two pinned CountyCare Q1/Q3 URLs select this reader. Require the exact
+three-column header. A drawn tier-cell rectangle must produce exactly one known status
+with a named drug; fail on missing/unknown cells. Preserve wrapped drug/limit text and
+literal status, add PA only for Preferred-PA or an explicit note. Front matter, legends
+and indexes have no matching table cells. Generic reference brands remain reference-only.
+
+Reused CareFirst's physical-cell parser with an opt-in literal-tier mode; other source modes
+retain their old tier grammar. Unit fixtures cover wrapped limits, opt-in scope and rejection
+of unknown/missing physical cells. 49 reader tests and 16 name/fact tests pass. Independent
+per-page tier counts and all six restriction totals agree for both editions (see data-sources.md).
+
+Full 184-source replay passed. The 14 known Highmark singleton pages were refreshed
+separately because the shared reader signature changed. Whole-source gate: 444/510 pass,
+66 need work; CountyCare six-guide audit: 103 OK, 11 ambiguous, one missing, no mismatch
+or skipped/accepted. The count/fact review closes extraction floors, not these clinical gaps.
+
+CountyCare checkpoint validation: full suite passed (5,791 app tests plus script/Python
+fixtures); production build passed with the existing large-chunk warning. No dependency changes.

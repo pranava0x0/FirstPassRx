@@ -17,6 +17,7 @@ export function auditRowNames(row) {
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
   const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
+    (row.layout === 'countycare-mupdf' && row.generic === true) ||
     (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) || row.layout === 'texas-pdl-mupdf'
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {

@@ -30,7 +30,7 @@ export function rowFacts(row) {
   const conditional = hasPa && rest.length > 0
   const ageCond = conditional && AGE_RE.test(rest)
   const qtyCond = conditional && !ageCond && QTY_RE.test(rest)
-  const ageLimit = flags.has('AL')
+  const ageLimit = flags.has('AL') || flags.has('AGE')
   const step = flags.has('ST')
   // MassHealth '#' = "A-rated generic payable; Brand requires PA" (title text is lost in the extract)
   const brandPaMarker = 'pa' in row && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
