@@ -72,9 +72,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   - **Exact product comparison:** comparing NY UHC immediate-release metformin 500/850/1000mg
     also includes excluded/PA 625/750mg as the same product. Separate strength-specific
     findings; do not make the request appear blocked by another strength's restriction.
-  - **Barrier wording:** distinguish exclusions, nonformulary and quantity limits from actual
-    PA requirements; “Needs plan approval” and a PA request must not imply PA overcomes an
-    exclusion. Preserve the source-specific next step.
+  - **Barrier wording — nonformulary action DONE 2026-11-29:** neutral coverage-barrier summary,
+    no routine PA action on nonformulary/unlisted findings, and exact-benefit/exception next step.
+    PA/step shortcuts skip nonformulary entries. Source reasons remain verbatim; absence no longer
+    earns an "Excluded" badge. Mobile/desktop checked. Quantity-only items misfiled as `pa` still
+    require source-by-source review; no automatic reclassification.
   - **Review potentially gated alternatives:** 806 current alternative notes trigger the existing
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.

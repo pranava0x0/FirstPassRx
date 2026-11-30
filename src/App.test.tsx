@@ -126,7 +126,7 @@ describe('FirstPassRx app', () => {
     const user = userEvent.setup()
     render(<App />)
     expect(screen.getByRole('heading', { level: 5, name: /Levalbuterol \(Xopenex HFA\)/ })).toBeInTheDocument()
-    expect(document.querySelector('.pa-summary')).toHaveTextContent(/Needs plan approval:.*Levalbuterol/)
+    expect(document.querySelector('.pa-summary')).toHaveTextContent(/Coverage barriers:.*Levalbuterol/)
     expect(screen.getAllByText(/PA Required/i).length).toBeGreaterThan(0)
     const biologics = screen.getByRole('tab', { name: /biologics/i })
     expect(biologics).toHaveAttribute('aria-disabled', 'true')

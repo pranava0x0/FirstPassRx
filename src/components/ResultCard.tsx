@@ -38,6 +38,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
   const costPlusPoint = costPlusPrice(agent.inn, agent.strength)
   const pricesAsOf = pricesCapturedAt(agent.inn)
   const blocked = (record.paRequired ?? []).map((r) => r.drug)
+  const firstRequest = record.paRequired.find((item) => item.outcome !== 'nonformulary')
   // "Request PA" in the header opens the first blocked drug's request in place. Scoped to this
   // record so switching plan or class never auto-opens a request on the next one.
   const [paOpen, setPaOpen] = useState<{ record: FormularyRecord; n: number } | null>(null)
@@ -121,16 +122,16 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
           </div>
           {blocked.length > 0 ? (
             <p className="pa-summary">
-              <b>Needs plan approval:</b> {blocked.slice(0, 3).join(', ')}
+              <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}
               {blocked.length > 3 ? ` +${blocked.length - 3} more` : ''}{' '}
-              <button
+              {firstRequest && <button
                 type="button"
                 className="pa-summary__open"
-                aria-label={`Start a PA request for ${blocked[0]}`}
+                aria-label={`Start a PA request for ${firstRequest.drug}`}
                 onClick={() => setPaOpen((cur) => ({ record, n: (cur?.record === record ? cur.n : 0) + 1 }))}
               >
                 Start PA request <span aria-hidden="true">↓</span>
-              </button>
+              </button>}
             </p>
           ) : null}
           <CashPriceBoxes

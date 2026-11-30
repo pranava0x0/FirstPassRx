@@ -111,3 +111,20 @@ describe('alternative prices use the named strength', () => {
     expect(goodRx.querySelector('.price-box__amount')).not.toBeNull()
   })
 })
+
+
+describe('nonformulary next steps', () => {
+  it('preserves the plan note and opens the first actual PA request', () => {
+    render(<PrescribeOptions record={record({ paRequired: [
+      { drug: 'Unlisted product', outcome: 'nonformulary', reason: 'Not on pharmacy list; confirm medical benefit', sourceIds: ['x'] },
+      { drug: 'Restricted product', outcome: 'pa', reason: 'PA required', sourceIds: ['x'] },
+    ] })} payer={payer} openFirstRequest={1} />)
+    const card = screen.getByText('Unlisted product').closest('.rx-option-card') as HTMLElement
+    expect(card).toHaveTextContent('Nonformulary')
+    expect(card).toHaveTextContent('Not on pharmacy list; confirm medical benefit')
+    expect(within(card).queryByRole('button', { name: /Request PA/ })).not.toBeInTheDocument()
+    expect(card).toHaveTextContent('A routine PA does not establish coverage')
+    expect(screen.getByRole('button', { name: /Hide PA request/ })).toBeInTheDocument()
+    expect(screen.getByText('Restricted product').closest('.rx-option-card')?.querySelector('.pa-builder')).not.toBeNull()
+  })
+})

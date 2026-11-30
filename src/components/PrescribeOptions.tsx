@@ -68,7 +68,7 @@ export function PrescribeOptions({
 
   const barriers: Row[] = (record.paRequired ?? []).map((rej) => ({
     drug: rej.drug,
-    role: rej.outcome === 'pa' ? 'PA Required' : rej.outcome === 'step' ? 'Step Therapy' : 'Excluded',
+    role: rej.outcome === 'pa' ? 'PA Required' : rej.outcome === 'step' ? 'Step Therapy' : 'Nonformulary',
     cost: rej.reason,
     cashName: rej.drug,
     type: 'barrier',
@@ -77,7 +77,7 @@ export function PrescribeOptions({
   }))
 
   const rows = [...alternates, ...barriers]
-  const firstBarrier = rows.findIndex((r) => r.type === 'barrier' && r.paItem)
+  const firstBarrier = rows.findIndex((r) => r.type === 'barrier' && r.paItem?.outcome !== 'nonformulary')
 
   if (rows.length === 0) {
     return null
@@ -174,6 +174,7 @@ export function AppealAction({
   /** A new non-zero value opens the PA request and scrolls it into view. */
   openSignal?: number
 }) {
+  const canRequestPa = item.outcome !== 'nonformulary'
   const initial = buildAppealLetter(record, item, payer, drugClass)
   const [mode, setMode] = useState<'request' | 'appeal' | null>(null)
   const open = mode === 'appeal'
@@ -185,10 +186,10 @@ export function AppealAction({
   const scrollOnOpen = useRef(false)
 
   useEffect(() => {
-    if (!openSignal) return
+    if (!openSignal || !canRequestPa) return
     scrollOnOpen.current = true
     setMode('request')
-  }, [openSignal])
+  }, [openSignal, canRequestPa])
 
   // After the request renders, jump to its card. Instant on purpose: smooth scrolling and
   // requestAnimationFrame are both skipped in some embedded webviews and background frames.
@@ -208,8 +209,12 @@ export function AppealAction({
 
   return (
     <div className="appeal" ref={rootRef}>
+      {!canRequestPa && <p className="appeal-panel__note">
+        Confirm the exact product and benefit with the plan. A routine PA does not establish coverage
+        for an excluded or unlisted product; ask whether a coverage exception is available.
+      </p>}
       <div className="appeal__buttons">
-        <button
+        {canRequestPa && <button
           type="button"
           className="appeal-btn appeal-btn--primary pa-open-btn"
           aria-expanded={mode === 'request'}
@@ -217,7 +222,7 @@ export function AppealAction({
         >
           {mode === 'request' ? 'Hide PA request' : 'Request PA'}
           <span className="appeal-btn__who">prescriber</span>
-        </button>
+        </button>}
         <button
           type="button"
           className="appeal-btn"
@@ -228,7 +233,7 @@ export function AppealAction({
           <span className="appeal-btn__who">after a denial</span>
         </button>
       </div>
-      {mode === 'request' ? (
+      {canRequestPa && mode === 'request' ? (
         <PaRequest key={`${record.payerId}-${record.classId}-${item.drug}`} record={record} item={item} payer={payer} drugClass={drugClass} />
       ) : null}
       {open ? (
