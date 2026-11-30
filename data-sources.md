@@ -343,3 +343,15 @@ Texas Medicaid appendices remain open. New state coverage remains behind the UAT
 The resulting NC common-six audit is **not a clean clinical validation**: it surfaces tier,
 PA and exact-product/indication findings queued at the top of backlog.md, plus unsupported
 Medicaid rows. No audit acceptances were added and no coverage claim was automatically changed.
+
+
+### Illinois Prime six-tier Marketplace — 2026-11-29
+
+The pinned November 2026 IL edition now has a physical-row reader: 3,768 products on
+136 main-table pages (16–151), independently matching tier and PA/QL/LD/SP counts.
+Reviewed floor 3,015 replaces the one-row presence check. Wrapped names/notes stay in their
+own cells; introductory prose and the index stay excluded. An unreadable main grid fails
+explicitly. No source bytes or capture dates changed. See docs/source-registry.md for counts.
+BCBS Illinois common-six audit: 84 OK, two absent matches, two thyroid ambiguities, no skips;
+other IL payers remain unsupported (927 skipped checks). No source finding was accepted.
+Anthem CA and Maryland Medicaid/Aetna remain separate closeable reader gaps.

@@ -1158,10 +1158,11 @@ def parse_prime_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[
     """Prime guides use per-row vertical column rules, including unshaded rows."""
     headers = [w for w in words if w[1] < 100]
     tier_header = next((w for w in headers if w[4] == "Tier"), None)
-    if tier_header is None or not any(w[4] == "Requirements/Limits" for w in headers):
+    if tier_header is None:
         return []
     line = sorted([w for w in headers if abs(w[1] - tier_header[1]) < 2], key=lambda w: w[0])
-    if " ".join(w[4] for w in line) not in ["Drug Name Drug Tier Requirements/Limits", "Drug Name Drug Tier Specialty Requirements/Limits"]:
+    if " ".join(w[4] for w in line) not in ["Drug Name Drug Tier Requirements/Limits",
+            "Drug Name Drug Tier Specialty Requirements/Limits", "Drug Name Tier Coverage Requirements and Limits"]:
         return []
     verticals = [r for r in rectangles if r[2] - r[0] < 1 and r[3] - r[1] > 3]
     xs = sorted(set(round(r[0], 1) for r in verticals))
@@ -1204,6 +1205,10 @@ def extract_prime_pdf(path: Path, north_carolina: bool = False) -> tuple[list[di
                           for header in ["Tier", "Specialty", "Distribution"])
             if north_carolina and not found and nc_grid:
                 raise ValueError(f"Unrecognized North Carolina formulary grid on page {pn}")
+            prime_grid = all(any(w[4] == header and w[0] > 400 and w[1] < 100 for w in words)
+                             for header in ["Coverage", "Requirements", "Limits"])
+            if not north_carolina and not found and prime_grid:
+                raise ValueError(f"Unrecognized Prime formulary grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1467,6 +1472,7 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_florida_pdf(path)
     if source_url in {
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
+        "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf",
         "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
     }:
         return extract_prime_pdf(path)

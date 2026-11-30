@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · Illinois Prime reader · Fixed.** The six-tier Marketplace header differs
+  from the other Prime guides; dispatch and exact header recognition skipped every product.
+  Root cause: code bug. Physical ruled rows now recover all 3,768 products on pages 16–151,
+  matching independent tier and PA/QL counts. Floor 1 → 3,015; damaged grids fail explicitly.
+  Three reader/driver regressions pass. No clinical records or source pins changed.
+
 - **2026-11-29 · barrier actions · nonformulary findings offered routine PA — Fixed.**
   The hero called every barrier "Needs plan approval" and opened the first item's PA worksheet,
   even when it was unlisted or excluded. Root cause: code bug, treating all `paRequired` outcomes
