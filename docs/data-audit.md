@@ -404,3 +404,21 @@ failures. The other 65 row sources remain explicitly outside the reviewed regres
 
 Full suite after singleton gate integration passed: 5,796 app tests, script fixtures and
 58 Python tests. The protected-set expansion adds checks; it does not waive legacy failures.
+
+## Entirely unnamed source forms (2026-11-30)
+
+Spec: an explicit claim form matched to a row whose name keys contain no form is a
+low-confidence candidate, not proof or contradiction of that formulation. Preserve the
+matched facts and downgrade either agreement or disagreement to ambiguous. This does not
+discard unknown-form rows or infer their formulation. Route-only source labels and complex
+grouped names remain separate limitations.
+
+CLI regression first reproduced both false OK and false contradiction from bare levothyroxine.
+Both now remain ambiguous. Explicit generic oral-solution and named Tirosint-SOL/PA rows
+still verify their corresponding claims. Sixteen name/CLI fixtures pass. Latest MA audit:
+1,887 OK / 82 missing / three mismatches / two age-qualified / 552 ambiguous / 35 skipped /
+zero accepted. No clinical data change or review acceptance. Remaining mismatches are
+gastric/osmotic metformin, dapagliflozin brand/generic and a grouped doxycycline label.
+
+Full suite passed after the unnamed-form runtime correction: 5,796 app tests plus script
+fixtures and 58 Python tests. Explicit-form controls were also rerun in the focused CLI suite.

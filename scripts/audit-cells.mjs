@@ -377,17 +377,19 @@ function runCheck({ kind, drug, claim, urls, index }) {
       let conf = 'high'
       let tier = null
       let miss = false
+      let formMiss = false
       for (const src of sources) {
         const m = matchTarget(src, target)
         const pick = m.exact.length ? ['exact', m.exact] : m.form.length ? ['form', m.form] : m.partial.length ? ['partial', m.partial] : null
         if (pick) {
           const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), nums)
           if (narrowed.strengthMiss) miss = true
+          if (target.forms.size && narrowed.some(r => r.keys.every(k => !k.forms.size))) formMiss = true
           rows.push(...narrowed.map((r) => ({ r, src })))
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
-      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, via, brandish, claim: claim.expect })
+      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, formMiss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))
       results.push({ target, rows, conf, tier, via })
@@ -424,7 +426,7 @@ function runCheck({ kind, drug, claim, urls, index }) {
     // Agreement with another strength or a fuzzy alias cannot prove this claim,
     // even when that other row happens to carry the expected designation/flags.
     if (res.conf === 'low') {
-      reason = `(low-confidence ${res.tier} name/strength match) ${reason}`
+      reason = `(low-confidence ${res.tier} name/form/strength match) ${reason}`
       status = 'AMBIGUOUS'
     }
     perTarget.push({ status, reason, verdicts, via: res.via, name: res.target.label })

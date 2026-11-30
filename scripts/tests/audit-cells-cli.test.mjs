@@ -296,8 +296,12 @@ test('route and solid preferences cannot substitute another formulation or hide 
           coverageSourceIds: ['pdl'], alternatives: [
             { drug: 'rosuvastatin', note: 'No PA', sourceIds: ['pdl'] },
             { drug: 'potassium chloride (oral powder packet 20 mEq)', note: 'No PA', sourceIds: ['pdl'] },
+            { drug: 'levothyroxine oral solution', note: 'No PA', sourceIds: ['pdl'] },
           ],
-          paRequired: [{ drug: 'estradiol vaginal insert', reason: 'Not listed', outcome: 'nonformulary', sourceIds: ['pdl'] }] },
+          paRequired: [
+            { drug: 'estradiol vaginal insert', reason: 'Not listed', outcome: 'nonformulary', sourceIds: ['pdl'] },
+            { drug: 'Tirosint-SOL (levothyroxine oral solution)', reason: 'PA required', outcome: 'pa', sourceIds: ['pdl'] },
+          ] },
       ] },
     ] }))
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
@@ -306,6 +310,7 @@ test('route and solid preferences cannot substitute another formulation or hide 
       ['clopidogrel', []], ['estradiol vaginal cream', []],
       ['rosuvastatin', []], ['rosuvastatin capsule', ['PA']], ['rosuvastatin solution', ['PA']],
       ['potassium chloride 40 mEq powder packet', ['PA']],
+      ['levothyroxine', []],
     ]
     writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature,
       layout: 'fixture', rows: products.map(([drug, flags]) => ({ drug, flags, tier: '1', raw: drug })) }))
@@ -319,6 +324,18 @@ test('route and solid preferences cannot substitute another formulation or hide 
     assert.equal(statin.status, 'AMBIGUOUS', JSON.stringify(statin))
     assert.deepEqual(statin.matched.map(r => r.raw).sort(), ['rosuvastatin', 'rosuvastatin capsule'])
     assert.equal(checks.find(c => c.drug.startsWith('potassium')).status, 'AMBIGUOUS', 'a different mEq strength is not exact evidence')
+    for (const drug of ['levothyroxine oral solution', 'Tirosint-SOL (levothyroxine oral solution)'])
+      assert.equal(checks.find(c => c.drug === drug).status, 'AMBIGUOUS', 'an unnamed source form cannot validate or contradict a solution claim')
+    const file = join(root, 'data-gathering/rows/fixture.json')
+    const explicit = JSON.parse(readFileSync(file, 'utf8'))
+    explicit.rows.find(r => r.drug === 'levothyroxine').drug = 'levothyroxine oral solution'
+    explicit.rows.push({ drug: 'Tirosint-SOL', flags: ['PA'], tier: '1', raw: 'exact named solution' })
+    writeFileSync(file, JSON.stringify(explicit))
+    const confirmed = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=MA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(confirmed.status, 0, confirmed.stderr)
+    const exact = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    for (const drug of ['levothyroxine oral solution', 'Tirosint-SOL (levothyroxine oral solution)'])
+      assert.equal(exact.find(c => c.drug === drug).status, 'OK', 'explicit form/product evidence remains verifiable')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
