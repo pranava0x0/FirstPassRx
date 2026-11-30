@@ -2,6 +2,43 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · Ohio UPDL reader · tables read twice, headings filed as drugs — Fixed.** Where
+  two class tables share a page, each was read to the page end: 2,148 rows, 621 of them repeats.
+  Root cause (code bug): the table end ignored the next heading. Now 1,453 distinct rows; only
+  heading rows and repeats were lost. The floor moved 1,719 → 1,162, and the registry check
+  fails `DUPLICATE_ROWS` / `HEADING_ROWS`, since a floor cannot see an inflated count. About
+  eight ruled cells still hold two products on one line (fluoxetine/fluvoxamine, p.49); their
+  status is right, so they are left merged.
+- **2026-11-29 · Texas PDL reader · last row above the footer dropped — Fixed.** A fixed cut at
+  y=690 lost seven products on pp.30-54 (Anoro Ellipta, Cardizem, mycophenolic acid among them).
+  The cut now comes from the footer's position: 2,346 → 2,353 rows, floor 1,877 → 1,882.
+- **2026-11-29 · source checks · passed without checking — Fixed.** `sources:check-cached`
+  reported "0 need work" with no row cache on disk, `sources:replay` validated cached rows
+  instead of re-extracting, and `audit-cells --strict` exited 0 with every check skipped. Root
+  cause (code bug) in each: absence of evidence counted as a pass. The cached check prints
+  `NOT CHECKED` (an error under `--require-rows`), the replay passes `--refresh`, and `--strict`
+  fails on unresolved findings or when skipped checks outnumber read ones.
+- **2026-11-29 · audit wording · "X is preferred, but Y needs PA" read as a PA claim on X —
+  Fixed.** `affirmative()` in `audit-row-facts.mjs` now drops the clause about the sibling
+  product before looking for PA or step wording.
+- **2026-11-29 · apply-cell-fixes · silent or ambiguous edits — Fixed.** A fix without a `why`,
+  a `setField` without a value, a move onto a list that already has the item, and an `editItem`
+  matching both lists are refused; a batch with any refusal writes nothing.
+- **2026-11-29 · result card · "Not on the PDL" tiers headed "Preferred option" — Fixed.** About
+  60 more cells whose `tier` text is itself the finding (not on the list, UHC "E") now read
+  "Coverage not confirmed". `coverageUnconfirmed()` tests the tier wording; a "not listed, but
+  considered preferred" tier still counts as covered.
+- **2026-11-29 · across states · every partly verified pick counted as unknown — Fixed.**
+  Clopidogrel showed Medicaid coverage as unknown in states where the PDL lists it. A partial
+  pick the plan lists now counts as covered; a state's all-covered star still needs every cell
+  verified. Texas Medicaid clopidogrel moved to verified (PDL p.75: a listed name includes all
+  dosage forms).
+- **2026-11-29 · coverage detail · review bookkeeping shown to readers — Fixed.** Notes carried
+  `[Audit ...]`, `[Sonnet check ...]`, checkpoint names and capture-date sentences (3,825 of
+  6,484 cells). Cards now pass notes through `readerNote()`, which keeps what a review entry
+  found ("Reviewed 2026-11-06: ...") and drops model names, script paths and checkpoint names.
+  A first cut deleted the entries whole and left stale first readings that contradicted the
+  card (UHC Kentucky famotidine); caught in UAT, pinned by a test. Root cause: code bug.
 - **2026-11-29 · result card · a pick the plan list does not confirm read as covered — Fixed.**
   130 cells whose tier or restriction says coverage is unconfirmed or "not a PDL class" (five
   of them the new Medicaid potassium cells) were headed "Preferred option" and, under Coverage
@@ -43,10 +80,13 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   cash matcher did not distinguish ER. The existing form guard now suppresses IR amounts and
   pinned links for ER/XR/SR labels or separate strengths. IR and captured ER combination
   controls pass; live mobile and desktop NYRx cards checked. No new capture inferred.
-- **2026-11-29 · UAT-002 · comparison strength identity · Open, high.** New York → Diabetes →
-  UHC → first diabetes pill → Compare plans: requested IR metformin 500/850/1000mg also returns
-  the plan's 625/750mg PA/exclusion finding. Broader molecule identity is being presented as
-  exact product identity. Keep restrictions attached to their matching strengths.
+- **2026-11-29 · UAT-002 · comparison strength identity · Fixed.** New York → Diabetes →
+  UHC → first diabetes pill → Compare plans: requested IR metformin 500/850/1000mg also returned
+  the plan's 625/750mg PA/exclusion finding. Root cause (code bug): the product key ignores
+  strength, so every listing of the molecule and form matched. `productFindings()` now leaves a
+  barrier printed for other strengths off when the plan lists the asked strengths freely, and
+  the free listing off when the asked strength is the barred one. 234 of 43,411 product lookups
+  changed, none became empty. Tests in `medicationLookup.test.ts`.
 
 - **2026-11-28 · shared formulary readers · Humana missing, Anthem wrapped names split.**
   Humana Premier Rx's ruled three-column table had no usable extraction. Anthem Select's

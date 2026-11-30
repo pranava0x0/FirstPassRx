@@ -833,3 +833,53 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   refresh; ordinary checks are offline. Use `extract --check` for a raw-source replay and review
   source reissues before updating pins. Cash gaps are exact names in `scripts/data/cash-gaps.json`,
   not a numeric ceiling to raise when adding guides. See `docs/test-maintenance.md` for update rules.
+- **A row floor only bounds the count from below, so a reader that reads a table twice passes it
+  (2026-11-29).** The Ohio UPDL reader gave 2,148 rows, 621 of them repeats with section headings
+  filed as drugs, because two tables on one page were each read to the page end. The real count
+  is 1,453 and the old floor (1,719) sat above it. `source-registry.mjs` now also fails
+  `DUPLICATE_ROWS` (over 10% repeats of page + raw text) and `HEADING_ROWS`. When you set a floor,
+  count distinct rows and check that a table stops at the next heading.
+- **A fixed y cut above a page footer drops the last ruled row.** Texas's reader stopped at y=690
+  and lost seven products whose row ended just above the footer (Anoro Ellipta, Cardizem,
+  mycophenolic acid). Take the cut from the footer's own position on that page.
+- **A check that tested nothing has to say so.** `sources:check-cached` printed "0 need work" on
+  any checkout without the gitignored row cache, and `sources:replay` re-validated cached rows
+  without re-extracting. The replay now passes `--refresh`, the cached check prints `NOT CHECKED:
+  N of M documents` and `--require-rows` makes that an error. `audit-cells --strict` fails when
+  more checks were skipped than read. Read the counts in the last line, not the exit code.
+- **`npm run check:push` is the gate before a push; `npm run hooks:install` wires it to
+  `git push` for every worktree.** It refuses a branch behind its remote, a dirty tree, tool
+  attribution in commit messages, credentials or `/Users/...` paths in added lines, a reader or
+  floor change without a clean row check, a failing `npm test`, and a test run under 5,700 tests.
+  Pass `--base=origin/<branch>` when the branch you push to is not your upstream. It cannot run
+  the browser: UAT stays a separate step (`uat.md`, `npm run uat:check`).
+- **The `tier` field sometimes holds a finding, not a tier** ("Not on the PDL; ...", "Not listed
+  ...", UHC's "E (may be excluded...)"). Anything that reads `tier` to decide what to tell a
+  doctor must go through `coverageUnconfirmed()` in `src/lib/paRequest.ts`; the result card and
+  the across-states view share it, and tests pin both. A "not listed, but considered preferred"
+  tier is covered and must not match.
+- **`verificationNote` is the audit trail, not reader copy, but its review entries often hold
+  the correction.** Deleting every `[Sonnet check ...]`/`[Audit ...]` entry left UHC Kentucky's
+  famotidine card saying "the pick is the suspension rather than the tablet" above a tablet pick.
+  `readerNote()` (`src/lib/readerNote.ts`) keeps what an entry says ("Reviewed 2026-11-06: ...")
+  and drops how the review ran: model names, script paths, checkpoint names, `[Sig set ...]`. A
+  dataset-wide test fails if a model name or raw tag reaches the page or a note empties out. Add
+  a new tag shape there when a script starts writing one.
+- **A barrier printed for named strengths belongs to those strengths (UAT-002).** The product key
+  ignores strength, so "Compare plans" on metformin 500/850/1000 mg showed UHC's 625/750 mg
+  exclusion. `productFindings()` now leaves a barrier off when the plan lists the asked strengths
+  freely, and the reverse. It changed 234 of 43,411 lookups; none went empty. When a PA item is
+  strength-specific, put the strengths in its `drug` text so this rule can see them.
+- **`validate()` rejects a `paRequired` reason containing "non-preferred" or "higher tier".** Say
+  what the plan requires ("needs prior authorization under the PDL, p.3") and cite the page.
+- **Across states: a partly verified pick the plan lists counts as covered; the star needs every
+  cell verified.** `partial` usually means the list omits a strength or form, not that coverage
+  is in doubt. Only `example` records and `coverageUnconfirmed()` tiers are "unknown".
+- **vitest swallows `console.log`.** For a one-off survey inside the test runner, write to a
+  file in the scratchpad and delete the throwaway test before committing.
+- **PR review method that worked (PR #38, two rounds).** Opus agents for clinical cell review
+  against the archived source pages, at most two at once and each given named states; Sonnet for
+  the scripts and tests diff; UI and every claimed finding checked inline before acting. About
+  220K tokens per agent. Two agents stopped at a usage limit and resumed from their transcripts
+  with nothing lost, because each wrote findings as it went. Keep a state file in the scratchpad
+  so a context reset costs minutes, not the review.
