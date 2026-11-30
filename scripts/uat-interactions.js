@@ -87,14 +87,13 @@
 
   // Selecting state/topic/plan works with either the legacy button grid or the new selects.
   async function pickState(c, code, name) {
-    const sel = $('#state-select')
-    if (sel) return c.select(sel, code, name)
-    return c.tap(byText('[role=tab]', new RegExp('^' + name + '$')), name)
+    // The first action of a task can run before the app has rendered; wait for either control.
+    const control = await waitFor(() => $('#state-select') || byText('[role=tab]', new RegExp('^' + name + '$')))
+    return control.id === 'state-select' ? c.select(control, code, name) : c.tap(control, name)
   }
   async function pickTopic(c, id, label) {
-    const sel = $('#topic-select')
-    if (sel) return c.select(sel, id, label)
-    return c.tap(byText('[role=tab]', new RegExp('^' + label + '$')), label)
+    const control = await waitFor(() => $('#topic-select') || byText('[role=tab]', new RegExp('^' + label + '$')))
+    return control.id === 'topic-select' ? c.select(control, id, label) : c.tap(control, label)
   }
   async function pickPlan(c, index) {
     const sel = await waitFor(() => $('#plan-select'))
