@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · NY UHC inverse BOGL banners · Fixed.** Three menopause records selected
+  the covered generic but enabled a brand-required banner. PDL pp.37/39/40 list the generics
+  at tiers 1/2/2 and corresponding brands CLIMARA/PROMETRIUM/VAGIFEM as E. Cleared only
+  those BOGL flags/notes; retained all barriers, quantities, citations and capture dates.
+  App tests cover all three and retain the genuine MassHealth Ventolin BOGL control.
+
 - **2026-11-30 · NY UHC Provera role · Fixed.** Tier 4 alone had been assigned PA outcome,
   despite the record admitting no PA flag. Pinned January 2026 commercial PDL p.39 confirms
   no PA/ST/QL symbols. Moved only this item to alternatives with a Tier 4 note; preserved

@@ -190,3 +190,10 @@ with Tier 4 and Compare plans only, without PA request/appeal controls. Checked 
 screenshots at 375×812 and 1280×800; no horizontal overflow. Final coverage wording states
 that the cited row has no restriction flags. This source-specific correction does not resolve
 other misfiled quantity-only or cost-tier candidates.
+
+## 2026-11-30 inverse brand-required banners
+
+NY UHC menopause: patch, progestogen and vaginal views all have zero BOGL banners after
+source review. Mobile patch (375×812) and desktop vaginal (1280×800) screenshots preserve
+the selected generic headings, plan tiers and actual brand coverage barriers without overflow.
+App regressions cover all three; genuine MassHealth Ventolin brand requirement still renders.

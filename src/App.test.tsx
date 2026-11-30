@@ -400,6 +400,14 @@ describe('FirstPassRx app', () => {
     expect(within(card).queryByRole('button', { name: /request pa/i })).not.toBeInTheDocument()
   })
 
+  it.each(['est-td', 'progestogen', 'vaginal'])('keeps NY UHC %s generic preference out of the brand-required banner', async classId => {
+    window.history.replaceState({}, '', `/?guide=ny-menopause&plan=ny-uhc-commercial&class=${classId}`)
+    render(<App />)
+    await waitFor(() => expect(agentHeading()).toHaveTextContent(/generic/i))
+    expect(screen.queryByText('Ask for the brand name')).not.toBeInTheDocument()
+    expect(agentHeading()).toHaveTextContent(/generic/i)
+  })
+
   it('shows renewal clauses as reference notes rather than initial-request requirements', async () => {
     const user = userEvent.setup()
     window.history.replaceState({}, '', '/?guide=il-antipsychotics&plan=il-medicaid&class=antipsychotic-lai')

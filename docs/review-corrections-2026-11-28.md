@@ -150,3 +150,18 @@ The note explicitly limits November's review to Provera; other findings are unch
 Focused app test first failed on the barrier class, then passed with no request action.
 Mobile 375×812 and desktop 1280×800 show Alternative, Tier 4 and Compare plans only, without
 overflow. Full suite: 5,783 tests passed. Split and SEO generators rerun without further changes.
+
+## NY UHC inverse BOGL flags (2026-11-30)
+
+Same pinned January commercial PDL: p.37 lists weekly generic estradiol patch Tier 1/QL
+and vaginal estradiol tablet Tier 2; p.39 lists progesterone oral Tier 2. Corresponding
+CLIMARA (p.37), PROMETRIUM (p.39), VAGIFEM (p.40) carry E, whose p.5 legend is exclusion
+or PA in CT/NJ/NY. These facts establish no brand-over-generic requirement for the selected
+generics. Cleared the three inverse BOGL flags/notes, with scoped review notes and dates.
+No other coverage/quantity/PA claims changed; original capture remains. Data v0.9.9.
+
+Three app regressions plus the existing genuine Ventolin BOGL control pass; full suite
+5,786 tests passed. Initial test timing was corrected to await the selected generic heading
+before inspecting banners, rather than inspecting the loading view's default MassHealth result.
+Live patch/mobile and vaginal/desktop screenshots show generic preferred options with zero
+BOGL banners and no overflow. Progesterone DOM also has zero banners.
