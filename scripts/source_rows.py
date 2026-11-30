@@ -1041,14 +1041,17 @@ def parse_humana_words(words: list[tuple], boundaries: list[float]) -> list[dict
     return rows
 
 
-def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: bool = False) -> list[dict[str, Any]]:
+def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: bool = False,
+                       california: bool = False) -> list[dict[str, Any]]:
     """Select lists shade each tier cell, defining the entire physical drug row."""
     rows: list[dict[str, Any]] = []
     for header in [w for w in words if w[4] == "Tier" and w[1] < 110]:
-        left, right = (30, 300) if header[0] < 300 else (310, 585)
+        left, right = (30, 585) if california else (30, 300) if header[0] < 300 else (310, 585)
         line = sorted([w for w in words if left <= w[0] < right and abs(w[1] - header[1]) < 2], key=lambda w: w[0])
-        expected = "Drug Name Tier Restrictions /" if caresource else "Drug Name Tier Notes"
+        expected = "Prescription Drug Name Drug Tier" if california else "Drug Name Tier Restrictions /" if caresource else "Drug Name Tier Notes"
         if " ".join(w[4] for w in line) != expected:
+            continue
+        if california and ruled_cell_text([w for w in words if w[0] > 428 and w[1] < header[3] + 10]) != "Coverage Requirements and Limits":
             continue
         if caresource and not any(w[4] == "Limits" and header[1] < w[1] < header[3] + 20 and left <= w[0] < right for w in words):
             continue
@@ -1061,7 +1064,12 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: 
                 if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi:
                     cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
             drug, tier_text, notes = [ruled_cell_text(c) for c in cells]
-            tier = re.fullmatch(r"([1-4]|OTC)" if caresource else r"Tier\s+([1-4])", tier_text)
+            pattern = r"Tier\s+([1-4])((?:[; ]+(?:OC|\$0))*)" if california else r"([1-4]|OTC)" if caresource else r"Tier\s+([1-4])"
+            tier = re.fullmatch(pattern, tier_text)
+            if california and tier_text and not tier:
+                raise ValueError(f"Unexpected California Anthem tier: {tier_text}")
+            if california and tier and tier[2]:
+                notes = norm_space(f"{tier[2].strip('; ')}; {notes}").strip('; ')
             if not tier:
                 if drug and not notes and not tier_text:
                     section = drug.strip("*")
@@ -1073,9 +1081,10 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: 
     return rows
 
 
-def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False,
+                           california: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
-    layout = "humana-premier-mupdf" if humana else "caresource-ga-mupdf" if caresource else "anthem-select-mupdf"
+    layout = "humana-premier-mupdf" if humana else "caresource-ga-mupdf" if caresource else "anthem-ca-mupdf" if california else "anthem-select-mupdf"
     rows: list[dict[str, Any]] = []
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
@@ -1085,7 +1094,9 @@ def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -
                 boundaries = [v for d in drawings if d["rect"].width > 500 for v in (d["rect"].y0, d["rect"].y1)]
                 found = parse_humana_words(page.get_text("words"), boundaries)
             else:
-                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None], caresource)
+                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None], caresource, california)
+                if california and not found and any(w[4] == "Prescription" and w[1] < 110 for w in page.get_text("words")):
+                    raise ValueError(f"Unrecognized California Anthem grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1480,6 +1491,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_prime_pdf(path)
     if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
         return extract_ruled_plan_pdf(path, humana=True)
+    if source_url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
+        return extract_ruled_plan_pdf(path, humana=False, california=True)
     if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
         return extract_ruled_plan_pdf(path, humana=False)
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):

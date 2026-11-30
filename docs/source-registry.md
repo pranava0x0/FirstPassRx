@@ -275,3 +275,24 @@ new timestamp. All 45 Python checks and script fixtures pass.
 After the timestamp correction, all 64 protected archives replayed successfully again with
 zero unavailable caches or failures. Legacy sources remain outside the reviewed replay;
 the full gate still fails their unresolved validation gaps.
+
+
+## California Anthem single-column table, November 29
+
+The archived California Select list uses a full-width drug/tier/limits table rather than the
+other Select editions' two halves. Reuse its physical tier rectangles with the exact California
+header and preserve wrapped drug/limit text. Read tier annotations (OC and $0) as notes; unknown
+tier text or an identifiable unreadable main grid fails rather than silently dropping a page.
+
+All 2,195 products on 91 main-table pages (15–105) match independent tier counts:
+1,276 / 517 / 209 / 193 for tiers 1–4. PA 356, ST 53, SP 162 and LD 65 match independently;
+1,310 printed QL mentions occur in 1,307 rows (three rows repeat the marker). Footer legends
+must be excluded from indicator counts. Reviewed clopidogrel, levothyroxine and annotated
+oral-cancer rows. Floor 1 → 1,756. Archive pins and clinical records are unchanged.
+Common-six Anthem audit: 86 OK, one ambiguity, zero skips; Kaiser/Medi-Cal still skip 158 checks.
+Protected sources 64 → 65; legacy one-row floors 199 → 198. No acceptance added.
+
+All 65 reviewed archives passed serial replay. Two isolated California refreshes produced
+identical row and index bytes; registry regeneration is also byte-identical. The full app
+suite (5,778), script fixtures and Python checks passed before commit. The strict full gate
+at the California checkpoint was 311/510 passing; legacy failures were retained.
