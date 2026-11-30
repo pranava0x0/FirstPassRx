@@ -21,7 +21,8 @@ export function latestArchives(manifest) {
   return byUrl
 }
 
-export function buildRegistry(formulary, manifest, rowIndex, floors) {
+export function buildRegistry(formulary, manifest, rowIndex, floors, previous = []) {
+  const knownLayout = new Map(previous.map((r) => [`${r.url}|${r.sha256}`, r.layout]))
   const refs = new Map()
   const archives = latestArchives(manifest)
   for (const g of formulary.guides) {
@@ -54,9 +55,27 @@ export function buildRegistry(formulary, manifest, rowIndex, floors) {
     return { url: r.url, ids: [...r.ids].sort(), states: [...r.states].sort(), payers: [...r.payers].sort(),
       fetchTier: policy.browserOnly || policy.jsRendered ? 'browser' : 'node/curl',
       savedPath: archive?.saved_path ?? null, sha256: archive?.sha256 ?? null, bytes: archive?.bytes ?? null,
-      layout: rows && rows.sha256 === archive?.sha256 ? rows.layout : 'unknown',
+      // The row cache is gitignored; without it, keep the layout already reviewed for this edition.
+      layout: rows && rows.sha256 === archive?.sha256 ? rows.layout : (knownLayout.get(`${r.url}|${archive?.sha256 ?? null}`) ?? 'unknown'),
       minRows: r.requiresRows ? (floors[r.url] ?? 1) : 0 }
   })
+}
+
+// A row floor only bounds the count from below: a reader that re-reads a table inflates the count
+// and still passes it. The Ohio UPDL reader did that for 29% of its rows, with headings as drugs.
+export function rowShapeProblems(rows) {
+  const named = rows.filter((r) => /[A-Za-z]{3}/.test(r.drug ?? ''))
+  const seen = new Set()
+  let repeats = 0
+  for (const r of named) {
+    const key = `${r.page}|${r.raw ?? r.drug}`
+    if (seen.has(key)) repeats += 1
+    else seen.add(key)
+  }
+  const problems = []
+  if (named.length && repeats / named.length > 0.1) problems.push('DUPLICATE_ROWS')
+  if (named.some((r) => /^(?:Non-)?Preferred Agents\b/.test(r.drug.trim()))) problems.push('HEADING_ROWS')
+  return problems
 }
 
 export function sourceProblems(entry, archive, bytes, rowData, signature, archiveOnly = false) {
@@ -70,6 +89,7 @@ export function sourceProblems(entry, archive, bytes, rowData, signature, archiv
         if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
         if (rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
         if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
+        else problems.push(...rowShapeProblems(rowData.rows))
         if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
         if (rowData.stats?.failed_pages?.length) problems.push('FAILED_PAGES')
       }
@@ -80,7 +100,7 @@ export function sourceProblems(entry, archive, bytes, rowData, signature, archiv
 
 async function main() {
   const args = process.argv.slice(2)
-  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|replay-reviewed|archive-only|live)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
+  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|replay-reviewed|archive-only|live|require-rows)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
   const replay = args.includes('--replay-reviewed')
   const cached = args.includes('--cached-regressions') || replay
   if (replay && args.includes('--cached-regressions')) throw new Error('Choose replay or cached checks, not both')
@@ -89,7 +109,8 @@ async function main() {
   const manifest = read('sources/manifest.json')
   const rowIndex = existsSync(resolve(root, 'data-gathering/rows/index.json')) ? read('data-gathering/rows/index.json') : {}
   const registryPath = 'scripts/data/source-registry.json'
-  const build = () => JSON.stringify(buildRegistry(read('src/data/formulary.json'), manifest, rowIndex, read('scripts/data/source-row-floors.json')), null, 2) + '\n'
+  const build = () => JSON.stringify(buildRegistry(read('src/data/formulary.json'), manifest, rowIndex, read('scripts/data/source-row-floors.json'),
+    existsSync(resolve(root, registryPath)) ? read(registryPath) : []), null, 2) + '\n'
   if (args.includes('--build')) {
     writeFileSync(resolve(root, registryPath), build())
     console.log('Built source registry; review pins and row floors before committing.')
@@ -114,7 +135,7 @@ async function main() {
       const problems = sourceProblems(entry, archives.get(entry.url), bytes, null, signature, true)
       if (problems.length) throw new Error(`Replay blocked for ${entry.url}: ${problems.join(', ')}`)
     }
-    const result = spawnSync('python3', ['scripts/source_rows.py', ...targets.map(r => r.url)], { cwd: root, stdio: 'inherit' })
+    const result = spawnSync('python3', ['scripts/source_rows.py', '--refresh', ...targets.map(r => r.url)], { cwd: root, stdio: 'inherit' })
     if (result.error || result.status !== 0) throw new Error(`Source replay failed: ${result.error?.message ?? result.status}`)
     if (digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12) !== signature)
       throw new Error('Extractor changed during replay; rerun with stable source code')
@@ -147,7 +168,8 @@ async function main() {
   console.log(`${replay ? 'Replayed source regressions: ' : cached ? 'Cached source regressions: ' : ''}${results.length} documents: ${passed} pass, ${failed} need work.${cached ? ` ${unvalidated} UNVALIDATED (row cache unavailable); ${registry.filter(r => r.minRows > 0).length-targets.length} other row-requiring sources outside this command.` : ''} ${JSON.stringify(counts)}`)
   const report = args.find((a) => a.startsWith('--report='))?.slice(9)
   if (report) writeFileSync(resolve(root, report), JSON.stringify({ ...(cached ? { mode: replay ? 'replay-reviewed' : 'cached-regressions', unvalidated } : {}), counts, results }, null, 2) + '\n')
-  process.exitCode = failed ? 1 : 0
+  if (cached && unvalidated) console.log(`NOT CHECKED: ${unvalidated} of ${results.length} documents have no extracted rows on this machine, so their row floors were not tested. Run npm run sources:replay.`)
+  process.exitCode = failed || (unvalidated && args.includes('--require-rows')) ? 1 : 0
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main()

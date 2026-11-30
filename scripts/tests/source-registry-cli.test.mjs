@@ -29,6 +29,8 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     const missing = run('--cached-regressions', '--report=report.json')
     assert.equal(missing.status, 0)
     assert.match(missing.stdout, /0 pass.*1 UNVALIDATED/)
+    assert.match(missing.stdout, /NOT CHECKED: 1 of 1 documents/)
+    assert.notEqual(run('--cached-regressions', '--require-rows').status, 0) // a push gate cannot pass on nothing
     const report = JSON.parse(readFileSync(join(root, 'report.json')))
     assert.equal(report.unvalidated, 1)
     assert.equal(report.results[0].cacheValidated, false)
@@ -37,6 +39,7 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     const rows = { sha256, script_signature: hash('fixture extractor').slice(0, 12), layout: 'tiered', rows: [{}, {}], stats: {} }
     write(cache, rows)
     assert.equal(run('--cached-regressions').status, 0)
+    assert.equal(run('--cached-regressions', '--require-rows').status, 0)
     write(cache, { ...rows, rows: [{}] })
     const collapsed = run('--cached-regressions')
     assert.notEqual(collapsed.status, 0)
@@ -81,7 +84,8 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
 pathlib.Path('replay-called').touch()
 registry = json.loads(pathlib.Path('scripts/data/source-registry.json').read_text())
 signature = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
-for url in sys.argv[1:]:
+assert '--refresh' in sys.argv, 'a replay must re-extract, not reuse cached rows'
+for url in [a for a in sys.argv[1:] if not a.startswith('--')]:
     entry = next(r for r in registry if r['url'] == url)
     output = dict(sha256=entry['sha256'], script_signature=signature, layout='fixture', rows=[{}, {}], stats={})
     pathlib.Path('data-gathering/rows/' + entry['sha256'] + '.json').write_text(json.dumps(output))

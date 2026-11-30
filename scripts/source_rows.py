@@ -413,6 +413,8 @@ def parse_pdlcols_page(text: str, cols: Optional[list[tuple[int, str]]]) -> tupl
             if kind == "pref" and not any(k == "class" for _s, k in cols) and seg.isupper() and len(seg.split()) >= 2 and not re.search(r"\d", seg):
                 section, last = seg, {}  # an all-caps class heading in a PDL with no class column
                 continue
+            if re.match(r"(?:Non-)?Preferred Agents\b", seg):
+                continue  # a column heading repeated inside a criteria table, not a product
             first = seg.split()[0].lower().strip(",.;()")
             prev = last.get(kind)
             if prev is not None and (first in CONT_WORDS or re.match(r"^[\d(.%/]", seg)):
@@ -1286,7 +1288,9 @@ def parse_texas_words(words: list[tuple], rectangles: list[tuple], sections: lis
         stops = [w[1] for w in words if w[1] > header[3] and
                  (w[4] in ["APPENDICES", "PREFERRED", "PA CRITERIA"] or
                   (w[4] == "CRITERIA" and any(p[4] == "PA" and abs(p[1] - w[1]) < 1 for p in words)))]
-        end = min([s for s in sections if s > header[3]] + stops + [690])
+        # The table can run to the page footer; a fixed cut above it dropped the last ruled row.
+        footer = min([w[1] for w in words if w[4] == "txvendordrug.com" and w[1] > 600] + [700])
+        end = min([s for s in sections if s > header[3]] + stops + [footer])
         for left, right, status, edge in [(73, divider, "Preferred", 72), (divider, 552, "Non-preferred", 551.4)]:
             intervals = sorted(set((round(r[1], 1), round(r[3], 1)) for r in rectangles
                                    if r[2] - r[0] < 1 and abs(r[0] - edge) < 1 and
@@ -1343,10 +1347,10 @@ def extract_texas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
 def parse_ohio_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[str, Any]]:
     """Ohio UPDL: paired status columns end before authorization/criteria prose."""
     rows: list[dict[str, Any]] = []
-    for header in [w for w in words if w[4] == "Preferred"]:
-        line = sorted([w for w in words if abs(w[1] - header[1]) < 1], key=lambda w: w[0])
-        if " ".join(w[4] for w in line) != "Preferred Agents Non-Preferred Agents":
-            continue
+    headers = [w for w in words if w[4] == "Preferred" and " ".join(
+        v[4] for v in sorted([v for v in words if abs(v[1] - w[1]) < 1], key=lambda v: v[0])
+    ) == "Preferred Agents Non-Preferred Agents"]
+    for header in headers:
         legend = ruled_cell_text([w for w in words if header[1] < w[1] < header[3] + 20])
         if "no PA required unless noted" not in legend or "(PA required)" not in legend:
             continue
@@ -1355,8 +1359,11 @@ def parse_ohio_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[s
         if not middle:
             continue
         divider = middle[0]
+        # A table ends at the next table's heading as well as at criteria prose; without that
+        # stop, each earlier heading on a page re-read every later table and its heading row.
         end = min([w[1] for w in words if w[1] > header[3] and
-                   (w[4] == "Length" or w[4] in ["Criteria:", "Criteria"])] + [580])
+                   (w[4] == "Length" or w[4] in ["Criteria:", "Criteria"])] +
+                  [h[1] for h in headers if h[1] > header[3]] + [580])
         intervals = sorted(set((round(r[1], 1), round(r[3], 1)) for r in rectangles
                                if r[2] - r[0] < 1 and abs(r[0] - 36) < 1 and
                                r[3] - r[1] > 3 and r[1] > header[3] and r[3] < end))

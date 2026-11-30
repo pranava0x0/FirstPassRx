@@ -352,6 +352,18 @@ class UhcRows(unittest.TestCase):
             self.assertEqual(P.parse_uhc_pdp_lines([l for l in lines if l[4] != missing], []), [])
 
 
+class PdlColumnRows(unittest.TestCase):
+    def test_a_column_heading_repeated_inside_a_table_is_not_a_product(self) -> None:
+        text = "\n".join([
+            "Preferred Agents                       Non-Preferred Agents",
+            "clopidogrel                            Plavix",
+            "Preferred Agents – PA Required         Non-Preferred Agents – PA Required",
+            "prasugrel                              Brilinta",
+        ])
+        rows, _cols = P.parse_pdlcols_page(text, None)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'Plavix', 'prasugrel', 'Brilinta'])
+
+
 class RuledPlanRows(unittest.TestCase):
     def test_ohio_status_columns_stop_before_criteria_and_preserve_wrapped_names(self) -> None:
         words = [word(42, 85, 'Preferred'), word(100, 85, 'Agents'), word(389, 85, 'Non-Preferred'), word(480, 85, 'Agents'),
@@ -366,6 +378,18 @@ class RuledPlanRows(unittest.TestCase):
         self.assertEqual([r['flags'] for r in rows], [[], ['PA'], ['PA']])
         self.assertEqual(P.parse_ohio_words(words[4:], rects), [])
         self.assertEqual(P.parse_ohio_words([w for w in words if w[4] != '(PA required)'], rects), [])
+
+    def test_ohio_reads_each_table_once_when_two_share_a_page(self) -> None:
+        # No criteria prose separates these tables, so the first heading must stop at the second.
+        heading = lambda y: [word(42, y, 'Preferred'), word(100, y, 'Agents'), word(389, y, 'Non-Preferred'),
+                             word(480, y, 'Agents'), word(42, y + 15, '(no PA required unless noted)'),
+                             word(389, y + 15, '(PA required)')]
+        words = heading(85) + [word(42, 117, 'bupropion XL'), word(389, 117, 'Forfivo XL')]
+        words += heading(150) + [word(42, 182, 'citalopram tab'), word(389, 182, 'citalopram cap')]
+        rects = [(383.8, 84, 384.2, 115), (36, 116, 36.5, 135), (383.8, 149, 384.2, 180),
+                 (36, 149, 36.5, 180), (36, 181, 36.5, 200)]
+        rows = P.parse_ohio_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['bupropion XL', 'Forfivo XL', 'citalopram tab', 'citalopram cap'])
 
     def test_georgia_nonpreferred_does_not_imply_pa_and_ql_is_independent(self) -> None:
         words = [word(254, 197, 'Preferred'), word(310, 197, 'Non-Preferred'), word(429, 197, 'PA'), word(510, 197, 'QLL'),
@@ -422,6 +446,19 @@ class RuledPlanRows(unittest.TestCase):
                    for x, y0, x1, y1, *rest in words]
         moved = [(310, 99, 310.5, 113) if r[0] == 318 else r for r in rectangles]
         self.assertEqual([r['drug'] for r in P.parse_texas_words(shifted, moved, [175])], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+
+    def test_texas_keeps_a_last_row_that_ends_just_above_the_footer(self) -> None:
+        # PDL p.38: the Anoro Ellipta / Duaklir Pressair row is ruled from 679 to 691, footer text at 694.
+        words = [word(100, 100, 'PREFERRED'), word(170, 100, 'AGENTS'), word(369, 100, 'NON-PREFERRED'), word(470, 100, 'AGENTS'),
+                 word(78, 118, 'STIOLTO RESPIMAT'), word(324, 118, 'BEVESPI AEROSPHERE'),
+                 word(78, 681, 'ANORO ELLIPTA'), word(324, 681, 'DUAKLIR PRESSAIR'),
+                 word(78, 694, 'Texas Medicaid PDL'), word(300, 694, 'txvendordrug.com')]
+        rectangles = [(318, 99, 318.5, 113)]
+        for edge in (72, 551.4):
+            rectangles += [(edge, 114, edge + .5, 142), (edge, 679, edge + .5, 691.2), (edge, 693, edge + .5, 706)]
+        rows = P.parse_texas_words(words, rectangles, [])
+        self.assertEqual([r['drug'] for r in rows],
+                         ['STIOLTO RESPIMAT', 'ANORO ELLIPTA', 'BEVESPI AEROSPHERE', 'DUAKLIR PRESSAIR'])
 
     def test_florida_age_numbers_never_become_tiers_and_no_does_not_mean_pa(self) -> None:
         words = [word(20, 56, 'HIC3'), word(58, 56, 'HIC3'), word(73, 56, 'Desc'),
