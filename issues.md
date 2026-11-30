@@ -2,6 +2,12 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Hyphenated no-PA regression · Fixed (late PR #43 review).** Narrower
+  clause boundaries exposed a later `no-PA` mention as affirmative in MassHealth raloxifene.
+  Negation now accepts hyphens, including nonbreaking forms, while retaining parentheses/
+  dash clause boundaries. Exact dataset guard and synthetic regression pass. Live raloxifene
+  has no preferred worksheet; the separate Duavee PA request still opens.
+
 - **2026-11-30 · Unnamed source-form confidence · Fixed for entirely unnamed forms.**
   A bare levothyroxine row could validate a solution claim or contradict Tirosint-SOL's PA.
   Explicit claim forms matched only to unnamed source forms now remain low-confidence and

@@ -226,3 +226,13 @@ and a later affirmative clause. App regression opens this exact preferred-item w
 Review finding 4735403889 addressed without changing source reasons or clinical records.
 
 Validation: 25 focused tests and full 5,796-test app suite plus script/Python fixtures passed.
+
+## 2026-11-30 late hyphenated no-PA review
+
+MassHealth osteoporosis / SERM: raloxifene has no preferred-agent PA worksheet at mobile
+375×812 or desktop 1280×800. DOM and screenshots checked. The summary shortcut correctly
+opens Duavee's distinct PA worksheet; closed it without entering data. No overflow observed.
+A stale browser tab required a fresh test tab; the application control then worked normally.
+The exact MassHealth record and a synthetic parenthetical/no-PA case first failed and now
+pass. Illinois explicit PA and genuine nonformulary controls remain green. Full 5,797 app
+tests, script/Python fixtures and production build passed. Review 4735693839 addressed.
