@@ -404,3 +404,12 @@ source-ID naming differences were mistaken for absent files. Both source gates p
 Sources: existing pinned `fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json`
 and `fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json`. No network refresh,
 source bytes, capture dates, canonical coverage records or acceptance entries changed.
+
+
+### Kaiser California commercial HMO — 2026-11-29
+
+The scoped multiline-header/column-rule reader recovers 3,241 rows on every main-table page
+(12–99, 88 pages). Independent tier counts 2,031/868/342 and MB/QL/LD indicators match exactly.
+Floor 2,593. Common-six: 55 OK, three missing matches, four ambiguities, no Kaiser skips;
+Medi-Cal's 96 checks remain unsupported. Exact source bytes and record claims are unchanged.
+Two parser/driver fixtures protect wrapped names, header/column recognition and tier failures.

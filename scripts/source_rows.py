@@ -639,14 +639,21 @@ def extract_uhc_pdf(path: Path, part_d: bool = False) -> tuple[list[dict[str, An
 
 
 def parse_kaiser_words(words: list[tuple], boundaries: list[float],
-                       columns: list[float]) -> list[dict[str, Any]]:
+                       columns: list[float], california: bool = False) -> list[dict[str, Any]]:
     """Kaiser MAS ruled table: mixed cost tiers and MSD remain a single tier cell."""
-    header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+    label = "Requirements/Limits" if california else "Restrictions/Limits"
+    header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
     if header is None or len(columns) != 2:
         return []
-    line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
-    if " ".join(w[4] for w in line) != "Name of drug Drug Tier Restrictions/Limits":
-        return []
+    if california:
+        titles = [ruled_cell_text([w for w in words if left <= w[0] < right and header[1]-16 < w[1] < header[1]+1])
+                  for left, right in [(0, columns[0]), (columns[0], columns[1]), (columns[1], 600)]]
+        if titles != ["Prescription Drug Name", "Drug Tier", "Coverage Requirements/Limits"]:
+            return []
+    else:
+        line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+        if " ".join(w[4] for w in line) != "Name of drug Drug Tier Restrictions/Limits":
+            return []
     edges = sorted(set(round(y, 1) for y in boundaries if y > header[1] + 3))
     rows: list[dict[str, Any]] = []
     section = ""
@@ -657,6 +664,8 @@ def parse_kaiser_words(words: list[tuple], boundaries: list[float],
                 cells[0 if w[0] < columns[0] else 1 if w[0] < columns[1] else 2].append(w)
         drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
         if not re.fullmatch(r"(?:[1-4]|MSD)(?:,\s*(?:[1-4]|MSD))*", tier):
+            if california and tier:
+                raise ValueError(f"Unexpected California Kaiser tier: {tier}")
             if drug and not tier and not notes:
                 section = drug
             continue
@@ -666,19 +675,23 @@ def parse_kaiser_words(words: list[tuple], boundaries: list[float],
     return rows
 
 
-def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_kaiser_pdf(path: Path, california: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
     rows: list[dict[str, Any]] = []
-    layout = "kaiser-mas-mupdf"
+    layout = "kaiser-ca-mupdf" if california else "kaiser-mas-mupdf"
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
         for pn, page in enumerate(document, start=1):
             words = page.get_text("words")
-            header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+            label = "Requirements/Limits" if california else "Restrictions/Limits"
+            header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
             drawings = page.get_drawings()
             # Shaded class headings replace thin rules; both edges separate adjacent drugs.
             boundaries = [y for d in drawings if d["rect"].width > 490
                           for y in (d["rect"].y0, d["rect"].y1)]
+            if california:
+                boundaries = [(d["rect"].y0 + d["rect"].y1)/2 for d in drawings
+                              if d["rect"].width > 290 and d["rect"].height < 1]
             columns = []
             if header:
                 verticals = sorted(d["rect"].x0 for d in drawings if d["rect"].width < 1
@@ -686,7 +699,9 @@ def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
                 for x in verticals:
                     if not columns or x - columns[-1] > 2:
                         columns.append(x)
-            found = parse_kaiser_words(words, boundaries, columns)
+            found = parse_kaiser_words(words, boundaries, columns, california)
+            if california and header and not found:
+                raise ValueError(f"Unrecognized California Kaiser grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1513,6 +1528,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_alabama_pdf(path, medicaid=False)
     if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
         return extract_kaiser_pdf(path)
+    if source_url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
+        return extract_kaiser_pdf(path, california=True)
     if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
         return extract_uhc_pdf(path)
     if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
