@@ -33,6 +33,12 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   pick the plan lists now counts as covered; a state's all-covered star still needs every cell
   verified. Texas Medicaid clopidogrel moved to verified (PDL p.75: a listed name includes all
   dosage forms).
+- **2026-11-29 · pre-push hook · a test rewrote the repository's git config — Fixed.** Under
+  the hook, `GIT_DIR` reached `inventory-cli.test.mjs`; its `git init` and `git config user.*`
+  set `core.bare = true` and a fixture identity in the shared `.git/config`. The push was
+  refused, both values were restored, and no commit carried the wrong identity. The push check
+  clears the repository variables and the test uses a cleaned environment (checked against a
+  decoy repository). Root cause: test bug exposed by the new hook.
 - **2026-11-29 · coverage detail · review bookkeeping shown to readers — Fixed.** Notes carried
   `[Audit ...]`, `[Sonnet check ...]`, checkpoint names and capture-date sentences (3,825 of
   6,484 cells). Cards now pass notes through `readerNote()`, which keeps what a review entry

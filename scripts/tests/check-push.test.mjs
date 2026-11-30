@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addedLines, contentProblems, messageProblems, needsRowCheck, pushedRefs } from '../check-push.mjs'
+import { addedLines, contentProblems, messageProblems, needsRowCheck, pushedRefs, withoutRepoEnv } from '../check-push.mjs'
 
 test('a tool attribution trailer or footer fails the push', () => {
   const commit = (message) => [{ sha: 'abcdef1234', message }]
@@ -42,4 +42,8 @@ test('the hook reads every branch being pushed and ignores deletes and tags', ()
     [{ branch: 'burndown/rolling', sha: a }, { branch: 'x', sha: 'c'.repeat(40) }])
   assert.deepEqual(pushedRefs(`(delete) ${zero} refs/heads/old ${'b'.repeat(40)}\n`), [])
   assert.deepEqual(pushedRefs(`refs/tags/v1 ${a} refs/tags/v1 ${zero}\n`), [])
+})
+
+test('the repository variables a hook inherits do not reach the tests it runs', () => {
+  assert.deepEqual(withoutRepoEnv({ GIT_DIR: '/x/.git', GIT_INDEX_FILE: 'index', GIT_SSH_COMMAND: 'ssh', PATH: '/bin' }), { GIT_SSH_COMMAND: 'ssh', PATH: '/bin' })
 })

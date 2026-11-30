@@ -4,11 +4,16 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { withoutRepoEnv } from '../check-push.mjs'
+
+// Under a git hook GIT_DIR points at the real repository; without this, `git init` and
+// `git config user.name` below rewrote its config (core.bare, the committer identity).
+const env = withoutRepoEnv(process.env)
 
 test('inventory catches a committed removal and fails closed without baseline history', () => {
   const root = mkdtempSync(join(tmpdir(), 'firstpassrx-inventory-'))
-  const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe' })
-  const run = (...args) => spawnSync(process.execPath, ['scripts/check-inventory.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe', env })
+  const run = (...args) => spawnSync(process.execPath, ['scripts/check-inventory.mjs', ...args], { cwd: root, encoding: 'utf8', env })
   try {
     mkdirSync(join(root, 'scripts'))
     mkdirSync(join(root, 'src/data'), { recursive: true })
