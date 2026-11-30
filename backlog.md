@@ -11,6 +11,36 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
+  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
+  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
+  because their labels have not been checked against the FY2027 order file. Download
+  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
+  the same test the other codes have.
+- **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
+  2026-11-29). From the PR #38 clinical review: omeprazole 40 mg for gastric ulcer, furosemide
+  patient text, "do not stop suddenly" on oral steroids, levothyroxine spacing from calcium and
+  iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
+  spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
+  nothing wrong is on screen; they must be right before the copy-sig control returns.
+- **UHC Kentucky brand Plavix** (medium; 2026-11-29). The cell lists generic clopidogrel at
+  Tier 1 (UHC PDL p.17) and no PA item. The review saw brand Plavix marked "E" on that list but
+  the row was not re-read. Read it, and add brand Plavix as excluded if the page says so, as was
+  done for Kentucky and Texas Medicaid.
+- **BCBS Alabama common-six archives are not on disk** (medium; 2026-11-29). The manifest entries
+  for `bcbs-al-commercial` and `bcbs-al-medicare` have no `saved_path`, so their cells cannot be
+  audited against a frozen copy. Re-run `npm run archive-sources -- --only=<url>` for both.
+- **Humana Premier Rx PDP p.83 table is skipped by the reader** (low; 2026-11-29). One page of
+  the three-column table yields no rows; the 2,289-row count matches the tier index without it,
+  so check whether the page is an appendix before changing the reader.
+- **Ohio UPDL cells holding two products** (low; 2026-11-29). About eight ruled cells merge two
+  drugs on one line. Status is right for both; split them only with a rule that cannot invent a
+  row.
+- **Audit queues after the reader fixes** (medium; 2026-11-29). `audit-cells --state=OH` leaves
+  122 Ohio Medicaid findings (21 mismatches, mostly a brand-preferred "BvG" row matched to a
+  generic the record correctly lists as PA) and `--state=TX` 141 Texas Medicaid findings. Teach
+  the matcher that a BvG row covers the brand only, then review what is left.
+
 - **Review NC common-six findings before further expansion** (high; 2026-11-29).
   **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
   remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing

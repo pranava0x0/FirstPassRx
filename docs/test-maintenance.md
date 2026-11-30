@@ -129,3 +129,25 @@ select script fixtures through test:changed, without unrelated application tests
 Reviewed-removal fixtures use synthetic records with the same label in both collections;
 they assert barrier preservation and byte-identical input after a failed mixed batch. These
 checks cover update safety without locking tests to a live plan's current tier or inventory.
+
+## Before a push (2026-11-29)
+
+`npm run check:push -- --base=origin/<branch you push to>` runs what a push must satisfy, and
+`npm run hooks:install` copies `scripts/hooks/pre-push` into the repository's hooks directory so
+`git push` runs it from any worktree. It changes no git config. Each line is there because its
+absence let something through:
+
+| Check | What got through without it |
+|---|---|
+| Branch is not behind its remote | A parallel session's commits; the fix is a rebase, never a force-push |
+| No uncommitted tracked changes | Tests passing on a tree that was not the one pushed |
+| No tool attribution in commit messages | Six pushed commit bodies carried a "Models and agents" line |
+| No credentials or `/Users/...` paths in added lines | Live preview tokens in archived HTML; home paths in committed data |
+| Row check with `--require-rows` when a reader, floor, registry or manifest changed | Ohio read twice, Texas dropping last rows, both under green checks |
+| `npm test` passes | PRs #22 and #23 merged green on vitest while `tsc -b` failed the deploy |
+| At least 5,700 app tests ran | A broken import cut a run to 162 tests, all passing |
+
+`--no-tests` skips the suite when it has just run on the same commits; `--allow-dirty` is for a
+dry run. The check cannot open a browser. UAT and its tap/swipe budgets stay a separate step
+(`uat.md`, `npm run uat:check -- --results=...`).
+
