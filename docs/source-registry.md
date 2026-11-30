@@ -296,3 +296,18 @@ All 65 reviewed archives passed serial replay. Two isolated California refreshes
 identical row and index bytes; registry regeneration is also byte-identical. The full app
 suite (5,778), script fixtures and Python checks passed before commit. The strict full gate
 at the California checkpoint was 311/510 passing; legacy failures were retained.
+
+
+## Alabama July edition, November 29
+
+The older cited July 1 reference tool also uses the repaired Alabama table reader. Replay
+recovers 1,457 rows on all 27 independently identified table pages (2–28); page 1 is explanatory.
+Reviewed first/last rows, wrapped tobramycin and metformin products, no-PA versus PA columns,
+and blank/none cells. Floor 1 → 1,166 is a regression baseline, not independent proof of every
+drug claim. No source or reader code changed. All 66 protected caches pass; legacy floors
+198 → 197. The full strict gate now passes 312/510 sources, with 198 still needing work.
+
+The BCBS Alabama common-six archive backlog note was stale: registry source IDs resolve to
+`sources/state-al-047b74f2fa1f6351.pdf` (Source+Rx) and
+`sources/state-al-2813052508ec5c17.pdf` (Blue Advantage). Both archive hashes and reviewed rows
+pass; there is no need to download those editions again under their old reference names.

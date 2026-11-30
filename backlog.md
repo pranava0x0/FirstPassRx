@@ -27,9 +27,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   Tier 1 (UHC PDL p.17) and no PA item. The review saw brand Plavix marked "E" on that list but
   the row was not re-read. Read it, and add brand Plavix as excluded if the page says so, as was
   done for Kentucky and Texas Medicaid.
-- **BCBS Alabama common-six archives are not on disk** (medium; 2026-11-29). The manifest entries
-  for `bcbs-al-commercial` and `bcbs-al-medicare` have no `saved_path`, so their cells cannot be
-  audited against a frozen copy. Re-run `npm run archive-sources -- --only=<url>` for both.
+- **BCBS Alabama common-six archives — DONE 2026-11-29.** Both cited URLs resolve through the
+  registry to intact `state-al-*` archives, with passing hashes and reviewed row floors. Old
+  reference names were mistaken for missing bytes. See docs/source-registry.md; no re-fetch needed.
 - **Humana Premier Rx PDP p.83 table is skipped by the reader** (low; 2026-11-29). One page of
   the three-column table yields no rows; the 2,289-row count matches the tier index without it,
   so check whether the page is an appendix before changing the reader.
@@ -207,7 +207,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   than being accepted. [Commands and exact gaps](docs/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
-  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 310/510 pass, 200 need work. All 65 reviewed row sources have real floors and routine cached regression checks; 198 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
+  DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 312/510 pass, 198 need work. All 66 reviewed row sources have real floors and routine cached regression checks; 197 one-row floors remain. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
   Two new archived label references explain the denominator change.
   [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
