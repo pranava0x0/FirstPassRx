@@ -260,8 +260,14 @@ ambiguous, zero skipped. This does not clear the state: its seven other payers s
 skipped checks. Missing drug names and generic/brand thyroid matching require review; no
 acceptances were created. Protected sources increase 63 → 64; legacy one-row floors 200 → 199.
 
-All 64 reviewed archives replay successfully with the new reader signature. Re-extracting IL
-again preserves identical JSON bytes. Full strict gate: 310/510 pass, 200 need work, with
+All 64 reviewed archives replay successfully with the IL reader signature. A second IL
+re-extraction exposed timestamp churn: row content matched, but `fetched_at` changed. The first
+report claiming byte-identical JSON was premature. The follow-up fetch regression preserves
+the prior date only when source hashes match; changed bytes still receive a new fetch date. Full strict gate: 310/510 pass, 200 need work, with
 33 stale extractions, 33 below-floor results, 29 missing layouts, 162 missing extractions,
 one failed-page source and five missing archives (overlapping categories). No legacy failures
 were allowlisted. App tests: 5,778 passed; script fixtures and all 44 Python checks passed.
+
+The corrected IL replay was run twice in an isolated output directory: both full JSON hashes
+are identical (`cffeac33…`). The frozen-clock fixture also proves a changed edition gets a
+new timestamp. All 45 Python checks and script fixtures pass.

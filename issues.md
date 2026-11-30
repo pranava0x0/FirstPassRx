@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-29 · source replay dates · unchanged bytes re-stamped — Fixed.**
+  The second Illinois replay changed only `fetched_at`; `fetch()` always returned today's
+  timestamp for archive bytes, even when the prior source hash matched. Root cause: code bug.
+  Preserve the existing fetch date when hashes match, including explicit refresh; changed
+  bytes receive a new date. A frozen-clock regression covers cached/archive refresh and a
+  changed edition. Canonical guide capture dates and archive pins were unaffected.
+
 - **2026-11-29 · Illinois Prime reader · Fixed.** The six-tier Marketplace header differs
   from the other Prime guides; dispatch and exact header recognition skipped every product.
   Root cause: code bug. Physical ruled rows now recover all 3,768 products on pages 16–151,
