@@ -2,6 +2,13 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Audit conflated nonformulary status with absence · Fixed.** All nonformulary
+  items were treated as claims of physical absence. Now explicit source designations, actual
+  absence claims and PA/ST assertions are checked separately. A missing row or generic alias
+  cannot prove named-product nonformulary status. Preferred nonformulary tiers do not turn
+  exception-route quotations into PA flags. Six-guide Highmark findings: 216 OK, 38 ambiguous,
+  zero mismatches/skips or acceptances. Clinical records unchanged; code bug.
+
 - **2026-11-30 · Highmark result-table extraction · Fixed for 127 archived pages.** The
   MassHealth HTML reader ignored Highmark's image-backed status cells. Scoped five-cell
   parsing now validates result totals and literal icon meanings, without importing legends or

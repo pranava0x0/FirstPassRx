@@ -161,3 +161,10 @@ Regression: app test fills this exact missing-policy case and checks progress, e
 and reset. Pure request tests cover unresolved criteria and explicit routing placeholders.
 The known renewal-in-ALL issue remains separate (backlog); this check does not certify every
 initial/renewal branch. No new interaction-budget measurements or moderated staff signoff.
+
+Additional live ANY check: MGB ICS / fluticasone HFA. Marking one path met without evidence
+stays 0/5; adding its evidence and the generic fields/step answers reaches 5/5 with a
+“Draft for clinician review — Not submitted” preview. Clear restores 0/5. Illinois LAI /
+Invega Sustenna reproduces the known renewal-in-ALL issue: the fourth radio group requires
+renewal response documentation alongside initial diagnosis/age/tolerance. No synthetic inputs
+were entered in that worksheet. This remains a separately tracked phase-scope correction.

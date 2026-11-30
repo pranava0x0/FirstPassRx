@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsStepIn } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
@@ -274,12 +274,18 @@ const saysAge = (txt) => AGE_RE.test(txt)
 const saysQty = (txt) => QTY_RE.test(txt)
 // Keep only clauses about the drug itself: drop clauses about the brand ('#' = brand requires PA) and
 // negated mentions ("no tier, PA or ST flag", "without PA"), then ask whether PA/step is still claimed.
-/** claim: {expect:'covered-nopa'|'pa'|'step'|'absent', text, tier?} → {status, reason} for one matched row. */
+/** claim: {expect:'covered-nopa'|'pa'|'step'|'absent'|'nonformulary', text, tier?} → verdict for one matched row. */
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
   if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: 'source row has an unresolved policy note, change notice or special status' }
+  if (claim.expect === 'nonformulary') {
+    if (!f.nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
+    if (claimsPaFlagIn(txt) && !f.hasPa) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed PA is not shown' }
+    if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
+    return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
+  }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
@@ -441,6 +447,7 @@ for (const g of guides) {
         ? rec.preferredPaRequired
         : Boolean(rec.preferredCriteria?.length) || claimsPaIn(rec.preferredRestriction) || claimsStepIn(rec.preferredRestriction)
     const tierMatch = /\bTier\s*(\d)\b/i.exec(rec.tier ?? '')
+    const nonformularyTier = /^(?:Tier\s*\d+\s*[/·—:-]?\s*)?non[ -]?formulary\b/i.test(rec.tier ?? '')
     // brand-first when a brand is prescribed, else generic; the other name is the alias
     const prefDrug = pa.brand ? `${pa.brand} (${pa.inn})` : pa.inn
     checks.push(
@@ -448,7 +455,7 @@ for (const g of guides) {
         kind: 'preferred',
         drug: `${prefDrug} ${pa.strength ?? ''}`.trim(),
         claim: {
-          expect: rec.noCoveredAgent ? 'absent' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
+          expect: rec.noCoveredAgent ? 'absent' : nonformularyTier ? 'nonformulary' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
           text: prefText,
           tier: tierMatch ? tierMatch[1] : null,
         },
@@ -462,7 +469,7 @@ for (const g of guides) {
         runCheck({
           kind: 'paRequired',
           drug: it.drug,
-          claim: { expect: it.outcome === 'nonformulary' ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
+          claim: { expect: it.outcome === 'nonformulary' && claimsAbsenceIn(it.reason) ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
           urls,
           index,
         }),

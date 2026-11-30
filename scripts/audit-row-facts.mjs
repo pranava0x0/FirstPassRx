@@ -45,6 +45,7 @@ export function rowFacts(row) {
     step,
     brandPaMarker,
     nonformulary: row.formularyStatus === 'nonformulary',
+    formulary: row.formularyStatus === 'formulary',
     requiresPolicyReview: row.requiresPolicyReview === true,
     tier: numericTier,
     paText,
@@ -76,6 +77,9 @@ export function affirmative(txt) {
       ' ',
     )
 }
-export const claimsPaIn = (txt) => /\b(PA|prior auth\w*|authorization|criteria|exception)\b/i.test(affirmative(txt))
+export const claimsPaFlagIn = (txt) => /\b(PA|prior auth\w*)\b/i.test(affirmative(txt))
+export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(txt))
 export const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
+// "Not listed as preferred" describes preference, not absence from the document.
+export const claimsAbsenceIn = (txt) => /\bnot (?:listed|printed|found)\b(?!\s+as\s+(?:a\s+)?(?:preferred|covered|non[ -]?preferred))|\bnot on (?:the )?(?:PDL|formulary|list)\b|\babsent from\b/i.test(String(txt ?? ''))
 

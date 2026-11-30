@@ -1,6 +1,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsStepIn } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from '../audit-row-facts.mjs'
+
+test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
+  for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
+    assert.equal(claimsAbsenceIn(text), true, text)
+  for (const text of ['Tier 3 non-formulary', 'Not on the preferred list', 'Not listed as preferred', 'Non-preferred, covered'])
+    assert.equal(claimsAbsenceIn(text), false, text)
+})
+
+test('exception routing is not itself a literal PA flag claim', () => {
+  assert.equal(claimsPaFlagIn('Non-formulary; an exception request may be submitted; no PA icon'), false)
+  assert.equal(claimsPaIn('An exception request may be submitted'), true)
+  assert.equal(claimsPaFlagIn('Non-formulary; prior authorization icon shown'), true)
+  assert.equal(claimsPaFlagIn('Non-formulary; PA required'), true)
+})
 
 test('written-out PA retains the quantity condition instead of becoming unrestricted', () => {
   const facts = rowFacts({ notes: 'QL: Prior Authorization required for || Quantity exceeding 4 per 30 days', flags: ['QL'] })

@@ -91,6 +91,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
     Ensure a confirmed gate has the correct badge and request action.
+  - **Nonformulary audit semantics — DONE 2026-11-30:** designation, literal absence and
+    PA/ST assertions now stay distinct. Highmark six-guide checks: 216 OK, 38 ambiguous, no
+    mismatch/skip/acceptance. Tadalafil record was correct; exception routing caused a false PA
+    expectation. No clinical edits.
   - **Missing-policy/routing readiness — DONE 2026-11-30:** unresolved criteria and intake/form
     routing remain pending, visible and present in incomplete copy/PDF exports. Synthetic
     Maryland CareFirst case stays 4/6; mobile/desktop and PDF text checked. ALL/ANY copy no

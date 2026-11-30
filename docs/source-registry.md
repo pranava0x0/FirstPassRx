@@ -388,3 +388,18 @@ Validation: all 181 reviewed archived sources replay with zero failures. Full st
 117 mismatches, zero skips or acceptances. Of the mismatches, 116 come from the auditor
 conflating explicit nonformulary status with physical absence; one PA mismatch needs source
 review. These are triage findings, not 117 proven data errors. Registry builds are byte-stable.
+
+### Nonformulary claim semantics follow-up
+
+The audit now distinguishes an explicit nonformulary designation from a literal claim that a
+product is absent. Explicit absence remains contradictory when a row exists; a missing row
+cannot prove a nonformulary designation. A nonformulary claim requires a source designation,
+and any asserted PA/ST flags must also match. Unspecified legacy source status and opaque
+notes remain ambiguous. Generic aliases cannot establish a named product's status.
+Preferred rows with an explicit nonformulary tier retain that expectation; quoted exception
+routing does not assert a PA icon. This fixes the tadalafil finding without changing its
+already-correct record.
+
+The same six-guide Highmark audit now yields 216 OK, 38 ambiguous, zero mismatches/skips or
+acceptances. No clinical edits or review acceptances were used. The 38 findings still need
+exact policy/name/strength review. Other payers in this audit retain 288 unsupported checks.
