@@ -90,7 +90,9 @@ const biktarvyPick = (r: Rec) => {
 function tnWith(patch: (r: Rec) => void) {
   const guide = structuredClone(tnHiv) as Guide
   guide.id = 'tn-hiv-test'
-  patch(guide.records.find((r) => r.payerId === 'uhc-tn' && r.classId === 'hiv-art')!)
+  const record = guide.records.find((r) => r.payerId === 'uhc-tn' && r.classId === 'hiv-art')!
+  record.verification = 'verified' // explicit behavior fixture; live capture status can change
+  patch(record)
   return buildGuideView(guide)
 }
 const PICK = 'Dovato (Dolutegravir-lamivudine) · 50 mg/300 mg tablet'
@@ -109,6 +111,40 @@ describe('status of one plan', () => {
   it('a pick the document does not confirm is unknown, not preferred', () => {
     const g = tnWith((r) => { r.preferredRestriction = 'Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.' })
     expect(uhc(g).status).toBe('unknown')
+  })
+  it('a partly verified pick the plan lists counts as preferred but never earns an all-preferred star', () => {
+    const g = tnWith((r) => { r.verification = 'partial'; r.tier = 'Preferred generic - no PA required'; r.preferredRestriction = undefined })
+    const plan = uhc(g)
+    expect(plan.status).toBe('preferred')
+    expect(plan.cells[0]!.verification).toBe('partial')
+    expect(plan.cells[0]!.sources.length).toBeGreaterThan(0)
+    const state = buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [g]).states[0]!
+    expect(state.allPreferred).toBe(false)
+  })
+  it('a pick whose tier says the list does not carry it stays unknown at any verification level', () => {
+    for (const verification of ['partial', 'verified'] as const)
+      for (const tier of ['Not on PDL', 'Not printed for the tablet (the packet is Tier 2)', 'E (may be excluded from coverage)', 'Not listed in guide']) {
+        const g = tnWith((r) => { r.verification = verification; r.tier = tier; r.preferredRestriction = undefined })
+        expect(uhc(g).status, `${verification} ${tier}`).toBe('unknown')
+      }
+    // The tier is missing, not the product.
+    const stated = tnWith((r) => { r.verification = 'partial'; r.tier = 'Not stated on PDL (no tier column; PA flag only)'; r.preferredRestriction = undefined })
+    expect(uhc(stated).status).toBe('preferred')
+  })
+  it('explicit non-PDL or unconfirmed tiers do not become preferred even if metadata says verified', () => {
+    for (const tier of ['Not a PDL class', 'Coverage unconfirmed — outside this PDL reference tool']) {
+      const g = tnWith((r) => { r.verification = 'verified'; r.tier = tier; r.preferredRestriction = undefined })
+      expect(uhc(g).status).toBe('unknown')
+    }
+  })
+  it('partial pick verification does not erase a separate explicit alternative or barrier', () => {
+    const g = tnWith((r) => {
+      biktarvyPick(r)
+      r.verification = 'partial'
+      r.alternatives = [{ drug: DOVATO, note: 'Tier 2, listed alternative', sourceIds: r.coverageSourceIds }]
+    })
+    expect(uhc(g, DOVATO).status).toBe('alternative')
+    expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
   })
   it('an illustrative record is unknown', () => {
     expect(uhc(tnWith((r) => { r.verification = 'example' })).status).toBe('unknown')

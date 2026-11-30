@@ -195,3 +195,151 @@ tracked in `backlog.md`.
 3. Set `sourceIds`, `verification: "verified"`, `verificationNote`, and `lastReviewed`.
 4. A 200 + a real PDF is **not** proof — confirm the document's effective date and that the drug-
    class section actually backs the claim. Formularies change quarterly; treat >90 days as stale.
+
+## Potassium and clopidogrel — Massachusetts, November 28, 2026
+
+Reused the five existing archived plan editions (MassHealth November 16; BCBS MA July 1;
+Tufts and Harvard Pilgrim October 15; MGB 2026). Original source dates are preserved.
+MHDL alphabetic pp.33/68 and Tables 58/83 distinguish generic listings from conditional brand PA.
+BCBS p.97/115, Tufts p.52/95–96, Harvard Pilgrim p.56/102–103 and MGB p.20–21/73 support
+the exact new products. MassHealth strengths/forms and MGB ER potassium remain partial.
+The source review and two accepted form ambiguities are in
+[the expansion notes](docs/expansion-potassium-clopidogrel.md).
+
+Official DailyMed references `label-potassium-er-2026-11-28` and
+`label-clopidogrel-2026-11-28` were retrieved through the archive redaction path. Their dose
+context is explicitly separate from plan coverage. No generic approval or price was used as
+coverage evidence. No research agents were used.
+
+### Alabama continuation
+
+The existing three editions now support `al-potassium` and `al-antiplatelets`. Medicaid p.13
+explicitly lists clopidogrel without PA but omits form/strength; potassium is absent from this
+PDL reference tool, so both cells remain partial. Commercial Source+Rx pp.109/116 and Blue
+Advantage pp.49/61–62 print the exact oral products. No new label or pricing source was needed.
+The Medicaid document footer says effective October 1, 2026; September 16 is the reissue date.
+Corrected that distinction in the six existing references to this edition. Original accessed
+dates remain unchanged. See the expansion notes for reader counts and unresolved audit flags.
+
+### District of Columbia potassium/clopidogrel continuation
+
+Reused the existing four archived payer editions and pinned DailyMed labels. CareFirst's exact
+oral products and AmeriHealth oral potassium are verified. DC Medicaid clopidogrel and both
+Kaiser products omit exact form/strength; AmeriHealth clopidogrel also omits strength. These
+remain partial. DC Medicaid potassium lies outside the PDL and coverage remains unconfirmed.
+AmeriHealth F is formulary status, not a numeric cost tier; potassium packets retain QL 150 EA
+per 30 days. CareFirst clopidogrel 300 mg loading tablets and injectable potassium were excluded.
+
+### Maryland archived-source validation review, November 28
+
+The existing UHC PDP edition (`PDEX26PD0348627_001`, archived as
+`sources/medicare-partd-next11-2026-10.pdf`) has 1,912 main-table rows on pp.31–94. Its cover
+says 2026 benefit year and last updated October 1, 2025. The four-column reader excludes the
+limits/non-Part-D appendices and keeps G/B out of drug names. Generic reference brand text
+does not establish brand coverage. Existing common-six PDP audit: 135 OK, seven ambiguous,
+zero mismatch/skips. No clinical records or audit acceptances changed.
+
+Two MD seams remain closeable parser gaps, not empty benefits: the 33-page Medicaid PDL
+(`sources/mdmedicaid-next11-2026-10.pdf`) uses Preferred/Non-Preferred columns, while the
+33-page Aetna Standard guide (`sources/aetna-common6-2026-11.pdf`) has name-only lists and a
+separate exclusion/alternative section. Both archive replays still yield zero rows. Add scoped
+readers; do not interpret zero as no covered drugs or infer a numeric tier Aetna does not print.
+
+### Shared Humana / Anthem reader review — 2026-11-28
+
+Humana Premier Rx 26402 v18 (updated November 2, 2026) now yields 2,289 main-table rows;
+Anthem Select KY/GA/OH/VA/NY yield 2,321 / 2,184 / 2,361 / 2,374 / 2,385 rows. Independent
+physical tier anchors match all six. Full physical cells preserve wrapped strengths and PA/QL
+notes. Sources retain existing archive pins/capture dates. Five legacy one-row floors are now
+reviewed, and Kentucky's floor increased. All 55 protected sources pass after serial replay.
+Anthem California uses a different single-column table and still needs a scoped reader;
+zero parsed rows is a parser gap, not evidence of no coverage. Full gate: 209 checks open.
+
+### Kentucky potassium / clopidogrel — 2026-11-28
+
+Eight cells across the existing four-payer roster; three verified, five partial. KY Medicaid
+potassium remains unconfirmed outside the PDL; omitted strength/form stays partial elsewhere.
+Exact pages, plan limits and effective-date correction are in
+`docs/expansion-potassium-clopidogrel.md`. Source audit: seven OK, one known potassium absence,
+zero skips/mismatches/acceptances. All four underlying sources pass reviewed row floors.
+
+### Florida AHCA / Florida Blue / Texas Performance — 2026-11-28
+
+Source-specific readers recover all 4,632 AHCA rows on 81 pages, 3,030 Florida Blue rows on
+112 main-table pages, and 2,614 Texas Performance rows on 83 pages. All match independent
+age/tier-cell anchor counts. AHCA labels, generic names, ages and conditional auto-PA text
+remain separate; missing age data stays unknown. Prime generic reference brands cannot
+establish separately listed brand coverage. Reviewed floors: 3,706 / 2,424 / 2,092. No archive
+edition changed. NC Prime's rotated columns and IL Prime's different header/rule layout remain
+closeable parser gaps, not evidence of absent benefits. The source registry documents counts.
+
+Texas Medicaid July 24, 2026 PDL now has a scoped main-table reader: 2,346 drug cells on all
+74 main-table pages, floor 1,877. The old generic count (5,738) included clinical criteria and
+footer prose. Exact product/status and first/last/continuation rows were reviewed. Varying
+column dividers must come from each class header. Four-column appendices pp.85–88 need a
+separate ingredient-aware reader; they are excluded, not accepted. Clinical PA criteria stay
+separate from the drug listing grid. The new potassium/clopidogrel batch uses main-table p.75.
+
+### Florida potassium / clopidogrel — 2026-11-28
+
+Eight cells across all four existing payers: six verified, two partial (UHC's omitted form /
+strength). AHCA's explicit oral ER-tablet and clopidogrel 75 mg rows say No PA; Florida Blue
+prints Tier 3 without a utilization marker; Humana retains its exact products and limit.
+All eight new-cell checks match, with zero mismatch/ambiguity/skips/acceptances. Four cited
+sources pass their reviewed floors; source URLs returned HTTP 200. Exact pages and retained
+capture dates are in `docs/expansion-potassium-clopidogrel.md`.
+
+### Texas potassium / clopidogrel — 2026-11-28
+
+Six cells across all three existing payers: four verified, two partial. Medicaid clopidogrel
+omits strength/form; potassium supplementation remains outside this PDL. Potassium binders
+are excluded from the supplementation guide. BCBSTX's exact ER tablet and 75 mg clopidogrel
+are p (preferred generic; legend p.3); Humana retains its exact rows and limit. Five new-cell
+source matches plus one known potassium gap; no mismatch/ambiguity/skip/acceptance. All three
+sources pass floors. BCBSTX URL 200; Medicaid 403 is inconclusive, with archived evidence
+retained. Exact pages/dates and next Ohio/Georgia reader work are in the expansion notes.
+
+### Ohio / Georgia reader review — 2026-11-29
+
+Ohio UPDL July 1, 2026: 2,148 rows on 108 drug-table pages, floor 1,719; example legend and
+criteria-only pages excluded. Georgia Medicaid October 1, 2026: 2,326 rows on all 77 pages,
+floor 1,861; P/NP cells independently counted. CareSource Georgia July 1, 2026: 1,987 rows
+on 53 table pages, floor 1,590; numeric/OTC tier anchors match independently. No archive edition
+changed. Ohio potassium replacement is outside its UPDL. Georgia Medicaid omits exact forms
+and strengths; CareSource prints oral potassium ER tablets but omits clopidogrel form/strength.
+These omissions remain partial rather than inferred benefits. Source replay now has a tested
+serial CLI with archive preflight, immutable pins and strict post-extraction checks.
+
+Ohio potassium/clopidogrel (November 29): eight cells across the existing four-payer roster,
+three verified/five partial. Seven source matches plus the explicitly unconfirmed Medicaid
+potassium product; no mismatch/ambiguity/skip/acceptance. Exact rows and missing form/strength
+qualifications are in `docs/expansion-potassium-clopidogrel.md`; access dates preserved.
+
+Georgia potassium/clopidogrel (November 29): ten cells across the existing five-payer roster,
+four verified/six partial. All ten source checks match without mismatch/ambiguity/skip/acceptance.
+State Medicaid and CareSource/Anthem omitted forms/strengths remain partial; P/NP copayment
+labels are independent from PA. Exact pages and preserved capture dates are in the expansion
+notes. All repaired source URLs returned 200. State expansion is gated on the requested PR
+and UI/UAT review and backlog triage.
+
+
+### North Carolina Prime rotated grid — 2026-11-29
+
+The pinned November 2026 Essential QHP-S 4-Tier formulary now has a scoped physical-cell
+reader: **2,444 rows on all 74 table pages (PDF pp.9–82)**. Independent tier cells total
+1,108 Tier 1 + 407 Tier 2 + 280 Tier 3 + 525 Tier 4 + **124 literal A**. The A legend on PDF
+p.5 describes conditional ACA cost sharing; it is not a numeric tier or universal benefit.
+Indicators independently match PA 607, ST 317, QL 925, SP 559, LD 297 and ACA 162. All eight
+headings are required; unexpected indicator text or an unrecognized main grid fails closed.
+Wrapped potassium and clopidogrel rows, first/last products and literal-A controls checked.
+Front matter and the index remain excluded. Floor **1,956** protects 80% of the reviewed rows.
+The archive and coverage cells are unchanged; live source URL returned HTTP 200.
+
+Source: https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf
+
+NC Prime is now a closed reader gap. IL Prime, Anthem CA, MD Medicaid/Aetna and the separate
+Texas Medicaid appendices remain open. New state coverage remains behind the UAT backlog gate.
+
+The resulting NC common-six audit is **not a clean clinical validation**: it surfaces tier,
+PA and exact-product/indication findings queued at the top of backlog.md, plus unsupported
+Medicaid rows. No audit acceptances were added and no coverage claim was automatically changed.

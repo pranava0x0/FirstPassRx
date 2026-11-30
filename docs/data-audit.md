@@ -26,7 +26,7 @@ node -e 'const r=require("./data-gathering/audit-ma-2026-10-22/report.json");
 
 `data-gathering/` is gitignored (rows, raw bytes, audit output). Re-runs reuse cached bytes; the rows
 JSON is re-derived whenever `source_rows.py` itself changes (signature = hash of the script) or with
-`--refresh`. Exit code is 0 unless `--strict` and a `FLAG_MISMATCH` exists.
+`--refresh`. With `--strict` the exit code is 1 when any finding is neither fixed nor accepted (mismatch, not found, ambiguous), or when more checks were skipped than read.
 
 ## What the extractor emits
 
@@ -41,6 +41,7 @@ JSON is re-derived whenever `source_rows.py` itself changes (signature = hash of
 | `mhdl` | MassHealth `pubtheradetail.do?id=N` and `pubdruglist.do` | table, drug, brand, class, pa (full status text), flags, notes, raw | `<tr>` |
 | `pdlcols` (generic) | Any Medicaid PDL with status columns (PREFERRED / PREFERRED WITH PA / NON-PREFERRED) | page, drug, status, flags (PA for non-preferred and with-PA), section, raw, generic | the column a cell sits in; a column starts halfway between its header label and the previous one (labels are centred in TX/NC) |
 | `tiered` (generic) | Commercial / Part D lists: Drug Name \| Tier \| Requirements, one or two halves per page | page, drug, tier, notes, flags, section, raw, generic | a wrapped drug name is closed by the line that carries its tier |
+| `carefirst-mupdf` | CareFirst MD/DC exchange formulary with broken pypdf font coordinates | page, drug, tier, notes, flags, section, raw, generic | PyMuPDF word coordinates, explicit three-column header and horizontal row rules |
 
 Bytes come from the archived edition the records cite (`sources/manifest.json`, newest entry per URL);
 `--live` fetches today's edition, and a different sha256 means the document was reissued.
@@ -53,6 +54,39 @@ baseline into a single string (a tier digit then looks like part of the drug or 
 extractor takes per-run text from `pypdf._text_extraction._layout_mode.text_show_operations` (private
 API, pinned to pypdf 6.x) which keeps column gaps as runs of 3+ spaces. Row membership comes from
 rules/rectangles because side cells are vertically centred against multi-line drug cells.
+
+CareFirst fallback (2026-11-28): pypdf's plain-text visitor can look populated while all x
+coordinates collapse, and layout extraction can divide by zero on font height. The trigger is
+**no parsed rows or a reader exception**, not plain-text length. An optional, already installed
+PyMuPDF reader handles only the explicit supported table. It preserves wrapped notes within ruled
+rows and excludes dot-leader indexes; generic column state is reset on unparsed pages so the
+language appendix cannot become a fake tier row. Missing PyMuPDF is reported, never auto-installed.
+
+Live CLI check of `sources/state-dc-4bf6ff8e7920b90a.pdf`: 3,968 rows on 175 table pages, 55
+index pages excluded. The DC common-six audit now gives CareFirst 87 OK, 5 NOT_FOUND and 2
+AMBIGUOUS of 94 checks, zero mismatches/skips. The remaining seven need source review; the
+other payers' missing layouts remain open. Reproduce without a network fetch:
+
+```sh
+python3 scripts/source_rows.py sources/state-dc-4bf6ff8e7920b90a.pdf --out-dir data-gathering/carefirst-check
+node scripts/audit-cells.mjs --state=DC --guides=dc-acid-reflux,dc-thyroid,dc-oral-steroids,dc-antibiotics,dc-bph,dc-loop-diuretics --no-extract --out=data-gathering/audit-carefirst
+```
+
+For the audit command, extract using the reference URL into the default rows directory first;
+the URL resolves to the committed archive. The first command above demonstrates the local reader
+alone. Tests in `scripts/tests/test_source_rows.py` cover wrapped rows, PA**, indexes, and recovery
+after empty specialized parsing or a font exception.
+
+## Full MassHealth PDF alphabetic list
+
+`pubdownloadpdfcurrent.do` uses `mhdl-alphabetic`, reading the explicit Alphabetic List and
+stopping before clinical-criteria tables. Hanging indentation preserves continuations across
+blocks, columns and pages; PA thresholds and brand `#` exceptions stay in the notes. It is a
+listing/flag reader, not an approval-criteria parser. Run using the canonical URL to select this
+source-specific reader. A 3,000-row floor guards an empty or truncated extraction.
+The November 16, 2026 edition yields 5,325 rows on 69 alphabetic-list pages. Drug names are
+assembled from individual line coordinates: text blocks can merge a continued page reference
+and the next alphabet heading. A sweep found no page-reference/status fragments as drug names.
 
 The MHDL parser is `html.parser` with entity decoding. A bare `<` before a space or digit is plain
 text there, so `PA - < 10 years and PA > 3 units/day` survives intact (a regex parser once turned it
@@ -143,3 +177,134 @@ cleared every remaining flag.
 MA, 2026-10-22: 2,020 checks → 36 real errors fixed (22 MassHealth, 14
 commercial), 125 reviewed false positives accepted, 0 open, 35 skipped
 (prose PDFs and one 404 with no extractable rows).
+
+Alabama readers (2026-11-28): the explicit Medicaid NO PA / PA three-column table now
+uses thin-rectangle row rules and grey section bands (including policy prose). It extracts
+1,463 drug cells on 26 pages without treating `none` or class notes as drugs. Blue Advantage
+uses the explicit three-column header, horizontal row rules and vertical column borders;
+centered headings are not boundaries. Numeric tiers are enabled only for this source URL.
+It extracts 2,235 rows on 72 pages; both archive/extraction gates pass with reviewed floors
+of 1,000 and 2,000. Fixtures cover wrapped notes, numeric-tier scoping, Medicaid PA columns,
+clinical-criteria notes and headerless rejection.
+
+Source+Rx rotated headings: the Alabama commercial source uses a separate two-half PyMuPDF
+reader. Each row needs a numeric tier in the tier cell; PA/ST/dispensing flags come from their
+own six physical columns, including any printed limit text. 4,298 rows on 128 pages; minimum
+3,500. No index page has the required rotated column headers. Brand matching uses explicit
+BRAND - ingredient rows; a generic row's parenthetical reference brand cannot supply an exact
+brand alias. This avoids a false Dexilant step mismatch while preserving its real ST rows.
+
+MA follow-up specification: when an alias removes parenthetical text, inherit the original
+row's dosage-form qualifiers if the alias has none. Thus Avelox (injection) cannot match an
+oral-tablet claim merely through the bare brand name. Treat powder/packets as a distinct
+form. Recognize affirmative written-out "Prior Authorization required for…" notes and keep
+the quantity/age condition, while rejecting negated phrases. Test these semantics separately
+from the live formulary inventory. Do not accept unmatched products to improve audit totals.
+
+PA subject scoping: a clause explicitly about "the plan's other … products" or "its other
+… drugs" must not make the named product PA-required. Preserve an affirmative PA clause about
+the named product in the same note. Keep this claim normalization pure and fixture-tested;
+do not edit the valid ReadyFlow coverage note or accept the false mismatch.
+
+DC PDL / AmeriHealth readers (November 28): explicit paired Preferred/PA headers plus physical
+column dividers keep separate bullet glyphs on the correct side. Bullets start rows; wrapped
+lines extend them only within the table border. The PDL yields 1,963 rows on all 61 table pages
+(pp.8–68); cover/intro and change-summary pages are excluded. AmeriHealth uses explicit
+Drug/Tier/Notes headers, physical columns and thin-rectangle row borders: 5,264 rows on 210
+pages; 22 index pages are excluded. F/NF/CO remain source codes; NF preserves the legend's
+PA requirement without inventing a numeric tier. Reviewed floors: 1,700 and 4,500.
+
+Kaiser MAS reader specification: when the archived Marketplace PDF has an explicit Name of
+drug / Drug Tier / Restrictions/Limits header, use physical column dividers and horizontal
+row rules. Preserve the complete tier cell, including comma-separated 1/2/3/MSD values;
+MB belongs only to restrictions, never tier or drug name. Wrapped names and restrictions
+remain in their row. Reject headerless/index pages and invalid tier cells. Fixture success:
+furosemide tier `1, 3` with MB, potassium `1, 2, 3, MSD` with MB, and wrapped PA/QL stay separate.
+This source-specific approach avoids changing tier inference for other payer layouts.
+
+Kaiser MAS mixed-tier repair (November 28): the source-specific ruled-table reader yields
+1,675 rows on all 40 table pages (4–43), excluding seven intro/index pages. Furosemide now
+retains tier `1, 3` and MB; broad potassium retains `1, 2, 3, MSD` and MB. No form-specific
+benefit is inferred from these mixed rows. The exact oral microencapsulated potassium row
+remains tier 1. Focused source gate and fourteen row-reader fixtures pass.
+
+Absence-match specification: when a named product is absent and only its parenthetical alias
+matches a generic ingredient row, that alias cannot establish an exact contradiction. Mark
+its match confidence low so a conflicting verdict becomes AMBIGUOUS, retaining source rows
+and fingerprints for review. An exact primary product match still produces FLAG_MISMATCH;
+covered/PA generic aliases keep their existing behavior. Do not turn these checks into OK.
+
+UHC commercial reader specification: the archived January 2026 PDL has two independent
+Drug Name / Drug Tier / Requirements & Limits columns. pypdf merges their glyph streams,
+so read PyMuPDF lines instead. Require explicit headers; accept only tier 1–4 or E in the
+tier column. A tier starts a row and subsequent wrapped name/limit lines stay within that
+half until the next tier or bold class heading. Exclude the marginal B/g symbols, headers,
+footer and index. Preserve E as a source code without inferring its state-specific meaning.
+Fixtures cover two halves, wrapped names/notes, class boundaries and headerless rejection.
+
+UHC January 2026 commercial verification: 2,637 rows on all 44 formulary pages (7–50);
+36 introductory/index pages excluded. Visual/text spot checks on p.17 preserve clopidogrel
+Tier 1, PLAVIX E, and separate olanzapine tablet/dispersible rows. Potassium rows on p.33
+remain three separate Tier 1 entries. Reviewed floor 2,000; the prior 1,090-row cache had been
+stale and reran to zero through pypdf. No clinical data or state-dependent E policy changed.
+Full 5,636 app + 48 script tests pass. Registry URL ordering now uses code points, independent
+of locale, with a mixed-case/non-ASCII fixture. Archive edition pins remain unchanged.
+
+November 28 independent reader review: UHC has 2,637 physical tier anchors and AmeriHealth
+5,264 status anchors, matching their emitted rows. Kaiser has 1,841 physical tier cells but
+emitted only 1,675 rows. Its shaded class-heading rectangles replace thin rules; excluding
+the rectangles merged adjacent rows into invalid multi-tier cells. Read both vertical edges
+of every full-width rectangle, including shaded headings. A driver fixture must recover drugs
+before/after the shaded heading, preserve their separate tiers and attach the new section.
+
+The inherited-header question also has a reproducible synthetic case: a blank page between
+a header-bearing tier table and a headerless continuation drops the latter. Preserve inherited
+tier columns only across whitespace-only pages; nonempty index/unsupported pages still clear
+them. The fixture must exercise both cases through the PDF driver. No archived document is
+claimed as a live reproduction of that edge case.
+
+Maryland UHC PDP review specification: the generic text reader's 1,883 rows include marginal
+C1 glyphs, Brand/Generic markers inside names, wrapped-name spillover and appendix content.
+Require the exact four-column Drug name / Brand or Generic / Drug tier / Coverage rules header.
+Read numeric tiers only from their column and G/B only from its column. Tier anchors start
+rows; preserve wrapped drug/limit lines and bold brand names. Full-width shaded section bands
+end rows; bold text alone does not. Reject quantity-limit and non-Part-D appendices without
+this complete header. Scope the reader to the pinned PDEX26PD0348627_001 edition. Its cover
+correctly says benefit year 2026, last updated October 1, 2025; these dates are not interchangeable.
+
+PDP identity rule: a G (generic) row's parenthetical “Generic Macrobid/Macrodantin” text is
+reference branding, not a separately listed brand. Keep these aliases out of exact brand
+matches, using the same rule already applied to Source+Rx generic reference names. Preserve
+actual B brand rows and their form qualifiers; fixture and live audit must show no false
+brand-presence contradiction. No coverage record or audit acceptance changes for this fix.
+
+
+### Explicit scope validation (2026-11-29)
+
+The auditor validates command arguments and every requested guide before extracting any
+source or creating reports. A mixed valid/misspelled guide list must fail, as must a guide
+from another state, an empty selector, unknown/repeated flags or a value on a boolean flag.
+Validation in the CLI covers both direct invocation and the state wrapper. Wrapper-only
+validation would leave direct calls vulnerable to partial reports. An isolated temporary-repo
+fixture verifies failure without extraction/output and a valid selected-guide report.
+
+NC common-six rerun after the Prime reader repair: 260 OK, zero acceptances, four NOT_FOUND,
+33 FLAG_MISMATCH, nine ambiguous and 122 skipped. These are findings to review, not a clean
+pass or automatic data changes. Exact requested IDs: nc-acid-reflux, nc-thyroid,
+nc-oral-steroids, nc-antibiotics, nc-bph, nc-loop-diuretics. The earlier misspelled two IDs
+produced only a four-guide report; explicit scope validation now prevents that error.
+
+
+Reviewed-fix write specification (2026-11-29): when an exact label exists in both
+`alternatives` and `paRequired`, `removeItem` must specify `collection`. An omitted or invalid
+collection is an error. Any unmatched or invalid operation makes the entire batch fail
+without writing, including valid operations earlier in the batch. This prevents a duplicate
+alternative cleanup from deleting the PA barrier or partially applying a review file. The
+isolated CLI fixture verifies both failure atomicity and explicit removal preserving the
+barrier/citations. Unambiguous legacy removals retain their behavior.
+
+After reviewed NC corrections, the six-guide audit is 261 OK, zero acceptances, four NOT_FOUND,
+31 FLAG_MISMATCH, nine ambiguous and 122 skipped. BCBS NC's remaining mismatch is the solution
+step flag on p.23; the other 30 are UHC findings, including E-tier versus not-printed semantics.
+All 122 skips are Medicaid. 806 alternative notes trigger the existing PA/step detectors across
+the dataset; these are unreviewed role candidates, not automatically valid migrations.

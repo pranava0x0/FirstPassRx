@@ -92,6 +92,20 @@ describe('ResultCard "What to do next" on a restricted pick', () => {
     expect(next()).not.toHaveTextContent(/needs plan sign-off/)
     expect(next()).toHaveTextContent(/without approval\. Plan note: QL \(quantity limit\)/)
   })
+  it('does not say the plan is likely to cover a pick its list does not confirm', () => {
+    render(
+      <ResultCard
+        record={record({ tier: 'Coverage unconfirmed — outside this PDL', preferredRestriction: 'Confirm the exact oral product with the plan before prescribing.' })}
+        payer={payer}
+        panelId="p"
+        labelId="l"
+      />,
+    )
+    expect(next()).not.toHaveTextContent(/likely to cover/)
+    expect(next()).toHaveTextContent(/does not confirm coverage for Prolia\. Confirm the exact oral product/)
+    expect(screen.getByRole('heading', { name: '4. Coverage not confirmed' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '4. Preferred option' })).not.toBeInTheDocument()
+  })
   it('calls "clinical criteria apply" plan sign-off', () => {
     render(
       <ResultCard

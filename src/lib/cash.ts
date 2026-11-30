@@ -2,9 +2,9 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
 
 // Vendor URLs must use canonical medication names, not the clinical labels shown in the UI.
 
-/** Ceiling on covered-drug names with no explicit cash-link rule (see issues.md) -- a ceiling,
- * not a target: it must never grow silently. Shared by cash.test.ts and validate-prices.mjs so
- * the two never drift out of sync with each other. Raised 72 → 148 on 2026-07-02 when the VA
+/** Historical cash-gap count log. Since 2026-11-28, scripts/data/cash-gaps.json tracks exact
+ * names; tests and validate-prices reject new identities even when the total stays flat.
+ * Raised 72 → 148 on 2026-07-02 when the VA
  * diabetes guide shipped (8 payers × 4 classes) with no cash-link rules yet -- adding rules for
  * the diabetes drugs (metformin, GLP-1s, SGLT2s, insulins) is a logged backlog item. Raised
  * 148 → 161 on 2026-07-05 when the ny-nsaids and il-nsaids guides shipped (1 payer × 1 class
@@ -396,8 +396,8 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  *   fluoxetine 90 mg weekly, diclofenac, PPIs and DR antibiotics showed Atelvia's price; those names
  *   are now honestly unpriced (Codex review, PR #32).
  * 6620 → 6593 (2026-11-22): Dovato's GoodRx price (and catalog growth since the last tightening).
+ * 6593 → 6718 (2026-11-23): Alabama's six common-drug guides merged with main's Aetna Virginia data.
  */
-export const KNOWN_UNPRICED_GAP = 6593
 
 /** A snapshot cash price. Not live — see pricesCapturedAt. Deep-link (goodRxUrl/costPlusUrl) stays
  * the primary, current source; this is "as of" context only (CLAUDE.md: capture dates, don't bake
@@ -426,6 +426,10 @@ const COST_PLUS: { fetchedAt: string; paths: Record<string, CostPlusSnapshotEntr
 export interface CashLinkRule {
   matches: RegExp
   goodRxSlug: string
+  /** Captured product form when the quantity label omits it. */
+  capturedForm?: 'vaginal' | 'sublingual' | 'odt' | 'chewable'
+  /** Equivalent labeled mass spellings, scoped to this captured product. */
+  strengthAliases?: Record<string, string>
   /** Query string (no leading ?) that pins the GoodRx page to this rule's exact dosage, when the
    * plain slug page defaults to a different strength/form. Keeps the link and goodRxPrice consistent. */
   goodRxParams?: string
@@ -1067,6 +1071,8 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /albuterol|proair|ventolin|proventil/i,
     goodRxSlug: 'albuterol',
+    // Ventolin label: 108 mcg sulfate is equivalent to 90 mcg albuterol base.
+    strengthAliases: { '108mcg': '90mcg' },
     costPlusPath: 'albuterol-90mcg-inhaler18g',
     goodRxPrice: { price: 41.45, quantity: '1 HFA inhaler, 90mcg' },
     costPlusPrice: { price: 46.38, quantity: '1 HFA inhaler, 90mcg' },
@@ -1307,6 +1313,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches:
       /^(?!.*\b(?:cream|ring|imvexxy|estring|femring)\b).*estradiol vaginal\b|estradiol \(vaginal\)|vagifem|yuvafem/i,
     goodRxSlug: 'vagifem',
+    capturedForm: 'vaginal',
     costPlusPath: 'estradiol-10mcg-vaginaltablet8pack',
     goodRxPrice: { price: 90.88, quantity: '24 inserts, 10mcg' },
     costPlusPrice: { price: 87.42, quantity: '30 count, 10mcg' },
@@ -1315,6 +1322,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /estradiol vaginal cream|estrace cream/i,
     goodRxSlug: 'estradiol',
+    capturedForm: 'vaginal',
     costPlusPath: 'estradiol-0_01-tubeofcream42_5g',
     costPlusPrice: { price: 14.19, quantity: '42.5g tube, 0.01%' },
     pricesCapturedAt: '2026-06-30',
@@ -2492,7 +2500,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /\bdabigatran\b|\bpradaxa\b/i,
     goodRxSlug: 'pradaxa',
     costPlusPath: 'dabigatran-etexilate-mesylate-75mg-bottle-of-capsules-60-pradaxa',
-    costPlusPrice: { price: 19.28, quantity: '60 capsules, 75mg (generic for Pradaxa; 110mg/150mg priced the same per Cost Plus’s calculator)' },
+    costPlusPrice: { price: 19.28, quantity: '60 capsules, 75mg (generic for Pradaxa)' },
     pricesCapturedAt: '2026-08-21',
   },
   {
@@ -2845,16 +2853,16 @@ function cashLinkRule(name: string): CashLinkRule | undefined {
 // drug's own page (which has a form picker), and the product-specific Cost Plus link is withheld.
 export function goodRxUrl(name: string, strength?: string): string {
   const rule = cashLinkRule(name)
-  const variant = priceSuppressedByForm(name) ? undefined : goodRxVariant(rule, name, strength)
+  const variant = priceSuppressedByForm(name, strength) ? undefined : goodRxVariant(rule, name, strength)
   if (variant) return `https://www.goodrx.com/${variant.path}`
   const base = `https://www.goodrx.com/${rule?.goodRxSlug ?? fallbackSlug(name)}`
-  if (!rule?.goodRxParams || priceSuppressedByForm(name)) return base
+  if (!rule?.goodRxParams || priceSuppressedByForm(name, strength)) return base
   // A pick at another strength: point the pinned link at the pick's own dosage, or drop the pin
   // when the pick names no single strength we can pin to.
   const captured = rule.goodRxPrice ?? rule.costPlusPrice
-  const want = captured ? strengthMismatch(captured, strength) : null
+  const want = captured ? strengthMismatch(captured, strength, rule) : null
   if (!want) return `${base}?${rule.goodRxParams}`
-  if (want === true || want.includes('/')) return base
+  if (want === true || want.includes('/') || want.endsWith('%')) return base
   // ...and its own oral form when the strength says so (gabapentin 600 mg is a tablet, not a
   // capsule); special tablets (ODT, chewable, vaginal, sublingual) are other products: no re-pin.
   const text = strength ?? ''
@@ -2867,8 +2875,8 @@ export function goodRxUrl(name: string, strength?: string): string {
 export function costPlusUrl(name: string, strength?: string): string | null {
   const rule = cashLinkRule(name)
   const path = rule?.costPlusPath
-  if (!path || priceSuppressedByForm(name) || COST_PLUS.paths[path.toLowerCase()]?.delisted) return null
-  const want = rule.costPlusPrice ? strengthMismatch(rule.costPlusPrice, strength) : null
+  if (!path || priceSuppressedByForm(name, strength) || COST_PLUS.paths[path.toLowerCase()]?.delisted) return null
+  const want = rule.costPlusPrice ? strengthMismatch(rule.costPlusPrice, strength, rule) : null
   if (!want) return `https://www.costplusdrugs.com/medications/${path}/`
   // Cost Plus pages are per strength: link the pick's own strength, or none rather than another's.
   const variant = typeof want === 'string' ? variantFor(path, want) : undefined
@@ -2897,7 +2905,7 @@ const toMg = (key: string) => Number.parseFloat(key) / (key.endsWith('mcg') ? 10
 // first, as in amountsIn.
 function comboPairs(text: string | undefined): string[] {
   if (!text) return []
-  const t = text.replace(/\s*\/\s*(\d+(\.\d+)?\s*)?(m?l|hr|hrs|hours?|24\s*h(ou)?rs?|day|d|actuation|act|dose|spray|puff|inh)\b/gi, '')
+  const t = text.replace(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(mg|mcg)\s*-\s*(mg|mcg)\b/gi, '$1$3/$2$4').replace(/\s*\/\s*(\d+(\.\d+)?\s*)?(m?l|hr|hrs|hours?|24\s*h(ou)?rs?|day|d|actuation|act|dose|spray|puff|inh)\b/gi, '')
   // A list shares its trailing unit: "100-50, 250-50, or 500-50 mcg", "5-325/7.5-325 mg". A pair
   // with no unit after it anywhere (e.g. "days 1-28" at the end) is not a strength.
   return [...t.matchAll(/(\d+(?:\.\d+)?)\s*(mg|mcg)?\s*[/-]\s*(\d+(?:\.\d+)?)\s*(mg|mcg)?\b/gi)].flatMap((m) => {
@@ -2909,25 +2917,39 @@ function comboPairs(text: string | undefined): string[] {
   })
 }
 
+function quantityWithoutPriceNotes(quantity: string): string {
+  return quantity.replace(/\([^)]*\b(?:priced?|costs?)\b[^)]*\)/gi, '')
+}
+
 /** The pick's own strength (e.g. "60mg", or a pair like "0.5/1") when it differs from the captured
  * one; true when the pick names only other strengths but no single one to switch to; null when
  * consistent or unknown. */
-function strengthMismatch(point: PricePoint, strength: string | undefined): string | true | null {
+export function strengthMismatch(point: PricePoint, strength: string | undefined, rule?: CashLinkRule): string | true | null {
   // A special tablet named only in the strength ("5 mg orally disintegrating tablet") is another
   // product than a plain-tablet capture.
   const special = /disintegrat|\bodt\b|chewable|vaginal|sublingual/i
-  if (special.test(strength ?? '') && !special.test(point.quantity)) return true
+  if (special.test(strength ?? '') && !special.test(point.quantity) &&
+      !(rule?.capturedForm && special.test(rule.capturedForm) && new RegExp(rule.capturedForm, 'i').test(strength ?? ''))) return true
+  const percent = (text: string | undefined) => [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => `${Number(m[1])}%`)
+  const capturedQuantity = quantityWithoutPriceNotes(point.quantity)
+  const havePercent = percent(capturedQuantity)
+  const wantPercent = percent(strength)
+  if (wantPercent.length && havePercent.length === 1) {
+    if (wantPercent.includes(havePercent[0]!)) return null
+    return wantPercent.length === 1 ? wantPercent[0]! : true
+  }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
-  const havePair = comboPairs(point.quantity)
+  // Ignore pricing commentary, while retaining real captured strengths in parentheses.
+  const havePair = comboPairs(capturedQuantity)
   if (havePair.length === 1) {
     const wantPairs = comboPairs(strength)
     if (!wantPairs.length) return null
     if (wantPairs.includes(havePair[0] ?? '')) return null
     return wantPairs.length === 1 ? (wantPairs[0] ?? true) : true
   }
-  const have = amountsIn(point.quantity)
-  const want = amountsIn(strength)
+  const have = amountsIn(capturedQuantity)
+  const want = amountsIn(strength)?.map(amount => rule?.strengthAliases?.[amount] ?? amount)
   if (!have || !want || have.length !== 1 || !want.length) return null
   const captured = toMg(have[0] ?? '')
   if (want.some((w) => Math.abs(toMg(w) - captured) < 1e-9)) return null
@@ -2936,6 +2958,7 @@ function strengthMismatch(point: PricePoint, strength: string | undefined): stri
 
 // A variant key names one strength ("10mg") or a pair ("1mg/0.5mg"); a pair only matches a pair.
 function sameStrength(key: string, want: string): boolean {
+  if (want.endsWith('%')) return key === want
   if (want.includes('/')) return comboPairs(key)[0] === want
   return !key.includes('/') && Math.abs(toMg(key) - toMg(want)) < 1e-9
 }
@@ -2957,35 +2980,40 @@ const CAPSULE = /\b(capsules?|caps?)\b/i
 const NOT_ORAL_SOLID =
   /\b(solution|soln|recon|reconstituted|for oral suspension|suspension|concentrate|elixir|syrup|liquid|patch|transdermal|injection|injectable|intramuscular|subcutaneous|cartridge|pen|syringe|vial|spray|nasal|cream|gel|ointment|ring|respimat|aerosol|chewable|odt|orally disintegrating|cp24)\b/i
 
-function formConflict(name: string, point: PricePoint): boolean {
+function formConflict(name: string, point: PricePoint, strength?: string): boolean {
   const q = point.quantity
+  // The metformin capture is an IR tablet. ER/XR/SR in either the product name or
+  // preferred strength must not borrow that amount or its product-specific link.
+  const extendedRelease = /\b(?:er|xr|sr)\b|extended[ -]release/i
+  if (/\bmetformin\b|\bglucophage\b/i.test(name) && extendedRelease.test(`${name} ${strength ?? ''}`) && !extendedRelease.test(q)) return true
+  if (/respiclick|digihaler/i.test(name) && /\bHFA\b/i.test(q)) return true
   if (TABLET.test(q)) return !TABLET.test(name) && (NOT_ORAL_SOLID.test(name) || CAPSULE.test(name))
   if (CAPSULE.test(q)) return !CAPSULE.test(name) && (NOT_ORAL_SOLID.test(name) || TABLET.test(name))
   return false
 }
 
 /** True when a rule matches this name and has a price, but for a different dosage form. */
-export function priceSuppressedByForm(name: string): boolean {
+export function priceSuppressedByForm(name: string, strength?: string): boolean {
   const r = cashLinkRule(name)
-  return [r?.goodRxPrice, r?.costPlusPrice].some((p) => p !== undefined && formConflict(name, p))
+  return [r?.goodRxPrice, r?.costPlusPrice].some((p) => p !== undefined && formConflict(name, p, strength))
 }
 
-function priceFor(name: string, point: PricePoint | undefined): PricePoint | null {
-  return point && !formConflict(name, point) ? point : null
+function priceFor(name: string, point: PricePoint | undefined, strength?: string): PricePoint | null {
+  return point && !formConflict(name, point, strength) ? point : null
 }
 
 // The captured GoodRx price at the pick's own strength, when the pick names another strength.
 function goodRxVariant(rule: CashLinkRule | undefined, name: string, strength: string | undefined) {
-  const point = priceFor(name, rule?.goodRxPrice)
-  const want = point ? strengthMismatch(point, strength) : null
+  const point = priceFor(name, rule?.goodRxPrice, strength)
+  const want = point ? strengthMismatch(point, strength, rule) : null
   if (typeof want !== 'string') return undefined
   return Object.entries(rule?.goodRxVariants ?? {}).find(([k]) => sameStrength(k, want))?.[1]
 }
 
 export function goodRxPrice(name: string, strength?: string): PricePoint | null {
   const rule = cashLinkRule(name)
-  const point = priceFor(name, rule?.goodRxPrice)
-  if (!point || strengthMismatch(point, strength) === null) return point
+  const point = priceFor(name, rule?.goodRxPrice, strength)
+  if (!point || strengthMismatch(point, strength, rule) === null) return point
   const variant = goodRxVariant(rule, name, strength)
   return variant ? { price: variant.price, quantity: variant.quantity, capturedAt: variant.capturedAt } : null
 }
@@ -2996,14 +3024,14 @@ export function goodRxPrice(name: string, strength?: string): PricePoint | null 
 // pick at another strength gets that strength's price when Cost Plus sells it, else none.
 export function costPlusPrice(name: string, strength?: string): PricePoint | null {
   const rule = cashLinkRule(name)
-  const point = priceFor(name, rule?.costPlusPrice)
+  const point = priceFor(name, rule?.costPlusPrice, strength)
   const snap = rule?.costPlusPath ? COST_PLUS.paths[rule.costPlusPath.toLowerCase()] : undefined
-  const want = point ? strengthMismatch(point, strength) : null
+  const want = point ? strengthMismatch(point, strength, rule) : null
   if (point && want) {
     const variant = typeof want === 'string' && rule?.costPlusPath ? variantFor(rule.costPlusPath, want) : undefined
     if (typeof variant?.price !== 'number') return null
     if (variant.quantity) return { price: variant.price, quantity: variant.quantity, capturedAt: COST_PLUS.fetchedAt }
-    const have = amountsIn(point.quantity)?.[0] ?? ''
+    const have = amountsIn(quantityWithoutPriceNotes(point.quantity))?.[0] ?? ''
     const quantity = point.quantity.replace(new RegExp(`\\b${have.replace(/(mg|mcg)$/, '').replace('.', '\\.')}\\s*${have.replace(/^[\d.]+/, '')}\\b`, 'i'), String(want))
     return { price: variant.price, quantity, capturedAt: COST_PLUS.fetchedAt }
   }

@@ -24,6 +24,17 @@ function affirmativeRestriction(note: string): string {
   return note.replace(/\b(no|not|without)\s+[^;.,]*?(PA|prior auth\w*|step therapy|authorization)[^;.,]*/gi, ' ')
 }
 
+const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
+
+// The tier field sometimes holds the finding itself ("Not on PDL", "Not printed for the tablet").
+// "Not stated ..." is different: the product is listed and only its tier is missing.
+const NOT_ON_LIST = /^(?:not (?:on|listed|printed)\b(?!.*\b(?:considered preferred|covered without)\b)|E \(may be excluded)/i
+
+/** The plan document does not list or confirm the pick: the tier or restriction says so. */
+export function coverageUnconfirmed(record: FormularyRecord): boolean {
+  return UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) || NOT_ON_LIST.test(record.tier ?? '')
+}
+
 export function preferredNeedsPa(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false
   if (record.preferredPaRequired !== undefined) return record.preferredPaRequired

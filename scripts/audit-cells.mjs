@@ -11,15 +11,25 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsStepIn } from './audit-row-facts.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
 
 // ---------------------------------------------------------------- args
+const valueArgs = new Set(['state', 'guides', 'out'])
+const booleanArgs = new Set(['strict', 'no-extract', 'accept-remaining'])
+const seenArgs = new Set()
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const m = a.match(/^--([^=]+)(?:=(.*))?$/)
-    return m ? [m[1], m[2] ?? true] : [a, true]
+    if (!m || (!valueArgs.has(m[1]) && !booleanArgs.has(m[1]))) throw new Error(`Unknown argument: ${a}`)
+    if (seenArgs.has(m[1])) throw new Error(`Repeated argument: --${m[1]}`)
+    seenArgs.add(m[1])
+    if (valueArgs.has(m[1]) && !m[2]?.trim()) throw new Error(`--${m[1]} requires a nonempty value`)
+    if (booleanArgs.has(m[1]) && m[2] !== undefined) throw new Error(`--${m[1]} does not take a value`)
+    return [m[1], m[2] ?? true]
   }),
 )
 const state = String(args.state ?? 'MA').toUpperCase()
@@ -54,6 +64,7 @@ for (const [cls, words] of Object.entries({
   inject: 'injection injectable inj syringe syringes sosy soct soaj suer pen pens autoinjector injector vial cartridge cartridges prefilled intravenous subcutaneous intramuscular sopn',
   patch: 'patch patches',
   oral: 'oral',
+  powder: 'powder packet packets',
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
   vaginal: 'vaginal insert',
   inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
@@ -79,7 +90,7 @@ function nameKey(text) {
   const core = new Set()
   const mods = new Set()
   const forms = new Set()
-  for (let tok of normText(text).split(/[^a-z0-9.]+/)) {
+  for (let tok of auditDrugText(normText(text)).split(/[^a-z0-9.]+/)) {
     tok = tok.replace(/^\.+|\.+$/g, '')
     if (!tok || /\d/.test(tok)) continue
     if (MOD_MAP[tok]) {
@@ -157,51 +168,6 @@ function parseTargets(text) {
   return { primary, combined, fallback: build(parens.flatMap((p) => split(p))), nums: numberTokens(t) }
 }
 
-// ---------------------------------------------------------------- row facts
-const AGE_RE = /\bage\b|\byears?\b|\byrs?\b|younger|older|pediatric|children|adolescent|<\s*\d+|\d+\s*\+|members? \d+/i
-const QTY_RE = /units?\s*\/\s*day|units?\s*per|quantit|per\s+day|\/\s*day|>\s*\d|\bup to\b|\bQL\b|limit/i
-
-function segmentsOf(notes) {
-  return String(notes ?? '')
-    .split(/;|,(?![^(]*\))/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-}
-
-/** Normalize one extracted row into facts the claims are checked against. */
-function rowFacts(row) {
-  const flags = new Set(row.flags ?? [])
-  let paText = ''
-  if ('pa' in row) paText = row.pa ?? '' // MassHealth: PA status cell
-  else {
-    const seg = segmentsOf(row.notes).find((s) => /^PA\b/.test(s) && s.length > 3)
-    if (seg) paText = seg
-    else if (flags.has('PA')) paText = 'PA'
-  }
-  const hasPa = flags.has('PA') || /^\s*PA\b/.test(paText)
-  const rest = paText.replace(/^\s*PA\b/, '').replace(/^[\s:\-,]+/, '')
-  const conditional = hasPa && rest.length > 0
-  const ageCond = conditional && AGE_RE.test(rest)
-  const qtyCond = conditional && !ageCond && QTY_RE.test(rest)
-  const ageLimit = flags.has('AL')
-  const step = flags.has('ST')
-  // MassHealth '#' = "A-rated generic payable; Brand requires PA" (title text is lost in the extract)
-  const brandPaMarker = 'pa' in row && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const numericTier = /^[1-6]$/.test(String(row.tier ?? '')) ? String(row.tier) : null
-  return {
-    hasPa,
-    conditional,
-    ageCond,
-    qtyCond,
-    otherCond: conditional && !ageCond && !qtyCond,
-    ageLimit,
-    step,
-    brandPaMarker,
-    tier: numericTier,
-    paText,
-  }
-}
-
 // ---------------------------------------------------------------- source rows
 function ensureRows(urls) {
   const indexPath = join(ROWS_DIR, 'index.json')
@@ -232,16 +198,9 @@ function loadSource(url, index) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
       const rows = d.rows.map((r, i) => {
-        const names = []
-        for (const n of [r.drug, r.brand, r.reference]) {
-          if (!n) continue
-          names.push(n)
-          // "Seroquel (quetiapine)" and "Abilify (aripiprazole tablet)": brand and generic are both names
-          for (const m of String(n).matchAll(/\(([^)]*)\)/g)) names.push(m[1])
-          const bare = String(n).replace(/\([^)]*\)/g, ' ')
-          if (bare !== n) names.push(bare)
-        }
-        return { i, row: r, keys: names.map(nameKey).filter((k) => k.core.size), facts: rowFacts(r) }
+        const names = auditRowNames({ ...r, layout: d.layout })
+        const original = nameKey(r.drug)
+        return { i, row: r, keys: names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
       for (const r of rows)
@@ -257,12 +216,6 @@ function loadSource(url, index) {
   return src
 }
 
-const expandOral = (f) => (f.size === 1 && f.has('oral') ? new Set([...f, 'tablet', 'capsule', 'liquid']) : f)
-const formsCompatible = (a, b) => {
-  if (!a.size || !b.size) return true
-  const [x, y] = [expandOral(a), expandOral(b)]
-  return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
-}
 const eqSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x))
 const subSet = (a, b) => [...a].every((x) => b.has(x))
 
@@ -281,7 +234,7 @@ function matchTarget(src, target) {
     const r = src.rows[i]
     let best = 0
     for (const k of r.keys) {
-      if (!formsCompatible(target.forms, k.forms)) continue
+      if (!auditFormsCompatible(target.forms, k.forms)) continue
       if (eqSet(k.core, target.core)) best = Math.max(best, eqSet(k.mods, target.mods) ? 3 : 2)
       else if (subSet(target.core, k.core) && k.core.size - target.core.size <= 3) best = Math.max(best, 1)
     }
@@ -321,19 +274,6 @@ const saysAge = (txt) => AGE_RE.test(txt)
 const saysQty = (txt) => QTY_RE.test(txt)
 // Keep only clauses about the drug itself: drop clauses about the brand ('#' = brand requires PA) and
 // negated mentions ("no tier, PA or ST flag", "without PA"), then ask whether PA/step is still claimed.
-function affirmative(txt) {
-  return String(txt ?? '')
-    .split(/[;.]/)
-    .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
-    .join('; ')
-    .replace(
-      /\b(no|not|without)\b(?:[\s,/]+[\w'"#$%-]+){0,5}?[\s,/]+(?:PA|ST|prior auth\w*|step therapy|authorization)\b(?:\s*(?:,|or|and|\/)\s*(?:PA|ST|step therapy|prior auth\w*|authorization|QL|flag))*/gi,
-      ' ',
-    )
-}
-const claimsPaIn = (txt) => /\b(PA|prior auth\w*|authorization|criteria|exception)\b/i.test(affirmative(txt))
-const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
-
 /** claim: {expect:'covered-nopa'|'pa'|'step'|'absent', text, tier?} → {status, reason} for one matched row. */
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
@@ -408,7 +348,7 @@ function runCheck({ kind, drug, claim, urls, index }) {
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
-      conf = tier === 'exact' && !miss && !(via === 'alias' && brandish) ? 'high' : 'low'
+      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))
       results.push({ target, rows, conf, tier, via })
@@ -466,6 +406,15 @@ function runCheck({ kind, drug, claim, urls, index }) {
 const formulary = JSON.parse(readFileSync(join(ROOT, 'src/data/formulary.json'), 'utf8'))
 const prefix = `${state.toLowerCase()}-`
 const guides = formulary.guides.filter((g) => (wantGuides ? wantGuides.includes(g.id) : g.id.startsWith(prefix)))
+if (wantGuides) {
+  const selected = new Set(guides.map(g => g.id))
+  const missing = wantGuides.filter(id => !selected.has(id))
+  const wrongState = guides.filter(g => g.stateCode !== state).map(g => g.id)
+  if (missing.length || wrongState.length) {
+    console.error(`Invalid requested guides for ${state}: ${[...missing, ...wrongState].join(', ')}`)
+    process.exit(2)
+  }
+}
 if (!guides.length) {
   console.error(`no guides for state ${state}`)
   process.exit(2)
@@ -616,4 +565,10 @@ if (args['accept-remaining']) {
   writeFileSync(ACCEPTED_FILE, JSON.stringify([...acceptedList, ...add], null, 1) + '\n')
   console.log(`accepted ${add.length} reviewed checks -> ${ACCEPTED_FILE}`)
 }
-process.exit(args.strict && overall.FLAG_MISMATCH > 0 ? 1 : 0)
+// --strict fails on every unreviewed finding, and on a run that skipped more checks than it read:
+// a mostly skipped audit has not audited the state, whatever its mismatch count says.
+const unreviewed = STATUSES.filter((s) => !['OK', 'SKIPPED', 'ACCEPTED'].includes(s)).reduce((n, s) => n + overall[s], 0)
+const mostlySkipped = overall.SKIPPED > overall.OK
+if (args.strict && mostlySkipped) console.error(`strict: ${overall.SKIPPED} checks skipped against ${overall.OK} read; the cited documents have no usable extraction`)
+if (args.strict && unreviewed) console.error(`strict: ${unreviewed} findings are neither fixed nor accepted`)
+process.exit(args.strict && (unreviewed > 0 || mostlySkipped) ? 1 : 0)

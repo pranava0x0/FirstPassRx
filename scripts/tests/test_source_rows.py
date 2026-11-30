@@ -1,0 +1,538 @@
+import importlib.util
+from pathlib import Path
+import unittest
+from unittest.mock import patch, MagicMock
+from types import SimpleNamespace
+
+SPEC = importlib.util.spec_from_file_location('source_rows', Path(__file__).parents[1] / 'source_rows.py')
+P = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(P)
+
+
+def word(x: float, y: float, text: str) -> tuple:
+    return (x, y, x + len(text) * 5, y + 10, text, 0, 0, 0)
+
+
+class CareFirstRows(unittest.TestCase):
+    def nc_grid(self) -> tuple[list[tuple], list[tuple]]:
+        words: list[tuple] = []
+        rects: list[tuple] = []
+        for left, name_left in [(195.6, 25.6), (479.1, 309.1)]:
+            words.extend([word(name_left+4, 132.5, 'Drug'), word(name_left+30, 132.5, 'Name')])
+            headers = [('Drug', 123), ('Tier', 102), ('Specialty', 103), ('Prior', 123),
+                       ('Review', 87), ('Restricted', 99), ('Access', 63), ('Quantity', 107),
+                       ('Limits', 77), ('ACA', 124), ('Limited', 112), ('Distribution', 58)]
+            offsets = [0, 0, 16, 32, 32, 48, 48, 64, 64, 80, 96, 96]
+            for (text, y), dx in zip(headers, offsets):
+                words.append((left + dx + .3, y, left + dx + 10.3, y + len(text)*1.5, text, 0, 0, 0))
+            rects.extend((left+dx, 48.2, left+dx, 146.8) for dx in range(0, 97, 16))
+            rects.append((name_left, 146.8, left, 146.8))
+            rects.extend([(left, 146.8, left, 190), (left, 190, left, 220)])
+        words.extend([word(30, 150, 'potassium'), word(30, 165, 'chloride'), word(201, 150, '1'),
+                      word(213, 150, '•'), word(30, 195, 'PREVENTIVE'), word(201, 195, 'A'),
+                      word(229, 195, '•'), word(277, 195, '•'), word(293, 195, '•'),
+                      word(315, 150, 'CLOPIDOGREL'), word(484, 150, '2'), word(529, 150, '•'), word(545, 150, '•')])
+        return words, rects
+
+    def test_nc_rotated_columns_preserve_letter_tier_and_separate_indicators(self) -> None:
+        words, rects = self.nc_grid()
+        rows = P.parse_north_carolina_words(words, rects)
+        self.assertEqual([r['tier'] for r in rows], ['1', 'A', '2'])
+        self.assertEqual(rows[0]['drug'], 'potassium chloride')
+        self.assertEqual(rows[0]['flags'], ['SP'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'LD'])
+        self.assertIn('ACA', rows[1]['notes'])
+        self.assertEqual(rows[2]['flags'], ['ST', 'QL'])
+
+    def test_nc_unknown_headers_missing_rules_and_unknown_indicators_fail_closed(self) -> None:
+        words, rects = self.nc_grid()
+        self.assertEqual(P.parse_north_carolina_words(words, []), [])
+        self.assertEqual(P.parse_north_carolina_words([w for w in words if w[4] != 'ACA'], rects), [])
+        bad = words + [word(229, 150, 'X')]
+        with self.assertRaisesRegex(ValueError, 'unexpected indicator'):
+            P.parse_north_carolina_words(bad, rects)
+
+    def test_nc_driver_does_not_silently_skip_an_unrecognized_main_grid(self) -> None:
+        words, rects = self.nc_grid()
+        for missing in ['ACA', 'Tier', 'Name']:
+            with self.subTest(missing=missing):
+                page = SimpleNamespace(get_text=lambda mode: [w for w in words if w[4] != missing],
+                                       get_drawings=lambda: [{'rect': r} for r in rects])
+                document = MagicMock()
+                document.__enter__.return_value = document
+                document.__iter__.return_value = iter([page])
+                document.__len__.return_value = 1
+                with patch('fitz.open', return_value=document):
+                    with self.assertRaisesRegex(ValueError, 'Unrecognized North Carolina formulary grid'):
+                        P.extract_prime_pdf(Path('fixture.pdf'), north_carolina=True)
+
+    def test_ruled_rows_preserve_wrapped_drug_and_notes_without_contaminating_next_row(self) -> None:
+        words = [word(90, 50, 'Drug'), word(120, 50, 'Name'), word(340, 50, 'Drug'),
+                 word(370, 50, 'Tier'), word(410, 50, 'Requirements/Limits'),
+                 word(95, 70, 'atorvastatin calcium tab 40 mg'), word(95, 82, '(base equivalent)'),
+                 word(350, 75, 'Tier'), word(380, 75, '1'), word(415, 70, 'PA**'),
+                 word(415, 82, 'if step not met'), word(95, 105, 'rosuvastatin tab 5 mg'),
+                 word(350, 105, 'Tier'), word(380, 105, '2')]
+        rows = P.parse_carefirst_words(words, [62, 98, 120])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'atorvastatin calcium tab 40 mg (base equivalent)')
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertEqual(rows[0]['notes'], 'PA** if step not met')
+        self.assertEqual(rows[1]['drug'], 'rosuvastatin tab 5 mg')
+        self.assertEqual(rows[1]['tier'], '2')
+
+    def test_index_and_headerless_pages_never_become_tier_rows(self) -> None:
+        words = [word(90, 10, 'atorvastatin ........ 49'), word(350, 10, 'Tier 1')]
+        self.assertEqual(P.parse_carefirst_words(words, [1, 30]), [])
+
+    def test_generic_tiered_parser_still_skips_compact_and_spaced_index_leaders(self) -> None:
+        for dots in ['.......', '. . . . .']:
+            rows, _ = P.parse_tiered_page(f'Drug Name                       Tier   Requirements\ndoxycycline {dots}          3\n', None)
+            self.assertEqual(rows, [])
+
+    def test_empty_specialized_parse_or_font_exception_recovers_through_independent_reader(self) -> None:
+        scan = P.PageScan()
+        scan.spans = [(1, 1, 'plain text still looks populated ' * 20)]
+        class Document:
+            def __getitem__(self, index: int) -> object:
+                return object()
+            def close(self) -> None:
+                return None
+        modules = {'pypdf': SimpleNamespace(PdfReader=lambda _path: SimpleNamespace(pages=[object()])),
+                   'fitz': SimpleNamespace(open=lambda _path: Document())}
+        for error in [None, ZeroDivisionError('font height')]:
+            with self.subTest(error=error), patch.dict('sys.modules', modules), \
+                 patch.object(P, 'scan_page', return_value=scan, side_effect=error), \
+                 patch.object(P, 'detect_layout', return_value=('bcbs', 1)), \
+                 patch.object(P, 'parse_bcbs_page', return_value=[]), \
+                 patch.object(P, 'extract_carefirst_page', return_value=[{'drug': 'atorvastatin', 'tier': '1'}]):
+                rows, stats = P.extract_pdf(Path('fixture.pdf'))
+                self.assertEqual(rows, [{'drug': 'atorvastatin', 'tier': '1', 'page': 1}])
+                self.assertEqual(stats['layouts'], {'carefirst-mupdf': 1})
+
+    def test_blank_page_preserves_inherited_tiers_but_index_clears_them(self) -> None:
+        for gap, expected in [('', ['first drug', 'third drug']), ('Index\nfirst drug .......... 2', ['first drug'])]:
+            with self.subTest(gap=gap):
+                texts = ['Drug Name          Tier          Requirements\nfirst drug          1', gap, 'third drug          2']
+                pages = [SimpleNamespace(extract_text=lambda *args, _text=t, **kwargs: _text) for t in texts]
+                document = MagicMock()
+                document.__getitem__.return_value = SimpleNamespace(get_text=lambda: gap)
+                modules = {'pypdf': SimpleNamespace(PdfReader=lambda _path: SimpleNamespace(pages=pages)),
+                           'fitz': SimpleNamespace(open=lambda _path: document)}
+                with patch.dict('sys.modules', modules), patch.object(P, 'scan_page', return_value=[]), \
+                     patch.object(P, 'detect_layout', return_value=None), patch.object(P, 'extract_carefirst_page', return_value=[]):
+                    rows, _stats = P.extract_pdf(Path('fixture.pdf'))
+                self.assertEqual([r['drug'] for r in rows], expected)
+
+
+class MassHealthAlphabeticRows(unittest.TestCase):
+    def test_wrapped_limits_brand_markers_and_footer_separation(self) -> None:
+        blocks = [(36, 40, 290, 65, 'potassium chloride 40 mEq powder packet - PA;\nA90; See Table 83, Page 938'),
+                  (312, 40, 560, 65, 'Klor-Con (potassium chloride extended-release\ntablet); #, A90'),
+                  (36, 80, 290, 95, 'clopidogrel; A90; See Table 58, Page 697'),
+                  (46, 97, 290, 108, 'continued note from a separate PDF block'),
+                  (36, 774, 290, 785, '68\nNovember 16, 2026'),
+                  (36, 30, 60, 38, 'K')]
+        rows = P.parse_mhdl_alphabetic_blocks(blocks, 792)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride 40 mEq powder packet')
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertEqual(rows[1]['drug'], 'clopidogrel')
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertIn('continued note', rows[1]['notes'])
+        self.assertIn('particular form lacks', rows[2]['notes'])
+        self.assertEqual(rows[2]['flags'], ['PA'])
+
+    def test_cross_page_indented_line_extends_previous_row_without_becoming_a_drug(self) -> None:
+        prior = {'raw': 'drug - PA;', 'page': 20}
+        rows = P.parse_mhdl_alphabetic_blocks([(46, 40, 290, 65, '> 4 units/28 days; A90'),
+                                               (36, 80, 290, 95, 'next drug')], 792, prior)
+        self.assertEqual([r['drug'] for r in rows], ['next drug'])
+        self.assertIn('> 4 units/28 days', prior['notes'])
+        self.assertEqual(prior['page'], 20)
+
+    def test_conditional_pa_keeps_its_threshold(self) -> None:
+        rows = P.parse_mhdl_alphabetic_blocks([(36, 40, 290, 70, 'drug oral solution - PA > 4 units/28 days; A90')], 792)
+        self.assertEqual(rows[0]['drug'], 'drug oral solution')
+        self.assertIn('PA > 4 units/28 days', rows[0]['notes'])
+
+    def test_stops_before_clinical_criteria(self) -> None:
+        page = SimpleNamespace(rect=SimpleNamespace(height=792), get_text=lambda mode=None:
+            {'blocks': [{'lines': [{'bbox': (36, 40, 290, 60), 'spans': [{'text': 'clopidogrel; A90'}]}]}]}
+            if mode else 'Alphabetic List \nA')
+        contents = SimpleNamespace(get_text=lambda: 'Therapeutic Class and Clinical Criteria Tables\nAlphabetic List .... 20')
+        policy = SimpleNamespace(get_text=lambda: 'Therapeutic Class and Clinical Criteria Tables')
+        class Document(list):
+            def __enter__(self) -> object:
+                return self
+            def __exit__(self, *args: object) -> None:
+                return None
+        with patch.dict('sys.modules', {'fitz': SimpleNamespace(open=lambda _: Document([contents, page, policy]))}):
+            rows, stats = P.extract_mhdl_pdf(Path('fixture.pdf'))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['page'], 2)
+        self.assertEqual(stats['table_pages'], 1)
+
+
+class SourceRxRows(unittest.TestCase):
+    def test_rotated_columns_keep_bullets_out_of_tier_and_join_name(self) -> None:
+        words = []
+        lines = []
+        for left in [25, 315]:
+            words += [word(left, 132, 'Drug'), word(left + 26, 132, 'Name')]
+            columns = [left + 150 + 20 * i for i in range(6)]
+            for x, label in zip(columns, ['Tier', 'Authorization', 'Therapy', 'Dispensing', 'Preventive', 'Distribution']):
+                words.append(word(x + 2, 90, label))
+            words.append(word(columns[3] + 2, 70, 'Limits'))
+            for x in columns:
+                lines.append((x, 48, 147))
+                lines.extend([(x, 147, 190), (x, 190, 220)])
+            words += [word(left + 5, 150, 'potassium chloride tab er'), word(left + 5, 166, '20 meq'),
+                      word(columns[0] + 5, 160, '1'), word(columns[1] + 5, 160, '•'),
+                      word(columns[3] + 5, 160, '30/30'), word(left + 5, 196, 'clopidogrel 75 mg'),
+                      word(columns[0] + 5, 196, '1')]
+        rows = P.parse_sourcerx_words(words, lines)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride tab er 20 meq')
+        self.assertEqual(rows[0]['tier'], '1')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[0]['notes'], 'PA; QL: 30/30')
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(P.parse_sourcerx_words([w for w in words if w[4] != 'Authorization'], lines), [])
+
+
+class AlabamaRows(unittest.TestCase):
+    def test_numeric_tier_is_source_scoped_and_wrapped_limits_survive(self) -> None:
+        words = [word(29, 60, 'Drug'), word(54, 60, 'Name'), word(363, 60, 'Drug'),
+                 word(390, 60, 'Tier'), word(450, 60, 'Requirements/Limits'),
+                 word(30, 80, 'potassium chloride tab er'), word(30, 92, '20 meq'),
+                 word(388, 86, '2'), word(420, 80, 'QL (30 tablets/'), word(420, 92, '30 days)'),
+                 word(30, 114, 'clopidogrel tab 75 mg'), word(388, 114, '1')]
+        self.assertEqual(P.parse_carefirst_words(words, [75, 105, 130]), [])
+        rows = P.parse_carefirst_words(words, [75, 105, 130], numeric_tiers=True, column_edges=(361, 417))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride tab er 20 meq')
+        self.assertEqual(rows[0]['tier'], '2')
+        self.assertEqual(rows[0]['notes'], 'QL (30 tablets/ 30 days)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['tier'], '1')
+
+    def test_pdl_columns_preserve_pa_and_clinical_criteria_without_none_rows(self) -> None:
+        def span(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 100, y + 10, text, 'Arial-BoldMT' if bold else 'ArialMT')
+        spans = [span(254, 40, 'Preferred Generic', True), span(436, 34, 'Non-Preferred Brand or', True),
+                 span(220, 59, 'Platelet inhibitors', True), span(32, 82, 'none'),
+                 span(199, 82, 'clopidogrel'), span(404, 82, 'Plavix*'),
+                 span(32, 102, 'Example cc'), span(199, 102, 'generic'), span(404, 102, 'PA generic')]
+        rows = P.parse_alabama_pdl_spans(spans, [58, 78, 98, 118])
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[0]['drug'], 'clopidogrel')
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[0]['section'], 'Platelet inhibitors')
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertIn('clinical criteria apply', rows[2]['notes'])
+        self.assertEqual(rows[2]['flags'], [])
+        self.assertEqual(P.parse_alabama_pdl_spans(spans[2:], [58, 78, 98, 118]), [])
+        # A grey class header may include regular-font policy prose; never emit it as a drug.
+        spans.append(span(220, 69, 'Availability depends on indication'))
+        rows = P.parse_alabama_pdl_spans(spans, [58, 80, 98, 118], [(58, 80)])
+        self.assertEqual(len(rows), 5)
+        self.assertIn('Availability depends', rows[0]['section'])
+
+
+class DistrictRows(unittest.TestCase):
+    def test_pdl_bullets_wrap_within_their_column_and_table_border(self) -> None:
+        lines = [(54, 42, 500, 54, 'Platelet inhibitors'), (155, 72, 205, 87, 'Preferred'),
+                 (357, 72, 507, 87, 'Requires Prior Authorization'),
+                 (55, 92, 190, 105, '• clopidogrel'), (307, 92, 315, 105, '•'),
+                 (325, 92, 400, 105, 'Plavix'),
+                 (307, 106, 500, 118, '(brand)'), (55, 125, 200, 137, '• aspirin-dipyridamole'),
+                 (54, 165, 500, 178, 'Next class heading'), (55, 760, 200, 775, 'Page 22')]
+        rows = P.parse_dc_pdl_lines(lines, [89, 150], [(306, 70, 150)])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'aspirin-dipyridamole', 'Plavix (brand)'])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[2]['flags'], ['PA'])
+        self.assertEqual(rows[0]['section'], 'Platelet inhibitors')
+        self.assertEqual(P.parse_dc_pdl_lines(lines[3:], [89, 150], [(306, 70, 150)]), [])
+
+    def test_amerihealth_status_and_wrapped_notes_are_separate_from_names(self) -> None:
+        words = [word(34, 108, 'Drug'), word(328, 108, 'Tier'), word(408, 108, 'Notes'),
+                 word(34, 130, 'potassium chloride oral packet'), word(34, 142, '20 meq'),
+                 word(338, 136, 'F'), word(408, 130, 'QL (150 EA per'), word(408, 142, '30 days)'),
+                 word(34, 166, 'example brand'), word(338, 166, 'NF'),
+                 word(34, 190, 'state carve-out drug'), word(338, 190, 'CO')]
+        rows = P.parse_amerihealth_words(words, [125, 158, 182, 210], [278, 405])
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride oral packet 20 meq')
+        self.assertEqual(rows[0]['notes'], 'QL (150 EA per 30 days)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertEqual(rows[2]['tier'], 'CO')
+        self.assertEqual(rows[2]['flags'], [])
+        self.assertEqual(P.parse_amerihealth_words(words[3:], [125, 158, 182, 210], [278, 405]), [])
+
+
+class KaiserRows(unittest.TestCase):
+    def test_mixed_tiers_preserve_medical_benefit_and_wrapped_rows(self) -> None:
+        words = [word(170, 70, 'Name of drug'), word(380, 70, 'Drug Tier'),
+                 word(455, 70, 'Restrictions/Limits'), word(56, 87, 'furosemide'),
+                 word(358, 87, '1, 3'), word(450, 87, 'MB'),
+                 word(56, 110, 'potassium chloride'), word(358, 110, '1, 2, 3, MSD'),
+                 word(450, 110, 'MB'), word(56, 137, 'wrapped drug'),
+                 word(56, 149, 'oral tablet'), word(358, 137, '3'),
+                 word(450, 137, 'PA,'), word(450, 149, 'QL'),
+                 word(56, 170, 'invalid drug'), word(358, 170, 'MB')]
+        rows = P.parse_kaiser_words(words, [84, 104, 132, 165, 190], [356, 447])
+        self.assertEqual([r['drug'] for r in rows], ['furosemide', 'potassium chloride', 'wrapped drug oral tablet'])
+        self.assertEqual([r['tier'] for r in rows], ['1, 3', '1, 2, 3, MSD', '3'])
+        self.assertEqual(rows[0]['notes'], 'MB')
+        self.assertEqual(rows[0]['flags'], ['MB'])
+        self.assertEqual(rows[2]['flags'], ['PA', 'QL'])
+        self.assertEqual(P.parse_kaiser_words(words[3:], [84, 104, 132, 165], [356, 447]), [])
+        self.assertEqual(P.parse_kaiser_words(words, [84, 104, 132, 165], []), [])
+
+    def test_shaded_class_rectangles_close_rows_on_both_sides(self) -> None:
+        words = [word(170, 70, 'Name of drug'), word(380, 70, 'Drug Tier'),
+                 word(455, 70, 'Restrictions/Limits'), word(56, 90, 'first drug'),
+                 word(358, 90, '1'), word(56, 113, 'DIURETICS'),
+                 word(56, 140, 'second drug'), word(358, 140, '2')]
+        def drawing(x: float, y: float, width: float, height: float) -> dict:
+            return {'rect': SimpleNamespace(x0=x, y0=y, x1=x+width, y1=y+height,
+                                            width=width, height=height)}
+        drawings = [drawing(54, 84, 501, 0), drawing(54, 109, 501, 20),
+                    drawing(54, 164, 501, 0), drawing(356, 65, .8, 19), drawing(447, 65, .8, 19)]
+        page = SimpleNamespace(get_text=lambda _kind: words, get_drawings=lambda: drawings)
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch.dict('sys.modules', {'fitz': SimpleNamespace(open=lambda _path: document)}):
+            rows, stats = P.extract_kaiser_pdf(Path('fixture.pdf'))
+        self.assertEqual([r['drug'] for r in rows], ['first drug', 'second drug'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '2'])
+        self.assertEqual(rows[1]['section'], 'DIURETICS')
+        self.assertEqual(stats['table_pages'], 1)
+
+
+class UhcRows(unittest.TestCase):
+    def test_independent_halves_wrapping_and_class_boundaries(self) -> None:
+        def line(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 20, y + 10, text, bold)
+        lines = [line(38, 38, 'Drug Name'), line(198, 38, 'Drug'), line(230, 38, 'Requirements'),
+                 line(314, 38, 'Drug Name'), line(474, 38, 'Drug'), line(506, 38, 'Requirements'),
+                 line(29, 65, 'g'), line(38, 65, 'clopidogrel bisulfate oral'), line(209, 65, '1'),
+                 line(38, 85, 'New class', True), line(38, 105, 'wrapped drug'), line(38, 117, 'dispersible'),
+                 line(209, 105, '2'), line(230, 105, 'PA,'), line(230, 117, 'QL'),
+                 line(314, 65, 'PLAVIX'), line(485, 65, 'E'), line(506, 65, 'ST'),
+                 line(314, 87, 'next drug'), line(485, 87, '3'), line(38, 750, 'footer')]
+        rows = P.parse_uhc_lines(lines)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel bisulfate oral', 'wrapped drug dispersible', 'PLAVIX', 'next drug'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '2', 'E', '3'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['section'], 'New class')
+        self.assertEqual(P.parse_uhc_lines(lines[6:]), [])
+
+    def test_pdp_keeps_bold_brands_and_wrapped_names_but_rejects_appendices(self) -> None:
+        def line(x: float, y: float, text: str, bold: bool = False) -> tuple:
+            return (x, y, x + 20, y + 10, text, bold)
+        lines = [line(65, 78, 'Drug name'), line(359, 67, 'Brand'),
+                 line(414, 85, 'tier'), line(453, 73, 'Coverage rules'),
+                 line(55, 110, 'C1'), line(65, 109, 'clopidogrel 75 mg oral tablet'),
+                 line(380, 109, 'G'), line(428, 109, '1'), line(453, 109, 'QL'),
+                 line(65, 132, 'Cardiovascular drugs', True), line(65, 158, 'BRAND (Oral Capsule', True),
+                 line(65, 170, 'Extended Release)', True), line(380, 158, 'B'),
+                 line(428, 158, '3'), line(453, 158, 'PA;'), line(453, 170, 'QL')]
+        rows = P.parse_uhc_pdp_lines(lines, [(130, 150)])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75 mg oral tablet', 'BRAND (Oral Capsule Extended Release)'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '3'])
+        self.assertEqual([r['generic'] for r in rows], [True, False])
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['section'], 'Cardiovascular drugs')
+        for missing in ['tier', 'Brand', 'Coverage rules', 'Drug name']:
+            self.assertEqual(P.parse_uhc_pdp_lines([l for l in lines if l[4] != missing], []), [])
+
+
+class PdlColumnRows(unittest.TestCase):
+    def test_a_column_heading_repeated_inside_a_table_is_not_a_product(self) -> None:
+        text = "\n".join([
+            "Preferred Agents                       Non-Preferred Agents",
+            "clopidogrel                            Plavix",
+            "Preferred Agents – PA Required         Non-Preferred Agents – PA Required",
+            "prasugrel                              Brilinta",
+        ])
+        rows, _cols = P.parse_pdlcols_page(text, None)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'Plavix', 'prasugrel', 'Brilinta'])
+
+
+class RuledPlanRows(unittest.TestCase):
+    def test_ohio_status_columns_stop_before_criteria_and_preserve_wrapped_names(self) -> None:
+        words = [word(42, 85, 'Preferred'), word(100, 85, 'Agents'), word(389, 85, 'Non-Preferred'), word(480, 85, 'Agents'),
+                 word(42, 100, '(no PA required unless noted)'), word(389, 100, '(PA required)'),
+                 word(42, 117, 'clopidogrel 75mg'), word(389, 117, 'clopidogrel 300mg'),
+                 word(42, 138, 'wrapped product'), word(42, 150, 'oral tablet PA'),
+                 word(36, 173, 'Length'), word(90, 173, 'of Authorization: 365 days'),
+                 word(42, 197, 'Treatment failure with preferred drug')]
+        rects = [(383.8, 84, 384.2, 115), (36, 116, 36.5, 135), (36, 135, 36.5, 168), (36, 190, 36.5, 220)]
+        rows = P.parse_ohio_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75mg', 'clopidogrel 300mg', 'wrapped product oral tablet PA'])
+        self.assertEqual([r['flags'] for r in rows], [[], ['PA'], ['PA']])
+        self.assertEqual(P.parse_ohio_words(words[4:], rects), [])
+        self.assertEqual(P.parse_ohio_words([w for w in words if w[4] != '(PA required)'], rects), [])
+
+    def test_ohio_reads_each_table_once_when_two_share_a_page(self) -> None:
+        # No criteria prose separates these tables, so the first heading must stop at the second.
+        heading = lambda y: [word(42, y, 'Preferred'), word(100, y, 'Agents'), word(389, y, 'Non-Preferred'),
+                             word(480, y, 'Agents'), word(42, y + 15, '(no PA required unless noted)'),
+                             word(389, y + 15, '(PA required)')]
+        words = heading(85) + [word(42, 117, 'bupropion XL'), word(389, 117, 'Forfivo XL')]
+        words += heading(150) + [word(42, 182, 'citalopram tab'), word(389, 182, 'citalopram cap')]
+        rects = [(383.8, 84, 384.2, 115), (36, 116, 36.5, 135), (383.8, 149, 384.2, 180),
+                 (36, 149, 36.5, 180), (36, 181, 36.5, 200)]
+        rows = P.parse_ohio_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['bupropion XL', 'Forfivo XL', 'citalopram tab', 'citalopram cap'])
+
+    def test_georgia_nonpreferred_does_not_imply_pa_and_ql_is_independent(self) -> None:
+        words = [word(254, 197, 'Preferred'), word(310, 197, 'Non-Preferred'), word(429, 197, 'PA'), word(510, 197, 'QLL'),
+                 word(56, 213, 'potassium chloride generic'), word(274, 213, 'P'),
+                 word(56, 234, 'clopidogrel generic'), word(274, 234, 'P'), word(510, 234, 'QLL'),
+                 word(56, 254, 'NONPREFERRED'), word(339, 254, 'NP'),
+                 word(56, 274, 'RESTRICTED'), word(339, 274, 'NP'), word(429, 274, 'PA***')]
+        words.insert(0, word(80, 120, 'Preferred'))  # prose legend precedes the table header
+        rows = P.parse_georgia_words(words, [210, 230, 250, 270, 290])
+        self.assertEqual([r['flags'] for r in rows], [[], ['QL'], [], ['PA']])
+        self.assertEqual(rows[2]['status'], 'NP')
+        self.assertTrue(all(r['tier'] is None for r in rows))
+        self.assertEqual(P.parse_georgia_words(words[5:], [210, 230, 250, 270, 290]), [])
+
+    def test_caresource_requires_wrapped_header_and_preserves_numeric_otc_tiers(self) -> None:
+        words = [word(34, 32, 'Drug'), word(64, 32, 'Name'), word(176, 32, 'Tier'),
+                 word(220, 32, 'Restrictions'), word(285, 32, '/'), word(220, 47, 'Limits'),
+                 word(34, 68, 'potassium chloride oral'), word(34, 82, 'tablet extended release'),
+                 word(34, 96, '10 meq, 20 meq, 8 meq'), word(184, 82, '1'),
+                 word(34, 124, 'OTC PRODUCT'), word(176, 124, 'OTC'), word(220, 124, 'QL (30/30 days)')]
+        rects = [(155.5, 65, 218, 116), (155.5, 116, 218, 145)]
+        rows = P.parse_anthem_words(words, rects, caresource=True)
+        self.assertEqual([r['tier'] for r in rows], ['1', 'OTC'])
+        self.assertIn('20 meq, 8 meq', rows[0]['drug'])
+        self.assertEqual(P.parse_anthem_words(words, rects), [])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Limits'], rects, caresource=True), [])
+
+    def test_texas_stops_before_new_section_criteria_and_footer_and_retains_wrapping(self) -> None:
+        words = [word(100, 100, 'PREFERRED'), word(170, 100, 'AGENTS'), word(369, 100, 'NON-PREFERRED'), word(470, 100, 'AGENTS'),
+                 word(78, 82, 'Treatment failure with preferred drug'),
+                 word(78, 118, 'clopidogrel'), word(324, 118, 'PLAVIX'), word(324, 130, '(clopidogrel)'),
+                 word(78, 149, 'See separate Preferred Prenatal Vitamins listing.'),
+                 word(78, 178, 'NEXT SECTION'), word(78, 200, 'PA CRITERIA'), word(78, 220, 'Treatment failure'),
+                 word(78, 715, 'To verify formulary coverage')]
+        rectangles = [(72, 114, 72.5, 142), (72, 142, 72.5, 165), (72, 175, 72.5, 190),
+                      (72, 195, 72.5, 235), (72, 700, 72.5, 735)]
+        rectangles += [(551.4, lo, 551.9, hi) for lo, hi in [(114, 142), (142, 165), (175, 190), (195, 235), (700, 735)]]
+        rectangles += [(318, 99, 318.5, 113)]
+        rows = P.parse_texas_words(words, rectangles, [175])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        self.assertEqual([r['status'] for r in rows], ['Preferred', 'Non-preferred'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertEqual(P.parse_texas_words(words[4:], rectangles, [175]), [])
+        # A continuing class can restart PA criteria without another green title band.
+        no_band = P.parse_texas_words(words, rectangles, [], [(175, 190)])
+        self.assertEqual([r['drug'] for r in no_band], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        continuation = P.parse_texas_words(words[4:], rectangles, [175], [], [(318, 114, 142)])
+        self.assertEqual([r['drug'] for r in continuation], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+        # The other column can wrap over two independently ruled rows on this side.
+        independent = [r for r in rectangles if r[0] > 300] + [(72, 114, 72.5, 128), (72, 128, 72.5, 142)]
+        right = [r for r in P.parse_texas_words(words, independent, [175]) if r['status'] == 'Non-preferred']
+        self.assertEqual([r['drug'] for r in right], ['PLAVIX (clopidogrel)'])
+        shifted = [(x - 8 if x >= 318 and x < 500 else x, y0, x1 - 8 if x >= 318 and x < 500 else x1, y1, *rest)
+                   for x, y0, x1, y1, *rest in words]
+        moved = [(310, 99, 310.5, 113) if r[0] == 318 else r for r in rectangles]
+        self.assertEqual([r['drug'] for r in P.parse_texas_words(shifted, moved, [175])], ['clopidogrel', 'PLAVIX (clopidogrel)'])
+
+    def test_texas_keeps_a_last_row_that_ends_just_above_the_footer(self) -> None:
+        # PDL p.38: the Anoro Ellipta / Duaklir Pressair row is ruled from 679 to 691, footer text at 694.
+        words = [word(100, 100, 'PREFERRED'), word(170, 100, 'AGENTS'), word(369, 100, 'NON-PREFERRED'), word(470, 100, 'AGENTS'),
+                 word(78, 118, 'STIOLTO RESPIMAT'), word(324, 118, 'BEVESPI AEROSPHERE'),
+                 word(78, 681, 'ANORO ELLIPTA'), word(324, 681, 'DUAKLIR PRESSAIR'),
+                 word(78, 694, 'Texas Medicaid PDL'), word(300, 694, 'txvendordrug.com')]
+        rectangles = [(318, 99, 318.5, 113)]
+        for edge in (72, 551.4):
+            rectangles += [(edge, 114, edge + .5, 142), (edge, 679, edge + .5, 691.2), (edge, 693, edge + .5, 706)]
+        rows = P.parse_texas_words(words, rectangles, [])
+        self.assertEqual([r['drug'] for r in rows],
+                         ['STIOLTO RESPIMAT', 'ANORO ELLIPTA', 'BEVESPI AEROSPHERE', 'DUAKLIR PRESSAIR'])
+
+    def test_florida_age_numbers_never_become_tiers_and_no_does_not_mean_pa(self) -> None:
+        words = [word(20, 56, 'HIC3'), word(58, 56, 'HIC3'), word(73, 56, 'Desc'),
+                 word(272, 56, 'Label'), word(289, 56, 'Name'), word(403, 56, 'Generic'), word(426, 56, 'Name'),
+                 word(554, 56, 'Medicaid'), word(581, 56, 'Min'), word(594, 56, 'Age'),
+                 word(633, 56, 'Medicaid'), word(660, 56, 'Max'), word(674, 56, 'Age'),
+                 word(717, 56, 'PA'), word(727, 56, 'Required'),
+                 word(278, 66, 'CLOPIDOGREL 75 MG TABLET'), word(408, 66, 'CLOPIDOGREL'),
+                 word(570, 66, '0'), word(650, 66, '999'), word(735, 66, 'No'),
+                 word(278, 78, 'BRAND TABLET'), word(408, 78, 'ingredient'),
+                 word(570, 78, '18'), word(650, 78, '65'), word(735, 78, 'Yes'),
+                 word(278, 90, 'CALCIUM TABLET'), word(408, 90, 'CALCIUM'),
+                 word(650, 90, '999'), word(703, 90, 'Cystic Fib Diag Auto PA')]
+        rows = P.parse_florida_words(words)
+        self.assertEqual(len(rows), 3)
+        self.assertIsNone(rows[0]['tier'])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertIn('minimum age 18; maximum age 65', rows[1]['notes'])
+        self.assertIn('Cystic Fib Diag Auto PA', rows[2]['notes'])
+        self.assertIn('minimum age not printed', rows[2]['notes'])
+        self.assertEqual(P.parse_florida_words(words[15:]), [])
+        shifted = [(w[0], w[1] + 370, w[2], w[3] + 370, *w[4:]) for w in words]
+        self.assertEqual(len(P.parse_florida_words(shifted)), 3)
+
+    def test_prime_reads_unshaded_rows_and_keeps_specialty_and_literal_tiers(self) -> None:
+        words = [word(25, 56, 'Drug'), word(55, 56, 'Name'), word(307, 56, 'Drug'),
+                 word(333, 56, 'Tier'), word(364, 56, 'Specialty'), word(456, 56, 'Requirements/Limits'),
+                 word(26, 75, 'clopidogrel bisulfate tabs'), word(26, 87, '75mg, 300mg'), word(331, 75, '1'),
+                 word(26, 110, 'BRAND'), word(331, 110, 'NP'), word(380, 110, 'SP'),
+                 word(460, 110, 'PA;'), word(460, 122, 'QL (30/30 days)')]
+        rects = [(306, 71, 306, 102), (362, 71, 362, 102), (306, 102, 306, 140), (362, 102, 362, 140)]
+        rows = P.parse_prime_words(words, rects)
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel bisulfate tabs 75mg, 300mg', 'BRAND'])
+        self.assertEqual([r['tier'] for r in rows], ['1', 'NP'])
+        self.assertEqual(rows[1]['notes'], 'SP PA; QL (30/30 days)')
+        self.assertEqual(rows[1]['flags'], ['SP', 'PA', 'QL'])
+        self.assertEqual(P.parse_prime_words(words[6:], rects), [])
+        self.assertEqual(P.parse_prime_words(words, []), [])
+
+    def test_humana_requires_full_header_and_preserves_wrapped_names_and_limits(self) -> None:
+        words = [word(180, 40, 'DRUG'), word(215, 40, 'NAME'), word(406, 40, 'TIER'),
+                 word(470, 40, 'UTILIZATION'), word(470, 55, 'MANAGEMENT'), word(470, 70, 'REQUIREMENTS'),
+                 word(38, 90, 'clopidogrel 75 mg TABLET'), word(300, 89, 'MO'), word(416, 90, '1'), word(449, 90, 'QL(30 per 30 days)'),
+                 word(38, 113, 'BRAND 10 mg TABLET'), word(38, 125, 'EXTENDED RELEASE MO'),
+                 word(416, 118, '3'), word(460, 113, 'PA,'), word(460, 125, 'ST'),
+                 word(38, 670, 'footer'), word(416, 670, '4')]
+        rows = P.parse_humana_words(words, [84.7, 108, 145, 664, 690])
+        self.assertEqual([r['drug'] for r in rows], ['clopidogrel 75 mg TABLET', 'BRAND 10 mg TABLET EXTENDED RELEASE'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'ST'])
+        self.assertEqual([r['generic'] for r in rows], [True, False])
+        self.assertEqual(P.parse_humana_words(words[6:], [84.7, 108, 145]), [])
+
+    def test_anthem_tier_rectangles_keep_wrapped_strengths_and_halves_separate(self) -> None:
+        words = []
+        rectangles = []
+        for left in [0, 279]:
+            words += [word(left + 34, 32, 'Drug'), word(left + 64, 32, 'Name'), word(left + 176, 32, 'Tier'),
+                      word(left + 220, 32, 'Notes'), word(left + 34, 60, 'potassium chloride er oral'),
+                      word(left + 34, 72, 'tablet extended release 10'), word(left + 34, 84, 'meq, 20 meq, 8 meq'),
+                      word(left + 174, 72, 'Tier'), word(left + 196, 72, '1'),
+                      word(left + 34, 103, 'clopidogrel oral tablet'), word(left + 174, 103, 'Tier'),
+                      word(left + 196, 103, '2'), word(left + 220, 103, 'QL')]
+            rectangles += [(left + 155.5, 52, left + 218, 98), (left + 155.5, 98, left + 218, 120)]
+        rows = P.parse_anthem_words(words, rectangles)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['drug'], 'potassium chloride er oral tablet extended release 10 meq, 20 meq, 8 meq')
+        self.assertEqual(rows[1]['drug'], 'clopidogrel oral tablet')
+        self.assertEqual(rows[1]['flags'], ['QL'])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Notes'], rectangles), [])
+        shifted = [(w[0], w[1] + 55, w[2], w[3] + 55, *w[4:]) for w in words]
+        self.assertEqual(len(P.parse_anthem_words(shifted, [(x0, y0 + 55, x1, y1 + 55) for x0, y0, x1, y1 in rectangles])), 4)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,6 @@
+#!/bin/sh
+# firstpassrx-push-check: copied into the repository's hooks directory by `npm run hooks:install`.
+# Runs the push check of the worktree being pushed; branches from before the check pass through.
+root=$(git rev-parse --show-toplevel) || exit 0
+[ -f "$root/scripts/check-push.mjs" ] || exit 0
+exec node "$root/scripts/check-push.mjs" --hook

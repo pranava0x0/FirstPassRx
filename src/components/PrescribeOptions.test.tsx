@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { PrescribeOptions } from './PrescribeOptions'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
 
@@ -84,5 +84,30 @@ describe('PrescribeOptions role badges', () => {
 
     const card = screen.getByText('Budesonide/formoterol (generic)').closest('.rx-option-card')
     expect(card).toHaveTextContent('Generic')
+  })
+})
+
+describe('alternative prices use the named strength', () => {
+  it('hides a different-strength capture and pins the lookup to the named dose', () => {
+    render(<PrescribeOptions record={record({ alternatives: [
+      { drug: 'Ciprofloxacin 100 mg tablet', note: 'Covered', sourceIds: ['x'] },
+    ] })} payer={payer} />)
+    const card = screen.getByText('Ciprofloxacin 100 mg tablet').closest('.rx-option-card')!
+    const goodRx = within(card as HTMLElement).getByRole('link', { name: /GoodRx/ })
+    expect(goodRx).toHaveAttribute('href', expect.stringContaining('dosage=100mg'))
+    expect(goodRx.querySelector('.price-box__amount')).toBeNull()
+    expect(card).not.toHaveTextContent('500mg')
+  })
+
+  it('uses a captured variant rather than borrowing the default strength price', () => {
+    render(<PrescribeOptions record={record({ alternatives: [
+      { drug: 'Atorvastatin calcium 10 mg tablet', note: 'Covered', sourceIds: ['x'] },
+    ] })} payer={payer} />)
+    const card = screen.getByText('Atorvastatin calcium 10 mg tablet').closest('.rx-option-card')!
+    const goodRx = within(card as HTMLElement).getByRole('link', { name: /GoodRx/ })
+    expect(goodRx).toHaveAttribute('href', expect.stringContaining('dosage=10mg'))
+    expect(goodRx).toHaveTextContent('10mg')
+    expect(goodRx).not.toHaveTextContent('40mg')
+    expect(goodRx.querySelector('.price-box__amount')).not.toBeNull()
   })
 })
