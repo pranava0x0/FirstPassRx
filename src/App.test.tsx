@@ -390,6 +390,16 @@ describe('FirstPassRx app', () => {
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
   })
 
+  it('shows the source-confirmed Tier 4 Provera as an alternative without a PA request', async () => {
+    window.history.replaceState({}, '', '/?guide=ny-menopause&plan=ny-uhc-commercial&class=progestogen')
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: 'PROVERA (brand medroxyprogesterone)' })
+    const card = heading.closest('.rx-option-card') as HTMLElement
+    expect(card).not.toHaveClass('is-barrier')
+    expect(card).toHaveTextContent('Tier 4')
+    expect(within(card).queryByRole('button', { name: /request pa/i })).not.toBeInTheDocument()
+  })
+
   it('shows renewal clauses as reference notes rather than initial-request requirements', async () => {
     const user = userEvent.setup()
     window.history.replaceState({}, '', '/?guide=il-antipsychotics&plan=il-medicaid&class=antipsychotic-lai')

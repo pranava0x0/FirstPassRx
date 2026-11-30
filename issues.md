@@ -2,6 +2,11 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · NY UHC Provera role · Fixed.** Tier 4 alone had been assigned PA outcome,
+  despite the record admitting no PA flag. Pinned January 2026 commercial PDL p.39 confirms
+  no PA/ST/QL symbols. Moved only this item to alternatives with a Tier 4 note; preserved
+  citations and source capture date. App regression checks no barrier or request action.
+
 - **2026-11-30 · MassHealth Table 3 missing archive · Fixed.** The old manifest fetch timed
   out while a separate cache retained 35 rows. Targeted archival capture now succeeds (200),
   passes the secret scan, and matches all older parsed facts. Independent physical row count
