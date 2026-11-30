@@ -116,7 +116,9 @@ def fetch(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: b
     path = raw_dir / f"{sha}.{ext}"
     if not path.exists():
         path.write_bytes(data)
-    return path, sha, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    # A reparse of the same bytes is not a new source capture, including --refresh / --live.
+    fetched_at = entry.get("fetched_at") if entry and entry.get("sha256") == sha else None
+    return path, sha, fetched_at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
 # ---------------------------------------------------------------- PDF

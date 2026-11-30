@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
 from types import SimpleNamespace
 
@@ -11,6 +12,27 @@ SPEC.loader.exec_module(P)
 
 def word(x: float, y: float, text: str) -> tuple:
     return (x, y, x + len(text) * 5, y + 10, text, 0, 0, 0)
+
+
+class SourceFetchReplay(unittest.TestCase):
+    def test_unchanged_archive_refresh_preserves_fetch_date_but_new_bytes_do_not(self) -> None:
+        url = 'https://example.com/pinned.pdf'
+        data = b'%PDF-fixture'
+        sha = P.sha256_bytes(data)
+        captured = '2026-01-01T00:00:00Z'
+        index = {url: {'sha256': sha, 'fetched_at': captured}}
+        with TemporaryDirectory() as folder, patch.object(P, 'archived_bytes', return_value=data), \
+                patch.object(P.time, 'strftime', return_value='2026-11-29T12:00:00Z'):
+            for refresh in [False, True]:
+                with self.subTest(refresh=refresh):
+                    path, actual_sha, actual_date = P.fetch(url, Path(folder), refresh, index)
+                    self.assertEqual(path.read_bytes(), data)
+                    self.assertEqual(actual_sha, sha)
+                    self.assertEqual(actual_date, captured)
+            with patch.object(P, 'archived_bytes', return_value=b'%PDF-new edition'):
+                _, changed_sha, changed_date = P.fetch(url, Path(folder), True, index)
+            self.assertNotEqual(changed_sha, sha)
+            self.assertEqual(changed_date, '2026-11-29T12:00:00Z')
 
 
 class CareFirstRows(unittest.TestCase):
