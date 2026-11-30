@@ -565,4 +565,10 @@ if (args['accept-remaining']) {
   writeFileSync(ACCEPTED_FILE, JSON.stringify([...acceptedList, ...add], null, 1) + '\n')
   console.log(`accepted ${add.length} reviewed checks -> ${ACCEPTED_FILE}`)
 }
-process.exit(args.strict && overall.FLAG_MISMATCH > 0 ? 1 : 0)
+// --strict fails on every unreviewed finding, and on a run that skipped more checks than it read:
+// a mostly skipped audit has not audited the state, whatever its mismatch count says.
+const unreviewed = STATUSES.filter((s) => !['OK', 'SKIPPED', 'ACCEPTED'].includes(s)).reduce((n, s) => n + overall[s], 0)
+const mostlySkipped = overall.SKIPPED > overall.OK
+if (args.strict && mostlySkipped) console.error(`strict: ${overall.SKIPPED} checks skipped against ${overall.OK} read; the cited documents have no usable extraction`)
+if (args.strict && unreviewed) console.error(`strict: ${unreviewed} findings are neither fixed nor accepted`)
+process.exit(args.strict && (unreviewed > 0 || mostlySkipped) ? 1 : 0)

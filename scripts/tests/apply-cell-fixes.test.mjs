@@ -23,6 +23,11 @@ test('reviewed removals require an explicit collection when a barrier also exist
       { op: 'removeItem', drug: 'same' },
       { op: 'removeItem', drug: 'same', collection: 'invalid' },
       { op: 'removeItem', drug: 'missing', collection: 'alternatives' },
+      { op: 'editItem', drug: 'same', patch: { note: 'which list?' } },
+      { op: 'moveToAlternatives', drug: 'same', note: 'would leave it in both lists twice' },
+      { op: 'moveToPaRequired', drug: 'same', outcome: 'pa', reason: 'would duplicate the barrier' },
+      { op: 'setField', field: 'tier', value: 'no reason given', why: ' ' },
+      { op: 'setField', value: 'no field named' },
     ]) {
       writeFileSync(path, original)
       const result = run([{ op: 'setField', field: 'tier', value: 'must not be written' }, bad])
@@ -34,6 +39,11 @@ test('reviewed removals require an explicit collection when a barrier also exist
     const updated = JSON.parse(readFileSync(path, 'utf8')).guides[0].records[0]
     assert.deepEqual(updated.alternatives, [])
     assert.deepEqual(updated.paRequired, record.paRequired)
+    writeFileSync(path, original)
+    assert.equal(run([{ op: 'editItem', drug: 'same', collection: 'alternatives', patch: { note: 'edited' } }]).status, 0)
+    const edited = JSON.parse(readFileSync(path, 'utf8')).guides[0].records[0]
+    assert.equal(edited.alternatives[0].note, 'edited')
+    assert.deepEqual(edited.paRequired, record.paRequired)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

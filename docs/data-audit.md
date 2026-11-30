@@ -26,7 +26,7 @@ node -e 'const r=require("./data-gathering/audit-ma-2026-10-22/report.json");
 
 `data-gathering/` is gitignored (rows, raw bytes, audit output). Re-runs reuse cached bytes; the rows
 JSON is re-derived whenever `source_rows.py` itself changes (signature = hash of the script) or with
-`--refresh`. Exit code is 0 unless `--strict` and a `FLAG_MISMATCH` exists.
+`--refresh`. With `--strict` the exit code is 1 when any finding is neither fixed nor accepted (mismatch, not found, ambiguous), or when more checks were skipped than read.
 
 ## What the extractor emits
 
