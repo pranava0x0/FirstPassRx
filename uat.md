@@ -145,3 +145,19 @@ worksheet for generic albuterol. Mixed nonformulary-then-PA ordering has an inte
 regression to ensure the shortcut opens the actual PA item. Quantity-only `pa` records and
 all worksheet branches remain open; this was a targeted functional check, not a fresh
 interaction-budget run.
+
+## 2026-11-30 worksheet policy and routing acceptance
+
+Local Vite, 375×812 and 1280×800. MassHealth SABA ALL: one evidenced criterion leaves the
+criteria item missing; both evidenced criteria complete that item. Maryland CareFirst
+menopause / patch, age-70+ barrier: no transcribed policy or verified intake channel.
+After synthetic diagnosis, regimen, quantity, days supply, rationale and step answers, the
+checklist stays 4/6 and both export buttons retain incomplete labels. Clipboard and the
+downloaded one-page PDF include both unresolved checks and routing/policy placeholders.
+PDF text independently extracted. No horizontal overflow at either size; screenshots inspected.
+Clear restores 0/6. Test clipboard began empty and was restored to empty. No patient data used.
+
+Regression: app test fills this exact missing-policy case and checks progress, export labels
+and reset. Pure request tests cover unresolved criteria and explicit routing placeholders.
+The known renewal-in-ALL issue remains separate (backlog); this check does not certify every
+initial/renewal branch. No new interaction-budget measurements or moderated staff signoff.

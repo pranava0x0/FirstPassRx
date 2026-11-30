@@ -91,6 +91,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     PA/step detectors. These are candidates, including conditional/brand-specific language,
     not 806 confirmed errors. Check source and role before conversion; do not bulk reclassify.
     Ensure a confirmed gate has the correct badge and request action.
+  - **Missing-policy/routing readiness — DONE 2026-11-30:** unresolved criteria and intake/form
+    routing remain pending, visible and present in incomplete copy/PDF exports. Synthetic
+    Maryland CareFirst case stays 4/6; mobile/desktop and PDF text checked. ALL/ANY copy no
+    longer promises approval. Renewal-in-ALL remains separately open below.
   - Extend deterministic UAT beyond the old six tasks: keyboard/empty search, comparison
     strength isolation, map unknowns, worksheet context isolation and incomplete exports.
     Existing raw process-note and hidden-direction tasks remain separately tracked below.

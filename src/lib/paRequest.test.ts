@@ -76,7 +76,7 @@ describe('paChecklist', () => {
       steps: input.steps.map((s) => ({ ...s, outcome: 'adverse' as const, detail: 'Jan–Mar 2026, genital mycotic infections' })),
       rationale: 'A1c 9.1% on metformin; recurrent infections on both preferred SGLT2s.',
     }
-    expect(paChecklist(filled).every((c) => c.done)).toBe(true)
+    expect(paChecklist(filled).filter((c) => !c.done).map((c) => c.id)).toEqual(['criteria'])
   })
 
   it('does not count a free-text diagnosis without an ICD-10 code', () => {
@@ -145,9 +145,14 @@ const criteriaItem: PaItem = {
 }
 
 describe('plan criteria crosswalk', () => {
-  it('adds a criteria checklist item only when the plan criteria are known', () => {
-    expect(paChecklist(emptyPaRequest(record, item)).some((c) => c.id === 'criteria')).toBe(false)
+  it('keeps unknown policy criteria unresolved even after generic fields are filled', () => {
+    const unknown = paChecklist(emptyPaRequest(record, item)).find((c) => c.id === 'criteria')
+    expect(unknown?.done).toBe(false)
+    expect(unknown?.label).toMatch(/confirm.*plan.*criteria/i)
     expect(paChecklist(emptyPaRequest(record, criteriaItem)).some((c) => c.id === 'criteria')).toBe(true)
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item))
+    expect(letter).toMatch(/Plan approval criteria: \[Confirm/)
+    expect(letter).toMatch(/Send to: \[Confirm/)
   })
 
   it('"any" needs one criterion met WITH evidence; "all" needs every one', () => {
@@ -162,7 +167,7 @@ describe('plan criteria crosswalk', () => {
   it('puts the plan criteria right after the diagnosis, before the step log', () => {
     const letter = buildPaRequest(record, criteriaItem, payer('commercial-employer'), drugClass, emptyPaRequest(record, criteriaItem))
     const dx = letter.indexOf('DIAGNOSIS:')
-    const crit = letter.indexOf("PLAN'S APPROVAL CRITERIA (any one qualifies)")
+    const crit = letter.indexOf("PLAN'S APPROVAL CRITERIA (document at least one path)")
     const steps = letter.indexOf("PLAN'S PREFERRED ALTERNATIVES")
     expect(dx).toBeGreaterThan(-1)
     expect(crit).toBeGreaterThan(dx)
@@ -186,8 +191,8 @@ describe('submission channel', () => {
     expect(letter).toMatch(/Send to: fax 877-208-7428 \(source: https:\/\/example\.org\/form\.pdf\)/)
     expect(letter).toMatch(/Criteria source: https:\/\/example\.org\/policy\.pdf/)
   })
-  it('omits the line when the plan has no published channel', () => {
-    expect(buildPaRequest(record, item, payer('medicaid-ffs'), drugClass, emptyPaRequest(record, item))).not.toMatch(/Send to:/)
+  it('keeps an explicit routing placeholder when no published channel is known', () => {
+    expect(buildPaRequest(record, item, payer('medicaid-ffs'), drugClass, emptyPaRequest(record, item))).toMatch(/Send to: \[Confirm the plan intake channel and required form\]/)
   })
 })
 

@@ -2,6 +2,14 @@
 
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
+- **2026-11-30 · Worksheet readiness without policy or routing · Fixed.** Unknown approval
+  criteria previously vanished from the checklist, allowing a generic draft to appear complete.
+  Unknown criteria now remain unresolved; unverified intake/form routing adds its own pending
+  item. Visible instructions and copied/PDF drafts retain both gaps. ALL/ANY wording asks for
+  documentation instead of promising approval. Maryland CareFirst synthetic case stays 4/6
+  after all generic fields are filled; exports remain incomplete. Mobile/desktop checked, PDF
+  independently read, clipboard restored and worksheet cleared. Code bug; no clinical data edit.
+
 - **2026-11-29 · Kaiser California reader · Fixed.** MAS header and full-width border rules
   skipped California's multiline/per-column table. Reused cell parsing with a scoped header
   and physical border rule, rejecting populated unknown tiers and unreadable grids. All 3,241

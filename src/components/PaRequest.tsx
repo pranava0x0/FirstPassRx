@@ -51,6 +51,8 @@ export function PaRequest({
   const [pdfError, setPdfError] = useState(false)
   const { copied, copy } = useCopyToClipboard()
   const checklist = paChecklist(input, item.criteriaMode ?? 'any')
+  const routingKnown = submissionLine(payer) !== '' && submissionSources.length > 0
+  if (!routingKnown) checklist.push({ id: 'routing', label: 'Confirm the plan intake channel and required form', done: false })
   const icdOptions = icd10For(record.classId, item.drug)
   // Unique per PA item: suggestions differ by drug, and several PaRequests render per record.
   const listId = `icd10-${useId()}`.replace(/\W+/g, '-')
@@ -84,7 +86,7 @@ export function PaRequest({
           PA request: {item.drug} <span className="pa-builder__for">for {payer.shortName}</span>
         </p>
       </header>
-      {payer.paSubmission ? (
+      {payer.paSubmission && routingKnown ? (
         <div className="pa-builder__send">
           <p className="pa-builder__send-label">Send to</p>
           <p className="pa-builder__send-line">
@@ -100,7 +102,7 @@ export function PaRequest({
           {payer.paSubmission.note ? <p className="pa-builder__send-note">{payer.paSubmission.note}</p> : null}
           <SourceLine sources={submissionSources} />
         </div>
-      ) : null}
+      ) : <p className="pa-builder__send-note">Intake channel and required form are not verified here. Confirm them with the plan before sending.</p>}
       <p className="pa-builder__clock">{responseClock(payer, stateCode)}</p>
 
       <div className="pa-builder__check" aria-live="polite">
@@ -129,8 +131,8 @@ export function PaRequest({
         <fieldset className="pa-steps pa-criteria">
           <legend className="pa-section">
             {item.criteriaMode === 'all'
-              ? 'This plan approves when ALL of these are met'
-              : 'This plan approves when ANY ONE of these is met'}
+              ? 'Document ALL of these plan criteria'
+              : 'Document at least ONE of these plan paths'}
           </legend>
           <SourceLine sources={criteriaSources} />
           {input.criteria.map((c, i) => (
@@ -164,7 +166,7 @@ export function PaRequest({
             </div>
           ))}
         </fieldset>
-      ) : null}
+      ) : <p className="pa-builder__send-note">Approval criteria are not transcribed here. Check the current policy for this drug, indication and initial or renewal request.</p>}
 
       <p className="pa-section">Diagnosis and prescription</p>
       <div className="pa-builder__grid">
