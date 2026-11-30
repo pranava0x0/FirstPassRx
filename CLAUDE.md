@@ -870,6 +870,15 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   check.** Three app tests timed out at 5 s only when another process was busy (now 20 s). The
   machine-path rule matched "/home/" inside a formulary URL; the hook tested HEAD whatever commit
   was being pushed. A gate needs its own review and a run under load before it is trusted.
+- **A git hook passes `GIT_DIR` to everything it runs, and a test that builds its own repository
+  will then write to the real one.** The first push through the new hook ran
+  `inventory-cli.test.mjs`, whose `git init` and `git config user.name` landed in this
+  repository's shared config: `core.bare = true` (every worktree stopped working) and a fixture
+  committer identity. Restored by hand the same hour; no commit was made in between.
+  `check-push.mjs` now clears the repository variables, and the test passes a cleaned
+  environment to its own git calls. Any test that runs git in a temp directory must do the same.
+  Try a hook with a real `git push`; running its script by hand does not have the hook's
+  environment. If git says "must be run in a work tree", read `.git/config` first.
 - **A barrier printed for named strengths belongs to those strengths (UAT-002).** The product key
   ignores strength, so "Compare plans" on metformin 500/850/1000 mg showed UHC's 625/750 mg
   exclusion. `productFindings()` now leaves a barrier off when the plan lists the asked strengths
