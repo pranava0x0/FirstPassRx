@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **TennCare reader — DONE 2026-12-01.** 3,160 rows, reviewed floor 2,528; page/status
+  counts and restriction markers independently checked. Class/provider/opaque policy notes
+  remain review inputs. Next reader queue: Wellcare Value Script, IBX Select, Illinois HFS.
+
 - **Maryland Medicaid reader — DONE 2026-12-01.** 1,359 independently counted product
   paragraphs; floor 1,088. Explicit nonpreferred PA and superscript QL/ST preserved; 240
   clinical-criteria markers remain policy-review findings. No clinical edits or acceptances.

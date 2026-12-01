@@ -841,6 +841,89 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class TennCarePdl(unittest.TestCase):
+    def fixture(self, annotation: str = 'PA < 18 years, QL') -> list[dict]:
+        return [{'bbox': (42, 90, 130, 99), 'origin': (42, 97), 'size': 9,
+                 'text': 'example extended', 'font': 'Calibri'},
+                {'bbox': (42, 101, 130, 110), 'origin': (42, 108), 'size': 9,
+                 'text': 'release tablet', 'font': 'Calibri'},
+                {'bbox': (140, 100, 210, 106), 'origin': (140, 105), 'size': 6,
+                 'text': annotation, 'font': 'Calibri'}]
+
+    def test_whole_cell_retains_conditional_pa_and_wrapped_name(self) -> None:
+        row = P.parse_tenncare_cell(self.fixture(), 36, 306, 85, 115, True, 'Class')[0]
+        self.assertEqual(row['drug'], 'example extended release tablet')
+        self.assertEqual(row['flags'], ['PA', 'QL'])
+        self.assertTrue(row['notes'].startswith('PA < 18 years, QL'))
+        self.assertFalse(row['requiresPolicyReview'])
+        self.assertIsNone(row['tier'])
+
+    def test_nonpreferred_legend_and_special_conditions_are_distinct(self) -> None:
+        row = P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, False, 'Class')[0]
+        self.assertEqual(row['flags'], ['QL', 'PA'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('ID'), 36, 306, 85, 115, True, 'Class')[0]['requiresPolicyReview'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, True,
+            'BESMART Network Providers Only')[0]['requiresPolicyReview'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, False,
+            'Class', header_notes='ID')[0]['requiresPolicyReview'])
+
+    def test_empty_na_and_orphaned_annotations(self) -> None:
+        self.assertEqual(P.parse_tenncare_cell([], 36, 306, 85, 115, True, 'Class'), [])
+        na = self.fixture()[:1]; na[0]['text'] = 'N/A'
+        self.assertEqual(P.parse_tenncare_cell(na, 36, 306, 85, 115, True, 'Class'), [])
+        with self.assertRaises(ValueError):
+            P.parse_tenncare_cell(self.fixture()[2:], 36, 306, 85, 115, True, 'Class')
+        with self.assertRaises(ValueError):
+            P.parse_tenncare_cell(self.fixture('UNKNOWN'), 36, 306, 85, 115, True, 'Class')
+
+    def test_small_form_word_stays_after_name_and_opaque_note_stays_unresolved(self) -> None:
+        spans = self.fixture()[:1]
+        spans[0].update(text='Flagyl®', bbox=(42, 90, 70, 99))
+        spans.append({'bbox': (70, 89.8, 90, 95.8), 'origin': (70, 94),
+                      'size': 6, 'text': ' caps', 'font': 'Calibri'})
+        row = P.parse_tenncare_cell(spans, 36, 306, 85, 115, False, 'Class')[0]
+        self.assertEqual(row['drug'], 'Flagyl® caps')
+        opaque = P.parse_tenncare_cell(self.fixture('PAW'), 36, 306, 85, 115, False, 'Class')[0]
+        self.assertTrue(opaque['requiresPolicyReview'])
+        self.assertIn('PAW', opaque['notes'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('PA, Q'), 36, 306, 85, 115,
+            False, 'Class')[0]['requiresPolicyReview'])
+
+    def test_driver_preserves_cross_page_context_and_requires_known_header(self) -> None:
+        def page(product: str, section: str, changed_header: bool = False) -> MagicMock:
+            spans = []
+            for x, y, text, size in [(42, 53, 'Changed' if changed_header else 'Preferred Drugs', 11),
+                    (311, 53, 'Non-Preferred Drugs', 11), (42, 72, product, 9),
+                    (311, 72, 'Other product', 9)]:
+                spans.append({'bbox': (x, y, x + 50, y + size), 'origin': (x, y + size),
+                              'size': size, 'text': text, 'font': 'Calibri'})
+            result = MagicMock()
+            result.get_text.side_effect = lambda mode=None, clip=None: (
+                {'blocks': [{'lines': [{'spans': spans}]}]} if mode == 'dict' else section if clip else 'table')
+            result.get_drawings.return_value = [{'rect': SimpleNamespace(x0=x, y0=t, y1=b, height=b-t, width=.5)}
+                for t, b in [(52, 66), (67, 95)] for x in [36, 305.8, 575.5]]
+            return result
+
+        cover = MagicMock(); cover.get_text.return_value = 'TennCare Preferred Drug List'
+        for changed in [False, True]:
+            pages = [cover, page('Abbott Diabetes Care products', 'Diabetic Supplies', changed),
+                     page('(Covered Strips Include: Example strips)', '')]
+            document = MagicMock(); document.__enter__.return_value = document
+            document.__len__.return_value = len(pages); document.__getitem__.side_effect = pages.__getitem__
+            document.__iter__.return_value = iter(pages)
+            with patch('fitz.open', return_value=document):
+                if changed:
+                    with self.assertRaises(ValueError):
+                        P.extract_tenncare_pdf(Path('fixture.pdf'))
+                else:
+                    rows, _ = P.extract_tenncare_pdf(Path('fixture.pdf'))
+                    self.assertEqual(len(rows), 3)
+                    self.assertIn('Covered Strips Include:', rows[0]['drug'])
+                    self.assertEqual(rows[0]['continuationPages'], [3])
+                    self.assertEqual(rows[0]['page'], 2)
+                    self.assertTrue(rows[0]['requiresPolicyReview'])
+
+
 class MarylandPdl(unittest.TestCase):
     def span(self, x: float, y: float, text: str, size: float = 11) -> dict:
         return {'bbox': (x, y, x + len(text) * 4, y + size),

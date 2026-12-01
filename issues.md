@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · TennCare zero-row reader · Fixed.** Physical two-column cells recover
+  3,160 independently counted products. Cross-page supplies text joins its parent; conditional
+  PA wording and class/provider context survive. Unknown `PAW` / truncated `PA, Q` notes
+  remain policy-review ambiguities. No clinical claims or capture dates changed.
+
 - **2026-12-01 · Maryland Medicaid zero-row reader · Fixed.** Physical class cells and
   hanging paragraphs recover 1,359 products, with independently matching status/marker counts.
   Superscripts stay outside names; clinical criteria require policy review. Reference brands
