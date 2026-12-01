@@ -45,7 +45,7 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
 
 /** Findings for every listing of the same product in this record, whatever the plan calls it. Each
  *  carries the plan's own wording (`matched`) so a different strength or spelling stays visible. */
-type Strength = { amount: number; unit: string }
+type Strength = { amount: number; unit: string; upper?: number }
 // Preserve dimensions while normalizing mass to mg. Concentrations are one strength,
 // so sharing a denominator (e.g. 5 mL) never makes different concentrations equivalent.
 function strengths(label: string): Strength[] {
@@ -58,7 +58,20 @@ function strengths(label: string): Strength[] {
     const mass = { g: 1000, mg: 1, mcg: 0.001 }[unit.toLowerCase()]
     return { amount: amount * (mass ?? 1), unit: mass ? 'mg' : unit.toLowerCase().replace(/^units$/, 'unit') }
   }
-  const rest = label.replace(/(\d+(?:\.\d+)?)\s*(mcg|mg|g|units?)\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b/gi,
+  const ranges = label.replace(/(\d+(?:\.\d+)?)\s*(mcg|mg|meq|ml|g|%|units?)?\s*([-–—])\s*(\d+(?:\.\d+)?)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])(?:\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b)?/gi,
+    (match, lo: string, loUnit: string | undefined, dash: string, hi: string, unit: string,
+      denominator: string | undefined, denominatorUnit: string | undefined) => {
+      // A bare hyphen can separate combination doses; require explicit range wording.
+      if (dash === '-' && !/\b(?:range|multiple strengths)\b/i.test(label)) return match
+      const low = normalized(Number(lo), loUnit ?? unit), high = normalized(Number(hi), unit)
+      if (low.unit !== high.unit) return match
+      const basis = denominatorUnit ? normalized(Number(denominator ?? 1), denominatorUnit) : undefined
+      out.push({ amount: Math.min(low.amount, high.amount) / (basis?.amount ?? 1),
+        upper: Math.max(low.amount, high.amount) / (basis?.amount ?? 1),
+        unit: basis ? `${low.unit}/${basis.unit}` : low.unit })
+      return ' '
+    })
+  const rest = ranges.replace(/(\d+(?:\.\d+)?)\s*(mcg|mg|g|units?)\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b/gi,
     (_match, dose: string, doseUnit: string, volume: string | undefined, volumeUnit: string) => {
       const numerator = normalized(Number(dose), doseUnit)
       const denominator = normalized(Number(volume ?? 1), volumeUnit)
@@ -82,6 +95,9 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   if (!asked.length) return all
   return all.filter(f => {
     const listed = strengths(f.matched)
-    return !listed.length || listed.some(s => asked.some(a => a.unit === s.unit && Math.abs(a.amount - s.amount) < 1e-9 * Math.max(1, a.amount)))
+    return !listed.length || listed.some(s => asked.some(a => {
+      const epsilon = 1e-9 * Math.max(1, a.upper ?? a.amount, s.upper ?? s.amount)
+      return a.unit === s.unit && a.amount <= (s.upper ?? s.amount) + epsilon && s.amount <= (a.upper ?? a.amount) + epsilon
+    }))
   })
 }

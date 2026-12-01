@@ -88,3 +88,15 @@ it.each(['bcbsma', 'tufts', 'harvardpilgrim'])('compares the equivalent Pennsylv
   expect(within(region).getByText(/Listed as:.*0\.01%/)).toBeVisible()
   expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
 })
+
+it('retains the CareFirst 0.05 mg patch within Meridian’s stated range', async () => {
+  const user = userEvent.setup()
+  render(<PlanComparison start={{ drug: 'Estradiol transdermal · 0.05 mg/24 hr (weekly patch; Tier 1)',
+    guideId: 'md-menopause', classId: 'est-td', payerId: 'carefirst' }} back={() => {}} />)
+  await user.selectOptions(await screen.findByLabelText('Second state'), 'il-menopause')
+  await user.selectOptions(await screen.findByLabelText('Second plan'), 'meridian')
+  const region = screen.getByLabelText('Second plan').closest('section')!
+  expect(within(region).getByText(/Listed as:.*multiple strengths.*0\.025-0\.1/)).toBeVisible()
+  expect(region.querySelectorAll('.med-finding')).toHaveLength(1)
+  expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
+})
