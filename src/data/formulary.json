@@ -2,7 +2,7 @@
   "meta": {
     "title": "FirstPassRx",
     "disclaimer": "A point-of-care reference, not a substitute for the payer's current formulary or clinical judgment. Formularies change quarterly; confirm every agent and restriction against the linked source before prescribing.",
-    "version": "0.9.7",
+    "version": "0.9.9",
     "defaultGuideId": "ma-inhalers"
   },
   "guides": [
@@ -15084,7 +15084,7 @@
       "unitNoun": "medication",
       "tagline": "",
       "dataStatus": "mixed",
-      "lastUpdated": "2026-07-06",
+      "lastUpdated": "2026-11-30",
       "capturedAt": "2026-07-06",
       "payers": [
         {
@@ -15844,8 +15844,8 @@
             "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
           },
           "preferredRestriction": null,
-          "boglActive": true,
-          "boglNote": "The generic 'estradiol transdermal patch weekly (generic for Climara)' is Tier 1 with no PA, but brand CLIMARA itself is marked 'E' (may be excluded/PA in NY) -- ordinary generic preference here, but flagged since several related patches invert this pattern (see est-td restrictions).",
+          "boglActive": false,
+          "boglNote": null,
           "alternatives": [
             {
               "drug": "estradiol transdermal gel (0.25mg/0.25gm, 0.5mg/0.5gm, 0.75mg/0.75gm, 1mg/gm, 1.25mg/1.25gm)",
@@ -15934,7 +15934,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 (lowest cost) for the generic weekly patch",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 37-39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'estradiol transdermal patch weekly -- 1 (generic for Climara), QL' (Tier 1); 'CLIMARA -- E QL'; 'VIVELLE-DOT -- E QL'; 'MINIVELLE -- E QL'; 'CLIMARA PRO -- 3 QL' (Tier 3, not excluded); 'DIVIGEL -- 3'; 'ESTROGEL -- 3 QL'; 'EVAMIST -- 2'; 'dotti -- 2 QL'; 'estradiol patch twice weekly -- 2 QL'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' Corrected CLIMARA PRO from the paRequired list to alternatives since it is Tier 3 without an E/PA flag in the source text. [Strength 2026-11-04: list names no strength (\"weekly patch, generic Climara equivalent\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 37-39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'estradiol transdermal patch weekly -- 1 (generic for Climara), QL' (Tier 1); 'CLIMARA -- E QL'; 'VIVELLE-DOT -- E QL'; 'MINIVELLE -- E QL'; 'CLIMARA PRO -- 3 QL' (Tier 3, not excluded); 'DIVIGEL -- 3'; 'ESTROGEL -- 3 QL'; 'EVAMIST -- 2'; 'dotti -- 2 QL'; 'estradiol patch twice weekly -- 2 QL'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' Corrected CLIMARA PRO from the paRequired list to alternatives since it is Tier 3 without an E/PA flag in the source text. [Strength 2026-11-04: list names no strength (\"weekly patch, generic Climara equivalent\"); set to the label starting dose (scripts/data/label-strengths.json)] Brand/generic preference rechecked against the pinned January 2026 PDL on November 30, 2026: the selected generic is covered at its printed tier; the corresponding brand is marked E. This does not establish a brand-over-generic requirement. Other findings retain their prior source review.",
           "sourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
@@ -15944,7 +15944,7 @@
           "restrictionSourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-11-30"
         },
         {
           "payerId": "ny-uhc-commercial",
@@ -16022,8 +16022,8 @@
             "plainSig": "Take at bedtime for 12 days each month along with your estrogen."
           },
           "preferredRestriction": null,
-          "boglActive": true,
-          "boglNote": "Brand PROMETRIUM is marked 'E' (may be excluded/PA in NY) while the generic 'progesterone oral' is Tier 2 with no restriction -- ordinary generic preference.",
+          "boglActive": false,
+          "boglNote": null,
           "alternatives": [
             {
               "drug": "medroxyprogesterone acetate oral (generic Provera)",
@@ -16052,6 +16052,13 @@
               "sourceIds": [
                 "ny-uhc-commercial-menopause-ht-source-2026-07"
               ]
+            },
+            {
+              "drug": "PROVERA (brand medroxyprogesterone)",
+              "note": "Tier 4; the cited row has no restriction flags.",
+              "sourceIds": [
+                "ny-uhc-commercial-menopause-ht-source-2026-07"
+              ]
             }
           ],
           "paRequired": [
@@ -16062,20 +16069,12 @@
               "sourceIds": [
                 "ny-uhc-commercial-menopause-ht-source-2026-07"
               ]
-            },
-            {
-              "drug": "PROVERA (brand medroxyprogesterone)",
-              "outcome": "pa",
-              "reason": "Tier 4 (highest cost) per the PDL, marked '4' with no further QL/PA flag in the source text -- included here as the highest-cost brand path when generic is preferred; note: not formally PA-flagged, but Tier 4 is the plan's designated highest-cost tier",
-              "sourceIds": [
-                "ny-uhc-commercial-menopause-ht-source-2026-07"
-              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 (mid-range cost) for generic micronized progesterone",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'progesterone oral -- 2' (Tier 2, no restriction); 'PROMETRIUM -- E' (excluded/PA flag); 'medroxyprogesterone acetate oral -- 1' (Tier 1); 'PROVERA -- 4' (Tier 4, highest-cost, no explicit PA symbol in text but placed at the plan's top cost tier); 'megestrol acetate oral tablet -- 1' (Tier 1); 'progesterone intramuscular -- 1' (Tier 1). Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' PROVERA's Tier 4 placement is read verbatim; whether it also requires formal PA was not separately confirmed beyond the tier symbol, so this line is marked partial-confidence within an otherwise verified record.",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 39, section 'Hormonal Agents - Hormone Replacement and Birth Control.' Line items: 'progesterone oral -- 2' (Tier 2, no restriction); 'PROMETRIUM -- E' (excluded/PA flag); 'medroxyprogesterone acetate oral -- 1' (Tier 1); 'PROVERA -- 4' (Tier 4, no PA, ST or QL flag); 'megestrol acetate oral tablet -- 1' (Tier 1); 'progesterone intramuscular -- 1' (Tier 1). Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' PROVERA's row was rechecked against the pinned January 2026 PDL on November 30, 2026: Tier 4 without a PA, ST or QL flag. It is a covered alternative, not a PA finding; cost tier alone does not establish a restriction. Other findings retain their original source review. Brand/generic preference rechecked against the pinned January 2026 PDL on November 30, 2026: the selected generic is covered at its printed tier; the corresponding brand is marked E. This does not establish a brand-over-generic requirement. Other findings retain their prior source review.",
           "sourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
@@ -16085,7 +16084,7 @@
           "restrictionSourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-11-30"
         },
         {
           "payerId": "ny-uhc-commercial",
@@ -16100,8 +16099,8 @@
             "plainSig": "One vaginal insert each day for 2 weeks, then twice a week."
           },
           "preferredRestriction": null,
-          "boglActive": true,
-          "boglNote": "Brand VAGIFEM is marked 'E' (may be excluded/PA in NY) while the generic 'estradiol vaginal tablet' is Tier 2 with no restriction -- ordinary generic preference; 'yuvafem' (an authorized generic/branded generic of Vagifem) is separately listed at Tier 2 without a PA flag.",
+          "boglActive": false,
+          "boglNote": null,
           "alternatives": [
             {
               "drug": "yuvafem",
@@ -16161,7 +16160,7 @@
           "stepTherapy": null,
           "tier": "Tier 2 (mid-range cost), no PA for the generic vaginal tablet",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 37, 40, and 32, sections 'Hormonal Agents - Hormone Replacement and Birth Control' and 'Drugs for Sexual Dysfunction.' Line items: 'estradiol vaginal tablet -- 2' (Tier 2, no restriction); 'VAGIFEM -- E' (excluded/PA); 'yuvafem -- 2' (Tier 2); 'estradiol vaginal cream -- 3' (Tier 3); 'ESTRING -- 2 QL' (Tier 2); 'IMVEXXY MAINTENANCE PACK -- 2 QL' and 'IMVEXXY STARTER PACK -- 2 QL' (both Tier 2, no PA); 'INTRAROSA -- 4 PA, QL'; 'OSPHENA -- 3 PA, QL'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' INTRAROSA and OSPHENA are non-estrogen GSM therapies included for completeness since they appear in the payer's adjacent GSM-relevant section, not as direct estradiol-class substitutes.",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 37, 40, and 32, sections 'Hormonal Agents - Hormone Replacement and Birth Control' and 'Drugs for Sexual Dysfunction.' Line items: 'estradiol vaginal tablet -- 2' (Tier 2, no restriction); 'VAGIFEM -- E' (excluded/PA); 'yuvafem -- 2' (Tier 2); 'estradiol vaginal cream -- 3' (Tier 3); 'ESTRING -- 2 QL' (Tier 2); 'IMVEXXY MAINTENANCE PACK -- 2 QL' and 'IMVEXXY STARTER PACK -- 2 QL' (both Tier 2, no PA); 'INTRAROSA -- 4 PA, QL'; 'OSPHENA -- 3 PA, QL'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' INTRAROSA and OSPHENA are non-estrogen GSM therapies included for completeness since they appear in the payer's adjacent GSM-relevant section, not as direct estradiol-class substitutes. Brand/generic preference rechecked against the pinned January 2026 PDL on November 30, 2026: the selected generic is covered at its printed tier; the corresponding brand is marked E. This does not establish a brand-over-generic requirement. Other findings retain their prior source review.",
           "sourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
@@ -16171,7 +16170,7 @@
           "restrictionSourceIds": [
             "ny-uhc-commercial-menopause-ht-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-11-30"
         },
         {
           "payerId": "ny-uhc-commercial",

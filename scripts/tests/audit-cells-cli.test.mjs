@@ -4,13 +4,16 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+
+const readerSignature = createHash('sha256').update(readFileSync(new URL('../source_rows.py', import.meta.url))).digest('hex').slice(0, 12)
 
 test('audit CLI rejects partial, wrong-state and malformed scope before extraction or output', () => {
   const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-scope-'))
   try {
-    mkdirSync(join(root, 'scripts'))
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
     mkdirSync(join(root, 'src/data'), { recursive: true })
-    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs']) {
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs']) {
       copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
     }
     writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
@@ -43,6 +46,296 @@ test('audit CLI rejects partial, wrong-state and malformed scope before extracti
     const strict = run(['--state=NC', '--guides=nc-real', '--no-extract', '--strict'])
     assert.equal(strict.status, 1, strict.stdout)
     assert.match(strict.stderr, /checks skipped against 0 read/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('nonformulary status and opaque source notes cannot validate clean coverage', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-icons-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/class.html'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'clopidogrel', verification: 'verified', tier: 'Tier 3',
+          preferredAgent: { inn: 'clopidogrel' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [],
+          alternatives: [{ drug: 'atorvastatin', note: 'Tier 3; no PA', sourceIds: ['pdl'] }] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    for (const [extra, status] of [[{ formularyStatus: 'nonformulary' }, 'AMBIGUOUS'],
+      [{ requiresPolicyReview: true }, 'AMBIGUOUS'], [{ formularyStatus: 'formulary' }, 'OK']]) {
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'highmark-results-html',
+        rows: [{ drug: 'clopidogrel tablet 75 mg', genericReference: 'atorvastatin', tier: '3', flags: [], raw: 'fixture row', ...extra }] }))
+      const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+      assert.equal(run.status, 0, run.stderr)
+      const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+      assert.equal(checks[0].status, status, JSON.stringify(checks[0]))
+      assert.equal(checks[1].status, 'NOT_FOUND', 'a reference ingredient must not establish its own coverage')
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('nonformulary claims verify their designation, absence and PA assertions independently', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-nf-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/class.html'
+    const claims = [
+      ['atorvastatin', 'Tier 3 non-formulary; prior authorization icon shown', 'FLAG_MISMATCH'],
+      ['rosuvastatin', 'Tier 3 non-formulary', 'OK'],
+      ['simvastatin', 'Not listed on PDL', 'FLAG_MISMATCH'],
+      ['pravastatin', 'Nonformulary', 'NOT_FOUND'],
+      ['lovastatin', 'Nonformulary', 'FLAG_MISMATCH'],
+      ['pitavastatin', 'Nonformulary', 'AMBIGUOUS'],
+      ['Examplebrand (rosuvastatin)', 'Nonformulary', 'AMBIGUOUS'],
+      ['fluvastatin tablet 20 mg', 'Tier 3 non-formulary', 'AMBIGUOUS'],
+    ]
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'clopidogrel', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
+          tier: 'Tier 3 /Non-Formulary Drug', preferredRestriction: 'Non-formulary; an exception request may be submitted; no PA icon',
+          coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'],
+          paRequired: claims.map(([drug, reason]) => ({ drug, reason, outcome: 'nonformulary', sourceIds: ['pdl'] })) },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    const products = ['clopidogrel', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'lovastatin', 'pitavastatin', 'fluvastatin']
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'highmark-results-html',
+      rows: products.map(drug => ({ drug: `${drug} tablet 10 mg`, tier: '3', flags: [], raw: drug,
+        ...(drug === 'pitavastatin' ? {} : { formularyStatus: drug === 'lovastatin' ? 'formulary' : 'nonformulary' }) })) }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const allChecks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    assert.equal(allChecks[0].claim, 'nonformulary')
+    assert.equal(allChecks[0].status, 'OK', 'an exception route must not become a PA flag claim')
+    const checks = allChecks.slice(1)
+    assert.deepEqual(checks.map(c => c.status), claims.map(c => c[2]), JSON.stringify(checks))
+    const data = JSON.parse(readFileSync(join(root, 'src/data/formulary.json'), 'utf8'))
+    const record = data.guides[0].records[0]
+    record.paRequired = record.paRequired.filter(item => item.drug.startsWith('fluvastatin'))
+    const strict = () => {
+      writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify(data))
+      return spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--strict', '--out=output'], { cwd: root, encoding: 'utf8' })
+    }
+    assert.equal(strict().status, 1, 'strict audit must fail when only another strength agrees')
+    record.paRequired[0].drug = 'fluvastatin tablet 10 mg'
+    assert.equal(strict().status, 0, 'the exact nonformulary strength remains verifiable')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('acceptances require the same reviewed claim, parsed facts and source edition', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-review-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    const record = { payerId: 'p', classId: 'clopidogrel', verification: 'verified', tier: 'Tier 1',
+      preferredAgent: { inn: 'clopidogrel' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [] }
+    const writeClaim = () => writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [record] },
+    ] }))
+    const row = { drug: 'clopidogrel tablet 75 mg', tier: '3', flags: [], raw: 'unchanged raw source text' }
+    const writeSource = (edition = 'fixture') => {
+      writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: edition } }))
+      writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: edition, minRows: 1 }]))
+      writeFileSync(join(root, `data-gathering/rows/${edition}.json`), JSON.stringify({ sha256: edition, script_signature: readerSignature, layout: 'fixture', rows: [row] }))
+    }
+    const ledger = join(root, 'scripts/data/audit-accepted.json')
+    writeFileSync(ledger, JSON.stringify([{ guide: 'pa-example', payer: 'p', class: 'clopidogrel', kind: 'preferred',
+      drug: 'clopidogrel', status: 'FLAG_MISMATCH', raw: row.raw, reason: 'Historical review', reviewed: '2026-11-01' }]))
+    writeClaim(); writeSource()
+    const run = (...extra) => {
+      const result = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output', ...extra], { cwd: root, encoding: 'utf8' })
+      assert.equal(result.status, 0, result.stderr)
+      return JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks[0]
+    }
+    assert.equal(run().status, 'FLAG_MISMATCH', 'legacy review cannot silently authorize a current claim')
+    run('--accept-remaining') // Review only the synthetic fixture in this disposable directory.
+    const accepted = JSON.parse(readFileSync(ledger, 'utf8')).at(-1)
+    assert.match(accepted.claimFingerprint, /^[a-f0-9]{64}$/)
+    assert.match(accepted.sourceFingerprint, /^[a-f0-9]{64}$/)
+    assert.equal(run().status, 'ACCEPTED')
+    record.tier = 'Tier 2'; writeClaim()
+    assert.equal(run().status, 'FLAG_MISMATCH', 'changed claim still has the same verdict, but was not reviewed')
+    record.tier = 'Tier 1'; writeClaim()
+    assert.equal(run().status, 'ACCEPTED')
+    row.flags.push('QL'); writeSource()
+    assert.equal(run().status, 'FLAG_MISMATCH', 'changed decoded flags must invalidate review even with identical raw text')
+    row.flags = []; writeSource('reissued')
+    assert.equal(run().status, 'FLAG_MISMATCH', 'a different source edition must be reviewed')
+    assert.equal(JSON.parse(readFileSync(ledger, 'utf8'))[0].reason, 'Historical review')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('cell audits cannot use stale, unpinned, failed or collapsed source caches', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-cache-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'pa-example', stateCode: 'PA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'clopidogrel', verification: 'verified', tier: 'Tier 1',
+          preferredAgent: { inn: 'clopidogrel' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    const fresh = { sha256: 'fixture', script_signature: readerSignature, layout: 'tiered',
+      rows: [{ drug: 'clopidogrel tablet 75 mg', tier: '1', flags: [], raw: 'source row' }], stats: {} }
+    const write = (data = fresh, pins = [{ url, sha256: 'fixture', minRows: 1 }]) => {
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify(data))
+      writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify(pins))
+    }
+    const run = () => {
+      const result = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--strict', '--out=output'], { cwd: root, encoding: 'utf8' })
+      return { result, report: JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')) }
+    }
+    write()
+    assert.equal(run().result.status, 0)
+    for (const [patch, pinPatch, problem] of [
+      [{ script_signature: 'old' }, {}, 'STALE_EXTRACTOR'],
+      [{ sha256: 'old' }, {}, 'EXTRACTION_EDITION_DRIFT'],
+      [{}, { sha256: 'reissued' }, 'INDEX_EDITION_DRIFT'],
+      [{}, { minRows: 2 }, 'TOO_FEW_ROWS'],
+      [{ layout: 'none' }, {}, 'NO_LAYOUT'],
+      [{ stats: { failed_pages: [1] } }, {}, 'FAILED_PAGES'],
+    ]) {
+      write({ ...fresh, ...patch }, [{ url, sha256: 'fixture', minRows: 1, ...pinPatch }])
+      const { result, report } = run()
+      assert.equal(result.status, 1, problem)
+      assert.equal(report.cells[0].checks[0].status, 'SKIPPED', problem)
+      assert.ok(report.sourceIssues[url].includes(problem), JSON.stringify(report))
+      assert.match(report.cells[0].checks[0].reason, new RegExp(problem))
+    }
+    write(fresh, [])
+    assert.ok(run().report.sourceIssues[url].includes('UNPINNED_SOURCE'))
+    write(fresh, [{ url, sha256: null, minRows: 1 }])
+    assert.ok(run().report.sourceIssues[url].includes('UNPINNED_SOURCE'))
+    write()
+    assert.equal(run().result.status, 0, 'restoring valid evidence restores a real pass')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('Ohio BvG preference does not contradict generic PA or establish missing generic coverage', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-bvg-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/ohio.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'oh-example', stateCode: 'OH', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'oh-medicaid', classId: 'icslaba', verification: 'verified',
+          preferredAgent: { inn: 'budesonide/formoterol', brand: 'Symbicort' },
+          alternatives: [{ drug: 'Tresiba U-100 (insulin degludec)', note: 'Preferred; step therapy required', sourceIds: ['pdl'] }],
+          coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'], paRequired: [
+            { drug: 'budesonide/formoterol', outcome: 'pa', reason: 'PA required', sourceIds: ['pdl'] },
+          ] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    const brand = { drug: 'Symbicort (budesonide/formoterol) BvG', status: 'Preferred', flags: [], page: 1 }
+    const generic = { drug: 'budesonide/formoterol', status: 'Non-preferred', flags: ['PA'], page: 1 }
+    for (const rows of [[brand, generic], [brand]]) {
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'ohio-updl-mupdf', rows: [...rows,
+        { drug: 'Tresiba U-100 (insulin degludec) BvG ST', status: 'Preferred', flags: ['ST'], page: 1, raw: 'U-100 step' },
+        { drug: 'Tresiba U-200 (insulin degludec) BvG', status: 'Non-preferred', flags: ['PA'], page: 1, raw: 'U-200 PA' },
+      ] }))
+      const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=OH', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+      assert.equal(run.status, 0, run.stderr)
+      const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+      assert.equal(checks[0].status, 'OK', JSON.stringify(checks[0]))
+      assert.equal(checks[1].status, rows.length === 2 ? 'OK' : 'NOT_FOUND', JSON.stringify(checks[1]))
+      assert.equal(checks[2].status, 'OK', JSON.stringify(checks[2]))
+      assert.deepEqual(checks[2].matched.map(m => m.raw), ['U-100 step'])
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('route and solid preferences cannot substitute another formulation or hide unknown forms', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-forms-'))
+  try {
+    for (const dir of ['scripts/data', 'src/data', 'data-gathering/rows']) mkdirSync(join(root, dir), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'ma-example', stateCode: 'MA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'vaginal', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
+          coverageSourceIds: ['pdl'], alternatives: [
+            { drug: 'rosuvastatin', note: 'No PA', sourceIds: ['pdl'] },
+            { drug: 'potassium chloride (oral powder packet 20 mEq)', note: 'No PA', sourceIds: ['pdl'] },
+            { drug: 'levothyroxine oral solution', note: 'No PA', sourceIds: ['pdl'] },
+          ],
+          paRequired: [
+            { drug: 'estradiol vaginal insert', reason: 'Not listed', outcome: 'nonformulary', sourceIds: ['pdl'] },
+            { drug: 'Tirosint-SOL (levothyroxine oral solution)', reason: 'PA required', outcome: 'pa', sourceIds: ['pdl'] },
+          ] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    const products = [
+      ['clopidogrel', []], ['estradiol vaginal cream', []],
+      ['rosuvastatin', []], ['rosuvastatin capsule', ['PA']], ['rosuvastatin solution', ['PA']],
+      ['potassium chloride 40 mEq powder packet', ['PA']],
+      ['levothyroxine', []],
+    ]
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature,
+      layout: 'fixture', rows: products.map(([drug, flags]) => ({ drug, flags, tier: '1', raw: drug })) }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=MA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    const insert = checks.find(c => c.drug === 'estradiol vaginal insert')
+    assert.equal(insert.status, 'OK', JSON.stringify(insert))
+    assert.equal(insert.matched.length, 0, 'cream cannot contradict the absence of an insert')
+    const statin = checks.find(c => c.drug === 'rosuvastatin')
+    assert.equal(statin.status, 'AMBIGUOUS', JSON.stringify(statin))
+    assert.deepEqual(statin.matched.map(r => r.raw).sort(), ['rosuvastatin', 'rosuvastatin capsule'])
+    assert.equal(checks.find(c => c.drug.startsWith('potassium')).status, 'AMBIGUOUS', 'a different mEq strength is not exact evidence')
+    for (const drug of ['levothyroxine oral solution', 'Tirosint-SOL (levothyroxine oral solution)'])
+      assert.equal(checks.find(c => c.drug === drug).status, 'AMBIGUOUS', 'an unnamed source form cannot validate or contradict a solution claim')
+    const file = join(root, 'data-gathering/rows/fixture.json')
+    const explicit = JSON.parse(readFileSync(file, 'utf8'))
+    explicit.rows.find(r => r.drug === 'levothyroxine').drug = 'levothyroxine oral solution'
+    explicit.rows.push({ drug: 'Tirosint-SOL', flags: ['PA'], tier: '1', raw: 'exact named solution' })
+    writeFileSync(file, JSON.stringify(explicit))
+    const confirmed = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=MA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(confirmed.status, 0, confirmed.stderr)
+    const exact = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    for (const drug of ['levothyroxine oral solution', 'Tirosint-SOL (levothyroxine oral solution)'])
+      assert.equal(exact.find(c => c.drug === drug).status, 'OK', 'explicit form/product evidence remains verifiable')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

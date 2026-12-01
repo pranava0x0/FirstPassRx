@@ -1,6 +1,246 @@
 # Issues
 
+- **2026-12-01 · Shared concentration numerators · Fixed (PR #43 review).** Each slash/comma-listed numerator receives the shared dose unit and denominator, preserving Virginia 0.75 mg/0.5 mL Trulicity against Illinois BCBS. Discrete-dose and concentration-dimension controls reject unlisted values.
+
+
+- **2026-12-01 · Thousands separators in strengths · Fixed (PR #43 review).** Grouped numbers normalize before dose-list parsing, restoring MassHealth’s 1,000 mg methocarbamol PA finding for a 1000 mg query. Concentration numerators and decimal-list controls pass.
+
+
+- **2026-12-01 · Molina Illinois legacy reader · Fixed for the pinned edition.** Shaded status cells recover 8,892 products across 389 pages, independently matching status and restriction counts. Header loss cannot silently skip a table. Nonpreferred PA follows the explicit legend; age, opioid and opaque policies remain review inputs. Parenthetical ingredients stay reference-only.
+
+
+- **2026-12-01 · Illinois HFS zero-row reader · Extraction fixed; policy/form interpretation open.** Physical product bands recover 5,771 rows, matching all 149 pages’ status-column anchors. Headerless pages retain class context; opaque form codes and cover/cell exceptions stay review-only. NON_PREFERRED never implies unconditional PA.
+
+
+- **2026-12-01 · Ventolin sulfate/base comparison · Fixed (PR #43 review).** The existing albuterol HFA 108 mcg sulfate / 90 mcg base equivalence now applies before strength filtering. Illinois Molina and BCBS Ventolin listings retain their own barriers. Other doses, nebulizer solutions and unrelated inhalers remain distinct.
+
+
+- **2026-12-01 · Shared-unit strength lists · Fixed (PR #43 review).** Comma-separated doses retain each discrete value, so Kentucky 1 mg estradiol matches Meridian’s 0.5, 1, 2 mg listing. Intermediate values remain excluded; mixed explicit units retain their dimensions.
+
+
+- **2026-12-01 · IBX Select zero-row BCBS fallback · Fixed.** Two physical grids use
+  letter tiers and specialty/preventive combinations. Scoped cells recover 3,209 rows with
+  independently matching per-page/tier/flag counts; rider and opaque notes remain review
+  findings. No PA inferred from NPD and no clinical edits.
+
+- **2026-12-01 · Wellcare Value Script legacy reader · Fixed.** Physical bands recover
+  2,009 independently counted rows, retaining tier carets, PA-new-start, B/D and mail limits.
+  Prose/NDC-specific notes remain policy-review findings. No blanket PA from numeric tiers
+  and no clinical data edits. Existing pinned archive reused.
+
+- **2026-12-01 · Unconfirmed parenthetical PA convention · Fixed (PR #43 review).** Only
+  IL Aetna Belsomra and testosterone change: an explicitly unconfirmed PA convention no
+  longer creates a preferred-drug worksheet. Confirmed PA with uncertain criteria remains
+  actionable. Exact dataset/app tests and mobile/desktop checks retain other-drug shortcuts.
+
+- **2026-12-01 · Mobile preferred heading slips below fold · Fixed (UAT).** Navigation
+  spacing put the last pixels below 812 px during initial layout. Vertical margins 10→6 px
+  retain 44 px controls. All 18 measured baseline tasks meet unchanged budgets; viewport
+  asserted on every fresh tab. Preliminary browser-handle/scroll failures were harness issues.
+
+- **2026-12-01 · Strength ranges filtered as endpoints · Fixed (PR #43 review).** CareFirst's
+  0.05 mg/24 hr estradiol patch now matches Meridian's explicit 0.025–0.1 range. Inclusive
+  bounds retain dimensions and source wording; discrete slash lists remain discrete. Dataset
+  boundary/unit controls and the actual comparison component pass. No clinical data changes.
+
+- **2026-12-01 · Descriptive restriction columns create Prolia PA · Fixed (PR #43 review).**
+  The phrase “outside this pharmacy PDL's PA/ST/QL columns” is now excluded from requirement
+  detection. Only MD/DC CareFirst Prolia change in a full dataset comparison. Source wording
+  remains intact; explicit PA requirements after column descriptions still trigger worksheets.
+  Exact app regressions and live mobile/desktop checks confirm no preferred Prolia PA action.
+
+- **2026-12-01 · Equivalent cream concentrations in comparison · Fixed (PR #43 review).**
+  Pennsylvania IBX's 0.1 mg/g estradiol cream was filtered against MA plans' equivalent
+  0.01% labels. Semisolid percentages now normalize to a mass fraction; unspecified liquid
+  percentages stay distinct from mass/volume ratios. Dataset regressions cover three MA
+  plans in both directions and reject a tenfold strength difference. Mobile/desktop checked.
+
+- **2026-12-01 · TennCare zero-row reader · Fixed.** Physical two-column cells recover
+  3,160 independently counted products. Cross-page supplies text joins its parent; conditional
+  PA wording and class/provider context survive. Unknown `PAW` / truncated `PA, Q` notes
+  remain policy-review ambiguities. No clinical claims or capture dates changed.
+
+- **2026-12-01 · Maryland Medicaid zero-row reader · Fixed.** Physical class cells and
+  hanging paragraphs recover 1,359 products, with independently matching status/marker counts.
+  Superscripts stay outside names; clinical criteria require policy review. Reference brands
+  cannot independently validate brand claims. The inset fluoxetine paragraph stays separate.
+
+- **2026-12-01 · Virginia English PDL reader · Fixed.** Generic fallback missed the ruled
+  Drug Name / Reference / Notes table. Source-scoped physical bands recover 4,279 rows with
+  independently matching page/flag counts; reference brands remain separate. Malformed table
+  fixtures fail closed. Clinical claims and capture dates unchanged.
+
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
+
+- **2026-11-30 · Hyphenated no-PA regression · Fixed (late PR #43 review).** Narrower
+  clause boundaries exposed a later `no-PA` mention as affirmative in MassHealth raloxifene.
+  Negation now accepts hyphens, including nonbreaking forms, while retaining parentheses/
+  dash clause boundaries. Exact dataset guard and synthetic regression pass. Live raloxifene
+  has no preferred worksheet; the separate Duavee PA request still opens.
+
+- **2026-11-30 · Unnamed source-form confidence · Fixed for entirely unnamed forms.**
+  A bare levothyroxine row could validate a solution claim or contradict Tirosint-SOL's PA.
+  Explicit claim forms matched only to unnamed source forms now remain low-confidence and
+  ambiguous. Candidate facts remain visible; explicit generic solution and named Tirosint-SOL
+  controls still verify. MA: 1,887 OK / three mismatches / 552 ambiguous; no data edits.
+  Route-only source labels and complex grouped products remain review limitations.
+
+- **2026-11-30 · Reviewed singleton regression coverage · Fixed.** The cached/replay
+  commands selected only floors above one, excluding 14 reviewed Highmark result pages
+  that genuinely contain one product. Explicit floor-one entries now join the reviewed
+  set; default legacy placeholders remain excluded. Fixture proves valid singleton pass,
+  zero-row collapse failure and legacy exclusion. Cached gate now covers 198 documents.
+
+- **2026-11-30 · Preferred raloxifene PA action · Fixed (PR #43 review).** Aetna Better
+  Health IL explicitly requires PA, but a Non-Formulary Medications PA Guideline title
+  changed the inferred outcome. A negative icon description also swallowed the later PA
+  clause. Ignore the source title only during detection and bound negation at parentheses/
+  dashes; retain original reasons. Real nonformulary findings still have no routine PA.
+  Pure/app regressions and live mobile/desktop request opening pass.
+
+- **2026-11-30 · Low-confidence audit successes · Fixed (PR #43 review).** Agreement
+  with a different strength or fuzzy product match bypassed uncertainty when the row verdict
+  was OK, including nonformulary designations. Every low-confidence result is now ambiguous.
+  Isolated strict CLI regression fails for 20 mg backed only by 10 mg, while exact 10 mg
+  passes. MA now 1,979 OK / 459 ambiguous / four mismatches; no data edits or acceptances.
+
+- **2026-11-30 · CountyCare zero-row BCBS fallback · Fixed.** Both cited January/July
+  editions use Preferred / Preferred-PA, not the generic BCBS label structure. Source-scoped
+  physical tier cells now recover 1,887 / 1,871 rows with independently matching status and
+  restriction counts; unknown or missing cells fail closed. Generic reference brands and
+  literal AGE flags retain their proper meaning. No clinical edits.
+
+- **2026-11-30 · Comparison substitutes disjoint strengths · Fixed.** UHC's own strength
+  split was already correct, but NYRx's only 500 mg listing appeared as covered for a
+  625/750 mg query. Strength filtering now applies to every finding/plan, even without
+  a matching opposite-role row. Disjoint named strengths return unknown. Unit-aware mass
+  and concentration comparisons prevent false numerical equivalence. No clinical data edits.
+
+- **2026-11-30 · Audit formulation matching · Fixed for observed cases.** A shared vaginal
+  or oral route masked different dosage forms; insert was itself classified as the vaginal
+  route. Separated insert and require compatible explicit forms/routes. Solid preference now
+  retains unnamed-form rows rather than manufacturing a capsule-only contradiction. Strength
+  mismatch detection includes mEq, preventing 40 mEq evidence from contradicting 20 mEq.
+  CLI regressions pass; MA audit 2,222 OK / four mismatches / 216 ambiguous, zero accepted.
+  Unknown source forms, grouped labels and release mechanisms still require review.
+
+- **2026-11-30 · NY UHC inverse BOGL banners · Fixed.** Three menopause records selected
+  the covered generic but enabled a brand-required banner. PDL pp.37/39/40 list the generics
+  at tiers 1/2/2 and corresponding brands CLIMARA/PROMETRIUM/VAGIFEM as E. Cleared only
+  those BOGL flags/notes; retained all barriers, quantities, citations and capture dates.
+  App tests cover all three and retain the genuine MassHealth Ventolin BOGL control.
+
+- **2026-11-30 · NY UHC Provera role · Fixed.** Tier 4 alone had been assigned PA outcome,
+  despite the record admitting no PA flag. Pinned January 2026 commercial PDL p.39 confirms
+  no PA/ST/QL symbols. Moved only this item to alternatives with a Tier 4 note; preserved
+  citations and source capture date. App regression checks no barrier or request action.
+
+- **2026-11-30 · MassHealth Table 3 missing archive · Fixed.** The old manifest fetch timed
+  out while a separate cache retained 35 rows. Targeted archival capture now succeeds (200),
+  passes the secret scan, and matches all older parsed facts. Independent physical row count
+  35, PA count 28; regression floor 28. Archive/index/registry agree. Source availability gap;
+  clinical records and dates unchanged. Four other archive gaps remain.
+
+- **2026-11-30 · Cell auditor trusted invalid cached rows · Fixed.** Extraction failure or
+  `--no-extract` could leave nonempty stale/wrong-edition/below-floor rows supplying verdicts.
+  The auditor now shares registry cache validation, rejects unpinned sources, and reports
+  reason codes in `sourceIssues` and skipped checks. Strict all-skipped fixtures fail. Live MA
+  found an unpinned 35-row Table 3 cache; a fresh read does not establish an archive pin.
+  Highmark six-guide counts stay 216 OK / 38 ambiguous. Code bug; no claim edits.
+
+- **2026-11-30 · Stale audit acceptances reused after claim/fact changes · Fixed.** Identity,
+  verdict and raw source text did not bind the reviewed claim or decoded flags/edition.
+  Acceptances now require both claim and complete matched-source fingerprints. Unchanged
+  reviews reuse; changed claim, same-raw decoded flags and reissued archives invalidate reuse.
+  All 274 historical entries stay in the ledger as history and require fresh review when
+  findings recur; none were backfilled or newly accepted. Code bug; clinical data unchanged.
+
+- **2026-11-30 · Renewal evidence required for initial PA requests · Fixed for labeled clauses.**
+  Initial ALL sets included explicitly labeled renewal/reauthorization statements. Those
+  statements now remain verbatim reference notes with source links, outside initial ALL/ANY
+  scoring. Worksheet and exports state initial authorization. Renewal-only excerpts keep the
+  initial-policy check unresolved. Illinois Sustenna has three initial radio groups; evidenced
+  initial criteria complete the criteria check without renewal answers. Clipboard/PDF and
+  mobile/desktop checked; synthetic answers cleared. Code bug, no source/data rewrite.
+
+- **2026-11-30 · Audit conflated nonformulary status with absence · Fixed.** All nonformulary
+  items were treated as claims of physical absence. Now explicit source designations, actual
+  absence claims and PA/ST assertions are checked separately. A missing row or generic alias
+  cannot prove named-product nonformulary status. Preferred nonformulary tiers do not turn
+  exception-route quotations into PA flags. Six-guide Highmark findings: 216 OK, 38 ambiguous,
+  zero mismatches/skips or acceptances. Clinical records unchanged; code bug.
+
+- **2026-11-30 · Highmark result-table extraction · Fixed for 127 archived pages.** The
+  MassHealth HTML reader ignored Highmark's image-backed status cells. Scoped five-cell
+  parsing now validates result totals and literal icon meanings, without importing legends or
+  mobile class text. All 2,788 result rows and per-page PA/QL/day-limit counts match. 113 real
+  multirow floors added. Unknown statuses and opaque policy notes remain ambiguous in audits;
+  secondary generic labels cannot validate generic coverage. Code bug; no clinical edits.
+
+- **2026-11-30 · Worksheet readiness without policy or routing · Fixed.** Unknown approval
+  criteria previously vanished from the checklist, allowing a generic draft to appear complete.
+  Unknown criteria now remain unresolved; unverified intake/form routing adds its own pending
+  item. Visible instructions and copied/PDF drafts retain both gaps. ALL/ANY wording asks for
+  documentation instead of promising approval. Maryland CareFirst synthetic case stays 4/6
+  after all generic fields are filled; exports remain incomplete. Mobile/desktop checked, PDF
+  independently read, clipboard restored and worksheet cleared. Code bug; no clinical data edit.
+
+- **2026-11-29 · Kaiser California reader · Fixed.** MAS header and full-width border rules
+  skipped California's multiline/per-column table. Reused cell parsing with a scoped header
+  and physical border rule, rejecting populated unknown tiers and unreadable grids. All 3,241
+  products match independent tier/indicator counts; floor 2,593. Common-six Kaiser: 55 OK,
+  three missing matches, four ambiguities, zero skips. Code bug; no coverage claims changed.
+
+- **2026-11-29 · Formulary Navigator JSON reader · Fixed for the consistent Anthem archive.**
+  JSON source bytes were always marked unsupported. Added a scoped profile/NDC/tier/boolean
+  contract and exact-product grouping with retained NDCs. Anthem VA: 40,265 groups / 169,059
+  NDCs, independently matching totals and weighted flags; reviewed floor 32,212. Wrong profiles,
+  malformed flags and conflicting NDC coverage fail before writing. Code bug; no clinical edits.
+- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side.** Pinned v37 gives the
+  same dapagliflozin NDCs 33342058607 / 33342058507 incompatible preferred and QL statuses.
+  The new reader refuses these bytes rather than deleting a variant. Keep unreviewed until a
+  corrected publisher edition is obtained and pins deliberately updated. Evidence/stop rule:
+  data-sources.md, Virginia structured formularies. No false validation pass granted.
+
+- **2026-11-29 · California Anthem reader · Fixed.** Its full-width table and multiline
+  header were rejected by the two-half Select reader. Reuse physical tier cells with a scoped
+  header; preserve OC/$0 annotations, reject unknown tiers and identifiable unreadable grids.
+  All 2,195 rows match independent tier counts; floor 1 → 1,756. Two reader/driver fixtures and
+  common-six audit cover the change (86 OK, one ambiguity, no Anthem skips). Code bug; no
+  coverage claims changed.
+
+- **2026-11-29 · Ohio audit BvG aliases · Fixed.** UPDL glossary p.3 defines BvG as brand
+  preferred over generic, but the matcher treated parenthetical ingredients as generic coverage
+  evidence. Root cause: code bug. BvG rows now contribute only brand names; source AR/PA/ST
+  markers stay out of name keys, while forms still inherit from the raw row and restriction
+  facts remain intact. CLI fixtures cover separate generic PA evidence, absent generics and
+  U-100 step versus U-200 PA. Ohio Medicaid: 506 → 524 OK; unresolved 122 → 104, with zero
+  acceptances and no other payer changed. Two formerly ambiguous AR rows now need explicit
+  age-rule review (Procentra/Protonix); one inhaler combination becomes ambiguous rather than
+  borrowing brand evidence. No coverage records changed.
+
+- **2026-11-29 · source replay dates · unchanged bytes re-stamped — Fixed.**
+  The second Illinois replay changed only `fetched_at`; `fetch()` always returned today's
+  timestamp for archive bytes, even when the prior source hash matched. Root cause: code bug.
+  Preserve the existing fetch date when hashes match, including explicit refresh; changed
+  bytes receive a new date. A frozen-clock regression covers cached/archive refresh and a
+  changed edition. Canonical guide capture dates and archive pins were unaffected.
+
+- **2026-11-29 · Illinois Prime reader · Fixed.** The six-tier Marketplace header differs
+  from the other Prime guides; dispatch and exact header recognition skipped every product.
+  Root cause: code bug. Physical ruled rows now recover all 3,768 products on pages 16–151,
+  matching independent tier and PA/QL counts. Floor 1 → 3,015; damaged grids fail explicitly.
+  Three reader/driver regressions pass. No clinical records or source pins changed.
+
+- **2026-11-29 · barrier actions · nonformulary findings offered routine PA — Fixed.**
+  The hero called every barrier "Needs plan approval" and opened the first item's PA worksheet,
+  even when it was unlisted or excluded. Root cause: code bug, treating all `paRequired` outcomes
+  as PA. The neutral summary now opens the first actual PA/step item; nonformulary cards keep
+  the source finding, direct readers to exact-benefit/exception confirmation, and retain only
+  the after-denial appeal. Their badge no longer invents an exclusion from absence.
+  Mixed-list/open-signal and all-nonformulary regressions pass. NY Excellus SGLT2 checked at
+  375×812 and 1280×800; MassHealth albuterol's true PA shortcut still opens its worksheet.
+
 
 - **2026-11-29 · Ohio UPDL reader · tables read twice, headings filed as drugs — Fixed.** Where
   two class tables share a page, each was read to the page end: 2,148 rows, 621 of them repeats.

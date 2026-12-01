@@ -133,3 +133,22 @@ describe('ResultCard step therapy on a no-covered-agent record', () => {
     expect(screen.getByText(/Not applicable: no drug in this class/)).toBeInTheDocument()
   })
 })
+
+
+describe('coverage barrier summary', () => {
+  it('offers the first actual PA request after a nonformulary finding', () => {
+    render(<ResultCard record={record({ paRequired: [
+      { drug: 'Unlisted product', outcome: 'nonformulary', reason: 'Not listed; confirm benefit with plan', sourceIds: ['x'] },
+      { drug: 'Restricted product', outcome: 'pa', reason: 'PA required', sourceIds: ['x'] },
+    ] })} payer={payer} panelId="p" labelId="l" />)
+    expect(document.querySelector('.pa-summary')).toHaveTextContent('Coverage barriers:')
+    expect(screen.getByRole('button', { name: 'Start a PA request for Restricted product' })).toBeInTheDocument()
+  })
+  it('does not offer PA as a remedy when every finding is nonformulary', () => {
+    render(<ResultCard record={record({ paRequired: [
+      { drug: 'Unlisted product', outcome: 'nonformulary', reason: 'Not listed; confirm benefit with plan', sourceIds: ['x'] },
+    ] })} payer={payer} panelId="p" labelId="l" />)
+    expect(screen.queryByRole('button', { name: /Start a PA request/ })).not.toBeInTheDocument()
+    expect(document.querySelector('.pa-summary')).toHaveTextContent('Coverage barriers: Unlisted product')
+  })
+})

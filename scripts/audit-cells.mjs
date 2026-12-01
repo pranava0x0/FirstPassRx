@@ -8,14 +8,21 @@
 // Statuses: OK, NOT_FOUND, FLAG_MISMATCH, AGE_QUALIFIED, AMBIGUOUS, plus SKIPPED (no extractable source
 // or non-specific drug text) so skipped coverage is visible rather than silently "clean".
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsStepIn } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
+import { rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
+const readerPath = join(ROOT, 'scripts/source_rows.py')
+const readerSignature = existsSync(readerPath) ? createHash('sha256').update(readFileSync(readerPath)).digest('hex').slice(0, 12) : null
+const registryPath = join(ROOT, 'scripts/data/source-registry.json')
+const sourcePins = new Map((existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : []).map(entry => [entry.url, entry]))
+const sourceIssues = new Map()
 
 // ---------------------------------------------------------------- args
 const valueArgs = new Set(['state', 'guides', 'out'])
@@ -66,7 +73,8 @@ for (const [cls, words] of Object.entries({
   oral: 'oral',
   powder: 'powder packet packets',
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
-  vaginal: 'vaginal insert',
+  vaginal: 'vaginal',
+  insert: 'insert inserts',
   inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
   eye: 'ophthalmic ophth',
   nasal: 'nasal',
@@ -197,6 +205,15 @@ function loadSource(url, index) {
   if (f && existsSync(f)) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
+      const pin = sourcePins.get(url)
+      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, readerSignature) : ['UNPINNED_SOURCE']
+      if (pin?.sha256 && pin.sha256 !== e.sha256) problems.unshift('INDEX_EDITION_DRIFT')
+      if (problems.length) {
+        sourceIssues.set(url, problems)
+        console.warn(`Ignored source cache: ${problems.join(', ')} — ${url}`)
+        sourceCache.set(url, null)
+        return null
+      }
       const rows = d.rows.map((r, i) => {
         const names = auditRowNames({ ...r, layout: d.layout })
         const original = nameKey(r.drug)
@@ -209,7 +226,7 @@ function loadSource(url, index) {
             if (!tokIndex.has(t)) tokIndex.set(t, new Set())
             tokIndex.get(t).add(r.i)
           }
-      src = { url, layout: d.layout, rows, tokIndex }
+      src = { url, sha256: d.sha256 ?? e.sha256, layout: d.layout, rows, tokIndex }
     }
   }
   sourceCache.set(url, src)
@@ -256,7 +273,7 @@ function narrowByStrength(rows, nums) {
   const best = Math.max(...scored.map((x) => x[1]))
   if (best) return scored.filter((x) => x[1] === best).map((x) => x[0])
   // named strengths appear in no row: the rows are other strengths, so a verdict on them is only a hint
-  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|%|unit|gm)/i.test(r.row.drug))
+  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(r.row.drug))
   const out = [...rows]
   out.strengthMiss = strengthMiss
   return out
@@ -266,7 +283,9 @@ function narrowByStrength(rows, nums) {
 function preferSolids(rows, targetForms) {
   if (targetForms.size || rows.length < 2) return rows
   const solid = rows.filter((r) => r.keys.some((k) => k.forms.has('tablet') || k.forms.has('capsule')))
-  return solid.length ? solid : rows
+  // A bare generic row is not evidence of a non-solid formulation. Preserve it when
+  // removing explicitly named solutions/injections, so conflicting facts stay visible.
+  return solid.length ? rows.filter(r => solid.includes(r) || r.keys.every(k => !k.forms.size)) : rows
 }
 
 // ---------------------------------------------------------------- claim evaluation
@@ -274,11 +293,18 @@ const saysAge = (txt) => AGE_RE.test(txt)
 const saysQty = (txt) => QTY_RE.test(txt)
 // Keep only clauses about the drug itself: drop clauses about the brand ('#' = brand requires PA) and
 // negated mentions ("no tier, PA or ST flag", "without PA"), then ask whether PA/step is still claimed.
-/** claim: {expect:'covered-nopa'|'pa'|'step'|'absent', text, tier?} → {status, reason} for one matched row. */
+/** claim: {expect:'covered-nopa'|'pa'|'step'|'absent'|'nonformulary', text, tier?} → verdict for one matched row. */
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
+  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: 'source row has an unresolved policy note, change notice or special status' }
+  if (claim.expect === 'nonformulary') {
+    if (!f.nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
+    if (claimsPaFlagIn(txt) && !f.hasPa) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed PA is not shown' }
+    if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
+    return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
+  }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
@@ -287,24 +313,31 @@ function evalRow(claim, r, ctx = {}) {
     return { status: 'OK', reason: 'restriction present in source' }
   }
   // covered, no PA claimed
+  if (f.nonformulary) return { status: 'AMBIGUOUS', reason: 'source lists this product as non-formulary; confirm exact benefit coverage' }
   if (claim.tier && f.tier && claim.tier !== f.tier) return { status: 'FLAG_MISMATCH', reason: `record tier ${claim.tier}; source tier ${f.tier}` }
   if (f.hasPa && !f.conditional) return { status: 'FLAG_MISMATCH', reason: 'record says no PA; source row has PA' }
   if (f.ageCond) return saysAge(txt) ? { status: 'OK', reason: 'age-limited PA acknowledged' } : { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}"); record silent on age` }
   if (f.qtyCond) return saysQty(txt) ? { status: 'OK', reason: 'quantity-conditional PA acknowledged' } : { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}"); record silent` }
   if (f.otherCond) return { status: 'AMBIGUOUS', reason: `source PA has a condition ("${f.paText.slice(0, 90)}")` }
-  if (f.ageLimit && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: 'source row has an age limit (AL); record silent on age' }
+  if (f.ageLimit && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: 'source row has an age limit (AL/AGE); record silent on age' }
   if (f.step && !claimsStepIn(txt)) return { status: 'FLAG_MISMATCH', reason: 'record says no step therapy; source row has ST' }
   return { status: 'OK', reason: 'consistent with source row' }
 }
 
 const RANK = { FLAG_MISMATCH: 5, AMBIGUOUS: 4, AGE_QUALIFIED: 3, NOT_FOUND: 2, OK: 1, ACCEPTED: 1, SKIPPED: 0 }
 
-// Reviewed false positives (scripts/data/audit-accepted.json). Keyed on the check AND every matched
-// source row's raw text, so a change to any matched row re-flags the check automatically.
+// Reviews bind the exact claim and all matched parsed facts/editions. Old raw-only reviews
+// remain in the ledger as history; their original claim/facts cannot be reconstructed safely.
 const ACCEPTED_FILE = resolve(ROOT, 'scripts/data/audit-accepted.json')
 const acceptedList = existsSync(ACCEPTED_FILE) ? JSON.parse(readFileSync(ACCEPTED_FILE, 'utf8')) : []
-const acceptKey = (c) => [c.guide, c.payer, c.class, c.kind, c.drug, c.status, c.raw ?? ''].join('|')
-const accepted = new Set(acceptedList.map(acceptKey))
+const fingerprint = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+const acceptKey = c => /^[a-f0-9]{64}$/.test(c.claimFingerprint ?? '') && /^[a-f0-9]{64}$/.test(c.sourceFingerprint ?? '')
+  ? JSON.stringify([c.guide, c.payer, c.class, c.kind, c.drug, c.status, c.claimFingerprint, c.sourceFingerprint])
+  : null
+const reviewKeys = acceptedList.map(acceptKey).filter(key => key !== null)
+const accepted = new Set(reviewKeys)
+if (reviewKeys.length < acceptedList.length)
+  console.warn(`${acceptedList.length - reviewKeys.length} historical audit reviews lack claim/source fingerprints; pending re-review`)
 const worst = (statuses) => statuses.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), 'SKIPPED')
 
 function slimRow(r, src) {
@@ -322,10 +355,16 @@ function slimRow(r, src) {
 
 /** Run one claim against every extractable source for the item. */
 function runCheck({ kind, drug, claim, urls, index }) {
-  const check = { kind, drug, claim: claim.expect, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
+  const check = { kind, drug, claim: claim.expect, claimFingerprint: fingerprint([claim.expect, claim.text ?? '', claim.tier ?? null]),
+    sourceFingerprint: null, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
   if (NONSPECIFIC_RE.test(drug)) return { ...check, reason: 'non-specific drug text (class/other)' }
   const sources = urls.map((u) => loadSource(u, index)).filter(Boolean)
-  if (!sources.length) return { ...check, reason: 'no extractable source rows (unsupported layout or fetch failed)' }
+  const editions = sources.map(src => [src.url, src.sha256, src.layout])
+  check.sourceFingerprint = fingerprint(editions)
+  if (!sources.length) {
+    const problems = [...new Set(urls.flatMap(url => sourceIssues.get(url) ?? []))]
+    return { ...check, reason: `no extractable source rows (${problems.length ? problems.join(', ') : 'unsupported layout or fetch failed'})` }
+  }
   const { primary: splitPrimary, combined, fallback, nums } = parseTargets(drug)
   let primary = splitPrimary
   const brandish = /\bbrand\b/i.test(drug) && !/\bgeneric\b/i.test(drug)
@@ -338,17 +377,19 @@ function runCheck({ kind, drug, claim, urls, index }) {
       let conf = 'high'
       let tier = null
       let miss = false
+      let formMiss = false
       for (const src of sources) {
         const m = matchTarget(src, target)
         const pick = m.exact.length ? ['exact', m.exact] : m.form.length ? ['form', m.form] : m.partial.length ? ['partial', m.partial] : null
         if (pick) {
           const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), nums)
           if (narrowed.strengthMiss) miss = true
+          if (target.forms.size && narrowed.some(r => r.keys.every(k => !k.forms.size))) formMiss = true
           rows.push(...narrowed.map((r) => ({ r, src })))
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
-      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, via, brandish, claim: claim.expect })
+      conf = auditMatchConfidence({ match: tier, strengthMiss: miss, formMiss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))
       results.push({ target, rows, conf, tier, via })
@@ -364,6 +405,8 @@ function runCheck({ kind, drug, claim, urls, index }) {
   const found = results.filter((x) => x.rows.length)
   if (!found.length && fallback.length) results = results.concat(evalTargets(fallback, 'alias'))
   const foundAll = results.filter((x) => x.rows.length)
+  check.sourceFingerprint = fingerprint([editions, foundAll.flatMap(res =>
+    res.rows.map(({ r, src }) => [src.url, r.i, r.row, r.facts]))])
   check.targets = results.map((x) => ({ name: x.target.label, via: x.via, match: x.tier ?? 'none', rows: x.rows.length }))
 
   if (claim.expect === 'absent' && brandish && foundAll.every((x) => x.via === 'alias')) {
@@ -380,8 +423,10 @@ function runCheck({ kind, drug, claim, urls, index }) {
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
-    if (res.conf === 'low' && status !== 'OK') {
-      reason = `(low-confidence ${res.tier} name/strength match) ${reason}`
+    // Agreement with another strength or a fuzzy alias cannot prove this claim,
+    // even when that other row happens to carry the expected designation/flags.
+    if (res.conf === 'low') {
+      reason = `(low-confidence ${res.tier} name/form/strength match) ${reason}`
       status = 'AMBIGUOUS'
     }
     perTarget.push({ status, reason, verdicts, via: res.via, name: res.target.label })
@@ -439,6 +484,7 @@ for (const g of guides) {
         ? rec.preferredPaRequired
         : Boolean(rec.preferredCriteria?.length) || claimsPaIn(rec.preferredRestriction) || claimsStepIn(rec.preferredRestriction)
     const tierMatch = /\bTier\s*(\d)\b/i.exec(rec.tier ?? '')
+    const nonformularyTier = /^(?:Tier\s*\d+\s*[/·—:-]?\s*)?non[ -]?formulary\b/i.test(rec.tier ?? '')
     // brand-first when a brand is prescribed, else generic; the other name is the alias
     const prefDrug = pa.brand ? `${pa.brand} (${pa.inn})` : pa.inn
     checks.push(
@@ -446,7 +492,7 @@ for (const g of guides) {
         kind: 'preferred',
         drug: `${prefDrug} ${pa.strength ?? ''}`.trim(),
         claim: {
-          expect: rec.noCoveredAgent ? 'absent' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
+          expect: rec.noCoveredAgent ? 'absent' : nonformularyTier ? 'nonformulary' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
           text: prefText,
           tier: tierMatch ? tierMatch[1] : null,
         },
@@ -460,7 +506,7 @@ for (const g of guides) {
         runCheck({
           kind: 'paRequired',
           drug: it.drug,
-          claim: { expect: it.outcome === 'nonformulary' ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
+          claim: { expect: it.outcome === 'nonformulary' && claimsAbsenceIn(it.reason) ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
           urls,
           index,
         }),
@@ -481,7 +527,7 @@ for (const g of guides) {
     }
     for (const c of checks) {
       if (c.status === 'OK' || c.status === 'SKIPPED') continue
-      const key = acceptKey({ guide: g.id, payer: rec.payerId, class: rec.classId, kind: c.kind, drug: c.drug, status: c.status, raw: (c.fingerprint ?? []).join(' || ') })
+      const key = acceptKey({ guide: g.id, payer: rec.payerId, class: rec.classId, ...c })
       if (accepted.has(key)) Object.assign(c, { status: 'ACCEPTED', reason: `reviewed false positive (${c.status}): ${c.reason}` })
     }
     cells.push({
@@ -550,7 +596,8 @@ lines.push('')
 mkdirSync(outDir, { recursive: true })
 writeFileSync(
   join(outDir, 'report.json'),
-  JSON.stringify({ generated_at: new Date().toISOString(), state, guides: guides.map((g) => g.id), totals: overall, cells }, null, 1),
+  JSON.stringify({ generated_at: new Date().toISOString(), state, guides: guides.map((g) => g.id), totals: overall,
+    sourceIssues: Object.fromEntries(sourceIssues), cells }, null, 1),
 )
 writeFileSync(join(outDir, 'summary.md'), lines.join('\n'))
 console.log(`wrote ${join(outDir, 'report.json')} and summary.md`)
@@ -561,7 +608,9 @@ if (args['accept-remaining']) {
   for (const c of cells)
     for (const ch of c.checks)
       if (!['OK', 'SKIPPED', 'ACCEPTED'].includes(ch.status))
-        add.push({ guide: c.guide, payer: c.payer, class: c.class, kind: ch.kind, drug: ch.drug, status: ch.status, raw: (ch.fingerprint ?? []).join(' || '), reason: ch.reason, reviewed: today })
+        add.push({ guide: c.guide, payer: c.payer, class: c.class, kind: ch.kind, drug: ch.drug, status: ch.status,
+          claimFingerprint: ch.claimFingerprint, sourceFingerprint: ch.sourceFingerprint,
+          raw: (ch.fingerprint ?? []).join(' || '), reason: ch.reason, reviewed: today })
   writeFileSync(ACCEPTED_FILE, JSON.stringify([...acceptedList, ...add], null, 1) + '\n')
   console.log(`accepted ${add.length} reviewed checks -> ${ACCEPTED_FILE}`)
 }

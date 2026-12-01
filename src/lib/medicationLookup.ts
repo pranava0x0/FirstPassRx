@@ -45,28 +45,69 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
 
 /** Findings for every listing of the same product in this record, whatever the plan calls it. Each
  *  carries the plan's own wording (`matched`) so a different strength or spelling stays visible. */
-// Strengths a label names: "500mg/850mg/1000mg" → 500, 850, 1000; "50-300 mg" → 50, 300.
-const strengths = (label: string) =>
-  new Set([...label.matchAll(/(\d+(?:\.\d+)?)(?=\s*(?:mg|mcg|g|ml|%|units?)\b|\s*[/-]\s*\d)/gi)].map((m) => Number(m[1])))
-const BARRIER = new Set(['PA required', 'Step therapy', 'Nonformulary'])
+type Strength = { amount: number; unit: string; upper?: number }
+// Preserve dimensions while normalizing mass to mg. Concentrations are one strength,
+// so sharing a denominator (e.g. 5 mL) never makes different concentrations equivalent.
+function strengths(label: string): Strength[] {
+  // US numeric grouping is part of one number, before commas can denote dose lists.
+  label = label.replace(/(?<![\d.])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)/g, n => n.replaceAll(',', ''))
+  const out: Strength[] = []
+  const normalized = (amount: number, unit: string): Strength => {
+    // Semisolid labels express percent by mass: 0.01% = 0.1 mg/g = 0.0001 mg/mg.
+    // Keep a liquid's unspecified percentage basis distinct from a mass/volume ratio.
+    if (unit === '%' && /\b(?:cream|ointment|gel)\b/i.test(label))
+      return { amount: amount / 100, unit: 'mg/mg' }
+    // The existing cash rules use the same labeled albuterol HFA equivalence.
+    // Keep this conversion out of nebulizer, oral and unrelated inhaler products.
+    if (unit.toLowerCase() === 'mcg' && amount === 108 &&
+      /\b(?:albuterol|ventolin|proair|proventil)\b/i.test(label) && /\bhfa\b/i.test(label) &&
+      !/\b(?:nebulizer|nebulization|tablet|syrup)\b/i.test(label)) amount = 90
+    const mass = { g: 1000, mg: 1, mcg: 0.001 }[unit.toLowerCase()]
+    return { amount: amount * (mass ?? 1), unit: mass ? 'mg' : unit.toLowerCase().replace(/^units$/, 'unit') }
+  }
+  const ranges = label.replace(/(\d+(?:\.\d+)?)\s*(mcg|mg|meq|ml|g|%|units?)?\s*([-–—])\s*(\d+(?:\.\d+)?)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])(?:\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b)?/gi,
+    (match, lo: string, loUnit: string | undefined, dash: string, hi: string, unit: string,
+      denominator: string | undefined, denominatorUnit: string | undefined) => {
+      // A bare hyphen can separate combination doses; require explicit range wording.
+      if (dash === '-' && !/\b(?:range|multiple strengths)\b/i.test(label)) return match
+      const low = normalized(Number(lo), loUnit ?? unit), high = normalized(Number(hi), unit)
+      if (low.unit !== high.unit) return match
+      const basis = denominatorUnit ? normalized(Number(denominator ?? 1), denominatorUnit) : undefined
+      out.push({ amount: Math.min(low.amount, high.amount) / (basis?.amount ?? 1),
+        upper: Math.max(low.amount, high.amount) / (basis?.amount ?? 1),
+        unit: basis ? `${low.unit}/${basis.unit}` : low.unit })
+      return ' '
+    })
+  const rest = ranges.replace(/(\d+(?:\.\d+)?(?:\s*[,/]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|g|units?)\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b/gi,
+    (_match, dose: string, doseUnit: string, volume: string | undefined, volumeUnit: string) => {
+      const denominator = normalized(Number(volume ?? 1), volumeUnit)
+      // Each discrete numerator shares both the dose unit and the concentration basis.
+      for (const value of dose.split(/[,/]/)) {
+        const numerator = normalized(Number(value.trim()), doseUnit)
+        out.push({ amount: numerator.amount / denominator.amount, unit: `${numerator.unit}/${denominator.unit}` })
+      }
+      return ' '
+    })
+  for (const match of rest.matchAll(/(\d+(?:\.\d+)?(?:\s*[,/-]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])/gi))
+    for (const value of match[1]!.split(/[,/-]/)) out.push(normalized(Number(value.trim()), match[2]!))
+  return out
+}
 
 export function productFindings(record: FormularyRecord, label: string): (Finding & { matched: string })[] {
   const key = productKey(label, aliases)
   if (!key) return []
   const labels = [...new Set(medicationEntries(record).map((e) => e.label))].filter((l) => productKey(l, aliases) === key)
   const all = labels.flatMap((matched) => findings(record, matched).map((f) => ({ ...f, matched })))
-  // The product key ignores strength, but a barrier printed for named strengths belongs to those
-  // strengths (UHC NY: metformin 625/750 mg excluded, 500/850/1000 mg tier 1). Asked about a
-  // strength the plan lists freely, leave other strengths' barriers off; asked about the barred
-  // strength, leave the other strengths' free listing off. Anything else stays as the plan wrote it.
+  // A named strength belongs to that finding in every role and plan. If all of a plan's
+  // named strengths differ from the request, return no findings (coverage remains unknown).
+  // A listing with no named strength remains visible under the plan's own wording.
   const asked = strengths(label)
-  // The same dose in the other unit (0.1 mg, 100 mcg) counts as the same strength, so a barrier
-  // written in mcg is not dropped because the question was asked in mg.
-  const same = (n: number) => [n, n * 1000, n / 1000].some((x) => [...asked].some((a) => Math.abs(a - x) < 1e-9 * Math.max(1, a)))
-  const shared = (l: string) => [...strengths(l)].some(same)
-  const other = (l: string) => strengths(l).size > 0 && !shared(l)
-  const barred = (f: Finding) => BARRIER.has(f.label)
-  if (all.some((f) => !barred(f) && shared(f.matched))) return all.filter((f) => !(barred(f) && other(f.matched)))
-  if (all.some((f) => barred(f) && shared(f.matched))) return all.filter((f) => barred(f) || !other(f.matched))
-  return all
+  if (!asked.length) return all
+  return all.filter(f => {
+    const listed = strengths(f.matched)
+    return !listed.length || listed.some(s => asked.some(a => {
+      const epsilon = 1e-9 * Math.max(1, a.upper ?? a.amount, s.upper ?? s.amount)
+      return a.unit === s.unit && a.amount <= (s.upper ?? s.amount) + epsilon && s.amount <= (a.upper ?? a.amount) + epsilon
+    }))
+  })
 }

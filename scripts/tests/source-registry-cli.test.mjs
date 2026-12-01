@@ -104,6 +104,18 @@ for url in [a for a in sys.argv[1:] if not a.startswith('--')]:
     const changedDuringReplay = run('--replay-reviewed')
     assert.notEqual(changedDuringReplay.status, 0)
     assert.match(changedDuringReplay.stderr, /Extractor changed during replay/)
+    // An explicitly reviewed singleton must be checked; a default legacy floor of one
+    // must remain outside this command until its source has actually been reviewed.
+    write('scripts/data/source-row-floors.json', { [url]: 1 })
+    assert.equal(run('--build').status, 0)
+    const signature = hash(readFileSync(join(root, 'scripts/source_rows.py'))).slice(0, 12)
+    write(cache, { sha256, script_signature: signature, layout: 'fixture', rows: [{ drug: 'one reviewed row' }], stats: {} })
+    const singleton = run('--cached-regressions', '--require-rows')
+    assert.equal(singleton.status, 0, singleton.stderr)
+    assert.match(singleton.stdout, /1 documents: 1 pass.*1 other row-requiring/)
+    assert.notEqual(run('--cached-regressions', '--only=legacy').status, 0)
+    write(cache, { sha256, script_signature: signature, layout: 'fixture', rows: [], stats: {} })
+    assert.notEqual(run('--cached-regressions', '--require-rows').status, 0, 'a collapsed reviewed singleton is a regression')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

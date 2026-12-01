@@ -54,7 +54,19 @@ test('generic aliases cannot contradict absence of the named product', () => {
   assert.equal(auditMatchConfidence({ ...alias, claim: 'covered-nopa' }), 'high')
   assert.equal(auditMatchConfidence({ ...alias, claim: 'pa', brandish: true }), 'low')
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', strengthMiss: true }), 'low')
+  assert.equal(auditMatchConfidence({ ...alias, via: 'primary', formMiss: true }), 'low')
   assert.equal(auditMatchConfidence({ ...alias, via: 'primary', match: 'form' }), 'low')
+})
+
+test('a shared route does not erase a known dosage-form difference', () => {
+  const forms = (...items) => new Set(items)
+  assert.equal(auditFormsCompatible(forms('vaginal', 'insert'), forms('vaginal', 'topical')), false)
+  assert.equal(auditFormsCompatible(forms('oral', 'tablet'), forms('oral', 'capsule')), false)
+  assert.equal(auditFormsCompatible(forms('oral', 'liquid'), forms('inhal', 'liquid')), false)
+  assert.equal(auditFormsCompatible(forms('vaginal', 'tablet'), forms('oral', 'tablet')), false)
+  assert.equal(auditFormsCompatible(forms('vaginal'), forms('vaginal', 'insert')), true)
+  assert.equal(auditFormsCompatible(forms('oral'), forms('oral', 'tablet')), true)
+  assert.equal(auditFormsCompatible(forms('oral'), forms('inject')), false)
 })
 
 
@@ -64,4 +76,42 @@ test('PDP generic reference brands do not establish brand coverage', () => {
   assert.ok(generic.includes('Nitrofurantoin Monohydrate  '))
   const brand = auditRowNames({ drug: 'MACROBID (Oral Capsule)', layout: 'uhc-md-pdp-mupdf', generic: false })
   assert.ok(brand.includes('MACROBID  '))
+})
+
+test('Ohio BvG names establish the brand only, preserving separate generic evidence', () => {
+  const row = { drug: 'Symbicort (budesonide/formoterol) BvG', layout: 'ohio-updl-mupdf' }
+  const names = auditRowNames(row)
+  assert.ok(names.some(n => n.trim() === 'Symbicort'))
+  assert.ok(names.every(n => !/budesonide|formoterol|BvG/.test(n)))
+  const generic = auditRowNames({ drug: 'budesonide/formoterol', layout: row.layout })
+  assert.ok(generic.includes('budesonide/formoterol'))
+  assert.ok(auditRowNames({ ...row, layout: 'another-layout' }).includes('budesonide/formoterol'))
+  const patch = auditRowNames({ drug: 'Butrans (buprenorphine TD patch) BvG PA', layout: row.layout })
+  assert.ok(patch.every(n => !/buprenorphine/.test(n)))
+  assert.ok(patch.some(n => /Butrans/.test(n)))
+})
+
+test('CountyCare generic reference brands are not independent brand coverage evidence', () => {
+  const row = { drug: 'amphetamine cap er (generic of ADDERALL XR)', layout: 'countycare-mupdf', generic: true }
+  assert.ok(!auditRowNames(row).includes('generic of ADDERALL XR'))
+  assert.ok(auditRowNames(row).some(n => n.trim() === 'amphetamine cap er'))
+})
+
+test('Maryland parenthetical reference names do not establish separate brand coverage', () => {
+  const names = auditRowNames({ drug: 'morphine sulfate SR (MS Contin)', layout: 'maryland-pdl-mupdf', generic: true })
+  assert.ok(!names.includes('MS Contin'))
+  assert.ok(names.some(n => n.trim() === 'morphine sulfate SR'))
+})
+
+test('TennCare reference brands stay separate from the named generic product', () => {
+  const names = auditRowNames({ drug: 'bimatoprost 0.03% soln (generic for Lumigan®)', layout: 'tenncare-pdl-mupdf' })
+  assert.ok(!names.includes('generic for Lumigan®'))
+  assert.ok(names.some(n => n.trim() === 'bimatoprost 0.03% soln'))
+})
+
+
+test('Molina Illinois parenthetical ingredients do not independently establish generic coverage', () => {
+  const names = auditRowNames({ drug: 'ADDERALL ORAL TABLET 10 MG (amphetamine-dextroamphetamine)', layout: 'molina-illinois-mupdf' })
+  assert.ok(!names.includes('amphetamine-dextroamphetamine'))
+  assert.ok(names.some(n => n.trim() === 'ADDERALL ORAL TABLET 10 MG'))
 })

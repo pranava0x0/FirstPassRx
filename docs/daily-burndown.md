@@ -80,26 +80,34 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
 
 ## Queue (top = next)
 
-Manual priority pass, 2026-11-28: common-six breadth is complete across all 18 jurisdictions.
-`npm run priorities:check` validates the ranked demand lists; `docs/priority-lists.md` now supplies
-the next topic gaps (potassium, clopidogrel, allopurinol, montelukast, latanoprost, spironolactone,
-donepezil). All national top-ten ingredients have mentions; do not re-gather common-six breadth.
-Exact plan audits and the unresolved source/criteria items below remain open. Alternative-strength
-pricing is fixed. `docs/test-maintenance.md` documents the new change-to-test runner.
-The exact cash-gap ledger replaces the numeric ceiling. Source registry checks expose 263
-documents needing extraction/review; 503/508 cited URLs have intact archives. CareFirst now
-extracts 3,968 rows; seven DC CareFirst checks still need review. Route/indication review fixes
-for AL/DC/MA and one related NC correction are documented in `docs/review-corrections-2026-11-28.md`.
+Manual priority pass, 2026-12-01: common-six breadth remains complete across 18 jurisdictions.
+PR #43 now repairs Virginia English PDL, Maryland Medicaid, TennCare, Wellcare Value Script,
+IBX Select, Illinois HFS and Molina Illinois readers (28,679 physical rows). Source gate:
+451/510 pass, 59 need work, four missing archives; 205 reviewed row sources replay cleanly,
+with 58 remaining row sources outside the reviewed floor set. HFS form codes/conditional
+policies still require review; extraction success is not clinical validation.
 
-Manual verification: 5,562 application tests plus 26 script fixtures pass; production build,
-offline price validation, raw-source priority replay, idempotent regeneration and inventory
-comparison against `origin/main` pass. Browser checks at 375×812 and 1280×800 confirmed
-strength-specific alternative prices and corrected route/indication lists. No subagents ran.
+UI review fixes cover equivalent cream concentrations, discrete/ranged/grouped strengths,
+shared concentration numerators, albuterol HFA sulfate/base doses, false PA actions from
+column descriptions and unconfirmed conventions, and the mobile preferred-heading budget.
+The 18-case budget matrix passes unchanged. Full suite: 5,850 application tests, 59 JavaScript
+script fixtures and 82 Python tests. Production builds are byte-identical; offline prices,
+45,218 own-listing strength checks and inventory validation pass. Detailed state findings
+are committed in `docs/data-audit.md`; no new states, clinical data edits or audit acceptances
+were added during this Dec 1 run. No subagents ran.
+
+First next unit: close a bounded remaining source reader (e.g. Excellus commercial/Medicare)
+or curate exact HFS form/policy facts. Do not retry Aetna VA’s contradictory pinned JSON,
+WA’s mixed-benefit workbook or the four missing-archive seams without new evidence. Then
+review exact-source mismatches/ambiguities and the remaining UI cases (combination-dose
+tuples, gated alternatives, staff UAT); prioritize these before further breadth. Ranked topic
+gaps remain in `docs/priority-lists.md`; do not re-gather common-six coverage.
 
 Each item fits roughly one 20-minute run. Done items stay listed (struck) so the next run knows.
-Every data item ends the same way: merge → `node scripts/apply-label-sigs.mjs --state=XX --topics=...`
-→ `node scripts/audit-cells.mjs --state=XX` → agents review only flagged checks →
-`node scripts/apply-cell-fixes.mjs <fixes>` → `--accept-remaining` → tests (see docs/data-audit.md).
+Every data item ends with label/sig application when relevant, then
+`node scripts/audit-cells.mjs --state=XX`, exact-source review of flagged checks, reviewed
+fixes and tests (see docs/data-audit.md). Acceptances require the exact claim/source-fact
+fingerprint and a justified review; do not blanket-accept remaining findings.
 
 0. **Six common-drug topics, one state per run** (acid reflux, thyroid, oral steroids, antibiotics,
    BPH, loop diuretics; 17 classes; added 2026-11-06 from the CMS Part D top-20 list). Done: KY
@@ -269,3 +277,7 @@ Every data item ends the same way: merge → `node scripts/apply-label-sigs.mjs 
 | 2026-11-29 | Ohio potassium / clopidogrel (manual) | Two complete four-payer guides, eight cells: three verified/five partial. Seven source matches plus one explicit Medicaid potassium gap; no mismatch/ambiguity/skip/acceptance. Priority gaps fall to 11 jurisdictions | Full 5,734 app + 64 script tests, build, offline prices and byte-identical regeneration pass. No agents |
 
 | 2026-11-29 | Georgia potassium / clopidogrel (manual) | Two complete five-payer guides, ten cells: four verified/six partial. Ten source matches, no mismatch/ambiguity/skip/acceptance. Priority gaps fall to ten jurisdictions. No PA inferred from P/NP status | Full 5,754 app + 64 script tests, build, offline prices and byte-identical regeneration pass. Then PR/conflict and UI/UAT review before further state expansion. No agents |
+
+| 2026-11-30 | #6 Cost Plus refresh (scheduled) | `costplus --write` snapshot (penny moves) + 5 drifted rule prices re-stamped 2026-11-30 (clindamycin/BPO gel $14.41→24.41, mirabegron 25mg $230.49→189, Symbicort-generic $204.61→117.46, estradiol/NETA 0.5/0.1 $23.40→17.32, Lyllana 0.05 patch $47.83→94.61); drift 5→0. 5 paths out of stock (Divigel, Climara, flurbiprofen, exenatide, Glynase). State expansion still on hold for the PR/UAT review; untracked Nov-4 Humira PDF in repo root left alone | 5,797 tests + offline price validation pass. No agents | ADD rules: clopidogrel 75mg (32 cells), clindamycin gel/solution, buspirone 7.5mg; doxycycline ADD maps hyclate→monohydrate, needs review |
+
+| 2026-12-01 | PR #43 source floors and UI/UAT review (manual, two-hour window) | Seven readers recover 28,679 rows; 205 protected source regressions pass, full gate 451/510 with 59 gaps/four missing archives. Nine UI fixes; 5,850 app + 59 JS + 82 Python tests; 18 budget cases pass. All-state skipped checks 17,676 → 10,720; remaining findings are review inputs, no new acceptances. No agents; untracked Humira PDF untouched. User authorized merge after verification, before this routine’s 17:00 ET run | Next bounded source reader or HFS form/conditional-policy curation, then exact-source findings and combination-dose/gated-alternative UAT. Check PR #43 status and start from updated main after its merge; preserve the existing Nov 30 price follow-ups |

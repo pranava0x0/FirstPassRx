@@ -23,6 +23,7 @@ import time
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Optional
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, site.getusersitepackages())
 
@@ -35,6 +36,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_SIGNATURE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 DEFAULT_OUT = "data-gathering/rows"
 FLAG_RE = re.compile(r"(?<![A-Za-z])(PA|ST|QL|SP|AL|AGE|OTC|HCD|MC|NF|DL|LA|HD|LD|MB)(?![A-Za-z])")
+FORMULARYNAV_JSON = {
+    "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json": "Aetna_Better_Health_of_Virginia",
+    "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json": "VA Anthem Cardinal Care Formulary",
+}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -116,7 +121,9 @@ def fetch(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: b
     path = raw_dir / f"{sha}.{ext}"
     if not path.exists():
         path.write_bytes(data)
-    return path, sha, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    # A reparse of the same bytes is not a new source capture, including --refresh / --live.
+    fetched_at = entry.get("fetched_at") if entry and entry.get("sha256") == sha else None
+    return path, sha, fetched_at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
 # ---------------------------------------------------------------- PDF
@@ -491,7 +498,8 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
 
 
 def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_tiers: bool = False,
-                          column_edges: Optional[tuple[float, float]] = None) -> list[dict[str, Any]]:
+                          column_edges: Optional[tuple[float, float]] = None,
+                          preferred_tiers: bool = False) -> list[dict[str, Any]]:
     """CareFirst's three-column ruled table; coordinates use a top-left origin.
 
     Only an explicit header starts a table. Rules close whole rows, preserving wrapped
@@ -519,7 +527,8 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_t
                 cells[0 if w[0] < tier_x else 1 if w[0] < notes_x else 2].append(w)
         text = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
         drug, tier_text, notes = text
-        match = re.fullmatch(r"([1-6])" if numeric_tiers else r"Tier\s+([0-6])|M", tier_text)
+        pattern = r"(Preferred(?:-PA)?)" if preferred_tiers else r"([1-6])" if numeric_tiers else r"Tier\s+([0-6])|M"
+        match = re.fullmatch(pattern, tier_text)
         if not match:
             if drug and not tier_text and not notes and drug.isupper():
                 section = drug
@@ -527,8 +536,12 @@ def parse_carefirst_words(words: list[tuple], boundaries: list[float], numeric_t
         if not drug or INDEX_LEADER_RE.search(drug):
             continue
         tier = match.group(1) or "M"
-        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": extract_flags(notes),
-                     "section": section, "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+        flags = extract_flags(notes)
+        if preferred_tiers and tier == "Preferred-PA" and "PA" not in flags:
+            flags.insert(0, "PA")
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags,
+                     "section": section, "generic": drug[:1].islower() if preferred_tiers else True,
+                     "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
     return rows
 
 
@@ -539,6 +552,42 @@ def extract_carefirst_page(page: Any) -> list[dict[str, Any]]:
             if item[0] == "l" and abs(item[1].y - item[2].y) < 1 and abs(item[1].x - item[2].x) > 400:
                 boundaries.append(item[1].y)
     return parse_carefirst_words(page.get_text("words"), boundaries)
+
+
+def extract_countycare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Literal statuses in the two pinned CountyCare editions, bounded by physical tier cells."""
+    import fitz  # type: ignore
+    rows: list[dict[str, Any]] = []
+    layout = "countycare-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            words = page.get_text("words")
+            header = next((w for w in words if w[4] == "Requirements/Limits" and w[1] < 100), None)
+            if header is None:
+                stats["skipped_pages"].append(pn)
+                continue
+            line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+            if " ".join(w[4] for w in line) != "Drug Name Drug Tier Requirements/Limits":
+                raise ValueError(f"Unrecognized CountyCare header on page {pn}")
+            tier_x, notes_x = line[2][0], header[0]
+            bands = {(round(item[1].y0, 1), round(item[1].y1, 1))
+                     for drawing in page.get_drawings() for item in drawing["items"]
+                     if item[0] == "re" and abs(item[1].x0 - tier_x) < 1 and abs(item[1].x1 - notes_x) < 1
+                     and item[1].y0 > header[3] and item[1].height > 5}
+            found: list[dict[str, Any]] = []
+            for lo, hi in sorted(bands):
+                cell = parse_carefirst_words(words, [lo, hi], column_edges=(tier_x, notes_x), preferred_tiers=True)
+                if len(cell) != 1:
+                    raise ValueError(f"Unrecognized CountyCare tier cell on page {pn}, y={lo}")
+                cell[0]["page"] = pn
+                found.extend(cell)
+            if not found:
+                raise ValueError(f"Missing CountyCare tier cells on page {pn}")
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
 
 
 def parse_uhc_lines(lines: list[tuple]) -> list[dict[str, Any]]:
@@ -633,14 +682,21 @@ def extract_uhc_pdf(path: Path, part_d: bool = False) -> tuple[list[dict[str, An
 
 
 def parse_kaiser_words(words: list[tuple], boundaries: list[float],
-                       columns: list[float]) -> list[dict[str, Any]]:
+                       columns: list[float], california: bool = False) -> list[dict[str, Any]]:
     """Kaiser MAS ruled table: mixed cost tiers and MSD remain a single tier cell."""
-    header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+    label = "Requirements/Limits" if california else "Restrictions/Limits"
+    header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
     if header is None or len(columns) != 2:
         return []
-    line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
-    if " ".join(w[4] for w in line) != "Name of drug Drug Tier Restrictions/Limits":
-        return []
+    if california:
+        titles = [ruled_cell_text([w for w in words if left <= w[0] < right and header[1]-16 < w[1] < header[1]+1])
+                  for left, right in [(0, columns[0]), (columns[0], columns[1]), (columns[1], 600)]]
+        if titles != ["Prescription Drug Name", "Drug Tier", "Coverage Requirements/Limits"]:
+            return []
+    else:
+        line = sorted([w for w in words if abs(w[1] - header[1]) < 2], key=lambda w: w[0])
+        if " ".join(w[4] for w in line) != "Name of drug Drug Tier Restrictions/Limits":
+            return []
     edges = sorted(set(round(y, 1) for y in boundaries if y > header[1] + 3))
     rows: list[dict[str, Any]] = []
     section = ""
@@ -651,6 +707,8 @@ def parse_kaiser_words(words: list[tuple], boundaries: list[float],
                 cells[0 if w[0] < columns[0] else 1 if w[0] < columns[1] else 2].append(w)
         drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(cell, key=lambda w: (round(w[1], 1), w[0])))) for cell in cells]
         if not re.fullmatch(r"(?:[1-4]|MSD)(?:,\s*(?:[1-4]|MSD))*", tier):
+            if california and tier:
+                raise ValueError(f"Unexpected California Kaiser tier: {tier}")
             if drug and not tier and not notes:
                 section = drug
             continue
@@ -660,19 +718,23 @@ def parse_kaiser_words(words: list[tuple], boundaries: list[float],
     return rows
 
 
-def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_kaiser_pdf(path: Path, california: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
     rows: list[dict[str, Any]] = []
-    layout = "kaiser-mas-mupdf"
+    layout = "kaiser-ca-mupdf" if california else "kaiser-mas-mupdf"
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
         for pn, page in enumerate(document, start=1):
             words = page.get_text("words")
-            header = next((w for w in words if w[4] == "Restrictions/Limits"), None)
+            label = "Requirements/Limits" if california else "Restrictions/Limits"
+            header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
             drawings = page.get_drawings()
             # Shaded class headings replace thin rules; both edges separate adjacent drugs.
             boundaries = [y for d in drawings if d["rect"].width > 490
                           for y in (d["rect"].y0, d["rect"].y1)]
+            if california:
+                boundaries = [(d["rect"].y0 + d["rect"].y1)/2 for d in drawings
+                              if d["rect"].width > 290 and d["rect"].height < 1]
             columns = []
             if header:
                 verticals = sorted(d["rect"].x0 for d in drawings if d["rect"].width < 1
@@ -680,7 +742,9 @@ def extract_kaiser_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
                 for x in verticals:
                     if not columns or x - columns[-1] > 2:
                         columns.append(x)
-            found = parse_kaiser_words(words, boundaries, columns)
+            found = parse_kaiser_words(words, boundaries, columns, california)
+            if california and header and not found:
+                raise ValueError(f"Unrecognized California Kaiser grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1039,14 +1103,17 @@ def parse_humana_words(words: list[tuple], boundaries: list[float]) -> list[dict
     return rows
 
 
-def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: bool = False) -> list[dict[str, Any]]:
+def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: bool = False,
+                       california: bool = False) -> list[dict[str, Any]]:
     """Select lists shade each tier cell, defining the entire physical drug row."""
     rows: list[dict[str, Any]] = []
     for header in [w for w in words if w[4] == "Tier" and w[1] < 110]:
-        left, right = (30, 300) if header[0] < 300 else (310, 585)
+        left, right = (30, 585) if california else (30, 300) if header[0] < 300 else (310, 585)
         line = sorted([w for w in words if left <= w[0] < right and abs(w[1] - header[1]) < 2], key=lambda w: w[0])
-        expected = "Drug Name Tier Restrictions /" if caresource else "Drug Name Tier Notes"
+        expected = "Prescription Drug Name Drug Tier" if california else "Drug Name Tier Restrictions /" if caresource else "Drug Name Tier Notes"
         if " ".join(w[4] for w in line) != expected:
+            continue
+        if california and ruled_cell_text([w for w in words if w[0] > 428 and w[1] < header[3] + 10]) != "Coverage Requirements and Limits":
             continue
         if caresource and not any(w[4] == "Limits" and header[1] < w[1] < header[3] + 20 and left <= w[0] < right for w in words):
             continue
@@ -1059,7 +1126,12 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: 
                 if left <= w[0] < right and lo < (w[1] + w[3]) / 2 < hi:
                     cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
             drug, tier_text, notes = [ruled_cell_text(c) for c in cells]
-            tier = re.fullmatch(r"([1-4]|OTC)" if caresource else r"Tier\s+([1-4])", tier_text)
+            pattern = r"Tier\s+([1-4])((?:[; ]+(?:OC|\$0))*)" if california else r"([1-4]|OTC)" if caresource else r"Tier\s+([1-4])"
+            tier = re.fullmatch(pattern, tier_text)
+            if california and tier_text and not tier:
+                raise ValueError(f"Unexpected California Anthem tier: {tier_text}")
+            if california and tier and tier[2]:
+                notes = norm_space(f"{tier[2].strip('; ')}; {notes}").strip('; ')
             if not tier:
                 if drug and not notes and not tier_text:
                     section = drug.strip("*")
@@ -1071,9 +1143,10 @@ def parse_anthem_words(words: list[tuple], rectangles: list[tuple], caresource: 
     return rows
 
 
-def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False,
+                           california: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # existing independent PDF reader
-    layout = "humana-premier-mupdf" if humana else "caresource-ga-mupdf" if caresource else "anthem-select-mupdf"
+    layout = "humana-premier-mupdf" if humana else "caresource-ga-mupdf" if caresource else "anthem-ca-mupdf" if california else "anthem-select-mupdf"
     rows: list[dict[str, Any]] = []
     with fitz.open(str(path)) as document:
         stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
@@ -1083,7 +1156,9 @@ def extract_ruled_plan_pdf(path: Path, humana: bool, caresource: bool = False) -
                 boundaries = [v for d in drawings if d["rect"].width > 500 for v in (d["rect"].y0, d["rect"].y1)]
                 found = parse_humana_words(page.get_text("words"), boundaries)
             else:
-                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None], caresource)
+                found = parse_anthem_words(page.get_text("words"), [tuple(d["rect"]) for d in drawings if d.get("fill") is not None], caresource, california)
+                if california and not found and any(w[4] == "Prescription" and w[1] < 110 for w in page.get_text("words")):
+                    raise ValueError(f"Unrecognized California Anthem grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1158,10 +1233,11 @@ def parse_prime_words(words: list[tuple], rectangles: list[tuple]) -> list[dict[
     """Prime guides use per-row vertical column rules, including unshaded rows."""
     headers = [w for w in words if w[1] < 100]
     tier_header = next((w for w in headers if w[4] == "Tier"), None)
-    if tier_header is None or not any(w[4] == "Requirements/Limits" for w in headers):
+    if tier_header is None:
         return []
     line = sorted([w for w in headers if abs(w[1] - tier_header[1]) < 2], key=lambda w: w[0])
-    if " ".join(w[4] for w in line) not in ["Drug Name Drug Tier Requirements/Limits", "Drug Name Drug Tier Specialty Requirements/Limits"]:
+    if " ".join(w[4] for w in line) not in ["Drug Name Drug Tier Requirements/Limits",
+            "Drug Name Drug Tier Specialty Requirements/Limits", "Drug Name Tier Coverage Requirements and Limits"]:
         return []
     verticals = [r for r in rectangles if r[2] - r[0] < 1 and r[3] - r[1] > 3]
     xs = sorted(set(round(r[0], 1) for r in verticals))
@@ -1204,6 +1280,10 @@ def extract_prime_pdf(path: Path, north_carolina: bool = False) -> tuple[list[di
                           for header in ["Tier", "Specialty", "Distribution"])
             if north_carolina and not found and nc_grid:
                 raise ValueError(f"Unrecognized North Carolina formulary grid on page {pn}")
+            prime_grid = all(any(w[4] == header and w[0] > 400 and w[1] < 100 for w in words)
+                             for header in ["Coverage", "Requirements", "Limits"])
+            if not north_carolina and not found and prime_grid:
+                raise ValueError(f"Unrecognized Prime formulary grid on page {pn}")
             if not found:
                 stats["skipped_pages"].append(pn)
                 continue
@@ -1452,7 +1532,575 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_molina_illinois_words(words: list[tuple], status_cells: list[tuple],
+                                section: str) -> tuple[list[dict[str, Any]], str]:
+    """Molina Illinois: shaded status cells close product and restriction rows independently."""
+    def text(items: list[tuple]) -> str:
+        return norm_space(" ".join(w[4] for w in sorted(items, key=lambda w: (round(w[1], 1), w[0]))))
+    headers = [text([w for w in words if 25 < w[1] < 60 and lo <= w[0] < hi])
+               for lo, hi in [(30, 356), (356, 428), (428, 580)]]
+    if headers != ["Drug Name", "Formulary Status", "Requirements/Limits"]:
+        raise ValueError("Unrecognized Molina Illinois headers")
+    rows: list[dict[str, Any]] = []
+    for x0, top, x1, bottom in sorted(set(status_cells), key=lambda c: c[1]):
+        body = [w for w in words if 30 < w[0] < 580 and top < (w[1]+w[3])/2 < bottom]
+        drug = text([w for w in body if w[0] < x0])
+        status = text([w for w in body if x0 <= w[0] < x1]).replace("Non- Preferred", "Non-Preferred")
+        notes = text([w for w in body if w[0] >= x1])
+        if not status and drug.startswith("*") and not notes:
+            section = drug
+            continue
+        if not drug or status not in {"Preferred", "Non-Preferred"}:
+            raise ValueError(f"Unrecognized Molina Illinois product/status: {drug} | {status}")
+        flags = extract_flags(notes)
+        # The reviewed legend explicitly requires PA/medical necessity for nonpreferred.
+        # This does not make the product nonformulary, and Preferred alone supplies no PA.
+        if status == "Non-Preferred" and "PA" not in flags:
+            flags.append("PA")
+        standard = re.sub(r"(?:PA|ST|SP|OTC)\b|QL\s*\([^)]*\)|Max\s+\d+-day supply per\s+\d+\s+Fill|[;\s]+", "", notes)
+        review = bool(standard) or bool(re.search(r"OPIOID|OPIATE|BENZODIAZEPINE|MUSCLE.?RELAXANT|ANTI-OBESITY|ANOREXIANT", section, re.I))
+        rows.append({"drug": drug, "tier": None, "status": status, "notes": notes,
+                     "flags": flags, "section": section, "formularyStatus": "formulary",
+                     "requiresPolicyReview": review, "raw": f"{drug} | {status} | {notes}"})
+    return rows, section
+
+
+def extract_molina_illinois_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "molina-illinois-mupdf"
+    with fitz.open(str(path)) as document:
+        cover = norm_space(document[0].get_text())
+        legend = norm_space(document[5].get_text())
+        if "Molina Healthcare of Illinois Medicaid" not in cover or "Non-Preferred product, requires Prior Authorization and documentation of medical necessity" not in legend:
+            raise ValueError("Unrecognized Molina Illinois cover or nonpreferred legend")
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        section = ""
+        for pn, page in enumerate(document, 1):
+            words = page.get_text("words")
+            cells = set()
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] == "re":
+                        rect = item[1]
+                        if 355 < rect.x0 < 358 and 427 < rect.x1 < 430 and rect.y0 > 60:
+                            cells.add(tuple(rect))
+            if not any(w[4] == "Formulary" and w[1] < 60 for w in words):
+                if cells and any(356 < w[0] < 428 and w[4] in {"Preferred", "Non-Preferred"} for w in words):
+                    raise ValueError(f"Missing Molina Illinois table header on page {pn}")
+                stats["skipped_pages"].append(pn)
+                continue
+            try:
+                found, section = parse_molina_illinois_words(words, list(cells), section)
+            except ValueError as exc:
+                raise ValueError(f"Molina Illinois page {pn}: {exc}") from exc
+            anchors = sum(356 < w[0] < 428 and w[4] in {"Preferred", "Non-Preferred"} for w in words)
+            if not found or len(found) != anchors:
+                raise ValueError(f"Incomplete Molina Illinois status anchors on page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_illinois_words(words: list[tuple], boundaries: list[float], class_boundaries: list[float],
+                         section: str, header_required: bool = True) -> tuple[list[dict[str, Any]], str]:
+    """HFS product bands with independent form/status cells and page-spanning class labels."""
+    def text(items: list[tuple]) -> str:
+        return norm_space(" ".join(w[4] for w in sorted(items, key=lambda w: (round(w[1], 1), w[0]))))
+    header = text([w for w in words if 25 < w[1] < 40])
+    if header_required and header != "Drug Class Drug Name Dosage Form Preferred Preferred With PA Non-Preferred":
+        raise ValueError("Unrecognized Illinois HFS headers")
+    edges = sorted(set(round(y, 2) for y in boundaries))
+    if len(edges) < 2:
+        raise ValueError("Missing Illinois HFS product rules")
+    class_edges = sorted(set([edges[0], edges[-1], *(round(y, 2) for y in class_boundaries)]))
+    sections = []
+    for lo, hi in zip(class_edges, class_edges[1:]):
+        label = text([w for w in words if w[0] < 182 and lo < (w[1]+w[3])/2 < hi])
+        section = label or section
+        if not section:
+            raise ValueError("Missing Illinois HFS drug class")
+        sections.append((lo, hi, section))
+    rows: list[dict[str, Any]] = []
+    for lo, hi in zip(edges, edges[1:]):
+        body = [w for w in words if w[0] > 182 and lo < (w[1]+w[3])/2 < hi]
+        if not body:
+            continue
+        drug = text([w for w in body if w[0] < 459])
+        form = text([w for w in body if 459 <= w[0] < 525])
+        status_cells = [w for w in body if w[0] >= 525]
+        status_words = [w for w in status_cells if w[4] in {"PREFERRED", "PREFERRED_WITH_PA", "NON_PREFERRED"}]
+        qualifiers = text([w for w in status_cells if w not in status_words])
+        if not drug or not re.fullmatch(r"[A-Z0-9]+", form) or len(status_words) != 1:
+            raise ValueError(f"Incomplete Illinois HFS product/form/status: {drug} | {form} | {[w[4] for w in status_words]}")
+        status = status_words[0][4]
+        expected_column = {"PREFERRED": (525, 590), "PREFERRED_WITH_PA": (590, 695), "NON_PREFERRED": (695, 780)}
+        if status not in expected_column or not expected_column[status][0] <= status_words[0][0] < expected_column[status][1]:
+            raise ValueError("Unrecognized Illinois HFS status or column")
+        drug_class = next(label for start, end, label in sections if start <= lo < end)
+        # Preserve opaque publisher form codes. Neither an age/diagnosis exception nor
+        # NON_PREFERRED establishes an unconditional PA requirement for a clinical claim.
+        notes = f"Dosage form: {form}; {status} {qualifiers}. Review dosage-form codes and conditional cover policies on page 1."
+        rows.append({"drug": drug, "dosageForm": form, "tier": None, "status": status,
+                     "notes": notes, "flags": ["PA"] if status == "PREFERRED_WITH_PA" else [],
+                     "section": drug_class, "requiresPolicyReview": True, "policyPage": 1,
+                     "raw": f"{drug} | {form} | {status} {qualifiers}"})
+    return rows, section
+
+
+def extract_illinois_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "illinois-hfs-mupdf"
+    with fitz.open(str(path)) as document:
+        cover = document[0].get_text()
+        if "Illinois Medicaid Preferred Drug List" not in cover or "Anticonvulsants:" not in cover:
+            raise ValueError("Unrecognized Illinois HFS cover policies")
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1],
+                                "layouts": {layout: 0}, "policyNotes": norm_space(cover)}
+        section = ""
+        for pn, page in enumerate(document, 1):
+            if pn == 1:
+                continue
+            rules, class_rules = ([14.88] if pn > 2 else []), []
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] != "re":
+                        continue
+                    rect = item[1]
+                    if rect.width > 590 and rect.height < 1.1 and (40 if pn == 2 else 10) < rect.y0 < 590:
+                        center = (rect.y0+rect.y1)/2
+                        rules.append(center)
+                        if rect.width > 700:
+                            class_rules.append(center)
+            try:
+                found, section = parse_illinois_words(page.get_text("words"), rules, class_rules, section, header_required=pn == 2)
+            except ValueError as exc:
+                raise ValueError(f"Illinois HFS page {pn}: {exc}") from exc
+            expected_statuses = sorted(w[4] for w in page.get_text("words") if w[0] >= 525 and
+                                       w[4] in {"PREFERRED", "PREFERRED_WITH_PA", "NON_PREFERRED"})
+            if not found or sorted(r["status"] for r in found) != expected_statuses:
+                raise ValueError(f"Incomplete Illinois HFS status anchors on page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_ibx_words(words: list[tuple], tier_cells: list[tuple]) -> list[dict[str, Any]]:
+    """IBX Select's two half-page grids; physical tier rectangles close product cells."""
+    expected = sorted(["DRUG", "NAME", "+", "DRUG", "TIER", "REQUIREMENTS/", "LIMITS"])
+    for left, right in [(30, 307), (308, 580)]:
+        if not any(left < c[0] < right for c in tier_cells):
+            continue
+        header = sorted(w[4] for w in words if left < w[0] < right and 30 < w[1] < 60)
+        copies = header.count("NAME")
+        # Some pages overprint the same complete left header twice; body cells occur once.
+        if copies not in {1, 2} or any(header.count(w) != expected.count(w) * copies for w in set(expected)) or set(header) != set(expected):
+            raise ValueError("Unrecognized IBX Select headers")
+    rows: list[dict[str, Any]] = []
+    for x0, top, x1, bottom in sorted(tier_cells, key=lambda c: (c[0] > 300, c[1])):
+        left, right = (30, 307) if x0 < 300 else (308, 580)
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if left < w[0] < right and top < (w[1] + w[3]) / 2 < bottom:
+                cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        tiers = [t.strip() for t in tier.split(",")]
+        if not drug or any(t not in {"G", "NPD", "SP", "LCG", "PB", "ACA"} for t in tiers):
+            raise ValueError(f"Unrecognized IBX tier/product: {tier}")
+        flags = extract_flags(notes)
+        for code in ["LDD", "5DS", "R", "Q/T", "MME"]:
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(code)}(?![A-Za-z0-9])", notes):
+                flags.append(code)
+        if "SP" in tiers and "SP" not in flags:
+            flags.append("SP")
+        known_notes = all(t.strip() in {"PA", "QL", "AL", "LDD", "5DS", "R", "Q/T", "MME"}
+                          for t in notes.split(",") if t.strip())
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": "",
+                     "generic": drug[0].islower(), "formularyStatus": "formulary",
+                     "requiresPolicyReview": not known_notes or "R" in flags or "+" in drug,
+                     "raw": f"{drug} | {tier} | {notes}"})
+    return rows
+
+
+def extract_ibx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "ibx-select-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        if "Select Drug Program" not in document[0].get_text():
+            raise ValueError("Unrecognized IBX Select cover")
+        for pn, page in enumerate(document, 1):
+            tier_cells = set()
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] != "re":
+                        continue
+                    rect = item[1]
+                    if 60 < rect.width < 75 and (125 < rect.x0 < 140 or 400 < rect.x0 < 415) and rect.y0 > 63 and rect.y1 < 690:
+                        tier_cells.add(tuple(rect))
+            if not tier_cells:
+                if "DRUG NAME +" in norm_space(page.get_text()):
+                    raise ValueError(f"Missing IBX tier cells on page {pn}")
+                stats["skipped_pages"].append(pn)
+                continue
+            try:
+                found = parse_ibx_words(page.get_text("words"), list(tier_cells))
+            except ValueError as exc:
+                raise ValueError(f"IBX page {pn}: {exc}") from exc
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_wellcare_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """Wellcare PDP's numeric tiers and caret supply limits, closed by physical row rules."""
+    header = sorted([w for w in words if w[1] < 60], key=lambda w: (w[0] >= 330, w[0] >= 382, w[1], w[0]))
+    if norm_space(" ".join(w[4] for w in header)) != "Drug Name Drug Tier Requirements / Limits":
+        raise ValueError("Unrecognized Wellcare PDP header")
+    edges = sorted(set(round(y, 1) for y in boundaries))
+    if len(edges) < 2:
+        raise ValueError("Missing Wellcare row rules")
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if w[1] >= 75 and lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 330 else 1 if w[0] < 382 else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        if not tier:
+            if drug and drug.isupper() and not notes:
+                section = drug
+            elif drug or notes:
+                raise ValueError("Wellcare product row has no tier")
+            continue
+        match = re.fullmatch(r"([1-6])(\^)?", tier)
+        if not match or not drug:
+            raise ValueError(f"Unrecognized Wellcare tier/product: {tier}")
+        flags = extract_flags(notes)
+        if "B/D" in notes and "PA" not in flags:
+            flags.append("PA")
+        if re.search(r"\bNM\b", notes):
+            flags.append("NM")
+        restriction = r"(?:PA(?:-NS)?|ST|QL(?:\s*\([^)]*\))?|LA|NM|B/D)"
+        standard_notes = not notes or re.fullmatch(rf"{restriction}(?:\s*;\s*{restriction})*", notes) is not None
+        annotated = notes + ("; ^: may be available for up to a 30-day supply only" if match.group(2) else "")
+        rows.append({"drug": drug, "tier": match.group(1), "notes": annotated.strip("; "), "flags": flags,
+                     "section": section, "generic": drug[0].islower(),
+                     "requiresPolicyReview": not standard_notes or "B/D" in notes or "PA-NS" in notes,
+                     "raw": f"{drug} | {tier} | {notes}"})
+    return rows
+
+
+def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "wellcare-pdp-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        if "Wellcare Value Script (PDP)" not in document[0].get_text():
+            raise ValueError("Unrecognized Wellcare PDP cover")
+        for pn, page in enumerate(document, 1):
+            text = norm_space(page.get_text())
+            if not text.startswith("Drug Name") and "what the symbols and abbreviations" not in text:
+                stats["skipped_pages"].append(pn)
+                continue
+            boundaries = [76.0] + [it[1].y for d in page.get_drawings() if d["rect"].height > 20
+                for it in d["items"] if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            found = parse_wellcare_words(page.get_text("words"), boundaries)
+            if not found:
+                raise ValueError(f"Empty Wellcare table page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_tenncare_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
+                        bottom: float, preferred: bool, section: str,
+                        header_notes: str = "") -> list[dict[str, Any]]:
+    """TennCare ruled product cell: small PA/QL annotations retain their full conditions."""
+    inside = [s for s in spans if left < s["bbox"][0] < right and top < (s["bbox"][1] + s["bbox"][3]) / 2 < bottom
+              and s["text"].strip()]
+    # The publisher sets Flagyl/Creon dosage-form words in superscript size (pp.9/63).
+    names = [s for s in inside if s["size"] >= 8.5 or s["text"].strip().lower() == "caps"]
+    annotations = [s for s in inside if s not in names]
+    name_lines: dict[float, list[dict[str, Any]]] = {}
+    for s in names:
+        name_lines.setdefault(round(s["bbox"][1] / 2) * 2, []).append(s)
+    name_text: list[str] = []
+    for _, line in sorted(name_lines.items()):
+        line.sort(key=lambda s: s["bbox"][0])
+        text = ""
+        previous_right = left
+        for s in line:
+            text += (" " if text and s["bbox"][0] - previous_right > 1 else "") + s["text"]
+            previous_right = s["bbox"][2]
+        name_text.append(text)
+    drug = norm_space(" ".join(name_text))
+    notes = norm_space(" ".join(s["text"] for s in sorted(annotations, key=lambda s: (round(s["origin"][1] / 2) * 2, s["bbox"][0]))))
+    notes = re.sub(r"\bQ\s+L\b", "QL", notes)
+    notes = notes.lstrip(", ")
+    if not drug:
+        if notes:
+            raise ValueError("Orphaned TennCare annotation")
+        return []
+    if drug == "N/A":
+        if notes:
+            raise ValueError("TennCare N/A cell contains policy facts")
+        return []
+    # Jadenu Sprinkle's publisher annotation is literally PAW; do not decode an unknown suffix.
+    opaque = notes == "PAW" or re.search(r"\bQ\b", notes) is not None
+    if notes and not opaque and not re.match(r"^(?:PA\b|QL\b|ID\b|B\b|\(Gender Dysphoria)", notes):
+        raise ValueError(f"Unrecognized TennCare annotation: {notes}")
+    flags = extract_flags(notes)
+    if not preferred and "PA" not in flags:
+        flags.append("PA")
+    special = bool(opaque or header_notes or re.search(r"\b(?:ID|B|Providers?)\b|Gender Dysphoria|BESMART", section + " " + notes, re.I))
+    status = "Preferred" if preferred else "Non-Preferred"
+    context = status if preferred else "Non-Preferred; PA required under PDL legend"
+    return [{"drug": drug, "tier": None, "status": status, "notes": "; ".join(v for v in [notes, context, header_notes] if v),
+             "flags": flags, "section": section, "generic": drug[0].islower(), "requiresPolicyReview": special,
+             "raw": " | ".join([drug, notes, context, header_notes, section])}]
+
+
+def extract_tenncare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "tenncare-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "TennCare" not in document[0].get_text() or "Preferred Drug List" not in document[0].get_text():
+            raise ValueError("Unrecognized TennCare PDL cover")
+        section, header_notes = "", ["", ""]
+        previous_products: dict[int, dict[str, Any]] = {}
+        for pn, page in enumerate(document):
+            if not pn:
+                continue
+            spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]]
+            bands: dict[tuple[float, float], list[float]] = {}
+            for drawing in page.get_drawings():
+                rect = drawing["rect"]
+                if rect.height > 5 and .3 < rect.width < .7 and 35 < rect.x0 < 577 and rect.y1 < 740:
+                    bands.setdefault((round(rect.y0, 1), round(rect.y1, 1)), []).append(rect.x0)
+            found: list[dict[str, Any]] = []
+            previous_bottom = 0.0
+            for (top, bottom), edges in sorted(bands.items()):
+                if len(edges) != 3 or any(abs(a - b) > .5 for a, b in zip(sorted(edges), [36, 305.8, 575.5])):
+                    raise ValueError("Unrecognized TennCare table columns")
+                cells = [[s for s in spans if left < s["bbox"][0] < right and top < (s["bbox"][1] + s["bbox"][3]) / 2 < bottom
+                          and s["text"].strip()] for left, right in [(36, 306), (306, 576)]]
+                labels = [norm_space(" ".join(s["text"] for s in c if s["size"] >= 8.5)) for c in cells]
+                if labels == ["Preferred Drugs", "Non-Preferred Drugs"]:
+                    section = norm_space(page.get_text(clip=fitz.Rect(35, previous_bottom, 577, top))) or section
+                    header_notes = [norm_space(" ".join(s["text"] for s in c if s["size"] < 8.5)) for c in cells]
+                elif not section:
+                    raise ValueError(f"TennCare page {pn + 1} cells precede recognized headers: {labels}")
+                else:
+                    for col, (left, right) in enumerate([(36, 306), (306, 576)]):
+                        products = parse_tenncare_cell(spans, left, right, top, bottom, col == 0, section, header_notes[col])
+                        for row in products:
+                            if row["drug"].startswith("(Covered Strips Include:"):
+                                parent = previous_products.get(col)
+                                if not parent or parent.get("page") != pn or parent["section"] != section or row["flags"]:
+                                    raise ValueError("Orphaned TennCare supplies continuation")
+                                parent["drug"] += " " + row["drug"]
+                                parent["raw"] += " | continuation: " + row["raw"]
+                                parent["continuationPages"] = [pn + 1]
+                                parent["requiresPolicyReview"] = True
+                            else:
+                                row["page"] = pn + 1
+                                found.append(row)
+                                previous_products[col] = row
+                previous_bottom = bottom
+            if not found:
+                raise ValueError(f"Empty TennCare table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_maryland_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
+                        bottom: float, section: str, preferred: bool) -> list[dict[str, Any]]:
+    """MD hanging-indent product paragraphs; superscripts are policy markers, not names."""
+    inside = [s for s in spans if left < s["bbox"][0] < right and top < s["bbox"][1] < bottom
+              and s["text"].strip() and s["font"] != "GlyphLessFont"]
+    lines: dict[float, list[dict[str, Any]]] = {}
+    for s in inside:
+        if s["size"] >= 9:
+            lines.setdefault(round(s["origin"][1], 1), []).append(s)
+    annotations: dict[float, list[str]] = {y: [] for y in lines}
+    for s in inside:
+        if s["size"] >= 9:
+            continue
+        codes = [v.strip() for v in s["text"].split(",") if v.strip()]
+        if any(c not in {"cc", "hc", "ql"} for c in codes) or not lines:
+            raise ValueError(f"Unrecognized Maryland superscript: {s['text']}")
+        y = min(lines, key=lambda v: abs(v - s["origin"][1]))
+        if abs(y - s["origin"][1]) > 8:
+            raise ValueError("Orphaned Maryland superscript")
+        annotations[y].extend(codes)
+    paragraphs: list[dict[str, Any]] = []
+    for y, line in sorted(lines.items()):
+        line.sort(key=lambda s: s["bbox"][0])
+        text = norm_space(" ".join(s["text"] for s in line))
+        # The fluoxetine paragraph starts 1.5 pt in; true wrapped continuations hang 4.5 pt.
+        if abs(line[0]["bbox"][0] - (left + 2)) < 2:
+            paragraphs.append({"text": text, "codes": annotations[y]})
+        elif paragraphs:
+            paragraphs[-1]["text"] += " " + text
+            paragraphs[-1]["codes"].extend(annotations[y])
+        else:
+            raise ValueError("Orphaned Maryland product continuation")
+    rows: list[dict[str, Any]] = []
+    for paragraph in paragraphs:
+        raw, codes = paragraph["text"], paragraph["codes"]
+        step = re.search(r"\(\s*Step\s+Therapy\s*\)", raw) is not None
+        drug = norm_space(re.sub(r"\(\s*Step\s+Therapy\s*\)", "", raw))
+        if not drug:
+            raise ValueError("Empty Maryland product")
+        flags = ([] if preferred else ["PA"]) + (["ST"] if step else []) + (["QL"] if "ql" in codes else [])
+        notes = ("Preferred" if preferred else "Non-Preferred / Requires Prior Authorization")
+        notes += ("; Step Therapy" if step else "") + ("; " + ",".join(dict.fromkeys(codes)) if codes else "")
+        rows.append({"drug": drug, "tier": None, "status": "Preferred" if preferred else "Non-Preferred",
+                     "notes": notes, "flags": flags, "section": section, "generic": drug[0].islower(),
+                     "requiresPolicyReview": bool({"cc", "hc"}.intersection(codes)), "raw": f"{raw} | {notes}"})
+    return rows
+
+
+def extract_maryland_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "maryland-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "Medicaid Pharmacy Program" not in document[0].get_text():
+            raise ValueError("Unrecognized Maryland PDL cover")
+        for pn, page in enumerate(document):
+            if not pn:
+                continue
+            if "Non-Preferred / Requires Prior Authorization" not in page.get_text():
+                raise ValueError(f"Unrecognized Maryland header on page {pn + 1}")
+            spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]]
+            bands: dict[tuple[float, float], list[float]] = {}
+            for drawing in page.get_drawings():
+                rect = drawing["rect"]
+                if rect.height > 5 and .5 < rect.width < 1.5 and 100 < rect.x0 < 450 and rect.y1 < 677:
+                    bands.setdefault((round(rect.y0, 1), round(rect.y1, 1)), []).append(rect.x0)
+            found: list[dict[str, Any]] = []
+            for (top, bottom), edges in sorted(bands.items()):
+                if len(edges) != 2:
+                    raise ValueError("Unrecognized Maryland product columns")
+                left, middle = sorted(edges)
+                section = norm_space(page.get_text(clip=fitz.Rect(35, top, left, bottom)))
+                found.extend(parse_maryland_cell(spans, left, middle, top, bottom, section, preferred=True))
+                found.extend(parse_maryland_cell(spans, middle, 576.5, top, bottom, section, preferred=False))
+            if not found:
+                raise ValueError(f"Empty Maryland table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+def parse_virginia_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """VA English PDL: full physical rows, with a reference brand that is not a listing."""
+    header = sorted([w for w in words if 30 <= w[1] < 35], key=lambda w: w[0])
+    if " ".join(w[4] for w in header) != "Drug Name Reference Notes":
+        raise ValueError("Unrecognized Virginia English PDL header")
+    edges = sorted(set(round(y, 1) for y in boundaries if y > 48))
+    body = [w for w in words if 48 < w[1] and w[3] < 765 and 32 <= w[0] < 580]
+    if len(edges) < 2 or any(not edges[0] < (w[1] + w[3]) / 2 < edges[-1] for w in body):
+        raise ValueError("Unclosed Virginia English PDL rows")
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in body:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 275 else 1 if w[0] < 419 else 2].append(w)
+        drug, reference, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        if drug.startswith("*"):
+            if reference or notes:
+                raise ValueError("Virginia heading contains product facts")
+            section = drug
+            continue
+        if not drug:
+            if reference or notes:
+                raise ValueError("Orphaned Virginia reference or notes")
+            continue
+        flags = [s.strip() for s in notes.split(";") if s.strip()]
+        if any(f not in {"AL", "DO", "GR", "OTC", "PA", "QL", "SP", "ST"} for f in flags):
+            raise ValueError(f"Unrecognized Virginia notes: {notes}")
+        row = {"drug": drug, "tier": None, "notes": notes, "flags": flags,
+               "section": section, "generic": drug[0].islower(), "raw": f"{drug} | {reference} | {notes}"}
+        if reference:
+            row["genericReference"] = reference
+        rows.append(row)
+    return rows
+
+
+def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "virginia-english-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "VA Cardinal Care Formulary" not in document[0].get_text():
+            raise ValueError("Unrecognized Virginia English PDL cover")
+        for pn in range(1, len(document)):
+            page = document[pn]
+            boundaries = [it[1].y for d in page.get_drawings() for it in d["items"]
+                          if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            found = parse_virginia_words(page.get_text("words"), boundaries)
+            if not found:
+                raise ValueError(f"Empty Virginia table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
+        return extract_molina_illinois_pdf(path)
+    if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+        return extract_illinois_pdf(path)
+    if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
+        return extract_ibx_pdf(path)
+    if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
+        return extract_wellcare_pdf(path)
+    if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
+        return extract_tenncare_pdf(path)
+    if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
+        return extract_maryland_pdf(path)
+    if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
+        return extract_virginia_pdf(path)
+    if source_url in {
+        "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
+        "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
+    }:
+        return extract_countycare_pdf(path)
     if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
         return extract_prime_pdf(path, north_carolina=True)
     if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
@@ -1467,11 +2115,14 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_florida_pdf(path)
     if source_url in {
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
+        "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf",
         "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
     }:
         return extract_prime_pdf(path)
     if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
         return extract_ruled_plan_pdf(path, humana=True)
+    if source_url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
+        return extract_ruled_plan_pdf(path, humana=False, california=True)
     if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
         return extract_ruled_plan_pdf(path, humana=False)
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
@@ -1488,6 +2139,8 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
         return extract_alabama_pdf(path, medicaid=False)
     if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
         return extract_kaiser_pdf(path)
+    if source_url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
+        return extract_kaiser_pdf(path, california=True)
     if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
         return extract_uhc_pdf(path)
     if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
@@ -1739,7 +2392,191 @@ def extract_mhdl_html(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return rows, {"layouts": {"mhdl": 1}, "table": table}
 
 
+class HighmarkParser(HTMLParser):
+    """Only the five physical result cells; legends and mobile class copies are not drugs."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.active = False
+        self.tables = 0
+        self.cells: list[dict[str, Any]] = []
+        self.cell: Optional[dict[str, Any]] = None
+        self.headers: list[str] = []
+        self.rows: list[list[dict[str, Any]]] = []
+        self.page_text: list[str] = []
+        self.skip = 0
+        self.span_depth = 0
+        self.name_depth: Optional[int] = None
+        self.name_buf: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        a = dict(attrs)
+        if tag in ('script', 'style'):
+            self.skip += 1
+        if self.skip:
+            return
+        if tag == 'table':
+            if self.active:
+                raise ValueError('Nested Highmark result table')
+            self.active = a.get('id') == 'tblResults'
+            self.tables += int(self.active)
+        if not self.active:
+            return
+        if tag == 'tr':
+            self.cells = []
+        elif tag in ('th', 'td'):
+            self.cell = {'kind': tag, 'text': [], 'images': [], 'names': []}
+        elif tag == 'span':
+            self.span_depth += 1
+            if self.cell is not None and a.get('class') in ('brandName', 'genericName'):
+                self.name_depth = self.span_depth
+                self.name_buf = []
+        elif tag == 'img' and self.cell is not None:
+            self.cell['images'].append(a)
+        elif tag == 'br' and self.cell is not None:
+            self.cell['text'].append(' ')
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ('script', 'style'):
+            self.skip = max(0, self.skip - 1)
+            return
+        if not self.active or self.skip:
+            return
+        if tag == 'span':
+            if self.name_depth == self.span_depth and self.cell is not None:
+                name = norm_space(''.join(self.name_buf))
+                if name:
+                    self.cell['names'].append(name)
+                self.name_depth = None
+            self.span_depth -= 1
+        elif tag in ('th', 'td') and self.cell is not None:
+            self.cell['text'] = norm_space(' '.join(self.cell['text']))
+            self.cells.append(self.cell)
+            self.cell = None
+        elif tag == 'tr' and self.cells:
+            if all(c['kind'] == 'th' for c in self.cells):
+                self.headers = [c['text'] for c in self.cells]
+            elif all(c['kind'] == 'td' for c in self.cells):
+                self.rows.append(self.cells)
+            else:
+                raise ValueError('Mixed Highmark header/product row')
+        elif tag == 'table':
+            self.active = False
+
+    def handle_data(self, data: str) -> None:
+        if self.skip:
+            return
+        self.page_text.append(data)
+        if self.active and self.cell is not None:
+            self.cell['text'].append(data)
+            if self.name_depth is not None:
+                self.name_buf.append(data)
+
+
+def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    parser = HighmarkParser()
+    parser.feed(text)
+    parser.close()
+    expected = ['Brand Name Generic Name', 'Therapeutic Class Sub-Class', 'Dose/Strength', 'Status', 'Notes & Restrictions']
+    counts = re.findall(r'\b(\d+) drug\(s\) found\b', norm_space(' '.join(parser.page_text)))
+    if parser.tables != 1 or parser.headers != expected or len(counts) != 1:
+        raise ValueError('Unrecognized Highmark result table or count')
+    if not parser.rows or len(parser.rows) != int(counts[0]):
+        raise ValueError('Highmark displayed total differs from extracted product rows')
+    # Literal icon titles from this plan's archived tier/restriction legends.
+    icons = {
+        'icon_set1_T1.gif': ('Tier 1/ Formulary Generic Drug', ''),
+        'icon_set1_T2.gif': ('Tier 2 / Formulary Brand Drug', ''),
+        'icon_set1_T3.gif': ('Tier 3 /Non-Formulary Drug', ''),
+        'icon_set1_PA.gif': ('Prior Authorization', 'PA'),
+        'icon_set1_QL.gif': ('Quantity Limit', 'QL'),
+        'icon_days_supply_limit.gif': ('Day Supply Limit', 'DL'),
+        'icon_set1_SPT.gif': ('Specialty Tier', 'SP'),
+        'icon_set1_SPP.gif': ('Specialty Pharmacy', 'SP'),
+        'icon_restriction_note_1.gif': ('Member Note', ''),
+        'icon_binoculars.gif': ('Market Watch', ''),
+        'icon_Upcoming_Change.gif': ('Upcoming Changes', ''),
+        'icon_Copay_Armor_Icon.gif': ('Copay Armor', ''),
+        'ZZ_HPMP_generic_cost.gif': ('Low-Cost Generic Rx', ''),
+        'icon_asterisk.gif': ('Special Tier', ''),
+    }
+    rows: list[dict[str, Any]] = []
+    for cells in parser.rows:
+        if len(cells) != 5 or not cells[0]['names'] or not cells[0]['text'].startswith(cells[0]['names'][0]):
+            raise ValueError('Unreadable Highmark product cells')
+        if len(cells[3]['images']) != 1 or cells[3]['text']:
+            raise ValueError('Unreadable Highmark status cell')
+        titles: list[str] = []
+        flags: list[str] = []
+        for img in cells[3]['images'] + cells[4]['images']:
+            filename = (img.get('src') or '').rsplit('/', 1)[-1]
+            if filename not in icons:
+                raise ValueError(f'Unknown Highmark status/restriction icon: {filename}')
+            title, flag = icons[filename]
+            if img.get('title') != title and not (filename == 'icon_restriction_note_1.gif' and not img.get('title')):
+                raise ValueError(f'Changed Highmark icon meaning: {filename}')
+            titles.append(title)
+            if flag and flag not in flags:
+                flags.append(flag)
+        status = titles[0]
+        match = re.fullmatch(r'Tier ([123])\s*/\s*(?:Non-)?Formulary (?:Generic |Brand )?Drug', status)
+        tier = match[1] if match else ''
+        review = not tier or bool(cells[4]['text']) or any(t in titles for t in ['Member Note', 'Market Watch', 'Upcoming Changes', 'Special Tier'])
+        drug = cells[0]['names'][0]
+        notes = '; '.join([cells[4]['text'], *titles[1:]]).strip('; ')
+        rows.append({'drug': drug, 'genericReference': '; '.join(cells[0]['names'][1:]),
+                     'tier': tier, 'status': status, 'formularyStatus': 'nonformulary' if tier == '3' else 'formulary' if tier else 'unknown',
+                     'notes': notes, 'flags': flags, 'requiresPolicyReview': review,
+                     'section': cells[1]['text'], 'doseStrength': cells[2]['text'],
+                     'raw': f'{drug} | {cells[2]["text"]} | {status} | {notes}'})
+    return rows, {'layouts': {'highmark-results-html': 1}, 'declared_rows': int(counts[0])}
+
+
 # ---------------------------------------------------------------- driver
+
+def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Group identical NDC products without merging strengths, tiers or utilization gates."""
+    document = json.loads(data)
+    profile = document.get("Profile_Information") if isinstance(document, dict) else None
+    if not isinstance(profile, dict) or profile.get("public_name") != expected_name:
+        raise ValueError("Unexpected Formulary Navigator profile")
+    records = document.get("Drug_Information")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Missing or empty Drug_Information")
+    gates = {"prior_authorization": "PA", "step_therapy": "ST", "quantity_limit": "QL", "otc": "OTC"}
+    groups: dict[tuple, dict[str, Any]] = {}
+    ndc_facts: dict[str, tuple] = {}
+    tiers: dict[str, int] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("Invalid formulary drug record")
+        ndc, label, tier = (record.get(k) for k in ["ndc", "ndc_label_name", "drug_tier"])
+        if not isinstance(ndc, str) or not re.fullmatch(r"[0-9]{11}", ndc):
+            raise ValueError("Expected an eleven-digit NDC string")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f"Missing product name for NDC {ndc}")
+        if tier not in ["Preferred", "Non-Preferred", "State PDL Non-Preferred"]:
+            raise ValueError(f"Unexpected tier for NDC {ndc}: {tier}")
+        if any(type(record.get(k)) is not bool for k in gates):
+            raise ValueError(f"Missing or non-boolean utilization flag for NDC {ndc}")
+        facts = (tier, *(record[k] for k in gates))
+        if ndc in ndc_facts and ndc_facts[ndc] != facts:
+            raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+        ndc_facts[ndc] = facts
+        tiers[tier] = tiers.get(tier, 0) + 1
+        key = (label, *facts)
+        if key not in groups:
+            flags = [flag for k, flag in gates.items() if record[k]]
+            notes = "; ".join([tier, *flags])
+            groups[key] = {"drug": label, "tier": tier, "status": tier, "notes": notes,
+                           "flags": flags, "section": expected_name, "raw": f"{label} | {notes}", "ndcs": set()}
+        groups[key]["ndcs"].add(ndc)
+    rows = list(groups.values())
+    for row in rows:
+        row["ndcs"] = sorted(row["ndcs"])
+    return rows, {"layouts": {"formularynavigator-json": 1}, "profile": profile,
+                  "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+
 
 def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: bool = False) -> None:
     path, sha, fetched_at = fetch(url, out_dir, refresh, index, live)
@@ -1751,10 +2588,17 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
             index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"]}
             return
     data = path.read_bytes()
-    if data[:5] == b"%PDF-":
+    if url in FORMULARYNAV_JSON:
+        rows, stats = extract_formulary_json(data, FORMULARYNAV_JSON[url])
+    elif data[:5] == b"%PDF-":
         rows, stats = extract_pdf(path, source_url=url)
     elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
-        rows, stats = extract_mhdl_html(path)
+        location = urlsplit(url)
+        query = parse_qs(location.query)
+        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
+            rows, stats = extract_highmark_html(data.decode('utf-8'))
+        else:
+            rows, stats = extract_mhdl_html(path)
     else:
         rows, stats = [], {"layouts": {}, "note": "unsupported content type"}
     layout = ",".join(sorted(stats.get("layouts", {}))) or "none"
