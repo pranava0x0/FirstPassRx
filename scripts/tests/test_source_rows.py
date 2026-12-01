@@ -841,6 +841,42 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class MarylandPdl(unittest.TestCase):
+    def span(self, x: float, y: float, text: str, size: float = 11) -> dict:
+        return {'bbox': (x, y, x + len(text) * 4, y + size),
+                'origin': (x, y + size), 'size': size, 'text': text, 'font': 'Calibri'}
+
+    def test_hanging_names_and_superscript_flags_preserve_status(self) -> None:
+        spans = [self.span(154.5, 90, 'example patches (all strengths except'),
+                 self.span(159, 104, '10 mg)'), self.span(210, 103, 'cc,ql', 7),
+                 self.span(156, 120, 'another (Step Therapy)')]
+        rows = P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'example patches (all strengths except 10 mg)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['drug'], 'another')
+        self.assertEqual(rows[1]['flags'], ['ST'])
+        self.assertNotIn('PA', rows[1]['flags'])
+        nonpreferred = P.parse_maryland_cell([self.span(366.1, 90, 'Brand')],
+            364.1, 576, 85, 145, 'Class', preferred=False)
+        self.assertEqual(nonpreferred[0]['flags'], ['PA'])
+        self.assertIsNone(nonpreferred[0]['tier'])
+
+    def test_orphaned_wrap_and_unknown_superscript_fail(self) -> None:
+        for spans in [[self.span(159, 90, 'orphan')],
+                      [self.span(154.5, 90, 'example'), self.span(205, 89, 'xx', 7)]]:
+            with self.assertRaises(ValueError):
+                P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)
+
+    def test_step_annotation_split_across_pdf_spans(self) -> None:
+        spans = [self.span(154.5, 90, 'eszopiclone (Lunesta)('),
+                 self.span(254, 90, 'Step Therapy'), self.span(315, 90, ')')]
+        row = P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)[0]
+        self.assertEqual(row['drug'], 'eszopiclone (Lunesta)')
+        self.assertEqual(row['flags'], ['ST'])
+
+
 class VirginiaEnglishPdl(unittest.TestCase):
     def fixture(self) -> list[tuple]:
         return [word(35, 32, 'Drug'), word(65, 32, 'Name'), word(277, 32, 'Reference'),

@@ -96,3 +96,9 @@ test('CountyCare generic reference brands are not independent brand coverage evi
   assert.ok(!auditRowNames(row).includes('generic of ADDERALL XR'))
   assert.ok(auditRowNames(row).some(n => n.trim() === 'amphetamine cap er'))
 })
+
+test('Maryland parenthetical reference names do not establish separate brand coverage', () => {
+  const names = auditRowNames({ drug: 'morphine sulfate SR (MS Contin)', layout: 'maryland-pdl-mupdf', generic: true })
+  assert.ok(!names.includes('MS Contin'))
+  assert.ok(names.some(n => n.trim() === 'morphine sulfate SR'))
+})

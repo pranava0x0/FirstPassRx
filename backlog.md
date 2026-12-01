@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Maryland Medicaid reader — DONE 2026-12-01.** 1,359 independently counted product
+  paragraphs; floor 1,088. Explicit nonpreferred PA and superscript QL/ST preserved; 240
+  clinical-criteria markers remain policy-review findings. No clinical edits or acceptances.
+
 - **Virginia English PDL reader — DONE 2026-12-01.** 4,279 rows across 174 table pages,
   independently matching physical counts and all restriction flags; reviewed floor 3,424.
   Medicaid MD / TennCare readers remain next. No clinical edits or audit acceptances.

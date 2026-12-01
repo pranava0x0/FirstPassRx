@@ -1532,6 +1532,91 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_maryland_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
+                        bottom: float, section: str, preferred: bool) -> list[dict[str, Any]]:
+    """MD hanging-indent product paragraphs; superscripts are policy markers, not names."""
+    inside = [s for s in spans if left < s["bbox"][0] < right and top < s["bbox"][1] < bottom
+              and s["text"].strip() and s["font"] != "GlyphLessFont"]
+    lines: dict[float, list[dict[str, Any]]] = {}
+    for s in inside:
+        if s["size"] >= 9:
+            lines.setdefault(round(s["origin"][1], 1), []).append(s)
+    annotations: dict[float, list[str]] = {y: [] for y in lines}
+    for s in inside:
+        if s["size"] >= 9:
+            continue
+        codes = [v.strip() for v in s["text"].split(",") if v.strip()]
+        if any(c not in {"cc", "hc", "ql"} for c in codes) or not lines:
+            raise ValueError(f"Unrecognized Maryland superscript: {s['text']}")
+        y = min(lines, key=lambda v: abs(v - s["origin"][1]))
+        if abs(y - s["origin"][1]) > 8:
+            raise ValueError("Orphaned Maryland superscript")
+        annotations[y].extend(codes)
+    paragraphs: list[dict[str, Any]] = []
+    for y, line in sorted(lines.items()):
+        line.sort(key=lambda s: s["bbox"][0])
+        text = norm_space(" ".join(s["text"] for s in line))
+        # The fluoxetine paragraph starts 1.5 pt in; true wrapped continuations hang 4.5 pt.
+        if abs(line[0]["bbox"][0] - (left + 2)) < 2:
+            paragraphs.append({"text": text, "codes": annotations[y]})
+        elif paragraphs:
+            paragraphs[-1]["text"] += " " + text
+            paragraphs[-1]["codes"].extend(annotations[y])
+        else:
+            raise ValueError("Orphaned Maryland product continuation")
+    rows: list[dict[str, Any]] = []
+    for paragraph in paragraphs:
+        raw, codes = paragraph["text"], paragraph["codes"]
+        step = re.search(r"\(\s*Step\s+Therapy\s*\)", raw) is not None
+        drug = norm_space(re.sub(r"\(\s*Step\s+Therapy\s*\)", "", raw))
+        if not drug:
+            raise ValueError("Empty Maryland product")
+        flags = ([] if preferred else ["PA"]) + (["ST"] if step else []) + (["QL"] if "ql" in codes else [])
+        notes = ("Preferred" if preferred else "Non-Preferred / Requires Prior Authorization")
+        notes += ("; Step Therapy" if step else "") + ("; " + ",".join(dict.fromkeys(codes)) if codes else "")
+        rows.append({"drug": drug, "tier": None, "status": "Preferred" if preferred else "Non-Preferred",
+                     "notes": notes, "flags": flags, "section": section, "generic": drug[0].islower(),
+                     "requiresPolicyReview": bool({"cc", "hc"}.intersection(codes)), "raw": f"{raw} | {notes}"})
+    return rows
+
+
+def extract_maryland_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "maryland-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "Medicaid Pharmacy Program" not in document[0].get_text():
+            raise ValueError("Unrecognized Maryland PDL cover")
+        for pn, page in enumerate(document):
+            if not pn:
+                continue
+            if "Non-Preferred / Requires Prior Authorization" not in page.get_text():
+                raise ValueError(f"Unrecognized Maryland header on page {pn + 1}")
+            spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]]
+            bands: dict[tuple[float, float], list[float]] = {}
+            for drawing in page.get_drawings():
+                rect = drawing["rect"]
+                if rect.height > 5 and .5 < rect.width < 1.5 and 100 < rect.x0 < 450 and rect.y1 < 677:
+                    bands.setdefault((round(rect.y0, 1), round(rect.y1, 1)), []).append(rect.x0)
+            found: list[dict[str, Any]] = []
+            for (top, bottom), edges in sorted(bands.items()):
+                if len(edges) != 2:
+                    raise ValueError("Unrecognized Maryland product columns")
+                left, middle = sorted(edges)
+                section = norm_space(page.get_text(clip=fitz.Rect(35, top, left, bottom)))
+                found.extend(parse_maryland_cell(spans, left, middle, top, bottom, section, preferred=True))
+                found.extend(parse_maryland_cell(spans, middle, 576.5, top, bottom, section, preferred=False))
+            if not found:
+                raise ValueError(f"Empty Maryland table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_virginia_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
     """VA English PDL: full physical rows, with a reference brand that is not a listing."""
     header = sorted([w for w in words if 30 <= w[1] < 35], key=lambda w: w[0])
@@ -1593,6 +1678,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
+        return extract_maryland_pdf(path)
     if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
         return extract_virginia_pdf(path)
     if source_url in {
