@@ -841,6 +841,42 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class WellcarePdp(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(34, 29, 'Drug'), word(74, 29, 'Name'), word(338, 29, 'Drug'),
+                word(342, 51, 'Tier'), word(386, 29, 'Requirements'), word(495, 29, '/'),
+                word(507, 29, 'Limits'), word(34, 80, 'ANTIFUNGALS'),
+                word(34, 110, 'example extended'), word(34, 125, 'release 10 mg'),
+                word(350, 117, '5^'), word(386, 117, 'PA-NS; QL'),
+                word(34, 150, 'another injection'), word(350, 150, '4'), word(386, 150, 'B/D')]
+
+    def test_physical_bands_preserve_tiers_supply_and_conditional_flags(self) -> None:
+        rows = P.parse_wellcare_words(self.fixture(), [76, 106, 145, 180])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'example extended release 10 mg')
+        self.assertEqual(rows[0]['tier'], '5')
+        self.assertIn('30-day', rows[0]['notes'])
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+
+    def test_missing_name_unknown_tier_and_header_fail(self) -> None:
+        for words in [[w for w in self.fixture() if w[0] != 34],
+                      [(*w[:4], '9', *w[5:]) if w[4] == '5^' else w for w in self.fixture()],
+                      [w for w in self.fixture() if w[4] != 'Limits']]:
+            with self.assertRaises(ValueError):
+                P.parse_wellcare_words(words, [76, 106, 145, 180])
+
+    def test_numeric_tier_mail_limit_and_prose_policy_notes(self) -> None:
+        for notes, flags, review in [('NM', ['NM'], False),
+                ('A third dose requires PA', ['PA'], True), ('Only NDC 00000000001 covered', [], True)]:
+            words = [(*w[:4], notes, *w[5:]) if w[4] == 'B/D' else w for w in self.fixture()]
+            row = P.parse_wellcare_words(words, [76, 106, 145, 180])[1]
+            self.assertEqual(row['flags'], flags)
+            self.assertEqual(row['requiresPolicyReview'], review)
+
+
 class TennCarePdl(unittest.TestCase):
     def fixture(self, annotation: str = 'PA < 18 years, QL') -> list[dict]:
         return [{'bbox': (42, 90, 130, 99), 'origin': (42, 97), 'size': 9,

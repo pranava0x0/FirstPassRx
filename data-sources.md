@@ -537,3 +537,15 @@ entry remain policy-review findings. The publisher's literal `PAW` and two trunc
 annotations are preserved and unresolved. Flagyl/Creon's small-font dosage forms stay in names;
 reference brands do not establish separate coverage. Two extractions agree. No source reissue,
 capture-date change, clinical edit or audit acceptance.
+
+### Wellcare Value Script PDP reader — 2026-12-01
+
+Pinned 26195 November 1 edition, `sources/wellcare-value-script-next11-2026-10.pdf`: 2,009
+rows on pp.17–202; floor 1,608. Independent physical tier anchors match every page and all
+tiers (1:125, 2:320, 3:257, 4:797, 5:507, 6:3). All 507 carets retain the legend's possible
+30-day supply limit. Independent notes counts: 483 PA, 80 B/D, 811 QL, 151 limited access,
+12 ST, 58 mail-service restrictions. B/D adds PA under the explicit Part-D determination
+legend, not a claim of unconditional Part-D coverage. PA-new-start, B/D and prose/NDC-specific
+notes require policy review. Numeric tier alone never implies PA; reference names stay in
+notes. Header changes, missing tiers and orphaned product facts fail. Repeat extractions
+agree; no archive reissue, capture-date change, clinical edit or acceptance.
