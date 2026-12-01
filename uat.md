@@ -299,3 +299,7 @@ Kentucky Medicaid estradiol 1 mg → Illinois Meridian now shows the literal 0.5
 ## 2026-12-01 Ventolin dose equivalence
 
 MassHealth Ventolin 90 mcg → Illinois Molina (375×812) and BCBS Illinois (1280×800) retain the 108 mcg/act source labels and PA/step findings. DOM counts are two findings, with no horizontal overflow; screenshots inspected. Six new pure/component regressions cover both plans, reverse direction, disjoint doses and excluded products.
+
+## 2026-12-01 grouped numeric strengths
+
+NY UHC methocarbamol 1000 mg → MassHealth now retains the literal 1,000 mg PA finding. Live Chrome at 375×812 and 1280×800: two findings, PA visible, no horizontal overflow; screenshots inspected. Concentration numerators and ordinary decimal lists have independent regression controls.

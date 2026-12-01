@@ -49,6 +49,8 @@ type Strength = { amount: number; unit: string; upper?: number }
 // Preserve dimensions while normalizing mass to mg. Concentrations are one strength,
 // so sharing a denominator (e.g. 5 mL) never makes different concentrations equivalent.
 function strengths(label: string): Strength[] {
+  // US numeric grouping is part of one number, before commas can denote dose lists.
+  label = label.replace(/(?<![\d.])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)/g, n => n.replaceAll(',', ''))
   const out: Strength[] = []
   const normalized = (amount: number, unit: string): Strength => {
     // Semisolid labels express percent by mass: 0.01% = 0.1 mg/g = 0.0001 mg/mg.
