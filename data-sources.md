@@ -549,3 +549,14 @@ legend, not a claim of unconditional Part-D coverage. PA-new-start, B/D and pros
 notes require policy review. Numeric tier alone never implies PA; reference names stay in
 notes. Header changes, missing tiers and orphaned product facts fail. Repeat extractions
 agree; no archive reissue, capture-date change, clinical edit or acceptance.
+
+### IBX Select reader — 2026-12-01
+
+Pinned October 1 Select Drug Program, `sources/ibx-select-2026-10.pdf`: 3,209 physical tier
+cells on pp.20–76; floor 2,568. Counts agree on every page. Letter tiers remain literal,
+including combined specialty/preventive designations; NPD is a cost tier, not inferred PA.
+Independent restriction counts agree: PA 1,553, QL 616, SP 522, Q/T 26, LDD 23, AL 50,
+MME 109, 5DS 73, rider 25. Rider/opaque notes remain policy-review findings (33 rows total).
+Overprinted complete headers do not duplicate rows; the final empty half-page stays empty.
+Wrapped names survive whole physical cells. Unknown tiers, missing names/headers or vanished
+cells fail closed. Repeat rows/stats agree; source pins, dates and clinical records unchanged.

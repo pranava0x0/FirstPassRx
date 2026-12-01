@@ -841,6 +841,41 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class IbxSelect(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        words = []
+        for offset in [0, 275]:
+            words.extend([word(40+offset, 40, 'DRUG'), word(78+offset, 40, 'NAME'), word(118+offset, 40, '+'),
+                word(145+offset, 34, 'DRUG'), word(148+offset, 46, 'TIER'),
+                word(200+offset, 34, 'REQUIREMENTS/'), word(200+offset, 46, 'LIMITS')])
+        return words + [word(40, 70, 'example extended'), word(45, 82, 'release'),
+            word(150, 76, 'NPD, SP'), word(210, 76, 'PA, QL'),
+            word(315, 70, 'another cream'), word(425, 70, 'G'), word(485, 70, 'R')]
+
+    def test_tier_cells_keep_wrapping_letter_tiers_and_independent_flags(self) -> None:
+        rows = P.parse_ibx_words(self.fixture(), [(130, 65, 198, 100), (405, 65, 473, 100)])
+        self.assertEqual(rows[0]['drug'], 'example extended release')
+        self.assertEqual(rows[0]['tier'], 'NPD, SP')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL', 'SP'])
+        self.assertEqual(rows[1]['flags'], ['R'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+
+    def test_nonpreferred_alone_is_not_pa_and_unknown_cells_fail(self) -> None:
+        plain = [w for w in self.fixture() if w[4] != 'PA, QL']
+        row = P.parse_ibx_words(plain, [(130, 65, 198, 100)])[0]
+        self.assertNotIn('PA', row['flags'])
+        for words in [[(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'NPD, SP' else w for w in plain],
+                      [w for w in plain if w[4] not in ['example extended', 'release']],
+                      [w for w in plain if w[4] != 'LIMITS']]:
+            with self.assertRaises(ValueError):
+                P.parse_ibx_words(words, [(130, 65, 198, 100)])
+
+    def test_overprinted_complete_header_and_empty_last_half(self) -> None:
+        words = [w for w in self.fixture() if w[0] < 307]
+        duplicate = words + [w for w in words if w[1] < 60]
+        self.assertEqual(len(P.parse_ibx_words(duplicate, [(130, 65, 198, 100)])), 1)
+
+
 class WellcarePdp(unittest.TestCase):
     def fixture(self) -> list[tuple]:
         return [word(34, 29, 'Drug'), word(74, 29, 'Name'), word(338, 29, 'Drug'),

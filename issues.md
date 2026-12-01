@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · IBX Select zero-row BCBS fallback · Fixed.** Two physical grids use
+  letter tiers and specialty/preventive combinations. Scoped cells recover 3,209 rows with
+  independently matching per-page/tier/flag counts; rider and opaque notes remain review
+  findings. No PA inferred from NPD and no clinical edits.
+
 - **2026-12-01 · Wellcare Value Script legacy reader · Fixed.** Physical bands recover
   2,009 independently counted rows, retaining tier carets, PA-new-start, B/D and mail limits.
   Prose/NDC-specific notes remain policy-review findings. No blanket PA from numeric tiers

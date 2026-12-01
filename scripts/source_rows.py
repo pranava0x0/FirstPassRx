@@ -1532,6 +1532,77 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_ibx_words(words: list[tuple], tier_cells: list[tuple]) -> list[dict[str, Any]]:
+    """IBX Select's two half-page grids; physical tier rectangles close product cells."""
+    expected = sorted(["DRUG", "NAME", "+", "DRUG", "TIER", "REQUIREMENTS/", "LIMITS"])
+    for left, right in [(30, 307), (308, 580)]:
+        if not any(left < c[0] < right for c in tier_cells):
+            continue
+        header = sorted(w[4] for w in words if left < w[0] < right and 30 < w[1] < 60)
+        copies = header.count("NAME")
+        # Some pages overprint the same complete left header twice; body cells occur once.
+        if copies not in {1, 2} or any(header.count(w) != expected.count(w) * copies for w in set(expected)) or set(header) != set(expected):
+            raise ValueError("Unrecognized IBX Select headers")
+    rows: list[dict[str, Any]] = []
+    for x0, top, x1, bottom in sorted(tier_cells, key=lambda c: (c[0] > 300, c[1])):
+        left, right = (30, 307) if x0 < 300 else (308, 580)
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if left < w[0] < right and top < (w[1] + w[3]) / 2 < bottom:
+                cells[0 if w[0] < x0 else 1 if w[0] < x1 else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        tiers = [t.strip() for t in tier.split(",")]
+        if not drug or any(t not in {"G", "NPD", "SP", "LCG", "PB", "ACA"} for t in tiers):
+            raise ValueError(f"Unrecognized IBX tier/product: {tier}")
+        flags = extract_flags(notes)
+        for code in ["LDD", "5DS", "R", "Q/T", "MME"]:
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(code)}(?![A-Za-z0-9])", notes):
+                flags.append(code)
+        if "SP" in tiers and "SP" not in flags:
+            flags.append("SP")
+        known_notes = all(t.strip() in {"PA", "QL", "AL", "LDD", "5DS", "R", "Q/T", "MME"}
+                          for t in notes.split(",") if t.strip())
+        rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": "",
+                     "generic": drug[0].islower(), "formularyStatus": "formulary",
+                     "requiresPolicyReview": not known_notes or "R" in flags or "+" in drug,
+                     "raw": f"{drug} | {tier} | {notes}"})
+    return rows
+
+
+def extract_ibx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "ibx-select-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        if "Select Drug Program" not in document[0].get_text():
+            raise ValueError("Unrecognized IBX Select cover")
+        for pn, page in enumerate(document, 1):
+            tier_cells = set()
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] != "re":
+                        continue
+                    rect = item[1]
+                    if 60 < rect.width < 75 and (125 < rect.x0 < 140 or 400 < rect.x0 < 415) and rect.y0 > 63 and rect.y1 < 690:
+                        tier_cells.add(tuple(rect))
+            if not tier_cells:
+                if "DRUG NAME +" in norm_space(page.get_text()):
+                    raise ValueError(f"Missing IBX tier cells on page {pn}")
+                stats["skipped_pages"].append(pn)
+                continue
+            try:
+                found = parse_ibx_words(page.get_text("words"), list(tier_cells))
+            except ValueError as exc:
+                raise ValueError(f"IBX page {pn}: {exc}") from exc
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_wellcare_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
     """Wellcare PDP's numeric tiers and caret supply limits, closed by physical row rules."""
     header = sorted([w for w in words if w[1] < 60], key=lambda w: (w[0] >= 330, w[0] >= 382, w[1], w[0]))
@@ -1851,6 +1922,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
+        return extract_ibx_pdf(path)
     if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
         return extract_wellcare_pdf(path)
     if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":

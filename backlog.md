@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **IBX Select reader — DONE 2026-12-01.** 3,209 rows, reviewed floor 2,568, independent
+  counts for all tiers and restrictions. Rider/opaque conditions remain policy review;
+  no clinical edits or acceptances. Illinois HFS is next in the source queue.
+
 - **Wellcare Value Script reader — DONE 2026-12-01.** 2,009 rows, reviewed floor 1,608;
   all physical tier/flag counts checked. New-start PA, B/D and prose policies remain review
   inputs. Next source readers: IBX Select and Illinois HFS.
