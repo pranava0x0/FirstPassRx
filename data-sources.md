@@ -497,6 +497,17 @@ more than one URL. Reuse the pinned archives and inspect each format before chan
 | IBX Select / `ibx-commercial-ace-source-2026-07` | 810 |
 | Illinois HFS / `il-hfs-pdl-2026-07` | 805 |
 
-This ranks existing backlog work; none of these seams was repaired or re-gathered in this pass.
+This ranks existing backlog work; subsequent reader reviews are recorded below.
 The separate VA Aetna JSON contradiction and Washington workbook benefit semantics retain
 their documented stop rules. No new source fetch, clinical edit or acceptance from this ranking.
+
+### Virginia English PDL reader — 2026-12-01
+
+Pinned November 1 Cardinal Care English PDL, `sources/va-medicaid-ffs-common6-2026-11.pdf`:
+4,279 physical product rows across pp.2–175; floor 3,424. Independent full-width ruled-cell
+counts, excluding shaded headings, agree on every page. Independent notes-column counts match
+all flags: PA 399, AL 624, QL 919, OTC 2,616, SP 223. Wrapped names and blank-note rows survive;
+reference brands stay separate from product names. No numeric tier or PA is inferred from the
+document title. Unknown note codes, orphaned facts, missing row closure and changed headers fail.
+Two isolated extractions produced identical rows/stats. Archive/capture date and clinical data
+unchanged; this is reader validation, not clinical acceptance of all citing claims.

@@ -841,5 +841,30 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class VirginiaEnglishPdl(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(35, 32, 'Drug'), word(65, 32, 'Name'), word(277, 32, 'Reference'),
+                word(421, 32, 'Notes'), word(35, 55, '*CLASS***'),
+                word(35, 82, 'example tablet extended'), word(35, 96, 'release 10 mg'),
+                word(277, 89, 'Reference Brand'), word(421, 89, 'PA; QL'),
+                word(35, 125, 'another tablet')]
+
+    def test_physical_rows_preserve_wrapping_blank_notes_and_reference(self) -> None:
+        rows = P.parse_virginia_words(self.fixture(), [52, 78, 120, 145])
+        self.assertEqual([r['drug'] for r in rows], ['example tablet extended release 10 mg', 'another tablet'])
+        self.assertEqual(rows[0]['genericReference'], 'Reference Brand')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertIsNone(rows[0]['tier'])
+        self.assertEqual(rows[0]['section'], '*CLASS***')
+
+    def test_unknown_notes_missing_rules_and_orphaned_cells_fail(self) -> None:
+        for words, rules in [(self.fixture() + [word(421, 125, 'UNKNOWN')], [52, 78, 120, 145]),
+                             (self.fixture(), [52, 78, 120]),
+                             ([w for w in self.fixture() if w[1] not in [82, 96]], [52, 78, 120, 145])]:
+            with self.subTest(rules=rules), self.assertRaises(ValueError):
+                P.parse_virginia_words(words, rules)
+
+
 if __name__ == '__main__':
     unittest.main()

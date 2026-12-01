@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Virginia English PDL reader · Fixed.** Generic fallback missed the ruled
+  Drug Name / Reference / Notes table. Source-scoped physical bands recover 4,279 rows with
+  independently matching page/flag counts; reference brands remain separate. Malformed table
+  fixtures fail closed. Clinical claims and capture dates unchanged.
+
 Living audit trail. Each bug: date, area, description, root cause (code bug vs. test bug), status.
 
 - **2026-11-30 · Hyphenated no-PA regression · Fixed (late PR #43 review).** Narrower

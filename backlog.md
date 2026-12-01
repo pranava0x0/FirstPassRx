@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Virginia English PDL reader — DONE 2026-12-01.** 4,279 rows across 174 table pages,
+  independently matching physical counts and all restriction flags; reviewed floor 3,424.
+  Medicaid MD / TennCare readers remain next. No clinical edits or audit acceptances.
+
 - **Missing MassHealth Table 3 archive — DONE 2026-11-30.** Targeted secret-scanning archiver
   recovered the actual gastrointestinal table (HTTP 200); all 35 parsed rows match the older
   cache exactly. Physical headers independently count 35 rows, with 28 PA indicators. Floor
