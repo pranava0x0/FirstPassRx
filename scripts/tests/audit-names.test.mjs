@@ -102,3 +102,9 @@ test('Maryland parenthetical reference names do not establish separate brand cov
   assert.ok(!names.includes('MS Contin'))
   assert.ok(names.some(n => n.trim() === 'morphine sulfate SR'))
 })
+
+test('TennCare reference brands stay separate from the named generic product', () => {
+  const names = auditRowNames({ drug: 'bimatoprost 0.03% soln (generic for Lumigan®)', layout: 'tenncare-pdl-mupdf' })
+  assert.ok(!names.includes('generic for Lumigan®'))
+  assert.ok(names.some(n => n.trim() === 'bimatoprost 0.03% soln'))
+})

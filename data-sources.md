@@ -523,3 +523,17 @@ rows require PA under the explicit column header. Preferred clinical-criteria ma
 policy-review ambiguities; no blanket PA inference. Parenthetical brands are references, not
 independent coverage evidence. Two extractions agree; archive pins, dates and clinical claims
 unchanged. Unlisted therapeutic classes remain outside this PDL's scope, as its cover states.
+
+### TennCare PDL reader — 2026-12-01
+
+Pinned November 2 document, `sources/tn-medicaid-next11-2026-10.pdf`: 3,160 product rows on
+pp.2–79 (1,380 preferred, 1,780 nonpreferred), floor 2,528. Independent physical-cell counts
+match every page after one covered-strip continuation on p.39 joins its p.38 supplies parent.
+Repeated headers and genuinely empty/N/A cells stay out. All restrictions retain source wording:
+2,056 PA flags (including the explicit nonpreferred-PA legend) and 1,981 QL flags. Three PDF text
+runs glue the superscript to the product; independent glyph inspection confirms their extra
+PA/QL markers. Class ID, gender-dysphoria, provider-network conditions and the grouped supplies
+entry remain policy-review findings. The publisher's literal `PAW` and two truncated `PA, Q`
+annotations are preserved and unresolved. Flagyl/Creon's small-font dosage forms stay in names;
+reference brands do not establish separate coverage. Two extractions agree. No source reissue,
+capture-date change, clinical edit or audit acceptance.

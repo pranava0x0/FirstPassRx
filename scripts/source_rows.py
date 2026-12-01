@@ -1532,6 +1532,113 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_tenncare_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
+                        bottom: float, preferred: bool, section: str,
+                        header_notes: str = "") -> list[dict[str, Any]]:
+    """TennCare ruled product cell: small PA/QL annotations retain their full conditions."""
+    inside = [s for s in spans if left < s["bbox"][0] < right and top < (s["bbox"][1] + s["bbox"][3]) / 2 < bottom
+              and s["text"].strip()]
+    # The publisher sets Flagyl/Creon dosage-form words in superscript size (pp.9/63).
+    names = [s for s in inside if s["size"] >= 8.5 or s["text"].strip().lower() == "caps"]
+    annotations = [s for s in inside if s not in names]
+    name_lines: dict[float, list[dict[str, Any]]] = {}
+    for s in names:
+        name_lines.setdefault(round(s["bbox"][1] / 2) * 2, []).append(s)
+    name_text: list[str] = []
+    for _, line in sorted(name_lines.items()):
+        line.sort(key=lambda s: s["bbox"][0])
+        text = ""
+        previous_right = left
+        for s in line:
+            text += (" " if text and s["bbox"][0] - previous_right > 1 else "") + s["text"]
+            previous_right = s["bbox"][2]
+        name_text.append(text)
+    drug = norm_space(" ".join(name_text))
+    notes = norm_space(" ".join(s["text"] for s in sorted(annotations, key=lambda s: (round(s["origin"][1] / 2) * 2, s["bbox"][0]))))
+    notes = re.sub(r"\bQ\s+L\b", "QL", notes)
+    notes = notes.lstrip(", ")
+    if not drug:
+        if notes:
+            raise ValueError("Orphaned TennCare annotation")
+        return []
+    if drug == "N/A":
+        if notes:
+            raise ValueError("TennCare N/A cell contains policy facts")
+        return []
+    # Jadenu Sprinkle's publisher annotation is literally PAW; do not decode an unknown suffix.
+    opaque = notes == "PAW" or re.search(r"\bQ\b", notes) is not None
+    if notes and not opaque and not re.match(r"^(?:PA\b|QL\b|ID\b|B\b|\(Gender Dysphoria)", notes):
+        raise ValueError(f"Unrecognized TennCare annotation: {notes}")
+    flags = extract_flags(notes)
+    if not preferred and "PA" not in flags:
+        flags.append("PA")
+    special = bool(opaque or header_notes or re.search(r"\b(?:ID|B|Providers?)\b|Gender Dysphoria|BESMART", section + " " + notes, re.I))
+    status = "Preferred" if preferred else "Non-Preferred"
+    context = status if preferred else "Non-Preferred; PA required under PDL legend"
+    return [{"drug": drug, "tier": None, "status": status, "notes": "; ".join(v for v in [notes, context, header_notes] if v),
+             "flags": flags, "section": section, "generic": drug[0].islower(), "requiresPolicyReview": special,
+             "raw": " | ".join([drug, notes, context, header_notes, section])}]
+
+
+def extract_tenncare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "tenncare-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "TennCare" not in document[0].get_text() or "Preferred Drug List" not in document[0].get_text():
+            raise ValueError("Unrecognized TennCare PDL cover")
+        section, header_notes = "", ["", ""]
+        previous_products: dict[int, dict[str, Any]] = {}
+        for pn, page in enumerate(document):
+            if not pn:
+                continue
+            spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]]
+            bands: dict[tuple[float, float], list[float]] = {}
+            for drawing in page.get_drawings():
+                rect = drawing["rect"]
+                if rect.height > 5 and .3 < rect.width < .7 and 35 < rect.x0 < 577 and rect.y1 < 740:
+                    bands.setdefault((round(rect.y0, 1), round(rect.y1, 1)), []).append(rect.x0)
+            found: list[dict[str, Any]] = []
+            previous_bottom = 0.0
+            for (top, bottom), edges in sorted(bands.items()):
+                if len(edges) != 3 or any(abs(a - b) > .5 for a, b in zip(sorted(edges), [36, 305.8, 575.5])):
+                    raise ValueError("Unrecognized TennCare table columns")
+                cells = [[s for s in spans if left < s["bbox"][0] < right and top < (s["bbox"][1] + s["bbox"][3]) / 2 < bottom
+                          and s["text"].strip()] for left, right in [(36, 306), (306, 576)]]
+                labels = [norm_space(" ".join(s["text"] for s in c if s["size"] >= 8.5)) for c in cells]
+                if labels == ["Preferred Drugs", "Non-Preferred Drugs"]:
+                    section = norm_space(page.get_text(clip=fitz.Rect(35, previous_bottom, 577, top))) or section
+                    header_notes = [norm_space(" ".join(s["text"] for s in c if s["size"] < 8.5)) for c in cells]
+                elif not section:
+                    raise ValueError(f"TennCare page {pn + 1} cells precede recognized headers: {labels}")
+                else:
+                    for col, (left, right) in enumerate([(36, 306), (306, 576)]):
+                        products = parse_tenncare_cell(spans, left, right, top, bottom, col == 0, section, header_notes[col])
+                        for row in products:
+                            if row["drug"].startswith("(Covered Strips Include:"):
+                                parent = previous_products.get(col)
+                                if not parent or parent.get("page") != pn or parent["section"] != section or row["flags"]:
+                                    raise ValueError("Orphaned TennCare supplies continuation")
+                                parent["drug"] += " " + row["drug"]
+                                parent["raw"] += " | continuation: " + row["raw"]
+                                parent["continuationPages"] = [pn + 1]
+                                parent["requiresPolicyReview"] = True
+                            else:
+                                row["page"] = pn + 1
+                                found.append(row)
+                                previous_products[col] = row
+                previous_bottom = bottom
+            if not found:
+                raise ValueError(f"Empty TennCare table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_maryland_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
                         bottom: float, section: str, preferred: bool) -> list[dict[str, Any]]:
     """MD hanging-indent product paragraphs; superscripts are policy markers, not names."""
@@ -1678,6 +1785,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
+        return extract_tenncare_pdf(path)
     if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
         return extract_maryland_pdf(path)
     if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
