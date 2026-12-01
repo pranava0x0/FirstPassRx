@@ -307,3 +307,14 @@ NY UHC methocarbamol 1000 mg → MassHealth now retains the literal 1,000 mg PA 
 ## 2026-12-01 shared concentration numerators
 
 Virginia Medicaid Trulicity 0.75 mg/0.5 mL → Illinois BCBS now retains the literal multi-strength listing. Chrome at 375×812 and 1280×800: two findings, source restriction retained, no horizontal overflow; screenshots inspected. All four listed doses pass, while unlisted doses and different concentrations remain excluded.
+
+## 2026-12-01 additional worksheet branches
+
+Live Chrome: MGB fluticasone ANY (desktop) stays 0/5 after Met without evidence, becomes
+1/5 after one evidenced path, and resets to 0/5. MassHealth albuterol ALL (375×812) stays
+0/5 after one evidenced criterion, becomes 1/5 after both, and resets to 0/5. IBX Ambien
+(desktop) shows five initial criteria and a separate renewal reference; reauthorization is
+absent from initial scoring. CareFirst age-qualified estradiol (desktop) exposes no transcribed
+criteria and explicitly unverified intake/form; the draft remains incomplete. All synthetic
+answers were cleared. These checks supplement the passing 18-case budget matrix; exhaustive
+clinical branches, exports at every size and moderated staff acceptance remain open.
