@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Unconfirmed parenthetical PA mentions — DONE 2026-12-01 (PR #43 review).** IL Aetna
+  Belsomra/testosterone no longer acquire unsupported preferred PA actions. A confirmed PA
+  inside a parenthesis with unconfirmed criteria remains actionable; two-record impact checked.
+
 - **Baseline UAT budgets — rechecked 2026-12-01.** All 18 cases pass unchanged budgets;
   mobile navigation spacing corrected for the zero-swipe preferred heading. Results in
   `uat/interaction_costs.json`, section `after_2026-12-01`. Functional review cases remain
