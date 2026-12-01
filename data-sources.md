@@ -511,3 +511,15 @@ reference brands stay separate from product names. No numeric tier or PA is infe
 document title. Unknown note codes, orphaned facts, missing row closure and changed headers fail.
 Two isolated extractions produced identical rows/stats. Archive/capture date and clinical data
 unchanged; this is reader validation, not clinical acceptance of all citing claims.
+
+### Maryland Medicaid PDL reader — 2026-12-01
+
+Pinned August 6 PDL, `sources/mdmedicaid-next11-2026-10.pdf`: 1,359 product paragraphs on
+pp.2–33 (514 preferred, 845 nonpreferred); floor 1,088. Independent physical paragraph starts
+match every page. True continuations hang 4.5 pt; one fluoxetine start is inset 1.5 pt and
+remains separate from escitalopram. Independent superscripts match 240 clinical-criteria and
+289 quantity-limit markers; all 17 Step Therapy annotations match, including split spans. All 845 nonpreferred
+rows require PA under the explicit column header. Preferred clinical-criteria markers remain
+policy-review ambiguities; no blanket PA inference. Parenthetical brands are references, not
+independent coverage evidence. Two extractions agree; archive pins, dates and clinical claims
+unchanged. Unlisted therapeutic classes remain outside this PDL's scope, as its cover states.

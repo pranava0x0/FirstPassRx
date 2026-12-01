@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Maryland Medicaid zero-row reader · Fixed.** Physical class cells and
+  hanging paragraphs recover 1,359 products, with independently matching status/marker counts.
+  Superscripts stay outside names; clinical criteria require policy review. Reference brands
+  cannot independently validate brand claims. The inset fluoxetine paragraph stays separate.
+
 - **2026-12-01 · Virginia English PDL reader · Fixed.** Generic fallback missed the ruled
   Drug Name / Reference / Notes table. Source-scoped physical bands recover 4,279 rows with
   independently matching page/flag counts; reference brands remain separate. Malformed table

@@ -18,7 +18,8 @@ export function auditRowNames(row) {
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
   const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'countycare-mupdf' && row.generic === true) ||
-    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) || row.layout === 'texas-pdl-mupdf'
+    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
+    ['texas-pdl-mupdf', 'maryland-pdl-mupdf'].includes(row.layout)
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
     if (!name) continue
