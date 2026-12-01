@@ -112,3 +112,15 @@ it('compares Kentucky 1 mg estradiol with Meridian’s discrete strength list', 
   expect(within(region).getByText(/Listed as:.*0.5, 1, 2 mg/)).toBeVisible()
   expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
 })
+
+
+it.each(['molina-il', 'bcbs-illinois-commercial'])('compares MassHealth Ventolin base dose to %s sulfate dose', async payer => {
+  const user = userEvent.setup()
+  render(<PlanComparison start={{ drug: 'Ventolin HFA (Albuterol sulfate HFA) · 90 mcg',
+    guideId: 'ma-inhalers', classId: 'saba', payerId: 'masshealth' }} back={() => {}} />)
+  await user.selectOptions(await screen.findByLabelText('Second state'), 'il-inhalers')
+  await user.selectOptions(await screen.findByLabelText('Second plan'), payer)
+  const region = screen.getByLabelText('Second plan').closest('section')!
+  expect(within(region).getByText(/Listed as:.*Ventolin.*108 mcg/i)).toBeVisible()
+  expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
+})

@@ -217,3 +217,22 @@ describe('discrete strengths with a shared unit', () => {
     expect(productFindings(mixed, 'estradiol oral tablet · 500 mg')).toEqual([])
   })
 })
+
+
+describe('albuterol HFA sulfate/base strength equivalence', () => {
+  const il = (rawData as Formulary).guides.find(g => g.id === 'il-inhalers')!
+  it.each(['molina-il', 'bcbs-illinois-commercial'])('retains %s Ventolin at 108 mcg sulfate for 90 mcg base', payer => {
+    const target = il.records.find(r => r.classId === 'saba' && r.payerId === payer)!
+    expect(productFindings(target, brand).some(f => /Ventolin/i.test(f.matched))).toBe(true)
+    expect(productFindings(target, brand.replace('90 mcg', '180 mcg'))).toEqual([])
+  })
+  it('applies the equivalence in the reverse direction', () => {
+    expect(productFindings(record, 'VENTOLIN HFA (albuterol sulfate) 108 mcg/act').length).toBeGreaterThan(0)
+  })
+  it('does not apply an inhaler conversion to other products or nebulizer solutions', () => {
+    const solution = { ...record, preferredAgent: { ...record.preferredAgent, inn: 'albuterol nebulizer solution', brand: null, strength: '108 mcg/mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(solution, 'albuterol nebulizer solution · 90 mcg/mL')).toEqual([])
+    const unrelated = { ...record, preferredAgent: { ...record.preferredAgent, inn: 'fluticasone HFA', brand: null, strength: '108 mcg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(unrelated, 'fluticasone HFA · 90 mcg')).toEqual([])
+  })
+})

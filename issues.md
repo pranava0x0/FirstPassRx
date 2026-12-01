@@ -1,5 +1,8 @@
 # Issues
 
+- **2026-12-01 · Ventolin sulfate/base comparison · Fixed (PR #43 review).** The existing albuterol HFA 108 mcg sulfate / 90 mcg base equivalence now applies before strength filtering. Illinois Molina and BCBS Ventolin listings retain their own barriers. Other doses, nebulizer solutions and unrelated inhalers remain distinct.
+
+
 - **2026-12-01 · Shared-unit strength lists · Fixed (PR #43 review).** Comma-separated doses retain each discrete value, so Kentucky 1 mg estradiol matches Meridian’s 0.5, 1, 2 mg listing. Intermediate values remain excluded; mixed explicit units retain their dimensions.
 
 
