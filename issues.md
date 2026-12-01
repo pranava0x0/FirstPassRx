@@ -1,5 +1,8 @@
 # Issues
 
+- **2026-12-01 · Shared-unit strength lists · Fixed (PR #43 review).** Comma-separated doses retain each discrete value, so Kentucky 1 mg estradiol matches Meridian’s 0.5, 1, 2 mg listing. Intermediate values remain excluded; mixed explicit units retain their dimensions.
+
+
 - **2026-12-01 · IBX Select zero-row BCBS fallback · Fixed.** Two physical grids use
   letter tiers and specialty/preventive combinations. Scoped cells recover 3,209 rows with
   independently matching per-page/tier/flag counts; rider and opaque notes remain review

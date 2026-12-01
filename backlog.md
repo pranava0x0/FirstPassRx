@@ -1,5 +1,8 @@
 # Backlog
 
+- **Shared-unit strength lists — DONE 2026-12-01.** Discrete comma lists now preserve every named dose, including the Kentucky → Illinois estradiol comparison; no interpolation. Pure/component regressions and mobile/desktop UAT pass.
+
+
 Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 > New items added 2026-08-03 (post-refresh idea pass) carry explicit **Impact / Effort / Cost**

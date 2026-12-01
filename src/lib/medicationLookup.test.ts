@@ -195,3 +195,25 @@ describe('explicit strength ranges', () => {
     expect(productFindings(discrete, 'estradiol transdermal · 0.075 mg/24 hr')).toEqual([])
   })
 })
+
+
+describe('discrete strengths with a shared unit', () => {
+  const guides = (rawData as Formulary).guides
+  const meridian = guides.find(g => g.id === 'il-menopause')!.records.find(r => r.payerId === 'meridian' && r.classId === 'est-oral')!
+  const kentucky = guides.find(g => g.id === 'ky-menopause')!.records.find(r => r.payerId === 'ky-medicaid' && r.classId === 'est-oral')!
+
+  it('retains Kentucky’s 1 mg tablet against Meridian’s explicit list', () => {
+    expect(productFindings(meridian, preferredLabel(kentucky.preferredAgent)).length).toBeGreaterThan(0)
+  })
+  it.each(['0.5', '1', '2'])('includes the explicitly listed %s mg tablet', amount => {
+    expect(productFindings(meridian, `estradiol oral tablet · ${amount} mg`).length).toBeGreaterThan(0)
+  })
+  it.each(['0.75', '1.5', '3'])('does not interpolate %s mg between discrete values', amount => {
+    expect(productFindings(meridian, `estradiol oral tablet · ${amount} mg`)).toEqual([])
+  })
+  it('preserves a unit on each comma-separated dose', () => {
+    const mixed = { ...meridian, preferredAgent: { ...meridian.preferredAgent, strength: 'oral tablet, 500 mcg, 1 mg, 2 mg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(mixed, 'estradiol oral tablet · 0.5 mg').length).toBeGreaterThan(0)
+    expect(productFindings(mixed, 'estradiol oral tablet · 500 mg')).toEqual([])
+  })
+})
