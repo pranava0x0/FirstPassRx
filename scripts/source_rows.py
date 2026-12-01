@@ -1532,7 +1532,69 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_virginia_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """VA English PDL: full physical rows, with a reference brand that is not a listing."""
+    header = sorted([w for w in words if 30 <= w[1] < 35], key=lambda w: w[0])
+    if " ".join(w[4] for w in header) != "Drug Name Reference Notes":
+        raise ValueError("Unrecognized Virginia English PDL header")
+    edges = sorted(set(round(y, 1) for y in boundaries if y > 48))
+    body = [w for w in words if 48 < w[1] and w[3] < 765 and 32 <= w[0] < 580]
+    if len(edges) < 2 or any(not edges[0] < (w[1] + w[3]) / 2 < edges[-1] for w in body):
+        raise ValueError("Unclosed Virginia English PDL rows")
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in body:
+            if lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 275 else 1 if w[0] < 419 else 2].append(w)
+        drug, reference, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        if drug.startswith("*"):
+            if reference or notes:
+                raise ValueError("Virginia heading contains product facts")
+            section = drug
+            continue
+        if not drug:
+            if reference or notes:
+                raise ValueError("Orphaned Virginia reference or notes")
+            continue
+        flags = [s.strip() for s in notes.split(";") if s.strip()]
+        if any(f not in {"AL", "DO", "GR", "OTC", "PA", "QL", "SP", "ST"} for f in flags):
+            raise ValueError(f"Unrecognized Virginia notes: {notes}")
+        row = {"drug": drug, "tier": None, "notes": notes, "flags": flags,
+               "section": section, "generic": drug[0].islower(), "raw": f"{drug} | {reference} | {notes}"}
+        if reference:
+            row["genericReference"] = reference
+        rows.append(row)
+    return rows
+
+
+def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "virginia-english-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        if "VA Cardinal Care Formulary" not in document[0].get_text():
+            raise ValueError("Unrecognized Virginia English PDL cover")
+        for pn in range(1, len(document)):
+            page = document[pn]
+            boundaries = [it[1].y for d in page.get_drawings() for it in d["items"]
+                          if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            found = parse_virginia_words(page.get_text("words"), boundaries)
+            if not found:
+                raise ValueError(f"Empty Virginia table page {pn + 1}")
+            for row in found:
+                row["page"] = pn + 1
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
+        return extract_virginia_pdf(path)
     if source_url in {
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
