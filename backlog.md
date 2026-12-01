@@ -11,6 +11,11 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Baseline UAT budgets — rechecked 2026-12-01.** All 18 cases pass unchanged budgets;
+  mobile navigation spacing corrected for the zero-swipe preferred heading. Results in
+  `uat/interaction_costs.json`, section `after_2026-12-01`. Functional review cases remain
+  separate from this six-task matrix; complex combination strengths still need review.
+
 - **Explicit strength ranges in comparison — DONE 2026-12-01 (PR #43 review).** CareFirst
   0.05 mg patch matches Meridian's stated 0.025–0.1 range. Bounds, units and discrete-list
   controls pass; bare hyphens without range wording retain existing discrete semantics.

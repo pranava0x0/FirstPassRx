@@ -1,8 +1,7 @@
 # UAT — interaction cost
 
-Last functional run: **2026-12-01** (cream concentration comparison, mobile/desktop).
-Last complete interaction-budget matrix: **2026-11-29**, all 18 device × task counts at budget
-(`after_2026-11-29` in the results file).
+Last functional run and complete interaction-budget matrix: **2026-12-01**, all 18 device ×
+task counts at budget (`after_2026-12-01` in the results file).
 
 How many taps and swipes a prescriber needs to reach each key fact, cold from `/`, per device.
 Harness: [scripts/uat-interactions.js](scripts/uat-interactions.js) (runs inside the page, so no
@@ -259,6 +258,21 @@ Tests retain both endpoints and an interior dose, reject outside values and wron
 and keep slash-separated strengths discrete. The actual comparison component is covered.
 Full 5,816 application tests plus script/Python fixtures pass. Complex combination-dose
 tuples and arbitrary regimen notation still need separate review; no canonical data changed.
+
+## 2026-12-01 baseline interaction budgets
+
+All six tasks pass at mobile 375×812, tablet 820×1180 and desktop 1366×900 using fresh Chrome
+tabs with dimensions asserted after each tab opens. Measured with the harness's same targets,
+0.75-screen swipe units and two-tap native-select rule; results saved under `after_2026-12-01`.
+Mobile totals remain 0 / 6 / 1 / 1 / 2 / 1 in task-table order; tablet/desktop remain
+0 / 6 / 1 / 0 / 1 / 0. `uat:check` passes without budget changes. This is a browser-control
+measurement, not execution of the in-page `runUatAll` function.
+
+Navigation's vertical margins shrink 10→6 px so the preferred-drug heading fits before and
+after font layout settles. Buttons retain their 44 px minimum. DOM/viewport and mobile/desktop
+screenshots checked. Full 5,816 tests and build pass. Failed preliminary runs used stale tab
+handles or clicked during an unfinished scroll; discarded, then remeasured with one shared
+handle holder, fresh tabs and a short scroll-settle wait. No application PA-shortcut bug found.
 
 ## 2026-11-30 late hyphenated no-PA review
 
