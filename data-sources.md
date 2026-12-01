@@ -578,3 +578,22 @@ no guessed crosswalk or brand/generic inference from uppercase names. Every row 
 policy review until form and conditional-policy interpretation is curated. This closes the
 physical extraction/floor gap, not the clinical claim-validation gap. No archive reissue,
 capture-date change, clinical edit or acceptance.
+
+### Molina Illinois reader — 2026-12-01
+
+Pinned October–December PDL, `sources/molina-il-next11-2026-10.pdf`: 8,892 product rows
+on pp.10–398 (389 table pages); floor 7,114. Independent physical status counts agree:
+5,676 Preferred, 3,216 Non-Preferred; 852 blank status cells are class headings, not drugs.
+Separate body-column token counts agree on every page: PA 3,438, QL 3,371, AGE 1,063,
+SP 902, OTC 2, ST 2. Footer legend tokens are excluded from these counts. Two PA occurrences
+are conditional RX-versus-OTC prose and remain review-only. The p.6 legend explicitly says
+nonpreferred products require PA and documentation of medical necessity; p.5 says listed
+products are covered as represented. Thus Non-Preferred is not treated as excluded, and
+Preferred alone does not add PA. Parenthetical ingredients cannot independently establish
+generic coverage against a separately named generic row.
+
+Shaded status cells close wrapped names and requirements independently. Class context carries
+across pages. Unknown statuses, missing products or headers, and mismatched physical anchors
+fail closed. Age limits, opioid/benzodiazepine/muscle-relaxant and weight-loss class policies,
+and opaque requirements retain review status (1,396 rows). Repeat outputs agree; no source
+reissue, capture-date change, clinical edit or acceptance.
