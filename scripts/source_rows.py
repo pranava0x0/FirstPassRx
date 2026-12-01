@@ -1532,6 +1532,93 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_illinois_words(words: list[tuple], boundaries: list[float], class_boundaries: list[float],
+                         section: str, header_required: bool = True) -> tuple[list[dict[str, Any]], str]:
+    """HFS product bands with independent form/status cells and page-spanning class labels."""
+    def text(items: list[tuple]) -> str:
+        return norm_space(" ".join(w[4] for w in sorted(items, key=lambda w: (round(w[1], 1), w[0]))))
+    header = text([w for w in words if 25 < w[1] < 40])
+    if header_required and header != "Drug Class Drug Name Dosage Form Preferred Preferred With PA Non-Preferred":
+        raise ValueError("Unrecognized Illinois HFS headers")
+    edges = sorted(set(round(y, 2) for y in boundaries))
+    if len(edges) < 2:
+        raise ValueError("Missing Illinois HFS product rules")
+    class_edges = sorted(set([edges[0], edges[-1], *(round(y, 2) for y in class_boundaries)]))
+    sections = []
+    for lo, hi in zip(class_edges, class_edges[1:]):
+        label = text([w for w in words if w[0] < 182 and lo < (w[1]+w[3])/2 < hi])
+        section = label or section
+        if not section:
+            raise ValueError("Missing Illinois HFS drug class")
+        sections.append((lo, hi, section))
+    rows: list[dict[str, Any]] = []
+    for lo, hi in zip(edges, edges[1:]):
+        body = [w for w in words if w[0] > 182 and lo < (w[1]+w[3])/2 < hi]
+        if not body:
+            continue
+        drug = text([w for w in body if w[0] < 459])
+        form = text([w for w in body if 459 <= w[0] < 525])
+        status_cells = [w for w in body if w[0] >= 525]
+        status_words = [w for w in status_cells if w[4] in {"PREFERRED", "PREFERRED_WITH_PA", "NON_PREFERRED"}]
+        qualifiers = text([w for w in status_cells if w not in status_words])
+        if not drug or not re.fullmatch(r"[A-Z0-9]+", form) or len(status_words) != 1:
+            raise ValueError(f"Incomplete Illinois HFS product/form/status: {drug} | {form} | {[w[4] for w in status_words]}")
+        status = status_words[0][4]
+        expected_column = {"PREFERRED": (525, 590), "PREFERRED_WITH_PA": (590, 695), "NON_PREFERRED": (695, 780)}
+        if status not in expected_column or not expected_column[status][0] <= status_words[0][0] < expected_column[status][1]:
+            raise ValueError("Unrecognized Illinois HFS status or column")
+        drug_class = next(label for start, end, label in sections if start <= lo < end)
+        # Preserve opaque publisher form codes. Neither an age/diagnosis exception nor
+        # NON_PREFERRED establishes an unconditional PA requirement for a clinical claim.
+        notes = f"Dosage form: {form}; {status} {qualifiers}. Review dosage-form codes and conditional cover policies on page 1."
+        rows.append({"drug": drug, "dosageForm": form, "tier": None, "status": status,
+                     "notes": notes, "flags": ["PA"] if status == "PREFERRED_WITH_PA" else [],
+                     "section": drug_class, "requiresPolicyReview": True, "policyPage": 1,
+                     "raw": f"{drug} | {form} | {status} {qualifiers}"})
+    return rows, section
+
+
+def extract_illinois_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "illinois-hfs-mupdf"
+    with fitz.open(str(path)) as document:
+        cover = document[0].get_text()
+        if "Illinois Medicaid Preferred Drug List" not in cover or "Anticonvulsants:" not in cover:
+            raise ValueError("Unrecognized Illinois HFS cover policies")
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1],
+                                "layouts": {layout: 0}, "policyNotes": norm_space(cover)}
+        section = ""
+        for pn, page in enumerate(document, 1):
+            if pn == 1:
+                continue
+            rules, class_rules = ([14.88] if pn > 2 else []), []
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] != "re":
+                        continue
+                    rect = item[1]
+                    if rect.width > 590 and rect.height < 1.1 and (40 if pn == 2 else 10) < rect.y0 < 590:
+                        center = (rect.y0+rect.y1)/2
+                        rules.append(center)
+                        if rect.width > 700:
+                            class_rules.append(center)
+            try:
+                found, section = parse_illinois_words(page.get_text("words"), rules, class_rules, section, header_required=pn == 2)
+            except ValueError as exc:
+                raise ValueError(f"Illinois HFS page {pn}: {exc}") from exc
+            expected_statuses = sorted(w[4] for w in page.get_text("words") if w[0] >= 525 and
+                                       w[4] in {"PREFERRED", "PREFERRED_WITH_PA", "NON_PREFERRED"})
+            if not found or sorted(r["status"] for r in found) != expected_statuses:
+                raise ValueError(f"Incomplete Illinois HFS status anchors on page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_ibx_words(words: list[tuple], tier_cells: list[tuple]) -> list[dict[str, Any]]:
     """IBX Select's two half-page grids; physical tier rectangles close product cells."""
     expected = sorted(["DRUG", "NAME", "+", "DRUG", "TIER", "REQUIREMENTS/", "LIMITS"])
@@ -1922,6 +2009,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+        return extract_illinois_pdf(path)
     if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
         return extract_ibx_pdf(path)
     if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
