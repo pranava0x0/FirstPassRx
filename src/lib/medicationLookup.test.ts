@@ -256,3 +256,19 @@ describe('thousands separators versus discrete dose lists', () => {
     expect(productFindings(mixed, 'methocarbamol oral tablet · 500 mg').length).toBeGreaterThan(0)
   })
 })
+
+
+describe('shared concentration numerators', () => {
+  const il = (rawData as Formulary).guides.find(g => g.id === 'il-diabetes')!.records.find(r => r.payerId === 'bcbs-illinois-commercial' && r.classId === 'glp1')!
+  it.each(['0.75', '1.5', '3', '4.5'])('retains the explicitly listed Trulicity %s mg/0.5 mL', amount => {
+    expect(productFindings(il, `Trulicity (dulaglutide) · ${amount} mg/0.5 mL subcutaneous pen`).length).toBeGreaterThan(0)
+  })
+  it.each(['0.5', '2', '6'])('does not interpolate %s mg/0.5 mL into the list', amount => {
+    expect(productFindings(il, `Trulicity (dulaglutide) · ${amount} mg/0.5 mL subcutaneous pen`)).toEqual([])
+  })
+  it('applies the shared denominator to comma lists and normalizes dimensions', () => {
+    const comma = { ...il, preferredAgent: { ...il.preferredAgent, strength: 'subcutaneous pen, 0.75, 3, 4.5 mg/0.5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(comma, 'Trulicity (dulaglutide) · 1.5 mg/mL subcutaneous pen').length).toBeGreaterThan(0)
+    expect(productFindings(comma, 'Trulicity (dulaglutide) · 0.75 mg/mL subcutaneous pen')).toEqual([])
+  })
+})

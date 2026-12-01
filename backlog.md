@@ -1,5 +1,8 @@
 # Backlog
 
+- **Shared concentration numerators — DONE 2026-12-01.** Trulicity’s 0.75/3/4.5 mg/0.5 mL notation retains every listed concentration. Pure/component tests and mobile/desktop checks pass; arbitrary combination-dose tuples remain separate.
+
+
 - **Thousands-separated strengths — DONE 2026-12-01.** Numeric grouping is normalized before discrete dose lists; real methocarbamol PA comparison, concentration and decimal-list controls pass.
 
 

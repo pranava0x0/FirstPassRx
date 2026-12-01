@@ -303,3 +303,7 @@ MassHealth Ventolin 90 mcg → Illinois Molina (375×812) and BCBS Illinois (128
 ## 2026-12-01 grouped numeric strengths
 
 NY UHC methocarbamol 1000 mg → MassHealth now retains the literal 1,000 mg PA finding. Live Chrome at 375×812 and 1280×800: two findings, PA visible, no horizontal overflow; screenshots inspected. Concentration numerators and ordinary decimal lists have independent regression controls.
+
+## 2026-12-01 shared concentration numerators
+
+Virginia Medicaid Trulicity 0.75 mg/0.5 mL → Illinois BCBS now retains the literal multi-strength listing. Chrome at 375×812 and 1280×800: two findings, source restriction retained, no horizontal overflow; screenshots inspected. All four listed doses pass, while unlisted doses and different concentrations remain excluded.
