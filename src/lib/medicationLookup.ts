@@ -78,11 +78,14 @@ function strengths(label: string): Strength[] {
         unit: basis ? `${low.unit}/${basis.unit}` : low.unit })
       return ' '
     })
-  const rest = ranges.replace(/(\d+(?:\.\d+)?)\s*(mcg|mg|g|units?)\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b/gi,
+  const rest = ranges.replace(/(\d+(?:\.\d+)?(?:\s*[,/]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|g|units?)\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g)\b/gi,
     (_match, dose: string, doseUnit: string, volume: string | undefined, volumeUnit: string) => {
-      const numerator = normalized(Number(dose), doseUnit)
       const denominator = normalized(Number(volume ?? 1), volumeUnit)
-      out.push({ amount: numerator.amount / denominator.amount, unit: `${numerator.unit}/${denominator.unit}` })
+      // Each discrete numerator shares both the dose unit and the concentration basis.
+      for (const value of dose.split(/[,/]/)) {
+        const numerator = normalized(Number(value.trim()), doseUnit)
+        out.push({ amount: numerator.amount / denominator.amount, unit: `${numerator.unit}/${denominator.unit}` })
+      }
       return ' '
     })
   for (const match of rest.matchAll(/(\d+(?:\.\d+)?(?:\s*[,/-]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])/gi))

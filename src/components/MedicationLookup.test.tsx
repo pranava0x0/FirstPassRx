@@ -136,3 +136,15 @@ it('retains MassHealth methocarbamol PA when the label uses a thousands separato
   expect(within(region).getByText('PA required', { selector: 'strong' })).toBeVisible()
   expect(within(region).getByText(/Listed as:.*1,000 mg/)).toBeVisible()
 })
+
+
+it('retains the low Trulicity concentration in Illinois BCBS’s shared-denominator list', async () => {
+  const user = userEvent.setup()
+  render(<PlanComparison start={{ drug: 'Trulicity (dulaglutide) · 0.75 mg/0.5 mL subcutaneous pen',
+    guideId: 'va-diabetes', classId: 'glp1', payerId: 'va-medicaid-ffs' }} back={() => {}} />)
+  await user.selectOptions(await screen.findByLabelText('Second state'), 'il-diabetes')
+  await user.selectOptions(await screen.findByLabelText('Second plan'), 'bcbs-illinois-commercial')
+  const region = screen.getByLabelText('Second plan').closest('section')!
+  expect(within(region).getByText(/Listed as:.*0.75\/3\/4.5 mg\/0.5mL/)).toBeVisible()
+  expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
+})

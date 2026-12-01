@@ -1,5 +1,8 @@
 # Issues
 
+- **2026-12-01 · Shared concentration numerators · Fixed (PR #43 review).** Each slash/comma-listed numerator receives the shared dose unit and denominator, preserving Virginia 0.75 mg/0.5 mL Trulicity against Illinois BCBS. Discrete-dose and concentration-dimension controls reject unlisted values.
+
+
 - **2026-12-01 · Thousands separators in strengths · Fixed (PR #43 review).** Grouped numbers normalize before dose-list parsing, restoring MassHealth’s 1,000 mg methocarbamol PA finding for a 1000 mg query. Concentration numerators and decimal-list controls pass.
 
 
