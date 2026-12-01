@@ -563,7 +563,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /clindamycin.*benzoyl|benzoyl.*clindamycin/i,
     goodRxSlug: 'clindamycin-benzoyl-peroxide',
     costPlusPath: 'clindamycin-phosphate-benzoyl-peroxide-1_2-5-gel',
-    costPlusPrice: { price: 14.41, quantity: '45 g, 1.2%/5% gel' },
+    costPlusPrice: { price: 24.41, quantity: '45 g, 1.2%/5% gel', capturedAt: '2026-11-30' },
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -609,7 +609,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxParams: 'label_override=mirabegron&form=tablet&dosage=25mg&quantity=30',
     goodRxPrice: { price: 121.1, quantity: '30 tablets, 25mg ER' },
     costPlusPath: 'mirabegron-er-25-mg-tablet-extended-release-24-hour',
-    costPlusPrice: { price: 230.49, quantity: '30 tablets, 25mg ER' },
+    costPlusPrice: { price: 189, quantity: '30 tablets, 25mg ER', capturedAt: '2026-11-30' },
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -1083,7 +1083,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxSlug: 'budesonide-formoterol',
     costPlusPath: 'budesonide-formoterol-fumarate-160-4_5mcg-act-aerosol-inhaler-10_2-symbicort',
     goodRxPrice: { price: 97.09, quantity: '1 inhaler, 160/4.5mcg, 120 doses' },
-    costPlusPrice: { price: 204.61, quantity: '1 inhaler, 160/4.5mcg' },
+    costPlusPrice: { price: 117.46, quantity: '1 inhaler, 160/4.5mcg', capturedAt: '2026-11-30' },
     pricesCapturedAt: '2026-06-30',
   },
   {
@@ -1277,7 +1277,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxParams: 'label_override=estradiol-norethindrone&form=package&dosage=28-tablets-of-0.5mg-0.1mg&quantity=3',
     costPlusPath: 'estradiolnorethrindroneacetate-0_5mg0_1mg-blisterpack28pack',
     goodRxPrice: { price: 57.30, quantity: '28 tablets (3 packages), 0.5mg/0.1mg' },
-    costPlusPrice: { price: 23.40, quantity: '28 tablets, 0.5mg/0.1mg' },
+    costPlusPrice: { price: 17.32, quantity: '28 tablets, 0.5mg/0.1mg', capturedAt: '2026-11-30' },
     goodRxVariants: { '1mg/0.5mg': { price: 56.53, quantity: '28 tablets (3 packages), 1mg/0.5mg', path: 'activella?label_override=estradiol-norethindrone&form=package&dosage=28-tablets-of-1mg-0.5mg&quantity=3', capturedAt: '2026-11-04' } },
     costPlusVariants: { '1mg/0.5mg': { path: 'estradiolnorethrindroneacetate-1mg0_5mg-blisterpack28pack', quantity: '28 tablets, 1mg/0.5mg' } },
     pricesCapturedAt: '2026-07-01',
@@ -1349,7 +1349,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxSlug: 'estradiol',
     costPlusPath: 'estradiol-(twice-weekly)-0_05-mg_24hr-patch-8-lyllana',
     goodRxPrice: { price: 54.82, quantity: '8 twice-weekly patches, 0.05mg/day' },
-    costPlusPrice: { price: 47.83, quantity: '8 patches, 0.05mg/24hr' },
+    costPlusPrice: { price: 94.61, quantity: '8 patches, 0.05mg/24hr', capturedAt: '2026-11-30' },
     pricesCapturedAt: '2026-06-30',
   },
   {

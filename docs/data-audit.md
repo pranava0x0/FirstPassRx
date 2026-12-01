@@ -161,18 +161,24 @@ summary you hand back.
 
 ## Reviewed false positives (`scripts/data/audit-accepted.json`)
 
-After agents review every flagged check and the real errors are fixed with
+After every flagged check is reviewed and the real errors are fixed with
 `scripts/apply-cell-fixes.mjs`, record what is left as reviewed:
 
 ```bash
 node scripts/audit-cells.mjs --state=MA --no-extract --accept-remaining
 ```
 
-Each accepted entry is keyed on guide, payer, class, check kind, drug, status
-and the matched source row's raw text, so a re-run reports it as `ACCEPTED`
-instead of re-flagging it, and any change to the source row (a reissued list)
-flags it again automatically. Only run `--accept-remaining` after a review has
-cleared every remaining flag.
+Each current accepted entry binds guide, payer, class, check kind, drug and status to two
+SHA-256 fingerprints. `claimFingerprint` includes the expectation, complete claim text and
+tier. `sourceFingerprint` includes source URL/edition/layout and every matched decoded row
+plus derived audit facts, including rows beyond the six-row report preview. Changing the
+claim, decoded flags or archive edition invalidates reuse even if raw text and verdict stay
+the same. Unchanged synthetic reviews reuse successfully across separate CLI runs.
+
+The 274 older raw-only entries remain review history; they cannot establish what claim and
+parsed facts were originally reviewed and are no longer reused. Re-review currently recurring
+findings; do not backfill fingerprints from current data or bulk-accept them to restore old
+counts. Only run `--accept-remaining` after review has cleared every remaining flag.
 
 MA, 2026-10-22: 2,020 checks → 36 real errors fixed (22 MassHealth, 14
 commercial), 125 reviewed false positives accepted, 0 open, 35 skipped
@@ -308,3 +314,194 @@ After reviewed NC corrections, the six-guide audit is 261 OK, zero acceptances, 
 step flag on p.23; the other 30 are UHC findings, including E-tier versus not-printed semantics.
 All 122 skips are Medicaid. 806 alternative notes trigger the existing PA/step detectors across
 the dataset; these are unreviewed role candidates, not automatically valid migrations.
+
+## Cache provenance inside audits (2026-11-30)
+
+`--no-extract` skips extraction, not validation. A nonempty cache must agree with the pinned
+registry edition and index, current `source_rows.py` signature, reviewed row floor, recognized
+layout, row-shape guards and failed-page checks. The auditor and registry share the same cache
+validator. Invalid cached facts are ignored; `report.json.sourceIssues` identifies the URL and
+reason codes, and a wholly skipped strict audit exits nonzero. Archive byte integrity remains
+the separate source-registry gate; the auditor does not re-download or re-hash all archives.
+
+MHDL Table 3 had 35 old rows but no archive/pin. A live targeted read still has 35 rows, but
+fresh extraction alone cannot validate that source edition. Keep it unpinned until the
+archive is captured, scanned and reviewed; do not substitute cached rows for provenance.
+
+## Route/form separation and unnamed generic evidence (2026-11-30)
+
+Spec: when both product labels name a dosage form, a shared route cannot override disjoint
+forms. Vaginal insert and cream must not match; neither may oral tablet/capsule or oral vs
+inhaled liquid. A route-only oral name still allows oral solids/liquids/powders. An entirely
+unknown form remains a candidate, rather than an asserted incompatible form. With no claim
+form and some named solids, remove explicitly non-solid rows but retain unnamed-form rows.
+Conflicting facts must remain ambiguous. If no named strength matches, mEq differences have
+the same low confidence as mg/mcg differences.
+
+Pure and isolated CLI regressions first reproduced the errors and now pass (15 tests).
+MA audit after correction: 2,222 OK / 82 NOT_FOUND / four FLAG_MISMATCH / two AGE_QUALIFIED /
+216 AMBIGUOUS / 35 SKIPPED / zero ACCEPTED. Cream no longer contradicts the Imvexxy insert
+absence claim; generic statin evidence is no longer discarded in favor of a named capsule.
+A newly exposed potassium 20/40 mEq false mismatch led to the explicit mEq regression.
+No data changes or blanket reviews. Remaining four mismatches include gastric/osmotic
+metformin, brand/generic dapagliflozin, Tirosint-SOL versus an unnamed-form generic, and a
+grouped doxycycline label. These are review inputs, not four confirmed clinical errors.
+Full suite: 5,786 app tests plus script/Python fixtures pass.
+
+## CountyCare preferred-status grid (2026-11-30)
+
+Spec: only the two pinned CountyCare Q1/Q3 URLs select this reader. Require the exact
+three-column header. A drawn tier-cell rectangle must produce exactly one known status
+with a named drug; fail on missing/unknown cells. Preserve wrapped drug/limit text and
+literal status, add PA only for Preferred-PA or an explicit note. Front matter, legends
+and indexes have no matching table cells. Generic reference brands remain reference-only.
+
+Reused CareFirst's physical-cell parser with an opt-in literal-tier mode; other source modes
+retain their old tier grammar. Unit fixtures cover wrapped limits, opt-in scope and rejection
+of unknown/missing physical cells. 49 reader tests and 16 name/fact tests pass. Independent
+per-page tier counts and all six restriction totals agree for both editions (see data-sources.md).
+
+Full 184-source replay passed. The 14 known Highmark singleton pages were refreshed
+separately because the shared reader signature changed. Whole-source gate: 444/510 pass,
+66 need work; CountyCare six-guide audit: 103 OK, 11 ambiguous, one missing, no mismatch
+or skipped/accepted. The count/fact review closes extraction floors, not these clinical gaps.
+
+CountyCare checkpoint validation: full suite passed (5,791 app tests plus script/Python
+fixtures); production build passed with the existing large-chunk warning. No dependency changes.
+
+## Successful rows still require a confident product/strength match (2026-11-30)
+
+PR #43 review found that a nonformulary 10 mg row could validate a 20 mg claim because
+only non-OK verdicts were downgraded for low match confidence. Spec: no low-confidence
+match can establish a claim, even when the candidate row agrees. All such outcomes remain
+ambiguous; exact source facts remain visible. No audit acceptance or clinical record changed.
+
+Regression first reproduced false OK. Isolated --strict now exits 1 for 20 mg with only
+10 mg evidence and 0 after the claim is changed to the actual 10 mg source strength.
+MA: 1,979 OK / 82 missing / four mismatches / two age-qualified / 459 ambiguous / 35 skipped.
+Highmark six guides: 186 OK / 68 ambiguous / no mismatch, missing or accepted (288 other-payer
+checks skipped). The higher ambiguity counts reveal uncertainty previously hidden by an OK
+verdict; these are not newly confirmed clinical errors.
+
+Full validation after the confidence correction: 5,791 app tests, script fixtures and
+49 reader tests passed; all 184 protected source caches pass. Review finding 4735435376 addressed.
+
+## Explicit reviewed singleton floors (2026-11-30)
+
+Spec: minRows=1 is reviewed only when source-row-floors.json explicitly contains that URL
+with value 1. The implicit legacy default does not confer review. Multirow selection remains
+unchanged. Both cached and replay modes use this same selection and retain every provenance,
+archive, shape, signature and minimum-row check. A valid singleton passes; collapse to zero
+fails; an unreviewed legacy URL remains outside the protected set.
+
+Added explicit floor 1 for the 14 Highmark result pages previously independently reviewed
+as single-product pages; none changed source pins or clinical records. Cached check now
+passes 198 documents with 65 other row sources outside its scope. Registry builds are
+byte-identical. Reader signature unchanged by this gate-only correction.
+
+The expanded replay passed all 198 archived documents with zero unvalidated caches or
+failures. The other 65 row sources remain explicitly outside the reviewed regression set.
+
+Full suite after singleton gate integration passed: 5,796 app tests, script fixtures and
+58 Python tests. The protected-set expansion adds checks; it does not waive legacy failures.
+
+## Entirely unnamed source forms (2026-11-30)
+
+Spec: an explicit claim form matched to a row whose name keys contain no form is a
+low-confidence candidate, not proof or contradiction of that formulation. Preserve the
+matched facts and downgrade either agreement or disagreement to ambiguous. This does not
+discard unknown-form rows or infer their formulation. Route-only source labels and complex
+grouped names remain separate limitations.
+
+CLI regression first reproduced both false OK and false contradiction from bare levothyroxine.
+Both now remain ambiguous. Explicit generic oral-solution and named Tirosint-SOL/PA rows
+still verify their corresponding claims. Sixteen name/CLI fixtures pass. Latest MA audit:
+1,887 OK / 82 missing / three mismatches / two age-qualified / 552 ambiguous / 35 skipped /
+zero accepted. No clinical data change or review acceptance. Remaining mismatches are
+gastric/osmotic metformin, dapagliflozin brand/generic and a grouped doxycycline label.
+
+Full suite passed after the unnamed-form runtime correction: 5,796 app tests plus script
+fixtures and 58 Python tests. Explicit-form controls were also rerun in the focused CLI suite.
+
+## All-state read-only audit checkpoint (2026-11-30)
+
+Ran every current guide in all 18 existing states with `--no-extract`, after the confidence
+and source-cache corrections. No fetches, clinical edits or audit acceptances. These commands
+completed successfully; this is not a strict clean-data pass. Findings need exact-source
+review: unmatched products, source omissions and remaining matching defects can all contribute.
+Do not bulk reclassify or accept them.
+
+| State | OK | Missing | Mismatch | Age | Ambiguous | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AL | 949 | 53 | 20 | 1 | 339 | 24 |
+| CA | 666 | 70 | 5 | 0 | 150 | 470 |
+| DC | 1481 | 79 | 17 | 1 | 460 | 0 |
+| FL | 1351 | 84 | 104 | 0 | 427 | 1 |
+| GA | 1798 | 134 | 84 | 9 | 506 | 2 |
+| IL | 756 | 53 | 12 | 1 | 176 | 4185 |
+| KY | 1337 | 143 | 101 | 0 | 633 | 1 |
+| MA | 1887 | 82 | 3 | 2 | 552 | 35 |
+| MD | 1487 | 158 | 92 | 0 | 465 | 1828 |
+| MI | 704 | 26 | 80 | 0 | 254 | 1163 |
+| NC | 1056 | 30 | 81 | 0 | 326 | 759 |
+| NY | 798 | 70 | 145 | 0 | 172 | 1666 |
+| OH | 1481 | 134 | 97 | 0 | 500 | 1 |
+| PA | 483 | 46 | 5 | 0 | 210 | 1690 |
+| TN | 704 | 26 | 80 | 0 | 254 | 1458 |
+| TX | 1249 | 107 | 19 | 0 | 341 | 0 |
+| VA | 415 | 40 | 5 | 0 | 54 | 3168 |
+| WA | 704 | 26 | 80 | 0 | 254 | 1225 |
+| **Total** | **19306** | **1361** | **1030** | **14** | **6073** | **17676** |
+
+Accepted: 0. Reproduce a state's detailed findings with
+`node scripts/audit-cells.mjs --state=NY --no-extract --out=data-gathering/audit-ny`.
+Reports under data-gathering are ignored; this committed table is the durable checkpoint.
+At this historical checkpoint the full source-document gate was 444/510 pass with 66 gaps, independently of these
+claim-level findings. There are 198 explicitly protected row sources and 65 unreviewed ones.
+
+No subagents or Workflow runs were used in this session; bounded local reads, fixtures and
+physical source counts supplied the evidence. There is no agent-run retrospective to log.
+
+## All-state read-only audit checkpoint (2026-12-01)
+
+Re-ran every current guide in all 18 jurisdictions with `--no-extract` after seven reader
+repairs. No clinical edits, fetches or acceptances. These are review findings, not a clean-data
+certification or a count of confirmed clinical errors. Newly readable sources expose additional
+missing matches, policy conditions and mismatches while skipped checks fall by 6,956.
+
+| State | OK | Missing | Mismatch | Age | Ambiguous | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AL | 949 | 53 | 20 | 1 | 339 | 24 |
+| CA | 666 | 70 | 5 | 0 | 150 | 470 |
+| DC | 1481 | 79 | 17 | 1 | 460 | 0 |
+| FL | 1351 | 84 | 104 | 0 | 427 | 1 |
+| GA | 1798 | 134 | 84 | 9 | 506 | 2 |
+| IL | 1631 | 101 | 17 | 1 | 1317 | 2116 |
+| KY | 1337 | 143 | 101 | 0 | 633 | 1 |
+| MA | 1887 | 82 | 3 | 2 | 552 | 35 |
+| MD | 2001 | 209 | 107 | 0 | 956 | 757 |
+| MI | 704 | 26 | 80 | 0 | 254 | 1163 |
+| NC | 1056 | 30 | 81 | 0 | 326 | 759 |
+| NY | 798 | 70 | 145 | 0 | 172 | 1666 |
+| OH | 1481 | 134 | 97 | 0 | 500 | 1 |
+| PA | 1093 | 78 | 14 | 1 | 368 | 880 |
+| TN | 1447 | 43 | 83 | 5 | 544 | 400 |
+| TX | 1249 | 107 | 19 | 0 | 341 | 0 |
+| VA | 1729 | 198 | 29 | 145 | 361 | 1220 |
+| WA | 704 | 26 | 80 | 0 | 254 | 1225 |
+| **Total** | **23362** | **1667** | **1086** | **165** | **8460** | **10720** |
+
+Source gate: **451/510 pass, 59 need work**, including four missing archives. All **205**
+protected row sources replay and validate under the current reader, with zero unvalidated
+caches; 58 row-requiring sources remain outside the reviewed floor set. Literal minRows=1
+entries: 72 (14 reviewed singleton sources, 58 unreviewed sources). Seven repaired readers
+recover 28,679 physical product rows; the HFS reader deliberately requires policy/form review
+for all rows. This does not turn extraction success into clinical validation.
+
+Reproduce a state with `node scripts/audit-cells.mjs --state=IL --no-extract
+--out=data-gathering/audit-il`. The generated per-claim reports are ignored; this table and
+`data-sources.md` preserve the checkpoint and limitations. Aetna VA’s contradictory JSON,
+WA’s large mixed-benefit workbook and the four missing-archive seams remain open.
+
+No subagents or Workflow runs were used; local reads, physical counts, fixtures and browser
+checks covered this run. No agent-run retrospective was needed.

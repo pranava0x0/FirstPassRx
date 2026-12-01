@@ -236,3 +236,188 @@ operational index refreshes access timestamps; it is not a byte-stable published
 - `sources:build` keeps the reviewed layout for an unchanged url + sha when the row cache is
   absent, so a fresh clone no longer rewrites every layout to "unknown".
 
+
+
+## Illinois Prime legacy floor, November 29
+
+Reader contract: the pinned IL six-tier Marketplace edition has the exact header "Drug Name
+Tier Coverage Requirements and Limits". Read each physical ruled tier-cell interval, keeping
+wrapped drug names and limits in separate cells. A main grid with a missing header/rule fails;
+the introduction's left-aligned coverage heading and the alphabetic index are not drug tables.
+Success requires agreement with an independent tier/indicator count, not just a larger row count.
+
+Recovered 3,768 rows on all 136 main-table pages (PDF 16–151); floor 1 → 3,015. Independent
+word-position counts match every tier: 631 / 1,033 / 369 / 1,041 / 472 / 222 for tiers 1–6.
+Independent indicator counts match PA 717, QL 1,354, LD 258 and SP 250. Count word centres,
+not just top coordinates: first-row limit text starts slightly above the physical cell border.
+Reviewed wrapped hydrocodone/ibuprofen, generic versus brand Synthroid, clopidogrel and
+potassium rows. No archive hash, capture date or coverage claim changed. Registry generation
+run twice produces identical bytes. Three synthetic reader/driver regressions cover wrapped
+rows, absent headers/rules, dispatch and introduction isolation.
+
+The common-six IL audit now reads every BCBS Illinois check: 84 OK, two NOT_FOUND, two
+ambiguous, zero skipped. This does not clear the state: its seven other payers still have 927
+skipped checks. Missing drug names and generic/brand thyroid matching require review; no
+acceptances were created. Protected sources increase 63 → 64; legacy one-row floors 200 → 199.
+
+All 64 reviewed archives replay successfully with the IL reader signature. A second IL
+re-extraction exposed timestamp churn: row content matched, but `fetched_at` changed. The first
+report claiming byte-identical JSON was premature. The follow-up fetch regression preserves
+the prior date only when source hashes match; changed bytes still receive a new fetch date. Full strict gate: 310/510 pass, 200 need work, with
+33 stale extractions, 33 below-floor results, 29 missing layouts, 162 missing extractions,
+one failed-page source and five missing archives (overlapping categories). No legacy failures
+were allowlisted. App tests: 5,778 passed; script fixtures and all 44 Python checks passed.
+
+The corrected IL replay was run twice in an isolated output directory: both full JSON hashes
+are identical (`cffeac33…`). The frozen-clock fixture also proves a changed edition gets a
+new timestamp. All 45 Python checks and script fixtures pass.
+
+After the timestamp correction, all 64 protected archives replayed successfully again with
+zero unavailable caches or failures. Legacy sources remain outside the reviewed replay;
+the full gate still fails their unresolved validation gaps.
+
+
+## California Anthem single-column table, November 29
+
+The archived California Select list uses a full-width drug/tier/limits table rather than the
+other Select editions' two halves. Reuse its physical tier rectangles with the exact California
+header and preserve wrapped drug/limit text. Read tier annotations (OC and $0) as notes; unknown
+tier text or an identifiable unreadable main grid fails rather than silently dropping a page.
+
+All 2,195 products on 91 main-table pages (15–105) match independent tier counts:
+1,276 / 517 / 209 / 193 for tiers 1–4. PA 356, ST 53, SP 162 and LD 65 match independently;
+1,310 printed QL mentions occur in 1,307 rows (three rows repeat the marker). Footer legends
+must be excluded from indicator counts. Reviewed clopidogrel, levothyroxine and annotated
+oral-cancer rows. Floor 1 → 1,756. Archive pins and clinical records are unchanged.
+Common-six Anthem audit: 86 OK, one ambiguity, zero skips; Kaiser/Medi-Cal still skip 158 checks.
+Protected sources 64 → 65; legacy one-row floors 199 → 198. No acceptance added.
+
+All 65 reviewed archives passed serial replay. Two isolated California refreshes produced
+identical row and index bytes; registry regeneration is also byte-identical. The full app
+suite (5,778), script fixtures and Python checks passed before commit. The strict full gate
+at the California checkpoint was 311/510 passing; legacy failures were retained.
+
+
+## Alabama July edition, November 29
+
+The older cited July 1 reference tool also uses the repaired Alabama table reader. Replay
+recovers 1,457 rows on all 27 independently identified table pages (2–28); page 1 is explanatory.
+Reviewed first/last rows, wrapped tobramycin and metformin products, no-PA versus PA columns,
+and blank/none cells. Floor 1 → 1,166 is a regression baseline, not independent proof of every
+drug claim. No source or reader code changed. All 66 protected caches pass; legacy floors
+198 → 197. The full strict gate now passes 312/510 sources, with 198 still needing work.
+
+The BCBS Alabama common-six archive backlog note was stale: registry source IDs resolve to
+`sources/state-al-047b74f2fa1f6351.pdf` (Source+Rx) and
+`sources/state-al-2813052508ec5c17.pdf` (Blue Advantage). Both archive hashes and reviewed rows
+pass; there is no need to download those editions again under their old reference names.
+
+
+## Formulary Navigator JSON, November 29
+
+Two cited Virginia JSON URLs now have a scoped contract: require the pinned public profile,
+nonempty Drug_Information, eleven-digit ASCII NDC strings, literal known tiers and boolean
+PA/ST/QL/OTC fields. Group only identical product labels, tiers and gates, retaining every NDC.
+Keep false PA separate from non-preferred status; never infer PA from that tier alone. Reject
+conflicting coverage for one NDC before writing rows or changing its index entry.
+
+Anthem Cardinal Care v78 (October 1, 2026) yields 40,265 product groups from all 169,059 unique
+NDCs. Independent distinct-tuples counting matches the group total. NDC-weighted tiers match
+90,890 Preferred / 78,169 Non-Preferred; weighted gates match PA 28,223, ST 0, QL 30,899 and
+OTC 46,714. Product-group floor 32,212 replaces the one-row presence check. Four fixtures cover
+identity, grouping/traceability, flags, malformed inputs, conflicting NDCs and atomic driver writes.
+Protected sources 66 → 67; legacy floors 197 → 196. Existing clinical records are untouched.
+
+Aetna Better Health VA v37 (November 1, 2026) fails closed: NDCs 33342058607 and 33342058507
+are each listed under both Dapagliflozin and Dapagliflozin Propanediol, with Preferred/QL versus
+State PDL Non-Preferred/no-QL status. Twelve further duplicate NDCs only vary label text.
+Do not drop the contradictory records or select a winner. No output or reviewed floor is
+created for this archive; it remains a source-side conflict requiring a corrected edition and
+reviewed pin update. This is not an empty benefit or another unsupported-JSON parser gap.
+
+All 67 reviewed archives pass serial replay. Two isolated Anthem JSON refreshes retain
+identical row/index bytes. Full strict gate: 313/510 pass, 197 need work; Aetna stays blocked,
+with no acceptance or changed pin. The VA audit reads 19 formerly unsupported HealthKeepers
+checks (15 OK, three NOT_FOUND, one mismatch); its other document scopes remain unsupported.
+
+
+## Kaiser California table geometry, November 29
+
+California's three-column table has a multiline header and thin rules drawn per column;
+Kaiser MAS has a different header and full-width borders. Reuse cell parsing with scoped
+header/column validation and collect California's drug-column rules. Unknown populated tiers
+or an identifiable unreadable table fail. Introductory examples and the alphabetic index stay
+outside the main-table scope.
+
+All 3,241 products on 88 pages (12–99) independently match tiers 1: 2,031, 2: 868, 4: 342;
+MB 862, QL 462 and LD 14 also match. The preliminary 3,145 count omitted the first main-table
+page and low-positioned words; full-page header/border checks resolved the difference.
+Floor 1 → 2,593. Common-six Kaiser checks: 55 OK, three NOT_FOUND, four ambiguities, zero
+skips. Medi-Cal still accounts for 96 skipped California checks. No source pins, clinical
+records or audit acceptances changed. Protected sources 67 → 68; legacy floors 196 → 195.
+
+Validation: 44 reader fixtures, all 68 reviewed archived replays and the full suite (5,778 app
+tests) pass. Isolated double extraction and double registry builds produce identical bytes.
+Full strict gate: 314/510 pass, 196 need work; the outstanding gaps remain visible.
+
+## Highmark Formulary Navigator class results, November 30
+
+The 127 cited result pages for site 8103967260 contain real five-cell drug tables; the
+MassHealth-specific HTML reader returned no rows. A source-scoped reader now validates the
+exact headers, one result table, publisher-declared result count and known icon/title pairs.
+Only the primary brand/generic label becomes the drug name. Secondary generic references
+are retained separately, outside audit matching; mobile class copies and legends are excluded.
+Unexpected icons, changed titles, malformed cells or count mismatches fail before row writes.
+
+Independent per-page checks match all 2,788 result rows and PA 1,372 / QL 1,142 / day-limit 379
+markers. Numeric tiers: 1 = 839, 2 = 207, 3 = 1,738; four status cells are nonnumeric (three
+member-note icons, one special tier). All literal status/notes remain in the extracted rows.
+Tier 3's literal Non-Formulary label does not establish clean coverage. The auditor leaves such
+coverage claims ambiguous; it also leaves 201 rows with opaque member/change/special-status
+notes for policy review. No source claims or acceptance entries have been rewritten.
+
+113 multirow floors now protect 80% of their observed rows (at least two). The 14 single-product
+pages keep a one-row floor and remain outside multirow replay selection; the full source gate
+still checks their current caches. The search landing page has no product table and remains
+unsupported. Reviewed multirow sources 68 → 181; one-row sources 195 → 82. This count includes
+14 known legitimate singleton result pages and does not mean 82 unsupported documents.
+Two complete isolated extractions produce identical bytes for 127 row files plus their index.
+
+Validation: all 181 reviewed archived sources replay with zero failures. Full strict gate
+441/510 pass, 69 need work. Six Pennsylvania-guide audit: Highmark 103 OK, 34 ambiguous,
+117 mismatches, zero skips or acceptances. Of the mismatches, 116 come from the auditor
+conflating explicit nonformulary status with physical absence; one PA mismatch needs source
+review. These are triage findings, not 117 proven data errors. Registry builds are byte-stable.
+
+### Nonformulary claim semantics follow-up
+
+The audit now distinguishes an explicit nonformulary designation from a literal claim that a
+product is absent. Explicit absence remains contradictory when a row exists; a missing row
+cannot prove a nonformulary designation. A nonformulary claim requires a source designation,
+and any asserted PA/ST flags must also match. Unspecified legacy source status and opaque
+notes remain ambiguous. Generic aliases cannot establish a named product's status.
+Preferred rows with an explicit nonformulary tier retain that expectation; quoted exception
+routing does not assert a PA icon. This fixes the tadalafil finding without changing its
+already-correct record.
+
+The same six-guide Highmark audit now yields 216 OK, 38 ambiguous, zero mismatches/skips or
+acceptances. No clinical edits or review acceptances were used. The 38 findings still need
+exact policy/name/strength review. Other payers in this audit retain 288 unsupported checks.
+
+### Acceptance review boundaries, November 30
+
+Raw source text alone no longer carries an older review across changes to claimed tier/reason
+or decoded row facts. New claim/source fingerprints bind all matched rows and their archive
+editions. The 274 older entries remain history and are not silently migrated. MA rerun:
+2,221 OK, seven mismatches, 82 missing, two age-qualified, 214 ambiguities and 35 skipped;
+zero accepted. Highmark six-guide result remains 216 OK / 38 ambiguous, with zero acceptances.
+No clinical records or real acceptance ledger entries were changed.
+
+### Table 3 archival pin, November 30
+
+Captured and secret-scanned the cited MassHealth gastrointestinal table after a previous
+manifest timeout. The saved edition has 35 physical drug rows and 28 PA indicators, and all
+parsed facts equal the older 35-row cache. Floor 1 → 28. Archive integrity, current reader,
+rows, layout and index now agree. No clinical record or capture-date change. Double row
+extraction and registry generation are stable. Full gate 442/510 pass; 68 need work, including
+four absent archives. Protected multirow sources 181 → 182; one-row floors 82 → 81.

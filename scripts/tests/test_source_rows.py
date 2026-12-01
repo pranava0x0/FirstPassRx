@@ -1,6 +1,9 @@
 import importlib.util
+import json
 from pathlib import Path
+from typing import Optional
 import unittest
+from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
 from types import SimpleNamespace
 
@@ -13,7 +16,213 @@ def word(x: float, y: float, text: str) -> tuple:
     return (x, y, x + len(text) * 5, y + 10, text, 0, 0, 0)
 
 
+class HighmarkHtml(unittest.TestCase):
+    def fixture(self) -> str:
+        return '''<html><p>2 drug(s) found</p><table id="tblResults"><tr>
+        <th>Brand Name<br>Generic Name</th><th>Therapeutic Class<br>Sub-Class</th>
+        <th>Dose/Strength</th><th>Status</th><th>Notes &amp; Restrictions</th></tr>
+        <tr><td><span class="brandName">Example Brand Tablet 10 Mg</span>
+        <span class="genericName">reference generic</span><a>mobile class</a></td>
+        <td>Class / Subclass</td><td>Tablet 10 mg</td>
+        <td><img src="images/icon_set1_T3.gif" title="Tier 3 /Non-Formulary Drug"></td>
+        <td><img src="/images/icon_set1_QL.gif" title="Quantity Limit"></td></tr>
+        <tr><td><span class="genericName">Example Generic Tablet 20 Mg</span></td>
+        <td>Class / Subclass</td><td>Tablet 20 mg</td>
+        <td><img src="images/icon_set1_T1.gif" title="Tier 1/ Formulary Generic Drug"></td>
+        <td><img src="/images/icon_set1_PA.gif" title="Prior Authorization">
+        <img src="images/icon_restriction_note_1.gif"></td></tr></table>
+        <table id="tblRestrictionDefinition"><tr><td><img src="images/icon_set1_PA.gif"
+        title="Prior Authorization">Legend, not another drug</td></tr></table></html>'''
+
+    def test_result_cells_keep_product_status_and_independent_icons(self) -> None:
+        rows, stats = P.extract_highmark_html(self.fixture())
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'Example Brand Tablet 10 Mg')
+        self.assertEqual(rows[0]['genericReference'], 'reference generic')
+        self.assertNotIn('mobile class', rows[0]['drug'])
+        self.assertEqual(rows[0]['tier'], '3')
+        self.assertEqual(rows[0]['formularyStatus'], 'nonformulary')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+        self.assertEqual(stats['declared_rows'], 2)
+
+    def test_unknown_icons_headers_counts_and_unreadable_rows_fail_closed(self) -> None:
+        for bad in [self.fixture().replace('2 drug(s)', '3 drug(s)'),
+                    self.fixture().replace('Dose/Strength', 'Unknown column'),
+                    self.fixture().replace('icon_set1_T3.gif', 'unknown.gif'),
+                    self.fixture().replace('Tier 3 /Non-Formulary Drug', 'Changed tier meaning'),
+                    self.fixture().replace('class="brandName"', 'class="unknownName"'),
+                    self.fixture().replace('<td>Tablet 10 mg</td>', '')]:
+            with self.subTest(bad=bad[:80]), self.assertRaises(ValueError):
+                P.extract_highmark_html(bad)
+
+    def test_scoped_driver_and_failed_extraction_do_not_write_rows(self) -> None:
+        url = 'https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&targetScreen=3&drugBrandListBaseTC=fixture'
+        with TemporaryDirectory() as d:
+            out = Path(d); archive = out / 'fixture.html'; archive.write_text(self.fixture())
+            index = {}
+            with patch.object(P, 'fetch', return_value=(archive, 'fixture', 'capture')):
+                P.process(url, out, True, index)
+                self.assertEqual(index[url]['layout'], 'highmark-results-html')
+                (out / 'fixture.json').unlink(); index.clear()
+                archive.write_text(self.fixture().replace('2 drug(s)', '3 drug(s)'))
+                with self.assertRaises(ValueError):
+                    P.process(url, out, True, index)
+            self.assertEqual(index, {})
+            self.assertFalse((out / 'fixture.json').exists())
+
+
+class FormularyNavigatorJson(unittest.TestCase):
+    def payload(self, records: Optional[list[dict]] = None) -> bytes:
+        item = {'ndc': '00000000001', 'ndc_label_name': 'Example Tablet 10 MG Oral',
+                'drug_tier': 'Preferred', 'prior_authorization': False, 'step_therapy': False,
+                'quantity_limit': True, 'otc': False}
+        return json.dumps({'Profile_Information': {'public_name': 'Fixture', 'formulary_version': 1},
+                           'Drug_Information': records if records is not None else [item]}).encode()
+
+    def test_json_groups_only_identical_products_and_retains_ndcs_and_independent_gates(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        second = {**first, 'ndc': '00000000002'}
+        third = {**first, 'ndc': '00000000003', 'ndc_label_name': 'Example Tablet 20 MG Oral',
+                 'drug_tier': 'Non-Preferred', 'prior_authorization': True, 'step_therapy': True}
+        rows, stats = P.extract_formulary_json(self.payload([first, second, third]), 'Fixture')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['ndcs'], ['00000000001', '00000000002'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'ST', 'QL'])
+        self.assertEqual(rows[1]['tier'], 'Non-Preferred')
+        self.assertEqual(stats['input_records'], 3)
+        self.assertEqual(stats['unique_ndcs'], 3)
+
+    def test_json_does_not_infer_pa_from_nonpreferred_or_merge_coverage_conflicts(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        row = {**first, 'drug_tier': 'State PDL Non-Preferred'}
+        rows, _ = P.extract_formulary_json(self.payload([row]), 'Fixture')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        alias = {**first, 'ndc_label_name': 'Example Alternative Label'}
+        rows, stats = P.extract_formulary_json(self.payload([first, alias]), 'Fixture')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(stats['unique_ndcs'], 1)
+        with self.assertRaisesRegex(ValueError, 'conflicting coverage.*00000000001'):
+            P.extract_formulary_json(self.payload([first, {**alias, 'prior_authorization': True}]), 'Fixture')
+
+    def test_json_rejects_wrong_profile_missing_empty_or_malformed_fields(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'profile'):
+            P.extract_formulary_json(self.payload(), 'Another plan')
+        with self.assertRaisesRegex(ValueError, 'Drug_Information'):
+            P.extract_formulary_json(self.payload([]), 'Fixture')
+        first = json.loads(self.payload())['Drug_Information'][0]
+        for key, value in [('ndc', '123'), ('ndc', '٠٠٠٠٠٠٠٠٠٠١'), ('ndc_label_name', ''), ('drug_tier', 'Unknown tier'),
+                           ('prior_authorization', 'false'), ('quantity_limit', None)]:
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    P.extract_formulary_json(self.payload([{**first, key: value}]), 'Fixture')
+        del first['step_therapy']
+        with self.assertRaises(ValueError):
+            P.extract_formulary_json(self.payload([first]), 'Fixture')
+
+    def test_json_driver_scopes_identity_to_cited_url_and_writes_only_after_validation(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json'
+        payload = self.payload().replace(b'Fixture', b'VA Anthem Cardinal Care Formulary')
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / 'source.bin'
+            source.write_bytes(payload)
+            sha = P.sha256_bytes(payload)
+            index: dict = {}
+            with patch.object(P, 'fetch', return_value=(source, sha, '2026-11-29T00:00:00Z')):
+                P.process(url, root, True, index)
+            self.assertEqual(index[url]['rows'], 1)
+            self.assertEqual(index[url]['layout'], 'formularynavigator-json')
+            source.write_bytes(self.payload())
+            with patch.object(P, 'fetch', return_value=(source, 'bad', '2026-11-29T00:00:00Z')):
+                with self.assertRaisesRegex(ValueError, 'profile'):
+                    P.process(url, root, True, index)
+            self.assertFalse((root / 'bad.json').exists())
+            self.assertEqual(index[url]['sha256'], sha)
+
+
+class SourceFetchReplay(unittest.TestCase):
+    def test_unchanged_archive_refresh_preserves_fetch_date_but_new_bytes_do_not(self) -> None:
+        url = 'https://example.com/pinned.pdf'
+        data = b'%PDF-fixture'
+        sha = P.sha256_bytes(data)
+        captured = '2026-01-01T00:00:00Z'
+        index = {url: {'sha256': sha, 'fetched_at': captured}}
+        with TemporaryDirectory() as folder, patch.object(P, 'archived_bytes', return_value=data), \
+                patch.object(P.time, 'strftime', return_value='2026-11-29T12:00:00Z'):
+            for refresh in [False, True]:
+                with self.subTest(refresh=refresh):
+                    path, actual_sha, actual_date = P.fetch(url, Path(folder), refresh, index)
+                    self.assertEqual(path.read_bytes(), data)
+                    self.assertEqual(actual_sha, sha)
+                    self.assertEqual(actual_date, captured)
+            with patch.object(P, 'archived_bytes', return_value=b'%PDF-new edition'):
+                _, changed_sha, changed_date = P.fetch(url, Path(folder), True, index)
+            self.assertNotEqual(changed_sha, sha)
+            self.assertEqual(changed_date, '2026-11-29T12:00:00Z')
+
+
 class CareFirstRows(unittest.TestCase):
+    def illinois_grid(self) -> tuple[list[tuple], list[tuple]]:
+        words = [word(26, 57, 'Drug'), word(51, 57, 'Name'), word(382, 57, 'Tier'),
+                 word(423, 57, 'Coverage'), word(470, 57, 'Requirements'),
+                 word(536, 57, 'and'), word(556, 57, 'Limits'),
+                 word(30, 80, 'Pain medicines'),
+                 word(30, 108, 'celecoxib cap 50 mg'), word(387, 105, '1'),
+                 word(434, 104, 'QL (60 capsules/30 days)'),
+                 word(30, 133, 'HYDROCODONE/IBUPROFEN (hydrocodone-ibuprofen'),
+                 word(30, 145, 'tab 5-200 mg)'), word(387, 130, '4'),
+                 word(434, 131, 'PA, QL (120 tablets/30 days)'),
+                 word(30, 170, 'ibuprofen tab 400 mg'), word(387, 167, '1'),
+                 word(30, 710, 'KEY PA = Prior Authorization')]
+        rects = [(x, lo, x, hi) for x in [362.1, 418.2] for lo, hi in
+                 [(48.2, 71.3), (104.9, 130), (130, 166), (166, 190)]]
+        return words, rects
+
+    def test_illinois_prime_header_keeps_physical_products_and_limits(self) -> None:
+        words, rects = self.illinois_grid()
+        rows = P.parse_prime_words(words, rects)
+        self.assertEqual([r['tier'] for r in rows], ['1', '4', '1'])
+        self.assertEqual(rows[1]['drug'], 'HYDROCODONE/IBUPROFEN (hydrocodone-ibuprofen tab 5-200 mg)')
+        self.assertEqual(rows[1]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[2]['notes'], '')
+        self.assertFalse(any('KEY' in r['drug'] or 'Pain medicines' in r['drug'] for r in rows))
+
+    def test_illinois_prime_requires_complete_header_and_physical_rules(self) -> None:
+        words, rects = self.illinois_grid()
+        for missing in ['Coverage', 'Requirements', 'Tier']:
+            with self.subTest(missing=missing):
+                self.assertEqual(P.parse_prime_words([w for w in words if w[4] != missing], rects), [])
+        self.assertEqual(P.parse_prime_words(words, []), [])
+
+    def test_illinois_driver_fails_on_unreadable_grid_and_dispatches_pinned_url(self) -> None:
+        words, rects = self.illinois_grid()
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        for missing in ['Tier', 'Name', 'rules']:
+            with self.subTest(missing=missing):
+                page = SimpleNamespace(get_text=lambda mode: [w for w in words if w[4] != missing],
+                    get_drawings=lambda: [] if missing == 'rules' else [{'rect': r} for r in rects])
+                document.__iter__.return_value = iter([page])
+                with patch('fitz.open', return_value=document):
+                    with self.assertRaisesRegex(ValueError, 'Unrecognized Prime formulary grid'):
+                        P.extract_prime_pdf(Path('fixture.pdf'))
+        # The introduction also has a "Coverage Requirements and Limits" heading at the left.
+        page = SimpleNamespace(get_text=lambda mode: [word(30, 60, 'Coverage'),
+            word(80, 60, 'Requirements'), word(150, 60, 'Limits')], get_drawings=lambda: [])
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            rows, stats = P.extract_prime_pdf(Path('fixture.pdf'))
+        self.assertEqual(rows, [])
+        self.assertEqual(stats['skipped_pages'], [1])
+        url = 'https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf'
+        with patch.object(P, 'extract_prime_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), source_url=url)
+            reader.assert_called_once_with(Path('fixture.pdf'))
+
     def nc_grid(self) -> tuple[list[tuple], list[tuple]]:
         words: list[tuple] = []
         rects: list[tuple] = []
@@ -84,6 +293,35 @@ class CareFirstRows(unittest.TestCase):
     def test_index_and_headerless_pages_never_become_tier_rows(self) -> None:
         words = [word(90, 10, 'atorvastatin ........ 49'), word(350, 10, 'Tier 1')]
         self.assertEqual(P.parse_carefirst_words(words, [1, 30]), [])
+
+    def test_countycare_literal_status_and_wrapped_limits_stay_in_their_cells(self) -> None:
+        words = [word(80, 50, 'Drug'), word(110, 50, 'Name'), word(350, 50, 'Drug'), word(380, 50, 'Tier'),
+                 word(424, 50, 'Requirements/Limits'), word(80, 80, 'atorvastatin'), word(350, 80, 'Preferred'),
+                 word(424, 80, 'QL'), word(80, 110, 'ROSUVASTATIN'), word(350, 110, 'Preferred-PA'),
+                 word(424, 110, 'AGE (Min 6,'), word(424, 125, 'Max 18)')]
+        self.assertEqual(P.parse_carefirst_words(words, [70, 100, 140]), [])
+        rows = P.parse_carefirst_words(words, [70, 100, 140], preferred_tiers=True)
+        self.assertEqual([r['tier'] for r in rows], ['Preferred', 'Preferred-PA'])
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'AGE'])
+        self.assertEqual(rows[1]['notes'], 'AGE (Min 6, Max 18)')
+
+    def test_countycare_rejects_unknown_or_missing_physical_tier_cells(self) -> None:
+        import fitz
+        for status in ['Unknown', None]:
+            page = MagicMock()
+            page.get_text.return_value = [word(80, 50, 'Drug'), word(110, 50, 'Name'), word(350, 50, 'Drug'),
+                                          word(380, 50, 'Tier'), word(424, 50, 'Requirements/Limits'), word(80, 80, 'drug')]
+            if status:
+                page.get_text.return_value.append(word(350, 80, status))
+            page.get_drawings.return_value = [{'items': [('re', fitz.Rect(350, 70, 424, 100))]}] if status else []
+            document = MagicMock()
+            document.__enter__.return_value = document
+            document.__len__.return_value = 1
+            document.__iter__.return_value = iter([page])
+            with patch.object(fitz, 'open', return_value=document):
+                with self.assertRaisesRegex(ValueError, 'CountyCare tier cells?'):
+                    P.extract_countycare_pdf(Path('fixture.pdf'))
 
     def test_generic_tiered_parser_still_skips_compact_and_spaced_index_leaders(self) -> None:
         for dots in ['.......', '. . . . .']:
@@ -532,6 +770,387 @@ class RuledPlanRows(unittest.TestCase):
         self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Notes'], rectangles), [])
         shifted = [(w[0], w[1] + 55, w[2], w[3] + 55, *w[4:]) for w in words]
         self.assertEqual(len(P.parse_anthem_words(shifted, [(x0, y0 + 55, x1, y1 + 55) for x0, y0, x1, y1 in rectangles])), 4)
+
+    def test_kaiser_ca_multiline_header_and_individual_column_rules(self) -> None:
+        words = [word(126, 36, 'Prescription'), word(197, 36, 'Drug'), word(227, 36, 'Name'),
+                 word(354, 30, 'Drug'), word(357, 43, 'Tier'), word(428, 30, 'Coverage'),
+                 word(398, 43, 'Requirements/Limits'), word(48, 62, 'PENICILLIN G'),
+                 word(48, 75, 'SOLN 20000 UNIT/ML'), word(348, 69, '2'), word(398, 62, 'MB'),
+                 word(48, 95, 'clopidogrel tabs 75 mg'), word(348, 95, '1'), word(398, 95, 'QL')]
+        rows = P.parse_kaiser_words(words, [58, 87, 114], [342.7, 392.4], california=True)
+        self.assertEqual([r['tier'] for r in rows], ['2', '1'])
+        self.assertEqual(rows[0]['drug'], 'PENICILLIN G SOLN 20000 UNIT/ML')
+        self.assertEqual(rows[0]['flags'], ['MB'])
+        self.assertEqual(rows[1]['flags'], ['QL'])
+        with self.assertRaisesRegex(ValueError, 'Unexpected California Kaiser tier'):
+            P.parse_kaiser_words([(w[0], w[1], w[2], w[3], '7' if w[4] == '2' else w[4], *w[5:]) for w in words], [58, 87, 114], [342.7, 392.4], california=True)
+        self.assertEqual(P.parse_kaiser_words(words, [58, 87, 114], [342.7, 392.4]), [])
+        for missing in ['Coverage', 'Prescription', 'Tier']:
+            self.assertEqual(P.parse_kaiser_words([w for w in words if w[4] != missing], [58, 87, 114], [342.7, 392.4], california=True), [])
+
+    def test_kaiser_ca_dispatch_and_unreadable_main_grid_fail_closed(self) -> None:
+        url = 'https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf'
+        with patch.object(P, 'extract_kaiser_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), url)
+            reader.assert_called_once_with(Path('fixture.pdf'), california=True)
+        page = SimpleNamespace(get_text=lambda mode: [word(126, 36, 'Prescription'),
+            word(398, 43, 'Requirements/Limits')], get_drawings=lambda: [])
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Unrecognized California Kaiser grid'):
+                P.extract_kaiser_pdf(Path('fixture.pdf'), california=True)
+
+    def test_california_anthem_full_width_grid_preserves_wrapped_products_and_flags(self) -> None:
+        words = [word(34, 40, 'Prescription'), word(108, 40, 'Drug'), word(140, 40, 'Name'),
+                 word(366, 40, 'Drug'), word(397, 40, 'Tier'),
+                 word(430, 33, 'Coverage'), word(489, 33, 'Requirements'),
+                 word(430, 47, 'and'), word(456, 47, 'Limits'),
+                 word(34, 68, 'BRAND oral tablet'), word(34, 81, '(ingredient 10 mg)'),
+                 word(380, 68, 'Tier'), word(400, 68, '4;'), word(411, 68, 'OC'), word(430, 68, 'PA; SP; QL'),
+                 word(430, 81, '(1 tablet per day)'),
+                 word(34, 104, 'generic oral tablet'), word(380, 104, 'Tier'), word(400, 104, '1')]
+        rectangles = [(356.5, 65.5, 428, 98), (356.5, 98, 428, 120)]
+        rows = P.parse_anthem_words(words, rectangles, california=True)
+        self.assertEqual([r['tier'] for r in rows], ['4', '1'])
+        self.assertEqual(rows[0]['drug'], 'BRAND oral tablet (ingredient 10 mg)')
+        self.assertEqual(rows[0]['flags'], ['PA', 'SP', 'QL'])
+        self.assertIn('(1 tablet per day)', rows[0]['notes'])
+        self.assertIn('OC', rows[0]['notes'])
+        self.assertEqual(rows[1]['notes'], '')
+        with self.assertRaisesRegex(ValueError, 'Unexpected California Anthem tier'):
+            P.parse_anthem_words([(w[0], w[1], w[2], w[3], '7;' if w[4] == '4;' else w[4], *w[5:]) for w in words], rectangles, california=True)
+        self.assertEqual(P.parse_anthem_words(words, rectangles), [])
+        self.assertEqual(P.parse_anthem_words([w for w in words if w[4] != 'Limits'], rectangles, california=True), [])
+
+    def test_california_anthem_dispatch_and_unreadable_grid_fail_closed(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf'
+        with patch.object(P, 'extract_ruled_plan_pdf', return_value=([], {})) as reader:
+            P.extract_pdf(Path('fixture.pdf'), url)
+            reader.assert_called_once_with(Path('fixture.pdf'), humana=False, california=True)
+        page = SimpleNamespace(get_text=lambda mode: [word(34, 40, 'Prescription'),
+            word(397, 40, 'Tier')], get_drawings=lambda: [])
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Unrecognized California Anthem grid'):
+                P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
+
+
+class MolinaIllinois(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(34, 40, 'Drug Name'), word(364, 34, 'Formulary'), word(374, 46, 'Status'),
+                word(430, 40, 'Requirements/Limits'), word(34, 65, '*EXAMPLE CLASS***'),
+                word(34, 85, 'BRAND TABLET (reference generic)'), word(34, 97, '10 MG'),
+                word(380, 85, 'Non-'), word(369, 97, 'Preferred'), word(430, 85, 'QL (2 EA per 1 day)'),
+                word(34, 120, 'generic tablet'), word(369, 120, 'Preferred'), word(430, 120, 'PA; SP')]
+
+    def test_status_cells_close_wrapped_products_and_preserve_explicit_restrictions(self) -> None:
+        rows, section = P.parse_molina_illinois_words(self.fixture(), [(356.25, 61, 428.25, 80), (356.5, 80, 428, 110), (356.5, 110, 428, 140)], '')
+        self.assertEqual(section, '*EXAMPLE CLASS***')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'BRAND TABLET (reference generic) 10 MG')
+        self.assertEqual(rows[0]['status'], 'Non-Preferred')
+        self.assertEqual(set(rows[0]['flags']), {'PA', 'QL'})
+        self.assertEqual(rows[1]['flags'], ['PA', 'SP'])
+        self.assertFalse(rows[1]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['formularyStatus'], 'formulary')
+
+    def test_preferred_does_not_imply_pa_and_opaque_notes_need_review(self) -> None:
+        words = [w for w in self.fixture() if w[4] != 'PA; SP']
+        row = P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')[0][0]
+        self.assertEqual(row['flags'], [])
+        words.append(word(430, 120, 'Diagnosis-specific criteria'))
+        row = P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')[0][0]
+        self.assertTrue(row['requiresPolicyReview'])
+
+    def test_bad_headers_unknown_status_and_orphan_products_fail(self) -> None:
+        for words in [[w for w in self.fixture() if w[4] != 'Formulary'],
+                      [(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'Preferred' and w[1] == 120 else w for w in self.fixture()],
+                      [w for w in self.fixture() if w[4] != 'generic tablet']]:
+            with self.assertRaises(ValueError):
+                P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')
+
+    def test_missing_header_on_a_physical_table_page_cannot_be_skipped(self) -> None:
+        import fitz
+        page = MagicMock()
+        page.get_text.return_value = [w for w in self.fixture() if w[4] != 'Formulary']
+        page.get_drawings.return_value = [{"items": [("re", fitz.Rect(356.5, 110, 428, 140), 1)]}]
+        cover = MagicMock(); cover.get_text.return_value = 'Molina Healthcare of Illinois Medicaid'
+        legend = MagicMock(); legend.get_text.return_value = 'Non-Preferred product, requires Prior Authorization and documentation of medical necessity'
+        document = MagicMock(); document.__enter__.return_value = document
+        document.__len__.return_value = 6; document.__getitem__.side_effect = lambda i: cover if i == 0 else legend
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Missing Molina Illinois table header'):
+                P.extract_molina_illinois_pdf(Path('fixture.pdf'))
+
+
+class IllinoisHfs(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(15, 30, 'Drug Class'), word(300, 30, 'Drug Name'),
+                word(470, 30, 'Dosage Form'), word(545, 30, 'Preferred'),
+                word(610, 30, 'Preferred With PA'), word(710, 30, 'Non-Preferred'),
+                word(15, 45, 'FIRST CLASS'), word(15, 56, 'CONTINUED'),
+                word(184, 45, 'EXAMPLE'), word(184, 55, 'EXTENDED RELEASE'),
+                word(462, 45, 'CP24'), word(596, 45, 'PREFERRED_WITH_PA'),
+                word(184, 65, 'OTHER'), word(462, 65, 'TABS'), word(699, 65, 'NON_PREFERRED')]
+
+    def test_physical_rows_preserve_class_wrapping_form_and_literal_status(self) -> None:
+        rows, section = P.parse_illinois_words(self.fixture(), [43, 63, 83], [43, 83], '')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'EXAMPLE EXTENDED RELEASE')
+        self.assertEqual(rows[0]['dosageForm'], 'CP24')
+        self.assertEqual(rows[0]['section'], 'FIRST CLASS CONTINUED')
+        self.assertEqual(section, 'FIRST CLASS CONTINUED')
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(rows[1]['status'], 'NON_PREFERRED')
+        self.assertTrue(all(r['requiresPolicyReview'] for r in rows))
+
+    def test_headerless_class_continuations_keep_the_previous_class(self) -> None:
+        words = [w for w in self.fixture() if w[0] > 180 or w[1] < 40]
+        rows, section = P.parse_illinois_words(words, [43, 63, 83], [43, 83], 'PRIOR PAGE CLASS')
+        self.assertEqual(section, 'PRIOR PAGE CLASS')
+        self.assertEqual(rows[1]['section'], section)
+        preferred = [(*w[:4], 'PREFERRED', *w[5:]) if w[4] == 'PREFERRED_WITH_PA' else w for w in words]
+        preferred = [(530, *w[1:]) if w[4] == 'PREFERRED' else w for w in preferred]
+        self.assertEqual(P.parse_illinois_words(preferred, [43, 63, 83], [43, 83], section)[0][0]['flags'], [])
+
+    def test_headerless_page_and_qualified_preferred_status_keep_literal_text(self) -> None:
+        words = [(w[0], w[1]-28.12, w[2], w[3]-28.12, *w[4:]) for w in self.fixture() if w[1] > 40 and w[0] > 180]
+        words += [word(700, 37, '(only scabies under 4 y/o)')]
+        rows, _ = P.parse_illinois_words(words, [14.88, 34.88, 54.88], [14.879999, 54.879999], 'PRIOR CLASS', header_required=False)
+        self.assertEqual(len(rows), 2)
+        self.assertIn('(only scabies under 4 y/o)', rows[1]['notes'])
+        self.assertEqual(rows[0]['section'], 'PRIOR CLASS')
+
+    def test_bad_headers_status_columns_or_incomplete_products_fail_closed(self) -> None:
+        for words in [[w for w in self.fixture() if w[4] != 'Dosage Form'],
+                      [w for w in self.fixture() if w[4] != 'CP24'],
+                      [(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'NON_PREFERRED' else w for w in self.fixture()],
+                      [(530, *w[1:]) if w[4] == 'NON_PREFERRED' else w for w in self.fixture()]]:
+            with self.assertRaises(ValueError):
+                P.parse_illinois_words(words, [43, 63, 83], [43, 83], '')
+
+
+class IbxSelect(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        words = []
+        for offset in [0, 275]:
+            words.extend([word(40+offset, 40, 'DRUG'), word(78+offset, 40, 'NAME'), word(118+offset, 40, '+'),
+                word(145+offset, 34, 'DRUG'), word(148+offset, 46, 'TIER'),
+                word(200+offset, 34, 'REQUIREMENTS/'), word(200+offset, 46, 'LIMITS')])
+        return words + [word(40, 70, 'example extended'), word(45, 82, 'release'),
+            word(150, 76, 'NPD, SP'), word(210, 76, 'PA, QL'),
+            word(315, 70, 'another cream'), word(425, 70, 'G'), word(485, 70, 'R')]
+
+    def test_tier_cells_keep_wrapping_letter_tiers_and_independent_flags(self) -> None:
+        rows = P.parse_ibx_words(self.fixture(), [(130, 65, 198, 100), (405, 65, 473, 100)])
+        self.assertEqual(rows[0]['drug'], 'example extended release')
+        self.assertEqual(rows[0]['tier'], 'NPD, SP')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL', 'SP'])
+        self.assertEqual(rows[1]['flags'], ['R'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+
+    def test_nonpreferred_alone_is_not_pa_and_unknown_cells_fail(self) -> None:
+        plain = [w for w in self.fixture() if w[4] != 'PA, QL']
+        row = P.parse_ibx_words(plain, [(130, 65, 198, 100)])[0]
+        self.assertNotIn('PA', row['flags'])
+        for words in [[(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'NPD, SP' else w for w in plain],
+                      [w for w in plain if w[4] not in ['example extended', 'release']],
+                      [w for w in plain if w[4] != 'LIMITS']]:
+            with self.assertRaises(ValueError):
+                P.parse_ibx_words(words, [(130, 65, 198, 100)])
+
+    def test_overprinted_complete_header_and_empty_last_half(self) -> None:
+        words = [w for w in self.fixture() if w[0] < 307]
+        duplicate = words + [w for w in words if w[1] < 60]
+        self.assertEqual(len(P.parse_ibx_words(duplicate, [(130, 65, 198, 100)])), 1)
+
+
+class WellcarePdp(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(34, 29, 'Drug'), word(74, 29, 'Name'), word(338, 29, 'Drug'),
+                word(342, 51, 'Tier'), word(386, 29, 'Requirements'), word(495, 29, '/'),
+                word(507, 29, 'Limits'), word(34, 80, 'ANTIFUNGALS'),
+                word(34, 110, 'example extended'), word(34, 125, 'release 10 mg'),
+                word(350, 117, '5^'), word(386, 117, 'PA-NS; QL'),
+                word(34, 150, 'another injection'), word(350, 150, '4'), word(386, 150, 'B/D')]
+
+    def test_physical_bands_preserve_tiers_supply_and_conditional_flags(self) -> None:
+        rows = P.parse_wellcare_words(self.fixture(), [76, 106, 145, 180])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'example extended release 10 mg')
+        self.assertEqual(rows[0]['tier'], '5')
+        self.assertIn('30-day', rows[0]['notes'])
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+        self.assertTrue(rows[1]['requiresPolicyReview'])
+
+    def test_missing_name_unknown_tier_and_header_fail(self) -> None:
+        for words in [[w for w in self.fixture() if w[0] != 34],
+                      [(*w[:4], '9', *w[5:]) if w[4] == '5^' else w for w in self.fixture()],
+                      [w for w in self.fixture() if w[4] != 'Limits']]:
+            with self.assertRaises(ValueError):
+                P.parse_wellcare_words(words, [76, 106, 145, 180])
+
+    def test_numeric_tier_mail_limit_and_prose_policy_notes(self) -> None:
+        for notes, flags, review in [('NM', ['NM'], False),
+                ('A third dose requires PA', ['PA'], True), ('Only NDC 00000000001 covered', [], True)]:
+            words = [(*w[:4], notes, *w[5:]) if w[4] == 'B/D' else w for w in self.fixture()]
+            row = P.parse_wellcare_words(words, [76, 106, 145, 180])[1]
+            self.assertEqual(row['flags'], flags)
+            self.assertEqual(row['requiresPolicyReview'], review)
+
+
+class TennCarePdl(unittest.TestCase):
+    def fixture(self, annotation: str = 'PA < 18 years, QL') -> list[dict]:
+        return [{'bbox': (42, 90, 130, 99), 'origin': (42, 97), 'size': 9,
+                 'text': 'example extended', 'font': 'Calibri'},
+                {'bbox': (42, 101, 130, 110), 'origin': (42, 108), 'size': 9,
+                 'text': 'release tablet', 'font': 'Calibri'},
+                {'bbox': (140, 100, 210, 106), 'origin': (140, 105), 'size': 6,
+                 'text': annotation, 'font': 'Calibri'}]
+
+    def test_whole_cell_retains_conditional_pa_and_wrapped_name(self) -> None:
+        row = P.parse_tenncare_cell(self.fixture(), 36, 306, 85, 115, True, 'Class')[0]
+        self.assertEqual(row['drug'], 'example extended release tablet')
+        self.assertEqual(row['flags'], ['PA', 'QL'])
+        self.assertTrue(row['notes'].startswith('PA < 18 years, QL'))
+        self.assertFalse(row['requiresPolicyReview'])
+        self.assertIsNone(row['tier'])
+
+    def test_nonpreferred_legend_and_special_conditions_are_distinct(self) -> None:
+        row = P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, False, 'Class')[0]
+        self.assertEqual(row['flags'], ['QL', 'PA'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('ID'), 36, 306, 85, 115, True, 'Class')[0]['requiresPolicyReview'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, True,
+            'BESMART Network Providers Only')[0]['requiresPolicyReview'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('QL'), 36, 306, 85, 115, False,
+            'Class', header_notes='ID')[0]['requiresPolicyReview'])
+
+    def test_empty_na_and_orphaned_annotations(self) -> None:
+        self.assertEqual(P.parse_tenncare_cell([], 36, 306, 85, 115, True, 'Class'), [])
+        na = self.fixture()[:1]; na[0]['text'] = 'N/A'
+        self.assertEqual(P.parse_tenncare_cell(na, 36, 306, 85, 115, True, 'Class'), [])
+        with self.assertRaises(ValueError):
+            P.parse_tenncare_cell(self.fixture()[2:], 36, 306, 85, 115, True, 'Class')
+        with self.assertRaises(ValueError):
+            P.parse_tenncare_cell(self.fixture('UNKNOWN'), 36, 306, 85, 115, True, 'Class')
+
+    def test_small_form_word_stays_after_name_and_opaque_note_stays_unresolved(self) -> None:
+        spans = self.fixture()[:1]
+        spans[0].update(text='Flagyl®', bbox=(42, 90, 70, 99))
+        spans.append({'bbox': (70, 89.8, 90, 95.8), 'origin': (70, 94),
+                      'size': 6, 'text': ' caps', 'font': 'Calibri'})
+        row = P.parse_tenncare_cell(spans, 36, 306, 85, 115, False, 'Class')[0]
+        self.assertEqual(row['drug'], 'Flagyl® caps')
+        opaque = P.parse_tenncare_cell(self.fixture('PAW'), 36, 306, 85, 115, False, 'Class')[0]
+        self.assertTrue(opaque['requiresPolicyReview'])
+        self.assertIn('PAW', opaque['notes'])
+        self.assertTrue(P.parse_tenncare_cell(self.fixture('PA, Q'), 36, 306, 85, 115,
+            False, 'Class')[0]['requiresPolicyReview'])
+
+    def test_driver_preserves_cross_page_context_and_requires_known_header(self) -> None:
+        def page(product: str, section: str, changed_header: bool = False) -> MagicMock:
+            spans = []
+            for x, y, text, size in [(42, 53, 'Changed' if changed_header else 'Preferred Drugs', 11),
+                    (311, 53, 'Non-Preferred Drugs', 11), (42, 72, product, 9),
+                    (311, 72, 'Other product', 9)]:
+                spans.append({'bbox': (x, y, x + 50, y + size), 'origin': (x, y + size),
+                              'size': size, 'text': text, 'font': 'Calibri'})
+            result = MagicMock()
+            result.get_text.side_effect = lambda mode=None, clip=None: (
+                {'blocks': [{'lines': [{'spans': spans}]}]} if mode == 'dict' else section if clip else 'table')
+            result.get_drawings.return_value = [{'rect': SimpleNamespace(x0=x, y0=t, y1=b, height=b-t, width=.5)}
+                for t, b in [(52, 66), (67, 95)] for x in [36, 305.8, 575.5]]
+            return result
+
+        cover = MagicMock(); cover.get_text.return_value = 'TennCare Preferred Drug List'
+        for changed in [False, True]:
+            pages = [cover, page('Abbott Diabetes Care products', 'Diabetic Supplies', changed),
+                     page('(Covered Strips Include: Example strips)', '')]
+            document = MagicMock(); document.__enter__.return_value = document
+            document.__len__.return_value = len(pages); document.__getitem__.side_effect = pages.__getitem__
+            document.__iter__.return_value = iter(pages)
+            with patch('fitz.open', return_value=document):
+                if changed:
+                    with self.assertRaises(ValueError):
+                        P.extract_tenncare_pdf(Path('fixture.pdf'))
+                else:
+                    rows, _ = P.extract_tenncare_pdf(Path('fixture.pdf'))
+                    self.assertEqual(len(rows), 3)
+                    self.assertIn('Covered Strips Include:', rows[0]['drug'])
+                    self.assertEqual(rows[0]['continuationPages'], [3])
+                    self.assertEqual(rows[0]['page'], 2)
+                    self.assertTrue(rows[0]['requiresPolicyReview'])
+
+
+class MarylandPdl(unittest.TestCase):
+    def span(self, x: float, y: float, text: str, size: float = 11) -> dict:
+        return {'bbox': (x, y, x + len(text) * 4, y + size),
+                'origin': (x, y + size), 'size': size, 'text': text, 'font': 'Calibri'}
+
+    def test_hanging_names_and_superscript_flags_preserve_status(self) -> None:
+        spans = [self.span(154.5, 90, 'example patches (all strengths except'),
+                 self.span(159, 104, '10 mg)'), self.span(210, 103, 'cc,ql', 7),
+                 self.span(156, 120, 'another (Step Therapy)')]
+        rows = P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'example patches (all strengths except 10 mg)')
+        self.assertEqual(rows[0]['flags'], ['QL'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['drug'], 'another')
+        self.assertEqual(rows[1]['flags'], ['ST'])
+        self.assertNotIn('PA', rows[1]['flags'])
+        nonpreferred = P.parse_maryland_cell([self.span(366.1, 90, 'Brand')],
+            364.1, 576, 85, 145, 'Class', preferred=False)
+        self.assertEqual(nonpreferred[0]['flags'], ['PA'])
+        self.assertIsNone(nonpreferred[0]['tier'])
+
+    def test_orphaned_wrap_and_unknown_superscript_fail(self) -> None:
+        for spans in [[self.span(159, 90, 'orphan')],
+                      [self.span(154.5, 90, 'example'), self.span(205, 89, 'xx', 7)]]:
+            with self.assertRaises(ValueError):
+                P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)
+
+    def test_step_annotation_split_across_pdf_spans(self) -> None:
+        spans = [self.span(154.5, 90, 'eszopiclone (Lunesta)('),
+                 self.span(254, 90, 'Step Therapy'), self.span(315, 90, ')')]
+        row = P.parse_maryland_cell(spans, 152.5, 364.1, 85, 145, 'Class', preferred=True)[0]
+        self.assertEqual(row['drug'], 'eszopiclone (Lunesta)')
+        self.assertEqual(row['flags'], ['ST'])
+
+
+class VirginiaEnglishPdl(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(35, 32, 'Drug'), word(65, 32, 'Name'), word(277, 32, 'Reference'),
+                word(421, 32, 'Notes'), word(35, 55, '*CLASS***'),
+                word(35, 82, 'example tablet extended'), word(35, 96, 'release 10 mg'),
+                word(277, 89, 'Reference Brand'), word(421, 89, 'PA; QL'),
+                word(35, 125, 'another tablet')]
+
+    def test_physical_rows_preserve_wrapping_blank_notes_and_reference(self) -> None:
+        rows = P.parse_virginia_words(self.fixture(), [52, 78, 120, 145])
+        self.assertEqual([r['drug'] for r in rows], ['example tablet extended release 10 mg', 'another tablet'])
+        self.assertEqual(rows[0]['genericReference'], 'Reference Brand')
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertIsNone(rows[0]['tier'])
+        self.assertEqual(rows[0]['section'], '*CLASS***')
+
+    def test_unknown_notes_missing_rules_and_orphaned_cells_fail(self) -> None:
+        for words, rules in [(self.fixture() + [word(421, 125, 'UNKNOWN')], [52, 78, 120, 145]),
+                             (self.fixture(), [52, 78, 120]),
+                             ([w for w in self.fixture() if w[1] not in [82, 96]], [52, 78, 120, 145])]:
+            with self.subTest(rules=rules), self.assertRaises(ValueError):
+                P.parse_virginia_words(words, rules)
 
 
 if __name__ == '__main__':

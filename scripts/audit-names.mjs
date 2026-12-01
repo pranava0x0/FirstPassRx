@@ -7,11 +7,19 @@ export function auditDrugText(text) {
 }
 
 export function auditRowNames(row) {
+  // Ohio glossary p.3: BvG is brand preferred over generic. Ingredient text identifies the
+  // brand; it cannot establish the generic's coverage. Strip the legend markers, which are
+  // separate flags, so e.g. ST does not stop a U-100 row matching its brand. Forms still inherit.
+  if (row.layout === 'ohio-updl-mupdf' && /\bBvG\b/i.test(row.drug ?? ''))
+    return [row.drug.replace(/\([^)]*\)/g, ' ').replace(/\b(?:BvG|AR|PA|ST)\b/gi, ' ')]
+
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
   const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
-    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) || row.layout === 'texas-pdl-mupdf'
+    (row.layout === 'countycare-mupdf' && row.generic === true) ||
+    (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
+    ['texas-pdl-mupdf', 'maryland-pdl-mupdf', 'tenncare-pdl-mupdf', 'molina-illinois-mupdf'].includes(row.layout)
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
     if (!name) continue
@@ -32,12 +40,22 @@ export function inheritAuditForms(alias, original) {
 
 export function auditFormsCompatible(a, b) {
   if (!a.size || !b.size) return true
-  const expandOral = (f) => f.size === 1 && f.has('oral') ? new Set([...f, 'tablet', 'capsule', 'liquid', 'powder']) : f
-  const [x, y] = [expandOral(a), expandOral(b)]
-  return [...x].some((f) => y.has(f)) && x.has('vaginal') === y.has('vaginal')
+  if (a.has('vaginal') !== b.has('vaginal')) return false
+  const routes = new Set(['oral', 'vaginal', 'eye', 'nasal', 'inhal'])
+  const routeA = [...a].filter(f => routes.has(f))
+  const routeB = [...b].filter(f => routes.has(f))
+  if (routeA.length && routeB.length && !routeA.some(f => routeB.includes(f))) return false
+  const formA = [...a].filter(f => !routes.has(f))
+  const formB = [...b].filter(f => !routes.has(f))
+  if (formA.length && formB.length) return formA.some(f => formB.includes(f))
+  const oralForms = new Set(['tablet', 'capsule', 'liquid', 'powder'])
+  if (!formA.length && a.has('oral')) return !formB.length || formB.some(f => oralForms.has(f))
+  if (!formB.length && b.has('oral')) return !formA.length || formA.some(f => oralForms.has(f))
+  // A route-only label leaves the dosage form unspecified.
+  return routeA.length > 0 && routeB.length > 0
 }
 
 // A generic alias cannot establish that a named product is present on the list.
-export function auditMatchConfidence({ match, strengthMiss, via, brandish, claim }) {
-  return match === 'exact' && !strengthMiss && !(via === 'alias' && (brandish || claim === 'absent')) ? 'high' : 'low'
+export function auditMatchConfidence({ match, strengthMiss, formMiss, via, brandish, claim }) {
+  return match === 'exact' && !strengthMiss && !formMiss && !(via === 'alias' && (brandish || claim === 'absent' || claim === 'nonformulary')) ? 'high' : 'low'
 }

@@ -128,4 +128,147 @@ describe('a barrier on other strengths (UAT-002)', () => {
   it('keeps every listing when the question names no strength', () => {
     expect(productFindings(ny, 'metformin hydrochloride oral tablet').length).toBe(2)
   })
+
+  it('does not substitute a plan’s only named strength for a disjoint request', () => {
+    const otherPlan = { ...ny, paRequired: [] }
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 625mg/750mg')).toEqual([])
+    expect(productFindings(ny, 'metformin hcl oral tablet 250mg')).toEqual([])
+  })
+
+  it('does not equate a value in a different unit dimension or the wrong mass scale', () => {
+    const otherPlan = { ...ny, paRequired: [] }
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 0.5 mcg')).toEqual([])
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 500 mL')).toEqual([])
+    expect(productFindings(otherPlan, 'metformin hcl oral tablet 0.5 g').map(r => r.label)).toEqual(['First-pass option'])
+  })
+
+  it('compares concentrations as ratios rather than sharing their volume token', () => {
+    const liquid = { ...ny, preferredAgent: { ...ny.preferredAgent, inn: 'metformin hydrochloride oral solution', brand: null, strength: '100 mg/5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 200 mg/5 mL')).toEqual([])
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 20 mg/mL').map(r => r.label)).toEqual(['First-pass option'])
+    expect(productFindings(liquid, 'metformin hydrochloride oral solution 0.02 g/mL').map(r => r.label)).toEqual(['First-pass option'])
+  })
+})
+
+describe('equivalent percentage and mass-ratio cream strengths', () => {
+  const guides = (rawData as Formulary).guides
+  const pa = guides.find(g => g.id === 'pa-menopause')!.records.find(r => r.payerId === 'ibx-commercial' && r.classId === 'vaginal')!
+  const ma = guides.find(g => g.id === 'ma-menopause')!
+
+  it.each(['bcbsma', 'tufts', 'harvardpilgrim'])('matches Pennsylvania mass-ratio cream to %s percentage cream', payer => {
+    const target = ma.records.find(r => r.payerId === payer && r.classId === 'vaginal')
+    expect(target).toBeDefined()
+    expect(productFindings(target!, preferredLabel(pa.preferredAgent)).length).toBeGreaterThan(0)
+    expect(productFindings(pa, preferredLabel(target!.preferredAgent)).length).toBeGreaterThan(0)
+    expect(productFindings(target!, 'estradiol · 1mg/g vaginal cream')).toEqual([])
+  })
+
+  it('does not infer a volume concentration from an unspecified percentage basis', () => {
+    const liquid = { ...pa, preferredAgent: { ...pa.preferredAgent, inn: 'estradiol topical solution', brand: null, strength: '0.01%' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'estradiol topical solution · 0.1 mg/mL')).toEqual([])
+  })
+})
+
+describe('explicit strength ranges', () => {
+  const guides = (rawData as Formulary).guides
+  const meridian = guides.find(g => g.id === 'il-menopause')!.records.find(r => r.payerId === 'meridian' && r.classId === 'est-td')!
+  const carefirst = guides.find(g => g.id === 'md-menopause')!.records.find(r => r.payerId === 'carefirst' && r.classId === 'est-td')!
+
+  it('retains the CareFirst patch strength within Meridian’s stated range', () => {
+    expect(productFindings(meridian, preferredLabel(carefirst.preferredAgent)).length).toBeGreaterThan(0)
+  })
+
+  it.each(['0.025', '0.05', '0.1'])('includes the %s mg patch within the range', amount => {
+    expect(productFindings(meridian, `estradiol transdermal · ${amount} mg/24 hr`).length).toBeGreaterThan(0)
+  })
+
+  it.each(['0.01', '0.2'])('excludes %s mg outside the range', amount => {
+    expect(productFindings(meridian, `estradiol transdermal · ${amount} mg/24 hr`)).toEqual([])
+  })
+
+  it('retains units in a range and does not turn slash-separated strengths into a continuum', () => {
+    const range = { ...meridian, preferredAgent: { ...meridian.preferredAgent,
+      strength: 'multiple strengths (25 mcg–0.1 mg/24 hr)' }, alternatives: [], paRequired: [] }
+    expect(productFindings(range, 'estradiol transdermal · 0.05 mg/24 hr').length).toBeGreaterThan(0)
+    expect(productFindings(range, 'estradiol transdermal · 0.05 mcg/24 hr')).toEqual([])
+    const discrete = { ...range, preferredAgent: { ...range.preferredAgent, strength: '0.025 / 0.05 / 0.1 mg/24 hr' } }
+    expect(productFindings(discrete, 'estradiol transdermal · 0.075 mg/24 hr')).toEqual([])
+  })
+})
+
+
+describe('discrete strengths with a shared unit', () => {
+  const guides = (rawData as Formulary).guides
+  const meridian = guides.find(g => g.id === 'il-menopause')!.records.find(r => r.payerId === 'meridian' && r.classId === 'est-oral')!
+  const kentucky = guides.find(g => g.id === 'ky-menopause')!.records.find(r => r.payerId === 'ky-medicaid' && r.classId === 'est-oral')!
+
+  it('retains Kentucky’s 1 mg tablet against Meridian’s explicit list', () => {
+    expect(productFindings(meridian, preferredLabel(kentucky.preferredAgent)).length).toBeGreaterThan(0)
+  })
+  it.each(['0.5', '1', '2'])('includes the explicitly listed %s mg tablet', amount => {
+    expect(productFindings(meridian, `estradiol oral tablet · ${amount} mg`).length).toBeGreaterThan(0)
+  })
+  it.each(['0.75', '1.5', '3'])('does not interpolate %s mg between discrete values', amount => {
+    expect(productFindings(meridian, `estradiol oral tablet · ${amount} mg`)).toEqual([])
+  })
+  it('preserves a unit on each comma-separated dose', () => {
+    const mixed = { ...meridian, preferredAgent: { ...meridian.preferredAgent, strength: 'oral tablet, 500 mcg, 1 mg, 2 mg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(mixed, 'estradiol oral tablet · 0.5 mg').length).toBeGreaterThan(0)
+    expect(productFindings(mixed, 'estradiol oral tablet · 500 mg')).toEqual([])
+  })
+})
+
+
+describe('albuterol HFA sulfate/base strength equivalence', () => {
+  const il = (rawData as Formulary).guides.find(g => g.id === 'il-inhalers')!
+  it.each(['molina-il', 'bcbs-illinois-commercial'])('retains %s Ventolin at 108 mcg sulfate for 90 mcg base', payer => {
+    const target = il.records.find(r => r.classId === 'saba' && r.payerId === payer)!
+    expect(productFindings(target, brand).some(f => /Ventolin/i.test(f.matched))).toBe(true)
+    expect(productFindings(target, brand.replace('90 mcg', '180 mcg'))).toEqual([])
+  })
+  it('applies the equivalence in the reverse direction', () => {
+    expect(productFindings(record, 'VENTOLIN HFA (albuterol sulfate) 108 mcg/act').length).toBeGreaterThan(0)
+  })
+  it('does not apply an inhaler conversion to other products or nebulizer solutions', () => {
+    const solution = { ...record, preferredAgent: { ...record.preferredAgent, inn: 'albuterol nebulizer solution', brand: null, strength: '108 mcg/mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(solution, 'albuterol nebulizer solution · 90 mcg/mL')).toEqual([])
+    const unrelated = { ...record, preferredAgent: { ...record.preferredAgent, inn: 'fluticasone HFA', brand: null, strength: '108 mcg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(unrelated, 'fluticasone HFA · 90 mcg')).toEqual([])
+  })
+})
+
+
+describe('thousands separators versus discrete dose lists', () => {
+  const ma = (rawData as Formulary).guides.find(g => g.id === 'ma-pain')!.records.find(r => r.payerId === 'masshealth' && r.classId === 'muscle-relaxant')!
+  it('retains the explicitly listed 1,000 mg methocarbamol PA finding', () => {
+    expect(productFindings(ma, 'Methocarbamol oral tablet 1000 mg').map(f => f.label)).toContain('PA required')
+    expect(productFindings(ma, 'Methocarbamol oral tablet 1 mg')).toEqual([])
+    expect(productFindings(ma, 'Methocarbamol oral tablet 0 mg')).toEqual([])
+  })
+  it('normalizes thousands in a concentration numerator before taking its ratio', () => {
+    const liquid = { ...ma, preferredAgent: { ...ma.preferredAgent, inn: 'methocarbamol oral solution', brand: null, strength: '1,000 mg/5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'methocarbamol oral solution · 200 mg/mL').length).toBeGreaterThan(0)
+    expect(productFindings(liquid, 'methocarbamol oral solution · 0 mg/mL')).toEqual([])
+  })
+  it('keeps a decimal dose list separate from numeric grouping', () => {
+    const mixed = { ...ma, preferredAgent: { ...ma.preferredAgent, inn: 'methocarbamol oral tablet', brand: null, strength: '0.5,500 mg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(mixed, 'methocarbamol oral tablet · 0.5 mg').length).toBeGreaterThan(0)
+    expect(productFindings(mixed, 'methocarbamol oral tablet · 500 mg').length).toBeGreaterThan(0)
+  })
+})
+
+
+describe('shared concentration numerators', () => {
+  const il = (rawData as Formulary).guides.find(g => g.id === 'il-diabetes')!.records.find(r => r.payerId === 'bcbs-illinois-commercial' && r.classId === 'glp1')!
+  it.each(['0.75', '1.5', '3', '4.5'])('retains the explicitly listed Trulicity %s mg/0.5 mL', amount => {
+    expect(productFindings(il, `Trulicity (dulaglutide) · ${amount} mg/0.5 mL subcutaneous pen`).length).toBeGreaterThan(0)
+  })
+  it.each(['0.5', '2', '6'])('does not interpolate %s mg/0.5 mL into the list', amount => {
+    expect(productFindings(il, `Trulicity (dulaglutide) · ${amount} mg/0.5 mL subcutaneous pen`)).toEqual([])
+  })
+  it('applies the shared denominator to comma lists and normalizes dimensions', () => {
+    const comma = { ...il, preferredAgent: { ...il.preferredAgent, strength: 'subcutaneous pen, 0.75, 3, 4.5 mg/0.5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(comma, 'Trulicity (dulaglutide) · 1.5 mg/mL subcutaneous pen').length).toBeGreaterThan(0)
+    expect(productFindings(comma, 'Trulicity (dulaglutide) · 0.75 mg/mL subcutaneous pen')).toEqual([])
+  })
 })

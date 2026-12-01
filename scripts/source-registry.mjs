@@ -78,22 +78,24 @@ export function rowShapeProblems(rows) {
   return problems
 }
 
+export function rowCacheProblems(entry, rowData, signature) {
+  if (!rowData) return ['MISSING_EXTRACTION']
+  const problems = []
+  if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
+  if (!signature || rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
+  if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
+  else problems.push(...rowShapeProblems(rowData.rows))
+  if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
+  if (rowData.stats?.failed_pages?.length) problems.push('FAILED_PAGES')
+  return problems
+}
+
 export function sourceProblems(entry, archive, bytes, rowData, signature, archiveOnly = false) {
   const problems = []
   if (!entry.sha256 || !archive || !bytes) problems.push('MISSING_ARCHIVE')
   else {
     if (archive.sha256 !== entry.sha256 || digest(bytes) !== entry.sha256 || bytes.length !== entry.bytes) problems.push('ARCHIVE_DRIFT')
-    if (!archiveOnly && entry.minRows > 0) {
-      if (!rowData) problems.push('MISSING_EXTRACTION')
-      else {
-        if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
-        if (rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
-        if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
-        else problems.push(...rowShapeProblems(rowData.rows))
-        if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
-        if (rowData.stats?.failed_pages?.length) problems.push('FAILED_PAGES')
-      }
-    }
+    if (!archiveOnly && entry.minRows > 0) problems.push(...rowCacheProblems(entry, rowData, signature))
   }
   return problems
 }
@@ -123,7 +125,11 @@ async function main() {
   if (JSON.stringify(scopes(registry)) !== JSON.stringify(scopes(current))) throw new Error('Source registry scopes are stale; sources:build and review')
   if (args.includes('--check-registry')) { console.log(`Registry scopes match ${registry.length} cited documents.`); return }
   const only = args.find((a) => a.startsWith('--only='))?.slice(7)
-  const targets = registry.filter((r) => (!cached || r.minRows > 1) && (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
+  // Explicit one-row floors represent reviewed singleton documents. The default one-row
+  // floor is only a legacy placeholder and must not silently become a reviewed source.
+  const reviewedFloors = read('scripts/data/source-row-floors.json')
+  const targets = registry.filter((r) => (!cached || r.minRows > 1 || (r.minRows === 1 && reviewedFloors[r.url] === 1)) &&
+    (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
   if (!targets.length) throw new Error(cached ? 'No source with a reviewed row floor matches this selection' : 'No source matches --only')
   const signature = digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12)
   const archives = latestArchives(manifest)

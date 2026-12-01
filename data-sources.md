@@ -343,3 +343,257 @@ Texas Medicaid appendices remain open. New state coverage remains behind the UAT
 The resulting NC common-six audit is **not a clean clinical validation**: it surfaces tier,
 PA and exact-product/indication findings queued at the top of backlog.md, plus unsupported
 Medicaid rows. No audit acceptances were added and no coverage claim was automatically changed.
+
+
+### Illinois Prime six-tier Marketplace — 2026-11-29
+
+The pinned November 2026 IL edition now has a physical-row reader: 3,768 products on
+136 main-table pages (16–151), independently matching tier and PA/QL/LD/SP counts.
+Reviewed floor 3,015 replaces the one-row presence check. Wrapped names/notes stay in their
+own cells; introductory prose and the index stay excluded. An unreadable main grid fails
+explicitly. No source bytes or capture dates changed. See docs/source-registry.md for counts.
+BCBS Illinois common-six audit: 84 OK, two absent matches, two thyroid ambiguities, no skips;
+other IL payers remain unsupported (927 skipped checks). No source finding was accepted.
+Anthem CA and Maryland Medicaid/Aetna remain separate closeable reader gaps.
+
+
+### Ohio BvG audit identity — 2026-11-29
+
+UPDL glossary p.3 explicitly defines BvG as brand preferred over generic. For this layout,
+BvG rows contribute the bare brand, not the parenthetical ingredient alias. Remove the legend
+markers from the name key, retain the raw row's forms and separate restriction flags, and
+require independent generic evidence. An absent generic must remain NOT_FOUND; Tresiba U-100
+step wording must not match the U-200 PA row. Both have isolated CLI regressions.
+
+Full Ohio audit: 1,785 OK, 63 NOT_FOUND, 185 mismatches, 179 ambiguous, one skipped; zero
+accepted. Only Ohio Medicaid changed: 524 OK, 31 NOT_FOUND, 18 mismatches, 55 ambiguous.
+This is 18 fewer unresolved findings, not a cleared state. Procentra and Protonix AR rows
+still need age-rule handling; one fluticasone/salmeterol Diskus claim remains ambiguous.
+Canonical records, source rows and archive bytes are unchanged.
+
+
+### California Anthem Select — 2026-11-29
+
+Full-width physical tier cells now recover all 2,195 rows on 91 pages, matching independent
+numeric tier and PA/ST/SP/LD counts. Preserve OC/$0 tier annotations in notes. Reviewed floor
+1,756; exact California header and unknown-tier failures have regression tests. No source bytes,
+capture dates or coverage records changed. Common-six: Anthem 86 OK, one ambiguity, zero skips;
+Kaiser/Medi-Cal remain open (158 skipped checks). See docs/source-registry.md for exact counts.
+
+
+### Alabama older cited PDL — 2026-11-29
+
+July 1 edition: the existing repaired reader yields 1,457 rows on every table page (2–28,
+independently counted 27 headers). Reviewed beginning/end/continuation rows and three status
+columns; floor raised to 1,166 as a regression baseline. No source bytes, captures, records or
+reader code changed. Both common-six BCBS archives already exist under current registry paths;
+source-ID naming differences were mistaken for absent files. Both source gates pass.
+
+
+### Virginia structured formularies — 2026-11-29
+
+- Anthem Cardinal Care JSON v78: all 169,059 NDCs retained in 40,265 identical-product/tier/gate
+  groups, independently counted. Explicit booleans remain separate from preferred status.
+  Floor 32,212; profile, type, conflict and atomic-write fixtures protect the new reader.
+- Aetna Better Health VA JSON v37: **source-side contradiction, not an extraction gap**.
+  Dapagliflozin NDCs 33342058607 / 33342058507 have both Preferred with QL and State PDL
+  Non-Preferred without QL entries. The reader rejects this archive before writing output.
+  Do not repeatedly re-gather this pinned edition or discard one variant. Needs a corrected
+  publisher edition, source review and explicit pin update; no reviewed floor added.
+
+Sources: existing pinned `fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json`
+and `fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json`. No network refresh,
+source bytes, capture dates, canonical coverage records or acceptance entries changed.
+
+
+### Kaiser California commercial HMO — 2026-11-29
+
+The scoped multiline-header/column-rule reader recovers 3,241 rows on every main-table page
+(12–99, 88 pages). Independent tier counts 2,031/868/342 and MB/QL/LD indicators match exactly.
+Floor 2,593. Common-six: 55 OK, three missing matches, four ambiguities, no Kaiser skips;
+Medi-Cal's 96 checks remain unsupported. Exact source bytes and record claims are unchanged.
+Two parser/driver fixtures protect wrapped names, header/column recognition and tier failures.
+
+### Washington Apple Health workbook — 2026-11-30 preflight
+
+Pinned `sources/wa-medicaid-common6-2026-11.bin` is a real XLSX (PDL and KEY sheets),
+not an empty source. PDL has 126,334 populated identifier rows: 98,448 NDC, 19,201 UPC,
+8,685 HRI. Coverage type is CP 72,931; CA 11,937; CM 11,111; NC 20,130; blank 10,225.
+Pharmacy PA is Y 15,981; N 107,345; conditional C 2,985; blank 23. The KEY explicitly
+distinguishes pharmacy-only, medical-only, both, noncovered and policy-dependent PA.
+KEY's later column ordering differs from the PDL header, so use named headers, not offsets.
+
+Reader remains unsupported and its floor remains unreviewed. A valid implementation must
+stream the 112 MB sheet XML, retain identifier type/strength/form and benefit scope, reject
+unknown coverage, and handle conditional policy gates without converting them to blanket PA
+or unrestricted coverage. Do not run the generic HTML/PDF reader or raise the floor merely
+from workbook row counts. No need to re-fetch this pinned edition to establish its format.
+
+### Highmark class-result HTML — 2026-11-30
+
+All 127 cited site-8103967260 result pages now parse their literal product/status/restriction
+cells. All 2,788 rows match each page's displayed count; independent per-page PA/QL/day-limit
+counts also agree. 113 multirow floors raised; 14 genuine singleton pages retain floor 1.
+The landing page still has no result table. Secondary generic labels are references, not
+independent generic coverage evidence. Tier-3 nonformulary status and 201 opaque policy-note
+rows cannot establish unrestricted coverage. Follow up those notes from their policies before
+changing clinical claims; do not convert audit findings into blanket acceptances.
+
+### MassHealth Table 3 archive recovery — 2026-11-30
+
+The old 35-row cache was usable data without an archive pin; the old manifest attempt timed
+out. The targeted archiver now receives HTTP 200 and saves `sources/masshealth-t3-common6-2026-11.html`
+with no secrets found. Table title matches the cited gastrointestinal H2/PPI/GERD source.
+All 35 decoded rows equal the older cached facts; independent physical a1/a2/a3/a6 columns
+also each contain 35 cells. PA 28. Reviewed floor 28; archive SHA
+`68168b0634020fa8b869bfcb21c4f7d2bfe23f9720adf2c536cce599a2f62768`.
+Archive date is new; clinical records and their capture/review dates are unchanged.
+
+Full source gate: 442/510 pass, 68 need work, four missing archives. All 182 reviewed row
+sources pass current-cache checks. Double archived extraction and registry builds are byte
+identical. MA audit remains 2,221 OK / seven mismatches / 82 missing / two age-qualified /
+214 ambiguous / 35 skipped / zero acceptances. The Table 3 cache now passes provenance.
+
+### CountyCare January/July physical status cells — 2026-11-30
+
+The two cited editions were incorrectly routed to the label-based BCBS reader, yielding zero
+rows. Exact source URLs now reuse the three-column cell reader with literal Preferred /
+Preferred-PA statuses. Tier-cell rectangles bound each complete drug and notes row; unknown
+or missing cells fail extraction. Pages 17–87 are the 71 table pages in each edition.
+
+| Edition / archive | Rows | Preferred / Preferred-PA | PA / QL / ST / SP / AGE / OTC | Floor |
+| --- | ---: | --- | --- | ---: |
+| January / `countycare-newtopics-2026-10.pdf` | 1,887 | 1,727 / 160 | 222 / 447 / 14 / 157 / 213 / 145 | 1,510 |
+| July / `countycare-next11-2026-10.pdf` | 1,871 | 1,710 / 161 | 222 / 445 / 15 / 153 / 209 / 140 | 1,497 |
+
+Independent physical tier-word counts agree on every page; independent notes-cell tokens plus
+Preferred-PA status agree on every flag total. The p.13/16 legend confirms capitalized brands,
+lowercase generics and the literal restriction abbreviations. Generic reference brands cannot
+establish their own coverage. AGE is retained as an age limit; it does not become a PA flag.
+Pinned archive SHA-256s: January `afe9807943db7be60692e68faabfad3e88f2241552a97ac058a61e3d6e65aa2b`;
+July `29875a006bab3529dfd7c3c31f8c1b48484f9649bb606cbe66628d6cf2df4031`.
+Double isolated extraction gives identical rows/stats/signatures; capture timestamps differ
+by invocation. Registry builds are byte-identical. No clinical record or capture date changes.
+
+All 184 reviewed multirow sources replay successfully; 14 legitimate Highmark singleton
+pages refreshed separately after the shared-reader signature changed. Full gate: 444/510
+pass, 66 need work, four missing archives. 79 one-row floors remain including those 14
+singletons. CountyCare six-guide audit: 103 OK / 11 ambiguous / one missing / zero mismatch
+or skipped/accepted; other IL payers still have reader gaps. Do not infer clean clinical
+coverage from the extractor's row-count pass.
+
+### Next reader queue by affected checks — 2026-11-30
+
+The read-only 18-state audit identifies the highest-volume remaining source seams below.
+Counts are skipped claim checks citing that URL, not confirmed data errors; a check may cite
+more than one URL. Reuse the pinned archives and inspect each format before changing data.
+
+| Source / registry ID | Affected checks |
+| --- | ---: |
+| Virginia English PDL / `anthem-healthkeepers-plus-cardinal-care-formulary-2026` | 1,447 |
+| Maryland Medicaid / `md-pdl-2026` | 1,071 |
+| TennCare / `tn-medicaid-newtopics-2026-10` | 1,058 |
+| Wellcare Value Script / `wellcare-value-script-ace-inhibitors-source-2026-07-07` | 1,008 |
+| IBX Select / `ibx-commercial-ace-source-2026-07` | 810 |
+| Illinois HFS / `il-hfs-pdl-2026-07` | 805 |
+
+This ranks existing backlog work; subsequent reader reviews are recorded below.
+The separate VA Aetna JSON contradiction and Washington workbook benefit semantics retain
+their documented stop rules. No new source fetch, clinical edit or acceptance from this ranking.
+
+### Virginia English PDL reader — 2026-12-01
+
+Pinned November 1 Cardinal Care English PDL, `sources/va-medicaid-ffs-common6-2026-11.pdf`:
+4,279 physical product rows across pp.2–175; floor 3,424. Independent full-width ruled-cell
+counts, excluding shaded headings, agree on every page. Independent notes-column counts match
+all flags: PA 399, AL 624, QL 919, OTC 2,616, SP 223. Wrapped names and blank-note rows survive;
+reference brands stay separate from product names. No numeric tier or PA is inferred from the
+document title. Unknown note codes, orphaned facts, missing row closure and changed headers fail.
+Two isolated extractions produced identical rows/stats. Archive/capture date and clinical data
+unchanged; this is reader validation, not clinical acceptance of all citing claims.
+
+### Maryland Medicaid PDL reader — 2026-12-01
+
+Pinned August 6 PDL, `sources/mdmedicaid-next11-2026-10.pdf`: 1,359 product paragraphs on
+pp.2–33 (514 preferred, 845 nonpreferred); floor 1,088. Independent physical paragraph starts
+match every page. True continuations hang 4.5 pt; one fluoxetine start is inset 1.5 pt and
+remains separate from escitalopram. Independent superscripts match 240 clinical-criteria and
+289 quantity-limit markers; all 17 Step Therapy annotations match, including split spans. All 845 nonpreferred
+rows require PA under the explicit column header. Preferred clinical-criteria markers remain
+policy-review ambiguities; no blanket PA inference. Parenthetical brands are references, not
+independent coverage evidence. Two extractions agree; archive pins, dates and clinical claims
+unchanged. Unlisted therapeutic classes remain outside this PDL's scope, as its cover states.
+
+### TennCare PDL reader — 2026-12-01
+
+Pinned November 2 document, `sources/tn-medicaid-next11-2026-10.pdf`: 3,160 product rows on
+pp.2–79 (1,380 preferred, 1,780 nonpreferred), floor 2,528. Independent physical-cell counts
+match every page after one covered-strip continuation on p.39 joins its p.38 supplies parent.
+Repeated headers and genuinely empty/N/A cells stay out. All restrictions retain source wording:
+2,056 PA flags (including the explicit nonpreferred-PA legend) and 1,981 QL flags. Three PDF text
+runs glue the superscript to the product; independent glyph inspection confirms their extra
+PA/QL markers. Class ID, gender-dysphoria, provider-network conditions and the grouped supplies
+entry remain policy-review findings. The publisher's literal `PAW` and two truncated `PA, Q`
+annotations are preserved and unresolved. Flagyl/Creon's small-font dosage forms stay in names;
+reference brands do not establish separate coverage. Two extractions agree. No source reissue,
+capture-date change, clinical edit or audit acceptance.
+
+### Wellcare Value Script PDP reader — 2026-12-01
+
+Pinned 26195 November 1 edition, `sources/wellcare-value-script-next11-2026-10.pdf`: 2,009
+rows on pp.17–202; floor 1,608. Independent physical tier anchors match every page and all
+tiers (1:125, 2:320, 3:257, 4:797, 5:507, 6:3). All 507 carets retain the legend's possible
+30-day supply limit. Independent notes counts: 483 PA, 80 B/D, 811 QL, 151 limited access,
+12 ST, 58 mail-service restrictions. B/D adds PA under the explicit Part-D determination
+legend, not a claim of unconditional Part-D coverage. PA-new-start, B/D and prose/NDC-specific
+notes require policy review. Numeric tier alone never implies PA; reference names stay in
+notes. Header changes, missing tiers and orphaned product facts fail. Repeat extractions
+agree; no archive reissue, capture-date change, clinical edit or acceptance.
+
+### IBX Select reader — 2026-12-01
+
+Pinned October 1 Select Drug Program, `sources/ibx-select-2026-10.pdf`: 3,209 physical tier
+cells on pp.20–76; floor 2,568. Counts agree on every page. Letter tiers remain literal,
+including combined specialty/preventive designations; NPD is a cost tier, not inferred PA.
+Independent restriction counts agree: PA 1,553, QL 616, SP 522, Q/T 26, LDD 23, AL 50,
+MME 109, 5DS 73, rider 25. Rider/opaque notes remain policy-review findings (33 rows total).
+Overprinted complete headers do not duplicate rows; the final empty half-page stays empty.
+Wrapped names survive whole physical cells. Unknown tiers, missing names/headers or vanished
+cells fail closed. Repeat rows/stats agree; source pins, dates and clinical records unchanged.
+
+### Illinois HFS reader — 2026-12-01
+
+Pinned July 1 PDL, `sources/il-medicaid-next11-2026-10.pdf`: 5,771 physical product rows
+on pp.2–150; floor 4,617. Per-page status-column counts and two repeated extractions agree:
+NON_PREFERRED 4,010, PREFERRED 1,572, PREFERRED_WITH_PA 189. Counting status words outside
+those columns overcounts by 16 because some product names contain PREFERRED. The first
+table header establishes six columns; subsequent pages are headerless. Horizontal rules
+retain wrapped names, dosage-form codes, merged class labels and continuation context.
+The permethrin cell’s `(only scabies under 4 y/o)` survives verbatim; page 1’s age/diagnosis
+exceptions remain in extraction metadata and every row links policy page 1. Only literal
+PREFERRED_WITH_PA adds a PA flag. NON_PREFERRED alone never implies PA.
+
+**Open validation seam:** publisher form abbreviations are preserved in `dosageForm`, with
+no guessed crosswalk or brand/generic inference from uppercase names. Every row requires
+policy review until form and conditional-policy interpretation is curated. This closes the
+physical extraction/floor gap, not the clinical claim-validation gap. No archive reissue,
+capture-date change, clinical edit or acceptance.
+
+### Molina Illinois reader — 2026-12-01
+
+Pinned October–December PDL, `sources/molina-il-next11-2026-10.pdf`: 8,892 product rows
+on pp.10–398 (389 table pages); floor 7,114. Independent physical status counts agree:
+5,676 Preferred, 3,216 Non-Preferred; 852 blank status cells are class headings, not drugs.
+Separate body-column token counts agree on every page: PA 3,438, QL 3,371, AGE 1,063,
+SP 902, OTC 2, ST 2. Footer legend tokens are excluded from these counts. Two PA occurrences
+are conditional RX-versus-OTC prose and remain review-only. The p.6 legend explicitly says
+nonpreferred products require PA and documentation of medical necessity; p.5 says listed
+products are covered as represented. Thus Non-Preferred is not treated as excluded, and
+Preferred alone does not add PA. Parenthetical ingredients cannot independently establish
+generic coverage against a separately named generic row.
+
+Shaded status cells close wrapped names and requirements independently. Class context carries
+across pages. Unknown statuses, missing products or headers, and mismatched physical anchors
+fail closed. Age limits, opioid/benzodiazepine/muscle-relaxant and weight-loss class policies,
+and opaque requirements retain review status (1,396 rows). Repeat outputs agree; no source
+reissue, capture-date change, clinical edit or acceptance.

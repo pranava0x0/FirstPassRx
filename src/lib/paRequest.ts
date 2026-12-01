@@ -21,7 +21,12 @@ import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/for
 // Drop negated clauses ("no PA under 25", "no PA or step therapy required for the plain tablet")
 // so a note that requires sign-off for one group and not another still counts as requiring it.
 function affirmativeRestriction(note: string): string {
-  return note.replace(/\b(no|not|without)\s+[^;.,]*?(PA|prior auth\w*|step therapy|authorization)[^;.,]*/gi, ' ')
+  return note
+    // A parenthetical convention explicitly unconfirmed by the source is not a requirement.
+    .replace(/\(\s*(?:(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\s+per\b[^()]*,\s*not confirmed\b[^()]*|unconfirmed\s+(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\b[^()]*)\)/gi, ' ')
+    // A description of the table's columns does not assert a restriction on this drug.
+    .replace(/\b(?:PA|ST|QL)(?:\s*\/\s*(?:PA|ST|QL))*\s+columns?\b/gi, ' ')
+    .replace(/\b(no|not|without)[\s\u2010\u2011-]+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
 }
 
 const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
@@ -47,7 +52,10 @@ export function preferredNeedsPa(record: FormularyRecord): boolean {
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
+  // A source title describes the policy, not the named drug's formulary status.
+  // Keep the original reason in the worksheet; remove only this title from detection.
   const note = affirmativeRestriction(record.preferredRestriction ?? '')
+    .replace(/\bNon[- ]Formulary Medications(?:\s+PA)?\s+(?:Guideline|Policy)\b/gi, ' ')
   if (/\b(exception|non-?formulary|TAR)\b/i.test(note)) return 'nonformulary'
   if (/\bstep\b/i.test(note) && !/\b(PA|prior auth\w*|authorization)\b/i.test(note)) return 'step'
   return 'pa'
@@ -137,9 +145,20 @@ export function preferredAlternatives(record: FormularyRecord, item: PaItem): st
   )
 }
 
+/** Keep explicitly labeled renewal clauses verbatim, outside this initial-request checklist. */
+export function partitionPaCriteria(criteria: readonly string[] = []): { initial: string[]; renewal: string[] } {
+  const initial: string[] = []
+  const renewal: string[] = []
+  for (const text of criteria) {
+    const target = /^(?:renewal(?:\s+only)?\s*:|reauthorization\s+requires\b)/i.test(text.trim()) ? renewal : initial
+    target.push(text)
+  }
+  return { initial, renewal }
+}
+
 export function emptyPaRequest(record: FormularyRecord, item: PaItem): PaRequestInput {
   return {
-    criteria: (item.criteria ?? []).map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
+    criteria: partitionPaCriteria(item.criteria).initial.map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
     diagnosis: '',
     regimen: '',
     quantity: '',
@@ -184,7 +203,7 @@ export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' =
             done: criteriaDone(input, criteriaMode),
           },
         ]
-      : []
+      : [{ id: 'criteria', label: "Confirm this plan's approval criteria for the request", done: false }]
   return [
     ...planCriteria,
     {
@@ -268,9 +287,10 @@ export function buildPaRequest(
     input.expedited ? 'EXPEDITED REVIEW REQUESTED' : 'Standard review',
     `To: ${payer.name}${payer.pbm ? ` (pharmacy benefit: ${payer.pbm})` : ''} — Pharmacy Prior Authorization`,
     `Plan: ${payer.productName} (${payer.formularyId})`,
-    ...(payer.paSubmission
+    'Request type: Initial authorization',
+    ...(submissionLine(payer)
       ? [`Send to: ${submissionLine(payer)}${sourceUrls.submission?.length ? ` (source: ${sourceUrls.submission.join(', ')})` : ''}`]
-      : []),
+      : ['Send to: [Confirm the plan intake channel and required form]']),
     'Date: [Date]',
     '',
     'Patient: [Patient name] · DOB: [DOB] · Member ID: [Member ID]',
@@ -289,8 +309,8 @@ export function buildPaRequest(
   if (input.criteria.length > 0) {
     lines.push(
       item.criteriaMode === 'all'
-        ? "PLAN'S APPROVAL CRITERIA (all required) — addressed:"
-        : "PLAN'S APPROVAL CRITERIA (any one qualifies) — addressed:",
+        ? "PLAN'S APPROVAL CRITERIA (document all listed criteria) — addressed:"
+        : "PLAN'S APPROVAL CRITERIA (document at least one path) — addressed:",
     )
     input.criteria.forEach((c, i) => {
       const status = c.status === 'met' ? 'MET' : c.status === 'not-met' ? 'Not met' : '[met / not met]'
@@ -298,6 +318,15 @@ export function buildPaRequest(
       lines.push(`${i + 1}. ${c.text}: ${status}${evidence}`)
     })
     if (sourceUrls.criteria?.length) lines.push(`Criteria source: ${sourceUrls.criteria.join(', ')}`)
+    lines.push('')
+  } else {
+    lines.push('Plan approval criteria: [Confirm the current policy for this drug, indication and initial request]', '')
+  }
+
+  const renewalNotes = partitionPaCriteria(item.criteria).renewal
+  if (renewalNotes.length) {
+    lines.push('RENEWAL POLICY NOTES (reference only):', ...renewalNotes)
+    if (sourceUrls.criteria?.length) lines.push(`Renewal notes source: ${sourceUrls.criteria.join(', ')}`)
     lines.push('')
   }
 

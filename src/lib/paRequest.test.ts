@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
+import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import { preferredNeedsPa, preferredOutcome, buildPaRequest, emptyPaRequest, paChecklist, preferredAlternatives, responseClock, submissionLine } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
@@ -76,7 +76,7 @@ describe('paChecklist', () => {
       steps: input.steps.map((s) => ({ ...s, outcome: 'adverse' as const, detail: 'Jan–Mar 2026, genital mycotic infections' })),
       rationale: 'A1c 9.1% on metformin; recurrent infections on both preferred SGLT2s.',
     }
-    expect(paChecklist(filled).every((c) => c.done)).toBe(true)
+    expect(paChecklist(filled).filter((c) => !c.done).map((c) => c.id)).toEqual(['criteria'])
   })
 
   it('does not count a free-text diagnosis without an ICD-10 code', () => {
@@ -145,9 +145,52 @@ const criteriaItem: PaItem = {
 }
 
 describe('plan criteria crosswalk', () => {
-  it('adds a criteria checklist item only when the plan criteria are known', () => {
-    expect(paChecklist(emptyPaRequest(record, item)).some((c) => c.id === 'criteria')).toBe(false)
+  it('retains every current labeled renewal clause as a reference rather than an initial answer', () => {
+    let checked = 0
+    for (const guide of (data as unknown as Formulary).guides) for (const row of guide.records) {
+      const items = [...row.paRequired, { ...item, criteria: row.preferredCriteria }]
+      for (const sourceItem of items) {
+        const renewal = sourceItem.criteria?.filter(text => /^(?:Renewal|Reauthorization)\b/i.test(text)) ?? []
+        if (!renewal.length) continue
+        checked++
+        const input = emptyPaRequest(row, sourceItem)
+        for (const text of renewal) {
+          expect(input.criteria.map(c => c.text)).not.toContain(text)
+          const letter = buildPaRequest(row, sourceItem, payer('commercial-employer'), drugClass, input)
+          expect(letter.slice(letter.indexOf('RENEWAL POLICY NOTES'))).toContain(text)
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+
+  it('keeps explicitly labeled renewal clauses out of initial ALL and ANY readiness', () => {
+    const phased = { ...criteriaItem, criteria: ['Initial diagnosis documented', 'Renewal: positive response', 'Reauthorization requires monitoring'] }
+    const input = emptyPaRequest(record, phased)
+    expect(input.criteria.map(c => c.text)).toEqual(['Initial diagnosis documented'])
+    const evidenced = { ...input, criteria: input.criteria.map(c => ({ ...c, status: 'met' as const, evidence: 'TEST ONLY dated evidence' })) }
+    for (const mode of ['all', 'any'] as const) {
+      expect(paChecklist(input, mode).find(c => c.id === 'criteria')?.done).toBe(false)
+      expect(paChecklist(evidenced, mode).find(c => c.id === 'criteria')?.done).toBe(true)
+    }
+    const letter = buildPaRequest(record, phased, payer('commercial-employer'), drugClass, evidenced)
+    expect(letter).toContain('Request type: Initial authorization')
+    expect(letter).toContain('RENEWAL POLICY NOTES (reference only):\nRenewal: positive response\nReauthorization requires monitoring')
+    expect(letter).not.toMatch(/Renewal: positive response: MET/)
+    const renewalOnly = emptyPaRequest(record, { ...phased, criteria: ['Renewal only: documented response'] })
+    expect(renewalOnly.criteria).toEqual([])
+    expect(paChecklist(renewalOnly).find(c => c.id === 'criteria')?.done).toBe(false)
+    expect(emptyPaRequest(record, { ...phased, criteria: ['History of renewal denial documented'] }).criteria).toHaveLength(1)
+  })
+
+  it('keeps unknown policy criteria unresolved even after generic fields are filled', () => {
+    const unknown = paChecklist(emptyPaRequest(record, item)).find((c) => c.id === 'criteria')
+    expect(unknown?.done).toBe(false)
+    expect(unknown?.label).toMatch(/confirm.*plan.*criteria/i)
     expect(paChecklist(emptyPaRequest(record, criteriaItem)).some((c) => c.id === 'criteria')).toBe(true)
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item))
+    expect(letter).toMatch(/Plan approval criteria: \[Confirm/)
+    expect(letter).toMatch(/Send to: \[Confirm/)
   })
 
   it('"any" needs one criterion met WITH evidence; "all" needs every one', () => {
@@ -162,7 +205,7 @@ describe('plan criteria crosswalk', () => {
   it('puts the plan criteria right after the diagnosis, before the step log', () => {
     const letter = buildPaRequest(record, criteriaItem, payer('commercial-employer'), drugClass, emptyPaRequest(record, criteriaItem))
     const dx = letter.indexOf('DIAGNOSIS:')
-    const crit = letter.indexOf("PLAN'S APPROVAL CRITERIA (any one qualifies)")
+    const crit = letter.indexOf("PLAN'S APPROVAL CRITERIA (document at least one path)")
     const steps = letter.indexOf("PLAN'S PREFERRED ALTERNATIVES")
     expect(dx).toBeGreaterThan(-1)
     expect(crit).toBeGreaterThan(dx)
@@ -186,8 +229,8 @@ describe('submission channel', () => {
     expect(letter).toMatch(/Send to: fax 877-208-7428 \(source: https:\/\/example\.org\/form\.pdf\)/)
     expect(letter).toMatch(/Criteria source: https:\/\/example\.org\/policy\.pdf/)
   })
-  it('omits the line when the plan has no published channel', () => {
-    expect(buildPaRequest(record, item, payer('medicaid-ffs'), drugClass, emptyPaRequest(record, item))).not.toMatch(/Send to:/)
+  it('keeps an explicit routing placeholder when no published channel is known', () => {
+    expect(buildPaRequest(record, item, payer('medicaid-ffs'), drugClass, emptyPaRequest(record, item))).toMatch(/Send to: \[Confirm the plan intake channel and required form\]/)
   })
 })
 
@@ -251,6 +294,14 @@ describe('preferredNeedsPa', () => {
     ['Clinical criteria apply to all drugs in this class (PDL red note, page 19).', true],
     ['Covered with clinical criteria (DUR table, page 75): BMI of 40 kg/m2 or greater', true],
     ['QL (quantity limit)', false],
+    ['No Clinical Criteria icon', false],
+    ['No PA (same rule for the generic and brand); a single no-PA line item', false],
+    ['Medical benefit only (not retail pharmacy) — managed outside the PDL PA/ST/QL columns.', false],
+    ['The PA/ST/QL columns are blank; prior authorization is required under a separate policy.', true],
+    ['No PA flag printed (PA per state convention, not confirmed by this document).', false],
+    ['PA required (a quantity limit is unconfirmed by this document).', true],
+    ['Listed (PA required; clinical criteria unconfirmed).', true],
+    ['No PA flag printed (unconfirmed PA convention); prior authorization required under a separately cited policy.', true],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
@@ -261,6 +312,11 @@ describe('preferredNeedsPa', () => {
     // Codex review, PR 22: QL-only teriparatide and a step policy for other lines of business.
     expect(preferredNeedsPa(find('md-osteoporosis', 'kpmidatlantic', 'anabolic'))).toBe(false)
     expect(preferredNeedsPa(find('ny-osteoporosis', 'ny-excellus-bcbs', 'rankl-inhibitor'))).toBe(false)
+    expect(preferredNeedsPa(find('ma-osteoporosis', 'masshealth', 'serm'))).toBe(false)
+    expect(preferredNeedsPa(find('md-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
+    expect(preferredNeedsPa(find('dc-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
+    expect(preferredNeedsPa(find('il-sleep-anxiety', 'aetna-better-health-il', 'dora'))).toBe(false)
+    expect(preferredNeedsPa(find('il-testosterone', 'aetna-better-health-il', 'testosterone'))).toBe(false)
   })
   it('follows an explicit preferredPaRequired over the restriction text', () => {
     const brandOnly = 'The brand-name product carries "#" (brand requires PA); the generic tablet is covered without PA.'
@@ -281,5 +337,13 @@ describe('preferredOutcome', () => {
     ['Non-formulary: exception required', 'nonformulary'],
     ['Not on the CDL: TAR required', 'nonformulary'],
     ['Step therapy and PA required', 'pa'],
+    ["Coded Non-Preferred on this PDL — prior authorization is required per the plan's Non-Formulary Medications PA Guideline; no agent in this class is granted clean Preferred status.", 'pa'],
+    ['Non-formulary: PA required under the Non-Formulary Medications PA Guideline', 'nonformulary'],
   ])('%s -> %s', (note, want) => expect(preferredOutcome(r(note))).toBe(want))
+})
+
+it('does not let a negative icon description swallow a later explicit PA requirement', () => {
+  const note = "Coded Non-Preferred on this PDL (only an 'Included NDCs' restriction icon, no Clinical Criteria icon) — prior authorization is required per the plan's Non-Formulary Medications PA Guideline; no agent in this class is granted clean Preferred status."
+  expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true)
+  expect(preferredNeedsPa({ ...record, preferredRestriction: 'No criteria icon — prior authorization required.' })).toBe(true)
 })
