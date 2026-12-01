@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Wellcare Value Script reader — DONE 2026-12-01.** 2,009 rows, reviewed floor 1,608;
+  all physical tier/flag counts checked. New-start PA, B/D and prose policies remain review
+  inputs. Next source readers: IBX Select and Illinois HFS.
+
 - **Unconfirmed parenthetical PA mentions — DONE 2026-12-01 (PR #43 review).** IL Aetna
   Belsomra/testosterone no longer acquire unsupported preferred PA actions. A confirmed PA
   inside a parenthesis with unconfirmed criteria remains actionable; two-record impact checked.

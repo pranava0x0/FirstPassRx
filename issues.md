@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Wellcare Value Script legacy reader · Fixed.** Physical bands recover
+  2,009 independently counted rows, retaining tier carets, PA-new-start, B/D and mail limits.
+  Prose/NDC-specific notes remain policy-review findings. No blanket PA from numeric tiers
+  and no clinical data edits. Existing pinned archive reused.
+
 - **2026-12-01 · Unconfirmed parenthetical PA convention · Fixed (PR #43 review).** Only
   IL Aetna Belsomra and testosterone change: an explicitly unconfirmed PA convention no
   longer creates a preferred-drug worksheet. Confirmed PA with uncertain criteria remains

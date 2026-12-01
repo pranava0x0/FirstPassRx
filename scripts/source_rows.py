@@ -1532,6 +1532,72 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_wellcare_words(words: list[tuple], boundaries: list[float]) -> list[dict[str, Any]]:
+    """Wellcare PDP's numeric tiers and caret supply limits, closed by physical row rules."""
+    header = sorted([w for w in words if w[1] < 60], key=lambda w: (w[0] >= 330, w[0] >= 382, w[1], w[0]))
+    if norm_space(" ".join(w[4] for w in header)) != "Drug Name Drug Tier Requirements / Limits":
+        raise ValueError("Unrecognized Wellcare PDP header")
+    edges = sorted(set(round(y, 1) for y in boundaries))
+    if len(edges) < 2:
+        raise ValueError("Missing Wellcare row rules")
+    rows: list[dict[str, Any]] = []
+    section = ""
+    for lo, hi in zip(edges, edges[1:]):
+        cells: list[list[tuple]] = [[], [], []]
+        for w in words:
+            if w[1] >= 75 and lo < (w[1] + w[3]) / 2 < hi:
+                cells[0 if w[0] < 330 else 1 if w[0] < 382 else 2].append(w)
+        drug, tier, notes = [norm_space(" ".join(w[4] for w in sorted(c, key=lambda w: (round(w[1], 1), w[0])))) for c in cells]
+        if not tier:
+            if drug and drug.isupper() and not notes:
+                section = drug
+            elif drug or notes:
+                raise ValueError("Wellcare product row has no tier")
+            continue
+        match = re.fullmatch(r"([1-6])(\^)?", tier)
+        if not match or not drug:
+            raise ValueError(f"Unrecognized Wellcare tier/product: {tier}")
+        flags = extract_flags(notes)
+        if "B/D" in notes and "PA" not in flags:
+            flags.append("PA")
+        if re.search(r"\bNM\b", notes):
+            flags.append("NM")
+        restriction = r"(?:PA(?:-NS)?|ST|QL(?:\s*\([^)]*\))?|LA|NM|B/D)"
+        standard_notes = not notes or re.fullmatch(rf"{restriction}(?:\s*;\s*{restriction})*", notes) is not None
+        annotated = notes + ("; ^: may be available for up to a 30-day supply only" if match.group(2) else "")
+        rows.append({"drug": drug, "tier": match.group(1), "notes": annotated.strip("; "), "flags": flags,
+                     "section": section, "generic": drug[0].islower(),
+                     "requiresPolicyReview": not standard_notes or "B/D" in notes or "PA-NS" in notes,
+                     "raw": f"{drug} | {tier} | {notes}"})
+    return rows
+
+
+def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "wellcare-pdp-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        if "Wellcare Value Script (PDP)" not in document[0].get_text():
+            raise ValueError("Unrecognized Wellcare PDP cover")
+        for pn, page in enumerate(document, 1):
+            text = norm_space(page.get_text())
+            if not text.startswith("Drug Name") and "what the symbols and abbreviations" not in text:
+                stats["skipped_pages"].append(pn)
+                continue
+            boundaries = [76.0] + [it[1].y for d in page.get_drawings() if d["rect"].height > 20
+                for it in d["items"] if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            found = parse_wellcare_words(page.get_text("words"), boundaries)
+            if not found:
+                raise ValueError(f"Empty Wellcare table page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_tenncare_cell(spans: list[dict[str, Any]], left: float, right: float, top: float,
                         bottom: float, preferred: bool, section: str,
                         header_notes: str = "") -> list[dict[str, Any]]:
@@ -1785,6 +1851,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
+        return extract_wellcare_pdf(path)
     if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
         return extract_tenncare_pdf(path)
     if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
