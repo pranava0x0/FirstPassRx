@@ -241,6 +241,15 @@ Full 5,804 application tests, script/Python fixtures and production build pass. 
 records, capture dates or source wording changed. This functional pass does not replace the
 separate six-task interaction-budget matrix or certify complex combination regimens.
 
+## 2026-12-01 descriptive PA columns
+
+Reproduced CareFirst Prolia's unsupported pharmacy worksheet in Maryland. Removing only the
+descriptive PA/ST/QL-column phrase from requirement detection leaves source notes untouched.
+A full dataset before/after comparison changes exactly MD/DC CareFirst Prolia. Live Maryland
+desktop 1280×800 and DC mobile 375×812 each show only Compare plans in the preferred hero,
+with no Request PA control or horizontal overflow. Explicit affirmative PA and the Illinois
+raloxifene control remain covered by tests. No clinical data edits or patient inputs.
+
 ## 2026-11-30 late hyphenated no-PA review
 
 MassHealth osteoporosis / SERM: raloxifene has no preferred-agent PA worksheet at mobile
