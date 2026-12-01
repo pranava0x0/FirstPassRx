@@ -55,6 +55,11 @@ function strengths(label: string): Strength[] {
     // Keep a liquid's unspecified percentage basis distinct from a mass/volume ratio.
     if (unit === '%' && /\b(?:cream|ointment|gel)\b/i.test(label))
       return { amount: amount / 100, unit: 'mg/mg' }
+    // The existing cash rules use the same labeled albuterol HFA equivalence.
+    // Keep this conversion out of nebulizer, oral and unrelated inhaler products.
+    if (unit.toLowerCase() === 'mcg' && amount === 108 &&
+      /\b(?:albuterol|ventolin|proair|proventil)\b/i.test(label) && /\bhfa\b/i.test(label) &&
+      !/\b(?:nebulizer|nebulization|tablet|syrup)\b/i.test(label)) amount = 90
     const mass = { g: 1000, mg: 1, mcg: 0.001 }[unit.toLowerCase()]
     return { amount: amount * (mass ?? 1), unit: mass ? 'mg' : unit.toLowerCase().replace(/^units$/, 'unit') }
   }

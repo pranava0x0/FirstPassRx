@@ -1,5 +1,8 @@
 # Backlog
 
+- **Ventolin sulfate/base comparison — DONE 2026-12-01.** Product-specific HFA normalization retains the Illinois 108 mcg listings for MassHealth’s 90 mcg query, with reverse-direction and negative controls.
+
+
 - **Shared-unit strength lists — DONE 2026-12-01.** Discrete comma lists now preserve every named dose, including the Kentucky → Illinois estradiol comparison; no interpolation. Pure/component regressions and mobile/desktop UAT pass.
 
 

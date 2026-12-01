@@ -295,3 +295,7 @@ tests, script/Python fixtures and production build passed. Review 4735693839 add
 ## 2026-12-01 shared-unit strength comparison
 
 Kentucky Medicaid estradiol 1 mg → Illinois Meridian now shows the literal 0.5, 1, 2 mg listing. Live Chrome checks at 375×812 and 1280×800 show two findings and no horizontal overflow. Discrete-dose/mixed-unit controls and the component flow pass; full suite: 5,831 tests.
+
+## 2026-12-01 Ventolin dose equivalence
+
+MassHealth Ventolin 90 mcg → Illinois Molina (375×812) and BCBS Illinois (1280×800) retain the 108 mcg/act source labels and PA/step findings. DOM counts are two findings, with no horizontal overflow; screenshots inspected. Six new pure/component regressions cover both plans, reverse direction, disjoint doses and excluded products.
