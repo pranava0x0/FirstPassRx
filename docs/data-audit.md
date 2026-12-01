@@ -456,8 +456,52 @@ Do not bulk reclassify or accept them.
 Accepted: 0. Reproduce a state's detailed findings with
 `node scripts/audit-cells.mjs --state=NY --no-extract --out=data-gathering/audit-ny`.
 Reports under data-gathering are ignored; this committed table is the durable checkpoint.
-The full source-document gate remains 444/510 pass with 66 gaps, independently of these
+At this historical checkpoint the full source-document gate was 444/510 pass with 66 gaps, independently of these
 claim-level findings. There are 198 explicitly protected row sources and 65 unreviewed ones.
 
 No subagents or Workflow runs were used in this session; bounded local reads, fixtures and
 physical source counts supplied the evidence. There is no agent-run retrospective to log.
+
+## All-state read-only audit checkpoint (2026-12-01)
+
+Re-ran every current guide in all 18 jurisdictions with `--no-extract` after seven reader
+repairs. No clinical edits, fetches or acceptances. These are review findings, not a clean-data
+certification or a count of confirmed clinical errors. Newly readable sources expose additional
+missing matches, policy conditions and mismatches while skipped checks fall by 6,956.
+
+| State | OK | Missing | Mismatch | Age | Ambiguous | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AL | 949 | 53 | 20 | 1 | 339 | 24 |
+| CA | 666 | 70 | 5 | 0 | 150 | 470 |
+| DC | 1481 | 79 | 17 | 1 | 460 | 0 |
+| FL | 1351 | 84 | 104 | 0 | 427 | 1 |
+| GA | 1798 | 134 | 84 | 9 | 506 | 2 |
+| IL | 1631 | 101 | 17 | 1 | 1317 | 2116 |
+| KY | 1337 | 143 | 101 | 0 | 633 | 1 |
+| MA | 1887 | 82 | 3 | 2 | 552 | 35 |
+| MD | 2001 | 209 | 107 | 0 | 956 | 757 |
+| MI | 704 | 26 | 80 | 0 | 254 | 1163 |
+| NC | 1056 | 30 | 81 | 0 | 326 | 759 |
+| NY | 798 | 70 | 145 | 0 | 172 | 1666 |
+| OH | 1481 | 134 | 97 | 0 | 500 | 1 |
+| PA | 1093 | 78 | 14 | 1 | 368 | 880 |
+| TN | 1447 | 43 | 83 | 5 | 544 | 400 |
+| TX | 1249 | 107 | 19 | 0 | 341 | 0 |
+| VA | 1729 | 198 | 29 | 145 | 361 | 1220 |
+| WA | 704 | 26 | 80 | 0 | 254 | 1225 |
+| **Total** | **23362** | **1667** | **1086** | **165** | **8460** | **10720** |
+
+Source gate: **451/510 pass, 59 need work**, including four missing archives. All **205**
+protected row sources replay and validate under the current reader, with zero unvalidated
+caches; 58 row-requiring sources remain outside the reviewed floor set. Literal minRows=1
+entries: 72 (14 reviewed singleton sources, 58 unreviewed sources). Seven repaired readers
+recover 28,679 physical product rows; the HFS reader deliberately requires policy/form review
+for all rows. This does not turn extraction success into clinical validation.
+
+Reproduce a state with `node scripts/audit-cells.mjs --state=IL --no-extract
+--out=data-gathering/audit-il`. The generated per-claim reports are ignored; this table and
+`data-sources.md` preserve the checkpoint and limitations. Aetna VA’s contradictory JSON,
+WA’s large mixed-benefit workbook and the four missing-archive seams remain open.
+
+No subagents or Workflow runs were used; local reads, physical counts, fixtures and browser
+checks covered this run. No agent-run retrospective was needed.

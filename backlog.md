@@ -1,23 +1,5 @@
 # Backlog
 
-- **Shared concentration numerators — DONE 2026-12-01.** Trulicity’s 0.75/3/4.5 mg/0.5 mL notation retains every listed concentration. Pure/component tests and mobile/desktop checks pass; arbitrary combination-dose tuples remain separate.
-
-
-- **Thousands-separated strengths — DONE 2026-12-01.** Numeric grouping is normalized before discrete dose lists; real methocarbamol PA comparison, concentration and decimal-list controls pass.
-
-
-- **Molina Illinois reader — DONE 2026-12-01.** 8,892 physical rows, floor 7,114; independent status/flag checks and repeat extraction agree. Age/section/opaque policies remain review findings (1,396 rows); no clinical edits or acceptances.
-
-
-- **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
-
-
-- **Ventolin sulfate/base comparison — DONE 2026-12-01.** Product-specific HFA normalization retains the Illinois 108 mcg listings for MassHealth’s 90 mcg query, with reverse-direction and negative controls.
-
-
-- **Shared-unit strength lists — DONE 2026-12-01.** Discrete comma lists now preserve every named dose, including the Kentucky → Illinois estradiol comparison; no interpolation. Pure/component regressions and mobile/desktop UAT pass.
-
-
 Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 > New items added 2026-08-03 (post-refresh idea pass) carry explicit **Impact / Effort / Cost**
@@ -28,6 +10,18 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 > pass is wanted.
 
 ## High
+
+- **Shared concentration numerators — DONE 2026-12-01.** Trulicity’s 0.75/3/4.5 mg/0.5 mL notation retains every listed concentration. Pure/component tests and mobile/desktop checks pass; arbitrary combination-dose tuples remain separate.
+
+- **Thousands-separated strengths — DONE 2026-12-01.** Numeric grouping is normalized before discrete dose lists; real methocarbamol PA comparison, concentration and decimal-list controls pass.
+
+- **Molina Illinois reader — DONE 2026-12-01.** 8,892 physical rows, floor 7,114; independent status/flag checks and repeat extraction agree. Age/section/opaque policies remain review findings (1,396 rows); no clinical edits or acceptances.
+
+- **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
+
+- **Ventolin sulfate/base comparison — DONE 2026-12-01.** Product-specific HFA normalization retains the Illinois 108 mcg listings for MassHealth’s 90 mcg query, with reverse-direction and negative controls.
+
+- **Shared-unit strength lists — DONE 2026-12-01.** Discrete comma lists now preserve every named dose, including the Kentucky → Illinois estradiol comparison; no interpolation. Pure/component regressions and mobile/desktop UAT pass.
 
 - **IBX Select reader — DONE 2026-12-01.** 3,209 rows, reviewed floor 2,568, independent
   counts for all tiers and restrictions. Rider/opaque conditions remain policy review;
@@ -182,9 +176,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
     retains its actual PA worksheet despite the cited guideline's Non-Formulary title.
     Negative icon descriptions cannot swallow a later explicit PA clause. Genuine
     nonformulary entries still lack routine PA actions; mobile/desktop checked.
-  - **All-state source-audit baseline — captured 2026-11-30:** every current guide in 18
-    states scanned with no extraction/acceptances. 1,030 mismatches, 6,073 ambiguous, 1,361
-    missing and 17,676 skipped checks remain review inputs, not confirmed clinical errors.
+  - **All-state source-audit baseline — refreshed 2026-12-01:** every current guide in 18
+    jurisdictions scanned with no extraction/acceptances. 1,086 mismatches, 8,460 ambiguous,
+    1,667 missing and 10,720 skipped checks remain review inputs, not confirmed clinical errors.
     NY/FL/KY/OH lead mismatch counts. Durable state totals: docs/data-audit.md; reproduce
     exact findings with the state auditor before editing any record.
   - **Unnamed source form — DONE 2026-11-30:** entirely unnamed source forms cannot
@@ -1608,7 +1602,7 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   highest-stakes; MA added PA for topiramate XR sprinkle (2026-01-05) only. Neither beats PCSK9 /
   atypical antipsychotics on the existing scorecard. Research only; not started.
 
-- **build-seo --check fails every new day with no data change** (medium): `scripts/build-seo.mjs` stamps today into sitemap lastmod and llms.txt "as of", so the pretest check goes stale at midnight. Derive the date from the newest guide `asOf`/capture date instead. Found by the 2026-10-28 burndown.
+- **build-seo calendar-day drift — verified resolved 2026-12-01.** `scripts/build-seo.mjs` already derives dates from guide capture/update and record review dates; no current-day timestamp remains. Two production builds produce identical bytes.
 
 - **PA checklists: renewal clauses inside initial ALL sets — DONE 2026-11-30.** All 21
   affected `paRequired` items now keep explicitly labeled Renewal / Reauthorization clauses
