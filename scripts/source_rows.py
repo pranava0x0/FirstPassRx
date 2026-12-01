@@ -1532,6 +1532,79 @@ def extract_georgia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return rows, stats
 
 
+def parse_molina_illinois_words(words: list[tuple], status_cells: list[tuple],
+                                section: str) -> tuple[list[dict[str, Any]], str]:
+    """Molina Illinois: shaded status cells close product and restriction rows independently."""
+    def text(items: list[tuple]) -> str:
+        return norm_space(" ".join(w[4] for w in sorted(items, key=lambda w: (round(w[1], 1), w[0]))))
+    headers = [text([w for w in words if 25 < w[1] < 60 and lo <= w[0] < hi])
+               for lo, hi in [(30, 356), (356, 428), (428, 580)]]
+    if headers != ["Drug Name", "Formulary Status", "Requirements/Limits"]:
+        raise ValueError("Unrecognized Molina Illinois headers")
+    rows: list[dict[str, Any]] = []
+    for x0, top, x1, bottom in sorted(set(status_cells), key=lambda c: c[1]):
+        body = [w for w in words if 30 < w[0] < 580 and top < (w[1]+w[3])/2 < bottom]
+        drug = text([w for w in body if w[0] < x0])
+        status = text([w for w in body if x0 <= w[0] < x1]).replace("Non- Preferred", "Non-Preferred")
+        notes = text([w for w in body if w[0] >= x1])
+        if not status and drug.startswith("*") and not notes:
+            section = drug
+            continue
+        if not drug or status not in {"Preferred", "Non-Preferred"}:
+            raise ValueError(f"Unrecognized Molina Illinois product/status: {drug} | {status}")
+        flags = extract_flags(notes)
+        # The reviewed legend explicitly requires PA/medical necessity for nonpreferred.
+        # This does not make the product nonformulary, and Preferred alone supplies no PA.
+        if status == "Non-Preferred" and "PA" not in flags:
+            flags.append("PA")
+        standard = re.sub(r"(?:PA|ST|SP|OTC)\b|QL\s*\([^)]*\)|Max\s+\d+-day supply per\s+\d+\s+Fill|[;\s]+", "", notes)
+        review = bool(standard) or bool(re.search(r"OPIOID|OPIATE|BENZODIAZEPINE|MUSCLE.?RELAXANT|ANTI-OBESITY|ANOREXIANT", section, re.I))
+        rows.append({"drug": drug, "tier": None, "status": status, "notes": notes,
+                     "flags": flags, "section": section, "formularyStatus": "formulary",
+                     "requiresPolicyReview": review, "raw": f"{drug} | {status} | {notes}"})
+    return rows, section
+
+
+def extract_molina_illinois_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "molina-illinois-mupdf"
+    with fitz.open(str(path)) as document:
+        cover = norm_space(document[0].get_text())
+        legend = norm_space(document[5].get_text())
+        if "Molina Healthcare of Illinois Medicaid" not in cover or "Non-Preferred product, requires Prior Authorization and documentation of medical necessity" not in legend:
+            raise ValueError("Unrecognized Molina Illinois cover or nonpreferred legend")
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        section = ""
+        for pn, page in enumerate(document, 1):
+            words = page.get_text("words")
+            cells = set()
+            for drawing in page.get_drawings():
+                for item in drawing["items"]:
+                    if item[0] == "re":
+                        rect = item[1]
+                        if 355 < rect.x0 < 358 and 427 < rect.x1 < 430 and rect.y0 > 60:
+                            cells.add(tuple(rect))
+            if not any(w[4] == "Formulary" and w[1] < 60 for w in words):
+                if cells and any(356 < w[0] < 428 and w[4] in {"Preferred", "Non-Preferred"} for w in words):
+                    raise ValueError(f"Missing Molina Illinois table header on page {pn}")
+                stats["skipped_pages"].append(pn)
+                continue
+            try:
+                found, section = parse_molina_illinois_words(words, list(cells), section)
+            except ValueError as exc:
+                raise ValueError(f"Molina Illinois page {pn}: {exc}") from exc
+            anchors = sum(356 < w[0] < 428 and w[4] in {"Preferred", "Non-Preferred"} for w in words)
+            if not found or len(found) != anchors:
+                raise ValueError(f"Incomplete Molina Illinois status anchors on page {pn}")
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
 def parse_illinois_words(words: list[tuple], boundaries: list[float], class_boundaries: list[float],
                          section: str, header_required: bool = True) -> tuple[list[dict[str, Any]], str]:
     """HFS product bands with independent form/status cells and page-spanning class labels."""
@@ -2009,6 +2082,8 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
+        return extract_molina_illinois_pdf(path)
     if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
         return extract_illinois_pdf(path)
     if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":

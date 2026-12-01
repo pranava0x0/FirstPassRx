@@ -841,6 +841,55 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class MolinaIllinois(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(34, 40, 'Drug Name'), word(364, 34, 'Formulary'), word(374, 46, 'Status'),
+                word(430, 40, 'Requirements/Limits'), word(34, 65, '*EXAMPLE CLASS***'),
+                word(34, 85, 'BRAND TABLET (reference generic)'), word(34, 97, '10 MG'),
+                word(380, 85, 'Non-'), word(369, 97, 'Preferred'), word(430, 85, 'QL (2 EA per 1 day)'),
+                word(34, 120, 'generic tablet'), word(369, 120, 'Preferred'), word(430, 120, 'PA; SP')]
+
+    def test_status_cells_close_wrapped_products_and_preserve_explicit_restrictions(self) -> None:
+        rows, section = P.parse_molina_illinois_words(self.fixture(), [(356.25, 61, 428.25, 80), (356.5, 80, 428, 110), (356.5, 110, 428, 140)], '')
+        self.assertEqual(section, '*EXAMPLE CLASS***')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'BRAND TABLET (reference generic) 10 MG')
+        self.assertEqual(rows[0]['status'], 'Non-Preferred')
+        self.assertEqual(set(rows[0]['flags']), {'PA', 'QL'})
+        self.assertEqual(rows[1]['flags'], ['PA', 'SP'])
+        self.assertFalse(rows[1]['requiresPolicyReview'])
+        self.assertEqual(rows[1]['formularyStatus'], 'formulary')
+
+    def test_preferred_does_not_imply_pa_and_opaque_notes_need_review(self) -> None:
+        words = [w for w in self.fixture() if w[4] != 'PA; SP']
+        row = P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')[0][0]
+        self.assertEqual(row['flags'], [])
+        words.append(word(430, 120, 'Diagnosis-specific criteria'))
+        row = P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')[0][0]
+        self.assertTrue(row['requiresPolicyReview'])
+
+    def test_bad_headers_unknown_status_and_orphan_products_fail(self) -> None:
+        for words in [[w for w in self.fixture() if w[4] != 'Formulary'],
+                      [(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'Preferred' and w[1] == 120 else w for w in self.fixture()],
+                      [w for w in self.fixture() if w[4] != 'generic tablet']]:
+            with self.assertRaises(ValueError):
+                P.parse_molina_illinois_words(words, [(356.5, 110, 428, 140)], 'PRIOR CLASS')
+
+    def test_missing_header_on_a_physical_table_page_cannot_be_skipped(self) -> None:
+        import fitz
+        page = MagicMock()
+        page.get_text.return_value = [w for w in self.fixture() if w[4] != 'Formulary']
+        page.get_drawings.return_value = [{"items": [("re", fitz.Rect(356.5, 110, 428, 140), 1)]}]
+        cover = MagicMock(); cover.get_text.return_value = 'Molina Healthcare of Illinois Medicaid'
+        legend = MagicMock(); legend.get_text.return_value = 'Non-Preferred product, requires Prior Authorization and documentation of medical necessity'
+        document = MagicMock(); document.__enter__.return_value = document
+        document.__len__.return_value = 6; document.__getitem__.side_effect = lambda i: cover if i == 0 else legend
+        document.__iter__.return_value = iter([page])
+        with patch('fitz.open', return_value=document):
+            with self.assertRaisesRegex(ValueError, 'Missing Molina Illinois table header'):
+                P.extract_molina_illinois_pdf(Path('fixture.pdf'))
+
+
 class IllinoisHfs(unittest.TestCase):
     def fixture(self) -> list[tuple]:
         return [word(15, 30, 'Drug Class'), word(300, 30, 'Drug Name'),

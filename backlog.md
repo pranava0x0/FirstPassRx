@@ -1,5 +1,8 @@
 # Backlog
 
+- **Molina Illinois reader — DONE 2026-12-01.** 8,892 physical rows, floor 7,114; independent status/flag checks and repeat extraction agree. Age/section/opaque policies remain review findings (1,396 rows); no clinical edits or acceptances.
+
+
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 
 

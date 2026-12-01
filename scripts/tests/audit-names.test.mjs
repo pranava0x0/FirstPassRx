@@ -108,3 +108,10 @@ test('TennCare reference brands stay separate from the named generic product', (
   assert.ok(!names.includes('generic for Lumigan®'))
   assert.ok(names.some(n => n.trim() === 'bimatoprost 0.03% soln'))
 })
+
+
+test('Molina Illinois parenthetical ingredients do not independently establish generic coverage', () => {
+  const names = auditRowNames({ drug: 'ADDERALL ORAL TABLET 10 MG (amphetamine-dextroamphetamine)', layout: 'molina-illinois-mupdf' })
+  assert.ok(!names.includes('amphetamine-dextroamphetamine'))
+  assert.ok(names.some(n => n.trim() === 'ADDERALL ORAL TABLET 10 MG'))
+})
