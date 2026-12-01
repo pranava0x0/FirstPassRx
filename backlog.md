@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Explicit strength ranges in comparison — DONE 2026-12-01 (PR #43 review).** CareFirst
+  0.05 mg patch matches Meridian's stated 0.025–0.1 range. Bounds, units and discrete-list
+  controls pass; bare hyphens without range wording retain existing discrete semantics.
+
 - **Descriptive PA-column references — DONE 2026-12-01 (PR #43 review).** MD/DC CareFirst
   Prolia stays medical-benefit-only without an inferred pharmacy PA worksheet. Exact dataset
   and app regressions pass; two-record impact checked, affirmative PA control retained.

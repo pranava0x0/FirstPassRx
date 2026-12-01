@@ -168,3 +168,30 @@ describe('equivalent percentage and mass-ratio cream strengths', () => {
     expect(productFindings(liquid, 'estradiol topical solution · 0.1 mg/mL')).toEqual([])
   })
 })
+
+describe('explicit strength ranges', () => {
+  const guides = (rawData as Formulary).guides
+  const meridian = guides.find(g => g.id === 'il-menopause')!.records.find(r => r.payerId === 'meridian' && r.classId === 'est-td')!
+  const carefirst = guides.find(g => g.id === 'md-menopause')!.records.find(r => r.payerId === 'carefirst' && r.classId === 'est-td')!
+
+  it('retains the CareFirst patch strength within Meridian’s stated range', () => {
+    expect(productFindings(meridian, preferredLabel(carefirst.preferredAgent)).length).toBeGreaterThan(0)
+  })
+
+  it.each(['0.025', '0.05', '0.1'])('includes the %s mg patch within the range', amount => {
+    expect(productFindings(meridian, `estradiol transdermal · ${amount} mg/24 hr`).length).toBeGreaterThan(0)
+  })
+
+  it.each(['0.01', '0.2'])('excludes %s mg outside the range', amount => {
+    expect(productFindings(meridian, `estradiol transdermal · ${amount} mg/24 hr`)).toEqual([])
+  })
+
+  it('retains units in a range and does not turn slash-separated strengths into a continuum', () => {
+    const range = { ...meridian, preferredAgent: { ...meridian.preferredAgent,
+      strength: 'multiple strengths (25 mcg–0.1 mg/24 hr)' }, alternatives: [], paRequired: [] }
+    expect(productFindings(range, 'estradiol transdermal · 0.05 mg/24 hr').length).toBeGreaterThan(0)
+    expect(productFindings(range, 'estradiol transdermal · 0.05 mcg/24 hr')).toEqual([])
+    const discrete = { ...range, preferredAgent: { ...range.preferredAgent, strength: '0.025 / 0.05 / 0.1 mg/24 hr' } }
+    expect(productFindings(discrete, 'estradiol transdermal · 0.075 mg/24 hr')).toEqual([])
+  })
+})

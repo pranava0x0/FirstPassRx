@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Strength ranges filtered as endpoints · Fixed (PR #43 review).** CareFirst's
+  0.05 mg/24 hr estradiol patch now matches Meridian's explicit 0.025–0.1 range. Inclusive
+  bounds retain dimensions and source wording; discrete slash lists remain discrete. Dataset
+  boundary/unit controls and the actual comparison component pass. No clinical data changes.
+
 - **2026-12-01 · Descriptive restriction columns create Prolia PA · Fixed (PR #43 review).**
   The phrase “outside this pharmacy PDL's PA/ST/QL columns” is now excluded from requirement
   detection. Only MD/DC CareFirst Prolia change in a full dataset comparison. Source wording

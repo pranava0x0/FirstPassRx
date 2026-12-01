@@ -250,6 +250,16 @@ desktop 1280×800 and DC mobile 375×812 each show only Compare plans in the pre
 with no Request PA control or horizontal overflow. Explicit affirmative PA and the Illinois
 raloxifene control remain covered by tests. No clinical data edits or patient inputs.
 
+## 2026-12-01 explicit strength ranges
+
+Maryland CareFirst's 0.05 mg/24 hr estradiol patch now compares to Illinois Meridian's
+“multiple strengths (0.025-0.1 mg/24hr equivalents)” listing. Live DOM checks at 375×812 and
+1280×800 retain two findings and the plan's own range wording, with no horizontal overflow.
+Tests retain both endpoints and an interior dose, reject outside values and wrong units,
+and keep slash-separated strengths discrete. The actual comparison component is covered.
+Full 5,816 application tests plus script/Python fixtures pass. Complex combination-dose
+tuples and arbitrary regimen notation still need separate review; no canonical data changed.
+
 ## 2026-11-30 late hyphenated no-PA review
 
 MassHealth osteoporosis / SERM: raloxifene has no preferred-agent PA worksheet at mobile
