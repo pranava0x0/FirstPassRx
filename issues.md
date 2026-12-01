@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Mobile preferred heading slips below fold · Fixed (UAT).** Navigation
+  spacing put the last pixels below 812 px during initial layout. Vertical margins 10→6 px
+  retain 44 px controls. All 18 measured baseline tasks meet unchanged budgets; viewport
+  asserted on every fresh tab. Preliminary browser-handle/scroll failures were harness issues.
+
 - **2026-12-01 · Strength ranges filtered as endpoints · Fixed (PR #43 review).** CareFirst's
   0.05 mg/24 hr estradiol patch now matches Meridian's explicit 0.025–0.1 range. Inclusive
   bounds retain dimensions and source wording; discrete slash lists remain discrete. Dataset
