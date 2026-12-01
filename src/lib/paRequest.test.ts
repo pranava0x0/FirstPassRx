@@ -296,6 +296,8 @@ describe('preferredNeedsPa', () => {
     ['QL (quantity limit)', false],
     ['No Clinical Criteria icon', false],
     ['No PA (same rule for the generic and brand); a single no-PA line item', false],
+    ['Medical benefit only (not retail pharmacy) — managed outside the PDL PA/ST/QL columns.', false],
+    ['The PA/ST/QL columns are blank; prior authorization is required under a separate policy.', true],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
@@ -307,6 +309,8 @@ describe('preferredNeedsPa', () => {
     expect(preferredNeedsPa(find('md-osteoporosis', 'kpmidatlantic', 'anabolic'))).toBe(false)
     expect(preferredNeedsPa(find('ny-osteoporosis', 'ny-excellus-bcbs', 'rankl-inhibitor'))).toBe(false)
     expect(preferredNeedsPa(find('ma-osteoporosis', 'masshealth', 'serm'))).toBe(false)
+    expect(preferredNeedsPa(find('md-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
+    expect(preferredNeedsPa(find('dc-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
   })
   it('follows an explicit preferredPaRequired over the restriction text', () => {
     const brandOnly = 'The brand-name product carries "#" (brand requires PA); the generic tablet is covered without PA.'

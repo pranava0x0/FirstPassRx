@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Descriptive PA-column references — DONE 2026-12-01 (PR #43 review).** MD/DC CareFirst
+  Prolia stays medical-benefit-only without an inferred pharmacy PA worksheet. Exact dataset
+  and app regressions pass; two-record impact checked, affirmative PA control retained.
+
 - **Equivalent cream concentrations — DONE 2026-12-01 (PR #43 review).** PA IBX 0.1 mg/g
   estradiol now compares to MA BCBS/Tufts/Harvard Pilgrim 0.01% cream. Distinct strengths and
   volume dimensions remain isolated. Pure/component regressions and mobile/desktop pass.

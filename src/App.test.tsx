@@ -400,6 +400,15 @@ describe('FirstPassRx app', () => {
     expect(within(hero).getByText(/^Initial PA request: raloxifene/)).toBeVisible()
   })
 
+  it.each(['md', 'dc'])('does not infer a pharmacy PA for %s CareFirst Prolia from column descriptions', async state => {
+    window.history.replaceState({}, '', `/?guide=${state}-osteoporosis&plan=carefirst&class=rankl-inhibitor`)
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: /^Prolia$/ })
+    const hero = heading.closest('.recommendation-hero') as HTMLElement
+    expect(hero).not.toBeNull()
+    expect(within(hero).queryByRole('button', { name: /request pa/i })).not.toBeInTheDocument()
+  })
+
   it('shows the source-confirmed Tier 4 Provera as an alternative without a PA request', async () => {
     window.history.replaceState({}, '', '/?guide=ny-menopause&plan=ny-uhc-commercial&class=progestogen')
     render(<App />)

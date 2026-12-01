@@ -1,5 +1,11 @@
 # Issues
 
+- **2026-12-01 · Descriptive restriction columns create Prolia PA · Fixed (PR #43 review).**
+  The phrase “outside this pharmacy PDL's PA/ST/QL columns” is now excluded from requirement
+  detection. Only MD/DC CareFirst Prolia change in a full dataset comparison. Source wording
+  remains intact; explicit PA requirements after column descriptions still trigger worksheets.
+  Exact app regressions and live mobile/desktop checks confirm no preferred Prolia PA action.
+
 - **2026-12-01 · Equivalent cream concentrations in comparison · Fixed (PR #43 review).**
   Pennsylvania IBX's 0.1 mg/g estradiol cream was filtered against MA plans' equivalent
   0.01% labels. Semisolid percentages now normalize to a mass fraction; unspecified liquid
