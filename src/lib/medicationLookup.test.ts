@@ -149,3 +149,22 @@ describe('a barrier on other strengths (UAT-002)', () => {
     expect(productFindings(liquid, 'metformin hydrochloride oral solution 0.02 g/mL').map(r => r.label)).toEqual(['First-pass option'])
   })
 })
+
+describe('equivalent percentage and mass-ratio cream strengths', () => {
+  const guides = (rawData as Formulary).guides
+  const pa = guides.find(g => g.id === 'pa-menopause')!.records.find(r => r.payerId === 'ibx-commercial' && r.classId === 'vaginal')!
+  const ma = guides.find(g => g.id === 'ma-menopause')!
+
+  it.each(['bcbsma', 'tufts', 'harvardpilgrim'])('matches Pennsylvania mass-ratio cream to %s percentage cream', payer => {
+    const target = ma.records.find(r => r.payerId === payer && r.classId === 'vaginal')
+    expect(target).toBeDefined()
+    expect(productFindings(target!, preferredLabel(pa.preferredAgent)).length).toBeGreaterThan(0)
+    expect(productFindings(pa, preferredLabel(target!.preferredAgent)).length).toBeGreaterThan(0)
+    expect(productFindings(target!, 'estradiol · 1mg/g vaginal cream')).toEqual([])
+  })
+
+  it('does not infer a volume concentration from an unspecified percentage basis', () => {
+    const liquid = { ...pa, preferredAgent: { ...pa.preferredAgent, inn: 'estradiol topical solution', brand: null, strength: '0.01%' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'estradiol topical solution · 0.1 mg/mL')).toEqual([])
+  })
+})

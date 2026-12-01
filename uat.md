@@ -1,6 +1,8 @@
 # UAT — interaction cost
 
-Last run: **2026-11-29** (second pass, after the PR #38 review fixes). All 18 device × task counts at budget (`after_2026-11-29` in the results file).
+Last functional run: **2026-12-01** (cream concentration comparison, mobile/desktop).
+Last complete interaction-budget matrix: **2026-11-29**, all 18 device × task counts at budget
+(`after_2026-11-29` in the results file).
 
 How many taps and swipes a prescriber needs to reach each key fact, cold from `/`, per device.
 Harness: [scripts/uat-interactions.js](scripts/uat-interactions.js) (runs inside the page, so no
@@ -226,6 +228,18 @@ and a later affirmative clause. App regression opens this exact preferred-item w
 Review finding 4735403889 addressed without changing source reasons or clinical records.
 
 Validation: 25 focused tests and full 5,796-test app suite plus script/Python fixtures passed.
+
+## 2026-12-01 equivalent cream concentration comparison
+
+Reproduced IBX PA menopause/vaginal cream (`0.1mg/g`) showing MA BCBS's `0.01%` cream as
+unknown. After normalization, MA BCBS, Tufts and Harvard Pilgrim each show their own listing
+and first-pass finding. Live DOM counts show two findings; mobile 375×812 and desktop 1280×800
+screenshots have no horizontal overflow. Tenfold-different cream strengths and unspecified
+liquid percentage vs mass/volume concentrations remain isolated in regression tests. Dataset
+tests exercise both lookup directions; three component regressions exercise the actual plans.
+Full 5,804 application tests, script/Python fixtures and production build pass. No clinical
+records, capture dates or source wording changed. This functional pass does not replace the
+separate six-task interaction-budget matrix or certify complex combination regimens.
 
 ## 2026-11-30 late hyphenated no-PA review
 

@@ -1,5 +1,11 @@
 # Issues
 
+- **2026-12-01 · Equivalent cream concentrations in comparison · Fixed (PR #43 review).**
+  Pennsylvania IBX's 0.1 mg/g estradiol cream was filtered against MA plans' equivalent
+  0.01% labels. Semisolid percentages now normalize to a mass fraction; unspecified liquid
+  percentages stay distinct from mass/volume ratios. Dataset regressions cover three MA
+  plans in both directions and reject a tenfold strength difference. Mobile/desktop checked.
+
 - **2026-12-01 · TennCare zero-row reader · Fixed.** Physical two-column cells recover
   3,160 independently counted products. Cross-page supplies text joins its parent; conditional
   PA wording and class/provider context survive. Unknown `PAW` / truncated `PA, Q` notes

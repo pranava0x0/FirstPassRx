@@ -11,6 +11,10 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **Equivalent cream concentrations — DONE 2026-12-01 (PR #43 review).** PA IBX 0.1 mg/g
+  estradiol now compares to MA BCBS/Tufts/Harvard Pilgrim 0.01% cream. Distinct strengths and
+  volume dimensions remain isolated. Pure/component regressions and mobile/desktop pass.
+
 - **TennCare reader — DONE 2026-12-01.** 3,160 rows, reviewed floor 2,528; page/status
   counts and restriction markers independently checked. Class/provider/opaque policy notes
   remain review inputs. Next reader queue: Wellcare Value Script, IBX Select, Illinois HFS.
