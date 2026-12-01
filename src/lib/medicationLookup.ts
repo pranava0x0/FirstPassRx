@@ -78,8 +78,8 @@ function strengths(label: string): Strength[] {
       out.push({ amount: numerator.amount / denominator.amount, unit: `${numerator.unit}/${denominator.unit}` })
       return ' '
     })
-  for (const match of rest.matchAll(/(\d+(?:\.\d+)?(?:\s*[/-]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])/gi))
-    for (const value of match[1]!.split(/[/-]/)) out.push(normalized(Number(value.trim()), match[2]!))
+  for (const match of rest.matchAll(/(\d+(?:\.\d+)?(?:\s*[,/-]\s*\d+(?:\.\d+)?)*)\s*(mcg|mg|meq|ml|g|%|units?)(?![a-z])/gi))
+    for (const value of match[1]!.split(/[,/-]/)) out.push(normalized(Number(value.trim()), match[2]!))
   return out
 }
 

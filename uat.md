@@ -291,3 +291,7 @@ A stale browser tab required a fresh test tab; the application control then work
 The exact MassHealth record and a synthetic parenthetical/no-PA case first failed and now
 pass. Illinois explicit PA and genuine nonformulary controls remain green. Full 5,797 app
 tests, script/Python fixtures and production build passed. Review 4735693839 addressed.
+
+## 2026-12-01 shared-unit strength comparison
+
+Kentucky Medicaid estradiol 1 mg → Illinois Meridian now shows the literal 0.5, 1, 2 mg listing. Live Chrome checks at 375×812 and 1280×800 show two findings and no horizontal overflow. Discrete-dose/mixed-unit controls and the component flow pass; full suite: 5,831 tests.
