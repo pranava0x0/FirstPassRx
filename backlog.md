@@ -1,5 +1,8 @@
 # Backlog
 
+- **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
+
+
 - **Ventolin sulfate/base comparison — DONE 2026-12-01.** Product-specific HFA normalization retains the Illinois 108 mcg listings for MassHealth’s 90 mcg query, with reverse-direction and negative controls.
 
 

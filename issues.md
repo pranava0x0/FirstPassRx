@@ -1,5 +1,8 @@
 # Issues
 
+- **2026-12-01 · Illinois HFS zero-row reader · Extraction fixed; policy/form interpretation open.** Physical product bands recover 5,771 rows, matching all 149 pages’ status-column anchors. Headerless pages retain class context; opaque form codes and cover/cell exceptions stay review-only. NON_PREFERRED never implies unconditional PA.
+
+
 - **2026-12-01 · Ventolin sulfate/base comparison · Fixed (PR #43 review).** The existing albuterol HFA 108 mcg sulfate / 90 mcg base equivalence now applies before strength filtering. Illinois Molina and BCBS Ventolin listings retain their own barriers. Other doses, nebulizer solutions and unrelated inhalers remain distinct.
 
 

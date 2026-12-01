@@ -560,3 +560,21 @@ MME 109, 5DS 73, rider 25. Rider/opaque notes remain policy-review findings (33 
 Overprinted complete headers do not duplicate rows; the final empty half-page stays empty.
 Wrapped names survive whole physical cells. Unknown tiers, missing names/headers or vanished
 cells fail closed. Repeat rows/stats agree; source pins, dates and clinical records unchanged.
+
+### Illinois HFS reader — 2026-12-01
+
+Pinned July 1 PDL, `sources/il-medicaid-next11-2026-10.pdf`: 5,771 physical product rows
+on pp.2–150; floor 4,617. Per-page status-column counts and two repeated extractions agree:
+NON_PREFERRED 4,010, PREFERRED 1,572, PREFERRED_WITH_PA 189. Counting status words outside
+those columns overcounts by 16 because some product names contain PREFERRED. The first
+table header establishes six columns; subsequent pages are headerless. Horizontal rules
+retain wrapped names, dosage-form codes, merged class labels and continuation context.
+The permethrin cell’s `(only scabies under 4 y/o)` survives verbatim; page 1’s age/diagnosis
+exceptions remain in extraction metadata and every row links policy page 1. Only literal
+PREFERRED_WITH_PA adds a PA flag. NON_PREFERRED alone never implies PA.
+
+**Open validation seam:** publisher form abbreviations are preserved in `dosageForm`, with
+no guessed crosswalk or brand/generic inference from uppercase names. Every row requires
+policy review until form and conditional-policy interpretation is curated. This closes the
+physical extraction/floor gap, not the clinical claim-validation gap. No archive reissue,
+capture-date change, clinical edit or acceptance.

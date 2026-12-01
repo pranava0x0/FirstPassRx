@@ -841,6 +841,54 @@ class RuledPlanRows(unittest.TestCase):
                 P.extract_ruled_plan_pdf(Path('fixture.pdf'), humana=False, california=True)
 
 
+class IllinoisHfs(unittest.TestCase):
+    def fixture(self) -> list[tuple]:
+        return [word(15, 30, 'Drug Class'), word(300, 30, 'Drug Name'),
+                word(470, 30, 'Dosage Form'), word(545, 30, 'Preferred'),
+                word(610, 30, 'Preferred With PA'), word(710, 30, 'Non-Preferred'),
+                word(15, 45, 'FIRST CLASS'), word(15, 56, 'CONTINUED'),
+                word(184, 45, 'EXAMPLE'), word(184, 55, 'EXTENDED RELEASE'),
+                word(462, 45, 'CP24'), word(596, 45, 'PREFERRED_WITH_PA'),
+                word(184, 65, 'OTHER'), word(462, 65, 'TABS'), word(699, 65, 'NON_PREFERRED')]
+
+    def test_physical_rows_preserve_class_wrapping_form_and_literal_status(self) -> None:
+        rows, section = P.parse_illinois_words(self.fixture(), [43, 63, 83], [43, 83], '')
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['drug'], 'EXAMPLE EXTENDED RELEASE')
+        self.assertEqual(rows[0]['dosageForm'], 'CP24')
+        self.assertEqual(rows[0]['section'], 'FIRST CLASS CONTINUED')
+        self.assertEqual(section, 'FIRST CLASS CONTINUED')
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(rows[1]['status'], 'NON_PREFERRED')
+        self.assertTrue(all(r['requiresPolicyReview'] for r in rows))
+
+    def test_headerless_class_continuations_keep_the_previous_class(self) -> None:
+        words = [w for w in self.fixture() if w[0] > 180 or w[1] < 40]
+        rows, section = P.parse_illinois_words(words, [43, 63, 83], [43, 83], 'PRIOR PAGE CLASS')
+        self.assertEqual(section, 'PRIOR PAGE CLASS')
+        self.assertEqual(rows[1]['section'], section)
+        preferred = [(*w[:4], 'PREFERRED', *w[5:]) if w[4] == 'PREFERRED_WITH_PA' else w for w in words]
+        preferred = [(530, *w[1:]) if w[4] == 'PREFERRED' else w for w in preferred]
+        self.assertEqual(P.parse_illinois_words(preferred, [43, 63, 83], [43, 83], section)[0][0]['flags'], [])
+
+    def test_headerless_page_and_qualified_preferred_status_keep_literal_text(self) -> None:
+        words = [(w[0], w[1]-28.12, w[2], w[3]-28.12, *w[4:]) for w in self.fixture() if w[1] > 40 and w[0] > 180]
+        words += [word(700, 37, '(only scabies under 4 y/o)')]
+        rows, _ = P.parse_illinois_words(words, [14.88, 34.88, 54.88], [14.879999, 54.879999], 'PRIOR CLASS', header_required=False)
+        self.assertEqual(len(rows), 2)
+        self.assertIn('(only scabies under 4 y/o)', rows[1]['notes'])
+        self.assertEqual(rows[0]['section'], 'PRIOR CLASS')
+
+    def test_bad_headers_status_columns_or_incomplete_products_fail_closed(self) -> None:
+        for words in [[w for w in self.fixture() if w[4] != 'Dosage Form'],
+                      [w for w in self.fixture() if w[4] != 'CP24'],
+                      [(*w[:4], 'UNKNOWN', *w[5:]) if w[4] == 'NON_PREFERRED' else w for w in self.fixture()],
+                      [(530, *w[1:]) if w[4] == 'NON_PREFERRED' else w for w in self.fixture()]]:
+            with self.assertRaises(ValueError):
+                P.parse_illinois_words(words, [43, 63, 83], [43, 83], '')
+
+
 class IbxSelect(unittest.TestCase):
     def fixture(self) -> list[tuple]:
         words = []
