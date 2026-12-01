@@ -76,3 +76,15 @@ it.each([
     expect(other.querySelectorAll('.med-finding')).toHaveLength(0)
   }
 })
+
+it.each(['bcbsma', 'tufts', 'harvardpilgrim'])('compares the equivalent Pennsylvania cream against %s', async payer => {
+  const user = userEvent.setup()
+  render(<PlanComparison start={{ drug: 'estradiol · 0.1mg/g vaginal cream', guideId: 'pa-menopause',
+    classId: 'vaginal', payerId: 'ibx-commercial' }} back={() => {}} />)
+  await user.selectOptions(await screen.findByLabelText('Second state'), 'ma-menopause')
+  await user.selectOptions(await screen.findByLabelText('Second plan'), payer)
+  const region = screen.getByLabelText('Second plan').closest('section')!
+  expect(within(region).getByText('First-pass option', { selector: 'strong' })).toBeVisible()
+  expect(within(region).getByText(/Listed as:.*0\.01%/)).toBeVisible()
+  expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
+})

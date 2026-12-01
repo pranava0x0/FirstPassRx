@@ -51,6 +51,10 @@ type Strength = { amount: number; unit: string }
 function strengths(label: string): Strength[] {
   const out: Strength[] = []
   const normalized = (amount: number, unit: string): Strength => {
+    // Semisolid labels express percent by mass: 0.01% = 0.1 mg/g = 0.0001 mg/mg.
+    // Keep a liquid's unspecified percentage basis distinct from a mass/volume ratio.
+    if (unit === '%' && /\b(?:cream|ointment|gel)\b/i.test(label))
+      return { amount: amount / 100, unit: 'mg/mg' }
     const mass = { g: 1000, mg: 1, mcg: 0.001 }[unit.toLowerCase()]
     return { amount: amount * (mass ?? 1), unit: mass ? 'mg' : unit.toLowerCase().replace(/^units$/, 'unit') }
   }
