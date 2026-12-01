@@ -236,3 +236,23 @@ describe('albuterol HFA sulfate/base strength equivalence', () => {
     expect(productFindings(unrelated, 'fluticasone HFA · 90 mcg')).toEqual([])
   })
 })
+
+
+describe('thousands separators versus discrete dose lists', () => {
+  const ma = (rawData as Formulary).guides.find(g => g.id === 'ma-pain')!.records.find(r => r.payerId === 'masshealth' && r.classId === 'muscle-relaxant')!
+  it('retains the explicitly listed 1,000 mg methocarbamol PA finding', () => {
+    expect(productFindings(ma, 'Methocarbamol oral tablet 1000 mg').map(f => f.label)).toContain('PA required')
+    expect(productFindings(ma, 'Methocarbamol oral tablet 1 mg')).toEqual([])
+    expect(productFindings(ma, 'Methocarbamol oral tablet 0 mg')).toEqual([])
+  })
+  it('normalizes thousands in a concentration numerator before taking its ratio', () => {
+    const liquid = { ...ma, preferredAgent: { ...ma.preferredAgent, inn: 'methocarbamol oral solution', brand: null, strength: '1,000 mg/5 mL' }, alternatives: [], paRequired: [] }
+    expect(productFindings(liquid, 'methocarbamol oral solution · 200 mg/mL').length).toBeGreaterThan(0)
+    expect(productFindings(liquid, 'methocarbamol oral solution · 0 mg/mL')).toEqual([])
+  })
+  it('keeps a decimal dose list separate from numeric grouping', () => {
+    const mixed = { ...ma, preferredAgent: { ...ma.preferredAgent, inn: 'methocarbamol oral tablet', brand: null, strength: '0.5,500 mg' }, alternatives: [], paRequired: [] }
+    expect(productFindings(mixed, 'methocarbamol oral tablet · 0.5 mg').length).toBeGreaterThan(0)
+    expect(productFindings(mixed, 'methocarbamol oral tablet · 500 mg').length).toBeGreaterThan(0)
+  })
+})

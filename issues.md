@@ -1,5 +1,8 @@
 # Issues
 
+- **2026-12-01 · Thousands separators in strengths · Fixed (PR #43 review).** Grouped numbers normalize before dose-list parsing, restoring MassHealth’s 1,000 mg methocarbamol PA finding for a 1000 mg query. Concentration numerators and decimal-list controls pass.
+
+
 - **2026-12-01 · Molina Illinois legacy reader · Fixed for the pinned edition.** Shaded status cells recover 8,892 products across 389 pages, independently matching status and restriction counts. Header loss cannot silently skip a table. Nonpreferred PA follows the explicit legend; age, opioid and opaque policies remain review inputs. Parenthetical ingredients stay reference-only.
 
 

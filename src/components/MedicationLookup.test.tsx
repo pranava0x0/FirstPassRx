@@ -124,3 +124,15 @@ it.each(['molina-il', 'bcbs-illinois-commercial'])('compares MassHealth Ventolin
   expect(within(region).getByText(/Listed as:.*Ventolin.*108 mcg/i)).toBeVisible()
   expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
 })
+
+
+it('retains MassHealth methocarbamol PA when the label uses a thousands separator', async () => {
+  const user = userEvent.setup()
+  render(<PlanComparison start={{ drug: 'Methocarbamol oral tablet 1000 mg',
+    guideId: 'ny-pain', classId: 'muscle-relaxant', payerId: 'ny-uhc-commercial' }} back={() => {}} />)
+  await user.selectOptions(await screen.findByLabelText('Second state'), 'ma-pain')
+  await user.selectOptions(await screen.findByLabelText('Second plan'), 'masshealth')
+  const region = screen.getByLabelText('Second plan').closest('section')!
+  expect(within(region).getByText('PA required', { selector: 'strong' })).toBeVisible()
+  expect(within(region).getByText(/Listed as:.*1,000 mg/)).toBeVisible()
+})
