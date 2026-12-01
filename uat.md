@@ -274,6 +274,14 @@ screenshots checked. Full 5,816 tests and build pass. Failed preliminary runs us
 handles or clicked during an unfinished scroll; discarded, then remeasured with one shared
 handle holder, fresh tabs and a short scroll-settle wait. No application PA-shortcut bug found.
 
+## 2026-12-01 unconfirmed parenthetical PA convention
+
+IL Aetna Belsomra (375×812) and testosterone cypionate 200 mg/mL (1280×800) have no preferred
+Request PA action after excluding only explicitly unconfirmed parenthetical conventions.
+The separate Dayvigo and testosterone 100 mg/mL barrier shortcuts remain. Exactly two records'
+inferred PA decisions change in a full dataset comparison. Confirmed PA with unconfirmed
+criteria and later affirmative clauses stay actionable in tests. No patient inputs or data edits.
+
 ## 2026-11-30 late hyphenated no-PA review
 
 MassHealth osteoporosis / SERM: raloxifene has no preferred-agent PA worksheet at mobile

@@ -22,6 +22,8 @@ import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/for
 // so a note that requires sign-off for one group and not another still counts as requiring it.
 function affirmativeRestriction(note: string): string {
   return note
+    // A parenthetical convention explicitly unconfirmed by the source is not a requirement.
+    .replace(/\(\s*(?:(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\s+per\b[^()]*,\s*not confirmed\b[^()]*|unconfirmed\s+(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\b[^()]*)\)/gi, ' ')
     // A description of the table's columns does not assert a restriction on this drug.
     .replace(/\b(?:PA|ST|QL)(?:\s*\/\s*(?:PA|ST|QL))*\s+columns?\b/gi, ' ')
     .replace(/\b(no|not|without)[\s\u2010\u2011-]+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')

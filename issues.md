@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · Unconfirmed parenthetical PA convention · Fixed (PR #43 review).** Only
+  IL Aetna Belsomra and testosterone change: an explicitly unconfirmed PA convention no
+  longer creates a preferred-drug worksheet. Confirmed PA with uncertain criteria remains
+  actionable. Exact dataset/app tests and mobile/desktop checks retain other-drug shortcuts.
+
 - **2026-12-01 · Mobile preferred heading slips below fold · Fixed (UAT).** Navigation
   spacing put the last pixels below 812 px during initial layout. Vertical margins 10→6 px
   retain 44 px controls. All 18 measured baseline tasks meet unchanged budgets; viewport
