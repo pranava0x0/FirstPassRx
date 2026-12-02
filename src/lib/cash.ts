@@ -2572,6 +2572,23 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 5.36, quantity: '30 tablets, 50mg' },
     pricesCapturedAt: '2026-11-02',
   },
+  // Cost Plus price-list API only (no GoodRx read this run): the GoodRx link is the bare slug.
+  // Clopidogrel has no fixed-dose combination on the US market.
+  {
+    matches: /\bclopidogrel\b|\bplavix\b/i,
+    goodRxSlug: 'clopidogrel',
+    costPlusPath: 'clopidogrel-75mg-tablet',
+    costPlusPrice: { price: 5.86, quantity: '30 tablets, 75mg' },
+    pricesCapturedAt: '2026-12-02',
+  },
+  // Generic tablets only: the Buspar brand line stays an unpriced gap.
+  {
+    matches: /^(?!.*\b(buspar|brand)\b).*\bbuspirone\b/i,
+    goodRxSlug: 'buspirone',
+    costPlusPath: 'buspironehcl-7_5mg-tablet',
+    costPlusPrice: { price: 7.42, quantity: '30 tablets, 7.5mg' },
+    pricesCapturedAt: '2026-12-02',
+  },
   {
     matches: /^(?!.*(atenolol|tenoretic|azilsartan|edarbyclor|clonidine|metoprolol|lopressor|olmesartan|candesartan)).*(chlorthalidone|thalitone)/i,
     goodRxSlug: 'chlorthalidone',
