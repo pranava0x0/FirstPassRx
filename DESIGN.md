@@ -396,3 +396,8 @@ Medication lookup must support typing and selection from the same field. Opening
 - **Vertical Centering in Boxes:** Do not rely on absolute `min-height` alone to vertically align text inside summaries, details, or boxes. Always combine equal top/bottom padding (e.g. `padding: 12px` or `14px 16px`) with `line-height` and flexbox (`display: flex; align-items: center;`) to guarantee perfect vertical centering across all browsers and prevent offset misalignment.
 - **Section rhythm is owned by `.doc > *`, not by individual sections.** Every direct child of `.doc` (the results document — highlights, recommendation hero, alternatives stack, coverage detail, etc.) automatically gets a `border-top` divider + 16px top / 4px bottom padding from one shared rule, producing a consistent ~20px gap between every section. A section should NOT also add its own top/bottom margin for inter-section spacing — that stacks on top of the shared rhythm and reads as an inconsistent, oversized gap next to its siblings (found and fixed 2026-07-21: `.recommendation-hero` had a leftover `margin: 12px 0 var(--section-spacing)` predating the `.doc > *` system, nearly doubling the gap before "Alternatives" vs. every other section transition in the same document).
 
+
+- **PA checklist navigation:** Incomplete reviewer items are underlined buttons with at least
+  44 px targets; completed items remain text. A jump focuses the matching field or explicit
+  policy/intake gap. Gap notices need a visible outline on programmatic focus as well as
+  keyboard focus. Navigation never supplies an answer or resolves a policy gap.
