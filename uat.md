@@ -318,3 +318,19 @@ absent from initial scoring. CareFirst age-qualified estradiol (desktop) exposes
 criteria and explicitly unverified intake/form; the draft remains incomplete. All synthetic
 answers were cleared. These checks supplement the passing 18-case budget matrix; exhaustive
 clinical branches, exports at every size and moderated staff acceptance remain open.
+
+## 2026-12-01 PA checklist navigation
+
+Chrome local checks at 375×812 and 1280×800: one worksheet, five review controls for
+MassHealth albuterol and six for CareFirst estradiol, no horizontal overflow. Diagnosis
+review centers and focuses its input; prescription review advances through missing fields.
+ALL review locates missing chart evidence; MGB ICS ANY skips a Not met path for an unanswered
+path. Step review moves from outcome to supporting details. CareFirst policy/intake controls
+focus their explicit gap notices and retain 0/6 readiness and incomplete exports.
+
+Keyboard Enter activates review without changing a radio answer. Focus outlines are visible
+on inputs and policy notices; measured review targets are at least 44 px. Mobile and desktop
+screenshots inspected; synthetic answers cleared. Five component regressions also cover
+multiple open requests, selected-radio focus and request isolation. Full suite: 5,855 app,
+59 JavaScript script and 82 Python tests. This is a functional follow-up; the existing
+18-case interaction-budget matrix was not regenerated.

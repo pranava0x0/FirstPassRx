@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-01 · PA checklist has no path to missing evidence · Fixed.** Incomplete items
+  now focus the relevant input or explicit policy/intake gap within the same request. Radio
+  review preserves the selected answer; programmatically focused gap notices show a visible
+  outline. Readiness, draft identity and incomplete exports retain their existing rules.
+
 - **2026-12-01 · Shared concentration numerators · Fixed (PR #43 review).** Each slash/comma-listed numerator receives the shared dose unit and denominator, preserving Virginia 0.75 mg/0.5 mL Trulicity against Illinois BCBS. Discrete-dose and concentration-dimension controls reject unlisted values.
 
 
