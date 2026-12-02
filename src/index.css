@@ -946,6 +946,29 @@ button {
 .pa-builder__check li.is-done {
   color: var(--accent-deep);
 }
+.pa-builder__review {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pa-builder__review:focus-visible,
+.pa-builder [data-pa-field]:focus-visible,
+.pa-builder [data-pa-field][tabindex="-1"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .pa-builder__score {
   margin: 0;
   font-size: 13px;

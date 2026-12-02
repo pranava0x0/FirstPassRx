@@ -11,6 +11,13 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **PA checklist navigation — DONE 2026-12-01.** Missing reviewer items focus their
+  incomplete field, criterion, step outcome or unresolved policy/intake notice. Five new
+  regressions cover ALL/ANY evidence, prescription fields, request isolation and explicit gaps.
+  Chrome mobile/desktop and keyboard checks pass; targets stay at least 44 px. Readiness and
+  incomplete exports retain their existing rules.
+
+
 - **Shared concentration numerators — DONE 2026-12-01.** Trulicity’s 0.75/3/4.5 mg/0.5 mL notation retains every listed concentration. Pure/component tests and mobile/desktop checks pass; arbitrary combination-dose tuples remain separate.
 
 - **Thousands-separated strengths — DONE 2026-12-01.** Numeric grouping is normalized before discrete dose lists; real methocarbamol PA comparison, concentration and decimal-list controls pass.

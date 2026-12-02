@@ -70,3 +70,14 @@ A practice with integrated ePA should use that channel to submit and track. The 
 | 3 · expand on evidence | Data maintainer: WA ocular pilot and PA-depth queue in [medications.md](medications.md); add one complex indication policy only after review. | Per product: dated formulary evidence; separately sourced criteria/intake or explicit gaps. Repeat tasks against a multi-path policy. Track time to **reviewed draft**, wrong-route count and omitted required fields in consented usability sessions; do not use letter downloads as a proxy for approval. |
 
 **Pilot decision:** compare old vs new on identical synthetic tasks: known plan/class, known drug/unknown class, quantity limit, missing entry, and unfinished request. Measure time and wrong actions, not just taps. Expand only if median time to a correct reviewed draft improves while the class-first baseline and exact-product accuracy hold. Stop and revise on any case where unverified coverage appears preferred or an incomplete draft appears submitted.
+
+## PA checklist navigation (2026-12-01 implementation spec)
+
+When a reviewer checklist item is incomplete, its control moves focus and scrolls to the
+relevant part of this same request. Prescription fields advance through missing directions,
+quantity and days supply. A met criterion lacking evidence comes first; otherwise ALL
+returns to its first unmet criterion, while ANY prefers an unanswered path. Step review
+returns to the first unanswered outcome or missing supporting detail. Missing policy and
+intake point to their explicit gap notices and remain incomplete. Completed items are text.
+Navigation never changes an answer, readiness, draft identity or export wording. Keyboard
+focus must be visible and controls remain at least 44 px on mobile.
