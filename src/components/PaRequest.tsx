@@ -1,5 +1,5 @@
 import { usePaDraft } from '../lib/paDrafts'
-import { useMemo, useState, useId } from 'react'
+import { useMemo, useState, useId, useRef } from 'react'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import { useGuide } from '../lib/formulary'
 import {
@@ -45,6 +45,7 @@ export function PaRequest({
   payer: PayerMeta
   drugClass: ClassMeta
 }) {
+  const root = useRef<HTMLDivElement>(null)
   const { id: guideId, stateCode, resolveSources } = useGuide()
   const submissionSources = resolveSources(payer.paSubmission?.sourceIds ?? [])
   const criteriaSources = resolveSources(item.criteriaSourceIds ?? [])
@@ -81,8 +82,30 @@ export function PaRequest({
       steps: cur.steps.map((s, j) => (j === i ? { ...s, ...patch } : s)),
     }))
 
+  const reviewMissing = (id: string) => {
+    let field = id
+    if (id === 'request') {
+      field = (['regimen', 'quantity', 'daysSupply'] as const).find(key => !input[key].trim()) ?? 'regimen'
+    } else if (id === 'criteria') {
+      if (!input.criteria.length) field = 'criteria-policy'
+      else {
+        let index = input.criteria.findIndex(c => c.status === 'met' && !c.evidence.trim())
+        if (index < 0) index = input.criteria.findIndex(c => item.criteriaMode === 'all' ? c.status !== 'met' : c.status === '')
+        if (index < 0) index = 0
+        field = `criterion-${index}-${input.criteria[index]!.status === 'met' ? 'evidence' : 'status'}`
+      }
+    } else if (id === 'steps') {
+      const index = input.steps.findIndex(s => !s.outcome || (s.outcome !== 'not-tried' && !s.detail.trim()))
+      field = index < 0 ? 'rationale' : `step-${index}-${input.steps[index]!.outcome ? 'detail' : 'status'}`
+    }
+    const container = root.current?.querySelector<HTMLElement>(`[data-pa-field="${field}"]`)
+    const target = container?.querySelector<HTMLElement>('input:checked') ?? container?.querySelector<HTMLElement>('input') ?? container
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView?.({ block: 'center', behavior: 'auto' })
+  }
+
   return (
-    <div className="pa-builder">
+    <div className="pa-builder" ref={root}>
       <header className="pa-builder__head">
         <p className="pa-builder__title">
           Initial PA request: {item.drug} <span className="pa-builder__for">for {payer.shortName}</span>
@@ -105,7 +128,7 @@ export function PaRequest({
           {payer.paSubmission.note ? <p className="pa-builder__send-note">{payer.paSubmission.note}</p> : null}
           <SourceLine sources={submissionSources} />
         </div>
-      ) : <p className="pa-builder__send-note">Intake channel and required form are not verified here. Confirm them with the plan before sending.</p>}
+      ) : <p className="pa-builder__send-note" data-pa-field="routing" tabIndex={-1}>Intake channel and required form are not verified here. Confirm them with the plan before sending.</p>}
       <p className="pa-builder__clock">{responseClock(payer, stateCode)}</p>
 
       <div className="pa-builder__check" aria-live="polite">
@@ -123,8 +146,11 @@ export function PaRequest({
         <ul>
           {checklist.map((c) => (
             <li key={c.id} className={c.done ? 'is-done' : undefined}>
-              <span aria-hidden="true">{c.done ? '✓' : '○'}</span> {c.label}
-              <span className="sr-only">{c.done ? ' (done)' : ' (missing)'}</span>
+              {c.done ? <><span aria-hidden="true">✓</span> {c.label}<span className="sr-only"> (done)</span></> : (
+                <button type="button" className="pa-builder__review" onClick={() => reviewMissing(c.id)}>
+                  <span className="sr-only">Review: </span><span aria-hidden="true">○</span><span>{c.label}<span className="sr-only"> (missing)</span></span>
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -141,7 +167,7 @@ export function PaRequest({
           {input.criteria.map((c, i) => (
             <div key={c.text} className="pa-step">
               <p className="pa-step__drug pa-criteria__text">{c.text}</p>
-              <div className="pa-chips" role="radiogroup" aria-label={`Criterion ${i + 1}: met or not`}>
+              <div className="pa-chips" role="radiogroup" aria-label={`Criterion ${i + 1}: met or not`} data-pa-field={`criterion-${i}-status`}>
                 {CRITERION_CHOICES.map(([value, label]) => (
                   <label key={value} className={`pa-chip${c.status === value ? ' is-on' : ''}`}>
                     <input
@@ -160,6 +186,7 @@ export function PaRequest({
               {c.status === 'met' ? (
                 <input
                   aria-label={`Chart evidence for criterion ${i + 1}`}
+                  data-pa-field={`criterion-${i}-evidence`}
                   value={c.evidence}
                   onChange={(e) => setCriterion(i, { evidence: e.target.value })}
                   placeholder="Where the chart shows it: dates, values"
@@ -169,7 +196,7 @@ export function PaRequest({
             </div>
           ))}
         </fieldset>
-      ) : <p className="pa-builder__send-note">Approval criteria are not transcribed here. Check the current policy for this drug, indication and initial request.</p>}
+      ) : <p className="pa-builder__send-note" data-pa-field="criteria-policy" tabIndex={-1}>Approval criteria are not transcribed here. Check the current policy for this drug, indication and initial request.</p>}
       {renewalNotes.length ? (
         <div className="pa-builder__send-note">
           <p>Renewal policy notes — reference only</p>
@@ -183,6 +210,7 @@ export function PaRequest({
         <label className="pa-field pa-field--wide">
           <span>Diagnosis (ICD-10)</span>
           <input
+            data-pa-field="diagnosis"
             value={input.diagnosis}
             onChange={(e) => set({ diagnosis: e.target.value })}
             placeholder={icdOptions[0] ? `e.g. ${icdOptions[0].code} ${icdOptions[0].label}` : 'ICD-10 code and description'}
@@ -208,6 +236,7 @@ export function PaRequest({
         <label className="pa-field pa-field--wide">
           <span>Strength, form, directions</span>
           <input
+            data-pa-field="regimen"
             value={input.regimen}
             onChange={(e) => set({ regimen: e.target.value })}
             placeholder={`${item.drug}, dose, how often`}
@@ -216,11 +245,11 @@ export function PaRequest({
         </label>
         <label className="pa-field">
           <span>Quantity</span>
-          <input value={input.quantity} onChange={(e) => set({ quantity: e.target.value })} inputMode="text" autoComplete="off" />
+          <input data-pa-field="quantity" value={input.quantity} onChange={(e) => set({ quantity: e.target.value })} inputMode="text" autoComplete="off" />
         </label>
         <label className="pa-field">
           <span>Days supply</span>
-          <input value={input.daysSupply} onChange={(e) => set({ daysSupply: e.target.value })} inputMode="numeric" autoComplete="off" />
+          <input data-pa-field="daysSupply" value={input.daysSupply} onChange={(e) => set({ daysSupply: e.target.value })} inputMode="numeric" autoComplete="off" />
         </label>
       </div>
 
@@ -230,7 +259,7 @@ export function PaRequest({
           {input.steps.map((s, i) => (
             <div key={s.drug} className="pa-step">
               <p className="pa-step__drug">{s.drug}</p>
-              <div className="pa-chips pa-chips--wrap" role="radiogroup" aria-label={`Outcome for ${s.drug}`}>
+              <div className="pa-chips pa-chips--wrap" role="radiogroup" aria-label={`Outcome for ${s.drug}`} data-pa-field={`step-${i}-status`}>
                 {(Object.keys(STEP_CHIP_LABEL) as Exclude<StepOutcome, ''>[]).map((value) => (
                   <label key={value} className={`pa-chip${s.outcome === value ? ' is-on' : ''}`}>
                     <input
@@ -248,6 +277,7 @@ export function PaRequest({
               {s.outcome !== '' && s.outcome !== 'not-tried' ? (
                 <input
                   aria-label={`Dates and details for ${s.drug}`}
+                  data-pa-field={`step-${i}-detail`}
                   value={s.detail}
                   onChange={(e) => setStep(i, { detail: e.target.value })}
                   placeholder="Dates, dose, what happened"
@@ -263,6 +293,7 @@ export function PaRequest({
         <span>Why this drug for this patient</span>
         <textarea
           rows={3}
+          data-pa-field="rationale"
           value={input.rationale}
           onChange={(e) => set({ rationale: e.target.value })}
           placeholder="Severity, relevant history or labs, guideline or label support"

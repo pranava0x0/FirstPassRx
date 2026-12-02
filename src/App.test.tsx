@@ -364,6 +364,104 @@ describe('FirstPassRx app', () => {
 
   })
 
+  it('moves checklist review through missing prescription fields in the same request', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = document.querySelector('.rx-option-card.is-barrier') as HTMLElement
+    await user.click(within(card).getByRole('button', { name: /request pa/i }))
+    const form = within(card)
+    await user.click(form.getByRole('button', { name: /^Review: Diagnosis with an ICD-10 code/ }))
+    expect(form.getByLabelText(/Diagnosis/)).toHaveFocus()
+    await user.type(form.getByLabelText(/Diagnosis/), 'J45.40 TEST ONLY')
+    expect(form.queryByRole('button', { name: /^Review: Diagnosis/ })).not.toBeInTheDocument()
+    const request = () => form.getByRole('button', { name: /^Review: Exact request/ })
+    await user.click(request())
+    expect(form.getByLabelText('Strength, form, directions')).toHaveFocus()
+    await user.type(form.getByLabelText('Strength, form, directions'), 'TEST ONLY')
+    await user.click(request())
+    expect(form.getByLabelText('Quantity')).toHaveFocus()
+    await user.type(form.getByLabelText('Quantity'), '1')
+    await user.click(request())
+    expect(form.getByLabelText('Days supply')).toHaveFocus()
+    expect(form.getByRole('button', { name: /Copy incomplete draft/ })).toBeEnabled()
+  })
+
+  it('reviews an ALL criterion’s missing evidence without changing its answer', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = document.querySelector('.rx-option-card.is-barrier') as HTMLElement
+    await user.click(within(card).getByRole('button', { name: /request pa/i }))
+    const form = within(card)
+    const first = form.getByRole('radiogroup', { name: 'Criterion 1: met or not' })
+    await user.click(form.getByRole('button', { name: /^Review: Every one/ }))
+    expect(within(first).getByRole('radio', { name: 'Met' })).toHaveFocus()
+    await user.click(within(first).getByRole('radio', { name: 'Met' }))
+    await user.click(form.getByRole('button', { name: /^Review: Every one/ }))
+    expect(form.getByLabelText('Chart evidence for criterion 1')).toHaveFocus()
+    expect(within(first).getByRole('radio', { name: 'Met' })).toBeChecked()
+    await user.click(within(first).getByRole('radio', { name: 'Not met' }))
+    await user.click(form.getByRole('button', { name: /^Review: Every one/ }))
+    expect(within(first).getByRole('radio', { name: 'Not met' })).toHaveFocus()
+    expect(within(first).getByRole('radio', { name: 'Not met' })).toBeChecked()
+  })
+
+  it('prefers an unanswered ANY path and then its missing evidence', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState({}, '', '/?guide=ma-inhalers&plan=mgb&class=ics')
+    render(<App />)
+    const heading = await screen.findByRole('heading', { name: 'Fluticasone propionate HFA (age ≥12)' })
+    const form = within(heading.closest('.rx-option-card') as HTMLElement)
+    await user.click(form.getByRole('button', { name: /request pa/i }))
+    await user.click(within(form.getByRole('radiogroup', { name: 'Criterion 1: met or not' })).getByRole('radio', { name: 'Not met' }))
+    await user.click(form.getByRole('button', { name: /^Review: At least one/ }))
+    const second = within(form.getByRole('radiogroup', { name: 'Criterion 2: met or not' }))
+    expect(second.getByRole('radio', { name: 'Met' })).toHaveFocus()
+    await user.click(second.getByRole('radio', { name: 'Met' }))
+    await user.click(form.getByRole('button', { name: /^Review: At least one/ }))
+    expect(form.getByLabelText('Chart evidence for criterion 2')).toHaveFocus()
+    for (const group of form.getAllByRole('radiogroup', { name: /^Criterion/ })) {
+      const notMet = within(group).getByRole('radio', { name: 'Not met' }) as HTMLInputElement
+      if (!notMet.checked) await user.click(notMet)
+    }
+    await user.click(form.getByRole('button', { name: /^Review: At least one/ }))
+    const first = within(form.getByRole('radiogroup', { name: 'Criterion 1: met or not' }))
+    expect(first.getByRole('radio', { name: 'Not met' })).toHaveFocus()
+    expect(first.getByRole('radio', { name: 'Not met' })).toBeChecked()
+  })
+
+  it('keeps checklist jumps inside their request and locates step evidence', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const cards = document.querySelectorAll<HTMLElement>('.rx-option-card.is-barrier')
+    for (const card of [cards[0]!, cards[1]!]) {
+      await user.click(within(card).getByRole('button', { name: /request pa/i }))
+    }
+    const second = within(cards[1]!)
+    await user.click(second.getByRole('button', { name: /^Review: Each of the plan/ }))
+    expect(document.activeElement?.closest('.pa-builder')).toBe(cards[1]!.querySelector('.pa-builder'))
+    const group = document.activeElement!.closest('[role="radiogroup"]') as HTMLElement
+    await user.click(within(group).getByRole('radio', { name: 'Inadequate response' }))
+    await user.click(second.getByRole('button', { name: /^Review: Each of the plan/ }))
+    expect(second.getByLabelText(/^Dates and details for/)).toHaveFocus()
+    expect(document.activeElement?.closest('.pa-builder')).toBe(cards[1]!.querySelector('.pa-builder'))
+    await user.click(within(cards[0]!).getByRole('button', { name: /^Review: Why this drug/ }))
+    expect(within(cards[0]!).getByLabelText('Why this drug for this patient')).toHaveFocus()
+  })
+
+  it('takes missing-policy and routing checks to the gap notices without completing them', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState({}, '', '/?guide=md-menopause&plan=carefirst&class=est-td')
+    render(<App />)
+    await user.click(await screen.findByRole('button', { name: /Start a PA request for/ }))
+    const form = within(document.querySelector('.pa-builder') as HTMLElement)
+    await user.click(form.getByRole('button', { name: /^Review: Confirm this plan/ }))
+    expect(form.getByText(/Approval criteria are not transcribed here/)).toHaveFocus()
+    await user.click(form.getByRole('button', { name: /^Review: Confirm the plan intake/ }))
+    expect(form.getByText(/Intake channel and required form are not verified here/)).toHaveFocus()
+    expect(form.getByRole('button', { name: /Copy incomplete draft/ })).toBeEnabled()
+    expect(document.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
+  })
+
   it('keeps exports incomplete when policy criteria and routing are unknown', async () => {
     const user = userEvent.setup()
     window.history.replaceState({}, '', '/?guide=md-menopause&plan=carefirst&class=est-td')
