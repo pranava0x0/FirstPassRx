@@ -2589,6 +2589,24 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 7.42, quantity: '30 tablets, 7.5mg' },
     pricesCapturedAt: '2026-12-02',
   },
+  // Rx delayed-release capsules only. ODT, suspension, OTC 24HR, brand Prevacid and the
+  // Prevpac/Talicia combinations stay gaps; dexlansoprazole never matches \blansoprazole\b.
+  {
+    matches: /^(?!\s*prevacid)(?!.*(all forms|disintegrat|\bODT\b|solutab|suspension|dispersible|tablet|\bOTC\b|24\s?HR|amoxicillin|clarithromycin|prevpac|\bbrand\b)).*\blansoprazole\b/i,
+    goodRxSlug: 'lansoprazole',
+    costPlusPath: 'lansoprazoledr-30mg-capsule',
+    costPlusPrice: { price: 6.9, quantity: '30 capsules, 30mg' },
+    pricesCapturedAt: '2026-12-03',
+  },
+  // Immediate-release tablets only. Every ER/XR/besylate/capsule name, and any name that
+  // mixes IR with ER, stays with the ER capsule rule or the gap list.
+  {
+    matches: /^(?!.*(desvenlafaxine|pristiq|effexor|\bER\b|\bXR\b|extended|besylate|112\.5|\bcaps?(ule)?s?\b|\bbrand\b)).*\bvenlafaxine\b.*\b(tablets?|tabs?|IR|immediate)\b/i,
+    goodRxSlug: 'venlafaxine',
+    costPlusPath: 'venlafaxine-37_5mg-tablet',
+    costPlusPrice: { price: 5.91, quantity: '30 tablets, 37.5mg' },
+    pricesCapturedAt: '2026-12-03',
+  },
   {
     matches: /^(?!.*(atenolol|tenoretic|azilsartan|edarbyclor|clonidine|metoprolol|lopressor|olmesartan|candesartan)).*(chlorthalidone|thalitone)/i,
     goodRxSlug: 'chlorthalidone',
