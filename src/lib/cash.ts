@@ -2607,6 +2607,39 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 5.91, quantity: '30 tablets, 37.5mg' },
     pricesCapturedAt: '2026-12-03',
   },
+  // Generic nizatidine capsules (150 mg; 300 mg is a strength variant). Brand-led Axid names stay gaps.
+  {
+    matches: /^(?!\s*axid)(?!.*(solution|liquid|\bbrand\b)).*\bnizatidine\b.*\bcaps?(ule)?s?\b/i,
+    goodRxSlug: 'nizatidine',
+    costPlusPath: 'nizatidine-150mg-capsule-axid',
+    costPlusPrice: { price: 27.08, quantity: '30 capsules, 150mg' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Generic pimecrolimus 1% cream, its only form. Brand-led Elidel names stay gaps.
+  {
+    matches: /^(?!\s*elidel)(?!.*\bbrand\b).*\bpimecrolimus\b/i,
+    goodRxSlug: 'pimecrolimus',
+    costPlusPath: 'pimecrolimus-1-tube-of-cream-30-elidel',
+    costPlusPrice: { price: 65.09, quantity: '30 g tube, 1%' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Clobetasol 0.05% cream alone. Multi-form names, emollient base, 0.025% (Impoyz) and
+  // brand-led Temovate names stay gaps; a bare INN can't say its form, so it never matches.
+  {
+    matches: /^(?!\s*temovate)(?!.*(emollient|ointment|\boint\b|\bgel\b|lotion|foam|solution|\bsoln\b|shampoo|spray|0\.025|impoyz|\bbrand\b)).*\bclobetasol\b.*\bcream\b/i,
+    goodRxSlug: 'clobetasol',
+    costPlusPath: 'clobetasol-propionate-0_05-tube-of-cream-30g',
+    costPlusPrice: { price: 7.14, quantity: '30 g tube, 0.05%' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Clobetasol 0.05% ointment alone (same exclusions, other way round).
+  {
+    matches: /^(?!\s*temovate)(?!.*(emollient|cream|\bgel\b|lotion|foam|solution|\bsoln\b|shampoo|spray|0\.025|impoyz|\bbrand\b)).*\bclobetasol\b.*\b(ointment|oint)\b/i,
+    goodRxSlug: 'clobetasol',
+    costPlusPath: 'clobetasol-propionate-0_05-tube-of-ointment-30g',
+    costPlusPrice: { price: 6.78, quantity: '30 g tube, 0.05%' },
+    pricesCapturedAt: '2026-12-04',
+  },
   {
     matches: /^(?!.*(atenolol|tenoretic|azilsartan|edarbyclor|clonidine|metoprolol|lopressor|olmesartan|candesartan)).*(chlorthalidone|thalitone)/i,
     goodRxSlug: 'chlorthalidone',
