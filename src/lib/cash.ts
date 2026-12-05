@@ -2563,6 +2563,25 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 14.17, quantity: '20 g, 0.025% cream' },
     pricesCapturedAt: '2026-11-02',
   },
+  // Clindamycin 1% topical solution alone (added 2026-12-05): not the combos, gel, lotion, foam,
+  // pledgets, oral/vaginal/injectable forms or brand-led Cleocin names.
+  {
+    matches: /^(?!\s*cleocin)(?!.*(benzoyl|peroxide|tretinoin|adapalene|ziana|veltin|onexton|benzaclin|duac|acanya|neuac|cabtreo|capsule|oral|\bgel\b|lotion|foam|pledget|swab|vaginal|inject|\bbrand\b)).*clindamycin.*\bsolution\b/i,
+    goodRxSlug: 'clindamycin-phosphate',
+    costPlusPath: 'clindamycin-phosphate-1-bottle-of-solution-30-cleocin-t',
+    costPlusPrice: { price: 9.07, quantity: '30 mL, 1% solution' },
+    pricesCapturedAt: '2026-12-05',
+  },
+  // Hydrocortisone 2.5% cream alone (added 2026-12-05). The name must say cream, so oral Cortef
+  // and a bare INN never match; other esters (butyrate, valerate, acetate), combos, 1%/0.5% and
+  // brand-led names stay gaps.
+  {
+    matches: /^(?!\s*(hytone|cortef))(?!.*(butyrate|valerate|acetate|probutate|pramoxine|iodoquinol|neomycin|polymyxin|bacitracin|ciprofloxacin|clioquinol|lidocaine|urea|aloe|\b1%|\b0\.5%|ointment|lotion|gel\b|tablet|oral|rectal|enema|suppos|\bbrand\b)).*\bhydrocortisone\b.*\bcream\b/i,
+    goodRxSlug: 'hydrocortisone',
+    costPlusPath: 'hydrocortisone-2_5percent-tube-of-cream-30',
+    costPlusPrice: { price: 7.79, quantity: '30 g tube, 2.5% cream' },
+    pricesCapturedAt: '2026-12-05',
+  },
   {
     matches: /^(?!.*(chlorthalidone|tenoretic|solution)).*(atenolol|tenormin)/i,
     goodRxSlug: 'atenolol',
