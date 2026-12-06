@@ -2563,6 +2563,25 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 14.17, quantity: '20 g, 0.025% cream' },
     pricesCapturedAt: '2026-11-02',
   },
+  // Clindamycin 1% topical solution alone (added 2026-12-05): not the combos, gel, lotion, foam,
+  // pledgets, oral/vaginal/injectable forms or brand-led Cleocin names.
+  {
+    matches: /^(?!\s*cleocin)(?!.*(benzoyl|peroxide|tretinoin|adapalene|ziana|veltin|onexton|benzaclin|duac|acanya|neuac|cabtreo|capsule|oral|\bgel\b|lotion|foam|pledget|swab|vaginal|inject|\bbrand\b)).*clindamycin.*\bsolution\b/i,
+    goodRxSlug: 'clindamycin-phosphate',
+    costPlusPath: 'clindamycin-phosphate-1-bottle-of-solution-30-cleocin-t',
+    costPlusPrice: { price: 9.07, quantity: '30 mL, 1% solution' },
+    pricesCapturedAt: '2026-12-05',
+  },
+  // Hydrocortisone 2.5% cream alone (added 2026-12-05). The name must say cream, so oral Cortef
+  // and a bare INN never match; other esters (butyrate, valerate, acetate), combos, 1%/0.5% and
+  // brand-led names stay gaps.
+  {
+    matches: /^(?!\s*(hytone|cortef))(?!.*(butyrate|valerate|acetate|probutate|pramoxine|iodoquinol|neomycin|polymyxin|bacitracin|ciprofloxacin|clioquinol|lidocaine|urea|aloe|\b1%|\b0\.5%|ointment|lotion|gel\b|tablet|oral|rectal|enema|suppos|\bbrand\b)).*\bhydrocortisone\b.*\bcream\b/i,
+    goodRxSlug: 'hydrocortisone',
+    costPlusPath: 'hydrocortisone-2_5percent-tube-of-cream-30',
+    costPlusPrice: { price: 7.79, quantity: '30 g tube, 2.5% cream' },
+    pricesCapturedAt: '2026-12-05',
+  },
   {
     matches: /^(?!.*(chlorthalidone|tenoretic|solution)).*(atenolol|tenormin)/i,
     goodRxSlug: 'atenolol',
@@ -2571,6 +2590,74 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPath: 'atenolol-50mg-tablet',
     costPlusPrice: { price: 5.36, quantity: '30 tablets, 50mg' },
     pricesCapturedAt: '2026-11-02',
+  },
+  // Cost Plus price-list API only (no GoodRx read this run): the GoodRx link is the bare slug.
+  // Clopidogrel has no fixed-dose combination on the US market.
+  {
+    matches: /\bclopidogrel\b|\bplavix\b/i,
+    goodRxSlug: 'clopidogrel',
+    costPlusPath: 'clopidogrel-75mg-tablet',
+    costPlusPrice: { price: 5.86, quantity: '30 tablets, 75mg' },
+    pricesCapturedAt: '2026-12-02',
+  },
+  // Generic tablets only: the Buspar brand line stays an unpriced gap.
+  {
+    matches: /^(?!.*\b(buspar|brand)\b).*\bbuspirone\b/i,
+    goodRxSlug: 'buspirone',
+    costPlusPath: 'buspironehcl-7_5mg-tablet',
+    costPlusPrice: { price: 7.42, quantity: '30 tablets, 7.5mg' },
+    pricesCapturedAt: '2026-12-02',
+  },
+  // Rx delayed-release capsules only. ODT, suspension, OTC 24HR, brand Prevacid and the
+  // Prevpac/Talicia combinations stay gaps; dexlansoprazole never matches \blansoprazole\b.
+  {
+    matches: /^(?!\s*prevacid)(?!.*(all forms|disintegrat|\bODT\b|solutab|suspension|dispersible|tablet|\bOTC\b|24\s?HR|amoxicillin|clarithromycin|prevpac|\bbrand\b)).*\blansoprazole\b/i,
+    goodRxSlug: 'lansoprazole',
+    costPlusPath: 'lansoprazoledr-30mg-capsule',
+    costPlusPrice: { price: 6.9, quantity: '30 capsules, 30mg' },
+    pricesCapturedAt: '2026-12-03',
+  },
+  // Immediate-release tablets only. Every ER/XR/besylate/capsule name, and any name that
+  // mixes IR with ER, stays with the ER capsule rule or the gap list.
+  {
+    matches: /^(?!.*(desvenlafaxine|pristiq|effexor|\bER\b|\bXR\b|extended|besylate|112\.5|\bcaps?(ule)?s?\b|\bbrand\b)).*\bvenlafaxine\b.*\b(tablets?|tabs?|IR|immediate)\b/i,
+    goodRxSlug: 'venlafaxine',
+    costPlusPath: 'venlafaxine-37_5mg-tablet',
+    costPlusPrice: { price: 5.91, quantity: '30 tablets, 37.5mg' },
+    pricesCapturedAt: '2026-12-03',
+  },
+  // Generic nizatidine capsules (150 mg; 300 mg is a strength variant). Brand-led Axid names stay gaps.
+  {
+    matches: /^(?!\s*axid)(?!.*(solution|liquid|\bbrand\b)).*\bnizatidine\b.*\bcaps?(ule)?s?\b/i,
+    goodRxSlug: 'nizatidine',
+    costPlusPath: 'nizatidine-150mg-capsule-axid',
+    costPlusPrice: { price: 27.08, quantity: '30 capsules, 150mg' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Generic pimecrolimus 1% cream, its only form. Brand-led Elidel names stay gaps.
+  {
+    matches: /^(?!\s*elidel)(?!.*\bbrand\b).*\bpimecrolimus\b/i,
+    goodRxSlug: 'pimecrolimus',
+    costPlusPath: 'pimecrolimus-1-tube-of-cream-30-elidel',
+    costPlusPrice: { price: 65.09, quantity: '30 g tube, 1%' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Clobetasol 0.05% cream alone. Multi-form names, emollient base, 0.025% (Impoyz) and
+  // brand-led Temovate names stay gaps; a bare INN can't say its form, so it never matches.
+  {
+    matches: /^(?!\s*temovate)(?!.*(emollient|ointment|\boint\b|\bgel\b|lotion|foam|solution|\bsoln\b|shampoo|spray|0\.025|impoyz|\bbrand\b)).*\bclobetasol\b.*\bcream\b/i,
+    goodRxSlug: 'clobetasol',
+    costPlusPath: 'clobetasol-propionate-0_05-tube-of-cream-30g',
+    costPlusPrice: { price: 7.14, quantity: '30 g tube, 0.05%' },
+    pricesCapturedAt: '2026-12-04',
+  },
+  // Clobetasol 0.05% ointment alone (same exclusions, other way round).
+  {
+    matches: /^(?!\s*temovate)(?!.*(emollient|cream|\bgel\b|lotion|foam|solution|\bsoln\b|shampoo|spray|0\.025|impoyz|\bbrand\b)).*\bclobetasol\b.*\b(ointment|oint)\b/i,
+    goodRxSlug: 'clobetasol',
+    costPlusPath: 'clobetasol-propionate-0_05-tube-of-ointment-30g',
+    costPlusPrice: { price: 6.78, quantity: '30 g tube, 0.05%' },
+    pricesCapturedAt: '2026-12-04',
   },
   {
     matches: /^(?!.*(atenolol|tenoretic|azilsartan|edarbyclor|clonidine|metoprolol|lopressor|olmesartan|candesartan)).*(chlorthalidone|thalitone)/i,
@@ -2949,6 +3036,13 @@ export function strengthMismatch(point: PricePoint, strength: string | undefined
     return wantPairs.length === 1 ? (wantPairs[0] ?? true) : true
   }
   const have = amountsIn(capturedQuantity)
+  // A slash list of three or more amounts ("5/10/15 mg") is a list of strengths, which amountsIn
+  // reads as a combination. Against a single captured amount it prices only a list that names it.
+  const slashList = strength?.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?){2,}\s*(mg|mcg)\b/i)
+  if (have?.length === 1 && amountsIn(strength) === null && slashList) {
+    const listed = (slashList[0].match(/\d+(?:\.\d+)?/g) ?? []).map(n => toMg(`${Number(n)}${slashList[1]!.toLowerCase()}`))
+    return listed.some(mg => Math.abs(mg - toMg(have[0] ?? '')) < 1e-9) ? null : true
+  }
   const want = amountsIn(strength)?.map(amount => rule?.strengthAliases?.[amount] ?? amount)
   if (!have || !want || have.length !== 1 || !want.length) return null
   const captured = toMg(have[0] ?? '')
