@@ -3036,6 +3036,13 @@ export function strengthMismatch(point: PricePoint, strength: string | undefined
     return wantPairs.length === 1 ? (wantPairs[0] ?? true) : true
   }
   const have = amountsIn(capturedQuantity)
+  // A slash list of three or more amounts ("5/10/15 mg") is a list of strengths, which amountsIn
+  // reads as a combination. Against a single captured amount it prices only a list that names it.
+  const slashList = strength?.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?){2,}\s*(mg|mcg)\b/i)
+  if (have?.length === 1 && amountsIn(strength) === null && slashList) {
+    const listed = (slashList[0].match(/\d+(?:\.\d+)?/g) ?? []).map(n => toMg(`${Number(n)}${slashList[1]!.toLowerCase()}`))
+    return listed.some(mg => Math.abs(mg - toMg(have[0] ?? '')) < 1e-9) ? null : true
+  }
   const want = amountsIn(strength)?.map(amount => rule?.strengthAliases?.[amount] ?? amount)
   if (!have || !want || have.length !== 1 || !want.length) return null
   const captured = toMg(have[0] ?? '')

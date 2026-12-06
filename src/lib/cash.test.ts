@@ -694,6 +694,13 @@ describe('alternative labels retain captured products and reject other strengths
     expect(strengthMismatch(point, '5 mg tablet')).toBeNull()
     expect(strengthMismatch(point, '10 mg tablet')).toBe('10mg')
   })
+  it('reads a slash list of three strengths as a list, not a combination (PR #45 review)', () => {
+    // MGB's "Buspirone 5/10/15 mg" alternative showed the 7.5 mg Cost Plus price and link.
+    expect(strengthMismatch({ price: 1, quantity: '30 tablets, 7.5mg' }, 'Buspirone 5/10/15 mg')).toBe(true)
+    expect(costPlusPrice('Buspirone 5/10/15 mg', 'Buspirone 5/10/15 mg')).toBeNull()
+    expect(costPlusUrl('Buspirone 5/10/15 mg', 'Buspirone 5/10/15 mg')).toBeNull()
+    expect(strengthMismatch({ price: 1, quantity: '30 tablets, 10mg' }, 'Buspirone 5/10/15 mg')).toBeNull()
+  })
   it('retains genuine captured combination strengths written in parentheses', () => {
     const point = { price: 1, quantity: '28 tablets (1mg/0.5mg)' }
     expect(strengthMismatch(point, '1 mg/0.5 mg tablet')).toBeNull()
