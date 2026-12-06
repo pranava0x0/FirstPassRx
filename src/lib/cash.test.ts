@@ -694,6 +694,13 @@ describe('alternative labels retain captured products and reject other strengths
     expect(strengthMismatch(point, '5 mg tablet')).toBeNull()
     expect(strengthMismatch(point, '10 mg tablet')).toBe('10mg')
   })
+  it('does not price once-daily clindamycin gel at the twice-daily gel capture', () => {
+    for (const name of ['Clindamycin phosphate 1% gel (once-daily)', 'Clindamycin phosphate gel (Clindagel)', 'Clindamycin phosphate once-daily gel']) {
+      expect(costPlusPrice(name, name)).toBeNull()
+      expect(costPlusUrl(name, name)).toBeNull()
+    }
+    expect(costPlusPrice('Clindamycin phosphate 1% gel (twice-daily)', '1% gel')?.quantity).toContain('1% gel')
+  })
   it('reads a slash list of three strengths as a list, not a combination (PR #45 review)', () => {
     // MGB's "Buspirone 5/10/15 mg" alternative showed the 7.5 mg Cost Plus price and link.
     expect(strengthMismatch({ price: 1, quantity: '30 tablets, 7.5mg' }, 'Buspirone 5/10/15 mg')).toBe(true)

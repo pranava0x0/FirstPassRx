@@ -2540,8 +2540,9 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   },
   {
     // Clindamycin 1% gel alone: not the clindamycin/benzoyl peroxide or /tretinoin combos, and not
-    // the oral capsules, lotion, foam, solution or pledgets.
-    matches: /^(?!.*(benzoyl|peroxide|tretinoin|adapalene|ziana|veltin|onexton|benzaclin|duac|acanya|neuac|cabtreo|capsule|oral|lotion|foam|solution|pledget|swab|vaginal|cleocin)).*clindamycin.*\bgel\b/i,
+    // the oral capsules, lotion, foam, solution or pledgets. The capture is the twice-daily
+    // Cleocin-T-type gel; once-daily (Clindagel-type) gel is not AB-substitutable, so it stays a gap.
+    matches: /^(?!.*(benzoyl|peroxide|tretinoin|adapalene|ziana|veltin|onexton|benzaclin|duac|acanya|neuac|cabtreo|capsule|oral|lotion|foam|solution|pledget|swab|vaginal|cleocin|clindagel|once[- ]daily(?! or twice))).*clindamycin.*\bgel\b/i,
     goodRxSlug: 'clindamycin-phosphate',
     costPlusPath: 'clindamycinphosphate-0_01-gel',
     costPlusPrice: { price: 10.67, quantity: '60 g, 1% gel' },
