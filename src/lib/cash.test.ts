@@ -328,6 +328,14 @@ describe('weight-loss GLP-1s never borrow a diabetes product price', () => {
   it('diabetes semaglutide keeps its Ozempic price', () => {
     expect(goodRxPrice('Semaglutide (Ozempic)')).not.toBeNull()
   })
+  // 2026-12-07: generic Saxenda is its own Cost Plus product (5 pens); never the Victoza pens.
+  it.each(['Liraglutide (weight management)', 'Saxenda'])('%s links the weight-management liraglutide product', (name) => {
+    expect(costPlusUrl(name)).toMatch(/liraglutide--weight-management/)
+    expect(costPlusPrice(name)?.quantity).toMatch(/5 pens/)
+  })
+  it('diabetes liraglutide keeps the Victoza pens', () => {
+    expect(costPlusUrl('Liraglutide (Victoza)')).toMatch(/liraglutide-18-mg_3ml-solution-pen-injector-9/)
+  })
 })
 
 // Codex review, PR 22: methylphenidate rules priced other dosage forms with tablet quotes.
