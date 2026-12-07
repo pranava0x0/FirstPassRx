@@ -563,7 +563,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /clindamycin.*benzoyl|benzoyl.*clindamycin/i,
     goodRxSlug: 'clindamycin-benzoyl-peroxide',
     costPlusPath: 'clindamycin-phosphate-benzoyl-peroxide-1_2-5-gel',
-    costPlusPrice: { price: 24.41, quantity: '45 g, 1.2%/5% gel', capturedAt: '2026-11-30' },
+    costPlusPrice: { price: 14.41, quantity: '45 g, 1.2%/5% gel', capturedAt: '2026-12-07' },
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -899,7 +899,15 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   // GoodRx shows manufacturer savings offers for these brands, not a plain cash price.
   { matches: /wegovy|semaglutide.*weight/i, goodRxSlug: 'wegovy', pricesCapturedAt: '2026-10-21' },
   { matches: /zepbound|tirzepatide.*weight/i, goodRxSlug: 'zepbound', pricesCapturedAt: '2026-10-21' },
-  { matches: /saxenda|liraglutide.*weight/i, goodRxSlug: 'saxenda', pricesCapturedAt: '2026-10-21' },
+  {
+    // Generic Saxenda (liraglutide 3 mg weight management) is on Cost Plus as its own product, not
+    // the Victoza pens below (added 2026-12-07). GoodRx still shows only savings offers.
+    matches: /saxenda|liraglutide.*weight/i,
+    goodRxSlug: 'saxenda',
+    costPlusPath: 'liraglutide--weight-management-18mg_3ml-solution-pen-injector-3',
+    costPlusPrice: { price: 562.63, quantity: '1 box (5 pens), 18mg/3mL' },
+    pricesCapturedAt: '2026-12-07',
+  },
   { matches: /foundayo|orforglipron/i, goodRxSlug: 'foundayo', pricesCapturedAt: '2026-10-21' },
   {
     matches: /^(?!.*(solution|suspension)).*(atomoxetine|strattera)/i,
@@ -1349,7 +1357,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxSlug: 'estradiol',
     costPlusPath: 'estradiol-(twice-weekly)-0_05-mg_24hr-patch-8-lyllana',
     goodRxPrice: { price: 54.82, quantity: '8 twice-weekly patches, 0.05mg/day' },
-    costPlusPrice: { price: 94.61, quantity: '8 patches, 0.05mg/24hr', capturedAt: '2026-11-30' },
+    costPlusPrice: { price: 47.83, quantity: '8 patches, 0.05mg/24hr', capturedAt: '2026-12-07' },
     pricesCapturedAt: '2026-06-30',
   },
   {
