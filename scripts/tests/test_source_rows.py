@@ -328,6 +328,22 @@ class CareFirstRows(unittest.TestCase):
             rows, _ = P.parse_tiered_page(f'Drug Name                       Tier   Requirements\ndoxycycline {dots}          3\n', None)
             self.assertEqual(rows, [])
 
+    def test_product_description_lists_keep_headings_out_of_names_and_read_tier_zero(self) -> None:
+        pad = ' ' * 40
+        page = (f'Product Description{pad}Tier{pad}Limits/Restrictions/Notes\n'
+                'ANORECTAL - HEMORRHOIDAL RECTAL GLUCOCORTICOID-LOCAL\nANESTHETIC COMB\n'
+                f'lidocaine-hc 3-0.5% cream inner{pad}1\n'
+                f'CHELATING AGENTS - LEAD POISONING\nCHEMET{pad}3\n'
+                f'camrese{pad}0{pad}Covered in full; PV\n')
+        rows, _ = P.parse_tiered_page(page, None)
+        self.assertEqual([(r['drug'], r['tier'], r['section']) for r in rows], [
+            ('lidocaine-hc 3-0.5% cream inner', '1', 'ANORECTAL - HEMORRHOIDAL RECTAL GLUCOCORTICOID-LOCAL ANESTHETIC COMB'),
+            ('CHEMET', '3', 'CHELATING AGENTS - LEAD POISONING'),
+            ('camrese', '0', 'CHELATING AGENTS - LEAD POISONING')])
+        # a "Drug Name" list keeps wrapped all-caps brand names and never reads 0 as a tier
+        rows, _ = P.parse_tiered_page(f'Drug Name{pad}Tier{pad}Requirements\nADVAIR DISKUS\nINHALATION POWDER{pad}3\nfoo{pad}0\n', None)
+        self.assertEqual([(r['drug'], r['tier']) for r in rows], [('ADVAIR DISKUS INHALATION POWDER', '3')])
+
     def test_empty_specialized_parse_or_font_exception_recovers_through_independent_reader(self) -> None:
         scan = P.PageScan()
         scan.spans = [(1, 1, 'plain text still looks populated ' * 20)]
