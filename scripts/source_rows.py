@@ -452,6 +452,16 @@ def _tier_header(line: str) -> Optional[list[int]]:
     return drug[:2]
 
 
+LOWER_ROW_RE = re.compile(r"\s*[a-z][a-z-]+\s.*\S\s{2,}[1-6]\b")
+
+
+def _title_heading(txt: str) -> bool:
+    """'Histamine2 (H2) Receptor Antagonists': every word capitalised, some lower case, no strength."""
+    words = re.findall(r"[A-Za-z][A-Za-z0-9'-]*", txt)
+    return bool(words) and all(w[0].isupper() for w in words) and any(c.islower() for c in txt) \
+        and not re.search(r"\d\s*(?:mg|mcg|ml|g|%|units?)\b", txt, re.I)
+
+
 def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict[str, Any]], Optional[list[int]]]:
     rows: list[dict[str, Any]] = []
     lines = text.splitlines()
@@ -467,6 +477,9 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
     caps_sections = any(_tier_header(l) and re.search(r"\bProduct Description\b", l, re.I) for l in lines)
     # the same lists put "covered in full" contraceptives on tier 0
     tier_re = TIER0_TOKEN_RE if caps_sections else TIER_TOKEN_RE
+    # FormularyNavigator lists print generics in lower case and brands in capitals, so a Title Case
+    # line with no tier ("Proton Pump Inhibitors") is a class heading, not the start of a drug name.
+    lower_generics = not caps_sections and any(LOWER_ROW_RE.match(l) for l in lines)
     bounds = [(halves[i] - 2 if i else 0, halves[i + 1] - 2 if i + 1 < len(halves) else 10**6) for i in range(len(halves))]
     for lo, hi in bounds:
         acc: list[str] = []
@@ -484,7 +497,7 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
                 txt = " ".join(t for _s, t in segs)
                 if txt.startswith("*") or (txt.isupper() and txt.endswith("*")):
                     section, acc = txt.strip("* "), []
-                elif caps_sections and txt.isupper():
+                elif (caps_sections and txt.isupper()) or (lower_generics and _title_heading(txt)):
                     # a wrapped heading continues the heading above it
                     section = f"{section} {txt}" if acc == ["\0"] else txt
                     acc = ["\0"]
