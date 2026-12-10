@@ -367,6 +367,7 @@ CONT_WORDS = {"drops", "suspension", "solution", "tablet", "tablets", "capsule",
               "ointment", "gel", "vial", "injection", "inhaler", "spray", "patch", "kit", "powder", "packet",
               "er", "dr", "xr", "sr", "chewable", "oral", "otic", "syrup", "elixir", "pen", "lotion", "foam"}
 TIER_TOKEN_RE = re.compile(r"^(?:Tier\s*([1-6])|([1-6])|(\$0)|(E|NF|NP|SP|PV|MB)|(Preferred|Non-?Preferred|Not Preferred))$", re.I)
+TIER0_TOKEN_RE = re.compile(TIER_TOKEN_RE.pattern.replace("([1-6])|([1-6])", "([0-6])|([0-6])", 1), re.I)
 INDEX_LEADER_RE = re.compile(r"(?:\. ?){4,}")  # dot leader of a back-of-book index
 TIER_HDR_RE = re.compile(r"\b(Drug(?: Name)?|Medication(?: Name)?|Drug Tier|Tier|Requirements?(?:\s*(?:&|/|and)\s*Limits)?|Notes|Coverage Requirements and Limits|Limits)\b", re.I)
 
@@ -443,12 +444,27 @@ def _tier_header(line: str) -> Optional[list[int]]:
     """Return the char starts of each 'Drug' column (1 or 2 halves) when the line is a tiered header."""
     if not re.search(r"\bTier\b", line, re.I):
         return None
-    drug = [m.start() for m in re.finditer(r"\b(?:Drug Name|Drug|Medication Name|Medication)\b(?!\s*Tier)", line, re.I)]
+    drug = [m.start() for m in re.finditer(r"\b(?:(?:Drug Name|Drug|Medication Name|Medication)\b(?!\s*Tier)|Product Description\b)", line, re.I)]
     if not drug:
         return None
     if not TIER_HDR_RE.search(line):
         return None
     return drug[:2]
+
+
+LOWER_ROW_RE = re.compile(r"\s*[a-z][a-z-]+\s.*\S\s{2,}[1-6]\b")
+
+
+def _title_heading(txt: str) -> bool:
+    """'Histamine2 (H2) Receptor Antagonists': every word capitalised, some lower case, no strength."""
+    words = re.findall(r"[A-Za-z][A-Za-z0-9'-]*", txt)
+    return bool(words) and all(w[0].isupper() for w in words) and any(c.islower() for c in txt) \
+        and not re.search(r"\d\s*(?:mg|mcg|ml|g|%|units?)\b", txt, re.I)
+
+
+# a dose in an untiered all-caps line marks wrapped product text, not a class heading
+CAPS_DOSE_RE = re.compile(r"\d(?:[\d.,]*)\s*(?:MG|MCG|ML|GM|G|MEQ|MMOL|UNITS?|%)(?![A-Z])")
+CAPS_CONT_RE = re.compile(r"^(?:\d|\(|(?:MG|MCG|ML|GM|UNITS?)\b)")
 
 
 def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict[str, Any]], Optional[list[int]]]:
@@ -461,10 +477,19 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
             break
     if not halves:
         return rows, halves
+    # Excellus's "Product Description | Tier" lists print class headings as untiered all-caps lines;
+    # other tiered sources wrap all-caps brand names the same way, so only this header gets the rule.
+    caps_sections = any(_tier_header(l) and re.search(r"\bProduct Description\b", l, re.I) for l in lines)
+    # the same lists put "covered in full" contraceptives on tier 0
+    tier_re = TIER0_TOKEN_RE if caps_sections else TIER_TOKEN_RE
+    # FormularyNavigator lists print generics in lower case and brands in capitals, so a Title Case
+    # line with no tier ("Proton Pump Inhibitors") is a class heading, not the start of a drug name.
+    lower_generics = not caps_sections and any(LOWER_ROW_RE.match(l) for l in lines)
     bounds = [(halves[i] - 2 if i else 0, halves[i + 1] - 2 if i + 1 < len(halves) else 10**6) for i in range(len(halves))]
     for lo, hi in bounds:
         acc: list[str] = []
         section = ""
+        last: Optional[dict[str, Any]] = None
         for line in lines:
             if _tier_header(line):
                 acc = []
@@ -473,27 +498,43 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
             segs = _segments(part)
             if not segs:
                 continue
-            tier_i = next((i for i, (_s, t) in enumerate(segs) if i > 0 and TIER_TOKEN_RE.match(t)), None)
+            tier_i = next((i for i, (_s, t) in enumerate(segs) if i > 0 and tier_re.match(t)), None)
             if tier_i is None:
                 txt = " ".join(t for _s, t in segs)
                 if txt.startswith("*") or (txt.isupper() and txt.endswith("*")):
                     section, acc = txt.strip("* "), []
+                elif caps_sections and txt.isupper() and CAPS_DOSE_RE.search(txt):
+                    # an all-caps product name wrapped around its tier line ("XPOVIO ORAL TABLET 100
+                    # MG/WEEK ..."): a line opening on a number or unit finishes the row above it
+                    if not acc and last is not None and CAPS_CONT_RE.match(txt):
+                        last["drug"] = norm_space(f"{last['drug']} {txt}")
+                        last["raw"] = norm_space(f"{last['drug']} | tier {last['tier']} | {last['notes']}")
+                    else:
+                        acc.append(txt)
+                elif (caps_sections and txt.isupper()) or (lower_generics and _title_heading(txt)):
+                    # a wrapped heading continues the heading above it
+                    section = f"{section} {txt}" if acc == ["\0"] else txt
+                    acc = ["\0"]
                 else:
                     acc.append(txt)
                 continue
-            drug = norm_space(" ".join(acc + [t for _s, t in segs[:tier_i]]))
+            drug = norm_space(" ".join([a for a in acc if a != "\0"] + [t for _s, t in segs[:tier_i]]))
             acc = []
-            m = TIER_TOKEN_RE.match(segs[tier_i][1])
+            m = tier_re.match(segs[tier_i][1])
             tier = m.group(1) or m.group(2) or (m.group(3) and "$0") or (m.group(4) or m.group(5) or "").title()
             notes = norm_space(" ".join(t for _s, t in segs[tier_i + 1:]))
             # glued two-column runs and index pages ("OLUMIANT . . . . 42", "doxycycline tab 100 mg ....... 3")
             # are not rows: the number after the dot leader is a page, not a tier
-            if not drug or len(drug) > 110 or INDEX_LEADER_RE.search(drug) or INDEX_LEADER_RE.search(notes):
+            # Excellus prints every strength of a wrapped product in its name (XPOVIO runs past 170 characters)
+            if not drug or len(drug) > (240 if caps_sections else 110) or INDEX_LEADER_RE.search(drug) \
+                    or INDEX_LEADER_RE.search(notes):
+                last = None
                 continue
             flags = extract_flags(notes)
             # a commercial "non-preferred" tier is a cost tier, not a PA (CLAUDE.md, BCBS IL note): no flag added
-            rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
-                         "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+            last = {"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
+                    "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")}
+            rows.append(last)
     return rows, halves
 
 
