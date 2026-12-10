@@ -462,6 +462,11 @@ def _title_heading(txt: str) -> bool:
         and not re.search(r"\d\s*(?:mg|mcg|ml|g|%|units?)\b", txt, re.I)
 
 
+# a dose in an untiered all-caps line marks wrapped product text, not a class heading
+CAPS_DOSE_RE = re.compile(r"\d(?:[\d.,]*)\s*(?:MG|MCG|ML|GM|G|MEQ|MMOL|UNITS?|%)(?![A-Z])")
+CAPS_CONT_RE = re.compile(r"^(?:\d|\(|(?:MG|MCG|ML|GM|UNITS?)\b)")
+
+
 def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict[str, Any]], Optional[list[int]]]:
     rows: list[dict[str, Any]] = []
     lines = text.splitlines()
@@ -484,6 +489,7 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
     for lo, hi in bounds:
         acc: list[str] = []
         section = ""
+        last: Optional[dict[str, Any]] = None
         for line in lines:
             if _tier_header(line):
                 acc = []
@@ -497,6 +503,14 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
                 txt = " ".join(t for _s, t in segs)
                 if txt.startswith("*") or (txt.isupper() and txt.endswith("*")):
                     section, acc = txt.strip("* "), []
+                elif caps_sections and txt.isupper() and CAPS_DOSE_RE.search(txt):
+                    # an all-caps product name wrapped around its tier line ("XPOVIO ORAL TABLET 100
+                    # MG/WEEK ..."): a line opening on a number or unit finishes the row above it
+                    if not acc and last is not None and CAPS_CONT_RE.match(txt):
+                        last["drug"] = norm_space(f"{last['drug']} {txt}")
+                        last["raw"] = norm_space(f"{last['drug']} | tier {last['tier']} | {last['notes']}")
+                    else:
+                        acc.append(txt)
                 elif (caps_sections and txt.isupper()) or (lower_generics and _title_heading(txt)):
                     # a wrapped heading continues the heading above it
                     section = f"{section} {txt}" if acc == ["\0"] else txt
@@ -511,12 +525,16 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
             notes = norm_space(" ".join(t for _s, t in segs[tier_i + 1:]))
             # glued two-column runs and index pages ("OLUMIANT . . . . 42", "doxycycline tab 100 mg ....... 3")
             # are not rows: the number after the dot leader is a page, not a tier
-            if not drug or len(drug) > 110 or INDEX_LEADER_RE.search(drug) or INDEX_LEADER_RE.search(notes):
+            # Excellus prints every strength of a wrapped product in its name (XPOVIO runs past 170 characters)
+            if not drug or len(drug) > (240 if caps_sections else 110) or INDEX_LEADER_RE.search(drug) \
+                    or INDEX_LEADER_RE.search(notes):
+                last = None
                 continue
             flags = extract_flags(notes)
             # a commercial "non-preferred" tier is a cost tier, not a PA (CLAUDE.md, BCBS IL note): no flag added
-            rows.append({"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
-                         "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")})
+            last = {"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
+                    "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")}
+            rows.append(last)
     return rows, halves
 
 
