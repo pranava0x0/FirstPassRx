@@ -328,6 +328,65 @@ class CareFirstRows(unittest.TestCase):
             rows, _ = P.parse_tiered_page(f'Drug Name                       Tier   Requirements\ndoxycycline {dots}          3\n', None)
             self.assertEqual(rows, [])
 
+    def test_product_description_lists_keep_headings_out_of_names_and_read_tier_zero(self) -> None:
+        pad = ' ' * 40
+        page = (f'Product Description{pad}Tier{pad}Limits/Restrictions/Notes\n'
+                'ANORECTAL - HEMORRHOIDAL RECTAL GLUCOCORTICOID-LOCAL\nANESTHETIC COMB\n'
+                f'lidocaine-hc 3-0.5% cream inner{pad}1\n'
+                f'CHELATING AGENTS - LEAD POISONING\nCHEMET{pad}3\n'
+                f'camrese{pad}0{pad}Covered in full; PV\n')
+        rows, _ = P.parse_tiered_page(page, None)
+        self.assertEqual([(r['drug'], r['tier'], r['section']) for r in rows], [
+            ('lidocaine-hc 3-0.5% cream inner', '1', 'ANORECTAL - HEMORRHOIDAL RECTAL GLUCOCORTICOID-LOCAL ANESTHETIC COMB'),
+            ('CHEMET', '3', 'CHELATING AGENTS - LEAD POISONING'),
+            ('camrese', '0', 'CHELATING AGENTS - LEAD POISONING')])
+        # a "Drug Name" list keeps wrapped all-caps brand names and never reads 0 as a tier
+        rows, _ = P.parse_tiered_page(f'Drug Name{pad}Tier{pad}Requirements\nADVAIR DISKUS\nINHALATION POWDER{pad}3\nfoo{pad}0\n', None)
+        self.assertEqual([(r['drug'], r['tier']) for r in rows], [('ADVAIR DISKUS INHALATION POWDER', '3')])
+
+    def test_product_description_lists_keep_wrapped_caps_product_names(self) -> None:
+        # Excellus Metal Plans p.20: a three-line XPOVIO name carries its tier on the middle line
+        pad = ' ' * 40
+        page = (f'Product Description{pad}Tier{pad}Limits/Restrictions/Notes\n'
+                'ANTINEOPLASTIC - ER AND CRBN HETEROBIFUNCTIONAL PROTEIN\nDEGRADER\n'
+                f'VEPPANU{pad}3{pad}PA; QL\n'
+                'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS\n'
+                'XPOVIO ORAL TABLET 100 MG/WEEK (50 MG X 2), 40MG TWICE WEEK (40\n'
+                f'MG X 2), 60 MG/WEEK (60 MG X 1), 60MG TWICE WEEK (120 MG/WEEK),{pad}3{pad}PA; QL\n'
+                '80 MG/WEEK (40 MG X 2), 80MG TWICE WEEK (160 MG/WEEK)\n'
+                f'XPOVIO ORAL TABLET 40 MG/WEEK (10 MG X 4){pad}3{pad}PA; QL\n'
+                'ANTINEOPLASTIC - FIBROBLAST GROWTH FACTOR RECEPTOR (FGFR)\n'
+                f'BALVERSA{pad}3\n')
+        rows, _ = P.parse_tiered_page(page, None)
+        self.assertEqual([(r['drug'], r['section']) for r in rows], [
+            ('VEPPANU', 'ANTINEOPLASTIC - ER AND CRBN HETEROBIFUNCTIONAL PROTEIN DEGRADER'),
+            ('XPOVIO ORAL TABLET 100 MG/WEEK (50 MG X 2), 40MG TWICE WEEK (40 MG X 2), 60 MG/WEEK (60 MG X 1), '
+             '60MG TWICE WEEK (120 MG/WEEK), '
+             '80 MG/WEEK (40 MG X 2), 80MG TWICE WEEK (160 MG/WEEK)', 'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS'),
+            ('XPOVIO ORAL TABLET 40 MG/WEEK (10 MG X 4)', 'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS'),
+            ('BALVERSA', 'ANTINEOPLASTIC - FIBROBLAST GROWTH FACTOR RECEPTOR (FGFR)')])
+        self.assertIn('80MG TWICE WEEK', rows[1]['raw'])
+
+    def test_title_case_class_headings_stay_out_of_lower_case_generic_names(self) -> None:
+        # Excellus Medicare 5T: Title Case class headings sit on their own untiered lines
+        pad = ' ' * 40
+        page = (f'DRUG\tNAME{pad}DRUG\tTIER{pad}REQUIREMENTS/LIMITS\n'
+                'Histamine2 (H2) Receptor Antagonists\n'
+                f'cimetidine\ttablet{pad}2\n'
+                'Proton Pump Inhibitors\n'
+                'esomeprazole\tmagnesium\toral\tcapsule,delayed\n'
+                f'release(dr/ec){pad}4{pad}QL (60 EA per 30 days)\n'
+                'Sodium-Glucose Co-Transporter 2 Inhibitors\n(Sglt2i)\n'
+                f'FARXIGA{pad}3\n')
+        rows, _ = P.parse_tiered_page(page, None)
+        self.assertEqual([(r['drug'], r['tier'], r['section']) for r in rows], [
+            ('cimetidine tablet', '2', 'Histamine2 (H2) Receptor Antagonists'),
+            ('esomeprazole magnesium oral capsule,delayed release(dr/ec)', '4', 'Proton Pump Inhibitors'),
+            ('FARXIGA', '3', 'Sodium-Glucose Co-Transporter 2 Inhibitors (Sglt2i)')])
+        # a Title Case line carrying a strength is a wrapped name, not a heading
+        rows, _ = P.parse_tiered_page(f'Drug Name{pad}Tier{pad}Notes\nInsulin Lispro 100 units/mL\npen{pad}3\nfoo bar{pad}1\n', None)
+        self.assertEqual(rows[0]['drug'], 'Insulin Lispro 100 units/mL pen')
+
     def test_empty_specialized_parse_or_font_exception_recovers_through_independent_reader(self) -> None:
         scan = P.PageScan()
         scan.spans = [(1, 1, 'plain text still looks populated ' * 20)]

@@ -328,6 +328,14 @@ describe('weight-loss GLP-1s never borrow a diabetes product price', () => {
   it('diabetes semaglutide keeps its Ozempic price', () => {
     expect(goodRxPrice('Semaglutide (Ozempic)')).not.toBeNull()
   })
+  // 2026-12-07: generic Saxenda is its own Cost Plus product (5 pens); never the Victoza pens.
+  it.each(['Liraglutide (weight management)', 'Saxenda'])('%s links the weight-management liraglutide product', (name) => {
+    expect(costPlusUrl(name)).toMatch(/liraglutide--weight-management/)
+    expect(costPlusPrice(name)?.quantity).toMatch(/5 pens/)
+  })
+  it('diabetes liraglutide keeps the Victoza pens', () => {
+    expect(costPlusUrl('Liraglutide (Victoza)')).toMatch(/liraglutide-18-mg_3ml-solution-pen-injector-9/)
+  })
 })
 
 // Codex review, PR 22: methylphenidate rules priced other dosage forms with tablet quotes.
@@ -693,6 +701,13 @@ describe('alternative labels retain captured products and reject other strengths
     const point = { price: 1, quantity: '30 tablets, 5mg (10mg/20mg priced the same)' }
     expect(strengthMismatch(point, '5 mg tablet')).toBeNull()
     expect(strengthMismatch(point, '10 mg tablet')).toBe('10mg')
+  })
+  it('does not price once-daily clindamycin gel at the twice-daily gel capture', () => {
+    for (const name of ['Clindamycin phosphate 1% gel (once-daily)', 'Clindamycin phosphate gel (Clindagel)', 'Clindamycin phosphate once-daily gel']) {
+      expect(costPlusPrice(name, name)).toBeNull()
+      expect(costPlusUrl(name, name)).toBeNull()
+    }
+    expect(costPlusPrice('Clindamycin phosphate 1% gel (twice-daily)', '1% gel')?.quantity).toContain('1% gel')
   })
   it('reads a slash list of three strengths as a list, not a combination (PR #45 review)', () => {
     // MGB's "Buspirone 5/10/15 mg" alternative showed the 7.5 mg Cost Plus price and link.

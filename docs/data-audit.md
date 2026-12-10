@@ -505,3 +505,16 @@ WA’s large mixed-benefit workbook and the four missing-archive seams remain op
 
 No subagents or Workflow runs were used; local reads, physical counts, fixtures and browser
 checks covered this run. No agent-run retrospective was needed.
+
+## Excellus Metal Plans reader (2026-12-08)
+
+The 2026 Excellus Individual & Family Metal Plans list (Formulary Guide 2981, 145 pages) prints
+"Product Description | Tier | Limits/Restrictions/Notes". The generic `tiered` layout now accepts
+that header. For this header only, an untiered all-caps line is a class heading (two-line
+headings join), and tier 0 ("Covered in full" contraceptives) is a tier. "Drug Name" lists keep
+the old rules, because they wrap all-caps brand names and never print tier 0. 4,867 rows on
+126 pages; cover/legend (pp.1–4) and the index (pp.131–145) are skipped. Reviewed floor 4,500.
+
+Excellus Medicare 5T (FBO/251) already reads 3,003 rows through `tiered`, but its mixed-case
+class headings ("Proton Pump Inhibitors", "Opioid Analgesics, Short-Acting") are glued onto the
+first drug under them. It has no reviewed floor until that is fixed.
