@@ -344,6 +344,29 @@ class CareFirstRows(unittest.TestCase):
         rows, _ = P.parse_tiered_page(f'Drug Name{pad}Tier{pad}Requirements\nADVAIR DISKUS\nINHALATION POWDER{pad}3\nfoo{pad}0\n', None)
         self.assertEqual([(r['drug'], r['tier']) for r in rows], [('ADVAIR DISKUS INHALATION POWDER', '3')])
 
+    def test_product_description_lists_keep_wrapped_caps_product_names(self) -> None:
+        # Excellus Metal Plans p.20: a three-line XPOVIO name carries its tier on the middle line
+        pad = ' ' * 40
+        page = (f'Product Description{pad}Tier{pad}Limits/Restrictions/Notes\n'
+                'ANTINEOPLASTIC - ER AND CRBN HETEROBIFUNCTIONAL PROTEIN\nDEGRADER\n'
+                f'VEPPANU{pad}3{pad}PA; QL\n'
+                'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS\n'
+                'XPOVIO ORAL TABLET 100 MG/WEEK (50 MG X 2), 40MG TWICE WEEK (40\n'
+                f'MG X 2), 60 MG/WEEK (60 MG X 1), 60MG TWICE WEEK (120 MG/WEEK),{pad}3{pad}PA; QL\n'
+                '80 MG/WEEK (40 MG X 2), 80MG TWICE WEEK (160 MG/WEEK)\n'
+                f'XPOVIO ORAL TABLET 40 MG/WEEK (10 MG X 4){pad}3{pad}PA; QL\n'
+                'ANTINEOPLASTIC - FIBROBLAST GROWTH FACTOR RECEPTOR (FGFR)\n'
+                f'BALVERSA{pad}3\n')
+        rows, _ = P.parse_tiered_page(page, None)
+        self.assertEqual([(r['drug'], r['section']) for r in rows], [
+            ('VEPPANU', 'ANTINEOPLASTIC - ER AND CRBN HETEROBIFUNCTIONAL PROTEIN DEGRADER'),
+            ('XPOVIO ORAL TABLET 100 MG/WEEK (50 MG X 2), 40MG TWICE WEEK (40 MG X 2), 60 MG/WEEK (60 MG X 1), '
+             '60MG TWICE WEEK (120 MG/WEEK), '
+             '80 MG/WEEK (40 MG X 2), 80MG TWICE WEEK (160 MG/WEEK)', 'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS'),
+            ('XPOVIO ORAL TABLET 40 MG/WEEK (10 MG X 4)', 'ANTINEOPLASTIC - EXPORTIN-1 (XPO1) INHIBITORS'),
+            ('BALVERSA', 'ANTINEOPLASTIC - FIBROBLAST GROWTH FACTOR RECEPTOR (FGFR)')])
+        self.assertIn('80MG TWICE WEEK', rows[1]['raw'])
+
     def test_title_case_class_headings_stay_out_of_lower_case_generic_names(self) -> None:
         # Excellus Medicare 5T: Title Case class headings sit on their own untiered lines
         pad = ' ' * 40
