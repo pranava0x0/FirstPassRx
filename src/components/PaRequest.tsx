@@ -67,7 +67,10 @@ export function PaRequest({
   const submissionSources = resolveSources(payer.paSubmission?.sourceIds ?? [])
   const criteriaSources = resolveSources(item.criteriaSourceIds ?? [])
   const renewalNotes = partitionPaCriteria(item.criteria).renewal
-  const [input, setInput, clear] = usePaDraft(paDraftKey(guideId, record, payer, item), () => emptyPaRequest(record, item))
+  const draftKey = paDraftKey(guideId, record, payer, item)
+  const [input, setInput, clear] = usePaDraft(draftKey, () => emptyPaRequest(record, item))
+  // Bumped on "Clear worksheet" so a hand-edited letter is dropped with the answers it came from.
+  const [cleared, setCleared] = useState(0)
   const [prescriber] = usePrescriber()
   const { guidance } = usePaGuidance(record.classId)
   const [confirmClear, setConfirmClear] = useState(false)
@@ -452,7 +455,7 @@ export function PaRequest({
 
       <PrescriberFields />
 
-      <LetterOutput text={letter} drug={item.drug} kind="PA request" incomplete={missing.length > 0} faxCover={faxCover} />
+      <LetterOutput key={`${draftKey}:${cleared}`} text={letter} drug={item.drug} kind="PA request" incomplete={missing.length > 0} faxCover={faxCover} />
       {missing.length ? (
         <p className="pa-builder__gaps">
           {missing.length === 1 ? `1 gap left: ${missing[0]!.label.toLowerCase()}.` : `${missing.length} gaps left (see the checklist above).`} Gaps show in the letter as [brackets]; fill them here or in the text before sending.
@@ -465,7 +468,7 @@ export function PaRequest({
       {confirmClear ? (
         <p className="pa-builder__confirm">
           Clear every answer in this worksheet?{' '}
-          <button type="button" className="desk-action" onClick={() => { clear(); setConfirmClear(false) }}>
+          <button type="button" className="desk-action" onClick={() => { clear(); setCleared((n) => n + 1); setConfirmClear(false) }}>
             Yes, clear
           </button>{' '}
           <button type="button" className="desk-action" onClick={() => setConfirmClear(false)}>

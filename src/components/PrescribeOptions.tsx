@@ -254,7 +254,8 @@ function AppealPanel({
   onOpenRequest?: () => void
 }) {
   const { id: guideId, stateCode } = useGuide()
-  const [input, setInput] = usePaDraft(paDraftKey(guideId, record, payer, item), () => emptyPaRequest(record, item))
+  const draftKey = paDraftKey(guideId, record, payer, item)
+  const [input, setInput] = usePaDraft(draftKey, () => emptyPaRequest(record, item))
   const [prescriber] = usePrescriber()
   const [voice, setVoice] = useState<'prescriber' | 'patient'>('prescriber')
   const voiceGroup = useId()
@@ -310,7 +311,8 @@ function AppealPanel({
           </label>
         ) : null}
       </div>
-      <LetterOutput key={voice} text={letter} drug={item.drug} kind="appeal letter" incomplete={incomplete} />
+      {/* Keyed by worksheet and voice: an edited letter never follows the user to another plan or voice. */}
+      <LetterOutput key={`${draftKey}:${voice}`} text={letter} drug={item.drug} kind="appeal letter" incomplete={incomplete} />
       <details className="pa-guide">
         <summary>Peer-to-peer talking points</summary>
         <pre className="pa-builder__letter">{talking}</pre>
