@@ -80,7 +80,7 @@ export function buildAppealLetter(
     `My name is [Patient Name] and I am a member of ${payer.name}${payer.pbm ? ` (pharmacy benefits administered by ${payer.pbm})` : ''}. ` +
       `I am writing to appeal the ${barrierLabel} denial of coverage for ${item.drug}, prescribed for my ${condition || '[condition]'}. ` +
       `I received a denial letter dated ${input?.denial.date.trim() || '[date]'} stating: ${denialReason ? `"${denialReason}"` : '[the denial reason, copied exactly from the letter]'}. ` +
-      'Please treat this letter as a formal internal appeal of that decision.',
+      `Please treat this letter as a formal ${appealLevel(payer)} of that decision.`,
     '',
     ...(input?.expedited
       ? [

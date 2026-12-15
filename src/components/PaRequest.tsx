@@ -119,10 +119,18 @@ export function PaRequest({
           (s) => !s.outcome || (isTrial(s.outcome) && (!s.dates.trim() || !s.detail.trim())) || (!isTrial(s.outcome) && s.outcome !== 'not-tried' && !s.detail.trim()),
         )
         const s = input.steps[index]
+        // Every row answered but none argues a plan drug (all "not tried", or an added row
+        // without a name): send them to that row, never to an unrelated field.
+        const unnamed = input.steps.findIndex((r) => r.custom && r.outcome && !r.drug.trim())
+        const firstPlan = input.steps.findIndex((r) => !r.custom)
         field =
-          index < 0
-            ? 'rationale'
-            : `step-${index}-${!s!.outcome ? 'status' : isTrial(s!.outcome) && !s!.dates.trim() ? 'dates' : 'detail'}`
+          index >= 0
+            ? `step-${index}-${!s!.outcome ? 'status' : isTrial(s!.outcome) && !s!.dates.trim() ? 'dates' : 'detail'}`
+            : unnamed >= 0
+              ? `step-${unnamed}-drug`
+              : firstPlan >= 0
+                ? `step-${firstPlan}-status`
+                : 'rationale'
       }
     }
     const container = root.current?.querySelector<HTMLElement>(`[data-pa-field="${field}"]`)

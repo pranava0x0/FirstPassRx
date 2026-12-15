@@ -37,9 +37,21 @@ export function savePrescriber(next: Prescriber): void {
   listeners.forEach((l) => l())
 }
 
+// Another tab saved new details: drop the cached copy so this tab shows them and never writes
+// its stale copy back.
+function onStorage(e: StorageEvent) {
+  if (e.key !== PRESCRIBER_KEY && e.key !== null) return
+  cache = null
+  listeners.forEach((l) => l())
+}
+
 function subscribe(l: () => void) {
+  if (listeners.size === 0) window.addEventListener('storage', onStorage)
   listeners.add(l)
-  return () => listeners.delete(l)
+  return () => {
+    listeners.delete(l)
+    if (listeners.size === 0) window.removeEventListener('storage', onStorage)
+  }
 }
 
 /** Test hook: forget the in-memory copy so the next read comes from storage. */

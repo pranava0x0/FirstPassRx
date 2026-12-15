@@ -151,6 +151,11 @@ describe('buildAppealLetter', () => {
     expect(letter).toContain('dated 12/01/2026 stating: "Step therapy not met"')
   })
 
+  it('names the review level the program uses: redetermination on Part D', () => {
+    expect(buildAppealLetter(record(), item, { ...payer, marketSegment: 'medicare-part-d' }, drugClass)).toContain('formal redetermination of that decision')
+    expect(buildAppealLetter(record(), item, { ...payer, marketSegment: 'commercial-employer' }, drugClass)).toContain('formal internal appeal of that decision')
+  })
+
   it('does not double the period after a pasted denial reason that ends in one', () => {
     const input = { ...emptyPaRequest(record(), item), denial: { date: '', reference: '', reason: 'Not medically necessary.', newInfo: '' } }
     const letter = buildAppealLetter(record(), item, payer, drugClass, input)

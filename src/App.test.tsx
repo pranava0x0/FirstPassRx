@@ -510,6 +510,10 @@ describe('FirstPassRx app', () => {
     // Diagnosis, request and rationale are done. Every plan drug "not tried" leaves the history
     // open, matching the [bracket] the letter prints for it.
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('3 of 6')
+    // Review on the open history item goes to a plan drug's answer, not to an unrelated field.
+    await user.click(form.getByRole('button', { name: /^Review: The plan's preferred drugs/ }))
+    const firstOutcome = form.queryAllByRole('radiogroup', { name: /^Outcome for/ })[0]!
+    expect(within(firstOutcome).getByRole('radio', { name: 'Not tried' })).toHaveFocus()
     expect(form.getByText(/Approval criteria are not transcribed here/)).toBeVisible()
     expect(form.getByText(/Intake channel and required form are not verified here/)).toBeVisible()
     expect(form.getByRole('button', { name: /Copy incomplete draft/ })).toBeEnabled()

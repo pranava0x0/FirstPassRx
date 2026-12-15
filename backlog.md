@@ -23,9 +23,6 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   MD, PA, TN and DC rest on secondary pages (docs/pa-drafting/research-2026-12/05-state-laws.md);
   read each on the legislature's site before adding it to `STEP_THERAPY_LAW`. **Impact: medium.
   Effort: low.**
-- **PA worksheet: checklist link should jump to the incomplete history row.** (2026-12-14) It
-  goes to the first blank row, which may not be the one keeping the item open. **Impact: low.
-  Effort: low.**
 - **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
   triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
   Effort: medium.**
