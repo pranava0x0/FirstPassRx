@@ -187,6 +187,11 @@ describe('FirstPassRx app', () => {
     await user.click(within(card).getByRole('button', { name: /draft appeal letter/i }))
     const letterOf = (el: HTMLElement) => el.querySelector('.appeal-panel .pa-builder__letter')?.textContent ?? ''
     expect(letterOf(card)).toContain('Priority Partners')
+    // An edited letter must not follow the user to another plan (Codex, PR #47).
+    await user.click(within(card).getByRole('button', { name: 'Edit text' }))
+    await user.type(within(card).getByLabelText(/Editable appeal letter/), ' TEST ONLY edit')
+    await user.click(within(card).getByRole('button', { name: 'Done editing' }))
+    expect(letterOf(card)).toContain('TEST ONLY edit')
 
     fireEvent.change(screen.getByLabelText(/select insurance plan/i), { target: { value: 'medicare-partd' } })
     await user.click(screen.getByRole('tab', { name: /Estrogen pill/i }))
@@ -196,6 +201,7 @@ describe('FirstPassRx app', () => {
     ) as HTMLElement
     expect(letterOf(sameCard)).toContain('Medicare Part D')
     expect(letterOf(sameCard)).not.toContain('Priority Partners')
+    expect(letterOf(sameCard)).not.toContain('TEST ONLY edit')
   })
 
   it('changes the preferred agent when the class tab changes', async () => {
@@ -520,9 +526,15 @@ describe('FirstPassRx app', () => {
     expect(form.getByRole('button', { name: /Download incomplete draft.*PDF/ })).toBeEnabled()
     // Unknown policy and routing stay as visible [brackets] inside the letter itself.
     expect(card.querySelector('.pa-builder__letter')).toHaveTextContent(/Confirm the plan intake channel.*Confirm this plan's approval criteria/)
+    // Clearing also drops a hand-edited letter, so the next patient can't export this one (Codex, PR #47).
+    await user.click(form.getByRole('button', { name: 'Edit text' }))
+    await user.type(form.getByLabelText(/Editable PA request/), ' TEST ONLY edit')
+    await user.click(form.getByRole('button', { name: 'Done editing' }))
     await user.click(form.getByRole('button', { name: 'Clear worksheet' }))
     await user.click(form.getByRole('button', { name: 'Yes, clear' }))
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
+    expect(card.querySelector('.pa-builder__letter')?.textContent).not.toContain('TEST ONLY edit')
+    expect(card.querySelector('.pa-builder__letter')?.textContent).not.toContain('TEST ONLY regimen')
   })
 
   it('retains the preferred raloxifene PA worksheet when a cited guideline title says Non-Formulary', async () => {
