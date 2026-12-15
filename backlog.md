@@ -11,6 +11,22 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **PA letters rewrite — DONE 2026-12-14.** Reviewer-order letter with request kinds
+  (new start / already on it / renewal), dated trial rows, prescriber appeal, peer-to-peer
+  points, fax cover, per-class guidance and verified state step-therapy citations. Research and
+  decisions: docs/pa-drafting/letter-quality-2026-12.md. Follow-ups below.
+- **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
+  `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
+  DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
+  re-check the thresholds. **Impact: medium. Effort: medium.**
+- **PA letters: primary-source the remaining state step-therapy laws.** (2026-12-14) CA, TX,
+  MD, PA, TN and DC rest on secondary pages (docs/pa-drafting/research-2026-12/05-state-laws.md);
+  read each on the legislature's site before adding it to `STEP_THERAPY_LAW`. **Impact: medium.
+  Effort: low.**
+- **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
+  triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
+  Effort: medium.**
+
 - **PA checklist navigation — DONE 2026-12-01.** Missing reviewer items focus their
   incomplete field, criterion, step outcome or unresolved policy/intake notice. Five new
   regressions cover ALL/ANY evidence, prescription fields, request isolation and explicit gaps.
@@ -422,7 +438,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   shipped; still open: warn when a typed code doesn't match the drug's labeled indication. A short
   curated code list per class (e.g. asthma J45.x, COPD J44.x, T2D E11.x) instead of free text;
   warn when the code doesn't match the drug's labeled indication. **Impact: high. Effort: low.**
-- **PA request: practice profile.** (2026-10-21; submission channel shipped for MA inhalers) Optional prescriber
+- **PA request: practice profile — DONE 2026-12-14.** Prescriber name, NPI, phone, fax and
+  peer-to-peer hours save on the device and fill every letter. See
+  docs/pa-drafting/letter-quality-2026-12.md. Original note: (2026-10-21; submission channel shipped for MA inhalers) Optional prescriber
   name/NPI/phone/fax saved in localStorage (never patient data), and per payer the PA intake
   (fax, portal, CoverMyMeds/Surescripts) so the output ends with "send to: …". MassHealth's
   routing table is already in `docs/pa-drafting/`. **Impact: medium-high. Effort: medium.**

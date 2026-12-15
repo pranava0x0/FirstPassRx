@@ -183,6 +183,8 @@ describe('cash price coverage across the live formulary', () => {
     // immediate-release 50/75mg one; GoodRx pending for the same reason.
     const KNOWN_PRICE_UNAVAILABLE = [
       /climara/i,
+      // 2026-12-14: Airsupra (albuterol/budesonide) is brand-only; no cash price captured yet.
+      /airsupra/i,
       // 2026-10-22 MA next-11 topics: specialty brands and injectables with no plain cash price, and
       // tofacitinib, whose Cost Plus price could not be re-verified.
       /tofacitinib|xeljanz/i,
@@ -553,6 +555,23 @@ describe('GoodRx prices at other strengths', () => {
   it('keeps the rule price at its own strength and none at an uncaptured one', () => {
     expect(goodRxPrice('Atorvastatin calcium', '40 mg tablet')?.price).toBe(15.24)
     expect(goodRxPrice('Atorvastatin calcium', '20 mg tablet')).toBeNull()
+  })
+})
+
+describe('albuterol-family products never take the HFA inhaler price', () => {
+  // Codex, PR #47: "albuterol sulfate oral syrup/tablet" showed $41.45 / $46.38 for an HFA inhaler.
+  it('prices oral albuterol as the tablet or syrup', () => {
+    expect(costPlusPrice('albuterol sulfate oral syrup/tablet')?.quantity).toBe('30 tablets, 2mg')
+    expect(costPlusPrice('albuterol sulfate oral syrup 2mg/5ml')?.quantity).toBe('120 mL oral syrup, 2mg/5mL')
+    expect(costPlusUrl('albuterol sulfate oral tablet')).toContain('albuterol-sulfate-2mg-tablet')
+    expect(goodRxPrice('albuterol sulfate oral syrup')).toBeNull()
+    expect(costPlusPrice('Albuterol sulfate HFA')?.quantity).toBe('1 HFA inhaler, 90mcg')
+  })
+  it('prices levalbuterol as levalbuterol, by form, and leaves Airsupra unpriced', () => {
+    expect(costPlusPrice('Levalbuterol HFA')?.quantity).toBe('1 inhaler, 45mcg, 15g')
+    expect(costPlusPrice('Levalbuterol HCl nebulizer solution')?.quantity).toBe('box of 30 vials, 0.63mg/3mL')
+    expect(costPlusPrice('AIRSUPRA (albuterol/budesonide)')).toBeNull()
+    expect(goodRxPrice('AIRSUPRA (albuterol/budesonide)')).toBeNull()
   })
 })
 

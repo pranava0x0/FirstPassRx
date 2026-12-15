@@ -1056,7 +1056,32 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   { matches: /fremanezumab|ajovy/i, goodRxSlug: 'ajovy', pricesCapturedAt: '2026-10-21' },
   { matches: /galcanezumab|emgality/i, goodRxSlug: 'emgality', pricesCapturedAt: '2026-10-21' },
   {
-    matches: /\balbuterol sulfate solution|albuterol.*nebul/i,
+    // Airsupra is albuterol plus budesonide in one inhaler: brand-only, no generic, so neither
+    // the plain albuterol nor the budesonide price applies. Link-only (KNOWN_PRICE_UNAVAILABLE).
+    matches: /airsupra/i,
+    goodRxSlug: 'airsupra',
+    pricesCapturedAt: '2026-12-14',
+  },
+  {
+    // Levalbuterol rules sit above every albuterol rule: "levalbuterol" contains "albuterol", and
+    // before 2026-12-14 the albuterol rules caught it first and showed albuterol prices.
+    // Nebulizer vials (Cost Plus price-list API: 30 x 0.63mg/3mL vials, $0.11641/mL x 90 mL + $5).
+    matches: /levalbuterol(?!.*\b(?:tartrate|hfa|aerosol|inhaler)\b).*\b(?:nebul\w*|hcl|solution|vials?)\b/i,
+    goodRxSlug: 'levalbuterol',
+    costPlusPath: 'levalbuterol-hcl-0_63mg-3ml-pack-of-solution-vials-90-xopenex',
+    costPlusPrice: { price: 15.48, quantity: 'box of 30 vials, 0.63mg/3mL' },
+    pricesCapturedAt: '2026-12-14',
+  },
+  {
+    matches: /levalbuterol|xopenex/i,
+    goodRxSlug: 'levalbuterol',
+    costPlusPath: 'levalbuterol-tartrate-45mcg_act-aerosol-inhaler-15',
+    goodRxPrice: { price: 64.02, quantity: '1 inhaler, 45mcg, 15g' },
+    costPlusPrice: { price: 54.78, quantity: '1 inhaler, 45mcg, 15g' },
+    pricesCapturedAt: '2026-06-30',
+  },
+  {
+    matches: /\balbuterol sulfate solution|\balbuterol.*nebul/i,
     goodRxSlug: 'albuterol',
     goodRxParams: 'label_override=albuterol&form=vial&dosage=3ml-of-0.63mg-3ml&quantity=25',
     costPlusPath: 'albuterol-sulfate-0_63mg-3ml-nebulization-solution-3-accuneb',
@@ -1071,13 +1096,33 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // Reclast/Respimat fixes documented in issues.md. Cost Plus doesn't carry it (confirmed
     // 2026-08-11 search); GoodRx blocked before a price could be captured this session --
     // link-only for now, see KNOWN_PRICE_UNAVAILABLE in cash.test.ts.
-    matches: /vospire|albuterol.*\bER\b/i,
+    matches: /vospire|\balbuterol.*\bER\b/i,
     goodRxSlug: 'albuterol',
     goodRxParams: 'label_override=vospire-er&form=tablet-extended-release',
     pricesCapturedAt: '2026-08-11',
   },
   {
-    matches: /albuterol|proair|ventolin|proventil/i,
+    // Oral albuterol must never fall through to the HFA-inhaler rule below (Codex, PR #47:
+    // "albuterol sulfate oral syrup/tablet" showed the $41 inhaler price). Syrup-only names get
+    // the syrup; tablet and mixed tablet/syrup names get the 2 mg tablet. Cost Plus prices from
+    // its price-list API (price_per_unit x units + $5 dispensing fee, shipping excluded).
+    // GoodRx: the syrup has no verified deep link, so the bare page (choose the form there).
+    matches: /\balbuterol(?!.*\btab)(?!.*\binhal).*\bsyrup\b/i,
+    goodRxSlug: 'albuterol',
+    costPlusPath: 'albuterol-sulfate-2mg_5ml-syrup',
+    costPlusPrice: { price: 8.31, quantity: '120 mL oral syrup, 2mg/5mL' },
+    pricesCapturedAt: '2026-12-14',
+  },
+  {
+    matches: /\balbuterol(?!.*\binhal).*\b(?:oral|tablets?|syrup)\b/i,
+    goodRxSlug: 'albuterol',
+    goodRxParams: 'label_override=albuterol&form=tablet&dosage=2mg&quantity=30',
+    costPlusPath: 'albuterol-sulfate-2mg-tablet-proventil',
+    costPlusPrice: { price: 9.46, quantity: '30 tablets, 2mg' },
+    pricesCapturedAt: '2026-12-14',
+  },
+  {
+    matches: /\balbuterol|proair|ventolin|proventil/i,
     goodRxSlug: 'albuterol',
     // Ventolin label: 108 mcg sulfate is equivalent to 90 mcg albuterol base.
     strengthAliases: { '108mcg': '90mcg' },
@@ -1144,14 +1189,6 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxVariants: { '44mcg': { price: 143.23, quantity: '1 HFA inhaler, 44mcg', path: 'fluticasone-propionate-hfa?form=hfa-inhaler&dosage=44mcg&quantity=1', capturedAt: '2026-11-04' } },
     costPlusVariants: { '44mcg': { path: 'fluticasone-propionate-hfa-44-mcg_act-inhaler-10_6', quantity: '1 HFA inhaler, 44mcg, 10.6g' } },
     costPlusPrice: { price: 185.03, quantity: '1 HFA inhaler, 110mcg, 12g' },
-    pricesCapturedAt: '2026-06-30',
-  },
-  {
-    matches: /levalbuterol|xopenex/i,
-    goodRxSlug: 'levalbuterol',
-    costPlusPath: 'levalbuterol-tartrate-45mcg_act-aerosol-inhaler-15',
-    goodRxPrice: { price: 64.02, quantity: '1 inhaler, 45mcg, 15g' },
-    costPlusPrice: { price: 54.78, quantity: '1 inhaler, 45mcg, 15g' },
     pricesCapturedAt: '2026-06-30',
   },
   {

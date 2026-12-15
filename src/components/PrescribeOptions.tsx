@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import { useGuide } from '../lib/formulary'
 import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
-import { buildAppealLetter } from '../lib/appealLetter'
-import { downloadLetterPdf } from '../lib/letterPdf'
+import { appealWindow, buildAppealLetter, buildPrescriberAppeal } from '../lib/appealLetter'
 import { useCopyToClipboard } from '../lib/clipboard'
+import { paDraftKey, usePaDraft } from '../lib/paDrafts'
+import { buildPeerToPeer, emptyPaRequest, type PaRequestInput } from '../lib/paRequest'
+import { usePrescriber } from '../lib/prescriber'
+import { LetterOutput } from './LetterOutput'
 import { SourceLink } from './SourceLink'
 import { CashPriceBoxes } from './CashPriceBoxes'
 import { AppealTips } from './AppealTips'
-import { PaRequest } from './PaRequest'
+import { PaRequest, todayLabel } from './PaRequest'
 
 /** Tag an option by what it is, read from the drug text / coverage note. */
 function roleOf(text: string): string {
@@ -159,7 +162,15 @@ export function PrescribeOptions({
   )
 }
 
-/** Toggle that reveals a pre-filled, editable, copyable PA appeal letter for one blocked drug. */
+/** Whether a request (rather than only an appeal) makes sense for this barrier on this plan. */
+export function canRequest(item: PaItem, payer: PayerMeta): boolean {
+  if (item.outcome !== 'nonformulary') return true
+  // A formulary exception is a right on Part D (42 CFR 423.578) and on ACA individual and
+  // small-group plans (45 CFR 156.122(c)); employer and Medicaid listings stay appeal-only here.
+  return payer.marketSegment === 'medicare-part-d' || payer.marketSegment === 'commercial-exchange'
+}
+
+/** The PA request and the appeal for one blocked drug. Both read the same worksheet. */
 export function AppealAction({
   record,
   item,
@@ -174,15 +185,9 @@ export function AppealAction({
   /** A new non-zero value opens the PA request and scrolls it into view. */
   openSignal?: number
 }) {
-  const canRequestPa = item.outcome !== 'nonformulary'
-  const initial = buildAppealLetter(record, item, payer, drugClass)
+  const canRequestPa = canRequest(item, payer)
   const [mode, setMode] = useState<'request' | 'appeal' | null>(null)
-  const open = mode === 'appeal'
-  const [value, setValue] = useState(initial)
-  const [pdfError, setPdfError] = useState(false)
-  const { copied, copy, reset } = useCopyToClipboard()
   const rootRef = useRef<HTMLDivElement>(null)
-
   const scrollOnOpen = useRef(false)
 
   useEffect(() => {
@@ -199,19 +204,11 @@ export function AppealAction({
     ;(rootRef.current?.closest('.rx-option-card') ?? rootRef.current)?.scrollIntoView?.({ block: 'start' })
   }, [mode, openSignal])
 
-  // Rebuild the letter whenever the underlying cell changes (payer/class switch can reuse this
-  // component instance for a same-named barrier drug — see RxSig's identical fix for the same issue).
-  useEffect(() => {
-    setValue(initial)
-    setPdfError(false)
-    reset()
-  }, [initial])
-
   return (
     <div className="appeal" ref={rootRef}>
-      {!canRequestPa && <p className="appeal-panel__note">
+      {item.outcome === 'nonformulary' && <p className="appeal-panel__note">
         Confirm the exact product and benefit with the plan. A routine PA does not establish coverage
-        for an excluded or unlisted product; ask whether a coverage exception is available.
+        for an excluded or unlisted product{canRequestPa ? '. A formulary exception is the route on this plan, but benefit exclusions (for example weight-loss drugs on many plans) cannot be overridden by one.' : '; ask whether a coverage exception is available.'}
       </p>}
       <div className="appeal__buttons">
         {canRequestPa && <button
@@ -220,69 +217,118 @@ export function AppealAction({
           aria-expanded={mode === 'request'}
           onClick={() => setMode((m) => (m === 'request' ? null : 'request'))}
         >
-          {mode === 'request' ? 'Hide PA request' : 'Request PA'}
+          {mode === 'request' ? 'Hide PA request' : item.outcome === 'nonformulary' ? 'Request exception' : 'Request PA'}
           <span className="appeal-btn__who">prescriber</span>
         </button>}
         <button
           type="button"
           className="appeal-btn"
-          aria-expanded={open}
+          aria-expanded={mode === 'appeal'}
           onClick={() => setMode((m) => (m === 'appeal' ? null : 'appeal'))}
         >
-          {open ? 'Hide appeal letter' : 'Draft appeal letter'}
+          {mode === 'appeal' ? 'Hide appeal letter' : 'Draft appeal letter'}
           <span className="appeal-btn__who">after a denial</span>
         </button>
       </div>
       {canRequestPa && mode === 'request' ? (
         <PaRequest key={`${record.payerId}-${record.classId}-${item.drug}`} record={record} item={item} payer={payer} drugClass={drugClass} />
       ) : null}
-      {open ? (
-        <div className="appeal-panel">
-          <p className="appeal-panel__note">
-            Pre-filled from this cell's coverage data — including this plan's own preferred
-            alternatives to address one by one. [Bracketed] fields are blank on purpose; fill
-            those in (and delete the expedited paragraph if it doesn't apply) before sending.
-          </p>
-          <textarea
-            className="appeal-panel__field"
-            rows={14}
-            value={value}
-            spellCheck={false}
-            onChange={(e) => setValue(e.target.value)}
-            aria-label={`Editable PA appeal letter for ${item.drug}`}
-          />
-          <div className="appeal-panel__actions">
-            <button
-              type="button"
-              className={`copy-btn${copied ? ' copy-btn--done' : ''}`}
-              onClick={() => copy(value)}
-              aria-label={`Copy appeal letter for ${item.drug}`}
-            >
-              <span aria-hidden="true">{copied ? '✓ Copied' : 'Copy letter'}</span>
-              <span className="sr-only" aria-live="polite">
-                {copied ? 'Copied to clipboard' : ''}
-              </span>
-            </button>
-            <button
-              type="button"
-              className="copy-btn"
-              onClick={() => {
-                setPdfError(false)
-                downloadLetterPdf(value, `Appeal letter — ${item.drug}`).catch(() => setPdfError(true))
-              }}
-              aria-label={`Download appeal letter for ${item.drug} as PDF`}
-            >
-              Download PDF
-            </button>
-          </div>
-          {pdfError ? (
-            <p className="appeal-panel__error" role="alert">
-              PDF download failed — check your connection and try again, or use Copy letter instead.
-            </p>
-          ) : null}
-          <AppealTips />
-        </div>
+      {mode === 'appeal' ? (
+        <AppealPanel record={record} item={item} payer={payer} drugClass={drugClass} onOpenRequest={canRequestPa ? () => setMode('request') : undefined} />
       ) : null}
+    </div>
+  )
+}
+
+function AppealPanel({
+  record,
+  item,
+  payer,
+  drugClass,
+  onOpenRequest,
+}: {
+  record: FormularyRecord
+  item: PaItem
+  payer: PayerMeta
+  drugClass: ClassMeta
+  onOpenRequest?: () => void
+}) {
+  const { id: guideId, stateCode } = useGuide()
+  const draftKey = paDraftKey(guideId, record, payer, item)
+  const [input, setInput] = usePaDraft(draftKey, () => emptyPaRequest(record, item))
+  const [prescriber] = usePrescriber()
+  const [voice, setVoice] = useState<'prescriber' | 'patient'>('prescriber')
+  const voiceGroup = useId()
+  const p2p = useCopyToClipboard()
+  const date = todayLabel()
+  const setDenial = (patch: Partial<PaRequestInput['denial']>) => setInput((cur) => ({ ...cur, denial: { ...cur.denial, ...patch } }))
+  const worksheetEmpty = !input.diagnosis.trim() && !input.rationale.trim() && input.steps.every((s) => !s.outcome)
+  const letter =
+    voice === 'prescriber'
+      ? buildPrescriberAppeal(item, payer, input, prescriber, date, stateCode)
+      : buildAppealLetter(record, item, payer, drugClass, input)
+  const talking = buildPeerToPeer(item, payer, input)
+  // Patient identifiers stay as brackets on purpose; the gaps that matter are the plan's reason and the diagnosis.
+  const incomplete = !input.denial.reason.trim() || !input.diagnosis.trim()
+  return (
+    <div className="appeal-panel pa-builder">
+      <div className="pa-chips" role="radiogroup" aria-label="Who the appeal is from">
+        {(['prescriber', 'patient'] as const).map((v) => (
+          <label key={v} className={`pa-chip${voice === v ? ' is-on' : ''}`}>
+            <input type="radio" name={voiceGroup} checked={voice === v} onChange={() => setVoice(v)} />
+            {v === 'prescriber' ? 'From the prescriber' : 'From the patient'}
+          </label>
+        ))}
+      </div>
+      <p className="appeal-panel__note">{appealWindow(payer)}</p>
+      {worksheetEmpty ? (
+        <p className="appeal-panel__note">
+          The appeal reuses the PA worksheet: diagnosis, drugs tried, findings and rationale.{' '}
+          {onOpenRequest ? (
+            <button type="button" className="link-btn" onClick={onOpenRequest}>
+              Fill the worksheet first
+            </button>
+          ) : null}
+        </p>
+      ) : null}
+      <div className="pa-builder__grid">
+        <label className="pa-field">
+          <span>Denial date</span>
+          <input value={input.denial.date} onChange={(e) => setDenial({ date: e.target.value })} placeholder="e.g. 12/09/2026" autoComplete="off" />
+        </label>
+        <label className="pa-field">
+          <span>Reference number</span>
+          <input value={input.denial.reference} onChange={(e) => setDenial({ reference: e.target.value })} placeholder="On the notice" autoComplete="off" />
+        </label>
+        <label className="pa-field pa-field--wide">
+          <span>Denial reason, exactly as the notice words it</span>
+          <textarea rows={2} value={input.denial.reason} onChange={(e) => setDenial({ reason: e.target.value })} placeholder="Paste from the denial notice" />
+        </label>
+        {voice === 'prescriber' ? (
+          <label className="pa-field pa-field--wide">
+            <span>New since the first request (optional)</span>
+            <input value={input.denial.newInfo} onChange={(e) => setDenial({ newInfo: e.target.value })} placeholder="New labs, fill history, a new adverse event" autoComplete="off" />
+          </label>
+        ) : null}
+      </div>
+      {/* Edits live in the worksheet, per voice: kept across hide/show, dropped on another plan. */}
+      <LetterOutput
+        key={`${draftKey}:${voice}`}
+        text={letter}
+        drug={item.drug}
+        kind="appeal letter"
+        incomplete={incomplete}
+        edit={input.edits?.[`appeal-${voice}`] ?? null}
+        onEdit={(e) => setInput((cur) => ({ ...cur, edits: { ...cur.edits, [`appeal-${voice}`]: e ?? undefined } }))}
+      />
+      <details className="pa-guide">
+        <summary>Peer-to-peer talking points</summary>
+        <pre className="pa-builder__letter">{talking}</pre>
+        <button type="button" className={`copy-btn${p2p.copied ? ' copy-btn--done' : ''}`} onClick={() => p2p.copy(talking)}>
+          {p2p.copied ? '✓ Copied' : 'Copy talking points'}
+        </button>
+      </details>
+      <AppealTips />
     </div>
   )
 }

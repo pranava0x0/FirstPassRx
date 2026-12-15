@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { buildAppealLetter } from './appealLetter'
+import { appealLevel, buildAppealLetter, buildPrescriberAppeal } from './appealLetter'
+import { emptyPaRequest } from './paRequest'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 
 function record(over: Partial<FormularyRecord> = {}): FormularyRecord {
@@ -65,9 +66,10 @@ describe('buildAppealLetter', () => {
     expect(letter).toContain('AirDuo RespiClick')
     expect(letter).toContain('MassHealth')
     expect(letter).toContain('Conduent')
-    expect(letter).toContain('PA required')
     expect(letter).toContain('prior authorization')
-    expect(letter).toContain('daily combo controller')
+    // Never quote the app's own coverage note as if the plan had written it.
+    expect(letter).not.toContain('"PA required')
+    expect(letter).toContain('[the denial reason, copied exactly from the letter]')
   })
 
   it('includes the plan PA policy URL when present', () => {
@@ -139,11 +141,25 @@ describe('buildAppealLetter', () => {
     expect(letter).toContain('Delete any listed drug that is not the same kind of medication')
   })
 
-  it('includes the optional expedited-appeal paragraph with its delete instruction', () => {
-    const letter = buildAppealLetter(record(), item, payer, drugClass)
+  it('includes the expedited paragraph only when the worksheet marks the case expedited', () => {
+    expect(buildAppealLetter(record(), item, payer, drugClass)).not.toContain('EXPEDITED')
+    const input = { ...emptyPaRequest(record(), item), expedited: true, diagnosis: 'J45.40 Moderate persistent asthma', denial: { date: '12/01/2026', reference: 'R-1', reason: 'Step therapy not met', newInfo: '' } }
+    const letter = buildAppealLetter(record(), item, payer, drugClass, input)
     expect(letter).toContain('I request an EXPEDITED appeal')
-    expect(letter).toContain('otherwise delete it')
-    expect(letter).toContain('72 hours')
+    expect(letter).not.toContain('otherwise delete it')
+    expect(letter).toContain('prescribed for my moderate persistent asthma (J45.40)')
+    expect(letter).toContain('dated 12/01/2026 stating: "Step therapy not met"')
+  })
+
+  it('names the review level the program uses: redetermination on Part D', () => {
+    expect(buildAppealLetter(record(), item, { ...payer, marketSegment: 'medicare-part-d' }, drugClass)).toContain('formal redetermination of that decision')
+    expect(buildAppealLetter(record(), item, { ...payer, marketSegment: 'commercial-employer' }, drugClass)).toContain('formal internal appeal of that decision')
+  })
+
+  it('does not double the period after a pasted denial reason that ends in one', () => {
+    const input = { ...emptyPaRequest(record(), item), denial: { date: '', reference: '', reason: 'Not medically necessary.', newInfo: '' } }
+    const letter = buildAppealLetter(record(), item, payer, drugClass, input)
+    expect(letter).toContain('stating: "Not medically necessary". Please')
   })
 
   it('carries denial-code and ICD-10 placeholders in the RE: block', () => {
@@ -199,5 +215,28 @@ describe('buildAppealLetter', () => {
     expect(letter).toContain('Letter of Medical Necessity')
     expect(letter).toContain('Enclosures:')
     expect(letter).toContain('CC: [Prescriber Name]')
+  })
+})
+
+describe('buildPrescriberAppeal', () => {
+  const filled = () => ({
+    ...emptyPaRequest(record(), item),
+    diagnosis: 'J45.40 Moderate persistent asthma',
+    rationale: 'ACT 14 (11/2026) and two prednisone bursts in 12 months on the preferred ICS.',
+    denial: { date: '12/01/2026', reference: 'R-123', reason: 'Step therapy not met', newInfo: 'Pharmacy fill history 2025–2026' },
+  })
+  it('quotes the plan reason, answers it, and asks for the program-specific review level', () => {
+    const letter = buildPrescriberAppeal(item, payer, filled())
+    expect(letter).toMatch(/^RE: Request for appeal: denial of AirDuo RespiClick$/m)
+    expect(letter).toMatch(/The plan's stated reason: "Step therapy not met"/)
+    expect(letter).toMatch(/New since the original request: Pharmacy fill history/)
+    expect(letter).toMatch(/Denial dated 12\/01\/2026 · Reference R-123/)
+    const partD = buildPrescriberAppeal(item, { ...payer, marketSegment: 'medicare-part-d' }, filled())
+    expect(partD).toMatch(/I am requesting a redetermination/)
+    expect(appealLevel({ ...payer, marketSegment: 'commercial-employer' })).toBe('internal appeal')
+    expect(buildPrescriberAppeal(item, { ...payer, marketSegment: 'commercial-employer' }, filled())).toMatch(/I am requesting an internal appeal/)
+  })
+  it('keeps the denial reason as a placeholder until pasted', () => {
+    expect(buildPrescriberAppeal(item, payer, emptyPaRequest(record(), item))).toMatch(/\[Copy the denial reason exactly as the notice words it\]/)
   })
 })
