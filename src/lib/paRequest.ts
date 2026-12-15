@@ -169,6 +169,19 @@ export interface PaRequestInput {
   denial: DenialInfo
   /** Answers to the other kind's criteria, kept so switching kind and back loses nothing. */
   stash?: CriterionEntry[]
+  /**
+   * Letters edited by hand, per output. Kept with the worksheet so hiding the panel or switching
+   * between request and appeal keeps them, and clearing the worksheet or changing plan drops them.
+   */
+  edits?: Partial<Record<LetterId, LetterEdit>>
+}
+
+export type LetterId = 'request' | 'appeal-prescriber' | 'appeal-patient'
+
+/** A hand-edited letter and the generated text it started from (to tell when the form moved on). */
+export interface LetterEdit {
+  text: string
+  base: string
 }
 
 /** The prescriber's own details, kept on this device only. Never patient data. */

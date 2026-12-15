@@ -311,8 +311,16 @@ function AppealPanel({
           </label>
         ) : null}
       </div>
-      {/* Keyed by worksheet and voice: an edited letter never follows the user to another plan or voice. */}
-      <LetterOutput key={`${draftKey}:${voice}`} text={letter} drug={item.drug} kind="appeal letter" incomplete={incomplete} />
+      {/* Edits live in the worksheet, per voice: kept across hide/show, dropped on another plan. */}
+      <LetterOutput
+        key={`${draftKey}:${voice}`}
+        text={letter}
+        drug={item.drug}
+        kind="appeal letter"
+        incomplete={incomplete}
+        edit={input.edits?.[`appeal-${voice}`] ?? null}
+        onEdit={(e) => setInput((cur) => ({ ...cur, edits: { ...cur.edits, [`appeal-${voice}`]: e ?? undefined } }))}
+      />
       <details className="pa-guide">
         <summary>Peer-to-peer talking points</summary>
         <pre className="pa-builder__letter">{talking}</pre>

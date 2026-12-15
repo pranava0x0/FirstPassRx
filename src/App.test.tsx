@@ -192,6 +192,10 @@ describe('FirstPassRx app', () => {
     await user.type(within(card).getByLabelText(/Editable appeal letter/), ' TEST ONLY edit')
     await user.click(within(card).getByRole('button', { name: 'Done editing' }))
     expect(letterOf(card)).toContain('TEST ONLY edit')
+    // ...but it survives hiding and reopening the panel on the same plan.
+    await user.click(within(card).getByRole('button', { name: /hide appeal letter/i }))
+    await user.click(within(card).getByRole('button', { name: /draft appeal letter/i }))
+    expect(letterOf(card)).toContain('TEST ONLY edit')
 
     fireEvent.change(screen.getByLabelText(/select insurance plan/i), { target: { value: 'medicare-partd' } })
     await user.click(screen.getByRole('tab', { name: /Estrogen pill/i }))
