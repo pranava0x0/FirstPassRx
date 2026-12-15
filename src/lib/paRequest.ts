@@ -349,7 +349,11 @@ export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' =
         : {
             id: 'steps',
             label: 'Prior treatments listed with dates and outcome',
-            done: answered.length > 0 ? answered.every(stepComplete) : input.rationale.trim() !== '',
+            // Every started row must be printable (a named drug included), or the letter would drop
+            // it while the checklist called history done. With no rows, the rationale carries it.
+            done:
+              input.steps.every((s) => s.outcome === '' || rowReady(s)) &&
+              (answered.length > 0 || input.rationale.trim() !== ''),
           }
   const items: ChecklistItem[] = [
     ...planCriteria,
