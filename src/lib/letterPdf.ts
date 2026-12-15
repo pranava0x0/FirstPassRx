@@ -16,8 +16,17 @@ const PARAGRAPH_GAP = FONT_SIZE * 0.9
  */
 const WIN_ANSI_EXTRAS = new Set('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ')
 
+/** Symbols plan criteria use often ("age ≥12", "eGFR ≤30") spelled in characters the font has. */
+const SPELLED: Record<string, string> = {
+  '≥': '>=', '≤': '<=', '≠': '!=', '→': '->', '←': '<-', '✓': 'Yes', '✔': 'Yes', '✗': 'No',
+  '\u2010': '-', '\u2011': '-', '\u2212': '-', '\u00a0': ' ', '\u2009': ' ', '\u202f': ' ', 'μ': 'µ',
+}
+
 export function toWinAnsi(text: string): string {
-  return [...text].map((ch) => (ch.charCodeAt(0) < 0x80 || WIN_ANSI_EXTRAS.has(ch) ? ch : '?')).join('')
+  // Spell, then check, per code point: splitting on UTF-16 units would turn one emoji into "??".
+  return [...text]
+    .map((ch) => SPELLED[ch] ?? (ch.charCodeAt(0) < 0x80 || WIN_ANSI_EXTRAS.has(ch) ? ch : '?'))
+    .join('')
 }
 
 /** Sanitize a letter title into a safe download filename (no extension). */
@@ -47,27 +56,41 @@ export function buildLetterPdf(doc: jsPDF, letterText: string): jsPDF {
   const top = MARGIN + FONT_SIZE
   let y = top
 
-  for (const paragraph of toWinAnsi(letterText).split(/\n{2,}/)) {
-    for (const sourceLine of paragraph.split('\n')) {
-      const wrapped: string[] = sourceLine === '' ? [''] : doc.splitTextToSize(sourceLine, contentWidth)
-      for (const line of wrapped) {
-        if (y > pageHeight - MARGIN) {
-          doc.addPage()
-          y = top
-        }
-        doc.text(line, MARGIN, y)
-        y += LINE_HEIGHT
+  // A form feed starts a new page (the fax cover sheet sits on page 1 by itself).
+  toWinAnsi(letterText)
+    .split('\f')
+    .forEach((pageText, pageIndex) => {
+      if (pageIndex > 0) {
+        doc.addPage()
+        y = top
       }
-    }
-    y += PARAGRAPH_GAP
-  }
+      for (const paragraph of pageText.replace(/^\n+|\n+$/g, '').split(/\n{2,}/)) {
+        for (const sourceLine of paragraph.split('\n')) {
+          const wrapped: string[] = sourceLine === '' ? [''] : doc.splitTextToSize(sourceLine, contentWidth)
+          for (const line of wrapped) {
+            if (y > pageHeight - MARGIN) {
+              doc.addPage()
+              y = top
+            }
+            doc.text(line, MARGIN, y)
+            y += LINE_HEIGHT
+          }
+        }
+        y += PARAGRAPH_GAP
+      }
+    })
   return doc
 }
+
+/** Stands for the PDF's page count in a fax cover; filled in when the PDF is laid out. */
+export const PAGE_COUNT = '{{PAGES}}'
 
 /** Generate the letter PDF and save it to the user's disk as a normal download. */
 export async function downloadLetterPdf(letterText: string, title: string): Promise<void> {
   const { jsPDF } = await import('jspdf')
-  const doc = new jsPDF({ unit: 'pt', format: 'letter' })
-  buildLetterPdf(doc, letterText)
+  const make = (text: string) => buildLetterPdf(new jsPDF({ unit: 'pt', format: 'letter' }), text)
+  let doc = make(letterText.replace(PAGE_COUNT, '00'))
+  // A fax cover states the page count: lay out once to count, then again with the number.
+  if (letterText.includes(PAGE_COUNT)) doc = make(letterText.replace(PAGE_COUNT, String(doc.getNumberOfPages())))
   doc.save(pdfFilename(title))
 }

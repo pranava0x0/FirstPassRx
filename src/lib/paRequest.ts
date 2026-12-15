@@ -10,7 +10,8 @@ import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/for
  * missing diagnosis codes are the commonest reasons a request is pended or denied (see
  * docs/pa-drafting/notes and backlog.md, 2026-10-21 PA research).
  *
- * Nothing here is stored or sent anywhere: the builder holds input in component state only.
+ * Nothing here is sent anywhere. Worksheet answers stay in this tab's sessionStorage (paDrafts.tsx);
+ * only the prescriber's own details persist on the device (prescriber.ts).
  */
 
 /**
@@ -74,6 +75,7 @@ export function preferredPaItem(record: FormularyRecord): PaItem | undefined {
   }
 }
 
+
 export type StepOutcome =
   | ''
   | 'inadequate'
@@ -83,18 +85,27 @@ export type StepOutcome =
   | 'not-tried'
 
 export const STEP_OUTCOME_LABEL: Record<Exclude<StepOutcome, ''>, string> = {
-  inadequate: 'Tried: inadequate response',
-  adverse: 'Tried: adverse effect / intolerance',
-  contraindicated: 'Contraindicated',
-  'not-appropriate': 'Not clinically appropriate',
-  'not-tried': 'Not tried yet',
+  inadequate: 'tried, inadequate response',
+  adverse: 'tried, stopped for adverse effects',
+  contraindicated: 'contraindicated',
+  'not-appropriate': 'not clinically appropriate',
+  'not-tried': 'not tried',
+}
+
+/** A trial needs when it happened; a contraindication needs the reason. */
+export function isTrial(outcome: StepOutcome): boolean {
+  return outcome === 'inadequate' || outcome === 'adverse'
 }
 
 export interface StepEntry {
   drug: string
   outcome: StepOutcome
-  /** Free text: dates/duration and what happened, e.g. "Jan–Apr 2026, 1000 mg BID; GI intolerance". */
+  /** When it was taken, typed loosely: "Mar–Jun 2026", "2024, 4 months". Trials only. */
+  dates: string
+  /** Dose and what happened (trial), or why it can't be used (contraindicated / not appropriate). */
   detail: string
+  /** Added by the prescriber (e.g. metformin before a GLP-1), not one of the plan's preferred drugs. */
+  custom?: boolean
 }
 
 export type CriterionStatus = '' | 'met' | 'not-met'
@@ -107,7 +118,36 @@ export interface CriterionEntry {
   evidence: string
 }
 
+/**
+ * The situation the letter argues from. Reviewers score a new start on prior trials, a patient
+ * already on the drug on stability and switch risk, and a renewal on measured response.
+ */
+export type RequestKind = 'initial' | 'continuation' | 'renewal'
+
+export const REQUEST_KIND_LABEL: Record<RequestKind, string> = {
+  initial: 'Starting this drug',
+  continuation: 'Already taking it',
+  renewal: 'Renewal',
+}
+
+export const REQUEST_KIND_HINT: Record<RequestKind, string> = {
+  initial: 'New start. The letter leans on the plan’s preferred drugs: what was tried, or why they can’t be used.',
+  continuation: 'Stable on this drug (new plan, formulary change, samples). The letter leans on response and the risk of switching.',
+  renewal: 'The approval is expiring. The letter leans on measured response since the start date.',
+}
+
+/** What the plan said when it denied the request. Prescriber appeal only. */
+export interface DenialInfo {
+  date: string
+  reference: string
+  /** The denial reason exactly as the notice words it. */
+  reason: string
+  /** Anything added since the first request: new labs, fill history, a new adverse event. */
+  newInfo: string
+}
+
 export interface PaRequestInput {
+  kind: RequestKind
   /** The plan's own approval criteria for this drug, when the policy has been read. */
   criteria: CriterionEntry[]
   diagnosis: string
@@ -115,10 +155,35 @@ export interface PaRequestInput {
   regimen: string
   quantity: string
   daysSupply: string
-  expedited: boolean
+  /** Approval length asked for, e.g. "12 months". */
+  duration: string
+  /** Objective values with dates: A1c, BMI, FEV1, scores, imaging. */
+  findings: string
   steps: StepEntry[]
+  /** Continuation / renewal: start date, baseline vs current values, adherence. */
+  response: string
   rationale: string
+  expedited: boolean
+  /** Why waiting the standard timeframe would put the patient at risk. */
+  expeditedReason: string
+  denial: DenialInfo
+  /** Answers to the other kind's criteria, kept so switching kind and back loses nothing. */
+  stash?: CriterionEntry[]
 }
+
+/** The prescriber's own details, kept on this device only. Never patient data. */
+export interface Prescriber {
+  name: string
+  credentials: string
+  npi: string
+  practice: string
+  phone: string
+  fax: string
+  /** When the prescriber can take a peer-to-peer call, e.g. "weekdays 12–1 pm". */
+  p2p: string
+}
+
+export const EMPTY_PRESCRIBER: Prescriber = { name: '', credentials: '', npi: '', practice: '', phone: '', fax: '', p2p: '' }
 
 const SAYS_PREFERRED = /\bpreferred\b/i
 const SAYS_NOT_PREFERRED = /\bnon-?\s?preferred\b|\bnot preferred\b/i
@@ -156,19 +221,43 @@ export function partitionPaCriteria(criteria: readonly string[] = []): { initial
   return { initial, renewal }
 }
 
+/** The criteria a request of this kind answers: the plan's renewal clauses for a renewal, when it prints any. */
+export function criteriaFor(item: PaItem, kind: RequestKind): string[] {
+  const { initial, renewal } = partitionPaCriteria(item.criteria)
+  return kind === 'renewal' && renewal.length ? renewal : initial
+}
+
+/** Switch request kind, keeping answers to any criterion that stays on the list. */
+export function withKind(input: PaRequestInput, item: PaItem, kind: RequestKind): PaRequestInput {
+  const prior = new Map([...(input.stash ?? []), ...input.criteria].map((c) => [c.text, c]))
+  return {
+    ...input,
+    kind,
+    // Every answer given under any kind, so renewal → initial → continuation → renewal keeps all of them.
+    stash: [...prior.values()],
+    criteria: criteriaFor(item, kind).map((text) => prior.get(text) ?? { text, status: '', evidence: '' }),
+  }
+}
+
 export function emptyPaRequest(record: FormularyRecord, item: PaItem): PaRequestInput {
   return {
-    criteria: partitionPaCriteria(item.criteria).initial.map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
+    kind: 'initial',
+    criteria: criteriaFor(item, 'initial').map((text) => ({ text, status: '' as CriterionStatus, evidence: '' })),
     diagnosis: '',
     regimen: '',
     quantity: '',
     daysSupply: '',
-    expedited: false,
+    duration: '12 months',
+    findings: '',
     // The reviewer checks the first few preferred agents; more rows than that is noise.
     steps: preferredAlternatives(record, item)
       .slice(0, 4)
-      .map((drug) => ({ drug, outcome: '' as StepOutcome, detail: '' })),
+      .map((drug) => ({ drug, outcome: '' as StepOutcome, dates: '', detail: '' })),
+    response: '',
     rationale: '',
+    expedited: false,
+    expeditedReason: '',
+    denial: { date: '', reference: '', reason: '', newInfo: '' },
   }
 }
 
@@ -179,18 +268,39 @@ export interface ChecklistItem {
 }
 
 const ICD10 = /\b[A-TV-Z]\d{2}(?:\.[0-9A-Z]{1,4})?\b/i
+const ICD10_LEAD = /^\s*([A-TV-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\s*[-—–:,]?\s*(.*)$/i
 
-/** What a reviewer needs on first pass; each item is something we can see in the input. */
+/** A row is complete when a trial has its dates and outcome, or a contraindication its reason. */
+export function stepComplete(s: StepEntry): boolean {
+  if (s.outcome === '' ) return false
+  if (s.outcome === 'not-tried') return true
+  if (isTrial(s.outcome)) return s.dates.trim() !== '' && s.detail.trim() !== ''
+  return s.detail.trim() !== ''
+}
+
+/** Rows the letter argues from: answered, and not "not tried". */
+function argued(steps: StepEntry[]): StepEntry[] {
+  return steps.filter((s) => s.outcome !== '' && s.outcome !== 'not-tried' && s.drug.trim() !== '')
+}
+
+/** A row the letter can print: complete, and a drug the prescriber added has a name. */
+function rowReady(s: StepEntry): boolean {
+  return stepComplete(s) && s.drug.trim() !== ''
+}
+
+/** The plan's own preferred drugs (not rows the prescriber added) the letter argues from, complete. */
+function planRowsArgued(steps: StepEntry[]): StepEntry[] {
+  return argued(steps).filter((s) => !s.custom && stepComplete(s))
+}
+
 /** Met-with-evidence count needed: one criterion for "any", every one for "all". */
 function criteriaDone(input: PaRequestInput, mode: 'any' | 'all'): boolean {
   const met = input.criteria.filter((c) => c.status === 'met' && c.evidence.trim() !== '')
   return mode === 'all' ? met.length === input.criteria.length : met.length >= 1
 }
 
+/** What a reviewer needs on first pass; each item is something we can see in the input. */
 export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' = 'any'): ChecklistItem[] {
-  const stepsAnswered =
-    input.steps.length > 0 &&
-    input.steps.every((s) => s.outcome !== '' && (s.outcome === 'not-tried' || s.detail.trim() !== ''))
   const planCriteria: ChecklistItem[] =
     input.criteria.length > 0
       ? [
@@ -204,7 +314,31 @@ export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' =
           },
         ]
       : [{ id: 'criteria', label: "Confirm this plan's approval criteria for the request", done: false }]
-  return [
+  const answered = argued(input.steps)
+  const history: ChecklistItem =
+    input.kind !== 'initial'
+      ? {
+          id: 'steps',
+          label: 'Response on this drug: start date and before/after values',
+          done: input.response.trim().length >= 20 && /\d/.test(input.response),
+        }
+      : input.steps.some((s) => !s.custom)
+        ? {
+            id: 'steps',
+            label: "The plan's preferred drugs: when each was tried and what happened, or why it can't be used",
+            // One complete answer about a plan drug suffices; rows left blank are left out of the
+            // letter rather than pressing the prescriber to claim trials that never happened.
+            // Matches the letter: with no plan drug argued, its history section is a [bracket].
+            done:
+              planRowsArgued(input.steps).length > 0 &&
+              input.steps.every((s) => s.outcome === '' || rowReady(s)),
+          }
+        : {
+            id: 'steps',
+            label: 'Prior treatments listed with dates and outcome',
+            done: answered.length > 0 ? answered.every(stepComplete) : input.rationale.trim() !== '',
+          }
+  const items: ChecklistItem[] = [
     ...planCriteria,
     {
       id: 'diagnosis',
@@ -217,21 +351,70 @@ export function paChecklist(input: PaRequestInput, criteriaMode: 'any' | 'all' =
       done:
         input.regimen.trim() !== '' && input.quantity.trim() !== '' && input.daysSupply.trim() !== '',
     },
-    {
-      id: 'steps',
-      label:
-        input.steps.length > 0
-          ? "Each of the plan's preferred drugs answered, with dates and outcome"
-          : 'Prior treatments listed with dates and outcome',
-      done: input.steps.length > 0 ? stepsAnswered : input.rationale.trim() !== '',
-    },
+    history,
     {
       id: 'rationale',
       label: 'Why this drug for this patient (severity, history, guideline)',
       done: input.rationale.trim().length >= 40,
     },
   ]
+  if (input.expedited) {
+    items.push({
+      id: 'expedited',
+      label: 'Why the standard timeframe would put the patient at risk',
+      done: input.expeditedReason.trim().length >= 15,
+    })
+  }
+  return items
 }
+
+const VAGUE = /\b(needs?|requires?) (this|the) (drug|medication|medicine)\b|\bper patient request\b|\bpatient (prefers|wants)\b/i
+
+/**
+ * Soft warnings: things that do not block a draft but that a reviewer will hold against it.
+ * Each one names what to add, in the clinician's terms.
+ */
+export function paWarnings(input: PaRequestInput): string[] {
+  const out: string[] = []
+  const rationale = input.rationale.trim()
+  if (rationale && !/\d/.test(rationale + input.findings)) {
+    out.push('No numbers yet. Add a lab value, score or visit date the reviewer can check against the chart.')
+  }
+  if (VAGUE.test(rationale)) {
+    out.push('Say why, not that: "needs this drug" or "patient prefers" gives the reviewer nothing to approve on.')
+  }
+  for (const s of argued(input.steps)) {
+    if (isTrial(s.outcome) && s.dates.trim() && !/\d/.test(s.dates)) {
+      out.push(`Add a month or year to when ${s.drug} was tried.`)
+    }
+  }
+  if (input.kind === 'renewal' && /\bstable\b/i.test(input.response) && !/\d/.test(input.response)) {
+    out.push('“Stable” alone is a common renewal denial. Give the baseline and current values with dates.')
+  }
+  if (input.criteria.some((c) => c.status === 'not-met')) {
+    out.push('A plan criterion is marked not met. Unless another path is met, expect a denial: say why the criterion should not apply in the rationale.')
+  }
+  return out
+}
+
+/**
+ * State step-therapy exception laws for fully insured commercial plans, read on the state's own
+ * code or regulator page (2026-12-14). Only primary-verified states are listed; self-funded
+ * employer (ERISA) plans are exempt everywhere. Research trail: docs/pa-drafting/letter-quality-2026-12.md.
+ */
+export const STEP_THERAPY_LAW: Record<string, { cite: string; url: string; clock: string }> = {
+  KY: { cite: 'KRS 304.17A-163', url: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54758', clock: '48 hours; no answer counts as a grant' },
+  MA: { cite: 'M.G.L. c. 176O §12A', url: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter176O/Section12A', clock: '3 business days once the plan has the information it needs, 24 hours when delay risks the patient’s health; no answer counts as a grant' },
+  NY: { cite: 'N.Y. Ins. Law §4903(c-1)–(c-3)', url: 'https://www.dfs.ny.gov/apps_and_licensing/health_insurers/qa_step_therapy_legislation', clock: '72 hours, 24 hours when urgent; no answer counts as an override' },
+  OH: { cite: 'Ohio Rev. Code 3901.832', url: 'https://codes.ohio.gov/ohio-revised-code/section-3901.832', clock: '10 calendar days, 48 hours when urgent; no answer counts as a grant' },
+  VA: { cite: 'Va. Code §38.2-3407.9:05', url: 'https://law.lis.virginia.gov/vacode/title38.2/chapter34/section38.2-3407.9:05/', clock: '72 hours, 24 hours in exigent circumstances' },
+  WA: { cite: 'RCW 48.43.420', url: 'https://app.leg.wa.gov/RCW/default.aspx?cite=48.43.420', clock: '3 business days, 1 business day when urgent; no answer counts as a grant' },
+}
+
+/** Illinois banned step therapy for state-regulated plans from 2026-01-01 (P.A. 103-0650); PA is still allowed. */
+const IL_STEP_BAN = 'Illinois bars step therapy in state-regulated plans from January 1, 2026 (Public Act 103-0650); prior authorization is still allowed.'
+
+const isCommercial = (payer: PayerMeta) => payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'
 
 /**
  * How long the plan has to answer, by benefit type. Only cites rules that apply to PHARMACY
@@ -243,18 +426,17 @@ export function responseClock(payer: PayerMeta, stateCode: string): string {
     case 'medicaid-mco':
       return 'Medicaid must answer a drug PA within 24 hours, and the pharmacy can dispense at least a 72-hour emergency supply while it is pending (42 U.S.C. §1396r-8(d)(5)).'
     case 'medicare-part-d':
-      return 'Part D plans must decide within 72 hours (standard) or 24 hours (expedited), counted from receipt of the prescriber’s supporting statement for exception requests (42 CFR 423.568, 423.572).'
-    default:
+      return 'Part D plans must decide within 72 hours (standard) or 24 hours (expedited), counted from receipt of the prescriber’s supporting statement for exception requests (42 CFR 423.568, 423.572). If the statement never arrives, the request can be denied after 14 days.'
+    default: {
+      const law = STEP_THERAPY_LAW[stateCode]
+      const step = law ? ` Step-therapy exceptions: ${law.clock} (${law.cite}).` : stateCode === 'IL' ? ` ${IL_STEP_BAN}` : ''
       return stateCode === 'MA'
-        ? 'Massachusetts: a fully insured plan that does not answer the standard PA form within 2 business days is deemed to approve it (M.G.L. c. 176O §25). Self-funded employer plans are not covered by state law.'
-        : 'Commercial deadlines depend on state law and whether the plan is fully insured or self-funded. Check the plan’s PA page; ask for expedited review only when delay risks the patient’s health.'
+        ? `Massachusetts: a fully insured plan that does not answer the standard PA form within 2 business days is deemed to approve it (M.G.L. c. 176O §25).${step} Self-funded employer plans are not covered by state law.`
+        : law || stateCode === 'IL'
+          ? `Fully insured plans only; self-funded employer plans are not covered by state law.${step}`
+          : 'Commercial deadlines depend on state law and whether the plan is fully insured or self-funded. Check the plan’s PA page; ask for expedited review only when delay risks the patient’s health.'
+    }
   }
-}
-
-const BARRIER: Record<PaItem['outcome'], string> = {
-  pa: 'prior authorization',
-  step: 'a step-therapy exception',
-  nonformulary: 'a formulary exception',
 }
 
 /** One line naming every intake channel the plan publishes, e.g. "fax 877-208-7428 · phone …". */
@@ -271,7 +453,215 @@ export function submissionLine(payer: PayerMeta): string {
     .join(' · ')
 }
 
-const fill = (value: string, placeholder: string) => (value.trim() !== '' ? value.trim() : placeholder)
+export const fill = (value: string, placeholder: string) => (value.trim() !== '' ? value.trim() : placeholder)
+
+/** What the letter asks for, in the plan's own vocabulary. Part D calls every request a coverage determination. */
+export function requestTitle(item: PaItem, payer: PayerMeta, kind: RequestKind): string {
+  const partD = payer.marketSegment === 'medicare-part-d'
+  const base =
+    item.outcome === 'nonformulary'
+      ? 'Formulary exception request'
+      : item.outcome === 'step'
+        ? 'Step-therapy exception request'
+        : kind === 'renewal'
+          ? 'Prior authorization renewal'
+          : 'Prior authorization request'
+  const suffix = kind === 'continuation' ? ' — continuation of current therapy' : kind === 'renewal' && item.outcome !== 'pa' ? ' — renewal' : ''
+  return `${partD ? 'Coverage determination: ' : ''}${base}${suffix}`
+}
+
+const ASK: Record<PaItem['outcome'], string> = {
+  pa: 'prior authorization',
+  step: 'a step-therapy exception',
+  nonformulary: 'a formulary exception',
+}
+
+/** "E11.65 Type 2 diabetes ..." reads as "type 2 diabetes ... (E11.65)" inside a sentence. */
+export function diagnosisPhrase(diagnosis: string): string {
+  const text = diagnosis.trim()
+  if (!text) return ''
+  const m = ICD10_LEAD.exec(text)
+  if (!m) return text
+  const desc = m[2]!.trim()
+  if (!desc) return m[1]!.toUpperCase()
+  // Lowercase a leading capital ("Type 2 diabetes" → "type 2 diabetes"), but keep eponyms.
+  const lower = /^[A-Z][a-z]/.test(desc) && !EPONYM.test(desc) ? desc[0]!.toLowerCase() + desc.slice(1) : desc
+  return `${lower} (${m[1]!.toUpperCase()})`
+}
+
+const list = (names: string[]) =>
+  names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+const verb = (names: string[], one: string, many: string) => (names.length === 1 ? one : many)
+
+const EPONYM =
+  /^(?:[A-Z][a-z]+['’]s?\b|(?:Addison|Alzheimer|Behcet|Behçet|Crohn|Cushing|Graves|Hashimoto|Hodgkin|Huntington|Meniere|Paget|Parkinson|Raynaud|Sjogren|Sjögren|Still|Tourette|Wilson)\b)/
+
+/** One sentence that states the grounds the rows establish, in the exception standard's own terms. */
+export function groundsSentence(item: PaItem, payer: PayerMeta, input: PaRequestInput, stateCode = ''): string {
+  const rows = argued(input.steps).filter(stepComplete)
+  const by = (o: StepOutcome) => rows.filter((s) => s.outcome === o).map((s) => s.drug)
+  // A legal standard is claimed only when every one of the plan's own drugs is answered with a
+  // reason it can't be used; drugs the prescriber added don't count toward the plan's list.
+  const plan = input.steps.filter((s) => !s.custom)
+  const planCleared = plan.length > 0 && plan.every((s) => s.outcome !== '' && s.outcome !== 'not-tried' && stepComplete(s))
+  const partDMet = planCleared && plan.every((s) => s.outcome !== 'not-appropriate')
+  const parts = [
+    by('inadequate').length ? `${list(by('inadequate'))} ${verb(by('inadequate'), 'was', 'were')} tried without adequate response` : '',
+    by('adverse').length ? `${list(by('adverse'))} ${verb(by('adverse'), 'was', 'were')} stopped for adverse effects` : '',
+    by('contraindicated').length ? `${list(by('contraindicated'))} ${verb(by('contraindicated'), 'is', 'are')} contraindicated` : '',
+    by('not-appropriate').length ? `${list(by('not-appropriate'))} ${verb(by('not-appropriate'), 'is', 'are')} not clinically appropriate for this patient` : '',
+  ].filter(Boolean)
+  if (!parts.length) return ''
+  let sentence = `In short: ${parts.join('; ')}.`
+  if (partDMet && payer.marketSegment === 'medicare-part-d' && item.outcome !== 'pa') {
+    sentence +=
+      item.outcome === 'nonformulary'
+        ? ' The covered formulary alternatives would not be as effective for this patient or would have adverse effects, which is the Part D exception standard (42 CFR 423.578(b)).'
+        : ' The required step drugs have been ineffective or would have adverse effects for this patient, which is the Part D exception standard (42 CFR 423.578(b)).'
+  }
+  const law = STEP_THERAPY_LAW[stateCode]
+  if (planCleared && law && isCommercial(payer) && item.outcome === 'step') {
+    sentence += ` To the extent this plan is subject to ${law.cite}, these facts meet its step-therapy exception grounds.`
+  }
+  return sentence
+}
+
+function prescriberLine(p: Prescriber): string {
+  const who = [p.name.trim(), p.credentials.trim()].filter(Boolean).join(', ')
+  return [
+    who || '[Prescriber name, credentials]',
+    `NPI ${fill(p.npi, '[NPI]')}`,
+    ...(p.practice.trim() ? [p.practice.trim()] : []),
+    `Phone ${fill(p.phone, '[Phone]')}`,
+    `Fax ${fill(p.fax, '[Fax]')}`,
+  ].join(' · ')
+}
+
+/** "Mounjaro 5 mg SC weekly · quantity 4 pens per 28 days · approval for 12 months". */
+function requestedLine(input: PaRequestInput): string {
+  return `Requested: ${fill(input.regimen, '[strength, form, directions]')} · Quantity ${fill(input.quantity, '[quantity]')} per ${fill(input.daysSupply.replace(/\s*days?\s*$/i, ''), '[days]')} days · Approval for ${fill(input.duration, '[duration]')}`
+}
+
+function criteriaLines(item: PaItem, input: PaRequestInput): string[] {
+  if (input.criteria.length === 0) {
+    return ["Plan criteria: [Confirm this plan's approval criteria for this drug and request type]"]
+  }
+  const clean = (t: string) => t.trim().replace(/[.;:]+$/, '')
+  if (item.criteriaMode === 'all') {
+    return [
+      'Plan criteria (all required):',
+      ...input.criteria.map((c, i) =>
+        c.status === 'met'
+          ? `${i + 1}. ${clean(c.text)}: met. ${fill(c.evidence, '[chart evidence: dates, values]')}`
+          : `${i + 1}. ${clean(c.text)}: [not yet documented]`,
+      ),
+    ]
+  }
+  const met = input.criteria.filter((c) => c.status === 'met')
+  if (!met.length) return ["Plan criteria: [Document at least one of the plan's approval paths, with chart evidence]"]
+  return [
+    `Plan criteria met (the plan requires one):`,
+    ...met.map((c, i) => `${i + 1}. ${clean(c.text)}: met. ${fill(c.evidence, '[chart evidence: dates, values]')}`),
+  ]
+}
+
+function historyLines(input: PaRequestInput): string[] {
+  const rows = argued(input.steps)
+  if (rows.length === 0) {
+    return input.kind === 'initial' && input.steps.length
+      ? ["Treatment history: [For each of the plan's preferred drugs, when it was tried and what happened, or why it can't be used]"]
+      : []
+  }
+  return [
+    'Treatment history:',
+    ...rows.map((s) =>
+      isTrial(s.outcome)
+        ? `- ${s.drug} (${fill(s.dates, '[dates]')}): ${STEP_OUTCOME_LABEL[s.outcome as Exclude<StepOutcome, ''>]}. ${fill(s.detail, '[dose and what happened]')}`
+        : `- ${s.drug}: ${STEP_OUTCOME_LABEL[s.outcome as Exclude<StepOutcome, ''>]}. ${fill(s.detail, '[reason]')}`,
+    ),
+  ]
+}
+
+function enclosures(input: PaRequestInput, extra: string[] = []): string {
+  const tried = argued(input.steps).some((s) => isTrial(s.outcome))
+  const numbers = /\d/.test(input.findings) || input.criteria.some((c) => c.status === 'met' && /\d/.test(c.evidence))
+  const items = [
+    ...extra,
+    ...(tried ? ['chart notes documenting the treatments above', 'pharmacy fill history for those drugs'] : []),
+    ...(numbers ? ['lab and test results cited'] : []),
+    ...(input.kind !== 'initial' ? ['notes showing response to this drug'] : []),
+  ]
+  return `Enclosures: ${items.length ? items.join('; ') : 'relevant chart notes'}`
+}
+
+/**
+ * The clinical body shared by the request and the prescriber appeal: findings, criteria,
+ * history, response, rationale, grounds, urgency. Blank optional sections are left out.
+ */
+export function clinicalBody(item: PaItem, payer: PayerMeta, input: PaRequestInput, stateCode = ''): string[] {
+  const lines: string[] = []
+  if (input.findings.trim()) lines.push(`Clinical findings: ${input.findings.trim()}`, '')
+  lines.push(...criteriaLines(item, input), '')
+  if (input.kind !== 'initial') {
+    lines.push(
+      `${input.kind === 'renewal' ? 'Response since starting' : 'Current therapy and response'}: ${fill(input.response, `[start date of ${item.drug}; baseline and current values with dates; adherence]`)}`,
+    )
+    if (input.kind === 'continuation' && input.response.trim()) {
+      lines.push(`The patient is stable on ${item.drug}. Switching a drug that is working risks losing that control, so I am asking the plan to continue it.`)
+    }
+    lines.push('')
+  }
+  const history = historyLines(input)
+  if (history.length) lines.push(...history, '')
+  lines.push(
+    `Why ${item.drug}: ${fill(input.rationale, '[Why this drug for this patient: severity, relevant history, guideline or label support.]')}`,
+  )
+  const grounds = groundsSentence(item, payer, input, stateCode)
+  if (grounds) lines.push(grounds)
+  lines.push('')
+  if (input.expedited) {
+    lines.push(
+      `Expedited review: I certify that applying the standard timeframe could seriously jeopardize my patient’s life, health, or ability to regain maximum function. ${fill(input.expeditedReason, '[Specific reason: e.g. out of medication on (date), recent ED visit]')}`,
+      '',
+    )
+  }
+  return lines
+}
+
+function signature(p: Prescriber, date: string): string[] {
+  const who = [p.name.trim(), p.credentials.trim()].filter(Boolean).join(', ')
+  return [
+    'I attest that the information above is accurate and supported by the medical record.',
+    '',
+    'Signature: ______________________________',
+    `${who || '[Prescriber name, credentials]'} · NPI ${fill(p.npi, '[NPI]')} · ${date}`,
+  ]
+}
+
+export function contactLine(p: Prescriber): string {
+  return `For questions or a peer-to-peer review, call me at ${fill(p.phone, '[Phone]')}${p.p2p.trim() ? ` (${p.p2p.trim()})` : ''}.`
+}
+
+export function letterHeader(payer: PayerMeta, prescriber: Prescriber, date: string, sendTo: string, unit = 'pharmacy prior authorization'): string[] {
+  const plan = payer.productName.includes(payer.formularyId) || payer.formularyId === payer.productName
+    ? payer.productName
+    : `${payer.productName} · ${payer.formularyId}`
+  return [
+    `Date: ${date}`,
+    `To: ${payer.name}, ${unit}${payer.pbm ? ` (pharmacy benefit: ${payer.pbm})` : ''}`,
+    `Plan: ${plan}`,
+    `Send to: ${sendTo}`,
+    `From: ${prescriberLine(prescriber)}`,
+  ]
+}
+
+export function patientLines(input: PaRequestInput): string[] {
+  return [
+    'Patient: [Patient name] · DOB: [DOB] · Member ID: [Member ID]',
+    `Diagnosis: ${fill(input.diagnosis, '[ICD-10 code and description]')}`,
+    requestedLine(input),
+  ]
+}
 
 /** Letter of medical necessity in reviewer order. Blank inputs stay as [bracketed] placeholders. */
 export function buildPaRequest(
@@ -282,84 +672,84 @@ export function buildPaRequest(
   input: PaRequestInput,
   /** Source URLs for the routing and criteria lines, so the copied letter keeps provenance. */
   sourceUrls: { submission?: string[]; criteria?: string[] } = {},
+  prescriber: Prescriber = EMPTY_PRESCRIBER,
+  date = '[Date]',
+  stateCode = '',
 ): string {
+  void record
+  void drugClass
+  const dx = diagnosisPhrase(input.diagnosis)
+  const forPatient = `for my patient${dx ? ` with ${dx}` : ''}`
+  const opening =
+    input.kind === 'renewal'
+      ? `I am requesting renewal of the authorization for ${item.drug} ${forPatient}. The response since starting is documented below.`
+      : input.kind === 'continuation'
+        ? `I am requesting ${ASK[item.outcome]} so that my patient${dx ? `, who has ${dx},` : ''} can continue ${item.drug}, which they already take${input.response.trim() ? ' with the response documented below' : ''}.`
+        : `I am requesting ${ASK[item.outcome]} for ${item.drug} ${forPatient}.${planRowsArgued(input.steps).length ? " The plan's preferred alternatives are addressed below." : ''}`
   const lines: string[] = [
-    input.expedited ? 'EXPEDITED REVIEW REQUESTED' : 'Standard review',
-    `To: ${payer.name}${payer.pbm ? ` (pharmacy benefit: ${payer.pbm})` : ''} — Pharmacy Prior Authorization`,
-    `Plan: ${payer.productName} (${payer.formularyId})`,
-    'Request type: Initial authorization',
-    ...(submissionLine(payer)
-      ? [`Send to: ${submissionLine(payer)}${sourceUrls.submission?.length ? ` (source: ${sourceUrls.submission.join(', ')})` : ''}`]
-      : ['Send to: [Confirm the plan intake channel and required form]']),
-    'Date: [Date]',
+    ...(input.expedited ? ['EXPEDITED REVIEW REQUESTED', ''] : []),
+    ...letterHeader(payer, prescriber, date, submissionLine(payer) || '[Confirm the plan intake channel and required form]'),
     '',
-    'Patient: [Patient name] · DOB: [DOB] · Member ID: [Member ID]',
-    'Prescriber: [Name, credentials] · NPI: [NPI] · Phone: [Phone] · Fax: [Fax]',
+    `RE: ${requestTitle(item, payer, input.kind)}: ${item.drug}`,
+    ...patientLines(input),
     '',
-    `REQUEST: ${BARRIER[item.outcome]} for ${item.drug}`,
-    `Regimen: ${fill(input.regimen, '[strength, form, directions]')}`,
-    `Quantity: ${fill(input.quantity, '[quantity]')} · Days supply: ${fill(input.daysSupply, '[days]')}`,
-    `Plan status for this drug: ${item.reason}`,
+    opening,
     '',
-    `DIAGNOSIS: ${fill(input.diagnosis, '[ICD-10 code and description]')}`,
-    `Drug class: ${drugClass.name}`,
+    ...clinicalBody(item, payer, input, stateCode),
+    `Please approve ${item.drug} for ${fill(input.duration, '[duration]')}. ${contactLine(prescriber)}`,
     '',
+    enclosures(input),
+    '',
+    ...signature(prescriber, date),
   ]
-
-  if (input.criteria.length > 0) {
-    lines.push(
-      item.criteriaMode === 'all'
-        ? "PLAN'S APPROVAL CRITERIA (document all listed criteria) — addressed:"
-        : "PLAN'S APPROVAL CRITERIA (document at least one path) — addressed:",
-    )
-    input.criteria.forEach((c, i) => {
-      const status = c.status === 'met' ? 'MET' : c.status === 'not-met' ? 'Not met' : '[met / not met]'
-      const evidence = c.status === 'met' ? ` — ${fill(c.evidence, '[chart evidence: dates, values]')}` : ''
-      lines.push(`${i + 1}. ${c.text}: ${status}${evidence}`)
-    })
-    if (sourceUrls.criteria?.length) lines.push(`Criteria source: ${sourceUrls.criteria.join(', ')}`)
-    lines.push('')
-  } else {
-    lines.push('Plan approval criteria: [Confirm the current policy for this drug, indication and initial request]', '')
-  }
-
-  const renewalNotes = partitionPaCriteria(item.criteria).renewal
-  if (renewalNotes.length) {
-    lines.push('RENEWAL POLICY NOTES (reference only):', ...renewalNotes)
-    if (sourceUrls.criteria?.length) lines.push(`Renewal notes source: ${sourceUrls.criteria.join(', ')}`)
-    lines.push('')
-  }
-
-  if (input.steps.length > 0) {
-    lines.push("PLAN'S PREFERRED ALTERNATIVES — each addressed:")
-    input.steps.forEach((s, i) => {
-      const outcome = s.outcome === '' ? '[tried? outcome]' : STEP_OUTCOME_LABEL[s.outcome]
-      const detail = s.outcome === 'not-tried' ? '' : ` — ${fill(s.detail, '[dates, dose, what happened]')}`
-      lines.push(`${i + 1}. ${s.drug}: ${outcome}${detail}`)
-    })
-    lines.push('')
-  }
-  if (item.outcome === 'step' && record.stepTherapy) {
-    lines.push(`Plan step-therapy note for this class: ${record.stepTherapy}`, '')
-  }
-
-  lines.push(
-    'CLINICAL RATIONALE:',
-    fill(input.rationale, '[Why this drug for this patient: severity, relevant history, labs, guideline or label support.]'),
-    '',
-  )
-  if (input.expedited) {
-    lines.push(
-      'Expedited review is requested because applying the standard timeframe could seriously jeopardize the patient’s life, health, or ability to regain maximum function.',
-      '',
-    )
-  }
-  lines.push(
-    'Enclosures: [chart notes showing the trials above] · [relevant labs]',
-    '',
-    'I attest that the information above is accurate and supported by the medical record.',
-    '[Prescriber signature] · [Date]',
-  )
-  if (payer.paPolicyUrl) lines.push('', `Plan PA criteria: ${payer.paPolicyUrl}`)
+  const refs = [
+    ...(sourceUrls.submission?.length ? [`Submission route: ${sourceUrls.submission.join(', ')}`] : []),
+    ...(sourceUrls.criteria?.length ? [`Plan criteria: ${sourceUrls.criteria.join(', ')}`] : []),
+    ...(payer.paPolicyUrl && !sourceUrls.criteria?.includes(payer.paPolicyUrl) ? [`Plan PA policy: ${payer.paPolicyUrl}`] : []),
+  ]
+  if (refs.length) lines.push('', ...refs)
   return lines.join('\n')
+}
+
+/** Fax cover sheet: page 1 of the PDF when the plan publishes a fax number. */
+export function buildFaxCover(payer: PayerMeta, item: PaItem, prescriber: Prescriber, date: string, kind: RequestKind, pages = '[ ]'): string {
+  const who = [prescriber.name.trim(), prescriber.credentials.trim()].filter(Boolean).join(', ')
+  return [
+    'FAX',
+    '',
+    `Date: ${date}`,
+    `To: ${payer.name}, pharmacy prior authorization`,
+    `Fax: ${fill(payer.paSubmission?.fax ?? '', '[Plan PA fax]')}`,
+    '',
+    `From: ${who || '[Prescriber name, credentials]'}${prescriber.practice.trim() ? `, ${prescriber.practice.trim()}` : ''}`,
+    `Phone: ${fill(prescriber.phone, '[Phone]')} · Fax: ${fill(prescriber.fax, '[Fax]')}`,
+    '',
+    `RE: ${requestTitle(item, payer, kind)}: ${item.drug}`,
+    'Patient: [Patient name] · Member ID: [Member ID]',
+    `Pages (including cover): ${pages}`,
+    '',
+    'CONFIDENTIAL: This fax contains protected health information. If you received it in error, notify the sender by phone and destroy all copies.',
+  ].join('\n')
+}
+
+/** Talking points for the reviewer call. Built from the same answers as the letter. */
+export function buildPeerToPeer(item: PaItem, payer: PayerMeta, input: PaRequestInput): string {
+  const facts = [
+    ...(input.findings.trim() ? [input.findings.trim()] : []),
+    ...argued(input.steps)
+      .filter(stepComplete)
+      .map((s) => (isTrial(s.outcome) ? `${s.drug} (${s.dates.trim()}): ${STEP_OUTCOME_LABEL[s.outcome as Exclude<StepOutcome, ''>]}, ${s.detail.trim()}` : `${s.drug}: ${STEP_OUTCOME_LABEL[s.outcome as Exclude<StepOutcome, ''>]}, ${s.detail.trim()}`)),
+    ...(input.kind !== 'initial' && input.response.trim() ? [input.response.trim()] : []),
+  ].slice(0, 3)
+  const unmet = input.criteria.find((c) => c.status !== 'met')
+  return [
+    `Peer-to-peer: ${item.drug} · ${payer.shortName}`,
+    `Diagnosis: ${fill(input.diagnosis, '[ICD-10 code and description]')}`,
+    `Ask: approve ${fill(input.regimen, item.drug)} for ${fill(input.duration, '[duration]')}`,
+    `Criterion in question: ${input.denial.reason.trim() ? `"${input.denial.reason.trim()}"` : unmet ? unmet.text : '[the criterion the plan says is not met]'}`,
+    'Three facts to state:',
+    ...(facts.length ? facts.map((f, i) => `${i + 1}. ${f}`) : ['1. [dated fact from the chart]', '2. [dated fact]', '3. [dated fact]']),
+    'Close with: "What specific documentation would you need to approve this?"',
+    'Write down the reviewer’s name, specialty, the date and time, and any reference number.',
+  ].join('\n')
 }

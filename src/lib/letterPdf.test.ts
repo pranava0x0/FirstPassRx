@@ -56,8 +56,21 @@ describe('buildLetterPdf', () => {
 
   it('replaces non-WinAnsi characters instead of mangling the PDF, keeping the template chars', () => {
     // Template punctuation survives; symbols outside cp1252 become '?'.
-    expect(toWinAnsi('em—dash ·dot “curly” ✓check 漢字')).toBe('em—dash ·dot “curly” ?check ??')
-    const doc = build('before ✓ after')
+    expect(toWinAnsi('em—dash ·dot “curly” ✓check 漢字')).toBe('em—dash ·dot “curly” Yescheck ??')
+    expect(toWinAnsi('ok 👍 done')).toBe('ok ? done')
+    // Plan criteria often say "age ≥12" or "eGFR ≤30": spell them rather than print "?".
+    expect(toWinAnsi('age ≥12, eGFR ≤30')).toBe('age >=12, eGFR <=30')
+    // Greek mu must stay micro, never become "m": 50 μg read as 50 mg is a 1000x dose error.
+    expect(toWinAnsi('50 μg and 50 µg')).toBe('50 µg and 50 µg')
+    const doc = build('before 漢 after')
     expect(doc.output()).toContain('before ? after')
+  })
+})
+
+describe('page breaks', () => {
+  it('starts a new page at a form feed (fax cover on page 1)', async () => {
+    const { jsPDF } = await import('jspdf')
+    const doc = buildLetterPdf(new jsPDF({ unit: 'pt', format: 'letter' }), 'FAX cover\fLetter body')
+    expect(doc.getNumberOfPages()).toBe(2)
   })
 })
