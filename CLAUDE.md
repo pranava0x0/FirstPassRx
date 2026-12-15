@@ -904,3 +904,7 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   `resetPrescriberCache()` in `beforeEach`, or one test's draft leaks into the next.
 - **The agent-cap hook counts agents running at the same time, not agents per session.** When
   it blocks a launch, wait for one to finish; the session total is not capped.
+- **A cash rule's regex needs a word boundary when its molecule is the tail of another name
+  (2026-12-14).** `/albuterol/` matched "levalbuterol", so the levalbuterol rule below it never
+  ran and every levalbuterol cell showed albuterol prices; oral albuterol and Airsupra fell to the
+  HFA-inhaler rule too. Write `\balbuterol`, and put the longer name's rule first.
