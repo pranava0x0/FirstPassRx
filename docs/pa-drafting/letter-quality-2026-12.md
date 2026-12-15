@@ -66,5 +66,11 @@ Fixed, each with a regression test:
   - An emoji now prints one "?" instead of two.
   - The criterion radios are described by their criterion text.
 
-Still open: a checklist "review" link for the history item jumps to the first blank row, not
-necessarily the incomplete one (backlog).
+A second review pass also fixed:
+- The history "Review" link now goes to the row keeping the item open.
+- The patient appeal now names the right level (redetermination on Part D).
+- A failed guidance load is logged and retried.
+- Prescriber details now sync between tabs.
+
+An edited letter keeps the "Incomplete draft" label while the checklist has gaps. That is
+deliberate: the label comes from the checklist, and the app cannot check hand edits.

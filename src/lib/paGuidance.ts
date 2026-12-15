@@ -16,10 +16,18 @@ let pending: Promise<GuidanceFile> | null = null
 
 /** Loaded on first use so the main bundle does not carry it. */
 export function loadGuidance(): Promise<GuidanceFile> {
-  pending ??= import('../data/pa-guidance.json').then((m) => {
-    loaded = (m.default ?? m) as GuidanceFile
-    return loaded
-  })
+  pending ??= import('../data/pa-guidance.json').then(
+    (m) => {
+      loaded = (m.default ?? m) as GuidanceFile
+      return loaded
+    },
+    (err: unknown) => {
+      // Forget the failure so the next worksheet retries, and say why it failed.
+      pending = null
+      console.error('PA class guidance failed to load', err)
+      throw err
+    },
+  )
   return pending
 }
 
@@ -28,6 +36,7 @@ export function usePaGuidance(classId: string): { guidance: ClassGuidance | null
   useEffect(() => {
     if (file) return
     let live = true
+    // loadGuidance logs the failure and resets itself; the panel just stays without guidance.
     loadGuidance().then((f) => live && setFile(f), () => undefined)
     return () => {
       live = false
