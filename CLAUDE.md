@@ -897,3 +897,10 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   220K tokens per agent. Two agents stopped at a usage limit and resumed from their transcripts
   with nothing lost, because each wrote findings as it went. Keep a state file in the scratchpad
   so a context reset costs minutes, not the review.
+- **PA worksheets live in sessionStorage, prescriber details in localStorage (2026-12-14).**
+  A draft holds clinical text about a patient, so it ends with the tab; the prescriber's name,
+  NPI, phone and fax are the clinician's own and persist. Patient name, DOB and member ID are
+  never fields: the letter keeps them as brackets. Tests must clear sessionStorage and call
+  `resetPrescriberCache()` in `beforeEach`, or one test's draft leaks into the next.
+- **The agent-cap hook counts agents running at the same time, not agents per session.** When
+  it blocks a launch, wait for one to finish; the session total is not capped.

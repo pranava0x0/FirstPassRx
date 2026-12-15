@@ -806,7 +806,8 @@ button {
   gap: 6px;
 }
 .pa-chips--wrap {
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  /* 120px keeps two chips per row inside a phone-width card (about 280px of room). */
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
 }
 .pa-chip {
   position: relative;
@@ -914,7 +915,10 @@ button {
   color: var(--ink-muted);
 }
 .pa-builder__channel {
-  white-space: nowrap;
+  /* Keep a short channel ("fax 617-673-0988") on one line, but let a long one wrap rather than
+     run past a narrow card. */
+  display: inline-block;
+  max-width: 100%;
 }
 .pa-builder__send-note {
   margin: 4px 0 0;
@@ -1073,6 +1077,152 @@ button {
   margin: 0 0 12px;
   font-size: 12px;
   color: var(--ink-muted);
+}
+/* The letter reads like the page it becomes: serif, paper-white, wide enough to scan. */
+.pa-builder__letter,
+.letter-out .pa-builder__letter {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-height: 480px;
+  background: #fff; /* white on purpose: a preview of the printed page */
+  padding: 14px 16px;
+}
+.letter-out {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.letter-out__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.letter-out__head .desk-action {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.letter-out__title {
+  margin: 0;
+}
+.letter-out__edit {
+  min-height: 360px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.letter-out__stale,
+.pa-warnings li,
+.pa-builder__confirm {
+  font-size: 13px;
+  color: var(--status-warn);
+}
+.letter-out__stale,
+.pa-builder__confirm {
+  margin: 0;
+}
+.letter-out__cover {
+  font-size: 13px;
+}
+.link-btn {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-deep);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.link-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pa-warnings {
+  margin: 8px 0 0;
+  padding: 8px 10px 8px 26px;
+  background: var(--paper-shade);
+  border-left: 3px solid var(--status-warn);
+}
+.pa-warnings li + li {
+  margin-top: 4px;
+}
+.pa-kind {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+}
+.pa-kind .pa-field__hint {
+  margin: 0;
+}
+.pa-step__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6px;
+}
+.pa-step__custom {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pa-add {
+  justify-self: start;
+}
+.pa-guide,
+.pa-prescriber {
+  border: 1px solid var(--rule-faint);
+  padding: 0 10px;
+  background: var(--paper);
+}
+.pa-guide summary,
+.pa-prescriber summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--accent-deep);
+}
+.pa-guide[open],
+.pa-prescriber[open] {
+  padding-bottom: 10px;
+}
+.pa-guide ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.pa-guide__sample-label {
+  margin: 6px 0 4px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.pa-guide__sample {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: var(--paper-shade);
+  border-left: 3px solid var(--rule);
+}
+.pa-field__hint--warn {
+  color: var(--status-warn);
+}
+.pa-builder__gaps {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--status-warn);
+}
+@media (max-width: 480px) {
+  .pa-step__detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .appeal-panel__note {
@@ -1518,8 +1668,13 @@ button {
   }
   .rx-cards-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  /* An open PA worksheet or appeal needs the whole row: half a card squeezes the date and
+     dose inputs to a few characters each. */
+  .rx-cards-list > .rx-option-card:has(.pa-builder) {
+    grid-column: 1 / -1;
   }
 }
 

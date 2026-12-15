@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { preferredNeedsPa, preferredOutcome, buildPaRequest, emptyPaRequest, paChecklist, preferredAlternatives, responseClock, submissionLine } from './paRequest'
+import { preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, responseClock, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 
@@ -73,7 +73,7 @@ describe('paChecklist', () => {
       regimen: '15 mg tablet daily',
       quantity: '30',
       daysSupply: '30',
-      steps: input.steps.map((s) => ({ ...s, outcome: 'adverse' as const, detail: 'Jan–Mar 2026, genital mycotic infections' })),
+      steps: input.steps.map((s) => ({ ...s, outcome: 'adverse' as const, dates: 'Jan–Mar 2026', detail: '10 mg daily; genital mycotic infections' })),
       rationale: 'A1c 9.1% on metformin; recurrent infections on both preferred SGLT2s.',
     }
     expect(paChecklist(filled).filter((c) => !c.done).map((c) => c.id)).toEqual(['criteria'])
@@ -84,12 +84,18 @@ describe('paChecklist', () => {
     expect(paChecklist(input).find((c) => c.id === 'diagnosis')?.done).toBe(false)
   })
 
-  it('requires dates/detail for a tried alternative but not for "not tried"', () => {
+  it('requires dates/detail for a tried alternative, and one plan drug actually addressed', () => {
     const base = emptyPaRequest(record, item)
     const tried = { ...base, steps: base.steps.map((s) => ({ ...s, outcome: 'inadequate' as const, detail: '' })) }
     expect(paChecklist(tried).find((c) => c.id === 'steps')?.done).toBe(false)
+    const noDates = { ...base, steps: base.steps.map((s) => ({ ...s, outcome: 'inadequate' as const, detail: '25 mg; no change' })) }
+    expect(paChecklist(noDates).find((c) => c.id === 'steps')?.done).toBe(false)
+    // One complete answer is enough; the rest may stay blank rather than claim trials.
+    const one = { ...base, steps: base.steps.map((s, i) => (i === 0 ? { ...s, outcome: 'adverse' as const, dates: '2025', detail: 'GMI' } : s)) }
+    expect(paChecklist(one).find((c) => c.id === 'steps')?.done).toBe(true)
+    // Every row "not tried" leaves the letter's history as a [bracket], so the item stays open.
     const notTried = { ...base, steps: base.steps.map((s) => ({ ...s, outcome: 'not-tried' as const })) }
-    expect(paChecklist(notTried).find((c) => c.id === 'steps')?.done).toBe(true)
+    expect(paChecklist(notTried).find((c) => c.id === 'steps')?.done).toBe(false)
   })
 })
 
@@ -112,28 +118,173 @@ describe('responseClock', () => {
 })
 
 describe('buildPaRequest', () => {
-  it('puts the request and diagnosis before the step log and rationale (reviewer order)', () => {
-    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item))
-    const order = ['REQUEST:', 'DIAGNOSIS:', "PLAN'S PREFERRED ALTERNATIVES", 'CLINICAL RATIONALE:'].map((h) => letter.indexOf(h))
+  it('puts the request and diagnosis before the history and rationale (reviewer order)', () => {
+    const input = { ...emptyPaRequest(record, item), steps: [{ drug: 'Jardiance', outcome: 'inadequate' as const, dates: '2025', detail: '25 mg daily; A1c 8.4% to 8.3%' }] }
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
+    const order = ['RE: Step-therapy exception request', 'Diagnosis:', 'Requested:', 'I am requesting', 'Treatment history:', 'Why Steglatro:', 'Please approve'].map((h) => letter.indexOf(h))
     expect(order.every((i) => i >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
-    expect(letter).toMatch(/a step-therapy exception for Steglatro/)
-    expect(letter).toMatch(/1\. Jardiance: \[tried\? outcome\]/)
-    expect(letter).toMatch(/Plan step-therapy note for this class: Metformin trial first\./)
+    expect(letter).toMatch(/I am requesting a step-therapy exception for Steglatro/)
+    expect(letter).toMatch(/- Jardiance \(2025\): tried, inadequate response\. 25 mg daily; A1c 8\.4% to 8\.3%/)
+    expect(letter).toMatch(/In short: Jardiance was tried without adequate response\./)
   })
 
-  it('fills typed answers and flags expedited review at the top', () => {
+  it('leaves unanswered and "not tried" rows out of the letter instead of printing blanks', () => {
+    const empty = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item))
+    expect(empty).toMatch(/Treatment history: \[For each of the plan's preferred drugs/)
+    expect(empty).not.toMatch(/\[tried\? outcome\]/)
+    const input = {
+      ...emptyPaRequest(record, item),
+      steps: [
+        { drug: 'Jardiance', outcome: 'not-tried' as const, dates: '', detail: 'ignored' },
+        { drug: 'Farxiga', outcome: 'contraindicated' as const, dates: '', detail: 'recurrent genital mycotic infections on dapagliflozin class' },
+      ],
+    }
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
+    expect(letter).not.toMatch(/Jardiance/)
+    expect(letter).toMatch(/- Farxiga: contraindicated\. recurrent/)
+  })
+
+  it('fills typed answers and flags expedited review, with its reason, at the top', () => {
     const input = {
       ...emptyPaRequest(record, item),
       expedited: true,
-      diagnosis: 'E11.65',
-      steps: [{ drug: 'Jardiance', outcome: 'not-tried' as const, detail: 'ignored' }],
+      expeditedReason: 'Out of medication since 12/10',
+      diagnosis: 'E11.65 Type 2 diabetes mellitus with hyperglycemia',
     }
     const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
     expect(letter.startsWith('EXPEDITED REVIEW REQUESTED')).toBe(true)
-    expect(letter).toMatch(/DIAGNOSIS: E11\.65/)
-    expect(letter).toMatch(/1\. Jardiance: Not tried yet\n/)
-    expect(letter).not.toMatch(/ignored/)
+    expect(letter).toMatch(/Diagnosis: E11\.65/)
+    expect(letter).toMatch(/for my patient with type 2 diabetes mellitus with hyperglycemia \(E11\.65\)/)
+    expect(letter).toMatch(/could seriously jeopardize .* Out of medication since 12\/10/)
+  })
+
+  it('uses saved prescriber details and the date in the header and signature', () => {
+    const prescriber = { name: 'Dr. Test Only', credentials: 'MD', npi: '1234567890', practice: 'Test Clinic', phone: '555-0100', fax: '555-0101', p2p: 'weekdays 12–1' }
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item), {}, prescriber, 'December 14, 2026')
+    expect(letter).toMatch(/^From: Dr\. Test Only, MD · NPI 1234567890 · Test Clinic · Phone 555-0100 · Fax 555-0101$/m)
+    expect(letter).toMatch(/call me at 555-0100 \(weekdays 12–1\)/)
+    expect(letter).toMatch(/Dr\. Test Only, MD · NPI 1234567890 · December 14, 2026$/)
+    expect(letter).not.toMatch(/\[NPI\]/)
+  })
+
+  it('names the Part D exception standard only when the rows establish grounds', () => {
+    const p = payer('medicare-part-d')
+    expect(buildPaRequest(record, item, p, drugClass, emptyPaRequest(record, item))).not.toMatch(/423\.578/)
+    const input = { ...emptyPaRequest(record, item), steps: [{ drug: 'Jardiance', outcome: 'adverse' as const, dates: '2025', detail: 'GMI x2' }] }
+    const letter = buildPaRequest(record, item, p, drugClass, input)
+    expect(letter).toMatch(/^RE: Coverage determination: Step-therapy exception request: Steglatro/m)
+    expect(letter).toMatch(/Part D exception standard \(42 CFR 423\.578\(b\)\)/)
+  })
+
+  it('claims no legal standard until every plan drug is answered with a reason it cannot be used', () => {
+    const p = payer('medicare-part-d')
+    const base = emptyPaRequest(record, item)
+    const row = (drug: string, outcome: StepOutcome, custom = false) => ({ drug, outcome, dates: '2025', detail: 'A1c 9.0% after 3 months', custom })
+    const two = { ...base, steps: [row('Farxiga', 'inadequate'), row('Jardiance', '')] }
+    expect(buildPaRequest(record, item, p, drugClass, two)).not.toMatch(/423\.578/)
+    const notAppropriate = { ...base, steps: [row('Farxiga', 'inadequate'), row('Jardiance', 'not-appropriate')] }
+    expect(buildPaRequest(record, item, p, drugClass, notAppropriate)).not.toMatch(/423\.578/)
+    const onlyCustom = { ...base, steps: [row('Jardiance', ''), row('Metformin', 'inadequate', true)] }
+    expect(buildPaRequest(record, item, p, drugClass, onlyCustom)).not.toMatch(/423\.578/)
+    const both = { ...base, steps: [row('Farxiga', 'inadequate'), row('Jardiance', 'adverse')] }
+    expect(buildPaRequest(record, item, p, drugClass, both)).toMatch(/423\.578\(b\)/)
+    const ny = (input: typeof base) => buildPaRequest(record, item, payer('commercial-employer'), drugClass, input, {}, undefined, '[Date]', 'NY')
+    expect(ny(onlyCustom)).not.toMatch(/4903/)
+    expect(ny(notAppropriate)).toMatch(/4903/)
+  })
+
+  it('says the plan drugs are addressed only when the letter addresses one', () => {
+    const base = emptyPaRequest(record, item)
+    const notTried = { ...base, steps: base.steps.map((s) => ({ ...s, outcome: 'not-tried' as const })) }
+    expect(buildPaRequest(record, item, payer('commercial-employer'), drugClass, notTried)).not.toMatch(/addressed below/)
+    expect(paChecklist(notTried).find((c) => c.id === 'steps')?.done).toBe(false)
+    const unnamed = {
+      ...base,
+      steps: [
+        { drug: 'Jardiance', outcome: 'adverse' as const, dates: '2025', detail: 'rash' },
+        { drug: '', outcome: 'inadequate' as const, dates: '2024', detail: 'no change', custom: true },
+      ],
+    }
+    expect(paChecklist(unnamed).find((c) => c.id === 'steps')?.done).toBe(false)
+    const named = { ...unnamed, steps: [unnamed.steps[0]!, { ...unnamed.steps[1]!, drug: 'Metformin' }] }
+    expect(paChecklist(named).find((c) => c.id === 'steps')?.done).toBe(true)
+    expect(buildPaRequest(record, item, payer('commercial-employer'), drugClass, named)).toMatch(/addressed below/)
+  })
+
+  it('does not double "days" or lowercase an eponym', () => {
+    const input = { ...emptyPaRequest(record, item), daysSupply: '30 days', diagnosis: "K50.90 Crohn's disease" }
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
+    expect(letter).toMatch(/per 30 days ·/)
+    expect(letter).toMatch(/with Crohn's disease \(K50\.90\)/)
+  })
+
+  it('cites a verified state step-therapy law only for commercial step requests', () => {
+    const input = { ...emptyPaRequest(record, item), steps: [{ drug: 'Jardiance', outcome: 'adverse' as const, dates: '2025', detail: 'GMI x2' }] }
+    const cite = (segment: PayerMeta['marketSegment'], state: string) =>
+      buildPaRequest(record, item, payer(segment), drugClass, input, {}, undefined, '[Date]', state)
+    expect(cite('commercial-employer', 'NY')).toMatch(/subject to N\.Y\. Ins\. Law §4903/)
+    expect(cite('medicaid-mco', 'NY')).not.toMatch(/4903/)
+    expect(cite('commercial-employer', 'AL')).not.toMatch(/subject to/)
+  })
+})
+
+describe('paWarnings', () => {
+  it('flags a rationale without numbers and vague "needs this drug" wording', () => {
+    const base = emptyPaRequest(record, item)
+    expect(paWarnings({ ...base, rationale: 'Patient needs this drug.' })).toHaveLength(2)
+    expect(paWarnings({ ...base, rationale: 'A1c 9.1% (11/2026) on metformin 1000 mg BID.' })).toEqual([])
+  })
+  it('warns that "stable" alone does not support a renewal', () => {
+    expect(paWarnings({ ...emptyPaRequest(record, item), kind: 'renewal', response: 'Patient is stable.' }).join(' ')).toMatch(/Stable/)
+  })
+})
+
+describe('request kinds', () => {
+  it('a renewal answers the plan renewal clauses and asks for response, not trials', () => {
+    const phased = { ...item, criteria: ['Initial diagnosis documented', 'Renewal: positive response'], criteriaMode: 'any' as const, criteriaSourceIds: ['x'] }
+    const renewal = withKind(emptyPaRequest(record, phased), phased, 'renewal')
+    expect(renewal.criteria.map((c) => c.text)).toEqual(['Renewal: positive response'])
+    expect(paChecklist(renewal).find((c) => c.id === 'steps')?.label).toMatch(/Response on this drug/)
+    const letter = buildPaRequest(record, phased, payer('commercial-employer'), drugClass, { ...renewal, response: 'Started 01/2026; A1c 9.1% (01/2026) to 7.2% (11/2026)' })
+    expect(letter).toMatch(/I am requesting renewal of the authorization for Steglatro/)
+    expect(letter).toMatch(/Response since starting: Started 01\/2026/)
+    expect(withKind(renewal, phased, 'initial').criteria.map((c) => c.text)).toEqual(['Initial diagnosis documented'])
+  })
+  it('a continuation argues stability and the risk of switching', () => {
+    const input = { ...emptyPaRequest(record, item), kind: 'continuation' as const, response: 'Started 03/2026; A1c 8.9% to 7.0% (11/2026)' }
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
+    expect(letter).toMatch(/continuation of current therapy/)
+    expect(letter).toMatch(/Switching a drug that is working/)
+  })
+  it('a continuation with no response entered claims neither stability nor a documented response', () => {
+    const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, { ...emptyPaRequest(record, item), kind: 'continuation' })
+    expect(letter).not.toMatch(/stable on|documented response|documented below/)
+    expect(letter).toMatch(/Current therapy and response: \[start date/)
+  })
+  it('keeps every kind\'s answers through a round trip of kind switches', () => {
+    const phased = { ...item, criteria: ['Initial diagnosis documented', 'Renewal: positive response'], criteriaMode: 'any' as const, criteriaSourceIds: ['x'] }
+    let input = withKind(emptyPaRequest(record, phased), phased, 'renewal')
+    input = { ...input, criteria: [{ text: 'Renewal: positive response', status: 'met', evidence: 'A1c 7.0%' }] }
+    for (const k of ['initial', 'continuation', 'renewal'] as const) input = withKind(input, phased, k)
+    expect(input.criteria).toEqual([{ text: 'Renewal: positive response', status: 'met', evidence: 'A1c 7.0%' }])
+  })
+})
+
+describe('fax cover and peer-to-peer', () => {
+  it('fax cover names the plan fax and carries a confidentiality line', () => {
+    const p = { ...payer('medicaid-ffs'), paSubmission: { fax: '877-208-7428', sourceIds: ['x'] } }
+    const cover = buildFaxCover(p, item, EMPTY_PRESCRIBER, 'December 14, 2026', 'initial', '3')
+    expect(cover).toMatch(/Fax: 877-208-7428/)
+    expect(cover).toMatch(/Pages \(including cover\): 3/)
+    expect(cover).toMatch(/CONFIDENTIAL/)
+  })
+  it('talking points carry the ask, the criterion in question and dated facts', () => {
+    const input = { ...emptyPaRequest(record, item), findings: 'A1c 9.1% (11/2026)', denial: { date: '', reference: '', reason: 'Step therapy not met', newInfo: '' } }
+    const card = buildPeerToPeer(item, payer('commercial-employer'), input)
+    expect(card).toMatch(/Criterion in question: "Step therapy not met"/)
+    expect(card).toMatch(/1\. A1c 9\.1% \(11\/2026\)/)
+    expect(card).toMatch(/What specific documentation/)
   })
 })
 
@@ -156,8 +307,9 @@ describe('plan criteria crosswalk', () => {
         const input = emptyPaRequest(row, sourceItem)
         for (const text of renewal) {
           expect(input.criteria.map(c => c.text)).not.toContain(text)
-          const letter = buildPaRequest(row, sourceItem, payer('commercial-employer'), drugClass, input)
-          expect(letter.slice(letter.indexOf('RENEWAL POLICY NOTES'))).toContain(text)
+          // An initial letter leaves renewal clauses out; a renewal answers them.
+          expect(buildPaRequest(row, sourceItem, payer('commercial-employer'), drugClass, input)).not.toContain(text)
+          expect(withKind(input, sourceItem, 'renewal').criteria.map(c => c.text)).toContain(text)
         }
       }
     }
@@ -174,9 +326,8 @@ describe('plan criteria crosswalk', () => {
       expect(paChecklist(evidenced, mode).find(c => c.id === 'criteria')?.done).toBe(true)
     }
     const letter = buildPaRequest(record, phased, payer('commercial-employer'), drugClass, evidenced)
-    expect(letter).toContain('Request type: Initial authorization')
-    expect(letter).toContain('RENEWAL POLICY NOTES (reference only):\nRenewal: positive response\nReauthorization requires monitoring')
-    expect(letter).not.toMatch(/Renewal: positive response: MET/)
+    expect(letter).toMatch(/^RE: Step-therapy exception request:/m)
+    expect(letter).not.toMatch(/Renewal: positive response/)
     const renewalOnly = emptyPaRequest(record, { ...phased, criteria: ['Renewal only: documented response'] })
     expect(renewalOnly.criteria).toEqual([])
     expect(paChecklist(renewalOnly).find(c => c.id === 'criteria')?.done).toBe(false)
@@ -189,7 +340,7 @@ describe('plan criteria crosswalk', () => {
     expect(unknown?.label).toMatch(/confirm.*plan.*criteria/i)
     expect(paChecklist(emptyPaRequest(record, criteriaItem)).some((c) => c.id === 'criteria')).toBe(true)
     const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, emptyPaRequest(record, item))
-    expect(letter).toMatch(/Plan approval criteria: \[Confirm/)
+    expect(letter).toMatch(/Plan criteria: \[Confirm this plan's approval criteria/)
     expect(letter).toMatch(/Send to: \[Confirm/)
   })
 
@@ -202,15 +353,16 @@ describe('plan criteria crosswalk', () => {
     expect(paChecklist(one, 'all').find((c) => c.id === 'criteria')?.done).toBe(false)
   })
 
-  it('puts the plan criteria right after the diagnosis, before the step log', () => {
-    const letter = buildPaRequest(record, criteriaItem, payer('commercial-employer'), drugClass, emptyPaRequest(record, criteriaItem))
-    const dx = letter.indexOf('DIAGNOSIS:')
-    const crit = letter.indexOf("PLAN'S APPROVAL CRITERIA (document at least one path)")
-    const steps = letter.indexOf("PLAN'S PREFERRED ALTERNATIVES")
-    expect(dx).toBeGreaterThan(-1)
-    expect(crit).toBeGreaterThan(dx)
-    expect(steps).toBeGreaterThan(crit)
-    expect(letter).toMatch(/1\. New to plan in last 90 days and on the drug: \[met \/ not met\]/)
+  it('prints only the met path for an ANY policy, with its evidence, before the history', () => {
+    const base = emptyPaRequest(record, criteriaItem)
+    const empty = buildPaRequest(record, criteriaItem, payer('commercial-employer'), drugClass, base)
+    expect(empty).toMatch(/Plan criteria: \[Document at least one of the plan's approval paths/)
+    expect(empty).not.toMatch(/\[met \/ not met\]/)
+    const input = { ...base, criteria: base.criteria.map((c, i) => (i === 1 ? { ...c, status: 'met' as const, evidence: 'QVAR 2025, Arnuity 2026' } : { ...c, status: 'not-met' as const })) }
+    const letter = buildPaRequest(record, criteriaItem, payer('commercial-employer'), drugClass, input)
+    expect(letter).toMatch(/Plan criteria met \(the plan requires one\):\n1\. Asthma AND failed both preferred ICS: met\. QVAR 2025, Arnuity 2026/)
+    expect(letter).not.toMatch(/New to plan/)
+    expect(letter.indexOf('Plan criteria met')).toBeLessThan(letter.indexOf('Treatment history'))
   })
 })
 
@@ -226,8 +378,9 @@ describe('submission channel', () => {
       submission: ['https://example.org/form.pdf'],
       criteria: ['https://example.org/policy.pdf'],
     })
-    expect(letter).toMatch(/Send to: fax 877-208-7428 \(source: https:\/\/example\.org\/form\.pdf\)/)
-    expect(letter).toMatch(/Criteria source: https:\/\/example\.org\/policy\.pdf/)
+    expect(letter).toMatch(/^Send to: fax 877-208-7428$/m)
+    expect(letter).toMatch(/^Submission route: https:\/\/example\.org\/form\.pdf$/m)
+    expect(letter).toMatch(/^Plan criteria: https:\/\/example\.org\/policy\.pdf$/m)
   })
   it('keeps an explicit routing placeholder when no published channel is known', () => {
     expect(buildPaRequest(record, item, payer('medicaid-ffs'), drugClass, emptyPaRequest(record, item))).toMatch(/Send to: \[Confirm the plan intake channel and required form\]/)

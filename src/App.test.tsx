@@ -6,6 +6,7 @@ import { render, screen, within, fireEvent, waitFor, act } from '@testing-librar
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import App from './App'
+import { resetPrescriberCache } from './lib/prescriber'
 import * as formulary from './lib/formulary'
 
 /** The preferred-agent name is the level-3 heading in the recommendation hero box. */
@@ -48,6 +49,8 @@ function selectedText(label: RegExp) {
 describe('FirstPassRx app', () => {
   beforeEach(() => {
     window.localStorage.clear()
+    window.sessionStorage.clear()
+    resetPrescriberCache()
     window.history.replaceState({}, '', '/')
   })
   it('does not write a late guide selection into another view after unmount', async () => {
@@ -145,11 +148,23 @@ describe('FirstPassRx app', () => {
     const within_ = within(rejectCard as HTMLElement)
     await user.click(within_.getByRole('button', { name: /draft appeal letter/i }))
 
-    const letter = within_.getByRole('textbox', { name: /editable pa appeal letter/i }) as HTMLTextAreaElement
-    expect(letter.value).toContain('Levalbuterol (Xopenex HFA)')
-    expect(letter.value).toContain('MassHealth')
+    const letter = () => rejectCard!.querySelector('.appeal-panel .pa-builder__letter')?.textContent ?? ''
+    expect(letter()).toContain('Levalbuterol (Xopenex HFA)')
+    expect(letter()).toContain('MassHealth')
+    // Prescriber-voiced by default: quotes the denial once pasted, never the app's own note.
+    expect(letter()).toContain('[Copy the denial reason exactly as the notice words it]')
+    await user.type(within_.getByLabelText(/Denial reason, exactly/), 'Non-preferred; step therapy not met')
+    expect(letter()).toContain(`The plan's stated reason: "Non-preferred; step therapy not met"`)
+    expect(within_.getByText('Peer-to-peer talking points')).toBeInTheDocument()
+    await user.click(within_.getByRole('radio', { name: 'From the patient' }))
+    expect(letter()).toContain('My name is [Patient Name]')
+    // Editing freezes the text until the prescriber rebuilds it from the form.
+    await user.click(within_.getByRole('button', { name: 'Edit text' }))
+    const box = within_.getByRole('textbox', { name: /editable appeal letter/i }) as HTMLTextAreaElement
+    await user.type(box, ' EXTRA')
+    expect(box.value).toMatch(/ EXTRA$/)
 
-    await user.click(within_.getByRole('button', { name: /copy appeal letter/i }))
+    await user.click(within_.getByRole('button', { name: /copy (appeal letter|incomplete draft)/i }))
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Levalbuterol (Xopenex HFA)'))
   })
 
@@ -170,8 +185,8 @@ describe('FirstPassRx app', () => {
       '.rx-option-card',
     ) as HTMLElement
     await user.click(within(card).getByRole('button', { name: /draft appeal letter/i }))
-    const letter = within(card).getByRole('textbox', { name: /editable pa appeal letter/i }) as HTMLTextAreaElement
-    expect(letter.value).toContain('Priority Partners')
+    const letterOf = (el: HTMLElement) => el.querySelector('.appeal-panel .pa-builder__letter')?.textContent ?? ''
+    expect(letterOf(card)).toContain('Priority Partners')
 
     fireEvent.change(screen.getByLabelText(/select insurance plan/i), { target: { value: 'medicare-partd' } })
     await user.click(screen.getByRole('tab', { name: /Estrogen pill/i }))
@@ -179,11 +194,8 @@ describe('FirstPassRx app', () => {
     const sameCard = screen.getByRole('heading', { level: 5, name: /estropipate oral tablet/i }).closest(
       '.rx-option-card',
     ) as HTMLElement
-    const updatedLetter = within(sameCard).getByRole('textbox', {
-      name: /editable pa appeal letter/i,
-    }) as HTMLTextAreaElement
-    expect(updatedLetter.value).toContain('Medicare Part D')
-    expect(updatedLetter.value).not.toContain('Priority Partners')
+    expect(letterOf(sameCard)).toContain('Medicare Part D')
+    expect(letterOf(sameCard)).not.toContain('Priority Partners')
   })
 
   it('changes the preferred agent when the class tab changes', async () => {
@@ -348,9 +360,11 @@ describe('FirstPassRx app', () => {
     await user.type(within(card).getByLabelText(/Diagnosis/), 'J45.40 moderate persistent asthma')
     expect(within(card).getByText(new RegExp(`1 of ${total}`))).toBeInTheDocument()
     expect(within(card).getByText(/42 U\.S\.C/)).toBeInTheDocument()
-    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/DIAGNOSIS: J45\.40/)
-    expect(window.localStorage.getItem('fprx:last-pick') ?? '').not.toMatch(/J45/)
-    expect(card.querySelector('pre')).toHaveTextContent(/INCOMPLETE DRAFT.*Missing documentation/)
+    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/Diagnosis: J45\.40/)
+    // Clinical answers never reach localStorage; the tab's session holds the draft.
+    expect(JSON.stringify({ ...window.localStorage })).not.toMatch(/J45/)
+    expect(window.sessionStorage.getItem('fprx:pa-drafts') ?? '').toMatch(/J45/)
+    expect(within(card).getByText(/gaps? left/)).toBeInTheDocument()
     expect(within(card).getByRole('button', {name:/download incomplete draft.*PDF/i})).toBeInTheDocument()
     const toggle = within(card).getByRole('button', { name: /hide pa request/i })
     await user.click(toggle)
@@ -360,8 +374,23 @@ describe('FirstPassRx app', () => {
     await user.click(within(second).getByRole('button', { name: /request pa/i }))
     expect(within(second).getByLabelText(/Diagnosis/)).toHaveValue('')
     await user.click(within(card).getByRole('button', {name:'Clear worksheet'}))
+    await user.click(within(card).getByRole('button', {name:'Yes, clear'}))
     expect(within(card).getByLabelText(/Diagnosis/)).toHaveValue('')
+    expect(window.sessionStorage.getItem('fprx:pa-drafts') ?? '').not.toMatch(/J45/)
+  })
 
+  it('keeps prescriber details on the device and puts them in every letter', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const cards = document.querySelectorAll<HTMLElement>('.rx-option-card.is-barrier')
+    await user.click(within(cards[0]!).getByRole('button', { name: /request pa/i }))
+    const form = within(cards[0]!)
+    await user.type(form.getByLabelText('Name'), 'Dr. Test Only')
+    await user.type(form.getByLabelText('NPI'), '1234567890')
+    expect(window.localStorage.getItem('fprx:prescriber')).toMatch(/1234567890/)
+    expect(cards[0]!.querySelector('.pa-builder__letter')?.textContent).toMatch(/From: Dr\. Test Only · NPI 1234567890/)
+    await user.click(within(cards[1]!).getByRole('button', { name: /request pa/i }))
+    expect(cards[1]!.querySelector('.pa-builder__letter')?.textContent).toMatch(/NPI 1234567890/)
   })
 
   it('moves checklist review through missing prescription fields in the same request', async () => {
@@ -437,12 +466,12 @@ describe('FirstPassRx app', () => {
       await user.click(within(card).getByRole('button', { name: /request pa/i }))
     }
     const second = within(cards[1]!)
-    await user.click(second.getByRole('button', { name: /^Review: Each of the plan/ }))
+    await user.click(second.getByRole('button', { name: /^Review: The plan's preferred drugs/ }))
     expect(document.activeElement?.closest('.pa-builder')).toBe(cards[1]!.querySelector('.pa-builder'))
     const group = document.activeElement!.closest('[role="radiogroup"]') as HTMLElement
     await user.click(within(group).getByRole('radio', { name: 'Inadequate response' }))
-    await user.click(second.getByRole('button', { name: /^Review: Each of the plan/ }))
-    expect(second.getByLabelText(/^Dates and details for/)).toHaveFocus()
+    await user.click(second.getByRole('button', { name: /^Review: The plan's preferred drugs/ }))
+    expect(second.getByLabelText(/^When .* was taken/)).toHaveFocus()
     expect(document.activeElement?.closest('.pa-builder')).toBe(cards[1]!.querySelector('.pa-builder'))
     await user.click(within(cards[0]!).getByRole('button', { name: /^Review: Why this drug/ }))
     expect(within(cards[0]!).getByLabelText('Why this drug for this patient')).toHaveFocus()
@@ -478,13 +507,17 @@ describe('FirstPassRx app', () => {
     for (const group of form.queryAllByRole('radiogroup', { name: /^Outcome for/ })) {
       await user.click(within(group).getByRole('radio', { name: 'Not tried' }))
     }
-    expect(card.querySelector('.pa-builder__score')).toHaveTextContent('4 of 6')
+    // Diagnosis, request and rationale are done. Every plan drug "not tried" leaves the history
+    // open, matching the [bracket] the letter prints for it.
+    expect(card.querySelector('.pa-builder__score')).toHaveTextContent('3 of 6')
     expect(form.getByText(/Approval criteria are not transcribed here/)).toBeVisible()
     expect(form.getByText(/Intake channel and required form are not verified here/)).toBeVisible()
     expect(form.getByRole('button', { name: /Copy incomplete draft/ })).toBeEnabled()
     expect(form.getByRole('button', { name: /Download incomplete draft.*PDF/ })).toBeEnabled()
-    expect(card.querySelector('.pa-builder__letter')).toHaveTextContent(/INCOMPLETE DRAFT.*Confirm this plan's approval criteria.*Confirm the plan intake channel/)
+    // Unknown policy and routing stay as visible [brackets] inside the letter itself.
+    expect(card.querySelector('.pa-builder__letter')).toHaveTextContent(/Confirm the plan intake channel.*Confirm this plan's approval criteria/)
     await user.click(form.getByRole('button', { name: 'Clear worksheet' }))
+    await user.click(form.getByRole('button', { name: 'Yes, clear' }))
     expect(card.querySelector('.pa-builder__score')).toHaveTextContent('0 of 6')
   })
 
@@ -495,7 +528,7 @@ describe('FirstPassRx app', () => {
     const heading = await screen.findByRole('heading', { name: /^raloxifene$/ })
     const hero = heading.closest('.doc') as HTMLElement
     await user.click(within(hero).getByRole('button', { name: /request pa/i }))
-    expect(within(hero).getByText(/^Initial PA request: raloxifene/)).toBeVisible()
+    expect(within(hero).getByText(/^Prior authorization request: raloxifene/)).toBeVisible()
   })
 
   it.each(['md', 'dc'])('does not infer a pharmacy PA for %s CareFirst Prolia from column descriptions', async state => {
@@ -544,7 +577,7 @@ describe('FirstPassRx app', () => {
     const card = heading.closest('.rx-option-card') as HTMLElement
     await user.click(within(card).getByRole('button', { name: /request pa/i }))
     const form = within(card)
-    expect(form.getByText(/Initial request worksheet/)).toBeVisible()
+    expect(form.getByRole('radio', { name: 'Starting this drug' })).toBeChecked()
     expect(form.getAllByRole('radiogroup', { name: /^Criterion/ })).toHaveLength(3)
     expect(card.querySelector('.pa-criteria')).not.toHaveTextContent('Renewal:')
     expect(form.getByText('Renewal: documented adherence and clinical response to the LAI (renewal every 6 months).', { exact: true })).toBeVisible()
@@ -553,8 +586,15 @@ describe('FirstPassRx app', () => {
       await user.type(form.getByLabelText(`Chart evidence for criterion ${i}`), 'TEST ONLY dated evidence')
     }
     expect(card.querySelector('.pa-builder__check li')).toHaveClass('is-done')
-    expect(card.querySelector('.pa-builder__letter')).toHaveTextContent('RENEWAL POLICY NOTES (reference only):')
+    expect(card.querySelector('.pa-builder__letter')).not.toHaveTextContent('Renewal:')
+    // Choosing "Renewal" swaps in the plan's renewal clause as the criterion to answer.
+    await user.click(form.getByRole('radio', { name: 'Renewal' }))
+    expect(card.querySelector('.pa-criteria')).toHaveTextContent('Renewal: documented adherence')
+    expect(form.getByLabelText('Response since starting')).toBeInTheDocument()
+    await user.click(form.getByRole('radio', { name: 'Starting this drug' }))
+    expect(card.querySelector('.pa-builder__check li')).toHaveClass('is-done')
     await user.click(form.getByRole('button', { name: 'Clear worksheet' }))
+    await user.click(form.getByRole('button', { name: 'Yes, clear' }))
     expect(card.querySelector('.pa-builder__check li')).not.toHaveClass('is-done')
   })
 
@@ -588,11 +628,11 @@ describe('FirstPassRx app', () => {
     expect(card.querySelector('.pa-builder__send .pa-builder__source a')?.getAttribute('href')).toMatch(/massgeneralbrighamhealthplan\.org/)
     expect(card.querySelector('.pa-criteria .pa-builder__source a')).not.toBeNull()
     expect(within(card).getByRole('link', { name: /CMS code file/ })).toHaveAttribute('href', expect.stringMatching(/cms\.gov/))
-    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/Send to: fax 844-403-1029.*\(source: https:/)
+    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/Send to: fax 844-403-1029/)
     await user.click(within(within(card).getByRole('radiogroup', { name: /Criterion 2: met or not/ })).getByRole('radio', { name: 'Met' }))
     await user.type(within(card).getByLabelText(/Chart evidence for criterion 2/), 'QVAR 3/2025 and Arnuity 1/2026, poor control')
     expect(within(card).getByText(/1 of 5/)).toBeInTheDocument()
-    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/2\. Asthma diagnosis.*: MET — QVAR 3\/2025/)
+    expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/1\. Asthma diagnosis.*: met\. QVAR 3\/2025/)
     // A second tap on the chosen chip clears it (code review, PR 25: a mis-tap must be undoable).
     const metChip = within(within(card).getByRole('radiogroup', { name: /Criterion 2: met or not/ })).getByRole('radio', { name: 'Met' })
     await user.click(metChip)
@@ -634,6 +674,6 @@ describe('FirstPassRx app', () => {
     render(<App />)
     const hero = (await screen.findByRole('heading', { level: 3, name: 'Repatha' })).closest('.recommendation-hero') as HTMLElement
     await user.click(within(hero).getByRole('button', { name: /request pa/i }))
-    expect(hero.querySelector('.pa-builder__letter')?.textContent).toMatch(/REQUEST: prior authorization for Repatha/)
+    expect(hero.querySelector('.pa-builder__letter')?.textContent).toMatch(/I am requesting prior authorization for Repatha/)
   })
 })
