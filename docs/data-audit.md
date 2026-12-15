@@ -518,3 +518,14 @@ the old rules, because they wrap all-caps brand names and never print tier 0. 4,
 Excellus Medicare 5T (FBO/251) already reads 3,003 rows through `tiered`, but its mixed-case
 class headings ("Proton Pump Inhibitors", "Opioid Analgesics, Short-Acting") are glued onto the
 first drug under them. It has no reviewed floor until that is fixed.
+
+## NY Excellus audit review (2026-12-11)
+
+Every Excellus Metal Plans finding and both Excellus Medicare tier/flag mismatches were read
+against the archived lists. Three records were wrong: the Soliqua 100/33 and Xultophy 100/3.6
+notes claimed PA where p. 71 prints QL; PV, and Medicare CLIMARA PRO was filed as step therapy
+with no PA/ST printed (now an alternative). The 17 others are accepted by fingerprint: the
+matcher picked a sibling row (InPen, hydrocodone ER, Macrodantin capsules), missed an
+abbreviation or wrap, or the absence is the claim (nonformulary, medical benefit, "not listed").
+Fixes: `data-gathering/audit-2026-12-11/ny-excellus-fixes.json`. Excellus Medicare's 62
+NOT_FOUND and 105 AMBIGUOUS checks are not reviewed yet.
