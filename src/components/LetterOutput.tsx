@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { downloadLetterPdf } from '../lib/letterPdf'
+import type { LetterEdit } from '../lib/paRequest'
 import { useCopyToClipboard } from '../lib/clipboard'
 
 /**
@@ -13,6 +14,8 @@ export function LetterOutput({
   kind,
   incomplete,
   faxCover,
+  edit,
+  onEdit,
 }: {
   /** The generated letter. */
   text: string
@@ -23,10 +26,13 @@ export function LetterOutput({
   incomplete: boolean
   /** Page-1 fax cover, offered as a PDF option when the plan publishes a fax number. */
   faxCover?: string
+  /** The hand-edited text, held by the worksheet so it outlives this component. */
+  edit: LetterEdit | null
+  onEdit: (edit: LetterEdit | null) => void
 }) {
-  const [edited, setEdited] = useState<string | null>(null)
+  const edited = edit?.text ?? null
   // The generated text the edit started from: if the form has moved on since, say so.
-  const [base, setBase] = useState('')
+  const base = edit?.base ?? ''
   const [editing, setEditing] = useState(false)
   const [withCover, setWithCover] = useState(Boolean(faxCover))
   const [pdfError, setPdfError] = useState(false)
@@ -48,10 +54,7 @@ export function LetterOutput({
           className="desk-action"
           aria-pressed={editing}
           onClick={() => {
-            if (!editing && edited === null) {
-              setEdited(text)
-              setBase(text)
-            }
+            if (!editing && edited === null) onEdit({ text, base: text })
             setEditing((e) => !e)
           }}
         >
@@ -61,7 +64,7 @@ export function LetterOutput({
       {stale ? (
         <p className="letter-out__stale" role="status">
           You edited this text, so changes in the form above are not in it.{' '}
-          <button type="button" className="link-btn" onClick={() => { setEdited(null); setEditing(false) }}>
+          <button type="button" className="link-btn" onClick={() => { onEdit(null); setEditing(false) }}>
             Rebuild from the form
           </button>
         </p>
@@ -72,7 +75,7 @@ export function LetterOutput({
           rows={18}
           value={final}
           spellCheck
-          onChange={(e) => setEdited(e.target.value)}
+          onChange={(e) => onEdit({ text: e.target.value, base: edit ? edit.base : text })}
           aria-label={`Editable ${kind} for ${drug}`}
         />
       ) : (
