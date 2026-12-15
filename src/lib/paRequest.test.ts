@@ -212,6 +212,14 @@ describe('buildPaRequest', () => {
     expect(buildPaRequest(record, item, payer('commercial-employer'), drugClass, named)).toMatch(/addressed below/)
   })
 
+  it('keeps history open when an added treatment has no drug name, even with no plan rows', () => {
+    const noPlan = { ...emptyPaRequest(record, item), steps: [], rationale: 'A1c 9.1% (11/2026) despite metformin 1000 mg BID since 2024.' }
+    const unnamed = { ...noPlan, steps: [{ drug: '', outcome: 'inadequate' as const, dates: '2025', detail: 'no change', custom: true }] }
+    expect(paChecklist(unnamed).find((c) => c.id === 'steps')?.done).toBe(false)
+    expect(paChecklist({ ...unnamed, steps: [{ ...unnamed.steps[0]!, drug: 'Metformin' }] }).find((c) => c.id === 'steps')?.done).toBe(true)
+    expect(paChecklist(noPlan).find((c) => c.id === 'steps')?.done).toBe(true)
+  })
+
   it('does not double "days" or lowercase an eponym', () => {
     const input = { ...emptyPaRequest(record, item), daysSupply: '30 days', diagnosis: "K50.90 Crohn's disease" }
     const letter = buildPaRequest(record, item, payer('commercial-employer'), drugClass, input)
