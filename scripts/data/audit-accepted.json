@@ -6327,5 +6327,57 @@
   "raw": "",
   "reason": "Anthem Select 3-tier NY list (07/01/2026, archived), PyMuPDF full-text grep 2026-12-15: Voquezna/vonoprazan not printed; partial record tier says \"Not listed\" and its note states the absence.",
   "reviewed": "2026-12-15"
+ },
+ {
+  "guide": "ny-osteoporosis",
+  "payer": "ny-anthem-bcbs",
+  "class": "iv-bisphosphonate",
+  "kind": "alternative",
+  "drug": "pamidronate disodium intravenous solution",
+  "status": "FLAG_MISMATCH",
+  "claimFingerprint": "9f1f0fa531b18817a7219ddc8fb2b790b1269cd7f5814fe4e7b3158f56e7cdac",
+  "sourceFingerprint": "afb366cea8469cf5df51e0a9266c9e38d3ae4628b65c076f1a6fa30946e69ec7",
+  "raw": "pamidronate disodium intravenous solution | tier 3 | SP",
+  "reason": "Anthem Select 3-tier NY list (07/01/2026, archived), p.52: pamidronate disodium intravenous solution Tier 3, SP, no PA flag. The record already lists it as an alternative with \"no PA flag shown there\"; the audit read the note's mention of CC-0019 medical-necessity criteria as a PA claim.",
+  "reviewed": "2026-12-16"
+ },
+ {
+  "guide": "ny-adhd",
+  "payer": "ny-anthem-bcbs",
+  "class": "stimulant-amph",
+  "kind": "preferred",
+  "drug": "Mixed amphetamine salts (dextroamphetamine saccharate, amphetamine aspartate, dextroamphetamine sulfate, amphetamine sulfate) 10 mg immediate-release tablet (list also shows 5, 7.5, 12.5, 15 mg; 20 and 30 mg listed separately under QL)",
+  "status": "FLAG_MISMATCH",
+  "claimFingerprint": "8e7762d1211771f2e1b11468c17a79004ce64558eaad68111bae5bc7c89956fe",
+  "sourceFingerprint": "2932cca61356da423fd9bad6756795b89abffd1091beb92ed9987bb0e330b56b",
+  "raw": "dextroamphetamine sulfate oral tablet 10 mg, 15 mg, 20 mg, 30 mg | tier 1 | PA; QL || amphetamine sulfate oral tablet 10 mg | tier 2 | QL || amphetamine sulfate oral tablet 5 mg | tier 2 | DO",
+  "reason": "Anthem Select 3-tier NY list (07/01/2026, archived), p.7: amphetamine-dextroamphetamine oral tablet 10, 12.5, 15, 5, 7.5 mg Tier 1, PA; DO (20, 30 mg PA; QL). Agrees with the PA record; the matcher picked the dextroamphetamine sulfate and amphetamine sulfate rows instead.",
+  "reviewed": "2026-12-16"
+ },
+ {
+  "guide": "ny-pain",
+  "payer": "ny-anthem-bcbs",
+  "class": "opioid-ir",
+  "kind": "paRequired",
+  "drug": "Hydrocodone bitartrate and ibuprofen tablet",
+  "status": "FLAG_MISMATCH",
+  "claimFingerprint": "7dc2fe7768b516b4aa01002970190837c420a9db37f09a0fbb4fa33b0b351804",
+  "sourceFingerprint": "5f975f990bea2e31b78398cfc786ac98048553dae4f8a0cf132833aeadf098db",
+  "raw": "hydrocodone bitartrate er oral capsule extended release 12 hour | tier 2 | PA; QL || ibuprofen oral tablet 400 mg, 600 mg, 800 mg | tier 1 | QL",
+  "reason": "Anthem Select 3-tier NY list (07/01/2026, archived), p.12: hydrocodone-ibuprofen oral tablet Tier 1, PA; QL. Agrees with the PA record; the matcher picked the hydrocodone ER capsule and plain ibuprofen rows instead.",
+  "reviewed": "2026-12-16"
+ },
+ {
+  "guide": "ny-inhalers",
+  "payer": "ny-anthem-bcbs",
+  "class": "lama",
+  "kind": "preferred",
+  "drug": "generic Spiriva HandiHaler (tiotropium bromide) inhalation capsule, 18 mcg (monohydrate)",
+  "status": "AMBIGUOUS",
+  "claimFingerprint": "98842a0ce28d5b38826b31f5f422eb519d09110291cb2b69c3774f4200e9cec9",
+  "sourceFingerprint": "1158d9da1e1952b6cc1406d034299d4f82f4d798ced5fbff4ebd01b05e312cfd",
+  "raw": "tiotropium bromide monohydrate inhalation capsule 18 mcg | tier 2 | QL",
+  "reason": "Anthem Select 3-tier NY list (07/01/2026, archived), p.15: tiotropium bromide monohydrate inhalation capsule 18 mcg Tier 2, QL; the record tier was corrected to \"Tier 2 (QL)\" on 2026-12-16. The list prints no brand name, so \"Spiriva HandiHaler\" has no row of its own.",
+  "reviewed": "2026-12-16"
  }
 ]
