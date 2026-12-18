@@ -1690,22 +1690,7 @@
       "preferredRestriction": "ST (step therapy); QL",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "dapagliflozin propanediol oral tablet (10mg, 5mg)",
-          "note": "Tier 2, ST + QL - alternate salt-form labeling, higher tier but covered",
-          "sourceIds": [
-            "ny-anthem-bcbs-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "JARDIANCE oral tablet",
-          "note": "Tier 2, ST + QL - brand empagliflozin, no generic exists, higher tier but covered",
-          "sourceIds": [
-            "ny-anthem-bcbs-diabetes-source-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Invokana / canagliflozin",
@@ -1722,12 +1707,28 @@
           "sourceIds": [
             "ny-anthem-bcbs-diabetes-source-2026-07"
           ]
+        },
+        {
+          "drug": "JARDIANCE oral tablet",
+          "outcome": "step",
+          "reason": "Tier 2; step therapy (ST); QL (p.23). Step criteria not stated on the list.",
+          "sourceIds": [
+            "ny-anthem-bcbs-diabetes-source-2026-07"
+          ]
+        },
+        {
+          "drug": "dapagliflozin propanediol oral tablet (10mg, 5mg)",
+          "outcome": "step",
+          "reason": "Tier 2; step therapy (ST); QL (p.23). Step criteria not stated on the list.",
+          "sourceIds": [
+            "ny-anthem-bcbs-diabetes-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": "Step therapy (ST) applies at Tier 1 dapagliflozin and continues through Tier 2 dapagliflozin propanediol and JARDIANCE - every SGLT2-inhibitor entry in the document carries an ST flag, meaning a documented trial of a preferred agent (or metformin/sulfonylurea, per typical Anthem P&T criteria) is likely required before any SGLT2 is approved, even the Tier 1 generic",
       "tier": "Tier 1 - lowest cost share (generic)",
       "verification": "verified",
-      "verificationNote": "Read directly off page 23 of the fetched PDF, under *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS*, page footer 'Effective 07012026'. 'dapagliflozin oral tablet' is Tier 1 with 'ST; QL' in the Notes column - notably, step therapy applies even to the lowest-tier generic entry in this class, captured as preferredRestriction rather than omitted. 'dapagliflozin propanediol oral tablet' (alternate salt form) and 'JARDIANCE ORAL TABLET' (brand empagliflozin, no generic exists) both sit at Tier 2 with the same 'ST; QL' notation - covered alternatives at higher cost-share, still subject to the same step-therapy gate. Searched the full document for 'canagliflozin' and 'FARXIGA' - zero matches for either, confirming genuine non-formulary status rather than an extraction gap. The exact step-therapy trigger criterion (e.g., which agent(s) must be tried first) is not spelled out in this drug-list document; it would require Anthem's separate step-therapy/PA-criteria policy document, so the specific prerequisite drug(s) are inferred as 'likely metformin or another first-line agent' rather than read verbatim - this specific point is the 'partial' aspect within an otherwise verified read.",
+      "verificationNote": "Read directly off page 23 of the fetched PDF, under *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS*, page footer 'Effective 07012026'. 'dapagliflozin oral tablet' is Tier 1 with 'ST; QL' in the Notes column - notably, step therapy applies even to the lowest-tier generic entry in this class, captured as preferredRestriction rather than omitted. 'dapagliflozin propanediol oral tablet' (alternate salt form) and 'JARDIANCE ORAL TABLET' (brand empagliflozin, no generic exists) both sit at Tier 2 with the same 'ST; QL' notation - covered alternatives at higher cost-share, still subject to the same step-therapy gate. Searched the full document for 'canagliflozin' and 'FARXIGA' - zero matches for either, confirming genuine non-formulary status rather than an extraction gap. The exact step-therapy trigger criterion (e.g., which agent(s) must be tried first) is not spelled out in this drug-list document; it would require Anthem's separate step-therapy/PA-criteria policy document, so the specific prerequisite drug(s) are inferred as 'likely metformin or another first-line agent' rather than read verbatim - this specific point is the 'partial' aspect within an otherwise verified read. [Audit 2026-12-16: p.23 prints JARDIANCE ORAL TABLET Tier 2, ST; QL: step therapy is a barrier, so it belongs with paRequired, not alternatives] [Audit 2026-12-16: p.23 prints dapagliflozin propanediol oral tablet 10 mg, 5 mg Tier 2, ST; QL: step therapy is a barrier, so it belongs with paRequired, not alternatives]",
       "sourceIds": [
         "ny-anthem-bcbs-diabetes-source-2026-07"
       ],
