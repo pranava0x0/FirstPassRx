@@ -529,3 +529,10 @@ matcher picked a sibling row (InPen, hydrocodone ER, Macrodantin capsules), miss
 abbreviation or wrap, or the absence is the claim (nonformulary, medical benefit, "not listed").
 Fixes: `data-gathering/audit-2026-12-11/ny-excellus-fixes.json`. Excellus Medicare's 62
 NOT_FOUND and 105 AMBIGUOUS checks are not reviewed yet.
+
+UHC commercial tier E (2026-12-19): the PDL key on p.5 says E "may be excluded from coverage or
+subject to Prior Authorization in Connecticut, New Jersey and New York". `evalRow` now treats an
+E row in the `uhc-commercial-mupdf` layout as backing a PA claim (not a step claim) for guides
+whose `stateCode` is CT, NJ or NY; other states keep reading bare E as nonformulary. NY UHC
+FLAG_MISMATCH went 139 → 1 (116 OK, 22 now AMBIGUOUS because they match both E and numbered-tier
+rows); the last one was a real error (Breztri, Tier 3 QL RS, filed as a PA item in ICS/LABA; removed).
