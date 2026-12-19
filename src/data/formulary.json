@@ -9849,7 +9849,7 @@
             },
             {
               "drug": "Naproxen DR (delayed-release tablet)",
-              "note": "Tier 1, QL only — no PA/ST.",
+              "note": "Tier 1, QL; the 375 mg delayed-release tablet (naproxen and EC-naproxen) also carries step therapy, the 500 mg does not (p.10).",
               "sourceIds": [
                 "ny-anthem-bcbs-select-drug-list-2026-07"
               ]
@@ -9913,7 +9913,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 — preferred generic (quantity limit applies, no step therapy for the plain naproxen tablet)",
           "verification": "verified",
-          "verificationNote": "Fetched the actual PDF at the cited URL (82 pages, downloaded and parsed with a PDF text-extraction tool after a plain WebFetch returned only PDF structural metadata/image streams with no readable text). Page 1 confirms the document is Anthem's own 'Select Drug List' / 'Drug list — Three Tier Drug Plan' for the NY Marketplace/Individual product ('INDNY Marketplace'), directing members to anthem.com/ny-drug-list. Every content page (7-16 confirmed) carries the footer 'Effective 07012026' (July 1, 2026) and a legend defining PA/QL/SP/ST/NF/DX/BE/DO/LD abbreviations. Page 10 contains the full '*NONSTEROIDAL ANTI-INFLAMMATORY AGENTS (NSAIDS)*' section: diclofenac potassium, diclofenac sodium (both DR and ER), ec-naproxen 500mg, etodolac (tablet/capsule/ER), flurbiprofen, IBU/ibuprofen (all forms and strengths), indomethacin, ketoprofen ER, ketorolac, meclofenamate, mefenamic acid, meloxicam tablet, nabumetone, naproxen (plain, DR, sodium), oxaprozin, piroxicam, and sulindac are all listed Tier 1 with only a Quantity Limit (QL) note -- no PA or ST. Two exceptions read verbatim within that same section carry 'ST; QL': ec-naproxen 375mg delayed-release tablet, and meloxicam oral suspension (the meloxicam tablet has no such flag). Celecoxib appears in a separate page-9 category, '*CYCLOOXYGENASE 2 (COX-2) INHIBITORS*', as Tier 2 with 'ST; QL' verbatim -- confirmed as the only COX-2-selective agent in the document via a full-document search. Ibuprofen-famotidine combination tablet (page 10) is Tier 3, 'ST; QL'. TOLECTIN (tolmetin) oral tablet appears at a page-10 character boundary with its tier/restriction codes not cleanly captured in this extraction pass; rather than guess, it is omitted from this record entirely (neither claimed covered nor claimed PA-required) pending a cleaner re-read of that exact line. The preferred agent (plain naproxen 500mg tablet, Tier 1, QL only, no ST/PA) and the celecoxib step-therapy restriction are both read directly off the document text with the effective date visible on the same pages.",
+          "verificationNote": "Fetched the actual PDF at the cited URL (82 pages, downloaded and parsed with a PDF text-extraction tool after a plain WebFetch returned only PDF structural metadata/image streams with no readable text). Page 1 confirms the document is Anthem's own 'Select Drug List' / 'Drug list — Three Tier Drug Plan' for the NY Marketplace/Individual product ('INDNY Marketplace'), directing members to anthem.com/ny-drug-list. Every content page (7-16 confirmed) carries the footer 'Effective 07012026' (July 1, 2026) and a legend defining PA/QL/SP/ST/NF/DX/BE/DO/LD abbreviations. Page 10 contains the full '*NONSTEROIDAL ANTI-INFLAMMATORY AGENTS (NSAIDS)*' section: diclofenac potassium, diclofenac sodium (both DR and ER), ec-naproxen 500mg, etodolac (tablet/capsule/ER), flurbiprofen, IBU/ibuprofen (all forms and strengths), indomethacin, ketoprofen ER, ketorolac, meclofenamate, mefenamic acid, meloxicam tablet, nabumetone, naproxen (plain, DR, sodium), oxaprozin, piroxicam, and sulindac are all listed Tier 1 with only a Quantity Limit (QL) note -- no PA or ST. Two exceptions read verbatim within that same section carry 'ST; QL': ec-naproxen 375mg delayed-release tablet, and meloxicam oral suspension (the meloxicam tablet has no such flag). Celecoxib appears in a separate page-9 category, '*CYCLOOXYGENASE 2 (COX-2) INHIBITORS*', as Tier 2 with 'ST; QL' verbatim -- confirmed as the only COX-2-selective agent in the document via a full-document search. Ibuprofen-famotidine combination tablet (page 10) is Tier 3, 'ST; QL'. TOLECTIN (tolmetin) oral tablet appears at a page-10 character boundary with its tier/restriction codes not cleanly captured in this extraction pass; rather than guess, it is omitted from this record entirely (neither claimed covered nor claimed PA-required) pending a cleaner re-read of that exact line. The preferred agent (plain naproxen 500mg tablet, Tier 1, QL only, no ST/PA) and the celecoxib step-therapy restriction are both read directly off the document text with the effective date visible on the same pages. [Audit 2026-12-17: Anthem Select list p.10 prints ST; QL on the 375 mg naproxen/EC-naproxen DR tablets and QL only on 500 mg; the note said no ST at any strength.]",
           "sourceIds": [
             "ny-anthem-bcbs-select-drug-list-2026-07"
           ],
@@ -14502,14 +14502,6 @@
           ],
           "paRequired": [
             {
-              "drug": "arformoterol tartrate inhalation nebulization solution",
-              "outcome": "nonformulary",
-              "reason": "Listed as a long-acting beta-agonist (LABA), not a rescue SABA; Tier 2 QL but clinically a different class, not a rescue substitute",
-              "sourceIds": [
-                "ny-anthem-bcbs-inhalers-source-2026-07"
-              ]
-            },
-            {
               "drug": "ProAir HFA / ProAir RespiClick (brand albuterol)",
               "outcome": "nonformulary",
               "reason": "Brand name does not appear anywhere in the 82-page document; only generic albuterol sulfate HFA is listed",
@@ -14537,7 +14529,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - lowest cost share (generic)",
           "verification": "verified",
-          "verificationNote": "Read directly off page 15 of the fetched PDF, under the *BETA ADRENERGICS* subsection of *ANTIASTHMATIC AND BRONCHODILATOR AGENTS*, with the page footer stamped 'Effective 07012026' (i.e., 7/1/2026) matching the document's own 'CURRENT AS OF 7/1/2026' caption on page 7. ALBUTEROL SULFATE HFA INHALATION AEROSOL SOLUTION is Tier 1 with a QL note; generic albuterol nebulizer solutions and generic levalbuterol tartrate aerosol are also Tier 1. Levalbuterol HCl nebulizer solution and terbutaline tablets sit at Tier 2 (higher cost-share, still covered - alternatives, not PA/step barriers). No PA or step-therapy language appears anywhere in this subsection; the legend (page 4/7) confirms QL means only a fill-quantity cap, not a coverage barrier. Arformoterol (Brovana) appears in the same subsection but is pharmacologically a LABA, not a rescue SABA, so it is not a true substitute regardless of its tier - flagged as nonformulary-for-this-use rather than as a covered alternative.",
+          "verificationNote": "Read directly off page 15 of the fetched PDF, under the *BETA ADRENERGICS* subsection of *ANTIASTHMATIC AND BRONCHODILATOR AGENTS*, with the page footer stamped 'Effective 07012026' (i.e., 7/1/2026) matching the document's own 'CURRENT AS OF 7/1/2026' caption on page 7. ALBUTEROL SULFATE HFA INHALATION AEROSOL SOLUTION is Tier 1 with a QL note; generic albuterol nebulizer solutions and generic levalbuterol tartrate aerosol are also Tier 1. Levalbuterol HCl nebulizer solution and terbutaline tablets sit at Tier 2 (higher cost-share, still covered - alternatives, not PA/step barriers). No PA or step-therapy language appears anywhere in this subsection; the legend (page 4/7) confirms QL means only a fill-quantity cap, not a coverage barrier. Arformoterol (Brovana) appears in the same subsection but is pharmacologically a LABA, not a rescue SABA, so it is not a true substitute regardless of its tier - flagged as nonformulary-for-this-use rather than as a covered alternative. [Audit 2026-12-17: Arformoterol is a nebulized LABA, not a SABA, and p.15 covers it at Tier 2 QL; it was filed in the SABA cell as nonformulary.]",
           "sourceIds": [
             "ny-anthem-bcbs-inhalers-source-2026-07"
           ],
@@ -14746,9 +14738,9 @@
           ],
           "paRequired": [],
           "stepTherapy": null,
-          "tier": "Tier 1 - lowest cost share (generic)",
+          "tier": "Tier 2 (QL)",
           "verification": "verified",
-          "verificationNote": "Read directly off page 15 of the fetched PDF, under *BRONCHODILATORS - ANTICHOLINERGICS*, page footer 'Effective 07012026'. 'tiotropium bromide inhalation capsule' and 'tiotropium bromide monohydrate inhalation capsule 18 mcg' are both Tier 1 with QL and no PA/ST flag - this is the generic HandiHaler-format tiotropium, FDA-indicated for COPD maintenance (not asthma monotherapy per the class definition). SPIRIVA RESPIMAT (brand soft-mist device) sits at Tier 2 QL - covered but higher cost-share. No standalone LAMA-only combination products beyond umeclidinium-vilanterol (a LAMA/LABA combo, generic Anoro) and TRELEGY (triple therapy) appear in the document; both are Tier 2 QL, covered alternatives, not PA/step barriers. No PA or step-therapy language appears anywhere in this subsection.",
+          "verificationNote": "Read directly off page 15 of the fetched PDF, under *BRONCHODILATORS - ANTICHOLINERGICS*, page footer 'Effective 07012026'. 'tiotropium bromide inhalation capsule' and 'tiotropium bromide monohydrate inhalation capsule 18 mcg' are both Tier 1 with QL and no PA/ST flag - this is the generic HandiHaler-format tiotropium, FDA-indicated for COPD maintenance (not asthma monotherapy per the class definition). SPIRIVA RESPIMAT (brand soft-mist device) sits at Tier 2 QL - covered but higher cost-share. No standalone LAMA-only combination products beyond umeclidinium-vilanterol (a LAMA/LABA combo, generic Anoro) and TRELEGY (triple therapy) appear in the document; both are Tier 2 QL, covered alternatives, not PA/step barriers. No PA or step-therapy language appears anywhere in this subsection. [Audit 2026-12-16: Anthem Select 3-tier NY list p.15 prints tiotropium bromide monohydrate inhalation capsule 18 mcg at Tier 2 with QL, not Tier 1]",
           "sourceIds": [
             "ny-anthem-bcbs-inhalers-source-2026-07"
           ],
@@ -18544,22 +18536,7 @@
           "preferredRestriction": "ST (step therapy); QL",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "dapagliflozin propanediol oral tablet (10mg, 5mg)",
-              "note": "Tier 2, ST + QL - alternate salt-form labeling, higher tier but covered",
-              "sourceIds": [
-                "ny-anthem-bcbs-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "JARDIANCE oral tablet",
-              "note": "Tier 2, ST + QL - brand empagliflozin, no generic exists, higher tier but covered",
-              "sourceIds": [
-                "ny-anthem-bcbs-diabetes-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Invokana / canagliflozin",
@@ -18576,12 +18553,28 @@
               "sourceIds": [
                 "ny-anthem-bcbs-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "JARDIANCE oral tablet",
+              "outcome": "step",
+              "reason": "Tier 2; step therapy (ST); QL (p.23). Step criteria not stated on the list.",
+              "sourceIds": [
+                "ny-anthem-bcbs-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "dapagliflozin propanediol oral tablet (10mg, 5mg)",
+              "outcome": "step",
+              "reason": "Tier 2; step therapy (ST); QL (p.23). Step criteria not stated on the list.",
+              "sourceIds": [
+                "ny-anthem-bcbs-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "Step therapy (ST) applies at Tier 1 dapagliflozin and continues through Tier 2 dapagliflozin propanediol and JARDIANCE - every SGLT2-inhibitor entry in the document carries an ST flag, meaning a documented trial of a preferred agent (or metformin/sulfonylurea, per typical Anthem P&T criteria) is likely required before any SGLT2 is approved, even the Tier 1 generic",
           "tier": "Tier 1 - lowest cost share (generic)",
           "verification": "verified",
-          "verificationNote": "Read directly off page 23 of the fetched PDF, under *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS*, page footer 'Effective 07012026'. 'dapagliflozin oral tablet' is Tier 1 with 'ST; QL' in the Notes column - notably, step therapy applies even to the lowest-tier generic entry in this class, captured as preferredRestriction rather than omitted. 'dapagliflozin propanediol oral tablet' (alternate salt form) and 'JARDIANCE ORAL TABLET' (brand empagliflozin, no generic exists) both sit at Tier 2 with the same 'ST; QL' notation - covered alternatives at higher cost-share, still subject to the same step-therapy gate. Searched the full document for 'canagliflozin' and 'FARXIGA' - zero matches for either, confirming genuine non-formulary status rather than an extraction gap. The exact step-therapy trigger criterion (e.g., which agent(s) must be tried first) is not spelled out in this drug-list document; it would require Anthem's separate step-therapy/PA-criteria policy document, so the specific prerequisite drug(s) are inferred as 'likely metformin or another first-line agent' rather than read verbatim - this specific point is the 'partial' aspect within an otherwise verified read.",
+          "verificationNote": "Read directly off page 23 of the fetched PDF, under *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS*, page footer 'Effective 07012026'. 'dapagliflozin oral tablet' is Tier 1 with 'ST; QL' in the Notes column - notably, step therapy applies even to the lowest-tier generic entry in this class, captured as preferredRestriction rather than omitted. 'dapagliflozin propanediol oral tablet' (alternate salt form) and 'JARDIANCE ORAL TABLET' (brand empagliflozin, no generic exists) both sit at Tier 2 with the same 'ST; QL' notation - covered alternatives at higher cost-share, still subject to the same step-therapy gate. Searched the full document for 'canagliflozin' and 'FARXIGA' - zero matches for either, confirming genuine non-formulary status rather than an extraction gap. The exact step-therapy trigger criterion (e.g., which agent(s) must be tried first) is not spelled out in this drug-list document; it would require Anthem's separate step-therapy/PA-criteria policy document, so the specific prerequisite drug(s) are inferred as 'likely metformin or another first-line agent' rather than read verbatim - this specific point is the 'partial' aspect within an otherwise verified read. [Audit 2026-12-16: p.23 prints JARDIANCE ORAL TABLET Tier 2, ST; QL: step therapy is a barrier, so it belongs with paRequired, not alternatives] [Audit 2026-12-16: p.23 prints dapagliflozin propanediol oral tablet 10 mg, 5 mg Tier 2, ST; QL: step therapy is a barrier, so it belongs with paRequired, not alternatives]",
           "sourceIds": [
             "ny-anthem-bcbs-diabetes-source-2026-07"
           ],
@@ -103077,6 +103070,13 @@
               "sourceIds": [
                 "ny-anthem-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Sumatriptan succinate subcutaneous solution, auto-injector and refill cartridge",
+              "note": "Tier 2; QL, no PA or ST (p. 64)",
+              "sourceIds": [
+                "ny-anthem-bcbs-select-2026-10"
+              ]
             }
           ],
           "paRequired": [
@@ -103111,19 +103111,11 @@
               "sourceIds": [
                 "ny-anthem-bcbs-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Sumatriptan succinate subcutaneous solution, auto-injector and refill cartridge",
-              "outcome": "step",
-              "reason": "Tier 2; step therapy (ST); QL (p. 64, list current as of 10/1/2026)",
-              "sourceIds": [
-                "ny-anthem-bcbs-select-2026-10"
-              ]
             }
           ],
           "stepTherapy": "Frovatriptan, sumatriptan-naproxen and brand Zomig carry step therapy (ST) on p. 63; the list does not state the step criteria.",
           "verification": "verified",
-          "verificationNote": "Read directly from the selective serotonin agonist (triptan) lines, p. 63. Generic sumatriptan oral tablet is Tier 1 with QL and no PA, so it is the preferred pick. Several generic triptans are PA-free Tier 1 alternatives. Step therapy applies to brand Zomig, frovatriptan and sumatriptan-naproxen. The sumatriptan 50 mg strength is a labeled common strength; the list does not state strength. Ergotamine and dihydroergotamine products on the same page are outside this taxonomy class and are not placed here. [Re-checked 2026-10-21 against the 10/1/2026 reissue: the sumatriptan auto-injector and cartridge gained step therapy (p. 64).]",
+          "verificationNote": "Read directly from the selective serotonin agonist (triptan) lines, p. 63. Generic sumatriptan oral tablet is Tier 1 with QL and no PA, so it is the preferred pick. Several generic triptans are PA-free Tier 1 alternatives. Step therapy applies to brand Zomig, frovatriptan and sumatriptan-naproxen. The sumatriptan 50 mg strength is a labeled common strength; the list does not state strength. Ergotamine and dihydroergotamine products on the same page are outside this taxonomy class and are not placed here. [Re-checked 2026-10-21 against the 10/1/2026 reissue: the sumatriptan auto-injector and cartridge gained step therapy (p. 64).] [Audit 2026-12-16: p.64 prints sumatriptan succinate subcutaneous solution, auto-injector and refill cartridge at Tier 2 with QL only; no ST flag on any of the three rows (every archived copy of this list has the same sha256)]",
           "sourceIds": [
             "ny-anthem-bcbs-newtopics-2026-10"
           ],
@@ -271711,8 +271703,8 @@
               ]
             },
             {
-              "drug": "Clindamycin phosphate-benzoyl peroxide gel",
-              "note": "Tier 3, QL",
+              "drug": "Clindamycin phosphate-benzoyl peroxide gel 1.2%/5%",
+              "note": "Tier 3, QL (PDL p.25)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -271774,11 +271766,19 @@
               "criteriaSourceIds": [
                 "uhc-ga-pa-criteria-winlevi-2026-11"
               ]
+            },
+            {
+              "drug": "Clindamycin phosphate-benzoyl peroxide gel 1%/5%, 1.2%/2.5%, 1.2%/3.75%",
+              "outcome": "pa",
+              "reason": "Printed E with QL on PDL p.25; the PDL's E symbol (p.5) means excluded or subject to prior authorization in New York",
+              "sourceIds": [
+                "ny-uhc-commercial-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp.24-27. Preferred clindamycin phosphate topical solution is Tier 1 with no flags (p.25); strength and sig not printed. Adapalene-benzoyl peroxide and clindamycin-BPO combinations are listed as single products, so only the clindamycin-BPO gel appears as an alternative. Oral isotretinoin is outside this topical class. E symbol = may be excluded or subject to PA in certain states (PDL symbol key, p.5); not used as a covered alternative. [Strength 2026-11-04: list names no strength (\"topical solution (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL pp.24-27. Preferred clindamycin phosphate topical solution is Tier 1 with no flags (p.25); strength and sig not printed. Adapalene-benzoyl peroxide and clindamycin-BPO combinations are listed as single products, so only the clindamycin-BPO gel appears as an alternative. Oral isotretinoin is outside this topical class. E symbol = may be excluded or subject to PA in certain states (PDL symbol key, p.5); not used as a covered alternative. [Strength 2026-11-04: list names no strength (\"topical solution (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-18: UHC 2026 PDL p.25 prints clindamycin phos-benzoyl perox external gel 1.2-5 % at Tier 3 QL; the 1-5 %, 1.2-2.5 % and 1.2-3.75 % gels are E with QL, so the alternative is narrowed to 1.2%/5% and the other strengths are listed as PA in New York.] [Audit 2026-12-18: Strengths printed E on p.25 (see above).]",
           "sourceIds": [
             "ny-uhc-commercial-next11-2026-10"
           ],
@@ -597294,6 +597294,13 @@
               "sourceIds": [
                 "ny-anthem-bcbs-common6-2026-11"
               ]
+            },
+            {
+              "drug": "Doxycycline monohydrate 50/75/100 mg capsule and 75/100/150 mg tablet",
+              "note": "Tier 1, quantity limit only (page 75)",
+              "sourceIds": [
+                "ny-anthem-bcbs-common6-2026-11"
+              ]
             }
           ],
           "paRequired": [
@@ -597314,9 +597321,9 @@
               ]
             },
             {
-              "drug": "Doxycycline monohydrate (capsule and tablet)",
+              "drug": "Doxycycline monohydrate 150 mg capsule and 50 mg tablet",
               "outcome": "step",
-              "reason": "Tier 1; step therapy (ST) and quantity limit noted (page 75)",
+              "reason": "Tier 1 with step therapy and a quantity limit on the 150 mg capsule and 50 mg tablet; the 50/75/100 mg capsules, 75/100/150 mg tablets and suspension are Tier 1 with a quantity limit only (page 75)",
               "sourceIds": [
                 "ny-anthem-bcbs-common6-2026-11"
               ]
@@ -597340,7 +597347,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read p74-75 (Tetracyclines). Doxycycline hyclate capsule 100 mg and 50 mg Tier 1 QL, no PA. Doxycycline hyclate delayed-release 75/150 mg carries PA. Steps and PA listed as printed; the step agents are not named on these pages. Quantity limits are not treated as barriers. [Sonnet check 2026-11-17: removed 7 brand-name nonformulary items: p.2 'Yes, this is a complete listing of all the drugs on the drug list' is tautological (qualified by plan design) and p.3 offers a prior-authorization/coverage-review route for unlisted drugs, so absence is not an exclusion] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.]",
+          "verificationNote": "Read p74-75 (Tetracyclines). Doxycycline hyclate capsule 100 mg and 50 mg Tier 1 QL, no PA. Doxycycline hyclate delayed-release 75/150 mg carries PA. Steps and PA listed as printed; the step agents are not named on these pages. Quantity limits are not treated as barriers. [Sonnet check 2026-11-17: removed 7 brand-name nonformulary items: p.2 'Yes, this is a complete listing of all the drugs on the drug list' is tautological (qualified by plan design) and p.3 offers a prior-authorization/coverage-review route for unlisted drugs, so absence is not an exclusion] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.] [Audit 2026-12-17: Page 75 prints ST only on the 150 mg capsule and 50 mg tablet; the item claimed step therapy for every capsule and tablet strength.] [Audit 2026-12-17: The strengths without ST on page 75 are covered with a quantity limit only.]",
           "sourceIds": [
             "ny-anthem-bcbs-common6-2026-11"
           ],
