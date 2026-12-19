@@ -340,3 +340,45 @@ test('route and solid preferences cannot substitute another formulation or hide 
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-uhc-e-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const uhc = 'https://example.com/uhc.pdf'
+    const other = 'https://example.com/other.pdf'
+    const record = (url) => ({ payerId: 'p', classId: 'c', verification: 'verified', preferredAgent: { inn: 'lisinopril' },
+      coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'],
+      paRequired: [
+        { drug: 'atorvastatin', reason: 'tier E: PA in this state', outcome: 'pa', sourceIds: ['pdl'] },
+        { drug: 'rosuvastatin', reason: 'tier E, step therapy', outcome: 'step', sourceIds: ['pdl'] },
+        { drug: 'simvastatin', reason: 'tier 3, PA', outcome: 'pa', sourceIds: ['pdl'] },
+      ] })
+    const guide = (id, stateCode, url) => ({ id, stateCode, references: [{ id: 'pdl', url }], records: [record(url)] })
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      guide('ny-x', 'NY', uhc), guide('ky-x', 'KY', uhc), guide('ny-y', 'NY', other),
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [uhc]: { sha256: 'uhc' }, [other]: { sha256: 'other' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url: uhc, sha256: 'uhc', minRows: 1 }, { url: other, sha256: 'other', minRows: 1 }]))
+    const rows = [['lisinopril', '1'], ['atorvastatin', 'E'], ['rosuvastatin', 'E'], ['simvastatin', '3']]
+      .map(([drug, tier]) => ({ drug: `${drug} tablet 10 mg`, tier, flags: ['QL'], raw: drug }))
+    writeFileSync(join(root, 'data-gathering/rows/uhc.json'), JSON.stringify({ sha256: 'uhc', script_signature: readerSignature, layout: 'uhc-commercial-mupdf', rows }))
+    writeFileSync(join(root, 'data-gathering/rows/other.json'), JSON.stringify({ sha256: 'other', script_signature: readerSignature, layout: 'uhc-md-pdp-mupdf', rows }))
+    const statuses = {}
+    for (const state of ['NY', 'KY']) {
+      const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', `--state=${state}`, '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+      assert.equal(run.status, 0, run.stderr)
+      for (const cell of JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells)
+        statuses[cell.guide] = cell.checks.filter(c => c.kind === 'paRequired').map(c => c.status)
+    }
+    assert.deepEqual(statuses['ny-x'], ['OK', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'E backs PA, not step; tier 3 backs neither')
+    assert.deepEqual(statuses['ky-x'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'outside CT/NJ/NY, E is not PA')
+    assert.deepEqual(statuses['ny-y'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'the rule belongs to the UHC commercial key only')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})

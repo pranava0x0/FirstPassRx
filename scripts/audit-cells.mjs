@@ -294,6 +294,7 @@ const saysQty = (txt) => QTY_RE.test(txt)
 // Keep only clauses about the drug itself: drop clauses about the brand ('#' = brand requires PA) and
 // negated mentions ("no tier, PA or ST flag", "without PA"), then ask whether PA/step is still claimed.
 /** claim: {expect:'covered-nopa'|'pa'|'step'|'absent'|'nonformulary', text, tier?} → verdict for one matched row. */
+const UHC_E_PA_STATES = new Set(['CT', 'NJ', 'NY'])
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
@@ -307,6 +308,10 @@ function evalRow(claim, r, ctx = {}) {
   }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
+    // UHC commercial PDL key (p.5): tier E "may be excluded from coverage or subject to Prior
+    // Authorization in Connecticut, New Jersey and New York". In those states an E row backs a PA claim.
+    if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'uhc-commercial-mupdf' && r.row.tier === 'E' && UHC_E_PA_STATES.has(ctx.stateCode))
+      return { status: 'OK', reason: `UHC tier E: PA or exclusion in ${ctx.stateCode} per the PDL key` }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
     if (f.ageCond && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}") but record states PA without an age` }
     if (f.qtyCond && !saysQty(txt)) return { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}")` }
@@ -354,7 +359,7 @@ function slimRow(r, src) {
 }
 
 /** Run one claim against every extractable source for the item. */
-function runCheck({ kind, drug, claim, urls, index }) {
+function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   const check = { kind, drug, claim: claim.expect, claimFingerprint: fingerprint([claim.expect, claim.text ?? '', claim.tier ?? null]),
     sourceFingerprint: null, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
   if (NONSPECIFIC_RE.test(drug)) return { ...check, reason: 'non-specific drug text (class/other)' }
@@ -419,7 +424,7 @@ function runCheck({ kind, drug, claim, urls, index }) {
 
   const perTarget = []
   for (const res of foundAll) {
-    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish }), row: slimRow(r, src) }))
+    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish, layout: src.layout, stateCode }), row: slimRow(r, src) }))
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
@@ -488,7 +493,7 @@ for (const g of guides) {
     // brand-first when a brand is prescribed, else generic; the other name is the alias
     const prefDrug = pa.brand ? `${pa.brand} (${pa.inn})` : pa.inn
     checks.push(
-      runCheck({
+      runCheck({ stateCode: g.stateCode,
         kind: 'preferred',
         drug: `${prefDrug} ${pa.strength ?? ''}`.trim(),
         claim: {
@@ -503,7 +508,7 @@ for (const g of guides) {
     for (const it of rec.paRequired ?? []) {
       const urls = urlsFor(it.sourceIds).length ? urlsFor(it.sourceIds) : recSources
       checks.push(
-        runCheck({
+        runCheck({ stateCode: g.stateCode,
           kind: 'paRequired',
           drug: it.drug,
           claim: { expect: it.outcome === 'nonformulary' && claimsAbsenceIn(it.reason) ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
@@ -516,7 +521,7 @@ for (const g of guides) {
       const urls = urlsFor(it.sourceIds).length ? urlsFor(it.sourceIds) : recSources
       const note = it.note ?? ''
       checks.push(
-        runCheck({
+        runCheck({ stateCode: g.stateCode,
           kind: 'alternative',
           drug: it.drug,
           claim: { expect: claimsPaIn(note) ? 'pa' : 'covered-nopa', text: note },
