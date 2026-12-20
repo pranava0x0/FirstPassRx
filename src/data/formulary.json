@@ -5381,6 +5381,20 @@
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
               ]
+            },
+            {
+              "drug": "LOTENSIN (brand benazepril)",
+              "note": "Tier 4 on p.20, no PA, step or QL printed",
+              "sourceIds": [
+                "ny-uhc-commercial-pdl-2026-01"
+              ]
+            },
+            {
+              "drug": "LOTENSIN HCT (brand benazepril-hydrochlorothiazide)",
+              "note": "Tier 4 on p.20, no PA, step or QL printed",
+              "sourceIds": [
+                "ny-uhc-commercial-pdl-2026-01"
+              ]
             }
           ],
           "paRequired": [
@@ -5394,7 +5408,7 @@
             },
             {
               "drug": "ALTACE (brand ramipril)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded from coverage or subject to PA in CT, NJ, and NY (this PDL's footprint); generic ramipril is Tier 1 unrestricted",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -5402,7 +5416,7 @@
             },
             {
               "drug": "VASOTEC (brand enalapril)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic enalapril tablet is Tier 1 unrestricted",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -5410,7 +5424,7 @@
             },
             {
               "drug": "VASERETIC (enalapril-hydrochlorothiazide brand)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic enalapril-hydrochlorothiazide combo is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -5418,7 +5432,7 @@
             },
             {
               "drug": "ZESTRIL (brand lisinopril)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic lisinopril is Tier 1 unrestricted",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -5426,24 +5440,8 @@
             },
             {
               "drug": "ZESTORETIC (brand lisinopril-hydrochlorothiazide)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic lisinopril-hydrochlorothiazide combo carries no such flag on this page",
-              "sourceIds": [
-                "ny-uhc-commercial-pdl-2026-01"
-              ]
-            },
-            {
-              "drug": "LOTENSIN (brand benazepril)",
-              "outcome": "nonformulary",
-              "reason": "Tier 4 (highest cost tier), no generic equivalent needed since benazepril generic is Tier 1 unrestricted",
-              "sourceIds": [
-                "ny-uhc-commercial-pdl-2026-01"
-              ]
-            },
-            {
-              "drug": "LOTENSIN HCT (brand benazepril-hydrochlorothiazide)",
-              "outcome": "nonformulary",
-              "reason": "Tier 4 (highest cost tier); generic benazepril-hydrochlorothiazide is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
               ]
@@ -5452,7 +5450,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - lowest-cost generic tier (of 3 standard tiers; some plans have a 4th tier)",
           "verification": "verified",
-          "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, but a direct curl download succeeded and returned a genuine PDF, consistent with this repo's known pattern of plain-fetch bypassing bot/safety blocks that trip agentic browser tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Pages 19-22 (Cardiovascular Agents section) list every ACE inhibitor generic name and brand alphabetically with Tier and Requirements/Limits columns: benazepril hcl oral (Tier 1), captopril oral (Tier 1), enalapril maleate oral solution (Tier 3, PA), enalapril maleate oral tablet (Tier 1), fosinopril sodium (Tier 1), lisinopril oral (Tier 1), ramipril (Tier 1), trandolapril (Tier 1) - all with no PA/ST/QL codes except the enalapril oral solution. Brand entries ALTACE, VASOTEC, VASERETIC, ZESTRIL, ZESTORETIC are marked 'E' and LOTENSIN/LOTENSIN HCT are Tier 4; the legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell and the document's footer on every drug-list page states 'CT, NJ and NY.' No quinapril/Accupril, moexipril/Univasc, or perindopril/Aceon entries exist anywhere in the 80-page document (confirmed via full-text scan) - they are simply absent from this PDL, not merely unlisted due to a search gap. Preferred agent selection (lisinopril) is inferred rather than explicitly named 'preferred' in prose - the PDL lists all Tier 1 generics as equally unrestricted with no single agent singled out as 'preferred' by name; lisinopril is the most commonly prescribed ACE inhibitor in practice and carries no distinguishing restriction here, consistent with every other Tier-1 generic in the class. Representative strength (10 mg) and sig are standard prescribing convention, not read from the PDL (which does not include dosing directions). BOGL (brand-over-generic) is not active for this class: all Tier 1 generics are unrestricted while every brand name in the class is either excluded/PA-flagged (E) or pushed to Tier 4, i.e. the formulary favors generic, not brand.",
+          "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, but a direct curl download succeeded and returned a genuine PDF, consistent with this repo's known pattern of plain-fetch bypassing bot/safety blocks that trip agentic browser tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Pages 19-22 (Cardiovascular Agents section) list every ACE inhibitor generic name and brand alphabetically with Tier and Requirements/Limits columns: benazepril hcl oral (Tier 1), captopril oral (Tier 1), enalapril maleate oral solution (Tier 3, PA), enalapril maleate oral tablet (Tier 1), fosinopril sodium (Tier 1), lisinopril oral (Tier 1), ramipril (Tier 1), trandolapril (Tier 1) - all with no PA/ST/QL codes except the enalapril oral solution. Brand entries ALTACE, VASOTEC, VASERETIC, ZESTRIL, ZESTORETIC are marked 'E' and LOTENSIN/LOTENSIN HCT are Tier 4; the legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell and the document's footer on every drug-list page states 'CT, NJ and NY.' No quinapril/Accupril, moexipril/Univasc, or perindopril/Aceon entries exist anywhere in the 80-page document (confirmed via full-text scan) - they are simply absent from this PDL, not merely unlisted due to a search gap. Preferred agent selection (lisinopril) is inferred rather than explicitly named 'preferred' in prose - the PDL lists all Tier 1 generics as equally unrestricted with no single agent singled out as 'preferred' by name; lisinopril is the most commonly prescribed ACE inhibitor in practice and carries no distinguishing restriction here, consistent with every other Tier-1 generic in the class. Representative strength (10 mg) and sig are standard prescribing convention, not read from the PDL (which does not include dosing directions). BOGL (brand-over-generic) is not active for this class: all Tier 1 generics are unrestricted while every brand name in the class is either excluded/PA-flagged (E) or pushed to Tier 4, i.e. the formulary favors generic, not brand. [Audit 2026-12-20: UHC NY ALTACE (brand ramipril) is tier E on p.18; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY VASOTEC (brand enalapril) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY VASERETIC (enalapril-hydrochlorothiazide brand) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZESTRIL (brand lisinopril) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZESTORETIC (brand lisinopril-hydrochlorothiazide) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: LOTENSIN (brand benazepril) is tier 4 on p.20 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: LOTENSIN HCT (brand benazepril-hydrochlorothiazide) is tier 4 on p.20 with no PA/ST printed: covered at a higher cost, not nonformulary]",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ],
@@ -9626,12 +9624,33 @@
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
               ]
+            },
+            {
+              "drug": "FELDENE oral capsule 20 mg (brand piroxicam)",
+              "note": "Tier 4 on p.8, no PA, step or QL printed",
+              "sourceIds": [
+                "ny-uhc-commercial-pdl-2026-01"
+              ]
+            },
+            {
+              "drug": "DAYPRO (brand oxaprozin)",
+              "note": "Tier 4 on p.8, no PA, step or QL printed",
+              "sourceIds": [
+                "ny-uhc-commercial-pdl-2026-01"
+              ]
+            },
+            {
+              "drug": "EC-NAPROSYN oral tablet delayed release 500 mg (brand)",
+              "note": "Tier 4 on p.8, no PA, step or QL printed",
+              "sourceIds": [
+                "ny-uhc-commercial-pdl-2026-01"
+              ]
             }
           ],
           "paRequired": [
             {
               "drug": "ANAPROX DS (brand naproxen sodium)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' on the PDL - may be excluded from coverage or subject to PA in CT, NJ, and NY; generic naproxen/naproxen sodium is unrestricted",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -9639,7 +9658,7 @@
             },
             {
               "drug": "CELEBREX (brand celecoxib)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic celecoxib is Tier 2 with no restriction",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -9655,7 +9674,7 @@
             },
             {
               "drug": "diclofenac sodium external gel 1%",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY (topical form; oral diclofenac sodium is Tier 1 unrestricted)",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -9663,7 +9682,7 @@
             },
             {
               "drug": "NAPROSYN (brand naproxen)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic naproxen is Tier 1 unrestricted",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -9671,7 +9690,7 @@
             },
             {
               "drug": "ibuprofen oral suspension 100 mg/5ml",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY (liquid form; ibuprofen oral tablet is Tier 1 unrestricted)",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
@@ -9687,32 +9706,8 @@
             },
             {
               "drug": "RELAFEN DS (brand nabumetone)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded/PA in NY; generic nabumetone is Tier 1 unrestricted",
-              "sourceIds": [
-                "ny-uhc-commercial-pdl-2026-01"
-              ]
-            },
-            {
-              "drug": "FELDENE oral capsule 20 mg (brand piroxicam)",
-              "outcome": "nonformulary",
-              "reason": "Tier 4, highest listed cost tier; generic piroxicam is Tier 2 unrestricted",
-              "sourceIds": [
-                "ny-uhc-commercial-pdl-2026-01"
-              ]
-            },
-            {
-              "drug": "DAYPRO (brand oxaprozin)",
-              "outcome": "nonformulary",
-              "reason": "Tier 4, highest listed cost tier; no generic oxaprozin PA flag noted at Tier 2",
-              "sourceIds": [
-                "ny-uhc-commercial-pdl-2026-01"
-              ]
-            },
-            {
-              "drug": "EC-NAPROSYN oral tablet delayed release 500 mg (brand)",
-              "outcome": "nonformulary",
-              "reason": "Tier 4, highest listed cost tier, one tier above the 375 mg strength of the same brand",
               "sourceIds": [
                 "ny-uhc-commercial-pdl-2026-01"
               ]
@@ -9721,7 +9716,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - lowest-cost generic tier (of 3 standard tiers; some plans have a 4th tier)",
           "verification": "verified",
-          "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, and the claude-in-chrome browser's PDF viewer would not expose extractable text, but a direct curl download with a standard browser User-Agent succeeded and returned a genuine 3.8MB, 80-page PDF - consistent with this repo's known pattern of plain-fetch/curl bypassing bot or safety blocks that trip agentic fetch tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Page 8, under the section header 'Analgesics - Drugs for Pain and Inflammation' (confirmed against the page-2 table of contents, which maps this header to page 8), lists every oral NSAID generic and brand name alphabetically with a Tier and Requirements/Limits column: naproxen oral tablet, naproxen dr, ec-naproxen, ibuprofen oral tablet, meloxicam oral tablet, indomethacin oral capsule, ketorolac tromethamine oral, nabumetone oral, sulindac oral, and diclofenac sodium oral are all Tier 1 with no PA/ST/QL flag. celecoxib oral, diclofenac potassium oral tablet 50mg, naproxen sodium oral tablet, etodolac, indomethacin er, oxaprozin oral tablet, and piroxicam oral are Tier 2, also unflagged. diclofenac sodium er, diclofenac-misoprostol, and EC-NAPROSYN 375mg brand are Tier 3, unflagged. Brand names ANAPROX DS, CELEBREX, NAPROSYN, and RELAFEN DS are marked 'E'; diclofenac potassium 25mg and LODINE are marked 'E, QL'; ibuprofen oral suspension and diclofenac sodium external gel are marked 'E'. The legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell (the document's page-8 footer itself reads 'CT, NJ and NY'). No 'ST' (step therapy) flag appears anywhere on the oral NSAID lines, and a full-document text search for 'NSAID' and for a class-wide step-therapy criterion returned no hits, so no class-wide step-therapy rule is stated in this PDL for oral NSAIDs (confirmed absent, not merely unfound). Preferred-agent selection (naproxen) is inferred rather than explicitly labeled 'preferred' in prose: the PDL lists naproxen, ibuprofen, and meloxicam as equally-unrestricted Tier 1 generics with no single agent singled out by name as the class 'preferred' pick; naproxen was chosen as the representative pick per standard first-line NSAID prescribing convention, with ibuprofen and meloxicam listed first among alternatives since they carry the identical Tier 1/no-flag status. Representative strength (500 mg BID) and sig are standard prescribing convention, not read from the PDL (which lists strengths available per formulation but not dosing directions). BOGL (brand-over-generic) is not active for this class: every brand name in the oral NSAID class is either 'E'-flagged (excluded/PA in NY) or pushed to Tier 4, while the corresponding generics remain Tier 1/2/3 unrestricted - i.e. the formulary favors generic, not brand, consistent with the same pattern already confirmed for this payer's ACE inhibitor cell.",
+          "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, and the claude-in-chrome browser's PDF viewer would not expose extractable text, but a direct curl download with a standard browser User-Agent succeeded and returned a genuine 3.8MB, 80-page PDF - consistent with this repo's known pattern of plain-fetch/curl bypassing bot or safety blocks that trip agentic fetch tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Page 8, under the section header 'Analgesics - Drugs for Pain and Inflammation' (confirmed against the page-2 table of contents, which maps this header to page 8), lists every oral NSAID generic and brand name alphabetically with a Tier and Requirements/Limits column: naproxen oral tablet, naproxen dr, ec-naproxen, ibuprofen oral tablet, meloxicam oral tablet, indomethacin oral capsule, ketorolac tromethamine oral, nabumetone oral, sulindac oral, and diclofenac sodium oral are all Tier 1 with no PA/ST/QL flag. celecoxib oral, diclofenac potassium oral tablet 50mg, naproxen sodium oral tablet, etodolac, indomethacin er, oxaprozin oral tablet, and piroxicam oral are Tier 2, also unflagged. diclofenac sodium er, diclofenac-misoprostol, and EC-NAPROSYN 375mg brand are Tier 3, unflagged. Brand names ANAPROX DS, CELEBREX, NAPROSYN, and RELAFEN DS are marked 'E'; diclofenac potassium 25mg and LODINE are marked 'E, QL'; ibuprofen oral suspension and diclofenac sodium external gel are marked 'E'. The legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell (the document's page-8 footer itself reads 'CT, NJ and NY'). No 'ST' (step therapy) flag appears anywhere on the oral NSAID lines, and a full-document text search for 'NSAID' and for a class-wide step-therapy criterion returned no hits, so no class-wide step-therapy rule is stated in this PDL for oral NSAIDs (confirmed absent, not merely unfound). Preferred-agent selection (naproxen) is inferred rather than explicitly labeled 'preferred' in prose: the PDL lists naproxen, ibuprofen, and meloxicam as equally-unrestricted Tier 1 generics with no single agent singled out by name as the class 'preferred' pick; naproxen was chosen as the representative pick per standard first-line NSAID prescribing convention, with ibuprofen and meloxicam listed first among alternatives since they carry the identical Tier 1/no-flag status. Representative strength (500 mg BID) and sig are standard prescribing convention, not read from the PDL (which lists strengths available per formulation but not dosing directions). BOGL (brand-over-generic) is not active for this class: every brand name in the oral NSAID class is either 'E'-flagged (excluded/PA in NY) or pushed to Tier 4, while the corresponding generics remain Tier 1/2/3 unrestricted - i.e. the formulary favors generic, not brand, consistent with the same pattern already confirmed for this payer's ACE inhibitor cell. [Audit 2026-12-20: UHC NY ANAPROX DS (brand naproxen sodium) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY CELEBREX (brand celecoxib) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY diclofenac sodium external gel 1% is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY NAPROSYN (brand naproxen) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ibuprofen oral suspension 100 mg/5ml is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY RELAFEN DS (brand nabumetone) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: FELDENE oral capsule 20 mg (brand piroxicam) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: DAYPRO (brand oxaprozin) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: EC-NAPROSYN oral tablet delayed release 500 mg (brand) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary]",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ],
@@ -53658,7 +53653,7 @@
           "paRequired": [
             {
               "drug": "CELEXA (brand citalopram)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' in this NY-specific PDL edition -- excluded from coverage or requires prior authorization in NY, since AB-rated generic citalopram is available at Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53666,7 +53661,7 @@
             },
             {
               "drug": "LEXAPRO (brand escitalopram)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' -- excluded/PA in NY; generic escitalopram is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53674,7 +53669,7 @@
             },
             {
               "drug": "PROZAC (brand fluoxetine)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' -- excluded/PA in NY; generic fluoxetine is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53682,7 +53677,7 @@
             },
             {
               "drug": "PAXIL (brand paroxetine, immediate release)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' -- excluded/PA in NY; generic paroxetine tablet is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53690,7 +53685,7 @@
             },
             {
               "drug": "PAXIL CR (brand paroxetine, controlled release)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E', quantity limit -- excluded/PA in NY; generic paroxetine is available",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53698,7 +53693,7 @@
             },
             {
               "drug": "ZOLOFT (brand sertraline)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' -- excluded/PA in NY; generic sertraline is Tier 1",
               "sourceIds": [
                 "ny-uhc-commercial-ssris-source-2026-07"
@@ -53716,7 +53711,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - lowest-cost generic (sertraline hcl oral tablet)",
           "verification": "verified",
-          "verificationNote": "Read directly from the PDF fetched at the cited URL (200 OK via curl with a browser User-Agent; a plain WebFetch call was not attempted given the known uhcprovider.com pattern documented in this repo's CLAUDE.md). Page 1 confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Antidepressants - Drugs for Depression' section spans pages 12-13, and the page footer on 12-14 reads 'CT, NJ and NY,' confirming this edition applies to New York commercial plans. Page 5 supplies the symbol legend: 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; ST = step therapy. Confirmed verbatim from the table: citalopram hydrobromide oral tablet (Tier 1), escitalopram oxalate oral tablet (Tier 1) / oral solution (Tier 2), fluoxetine hcl oral capsule/solution (Tier 1) vs. oral tablet 10/20/60mg (Tier 3, QL on the 10mg), fluvoxamine maleate (Tier 1) vs. ER (Tier 3, QL), paroxetine hcl oral tablet (Tier 1) vs. ER (Tier 3, QL), sertraline hcl oral tablet and oral concentrate (Tier 1) vs. oral capsule (marked E, QL), and all five brand names (CELEXA, LEXAPRO, PROZAC, PAXIL, PAXIL CR, ZOLOFT) marked 'E'. Sertraline tablet was selected as the single class-level preferred agent because it is the only SSRI in this list with zero flags of any kind (no PA/QL/E) on its plain oral tablet -- a judgment call inferred from the tier/flag pattern rather than an explicit 'preferred agent' statement in the document (the PDL lists all six SSRI generics at Tier 1 with no ranking among them), so this single-agent selection is marked 'partial' in spirit but the underlying tier/PA/QL data for every named agent is verbatim-verified. The representative 50mg strength and directions are standard prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance).",
+          "verificationNote": "Read directly from the PDF fetched at the cited URL (200 OK via curl with a browser User-Agent; a plain WebFetch call was not attempted given the known uhcprovider.com pattern documented in this repo's CLAUDE.md). Page 1 confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Antidepressants - Drugs for Depression' section spans pages 12-13, and the page footer on 12-14 reads 'CT, NJ and NY,' confirming this edition applies to New York commercial plans. Page 5 supplies the symbol legend: 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; ST = step therapy. Confirmed verbatim from the table: citalopram hydrobromide oral tablet (Tier 1), escitalopram oxalate oral tablet (Tier 1) / oral solution (Tier 2), fluoxetine hcl oral capsule/solution (Tier 1) vs. oral tablet 10/20/60mg (Tier 3, QL on the 10mg), fluvoxamine maleate (Tier 1) vs. ER (Tier 3, QL), paroxetine hcl oral tablet (Tier 1) vs. ER (Tier 3, QL), sertraline hcl oral tablet and oral concentrate (Tier 1) vs. oral capsule (marked E, QL), and all five brand names (CELEXA, LEXAPRO, PROZAC, PAXIL, PAXIL CR, ZOLOFT) marked 'E'. Sertraline tablet was selected as the single class-level preferred agent because it is the only SSRI in this list with zero flags of any kind (no PA/QL/E) on its plain oral tablet -- a judgment call inferred from the tier/flag pattern rather than an explicit 'preferred agent' statement in the document (the PDL lists all six SSRI generics at Tier 1 with no ranking among them), so this single-agent selection is marked 'partial' in spirit but the underlying tier/PA/QL data for every named agent is verbatim-verified. The representative 50mg strength and directions are standard prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance). [Audit 2026-12-20: UHC NY CELEXA (brand citalopram) is tier E on p.12; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY LEXAPRO (brand escitalopram) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PROZAC (brand fluoxetine) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PAXIL (brand paroxetine, immediate release) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PAXIL CR (brand paroxetine, controlled release) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZOLOFT (brand sertraline) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
           ],
@@ -61700,7 +61695,7 @@
           "paRequired": [
             {
               "drug": "ACTONEL (brand risedronate)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' plus quantity limit in this NY edition -- per the PDL's own footnote, drugs marked E are excluded from coverage or subject to prior authorization in CT, NJ and NY; a covered generic risedronate equivalent already exists at Tier 3, so the brand is effectively non-formulary rather than a genuine PA-eligible specialty case",
               "sourceIds": [
                 "ny-uhc-commercial-osteoporosis-source-2026-07"
@@ -61710,7 +61705,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - lowest-cost generic (alendronate sodium oral tablet)",
           "verification": "verified",
-          "verificationNote": "Read directly from the PDF fetched at the cited URL (a plain WebFetch call returned only a 'corrupted/encoded' summary per this repo's known uhcprovider.com quirk, but the tool's own result named the local path it had already saved the raw PDF bytes to; opening that path with PyMuPDF (fitz) yielded full readable text). Page 1 (0-indexed) confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Metabolic Bone Disease Agents - Drugs for Osteoporosis' section is on the page whose footer reads '44' and 'CT, NJ and NY,' confirming this edition applies to New York commercial plans, directly beneath the standing note 'Drugs listed as E or ST are subject to Prior Authorization in CT, NJ and NY.' Page 4 (0-indexed) supplies the symbol legend: E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; SP = specialty medication. Confirmed verbatim from the table: alendronate sodium oral tablet (Tier 1, no flags), FOSAMAX (Tier 4), ibandronate sodium oral (Tier 2), risedronate sodium oral tablet 150mg/35mg (Tier 3, QL) and 30mg/5mg (Tier 3, no flag), and ACTONEL (E, QL). Alendronate tablet was selected as the class-level preferred agent because it is the only oral bisphosphonate in this list at Tier 1 with zero flags -- the PDL does not use an explicit 'preferred agent' label, so this single-agent selection is a judgment call from the tier/flag pattern, though the underlying tier/flag data for every named agent is verbatim-verified. The representative 70mg once-weekly strength and directions are standard FDA-label prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance).",
+          "verificationNote": "Read directly from the PDF fetched at the cited URL (a plain WebFetch call returned only a 'corrupted/encoded' summary per this repo's known uhcprovider.com quirk, but the tool's own result named the local path it had already saved the raw PDF bytes to; opening that path with PyMuPDF (fitz) yielded full readable text). Page 1 (0-indexed) confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Metabolic Bone Disease Agents - Drugs for Osteoporosis' section is on the page whose footer reads '44' and 'CT, NJ and NY,' confirming this edition applies to New York commercial plans, directly beneath the standing note 'Drugs listed as E or ST are subject to Prior Authorization in CT, NJ and NY.' Page 4 (0-indexed) supplies the symbol legend: E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; SP = specialty medication. Confirmed verbatim from the table: alendronate sodium oral tablet (Tier 1, no flags), FOSAMAX (Tier 4), ibandronate sodium oral (Tier 2), risedronate sodium oral tablet 150mg/35mg (Tier 3, QL) and 30mg/5mg (Tier 3, no flag), and ACTONEL (E, QL). Alendronate tablet was selected as the class-level preferred agent because it is the only oral bisphosphonate in this list at Tier 1 with zero flags -- the PDL does not use an explicit 'preferred agent' label, so this single-agent selection is a judgment call from the tier/flag pattern, though the underlying tier/flag data for every named agent is verbatim-verified. The representative 70mg once-weekly strength and directions are standard FDA-label prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance). [Audit 2026-12-20: UHC NY ACTONEL (brand risedronate) is tier E on p.44; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
           "sourceIds": [
             "ny-uhc-commercial-osteoporosis-source-2026-07"
           ],
@@ -61895,7 +61890,7 @@
           "paRequired": [
             {
               "drug": "EVISTA (brand raloxifene)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' alone in this NY edition, with no separate PA/QL/SP call-out -- per the PDL's CT/NJ/NY footnote this means excluded from coverage or subject to PA, and since the AB-rated generic raloxifene hcl is covered cleanly at Tier 2, the brand is effectively non-formulary",
               "sourceIds": [
                 "ny-uhc-commercial-osteoporosis-source-2026-07"
@@ -61905,7 +61900,7 @@
           "stepTherapy": null,
           "tier": "Tier 2 - mid-range cost, H-PA (health-care-reform preventive, prior authorization)",
           "verification": "verified",
-          "verificationNote": "Read directly from the PDF fetched at the cited URL (WebFetch's own extraction returned only a 'corrupted/encoded' summary per this repo's known uhcprovider.com quirk, but the tool's result named the local path it had already saved the raw PDF bytes to; opening that path with PyMuPDF (fitz) yielded full readable text). Page 1 (0-indexed) confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Metabolic Bone Disease Agents - Drugs for Osteoporosis' section (page footer '44,' 'CT, NJ and NY') lists, verbatim: raloxifene hcl (Tier 2, H-PA) and EVISTA (E, no other flag). Page 4 (0-indexed) supplies the symbol legend confirming H-PA = 'May be part of health care reform preventive with prior authorization' and E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' Only one SERM (raloxifene) is named in this class per the task scope, and it's the sole entry on the PDL for that mechanism -- no separate 'alternatives' exist within the SERM class itself. The representative 60mg once-daily strength/directions are standard FDA-label prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance).",
+          "verificationNote": "Read directly from the PDF fetched at the cited URL (WebFetch's own extraction returned only a 'corrupted/encoded' summary per this repo's known uhcprovider.com quirk, but the tool's result named the local path it had already saved the raw PDF bytes to; opening that path with PyMuPDF (fitz) yielded full readable text). Page 1 (0-indexed) confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Metabolic Bone Disease Agents - Drugs for Osteoporosis' section (page footer '44,' 'CT, NJ and NY') lists, verbatim: raloxifene hcl (Tier 2, H-PA) and EVISTA (E, no other flag). Page 4 (0-indexed) supplies the symbol legend confirming H-PA = 'May be part of health care reform preventive with prior authorization' and E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York.' Only one SERM (raloxifene) is named in this class per the task scope, and it's the sole entry on the PDL for that mechanism -- no separate 'alternatives' exist within the SERM class itself. The representative 60mg once-daily strength/directions are standard FDA-label prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance). [Audit 2026-12-20: UHC NY EVISTA (brand raloxifene) is tier E on p.44; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
           "sourceIds": [
             "ny-uhc-commercial-osteoporosis-source-2026-07"
           ],
@@ -88493,7 +88488,7 @@
           "paRequired": [
             {
               "drug": "PRADAXA ORAL CAPSULE (brand dabigatran)",
-              "outcome": "nonformulary",
+              "outcome": "pa",
               "reason": "Marked 'E' - excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York (this PDL's footprint); the generic dabigatran etexilate mesylate is Tier 2 with only a quantity limit",
               "sourceIds": [
                 "ny-uhc-commercial-doac-source-202609"
@@ -88511,7 +88506,7 @@
           "stepTherapy": null,
           "tier": "Tier 2 (mid-range cost option, per the PDL's own tier legend)",
           "verification": "partial",
-          "verificationNote": "Fetched the full 80-page PDF directly via curl with a browser User-Agent (uhcprovider.com 403s WebFetch's safe-browsing check but not a plain curl) and read it locally with PyPDF2/Read. Page 1 confirms publisher 'UnitedHealthcare & affiliated companies' and 'Effective: January 1, 2026', matching the payer and the source URL's own filename. Pages 4-5 give the tier legend (Tier 1 = lowest cost, Tier 2 = mid-range, Tier 3 = highest) and the symbol key, including 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly relevant since this record is for the NY footprint. Page 11's 'Anticoagulants - Drugs to Treat or Prevent Blood Clots' section was read verbatim and lists exactly nine lines relevant here: dabigatran etexilate mesylate (Tier 2, QL), ELIQUIS TABLET (Tier 2, QL), jantoven (Tier 1), PRADAXA ORAL CAPSULE (Tier E, QL), rivaroxaban (Tier 2, QL), warfarin sodium oral (Tier 1), and XARELTO (Tier 2, QL) - plus two non-DOAC anticoagulants (enoxaparin/LOVENOX) excluded from this record. Directly verified: apixaban is listed only as brand ELIQUIS (no generic apixaban line anywhere in the document, consistent with generic apixaban not yet having launched in the US as of this Jan 2026 effective date under ongoing patent-settlement exclusivity), at Tier 2 with only a quantity limit (no PA/step) - this is the basis for choosing it as the preferred agent (also the most commonly prescribed, guideline-favored DOAC nationally) and for genericAvailable:false and preferredRestriction:null. Also directly verified: both the rivaroxaban generic and brand XARELTO sit at the identical Tier 2/QL, so no brand-over-generic tier steering is evidenced (boglActive:false); dabigatran's brand PRADAXA carries the 'E' flag (excluded/PA in NY) while its generic is clean Tier 2. The one INFERRED (not directly confirmed) data point is edoxaban/Savaysa: it does not appear anywhere in the document, and since the PDL states it covers only 'the most commonly prescribed medications' rather than every approved drug, its absence is treated as non-formulary but this is an inference from silence, not a read PA-criteria statement - hence overall verification is 'partial' rather than 'verified' despite the preferred-agent data being read verbatim with the effective date visible.",
+          "verificationNote": "Fetched the full 80-page PDF directly via curl with a browser User-Agent (uhcprovider.com 403s WebFetch's safe-browsing check but not a plain curl) and read it locally with PyPDF2/Read. Page 1 confirms publisher 'UnitedHealthcare & affiliated companies' and 'Effective: January 1, 2026', matching the payer and the source URL's own filename. Pages 4-5 give the tier legend (Tier 1 = lowest cost, Tier 2 = mid-range, Tier 3 = highest) and the symbol key, including 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly relevant since this record is for the NY footprint. Page 11's 'Anticoagulants - Drugs to Treat or Prevent Blood Clots' section was read verbatim and lists exactly nine lines relevant here: dabigatran etexilate mesylate (Tier 2, QL), ELIQUIS TABLET (Tier 2, QL), jantoven (Tier 1), PRADAXA ORAL CAPSULE (Tier E, QL), rivaroxaban (Tier 2, QL), warfarin sodium oral (Tier 1), and XARELTO (Tier 2, QL) - plus two non-DOAC anticoagulants (enoxaparin/LOVENOX) excluded from this record. Directly verified: apixaban is listed only as brand ELIQUIS (no generic apixaban line anywhere in the document, consistent with generic apixaban not yet having launched in the US as of this Jan 2026 effective date under ongoing patent-settlement exclusivity), at Tier 2 with only a quantity limit (no PA/step) - this is the basis for choosing it as the preferred agent (also the most commonly prescribed, guideline-favored DOAC nationally) and for genericAvailable:false and preferredRestriction:null. Also directly verified: both the rivaroxaban generic and brand XARELTO sit at the identical Tier 2/QL, so no brand-over-generic tier steering is evidenced (boglActive:false); dabigatran's brand PRADAXA carries the 'E' flag (excluded/PA in NY) while its generic is clean Tier 2. The one INFERRED (not directly confirmed) data point is edoxaban/Savaysa: it does not appear anywhere in the document, and since the PDL states it covers only 'the most commonly prescribed medications' rather than every approved drug, its absence is treated as non-formulary but this is an inference from silence, not a read PA-criteria statement - hence overall verification is 'partial' rather than 'verified' despite the preferred-agent data being read verbatim with the effective date visible. [Audit 2026-12-20: UHC NY PRADAXA ORAL CAPSULE (brand dabigatran) is tier E on p.11; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
           "sourceIds": [
             "ny-uhc-commercial-doac-source-202609"
           ],

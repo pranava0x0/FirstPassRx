@@ -540,7 +540,7 @@
       "paRequired": [
         {
           "drug": "CELEXA (brand citalopram)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' in this NY-specific PDL edition -- excluded from coverage or requires prior authorization in NY, since AB-rated generic citalopram is available at Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -548,7 +548,7 @@
         },
         {
           "drug": "LEXAPRO (brand escitalopram)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' -- excluded/PA in NY; generic escitalopram is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -556,7 +556,7 @@
         },
         {
           "drug": "PROZAC (brand fluoxetine)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' -- excluded/PA in NY; generic fluoxetine is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -564,7 +564,7 @@
         },
         {
           "drug": "PAXIL (brand paroxetine, immediate release)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' -- excluded/PA in NY; generic paroxetine tablet is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -572,7 +572,7 @@
         },
         {
           "drug": "PAXIL CR (brand paroxetine, controlled release)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E', quantity limit -- excluded/PA in NY; generic paroxetine is available",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -580,7 +580,7 @@
         },
         {
           "drug": "ZOLOFT (brand sertraline)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' -- excluded/PA in NY; generic sertraline is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-ssris-source-2026-07"
@@ -598,7 +598,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - lowest-cost generic (sertraline hcl oral tablet)",
       "verification": "verified",
-      "verificationNote": "Read directly from the PDF fetched at the cited URL (200 OK via curl with a browser User-Agent; a plain WebFetch call was not attempted given the known uhcprovider.com pattern documented in this repo's CLAUDE.md). Page 1 confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Antidepressants - Drugs for Depression' section spans pages 12-13, and the page footer on 12-14 reads 'CT, NJ and NY,' confirming this edition applies to New York commercial plans. Page 5 supplies the symbol legend: 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; ST = step therapy. Confirmed verbatim from the table: citalopram hydrobromide oral tablet (Tier 1), escitalopram oxalate oral tablet (Tier 1) / oral solution (Tier 2), fluoxetine hcl oral capsule/solution (Tier 1) vs. oral tablet 10/20/60mg (Tier 3, QL on the 10mg), fluvoxamine maleate (Tier 1) vs. ER (Tier 3, QL), paroxetine hcl oral tablet (Tier 1) vs. ER (Tier 3, QL), sertraline hcl oral tablet and oral concentrate (Tier 1) vs. oral capsule (marked E, QL), and all five brand names (CELEXA, LEXAPRO, PROZAC, PAXIL, PAXIL CR, ZOLOFT) marked 'E'. Sertraline tablet was selected as the single class-level preferred agent because it is the only SSRI in this list with zero flags of any kind (no PA/QL/E) on its plain oral tablet -- a judgment call inferred from the tier/flag pattern rather than an explicit 'preferred agent' statement in the document (the PDL lists all six SSRI generics at Tier 1 with no ranking among them), so this single-agent selection is marked 'partial' in spirit but the underlying tier/PA/QL data for every named agent is verbatim-verified. The representative 50mg strength and directions are standard prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance).",
+      "verificationNote": "Read directly from the PDF fetched at the cited URL (200 OK via curl with a browser User-Agent; a plain WebFetch call was not attempted given the known uhcprovider.com pattern documented in this repo's CLAUDE.md). Page 1 confirms the document is UnitedHealthcare's '2026 Prescription Drug List,' Effective January 1, 2026, publisher 'UnitedHealthcare & affiliated companies.' The 'Antidepressants - Drugs for Depression' section spans pages 12-13, and the page footer on 12-14 reads 'CT, NJ and NY,' confirming this edition applies to New York commercial plans. Page 5 supplies the symbol legend: 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York'; PA = prior authorization required; QL = quantity limit; ST = step therapy. Confirmed verbatim from the table: citalopram hydrobromide oral tablet (Tier 1), escitalopram oxalate oral tablet (Tier 1) / oral solution (Tier 2), fluoxetine hcl oral capsule/solution (Tier 1) vs. oral tablet 10/20/60mg (Tier 3, QL on the 10mg), fluvoxamine maleate (Tier 1) vs. ER (Tier 3, QL), paroxetine hcl oral tablet (Tier 1) vs. ER (Tier 3, QL), sertraline hcl oral tablet and oral concentrate (Tier 1) vs. oral capsule (marked E, QL), and all five brand names (CELEXA, LEXAPRO, PROZAC, PAXIL, PAXIL CR, ZOLOFT) marked 'E'. Sertraline tablet was selected as the single class-level preferred agent because it is the only SSRI in this list with zero flags of any kind (no PA/QL/E) on its plain oral tablet -- a judgment call inferred from the tier/flag pattern rather than an explicit 'preferred agent' statement in the document (the PDL lists all six SSRI generics at Tier 1 with no ranking among them), so this single-agent selection is marked 'partial' in spirit but the underlying tier/PA/QL data for every named agent is verbatim-verified. The representative 50mg strength and directions are standard prescribing convention, not stated in the PDL (which lists drug names/tiers/flags only, no dosing guidance). [Audit 2026-12-20: UHC NY CELEXA (brand citalopram) is tier E on p.12; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY LEXAPRO (brand escitalopram) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PROZAC (brand fluoxetine) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PAXIL (brand paroxetine, immediate release) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY PAXIL CR (brand paroxetine, controlled release) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZOLOFT (brand sertraline) is tier E on p.13; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
       "sourceIds": [
         "ny-uhc-commercial-ssris-source-2026-07"
       ],
