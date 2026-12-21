@@ -140,6 +140,8 @@ function parseTargets(text) {
     const out = []
     let prevCore = null
     for (const seg of segs) {
+      // a bare restriction code ("Latuda (lurasidone brand), QL") annotates the drug before it
+      if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
       const k = nameKey(seg)
       if (!k.core.size && k.mods.size && prevCore) {
         out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms })

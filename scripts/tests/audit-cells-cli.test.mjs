@@ -357,6 +357,7 @@ test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
         { drug: 'atorvastatin', reason: 'tier E: PA in this state', outcome: 'pa', sourceIds: ['pdl'] },
         { drug: 'rosuvastatin', reason: 'tier E, step therapy', outcome: 'step', sourceIds: ['pdl'] },
         { drug: 'simvastatin', reason: 'tier 3, PA', outcome: 'pa', sourceIds: ['pdl'] },
+        { drug: 'pravastatin (brand), QL', reason: 'tier E, QL', outcome: 'pa', sourceIds: ['pdl'] },
       ] })
     const guide = (id, stateCode, url) => ({ id, stateCode, references: [{ id: 'pdl', url }], records: [record(url)] })
     writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
@@ -364,7 +365,7 @@ test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
     ] }))
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [uhc]: { sha256: 'uhc' }, [other]: { sha256: 'other' } }))
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url: uhc, sha256: 'uhc', minRows: 1 }, { url: other, sha256: 'other', minRows: 1 }]))
-    const rows = [['lisinopril', '1'], ['atorvastatin', 'E'], ['rosuvastatin', 'E'], ['simvastatin', '3']]
+    const rows = [['lisinopril', '1'], ['atorvastatin', 'E'], ['rosuvastatin', 'E'], ['simvastatin', '3'], ['pravastatin', 'E']]
       .map(([drug, tier]) => ({ drug: `${drug} tablet 10 mg`, tier, flags: ['QL'], raw: drug }))
     writeFileSync(join(root, 'data-gathering/rows/uhc.json'), JSON.stringify({ sha256: 'uhc', script_signature: readerSignature, layout: 'uhc-commercial-mupdf', rows }))
     writeFileSync(join(root, 'data-gathering/rows/other.json'), JSON.stringify({ sha256: 'other', script_signature: readerSignature, layout: 'uhc-md-pdp-mupdf', rows }))
@@ -375,9 +376,9 @@ test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
       for (const cell of JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells)
         statuses[cell.guide] = cell.checks.filter(c => c.kind === 'paRequired').map(c => c.status)
     }
-    assert.deepEqual(statuses['ny-x'], ['OK', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'E backs PA, not step; tier 3 backs neither')
-    assert.deepEqual(statuses['ky-x'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'outside CT/NJ/NY, E is not PA')
-    assert.deepEqual(statuses['ny-y'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'the rule belongs to the UHC commercial key only')
+    assert.deepEqual(statuses['ny-x'], ['OK', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'OK'], 'E backs PA, not step; tier 3 backs neither; a trailing ", QL" is a flag, not a drug')
+    assert.deepEqual(statuses['ky-x'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'outside CT/NJ/NY, E is not PA')
+    assert.deepEqual(statuses['ny-y'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'the rule belongs to the UHC commercial key only')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
