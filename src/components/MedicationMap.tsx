@@ -24,6 +24,7 @@ import {
 import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PaLawNotes } from './PaLawNotes'
 import { CashBlock, CopayBlock } from './CashAndCopay'
+import { PlanPickLine } from './PlanPick'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -324,6 +325,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
                 </p>
                 {cell.labels.length > 0 && <p className="med-note">Listed as: {cell.labels.join('; ')}</p>}
                 <CellLaw stateCode={state.stateCode} plan={plan} cell={cell} />
+                <PlanPickLine pick={cell.pick} guideId={cell.guideId} payerId={plan.payer.id} classId={cell.classId} />
                 <dl className="med-kv">
                   <dt>Tier</dt>
                   <dd>{cell.tier ?? '—'}</dd>

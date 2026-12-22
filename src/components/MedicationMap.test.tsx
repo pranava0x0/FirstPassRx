@@ -132,3 +132,16 @@ it('offers a state’s most-claimed Part D drugs as an entry point, only for dru
   // A drug with no catalog product is left out, not linked.
   expect(screen.queryByText(/Zzzzzmab/)).toBeNull()
 })
+
+it('names the plan’s pick under a PA cell, linked to By plan, and nothing under a covered cell', async () => {
+  window.history.replaceState({}, '', `/?med=${encodeURIComponent(YEZTUGO)}&state=VA`)
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  render(<MedicationMap />)
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
+  const links = within(panel).getAllByRole('link', { name: 'Open this class in By plan' })
+  expect(links[0]).toHaveAttribute('href', expect.stringMatching(/^\?guide=va-hiv&plan=[\w-]+&class=[\w-]+$/))
+  for (const link of links) {
+    const cell = link.closest('.med-cell')!
+    expect(cell.querySelector('.med-status')!.className).toMatch(/--(pa|nonformulary|notListed)$/)
+  }
+})
