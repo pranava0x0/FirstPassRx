@@ -1,9 +1,15 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { productKey } from './medicationEntries.mjs'
+import { preferredLabel, productKey } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
-import { coverageDenied, coverageUnconfirmed, statesPaRequired } from './paRequest'
+import {
+  coverageDenied,
+  coverageUnconfirmed,
+  noteRequiresReview,
+  preferredPaItem,
+  statesPaRequired,
+} from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -56,6 +62,8 @@ export interface MedCell {
   item: PaItem | null
   verification: FormularyRecord['verification'] | null
   sources: Reference[]
+  /** On a PA, not-covered or not-listed cell: what the plan offers instead (see planPick). */
+  pick: PlanPick | null
   /** The guide's capture date and the record's own review date. */
   capturedAt: string
   lastReviewed: string | null
@@ -122,6 +130,13 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
 }
 
 export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
+  const cell = statusCell(guide, record, classId, label)
+  const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
+  return { ...cell, pick: record && barred ? planPick(record, label) : null }
+}
+
+/** The one status rule: what this record says about the product. */
+function statusCell(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): Omit<MedCell, 'pick'> {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
   if (!record || record.verification === 'example')
     return {
@@ -180,6 +195,51 @@ export function cellFor(guide: GuideView, record: FormularyRecord | undefined, c
     ...top,
     labels: [...new Set(hits.map((h) => h.label))],
     sources: guide.resolveSources([...new Set(hits.flatMap((h) => h.f.sources))]),
+  }
+}
+
+/** The plan's own pick in a class, or why none can be offered. */
+export type PlanPick =
+  | { name: string; tier: string | null; restriction: string | null; alternatives: string[] }
+  | { reason: string }
+
+const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
+
+/**
+ * What to try instead of `drug` on this record: the plan's pick and the listed alternatives that carry no
+ * barrier. Null when we hold no confirmed pick to offer, or when `drug` is the pick itself.
+ */
+export function planPick(record: FormularyRecord, drug?: string): PlanPick | null {
+  if (record.verification === 'example') return null
+  if (record.noCoveredAgent)
+    return {
+      reason: ["This plan's list names no drug in this class in our data.", record.preferredRestriction]
+        .filter(Boolean)
+        .join(' '),
+    }
+  const name = preferredLabel(record.preferredAgent)
+  const asked = drug ? productKey(drug, aliases) : ''
+  if (asked && asked === productKey(name, aliases)) return null
+  if (coverageDenied(record)) return null
+  const review = preferredPaItem(record)
+  const unconfirmed = coverageUnconfirmed(record)
+  if (review && (statesPaRequired(record) || !unconfirmed))
+    return { reason: `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` }
+  if (unconfirmed) return null
+  // An alternative's own note can say it needs PA, and the same product can also sit in paRequired.
+  const alternatives = (record.alternatives ?? [])
+    .filter(
+      (a) =>
+        !noteRequiresReview(a.note ?? '') &&
+        productKey(a.drug, aliases) !== asked &&
+        !productFindings(record, a.drug).some((f) => f.item),
+    )
+    .map((a) => a.drug)
+  return {
+    name,
+    tier: record.tier ?? null,
+    restriction: record.preferredRestriction ?? null,
+    alternatives: [...new Set(alternatives)],
   }
 }
 
