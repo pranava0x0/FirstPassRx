@@ -170,6 +170,19 @@ describe('status of one plan', () => {
     expect(uhc(g, DOVATO).status).toBe('alternative')
     expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
   })
+  it('an alternative whose own note states PA or step is a barrier, with the note as the reason', () => {
+    const alt = (note: string) =>
+      uhc(tnWith((r) => { biktarvyPick(r); r.alternatives = [{ drug: DOVATO, note, sourceIds: r.coverageSourceIds }] }), DOVATO)
+    const pa = alt('Tier 2, PA required, quantity limit -- covered alternative')
+    expect(pa.status).toBe('pa')
+    expect(pa.cells[0]).toMatchObject({ restriction: 'Tier 2, PA required, quantity limit -- covered alternative', item: { outcome: 'pa', drug: DOVATO } })
+    expect(alt('Tier 2 ST; QL').status).toBe('pa')
+    expect(alt('Preferred; clinical criteria apply (p. 23)').status).toBe('pa')
+    // A note that says this listing needs no PA stays a clean alternative, whatever else it mentions.
+    expect(alt('Tier 4 on p.8, no PA, step or QL printed').status).toBe('alternative')
+    expect(alt('Preferred (no PA); only the tablet form; the capsule requires PA.').status).toBe('alternative')
+    expect(alt('Tier 3, QL; still covered, no explicit step-therapy code').status).toBe('alternative')
+  })
   it('an illustrative record is unknown', () => {
     expect(uhc(tnWith((r) => { r.verification = 'example' })).status).toBe('unknown')
   })

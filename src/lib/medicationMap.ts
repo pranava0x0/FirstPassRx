@@ -2,11 +2,11 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { labelKey, productFindings } from './medicationLookup'
+import { ALTERNATIVE_WITH_REVIEW, labelKey, productFindings } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
-  noteRequiresReview,
+  alternativeNeedsReview,
   preferredPaItem,
   statesPaRequired,
 } from './paRequest'
@@ -167,6 +167,10 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
     // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
     // preferred pick (with or without its own PA): the record's tier and restriction.
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
+    // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
+    // with the note as the reason so the state's decision clock shows beside it.
+    if (f.label === ALTERNATIVE_WITH_REVIEW)
+      return { status: 'pa' as MedStatus, tier: null, restriction: f.detail, item: { drug: f.matched, outcome: 'pa' as const, reason: f.detail, sourceIds: f.sources } }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
@@ -205,9 +209,6 @@ export type PlanPick =
 
 const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
 
-// Formulary notes also write step therapy as the bare code "ST"; "no PA/ST" is the opposite.
-const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)\s+(?:(?:PA|ST|QL)\**(?:\s*(?:\/|,|or|and)\s*)?)+/gi, ' '))
-
 /**
  * What to try instead of `drug` on this record: the plan's pick and the listed alternatives that carry no
  * barrier. Null when we hold no confirmed pick to offer, or when `drug` is the pick itself.
@@ -234,8 +235,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
   const alternatives = (record.alternatives ?? [])
     .filter(
       (a) =>
-        !noteRequiresReview(a.note ?? '') &&
-        !stepCoded(a.note ?? '') &&
+        !alternativeNeedsReview(a.note) &&
         productKey(a.drug, aliases) !== asked &&
         !productFindings(record, a.drug).some((f) => f.item),
     )
