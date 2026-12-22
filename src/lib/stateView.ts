@@ -194,6 +194,10 @@ export function productsClearingEveryPlan(guide: GuideView, classId: string): st
   for (const payer of guide.payers) {
     const record = guide.getRecord(payer.id, classId)
     if (!isReal(record)) return []
+    // A pick behind a barrier beside a "clean" alternative usually means a class-wide rule the alternative's
+    // note does not repeat (Texas Medicaid statins: a duplicate-therapy PA on every statin, stated only on the
+    // pick). So the claim is made only when every plan's own pick is clear.
+    if (pickStatus(guide, record) !== 'clear') return []
     // Every listing of the product on this plan has to be clear: a plan that lists one strength freely and
     // another behind PA does not clear the product.
     const clear = new Map<string, boolean>()

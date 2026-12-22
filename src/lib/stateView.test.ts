@@ -104,7 +104,9 @@ describe('classViews', () => {
   })
   it('agrees on the pick but one plan has a barrier: never "same"', () => {
     const g = guide([record('a', 'lisinopril', { alternatives: [alt('ramipril')] }), record('b', 'lisinopril', { preferredRestriction: 'PA required', alternatives: [alt('ramipril')] })])
-    expect(summary(g)).toMatchObject({ kind: 'sameBarrier', clearPlans: 1, clears: ['ramipril'] })
+    // A pick behind a barrier beside a clean-looking alternative usually means a class-wide rule
+    // (Texas Medicaid statins), so nothing is said to clear every plan.
+    expect(summary(g)).toMatchObject({ kind: 'sameBarrier', clearPlans: 1, clears: [] })
   })
   it('plans differ, and a product that is only an alternative on one plan clears both', () => {
     const g = guide([record('a', 'lisinopril'), record('b', 'ramipril', { alternatives: [alt('lisinopril oral solution'), alt('benazepril')] })])
