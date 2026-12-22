@@ -1530,5 +1530,68 @@ class ArkansasPdl(unittest.TestCase):
             self.rows([seg(54, 149.1, 'Updated: 07/01/2025')])
 
 
+class IdahoPdl(unittest.TestCase):
+    """Fixture modelled on pp.2, 3, 23 and 25 of the 2026-09-01 Idaho Medicaid PDL."""
+
+    COLS = (36.0, 216.0, 396.0)
+
+    def page(self) -> list[dict]:
+        return [seg(35.8, 124, 'ANALGESICS, OPIOID – LONG-ACTING {CC}'),
+                seg(90.4, 136, 'Preferred Agents'), seg(260.6, 136, 'Non-Preferred Agents'),
+                seg(448.3, 136, 'Additional Criteria'),
+                seg(35.8, 147, 'BELBUCA (buprenorphine buccal film)'), seg(216.0, 147, 'buprenorphine transdermal'),
+                seg(396.0, 147, '■ Link to PA Form for Opioid Analgesics'),
+                seg(35.8, 159, 'morphine ER tablets'), seg(216.0, 159, 'fentanyl transdermal {CC}'),
+                seg(432.0, 159, 'continued criteria'),
+                seg(35.8, 341, 'ANALGESICS, OPIOID – SHORT-ACTING {CC,}'), seg(35.8, 353, 'QTY'),
+                seg(90.4, 363, 'Preferred Agents'), seg(255.0, 363, 'Non-Preferred Agents {CC}'),
+                seg(35.8, 375, 'oxycodone tablets, capsules, solution,'), seg(39.1, 386, 'concentrate and oral syringe'),
+                seg(35.8, 500, 'HIV AGENTS'),
+                seg(90.4, 512, 'Preferred Agents'), seg(260.6, 512, 'Non-Preferred Agents'),
+                seg(219.0, 523, 'Combination Products – Multiple Classes'),
+                seg(35.8, 535, 'BIKTARVY'), seg(216.0, 535, 'efavirenz/lamivudine/tenofovir disoproxil'),
+                seg(35.8, 546, '(bictegravir/emtricitabine/tenofovir'), seg(216.0, 546, 'fumarate (SYMFI)'),
+                seg(35.8, 557, 'alafenamide)'), seg(216.0, 557, 'INVOKAMET XR (canagliflozin/metformin'),
+                seg(216.0, 568, 'SEGLUROMET (ertugliflozin/metformin)'),
+                seg(35.8, 579, 'REPATHA sureclick, syringe'), seg(39.4, 590, '(evolocumab){PC}')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.IdahoState()
+        headings = {'ANALGESICS, OPIOID – LONG-ACTING {CC}', 'ANALGESICS, OPIOID – SHORT-ACTING {CC,}', 'QTY', 'HIV AGENTS'}
+        P.parse_idaho_segments(segments, lambda g: g['text'] in headings, self.COLS, state, 3,
+                               lambda g: g['text'].startswith('Combination Products'))
+        return P.idaho_rows(state.items)
+
+    def test_columns_codes_criteria_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'BELBUCA (buprenorphine buccal film)', 'buprenorphine transdermal', 'morphine ER tablets',
+            'fentanyl transdermal', 'oxycodone tablets, capsules, solution, concentrate and oral syringe',
+            'BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)',
+            'efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)', 'INVOKAMET XR (canagliflozin/metformin',
+            'SEGLUROMET (ertugliflozin/metformin)', 'REPATHA sureclick, syringe (evolocumab)'])
+        belbuca = rows['BELBUCA (buprenorphine buccal film)']
+        self.assertEqual((belbuca['status'], belbuca['flags'], belbuca['section']),
+                         ('Preferred', ['PA'], 'ANALGESICS, OPIOID – LONG-ACTING'))
+        self.assertIn('criteria: Link to PA Form for Opioid Analgesics continued criteria', belbuca['notes'])
+        fentanyl = rows['fentanyl transdermal']
+        self.assertEqual((fentanyl['status'], fentanyl['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('codes: CC', fentanyl['notes'])
+        oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
+        self.assertEqual((oxy['section'], oxy['flags']), ('ANALGESICS, OPIOID – SHORT-ACTING', ['PA', 'QL']))
+        biktarvy = rows['BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)']
+        self.assertEqual((biktarvy['status'], biktarvy['flags'], biktarvy['subsection']),
+                         ('Preferred', [], 'Combination Products – Multiple Classes'))
+        self.assertEqual(rows['efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)']['status'], 'Non-preferred')
+        repatha = rows['REPATHA sureclick, syringe (evolocumab)']
+        self.assertEqual((repatha['status'], repatha['flags']), ('Preferred', ['PA']))
+
+    def test_products_need_a_class(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([seg(35.8, 147, 'BELBUCA (buprenorphine buccal film)')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(35.8, 124, 'ANALGESICS, OPIOID – LONG-ACTING {CC}'), seg(39.4, 147, 'syringe')])
+
+
 if __name__ == '__main__':
     unittest.main()
