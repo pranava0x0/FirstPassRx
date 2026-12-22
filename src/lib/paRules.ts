@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { PaItem, PayerMeta } from '../types/formulary'
-import { BAN_MARKER, GROUP_ONLY, NO_CLOCK } from './paRulesCopy'
+import { BAN_MARKER, GROUP_ONLY, NO_CLOCK, renewalNote } from './paRulesCopy'
 
 /**
  * Which prior-authorization decision clock and which state step-therapy law apply to one plan,
@@ -16,6 +16,10 @@ interface FederalClock {
   standardDeadline: string
   urgentDeadline?: string
   emergencySupply?: string
+  /** When the clock starts, where the rule says something other than "on receipt of the request". */
+  startsNote?: string
+  /** The rule covers requests for a drug the plan does not cover, not every prior authorization. */
+  exceptionOnly?: boolean
   citation: string
   url: string
 }
@@ -30,12 +34,16 @@ interface StateStepTherapy {
   urgentDeadline?: string | null
   deemedApproved?: boolean | null
   quote?: string | null
+  /** ISO date the law takes effect, when that is in the future or recent; plans issued or renewed from it. */
+  effectiveFrom?: string | null
   verified: boolean
 }
 
 interface StatePaDecision {
   standardDeadline?: string | null
   urgentDeadline?: string | null
+  deemedApproved?: boolean | null
+  effectiveFrom?: string | null
   citation?: string | null
   url?: string | null
   verified: boolean
@@ -53,6 +61,14 @@ export interface DecisionClock {
   standardDeadline: string
   urgentDeadline?: string
   emergencySupply?: string
+  /** When the clock starts, if not on receipt of the request (Part D exceptions). */
+  startsNote?: string
+  /** Covers formulary exception requests only: show it for a not-covered drug, not for ordinary PA. */
+  exceptionOnly: boolean
+  /** true only when the verified state entry says a missed deadline grants the request. */
+  deemedGranted: boolean
+  /** A condition on who the rule reaches, e.g. plans issued or renewed from its effective date. */
+  condition?: string
   citation: string
   url: string
   /** A state rule on an employer plan: say that self-funded plans are not bound by it. */
@@ -70,6 +86,8 @@ export interface StepTherapyLaw {
   urgentDeadline?: string
   /** true only when the verified entry says so. */
   deemedApproved: boolean
+  /** A condition on who the law reaches, e.g. plans issued or renewed from its effective date. */
+  condition?: string
   erisaCaveat: boolean
 }
 
@@ -89,10 +107,22 @@ function clockText(text: string | null | undefined): string | undefined {
   return t
 }
 
-function stateClock(file: PaStateRulesFile, stateCode: string, erisaCaveat: boolean): DecisionClock | undefined {
+/** A law with an effective date is not in force before it; undefined effective date means in force. */
+function inForce(effectiveFrom: string | null | undefined, today: string): boolean {
+  return !effectiveFrom || effectiveFrom <= today
+}
+
+/** Local calendar date, YYYY-MM-DD. */
+export function isoToday(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function stateClock(file: PaStateRulesFile, stateCode: string, erisaCaveat: boolean, today: string): DecisionClock | undefined {
   const st = file.states[stateCode]
   const pa = st?.paDecision
   if (!st || !pa || pa.verified !== true || !pa.citation || !pa.url) return undefined
+  if (!inForce(pa.effectiveFrom, today)) return undefined
   const standardDeadline = clockText(pa.standardDeadline)
   if (!standardDeadline) return undefined
   return {
@@ -100,6 +130,9 @@ function stateClock(file: PaStateRulesFile, stateCode: string, erisaCaveat: bool
     label: `${st.name} law`,
     standardDeadline,
     urgentDeadline: clockText(pa.urgentDeadline),
+    exceptionOnly: false,
+    deemedGranted: pa.deemedApproved === true,
+    condition: pa.effectiveFrom ? renewalNote(pa.effectiveFrom) : undefined,
     citation: pa.citation,
     url: pa.url,
     erisaCaveat,
@@ -113,16 +146,20 @@ function federalClock(source: 'medicaid' | 'partD' | 'marketplace', f: FederalCl
     standardDeadline: f.standardDeadline,
     urgentDeadline: f.urgentDeadline,
     emergencySupply: f.emergencySupply,
+    startsNote: f.startsNote,
+    exceptionOnly: f.exceptionOnly === true,
+    deemedGranted: false,
     citation: f.citation,
     url: f.url,
     erisaCaveat: false,
   }
 }
 
-function stepLaw(file: PaStateRulesFile, stateCode: string, segment: Segment): StepTherapyLaw | undefined {
+function stepLaw(file: PaStateRulesFile, stateCode: string, segment: Segment, today: string): StepTherapyLaw | undefined {
   if (!COMMERCIAL.has(segment)) return undefined
   const s = file.states[stateCode]?.stepTherapy
   if (!s || s.hasLaw !== true || s.verified !== true || !s.citation || !s.url) return undefined
+  if (!inForce(s.effectiveFrom, today)) return undefined
   const applies = s.appliesTo ?? ''
   // A law written for group plans alone does not reach individual (exchange) plans.
   if (segment === 'commercial-exchange' && GROUP_ONLY.group.test(applies) && !GROUP_ONLY.individual.test(applies)) return undefined
@@ -137,26 +174,40 @@ function stepLaw(file: PaStateRulesFile, stateCode: string, segment: Segment): S
     standardDeadline: ban ? undefined : clockText(s.standardDeadline),
     urgentDeadline: ban ? undefined : clockText(s.urgentDeadline),
     deemedApproved: !ban && s.deemedApproved === true,
+    condition: s.effectiveFrom ? renewalNote(s.effectiveFrom) : undefined,
     erisaCaveat: segment === 'commercial-employer',
   }
 }
 
-/** The decision clock and step-therapy law for one plan. An unknown segment gets nothing. */
-export function paRules(file: PaStateRulesFile, stateCode: string, segment: Segment | string): PaRules {
+/**
+ * The decision clock and step-therapy law for one plan. An unknown segment gets nothing. A state
+ * law with an effective date after `today` is left out.
+ */
+export function paRules(file: PaStateRulesFile, stateCode: string, segment: Segment | string, today: string = isoToday()): PaRules {
   const seg = segment as Segment
   const { federal } = file.meta
   if (MEDICAID.has(seg)) return { clock: federalClock('medicaid', federal.medicaid) }
   if (seg === 'medicare-part-d') return { clock: federalClock('partD', federal.partD) }
   if (seg === 'commercial-exchange') {
     return {
-      clock: stateClock(file, stateCode, false) ?? federalClock('marketplace', federal.marketplace),
-      stepLaw: stepLaw(file, stateCode, seg),
+      clock: stateClock(file, stateCode, false, today) ?? federalClock('marketplace', federal.marketplace),
+      stepLaw: stepLaw(file, stateCode, seg, today),
     }
   }
   if (seg === 'commercial-employer') {
-    return { clock: stateClock(file, stateCode, true), stepLaw: stepLaw(file, stateCode, seg) }
+    return { clock: stateClock(file, stateCode, true, today), stepLaw: stepLaw(file, stateCode, seg, today) }
   }
   return {}
+}
+
+/**
+ * The clock to show for this barrier. A rule written for formulary exception requests (the federal
+ * Marketplace fallback) is shown only for a drug the plan does not cover.
+ */
+export function clockFor(rules: PaRules | null | undefined, item: PaItem): DecisionClock | undefined {
+  const clock = rules?.clock
+  if (clock?.exceptionOnly && item.outcome !== 'nonformulary') return undefined
+  return clock
 }
 
 /** The step law to show and cite for this barrier: step requests only. */

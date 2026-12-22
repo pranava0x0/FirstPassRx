@@ -27,7 +27,7 @@ import { usePrescriber } from '../lib/prescriber'
 import { usePaGuidance } from '../lib/paGuidance'
 import { LetterOutput } from './LetterOutput'
 import { PaLawNotes } from './PaLawNotes'
-import { stepLawFor, usePaRules } from '../lib/paRules'
+import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PrescriberFields } from './PrescriberFields'
 
 /** One tap each; a native select needs two on a phone. The letter keeps the long wording. */
@@ -199,6 +199,7 @@ export function PaRequest({
       )}
       <PaLawNotes
         rules={rules}
+        clock={clockFor(rules, item)}
         stepLaw={stepLawFor(rules, item)}
         commercial={payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'}
       />

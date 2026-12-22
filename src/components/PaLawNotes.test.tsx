@@ -72,6 +72,29 @@ describe('PA worksheet: decision deadline and state law', () => {
     expect(letterText(container)).not.toMatch(/subject to|Federal Medicaid law/)
   })
 
+  it('exchange plan with no state clock: no exception deadline on an ordinary PA, shown for a not-covered drug', async () => {
+    const paItem: PaItem = { drug: 'Steglatro', sourceIds: ['x'], outcome: 'pa', reason: 'Prior authorization required' }
+    const first = renderIn('ZZ', 'commercial-exchange', paItem)
+    await screen.findByText(/Commercial deadlines depend on state law/)
+    expect(screen.queryByTestId('pa-decision-deadline')).toBeNull()
+    first.unmount()
+    renderIn('ZZ', 'commercial-exchange', { ...paItem, outcome: 'nonformulary', reason: 'Not covered' })
+    expect(await screen.findByTestId('pa-decision-deadline')).toHaveTextContent(/72 hours; urgent or expedited: 24 hours.*formulary exception requests/)
+  })
+
+  it('Part D: says the exception clock starts at the supporting statement', async () => {
+    renderIn('NY', 'medicare-part-d', { drug: 'Steglatro', sourceIds: ['x'], outcome: 'pa', reason: 'Prior authorization required' })
+    expect(await screen.findByTestId('pa-decision-deadline')).toHaveTextContent(/clock starts when the plan receives the prescriber’s supporting statement/)
+  })
+
+  it('Massachusetts commercial: the 2-business-day form rule and that silence grants the request', async () => {
+    renderIn('MA', 'commercial-employer', { drug: 'Steglatro', sourceIds: ['x'], outcome: 'pa', reason: 'Prior authorization required' })
+    const line = await screen.findByTestId('pa-decision-deadline')
+    expect(line).toHaveTextContent(/2 business days after the plan receives a completed request on the Massachusetts standard prior authorization form/)
+    expect(line).toHaveTextContent(/the law treats the request as granted/)
+    expect(line.querySelector('a')).toHaveAttribute('href', 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter176O/Section25')
+  })
+
   it('cites the step law in the prescriber appeal too', async () => {
     const view = { ...getDefaultGuideView(), stateCode: 'VA' }
     const { container } = render(
