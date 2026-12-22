@@ -52,6 +52,11 @@ it does today.
 Not answerable from our data, and not to be implied: covered lives or market share per plan,
 dollar copays, net cost after rebates, and what a plan will decide on an individual request.
 
+## Status
+
+Built 2026-12-22: every item in A and B below. Questions 1, 4, 7 to 12 and 14 to 17 are answered on the page;
+leftovers are in `backlog.md` ("Tab build-out leftovers").
+
 ## Build
 
 Shared rules for all of it:

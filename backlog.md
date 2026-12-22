@@ -164,6 +164,26 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Medium
 
+- **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
+  `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,
+  about 13,800px at 375px): try one compact row per plan per class with details on demand. (2) "By medication" and
+  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (3) Age-only and
+  interaction-only PA notes on alternatives ("PA only under 6 years", "PA if used with clopidogrel"; about 150
+  listings) read as "PA or step": show them as "PA for some patients" instead. (4) The plan's-pick line offers class
+  alternatives that are often another route or device (inhaler to nebulizer): filter to the looked-up product's form
+  when the labels say it. (5) `planDocuments` groups a plan by the first URL it loaded; 18 of 120 plans cite more than
+  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (7) No test checks that
+  every `formularyUrl`, reference and law link is http(s). (8) Back and forward restore only the By state lane.
+  (9) California's standard PA form link returned 403 to a script: open it in a browser and confirm. (10) Gold-card
+  entries have no `appliesTo` text, so the page gives a general line about self-funded and Medicare plans.
+  (11) `statesPaRequired`: a tier "Not on PDL" with restriction "PA required" would read as unconfirmed (no record
+  today). **Impact: medium. Effort: medium.**
+- **(medium, 2026-12-22) Alternatives that state PA belong in `paRequired`.** About 1,150 of 31,519 `alternatives`
+  carry a note that asks for PA, step therapy, a trial or clinical criteria. The site now reads the note
+  (`alternativeBarrier()` in `src/lib/paRequest.ts`), but the field is defined as the barrier-free middle of the
+  ladder: move the unconditional ones, and add a `validate()` rule once the count is zero. **Impact: medium.
+  Effort: medium.**
+
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
