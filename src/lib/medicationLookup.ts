@@ -93,10 +93,18 @@ function strengths(label: string): Strength[] {
   return out
 }
 
+// The key is regex work and labels repeat across thousands of records, so it is computed once per label.
+const keys = new Map<string, string>()
+export function labelKey(label: string): string {
+  let key = keys.get(label)
+  if (key === undefined) keys.set(label, (key = productKey(label, aliases)))
+  return key
+}
+
 export function productFindings(record: FormularyRecord, label: string): (Finding & { matched: string })[] {
-  const key = productKey(label, aliases)
+  const key = labelKey(label)
   if (!key) return []
-  const labels = [...new Set(medicationEntries(record).map((e) => e.label))].filter((l) => productKey(l, aliases) === key)
+  const labels = [...new Set(medicationEntries(record).map((e) => e.label))].filter((l) => labelKey(l) === key)
   const all = labels.flatMap((matched) => findings(record, matched).map((f) => ({ ...f, matched })))
   // A named strength belongs to that finding in every role and plan. If all of a plan's
   // named strengths differ from the request, return no findings (coverage remains unknown).
