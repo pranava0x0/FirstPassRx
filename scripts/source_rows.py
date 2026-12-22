@@ -2122,7 +2122,187 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
     return rows, stats
 
 
+# ---------------------------------------------------------------- state Medicaid PDLs (column layouts)
+#
+# The 2026-12-22 state PDLs print each class as side-by-side status columns (preferred | non-preferred,
+# sometimes a criteria column) with no ruled cells. They share one primitive: spans grouped into
+# physical line segments (one per column on a line), then a per-document rule for which column a
+# segment belongs to, what starts an item and what continues one.
+
+def page_spans(page: Any) -> list[tuple]:
+    """(x0, y0, x1, y1, text, font, size) for every non-blank PyMuPDF span on the page."""
+    return [(s["bbox"][0], s["bbox"][1], s["bbox"][2], s["bbox"][3], s["text"], s["font"], s["size"])
+            for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]
+            if s["text"].strip()]
+
+
+def line_segments(spans: list[tuple], gap: float = 12.0) -> list[dict[str, Any]]:
+    """Group spans into physical lines, split where the horizontal gap marks another column.
+
+    Returns [{x0, x1, y, text, fonts, size}] sorted by (y, x0). Spans that touch are joined without
+    a space ("EPI" + "N" + "EPHRINE"), others with one.
+    """
+    rows: list[list[tuple]] = []
+    for s in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        mid = (s[1] + s[3]) / 2
+        if rows and abs(mid - (rows[-1][0][1] + rows[-1][0][3]) / 2) < 2.5:
+            rows[-1].append(s)
+        else:
+            rows.append([s])
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        row.sort(key=lambda s: s[0])
+        seg: list[tuple] = []
+        for s in row:
+            if seg and s[0] - seg[-1][2] > gap:
+                out.append(_segment(seg))
+                seg = []
+            seg.append(s)
+        out.append(_segment(seg))
+    return sorted((o for o in out if o["text"]), key=lambda o: (round(o["y"], 1), o["x0"]))
+
+
+def _segment(spans: list[tuple]) -> dict[str, Any]:
+    text = ""
+    for i, s in enumerate(spans):
+        if i and s[0] - spans[i - 1][2] > 1.5 and not text.endswith(" "):
+            text += " "
+        text += s[4]
+    lead = next(s for s in spans if s[4].strip())
+    return {"x0": lead[0], "x1": spans[-1][2], "y": min(s[1] for s in spans), "text": norm_space(text),
+            "fonts": {s[5] for s in spans if s[4].strip()}, "size": max(s[6] for s in spans)}
+
+
+def _bold(seg: dict[str, Any]) -> bool:
+    return all("Bold" in f for f in seg["fonts"])
+
+
+def pdl_row(drug: str, preferred: bool, section: str, notes: list[str], flags: list[str], raw: str,
+            **extra: Any) -> dict[str, Any]:
+    status = "Preferred" if preferred else "Non-preferred"
+    # The notes never start a segment with "PA": rowFacts reads such a segment as a conditional PA.
+    flags = list(dict.fromkeys(([] if preferred else ["PA"]) + flags))
+    note = "; ".join([status if preferred else "Non-preferred (requires prior authorization)", *notes])
+    return {"drug": drug, "tier": None, "status": status, "notes": note, "flags": flags,
+            "section": section, "raw": raw, **extra}
+
+
+# Line starts that only ever continue the product above (checked over the 2026-08-04 edition).
+MN_CONT_RE = re.compile(r"(?:\(|\d|W/|PUMP\b|PEN\b|[a-z])")
+MN_ROUTE_ABBREV = [(r"\(TRANSDERM\.?\)", "(TRANSDERMAL)"), (r"\(SUBCUTANE\.?\)", "(SUBCUTANEOUS)"),
+                   (r"\(INTRAMUSC\.?\)", "(INTRAMUSCULAR)"), (r"\(INTRAVEN\.?\)", "(INTRAVENOUS)"),
+                   (r"\bNEB\b", "NEBULIZER"), (r"\bSOLN\b", "SOLUTION"), (r"\bCONC\b", "CONCENTRATE"),
+                   (r"/CLAV\b", "/CLAVULANATE"), (r"\bMED\. ", "MEDICATED "), (r"\(AG\)", "(AUTHORIZED GENERIC)")]
+
+
+def parse_minnesota_segments(segments: list[dict[str, Any]], section: str) -> tuple[list[dict[str, Any]], str]:
+    """MN Uniform PDL: a bold class heading, then Preferred | Nonpreferred lists side by side.
+
+    Each line is one product. A line continues the product above it in that column when it starts
+    with "(", a digit, "W/", "PUMP", "PEN" or a lower-case word, or when the line above ended in
+    "," "-" "/" "&" or a conjunction. "See ..." notes and "*" footnotes (with their indented lines) are not
+    products. The non-preferred column starts at its header (x ~311); preferred text stops by x 301.
+    """
+    rows: list[dict[str, Any]] = []
+    last: dict[int, dict[str, Any]] = {}
+    prev: dict[int, dict[str, Any]] = {}
+    seen: set[tuple[str, int, str]] = set()
+    for seg in segments:
+        text = seg["text"]
+        # A heading can carry one regular-weight letter ("EPI" + "N" + "EPHRINE"), so test the line start.
+        if seg["x0"] < 40 and any("Bold" in f for f in seg["fonts"]):
+            if not text.lower().startswith("section"):
+                section = norm_space(re.sub(r"\s+section\b.*$", "", text, flags=re.I))
+                last, prev = {}, {}
+            continue
+        if _bold(seg):
+            if text in {"Preferred", "Nonpreferred"}:
+                if (text == "Preferred") != (seg["x0"] < 305):
+                    raise ValueError(f"Minnesota column header out of place: {text} at x={seg['x0']:.0f}")
+                last, prev = {}, {}
+            continue
+        if not section:
+            raise ValueError(f"Minnesota product before any class heading: {text}")
+        col = 0 if seg["x0"] < 305 else 1
+        above, prev[col] = prev.get(col), seg
+        if text.upper() == "NONE" or text.startswith("*") or (col == 0 and seg["x0"] > 50):
+            continue
+        if text.startswith("See "):
+            last.pop(col, None)
+            continue
+        wrapped = bool(MN_CONT_RE.match(text)) or (above is not None and seg["y"] - above["y"] < 16 and
+                                                   bool(re.search(r"(?:[,\-/&(]|\b(?:and|or|for|of))$", above["text"], re.I)))
+        if wrapped:
+            if col not in last:
+                if text.startswith("("):
+                    raise ValueError(f"Orphaned Minnesota continuation: {text}")
+                continue  # the line above was a note, not a product
+            row = last[col]
+            joiner = "" if row["drug"].endswith("-") else " "
+            row["drug"] = norm_space(row["drug"] + joiner + text)
+            for pattern, full in MN_ROUTE_ABBREV:
+                row["drug"] = re.sub(pattern, full, row["drug"])
+            row["raw"] = f"{row['raw'].rsplit(' | ', 1)[0]}{joiner}{text} | {row['status']}"
+            continue
+        # A product overprinted onto its neighbour ("EXFORGE HCT (ORAL)LOTREL (ORAL)") is two names.
+        for part in re.split(r"(?<=\))(?=[A-Z])", text):
+            drug = part.strip()
+            for pattern, full in MN_ROUTE_ABBREV:
+                drug = re.sub(pattern, full, drug)
+            if (section, col, drug) in seen:
+                continue
+            seen.add((section, col, drug))
+            row = pdl_row(drug, col == 0, section, [], [], f"{part.strip()} | {'Preferred' if col == 0 else 'Non-preferred'}")
+            rows.append(row)
+            last[col] = row
+    return rows, section
+
+
+def extract_minnesota_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    rows: list[dict[str, Any]] = []
+    layout = "minnesota-pdl-mupdf"
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        section = ""
+        for pn, page in enumerate(document, start=1):
+            segments = line_segments(page_spans(page))
+            if not any(_bold(s) and s["text"] == "Preferred" for s in segments):
+                stats["skipped_pages"].append(pn)
+                continue
+            found, section = parse_minnesota_segments(segments, section)
+            for row in found:
+                row["page"] = pn
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
+    ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
+]
+
+
+def detect_state_pdl(path: Path) -> Optional[Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]:
+    """Pick a state PDL reader from the document's own first-page text, so a path or a reissued URL works."""
+    try:
+        import fitz  # type: ignore
+    except ImportError:
+        return None
+    try:
+        with fitz.open(str(path)) as document:
+            head = norm_space(" ".join(document[i].get_text() for i in range(min(2, len(document)))))
+    except Exception as exc:  # not a PDF PyMuPDF can open: the generic reader reports it
+        LOG.debug("state PDL detection skipped for %s: %s", path, exc)
+        return None
+    return next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
+
+
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    state_reader = detect_state_pdl(path)
+    if state_reader is not None:
+        return state_reader(path)
     if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
         return extract_molina_illinois_pdf(path)
     if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
