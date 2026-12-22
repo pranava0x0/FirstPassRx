@@ -486,6 +486,10 @@ describe('alternativeNeedsReview', () => {
     'Marked "E" with QL -- listed in class but PA-eligible',
     'PREFERRED (PDL p. 149); PA not required age 10 and under (key p. 1)',
     'class criteria (type 2 diabetes and a metformin trial) apply',
+    // "no PA" beside a requirement of its own for some patients
+    'Preferred, no PA; dosing limits apply (p. 22, note 2); PA if used with clopidogrel (Plavix) (DDI, p. 22)',
+    'Tier 1 ($); PA only for members 12 and younger; no PA printed for older members (p. 18)',
+    'Preferred, MC, no PA (PDL p. 20). Legend E (p. 1) may require PA for high-utilization members because a preferred generic is printed in this category.',
     // the marker sits on the listed suspension, ODT or injection itself (Montana, Idaho)
     'Preferred; alternative dosage form requires PA (p. 19)',
     'Preferred; alternative dosage forms require PA (@, p. 13)',
@@ -517,6 +521,11 @@ describe('alternativeNeedsReview', () => {
     'Tier 2; no tier, PA or ST flag printed',
     'Preferred; quantity limit only (PDL p. 10; PA criteria p. 23)',
     'Covered (PDF p. 7); no step printed for these forms',
+    // the PA belongs to another form or to the brand, or is only a quantity limit
+    'Preferred, no PA for tablets; naproxen suspension carries a PA for age 12 and older (AR edit, p.15)',
+    "No PA; '#' means the brand needs PA when the generic exists",
+    'Preferred, no PA; age 6-18 (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
+    'Covered without PA up to 2 units/day; PA above (MHDL p. 64)',
     'Tier 1 (PDF p.51); $0 copay only via exception process for primary prevention',
     'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
     'Not preferred (PDL p. 24); no PA printed. The 50 mg row is non-formulary (PDL p. 25)',
