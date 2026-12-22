@@ -57,7 +57,7 @@ const NOISE = new Set(
     'subcutaneous intravenous intramuscular ophthalmic ophth vaginal rectal film chewable sprinkle packet pack pak ' +
     'hfa mdi dpi diskus ellipta respimat generic generics brand branded preferred non nonpreferred only any all other ' +
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
-    'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act ut mm l w in or and ' +
+    'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
     'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d').split(' '),
 )

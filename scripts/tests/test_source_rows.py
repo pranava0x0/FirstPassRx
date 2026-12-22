@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 from typing import Optional
 import unittest
@@ -1210,6 +1211,77 @@ class VirginiaEnglishPdl(unittest.TestCase):
                              ([w for w in self.fixture() if w[1] not in [82, 96]], [52, 78, 120, 145])]:
             with self.subTest(rules=rules), self.assertRaises(ValueError):
                 P.parse_virginia_words(words, rules)
+
+
+REPO = Path(__file__).parents[2]
+
+
+def seg(x: float, y: float, text: str, bold: bool = False, x1: Optional[float] = None) -> dict:
+    return {'x0': x, 'x1': x1 if x1 is not None else x + len(text) * 5, 'y': y, 'text': text,
+            'fonts': {'Arial-BoldMT' if bold else 'Calibri'}, 'size': 11}
+
+
+def committed_rows(test: unittest.TestCase, name: str, reader: str) -> list[dict]:
+    """Rows from a PDF committed under sources/ (skipped when PyMuPDF is not installed)."""
+    try:
+        import fitz  # noqa: F401
+    except ImportError:
+        test.skipTest('PyMuPDF not installed')
+    path = REPO / 'sources' / name
+    rows, stats = getattr(P, reader)(path)
+    test.assertFalse(stats.get('failed_pages'))
+    return rows
+
+
+def find_row(test: unittest.TestCase, rows: list[dict], drug: str, page: int) -> dict:
+    found = [r for r in rows if r['drug'] == drug and r['page'] == page]
+    test.assertEqual(len(found), 1, f'{drug} on p.{page}: {len(found)} rows')
+    return found[0]
+
+
+class MinnesotaPdl(unittest.TestCase):
+    def test_side_by_side_columns_headings_and_continuations(self) -> None:
+        segments = [seg(36, 10, 'ANGIOTENSIN MODULATORS section updated 8-4-2026', bold=True),
+                    seg(41.6, 25, 'Preferred', bold=True), seg(311, 25, 'Nonpreferred', bold=True),
+                    seg(41.6, 40, 'LISINOPRIL (ORAL)'), seg(311, 40, 'EXFORGE HCT (ORAL)LOTREL (ORAL)'),
+                    seg(311, 53, 'LOTREL (ORAL)'), seg(311, 66, 'CLINDAMYCIN / BENZOYL PEROXIDE (BENZACLIN)'),
+                    seg(311, 79, 'W/PUMP (TOPICAL)'), seg(41.6, 53, 'INSULIN ASPART PROTAMINE INSULIN', x1=293),
+                    seg(41.6, 66, 'PEN (AG) (SUBCUTANE.)'), seg(41.6, 80, '* Not all OTC products are covered'),
+                    seg(59.6, 93, 'NDC lookup website'), seg(311, 92, 'NONE')]
+        rows, section = P.parse_minnesota_segments(segments, '')
+        self.assertEqual(section, 'ANGIOTENSIN MODULATORS')
+        self.assertEqual([(r['drug'], r['status']) for r in rows], [
+            ('LISINOPRIL (ORAL)', 'Preferred'), ('EXFORGE HCT (ORAL)', 'Non-preferred'),
+            ('LOTREL (ORAL)', 'Non-preferred'), ('CLINDAMYCIN / BENZOYL PEROXIDE (BENZACLIN) W/PUMP (TOPICAL)', 'Non-preferred'),
+            ('INSULIN ASPART PROTAMINE INSULIN PEN (AUTHORIZED GENERIC) (SUBCUTANEOUS)', 'Preferred')])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+
+    def test_products_need_a_heading_and_continuations_need_a_product(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(41.6, 40, 'LISINOPRIL (ORAL)')], '')
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(41.6, 40, '(ORAL)')], 'CLASS')
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(330, 25, 'Preferred', bold=True)], 'CLASS')
+
+    def test_committed_edition_pins_known_rows(self) -> None:
+        rows = committed_rows(self, 'mn-medicaid-pdl-2026-08.pdf', 'extract_minnesota_pdf')
+        self.assertEqual(len({(r['page'], r['raw']) for r in rows}), len(rows))
+        self.assertGreaterEqual(len(rows), 1900)
+        expect = [('LISINOPRIL (ORAL)', 5, 'Preferred', 'ANGIOTENSIN MODULATORS'),
+                  ('EXFORGE HCT (ORAL)', 5, 'Non-preferred', 'ANGIOTENSIN MODULATOR COMBINATIONS'),
+                  ('NEXIUM SUSPENSION (ORAL)', 32, 'Preferred', 'PROTON PUMP INHIBITORS'),
+                  ('PROTONIX (ORAL)', 32, 'Non-preferred', 'PROTON PUMP INHIBITORS'),
+                  ('MICONAZOLE NITRATE/ZINC OXIDE/PETROLATUM (VUSION) (TOPICAL)', 10, 'Non-preferred', 'ANTIFUNGALS, TOPICAL'),
+                  ('NEFFY SPRAY (NASAL)', 19, 'Non-preferred', 'EPINEPHRINE, SELF-INJECTED'),
+                  ('LEVALBUTEROL NEBULIZER SOLUTION CONCENTRATE (INHALATION)', 15, 'Non-preferred', 'BRONCHODILATORS, BETA AGONIST')]
+        for drug, page, status, section in expect:
+            with self.subTest(drug=drug):
+                row = find_row(self, rows, drug, page)
+                self.assertEqual((row['status'], row['section']), (status, section))
+                self.assertEqual(row['flags'], [] if status == 'Preferred' else ['PA'])
+        self.assertFalse([r for r in rows if re.search(r'section updated|^(?:Non)?preferred$', r['drug'], re.I)])
 
 
 if __name__ == '__main__':
