@@ -972,8 +972,9 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   first version found it had merged topical into oral/nasal products, IR into ER (Adderall, Ambien, Seroquel,
   Detrol), Brisdelle into paroxetine and naproxen sodium into naproxen, because the key dropped the words
   "ir", "immediate", "topical", "external" and every salt. Rules now: those words stay in the key; only
-  besylate and fumarate may be left out of a key (never sodium, potassium, mesylate, acetate, tartrate,
-  succinate, calcium: they name other products); a bare spelling joins the product's only `~` form, and that
+  HCl and sulfate are left out of a key (as on main); no other salt is, because venlafaxine besylate is not
+  venlafaxine HCl and desvenlafaxine fumarate is not the succinate product. A molecule whose salt is optional
+  everywhere is named in `SAME_PRODUCT_SALTS` (amlodipine besylate), never a rule over salts; a bare spelling joins the product's only `~` form, and that
   is all. `scripts/check-medication-catalog.mjs` reads route and release from each label's own words (not
   from the key, so a key rule cannot hide a merge) and fails on two routes or two releases in one entry;
   `catalogMerges.test.ts` pins named pairs. Compare a key change against the previous catalog before
@@ -984,6 +985,8 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (`coverageUnconfirmed`, `statesPaRequired`), and a pick whose tier is "Not covered" is not covered
   (`coverageDenied`). An entry named with a strength filters the view to that strength, so a pick's
   "name · strength" label names its entry by the part before " · ". State top-drug links
-  (`state-top-drugs.json`) are computed by split-formulary (`topDrugEntry`, not per render): only the
-  widest entry for the name, with no strength in its name; metformin tablet and ER tie, so no link.
+  (`state-top-drugs.json`) are computed by split-formulary (`topDrugEntry`, not per render): the entry the most
+  plans in that state list, only when at most 10% of the plans listing the molecule list it under another entry
+  (atorvastatin and "atorvastatin calcium" compete as one molecule) and its name has no strength; metformin
+  tablet and ER split the plans, so no link.
 

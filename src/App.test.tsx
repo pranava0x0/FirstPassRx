@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 // Full-app renders run slowly while 16 other test files share the CPU (504 guides as of
 // 2026-11-21); each passes in under 5 s alone, but a different one hit the default 5 s cap per run.
-vi.setConfig({ testTimeout: 15000 })
+vi.setConfig({ testTimeout: 60000 })
 import { render, screen, within, fireEvent, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
@@ -30,14 +30,14 @@ async function switchGuide(user: ReturnType<typeof userEvent.setup>, stateName: 
   const stateOpt = [...stateSelect.options].find((o) => stateName.test(o.textContent ?? ''))!
   await user.selectOptions(stateSelect, stateOpt.value)
   // Guide chunks load lazily; under full-suite load (504 guides) this has taken over 5 s.
-  await waitFor(() => expect(screen.getByLabelText(/^Condition$/)).toBeEnabled(), { timeout: 12000 })
+  await waitFor(() => expect(screen.getByLabelText(/^Condition$/)).toBeEnabled(), { timeout: 30000 })
   const topicSelect = screen.getByLabelText(/^Condition$/) as HTMLSelectElement
   const topicOpt = [...topicSelect.options].find((o) => topicName.test(o.textContent ?? ''))!
   await user.selectOptions(topicSelect, topicOpt.value)
   await waitFor(() => {
     expect(topicSelect.value).toBe(topicOpt.value)
     expect(screen.queryByText(/^Loading$/)).not.toBeInTheDocument()
-  }, { timeout: 12000 })
+  }, { timeout: 30000 })
 }
 
 /** Selected option text of a labelled select. */
@@ -177,7 +177,7 @@ describe('FirstPassRx app', () => {
     const user = userEvent.setup()
     render(<App />)
     await switchGuide(user, /Maryland/i, /Menopause HT/i)
-    await screen.findByRole('tab', { name: /Estrogen pill/i }, { timeout: 10000 })
+    await screen.findByRole('tab', { name: /Estrogen pill/i }, { timeout: 30000 })
     fireEvent.change(screen.getByLabelText(/select insurance plan/i), { target: { value: 'priority-partners' } })
     await user.click(screen.getByRole('tab', { name: /Estrogen pill/i }))
 
@@ -257,7 +257,7 @@ describe('FirstPassRx app', () => {
 
     // Masthead, class legend, plan list, and the result all swap to the menopause guide.
     expect(selectedText(/^Condition$/)).toMatch(/Menopause HT/i)
-    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 15000 })).toBeInTheDocument()
+    expect(await screen.findByText(/Prescription type/i, { selector: 'h2' }, { timeout: 30000 })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: /Maryland Medicaid/i })).toBeInTheDocument()
     expect(agentHeading()).toHaveTextContent(/Estradiol/i)
     // Inhaler-specific plans are gone.
@@ -337,7 +337,7 @@ describe('FirstPassRx app', () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
     await user.click(screen.getByRole('tab', { name: /Daily combo controller/ }))
-    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 15000 })
+    await waitFor(() => expect(window.location.search).toMatch(/class=icslaba/), { timeout: 30000 })
     expect(window.location.search).toMatch(/guide=ma-inhalers/)
     const link = window.location.search
     unmount()

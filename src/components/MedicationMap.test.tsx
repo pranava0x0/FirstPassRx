@@ -33,7 +33,7 @@ it('deep-links ?med=dovato and opens Virginia with Aetna, cash price and copay c
   window.history.replaceState({}, '', '/?med=dovato&state=VA')
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
-  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 15000 })).closest('section')!
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
   expect(window.location.search).toContain('med=Dovato')
   expect(within(panel).getByText(/Covered, no PA on 9 of 9 · not the preferred pick/)).toBeVisible()
   expect(within(panel).getByText('Aetna (commercial, Advanced Control Plan)')).toBeVisible()
@@ -58,7 +58,7 @@ it('bursts confetti when a state prefers the drug on every plan', async () => {
   window.history.replaceState({}, '', '/?med=biktarvy')
   const user = userEvent.setup()
   render(<MedicationMap />)
-  const starred = (await screen.findAllByRole('button', { name: /★/ }, { timeout: 15000 }))[0]!
+  const starred = (await screen.findAllByRole('button', { name: /★/ }, { timeout: 30000 }))[0]!
   await user.click(starred)
   expect(document.querySelectorAll('.confetti i').length).toBe(18)
 })
@@ -80,9 +80,9 @@ it('shows the decision deadline beside each PA barrier, and nothing beside a pla
   window.history.replaceState({}, '', `/?med=${encodeURIComponent(YEZTUGO)}&state=VA`)
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
-  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 15000 })).closest('section')!
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
   // Five Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
-  const deadlines = await within(panel).findAllByTestId('pa-decision-deadline', undefined, { timeout: 15000 })
+  const deadlines = await within(panel).findAllByTestId('pa-decision-deadline', undefined, { timeout: 30000 })
   expect(deadlines.length).toBeGreaterThanOrEqual(5)
   expect(deadlines[0]).toHaveTextContent(/Decision deadline:/)
   expect(within(deadlines[0]!).getByRole('link')).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
@@ -94,7 +94,7 @@ it('a covered product with no barrier shows no law notes', async () => {
   window.history.replaceState({}, '', '/?med=dovato&state=VA')
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
-  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 15000 })).closest('section')!
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
   await within(panel).findByText('Aetna (commercial, Advanced Control Plan)')
   expect(within(panel).queryByTestId('pa-decision-deadline')).toBeNull()
   expect(within(panel).queryByTestId('pa-step-law')).toBeNull()
@@ -105,7 +105,7 @@ it('counts plans by outcome and payer type, and filters the state list by outcom
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   const user = userEvent.setup()
   render(<MedicationMap />)
-  const table = await screen.findByRole('table', { name: /Plans by outcome and payer type/ }, { timeout: 15000 })
+  const table = await screen.findByRole('table', { name: /Plans by outcome and payer type/ }, { timeout: 30000 })
   const rows = within(table).getAllByRole('row')
   // header + Medicaid + Commercial (+ Medicare Part D when present) + All plans
   expect(within(rows[rows.length - 1]!).getByRole('rowheader')).toHaveTextContent(/All plans/)

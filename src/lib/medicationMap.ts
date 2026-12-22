@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { productKey, topDrugEntry as sharedTopDrugEntry } from './medicationEntries.mjs'
+import { productKey } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
 import { coverageDenied, coverageUnconfirmed, statesPaRequired } from './paRequest'
 
@@ -299,12 +299,3 @@ export const stateOutcomes = (state: MedState): OutcomeCounts => outcomeCounts(s
 export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedState[] {
   return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
 }
-
-/**
- * The catalog product a state's top-drug name ("Atorvastatin Calcium", from CMS) stands for: the entry
- * with the same molecules that plans list most widely, when it is clearly the one (at least half again
- * as many guides as the next form, or the only one). A name that fits two forms about equally
- * (metformin tablets and ER) or no entry at all gives undefined: show no link rather than a guess.
- */
-export const topDrugEntry = (catalog: Record<string, readonly string[]>, drug: string, stateCode: string): string | undefined =>
-  sharedTopDrugEntry(catalog, aliases, drug, stateCode)
