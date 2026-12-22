@@ -96,6 +96,20 @@ describe('one product stays one entry', () => {
     ] as const)
       together(a, b)
   })
+  it('"combo", "brand" and the salt of a brand are descriptions, not products', () => {
+    together('FARXIGA (dapagliflozin propanediol, brand)', 'Farxiga (dapagliflozin)')
+    together('Dapagliflozin propanediol (Farxiga)', 'Farxiga (dapagliflozin)')
+    together('SYNJARDY (empagliflozin-metformin combo)', 'Synjardy (empagliflozin/metformin)')
+    together('XIGDUO XR (dapagliflozin-metformin combo, brand)', 'Xigduo XR (dapagliflozin/metformin)')
+    together('Entadfi (finasteride/tadalafil combination)', 'Entadfi (finasteride/tadalafil)')
+    // still apart: the generic from its brand, IR from XR, one drug from the combination
+    apart('DAPAGLIFLOZIN PROPANEDIOL (generic Farxiga)', 'Farxiga (dapagliflozin)')
+    apart('dapagliflozin (generic Farxiga)', 'FARXIGA (dapagliflozin propanediol, brand)')
+    apart('dapagliflozin/metformin (generic Xigduo XR)', 'Xigduo XR (dapagliflozin/metformin)')
+    apart('dapagliflozin free base-metformin hcl tab er 24hr (generic Xigduo XR)', 'dapagliflozin/metformin (generic Xigduo XR)')
+    apart('SYNJARDY (empagliflozin-metformin combo)', 'SYNJARDY XR (empagliflozin-metformin extended release)')
+    apart('Lotensin HCT (brand benazepril/HCTZ combo)', 'benazepril, benazepril/HCTZ (Lotensin, Lotensin HCT)')
+  })
   it('no drug on the one-salt list shows a second salt in the labels', () => {
     const SALT = /^(?:sodium|potassium|calcium|magnesium|zinc|strontium|hydrobromide|hbr|hcl|hydrochloride|maleate|succinate|tartrate|bitartrate|mesylate|besylate|camsylate|tosylate|fumarate|phosphate|acetate|citrate|bromide|chloride|nitrate|sulfate|bisulfate|oxalate|benzoate|dimesylate|propanediol|formate|furoate|propionate|free|base)$/
     // Katerzia is amlodipine benzoate; it keeps the word, so it never joins the besylate tablets
