@@ -723,12 +723,33 @@
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ]
+        },
+        {
+          "drug": "FELDENE oral capsule 20 mg (brand piroxicam)",
+          "note": "Tier 4 on p.8, no PA, step or QL printed",
+          "sourceIds": [
+            "ny-uhc-commercial-pdl-2026-01"
+          ]
+        },
+        {
+          "drug": "DAYPRO (brand oxaprozin)",
+          "note": "Tier 4 on p.8, no PA, step or QL printed",
+          "sourceIds": [
+            "ny-uhc-commercial-pdl-2026-01"
+          ]
+        },
+        {
+          "drug": "EC-NAPROSYN oral tablet delayed release 500 mg (brand)",
+          "note": "Tier 4 on p.8, no PA, step or QL printed",
+          "sourceIds": [
+            "ny-uhc-commercial-pdl-2026-01"
+          ]
         }
       ],
       "paRequired": [
         {
           "drug": "ANAPROX DS (brand naproxen sodium)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' on the PDL - may be excluded from coverage or subject to PA in CT, NJ, and NY; generic naproxen/naproxen sodium is unrestricted",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -736,7 +757,7 @@
         },
         {
           "drug": "CELEBREX (brand celecoxib)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic celecoxib is Tier 2 with no restriction",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -752,7 +773,7 @@
         },
         {
           "drug": "diclofenac sodium external gel 1%",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY (topical form; oral diclofenac sodium is Tier 1 unrestricted)",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -760,7 +781,7 @@
         },
         {
           "drug": "NAPROSYN (brand naproxen)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic naproxen is Tier 1 unrestricted",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -768,7 +789,7 @@
         },
         {
           "drug": "ibuprofen oral suspension 100 mg/5ml",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY (liquid form; ibuprofen oral tablet is Tier 1 unrestricted)",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -784,32 +805,8 @@
         },
         {
           "drug": "RELAFEN DS (brand nabumetone)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic nabumetone is Tier 1 unrestricted",
-          "sourceIds": [
-            "ny-uhc-commercial-pdl-2026-01"
-          ]
-        },
-        {
-          "drug": "FELDENE oral capsule 20 mg (brand piroxicam)",
-          "outcome": "nonformulary",
-          "reason": "Tier 4, highest listed cost tier; generic piroxicam is Tier 2 unrestricted",
-          "sourceIds": [
-            "ny-uhc-commercial-pdl-2026-01"
-          ]
-        },
-        {
-          "drug": "DAYPRO (brand oxaprozin)",
-          "outcome": "nonformulary",
-          "reason": "Tier 4, highest listed cost tier; no generic oxaprozin PA flag noted at Tier 2",
-          "sourceIds": [
-            "ny-uhc-commercial-pdl-2026-01"
-          ]
-        },
-        {
-          "drug": "EC-NAPROSYN oral tablet delayed release 500 mg (brand)",
-          "outcome": "nonformulary",
-          "reason": "Tier 4, highest listed cost tier, one tier above the 375 mg strength of the same brand",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ]
@@ -818,7 +815,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - lowest-cost generic tier (of 3 standard tiers; some plans have a 4th tier)",
       "verification": "verified",
-      "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, and the claude-in-chrome browser's PDF viewer would not expose extractable text, but a direct curl download with a standard browser User-Agent succeeded and returned a genuine 3.8MB, 80-page PDF - consistent with this repo's known pattern of plain-fetch/curl bypassing bot or safety blocks that trip agentic fetch tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Page 8, under the section header 'Analgesics - Drugs for Pain and Inflammation' (confirmed against the page-2 table of contents, which maps this header to page 8), lists every oral NSAID generic and brand name alphabetically with a Tier and Requirements/Limits column: naproxen oral tablet, naproxen dr, ec-naproxen, ibuprofen oral tablet, meloxicam oral tablet, indomethacin oral capsule, ketorolac tromethamine oral, nabumetone oral, sulindac oral, and diclofenac sodium oral are all Tier 1 with no PA/ST/QL flag. celecoxib oral, diclofenac potassium oral tablet 50mg, naproxen sodium oral tablet, etodolac, indomethacin er, oxaprozin oral tablet, and piroxicam oral are Tier 2, also unflagged. diclofenac sodium er, diclofenac-misoprostol, and EC-NAPROSYN 375mg brand are Tier 3, unflagged. Brand names ANAPROX DS, CELEBREX, NAPROSYN, and RELAFEN DS are marked 'E'; diclofenac potassium 25mg and LODINE are marked 'E, QL'; ibuprofen oral suspension and diclofenac sodium external gel are marked 'E'. The legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell (the document's page-8 footer itself reads 'CT, NJ and NY'). No 'ST' (step therapy) flag appears anywhere on the oral NSAID lines, and a full-document text search for 'NSAID' and for a class-wide step-therapy criterion returned no hits, so no class-wide step-therapy rule is stated in this PDL for oral NSAIDs (confirmed absent, not merely unfound). Preferred-agent selection (naproxen) is inferred rather than explicitly labeled 'preferred' in prose: the PDL lists naproxen, ibuprofen, and meloxicam as equally-unrestricted Tier 1 generics with no single agent singled out by name as the class 'preferred' pick; naproxen was chosen as the representative pick per standard first-line NSAID prescribing convention, with ibuprofen and meloxicam listed first among alternatives since they carry the identical Tier 1/no-flag status. Representative strength (500 mg BID) and sig are standard prescribing convention, not read from the PDL (which lists strengths available per formulation but not dosing directions). BOGL (brand-over-generic) is not active for this class: every brand name in the oral NSAID class is either 'E'-flagged (excluded/PA in NY) or pushed to Tier 4, while the corresponding generics remain Tier 1/2/3 unrestricted - i.e. the formulary favors generic, not brand, consistent with the same pattern already confirmed for this payer's ACE inhibitor cell.",
+      "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, and the claude-in-chrome browser's PDF viewer would not expose extractable text, but a direct curl download with a standard browser User-Agent succeeded and returned a genuine 3.8MB, 80-page PDF - consistent with this repo's known pattern of plain-fetch/curl bypassing bot or safety blocks that trip agentic fetch tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Page 8, under the section header 'Analgesics - Drugs for Pain and Inflammation' (confirmed against the page-2 table of contents, which maps this header to page 8), lists every oral NSAID generic and brand name alphabetically with a Tier and Requirements/Limits column: naproxen oral tablet, naproxen dr, ec-naproxen, ibuprofen oral tablet, meloxicam oral tablet, indomethacin oral capsule, ketorolac tromethamine oral, nabumetone oral, sulindac oral, and diclofenac sodium oral are all Tier 1 with no PA/ST/QL flag. celecoxib oral, diclofenac potassium oral tablet 50mg, naproxen sodium oral tablet, etodolac, indomethacin er, oxaprozin oral tablet, and piroxicam oral are Tier 2, also unflagged. diclofenac sodium er, diclofenac-misoprostol, and EC-NAPROSYN 375mg brand are Tier 3, unflagged. Brand names ANAPROX DS, CELEBREX, NAPROSYN, and RELAFEN DS are marked 'E'; diclofenac potassium 25mg and LODINE are marked 'E, QL'; ibuprofen oral suspension and diclofenac sodium external gel are marked 'E'. The legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell (the document's page-8 footer itself reads 'CT, NJ and NY'). No 'ST' (step therapy) flag appears anywhere on the oral NSAID lines, and a full-document text search for 'NSAID' and for a class-wide step-therapy criterion returned no hits, so no class-wide step-therapy rule is stated in this PDL for oral NSAIDs (confirmed absent, not merely unfound). Preferred-agent selection (naproxen) is inferred rather than explicitly labeled 'preferred' in prose: the PDL lists naproxen, ibuprofen, and meloxicam as equally-unrestricted Tier 1 generics with no single agent singled out by name as the class 'preferred' pick; naproxen was chosen as the representative pick per standard first-line NSAID prescribing convention, with ibuprofen and meloxicam listed first among alternatives since they carry the identical Tier 1/no-flag status. Representative strength (500 mg BID) and sig are standard prescribing convention, not read from the PDL (which lists strengths available per formulation but not dosing directions). BOGL (brand-over-generic) is not active for this class: every brand name in the oral NSAID class is either 'E'-flagged (excluded/PA in NY) or pushed to Tier 4, while the corresponding generics remain Tier 1/2/3 unrestricted - i.e. the formulary favors generic, not brand, consistent with the same pattern already confirmed for this payer's ACE inhibitor cell. [Audit 2026-12-20: UHC NY ANAPROX DS (brand naproxen sodium) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY CELEBREX (brand celecoxib) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY diclofenac sodium external gel 1% is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY NAPROSYN (brand naproxen) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ibuprofen oral suspension 100 mg/5ml is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY RELAFEN DS (brand nabumetone) is tier E on p.8; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: FELDENE oral capsule 20 mg (brand piroxicam) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: DAYPRO (brand oxaprozin) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: EC-NAPROSYN oral tablet delayed release 500 mg (brand) is tier 4 on p.8 with no PA/ST printed: covered at a higher cost, not nonformulary]",
       "sourceIds": [
         "ny-uhc-commercial-pdl-2026-01"
       ],

@@ -9,6 +9,68 @@ The data lives in `src/data/formulary.json`, shaped by `src/types/formulary.ts` 
 `validate()` in `src/lib/formulary.ts`. This skill produces sourced cells with honest verification
 states, **without losing work when an agent or connection drops mid-run.**
 
+## Start here (current practice, 2026-12)
+
+The procedure further down was written for the first guides. The dataset now has 31 topics per
+state, and the cheap path is scripted. Pick the row that matches the job:
+
+| Job | Do this |
+|---|---|
+| **A new state, every topic** | Add the state to `scripts/data/gather/state-sources.json` (Medicaid payer metadata, the downloaded document, reader notes), then `node scripts/scaffold-state-gather.mjs --state=XX --src=<dir with the PDF>`. It writes the gather directory (brief, check brief, the 80 classes in five batches, payer roster) and exports the national UnitedHealthcare and Humana PDP records. Run one fast agent per batch (5), two reviewers (old8+new4pc, A+B+common6), then `node scripts/land-state.mjs --state=XX --dir=<dir>`, `npm test`, `npm run archive-sources -- --only=<xx>-medicaid`, commit. |
+| **A new topic in covered states** | Copy the newest `data-gathering/<st>-common6-*` folder pattern: one agent per payer document, every class of the topic in one read, one reviewer per payer, `merge-gather.mjs --payers-from=<existing guide>`. Read from `sources/` before the network. |
+| **Checking existing cells** | `node scripts/audit-cells.mjs --state=XX`, review only the flagged checks, `apply-cell-fixes.mjs` (docs/data-audit.md). |
+| **PA approval criteria** | `build-pa-targets.mjs --summary` → extract → adjudicate → `apply-pa-criteria.mjs` (docs/daily-burndown.md item 2). |
+| **State PA law (deadlines, step-therapy exceptions)** | Edit `scripts/data/pa-law/*.json`, `npm run pa-rules:build`, `npm run pa-rules:live` (re-opens every cited page and looks for the recorded quote). |
+| **What to cover next** | `npm run priorities:build` and docs/priority-lists.md (per-state demand signals and gaps). |
+
+Rules that changed since the procedure below was written:
+
+- **One agent per payer document per batch of classes, never one per cell.** A batch is 12 to 22
+  classes; a fast model returns it in about five minutes. Write the brief to a file and launch each
+  agent with a one-line prompt that names the brief, the payer and the batch.
+- **Models:** fast model for reading a document, mid model for the review pass and for legal or
+  web research, the strongest model only for code and for coordination. At most four agents at once.
+- **Only one process writes `src/data/formulary.json`.** Agents write checkpoint files; the
+  coordinator merges. Never let two merges overlap.
+- **Extract before you read.** Try `python3 scripts/source_rows.py <pdf>` first. If the generic
+  layouts read the document, agents review rows instead of pages, and the audit works from day one.
+- **A fact shown to a prescriber needs a check a script can re-run** (the row audit for coverage,
+  the quote trace for statutes). Research with no re-runnable check stays in `docs/research/`.
+
+### New-state loop, as run on 2026-12-22 (nine states in one night)
+
+Per state: five fast-model batches (old8, new4pc, A, B, common6), two mid-model reviews (old8+new4pc;
+A+B+common6), then `node scripts/land-state.mjs --state=XX --dir=data-gathering/xx-all-<date>`.
+Keep four agents busy by overlapping two states: start the next state's first batches while the
+current state's reviews run. About 25 agent-minutes and 2M tokens per state.
+
+1. **Settle the state's PA rule before the second batch.** Ask the first gatherer to report, with
+   the page, what the document says about not-preferred drugs, each code or colour, and unlisted
+   drugs. Paste that into every later prompt. When the PDL has no sentence, the first review looks
+   for one official page or rule and quotes it (Arkansas: pharmacy policy; Montana: ARM 37.86.1102;
+   Alaska: the PDL page asks for "documentation of medical necessity", which is not a PA). No
+   sentence found means those records stay partial.
+2. **Give each review the gatherers' flagged points as a numbered list.** Reviews that got a list
+   corrected real errors in every state (a code read off a neighbouring row, a nebulizer picked for
+   adults, two drugs filed in the wrong column).
+3. **Coverage wording for things a PDL does not print** (`scripts/align-gather-picks.mjs` enforces
+   these on landing):
+   - an old generic class: "Not a PDL class; covered on the <state> Medicaid formulary", partial;
+   - a brand with no generic (vonoprazan, denosumab): "Not listed on PDL", coverage not confirmed;
+   - weight-loss classes: "Not listed on PDL", `noCoveredAgent`, partial (a state may exclude them);
+   - tadalafil printed only for pulmonary hypertension: BPH coverage not confirmed.
+4. **After the merge, before `npm test`:** `npx vitest run` and fix what it names. The repeat
+   offenders are a pick listed in its own PA list (now removed automatically), combination
+   products, H. pylori kits, doxycycline 20 mg and prasugrel/ticagrelor in single-agent classes,
+   and "a human should confirm" inside a verified note. Then re-run with `--derived-only`.
+5. **Add a row reader for the state's layout** (`scripts/source_rows.py`), re-extract with
+   `npm run sources:replay` (a reader change makes every cached document STALE_EXTRACTOR until you
+   do), and run `node scripts/audit-cells.mjs --state=XX`. Read the Medicaid payer's
+   FLAG_MISMATCH and verified-but-NOT_FOUND picks; most are name-matching artifacts, and a mid-model
+   pass over the flags file settles the rest (`apply-cell-fixes.mjs`).
+6. `node scripts/archive-sources.mjs --only=xx-medicaid-pdl`, `node scripts/source-registry.mjs
+   --build`, `npm test`, commit, `npm run check:push -- --base=origin/<branch>`, push.
+
 ## Schema: guides, not a flat file
 
 The file is `{ meta, guides[] }`. Global `meta` holds only `title`, `disclaimer`, `version`,
@@ -53,7 +115,7 @@ downloaded PDF with real page text over a metadata-only "verified" flag.
 
 ## Procedure — checkpoint every source to disk
 
-Run gathering as a Workflow with **one agent per (payer × topic)**, and make each agent **Write its
+(Older shape, kept for single-class updates.) Run gathering with **one agent per payer document**, and make each agent **Write its
 result to a checkpoint file as its final step, before returning.** This is the resilience fix: if a
 later agent or the connection dies, every completed source is already on disk.
 

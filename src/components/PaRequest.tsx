@@ -13,7 +13,6 @@ import {
   paWarnings,
   partitionPaCriteria,
   requestTitle,
-  responseClock,
   submissionLine,
   withKind,
   type CriterionStatus,
@@ -27,6 +26,8 @@ import { PAGE_COUNT } from '../lib/letterPdf'
 import { usePrescriber } from '../lib/prescriber'
 import { usePaGuidance } from '../lib/paGuidance'
 import { LetterOutput } from './LetterOutput'
+import { PaLawNotes } from './PaLawNotes'
+import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PrescriberFields } from './PrescriberFields'
 
 /** One tap each; a native select needs two on a phone. The letter keeps the long wording. */
@@ -70,6 +71,7 @@ export function PaRequest({
   const draftKey = paDraftKey(guideId, record, payer, item)
   const [input, setInput, clear] = usePaDraft(draftKey, () => emptyPaRequest(record, item))
   const [prescriber] = usePrescriber()
+  const rules = usePaRules(stateCode, payer.marketSegment)
   const { guidance } = usePaGuidance(record.classId)
   const [confirmClear, setConfirmClear] = useState(false)
   const checklist = paChecklist(input, item.criteriaMode ?? 'any')
@@ -86,9 +88,9 @@ export function PaRequest({
       buildPaRequest(
         record, item, payer, drugClass, input,
         { submission: submissionSources.map((x) => x.url), criteria: criteriaSources.map((x) => x.url) },
-        prescriber, date, stateCode,
+        prescriber, date, rules,
       ),
-    [record, item, payer, drugClass, input, submissionSources, criteriaSources, prescriber, date, stateCode],
+    [record, item, payer, drugClass, input, submissionSources, criteriaSources, prescriber, date, rules],
   )
   const faxCover = payer.paSubmission?.fax ? buildFaxCover(payer, item, prescriber, date, input.kind, PAGE_COUNT) : undefined
   const missing = checklist.filter((c) => !c.done)
@@ -195,7 +197,12 @@ export function PaRequest({
           Intake channel and required form are not verified here. Confirm them with the plan before sending.
         </p>
       )}
-      <p className="pa-builder__clock">{responseClock(payer, stateCode)}</p>
+      <PaLawNotes
+        rules={rules}
+        clock={clockFor(rules, item)}
+        stepLaw={stepLawFor(rules, item)}
+        commercial={payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'}
+      />
 
       <div className="pa-builder__check">
         <p className="pa-builder__score" aria-live="polite">

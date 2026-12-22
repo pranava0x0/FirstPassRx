@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 from typing import Optional
 import unittest
@@ -1210,6 +1211,496 @@ class VirginiaEnglishPdl(unittest.TestCase):
                              ([w for w in self.fixture() if w[1] not in [82, 96]], [52, 78, 120, 145])]:
             with self.subTest(rules=rules), self.assertRaises(ValueError):
                 P.parse_virginia_words(words, rules)
+
+
+REPO = Path(__file__).parents[2]
+
+
+def seg(x: float, y: float, text: str, bold: bool = False, x1: Optional[float] = None) -> dict:
+    return {'x0': x, 'x1': x1 if x1 is not None else x + len(text) * 5, 'y': y, 'text': text,
+            'fonts': {'Arial-BoldMT' if bold else 'Calibri'}, 'size': 11}
+
+
+def committed_rows(test: unittest.TestCase, name: str, reader: str) -> list[dict]:
+    """Rows from a PDF committed under sources/ (skipped when PyMuPDF is not installed)."""
+    try:
+        import fitz  # noqa: F401
+    except ImportError:
+        test.skipTest('PyMuPDF not installed')
+    path = REPO / 'sources' / name
+    rows, stats = getattr(P, reader)(path)
+    test.assertFalse(stats.get('failed_pages'))
+    return rows
+
+
+def find_row(test: unittest.TestCase, rows: list[dict], drug: str, page: int) -> dict:
+    found = [r for r in rows if r['drug'] == drug and r['page'] == page]
+    test.assertEqual(len(found), 1, f'{drug} on p.{page}: {len(found)} rows')
+    return found[0]
+
+
+class MinnesotaPdl(unittest.TestCase):
+    def test_side_by_side_columns_headings_and_continuations(self) -> None:
+        segments = [seg(36, 10, 'ANGIOTENSIN MODULATORS section updated 8-4-2026', bold=True),
+                    seg(41.6, 25, 'Preferred', bold=True), seg(311, 25, 'Nonpreferred', bold=True),
+                    seg(41.6, 40, 'LISINOPRIL (ORAL)'), seg(311, 40, 'EXFORGE HCT (ORAL)LOTREL (ORAL)'),
+                    seg(311, 53, 'LOTREL (ORAL)'), seg(311, 66, 'CLINDAMYCIN / BENZOYL PEROXIDE (BENZACLIN)'),
+                    seg(311, 79, 'W/PUMP (TOPICAL)'), seg(41.6, 53, 'INSULIN ASPART PROTAMINE INSULIN', x1=293),
+                    seg(41.6, 66, 'PEN (AG) (SUBCUTANE.)'), seg(41.6, 80, '* Not all OTC products are covered'),
+                    seg(59.6, 93, 'NDC lookup website'), seg(311, 92, 'NONE')]
+        rows, section = P.parse_minnesota_segments(segments, '')
+        self.assertEqual(section, 'ANGIOTENSIN MODULATORS')
+        self.assertEqual([(r['drug'], r['status']) for r in rows], [
+            ('LISINOPRIL (ORAL)', 'Preferred'), ('EXFORGE HCT (ORAL)', 'Non-preferred'),
+            ('LOTREL (ORAL)', 'Non-preferred'), ('CLINDAMYCIN / BENZOYL PEROXIDE (BENZACLIN) W/PUMP (TOPICAL)', 'Non-preferred'),
+            ('INSULIN ASPART PROTAMINE INSULIN PEN (AUTHORIZED GENERIC) (SUBCUTANEOUS)', 'Preferred')])
+        self.assertEqual(rows[0]['flags'], [])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+
+    def test_products_need_a_heading_and_continuations_need_a_product(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(41.6, 40, 'LISINOPRIL (ORAL)')], '')
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(41.6, 40, '(ORAL)')], 'CLASS')
+        with self.assertRaises(ValueError):
+            P.parse_minnesota_segments([seg(330, 25, 'Preferred', bold=True)], 'CLASS')
+
+    def test_committed_edition_pins_known_rows(self) -> None:
+        rows = committed_rows(self, 'mn-medicaid-pdl-2026-08.pdf', 'extract_minnesota_pdf')
+        self.assertEqual(len({(r['page'], r['raw']) for r in rows}), len(rows))
+        self.assertGreaterEqual(len(rows), 1900)
+        expect = [('LISINOPRIL (ORAL)', 5, 'Preferred', 'ANGIOTENSIN MODULATORS'),
+                  ('EXFORGE HCT (ORAL)', 5, 'Non-preferred', 'ANGIOTENSIN MODULATOR COMBINATIONS'),
+                  ('NEXIUM SUSPENSION (ORAL)', 32, 'Preferred', 'PROTON PUMP INHIBITORS'),
+                  ('PROTONIX (ORAL)', 32, 'Non-preferred', 'PROTON PUMP INHIBITORS'),
+                  ('MICONAZOLE NITRATE/ZINC OXIDE/PETROLATUM (VUSION) (TOPICAL)', 10, 'Non-preferred', 'ANTIFUNGALS, TOPICAL'),
+                  ('NEFFY SPRAY (NASAL)', 19, 'Non-preferred', 'EPINEPHRINE, SELF-INJECTED'),
+                  ('LEVALBUTEROL NEBULIZER SOLUTION CONCENTRATE (INHALATION)', 15, 'Non-preferred', 'BRONCHODILATORS, BETA AGONIST')]
+        for drug, page, status, section in expect:
+            with self.subTest(drug=drug):
+                row = find_row(self, rows, drug, page)
+                self.assertEqual((row['status'], row['section']), (status, section))
+                self.assertEqual(row['flags'], [] if status == 'Preferred' else ['PA'])
+        self.assertFalse([r for r in rows if re.search(r'section updated|^(?:Non)?preferred$', r['drug'], re.I)])
+
+
+def in_seg(x: float, y: float, text: str, font: str = 'Calibri', size: float = 11, open_: bool = True) -> dict:
+    return {'x0': x, 'x1': x + len(text) * 5, 'y': y, 'text': text, 'fonts': {font}, 'size': size, 'open': open_}
+
+
+class IndianaPdl(unittest.TestCase):
+    BOUNDS = (180.0, 385.0, 640.0)
+
+    def page(self) -> list[dict]:
+        bullet = lambda x, y: in_seg(x, y, '•', 'SymbolMT')
+        return [in_seg(660, 44, 'PA CRITERIA', 'Calibri-Bold', 16),
+                # row 1: ACE Inhibitors
+                in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold'),
+                bullet(184.8, 90), in_seg(202.8, 90, 'lisinopril'),
+                bullet(184.8, 101), in_seg(202.8, 101, 'enalapril oral'), in_seg(202.8, 112, 'soln'),
+                in_seg(395.6, 90, 'PA criteria must be met for the following:'),
+                bullet(394.6, 101), in_seg(412.6, 101, 'Qbrelis'),
+                in_seg(412.6, 113, 'o', 'CourierNewPSMT'), in_seg(430.6, 112, 'ST – must be 6 years of age'),
+                in_seg(430.6, 123, 'or older'),
+                bullet(394.6, 134), in_seg(412.6, 134, 'adalimumab products'),
+                in_seg(412.6, 146, 'o', 'CourierNewPSMT'), in_seg(430.6, 145, 'Humira'),
+                in_seg(412.6, 157, 'o', 'CourierNewPSMT'), in_seg(430.6, 156, 'Hyrimoz'),
+                # row 2: an SSRI list whose heading's "*" points at the PA CRITERIA column
+                in_seg(40, 210, 'Antidepressants', 'Calibri-Bold'),
+                in_seg(185.8, 210, 'SSRI', 'Calibri-BoldItalic'),
+                in_seg(185.8, 222, 'PA criteria must be met for the following*:'),
+                bullet(184.8, 234), in_seg(202.8, 234, 'sertraline tab'),
+                in_seg(648, 222, '*PA is required for'), in_seg(648, 234, 'duplicate therapy', open_=False),
+                in_seg(40, 560, 'Effective for FFS and Managed Care')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.IndianaState()
+        P.parse_indiana_segments(segments, self.BOUNDS, [80, 200], state, 13)
+        return P.indiana_rows(state.out)
+
+    def test_columns_headings_notes_and_sub_products(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['lisinopril', 'enalapril oral soln', 'Qbrelis', 'Humira', 'Hyrimoz',
+                                      'sertraline tab'])
+        self.assertEqual((rows['lisinopril']['status'], rows['lisinopril']['flags']), ('Preferred', []))
+        self.assertEqual(rows['Qbrelis']['status'], 'Non-preferred')
+        self.assertEqual(rows['Qbrelis']['flags'], ['PA', 'ST'])
+        self.assertIn('ST – must be 6 years of age or older', rows['Qbrelis']['notes'])
+        self.assertEqual(rows['Humira']['section'], 'ACE Inhibitors')
+        self.assertTrue(rows['Hyrimoz']['raw'].startswith('adalimumab products: Hyrimoz'))
+        sertraline = rows['sertraline tab']
+        self.assertEqual((sertraline['section'], sertraline['subsection'], sertraline['flags']),
+                         ('Antidepressants', 'SSRI', []))
+        self.assertIn('PA only when: PA is required for duplicate therapy', sertraline['notes'])
+
+    def test_products_need_a_class_and_a_list(self) -> None:
+        header = [in_seg(660, 44, 'PA CRITERIA', 'Calibri-Bold', 16)]
+        with self.assertRaises(ValueError):
+            self.rows(header + [in_seg(184.8, 90, '•', 'SymbolMT'), in_seg(202.8, 90, 'lisinopril')])
+        with self.assertRaises(ValueError):
+            self.rows(header + [in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold'), in_seg(250, 90, 'stray text')])
+        with self.assertRaises(ValueError):
+            self.rows([in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold')])
+
+    def test_committed_edition_pins_known_rows(self) -> None:
+        rows = committed_rows(self, 'in-medicaid-pdl-2026-08.pdf', 'extract_indiana_pdf')
+        self.assertEqual(len({(r['page'], r['raw']) for r in rows}), len(rows))
+        self.assertGreaterEqual(len(rows), 1450)
+        expect = [('lisinopril', 13, 'Preferred', 'ACE Inhibitors', []),
+                  ('captopril', 13, 'Non-preferred', 'ACE Inhibitors', ['PA']),
+                  ('Qbrelis', 13, 'Non-preferred', 'ACE Inhibitors', ['PA', 'ST']),
+                  ('Edarbi', 13, 'Preferred', 'Angiotensin Receptor Blockers', ['QL']),
+                  ('sertraline tab', 24, 'Preferred', 'Mental Health Agents: Antidepressant Agents', []),
+                  ('Vyvanse cap', 29, 'Preferred', 'Mental Health Agents: Stimulants', ['PA']),
+                  ('Leukine', 53, 'Non-preferred', 'Leukocyte Stimulants', ['PA', 'ST']),
+                  ('adalimumab-adaz', 61, 'Preferred', 'Targeted Immunomodulators', ['PA']),
+                  ('Hyrimoz', 61, 'Non-preferred', 'Targeted Immunomodulators', ['PA'])]
+        for drug, page, status, section, flags in expect:
+            with self.subTest(drug=drug):
+                row = find_row(self, rows, drug, page)
+                self.assertEqual((row['status'], row['section'], row['flags']), (status, section, flags))
+        self.assertIn('PA only when: PA is required for duplication of SSRI/SNRI/NRI therapy',
+                      find_row(self, rows, 'sertraline tab', 24)['notes'])
+        self.assertFalse([r for r in rows if re.search(r'criteria must be met|^(?:NON-)?PREFERRED$|^(?:•|o\b)', r['drug'])])
+
+
+def span(x: float, y: float, text: str, font: str = 'ArialMT', size: float = 11) -> tuple:
+    return (x, y, x + len(text) * 5.2, y + 12, text, font, size)
+
+
+class SouthCarolinaPdl(unittest.TestCase):
+    """Fixture modelled on pp.3, 14, 19 and 42 of the 2026-12-01 SC Medicaid PDL."""
+
+    def page(self) -> list[tuple]:
+        bullet = lambda x, y: span(x, y, '\uf09f', 'Wingdings-Regular')
+        bold = 'Arial-BoldMT'
+        header = lambda y: [span(146.1, y, 'PREFERRED', bold), span(384.1, y, 'NON-PREFERRED', bold)]
+        return [span(54, 121, 'ANALGESICS', bold), span(54, 149, 'NEUROPATHIC PAIN AND SELECT AGENTS', bold),
+                *header(175),
+                bullet(55.4, 192), span(60.5, 192, ' duloxetine capsule (generic for Cymbalta)'),
+                bullet(307.5, 192), span(312.5, 192, ' Drizalma Sprinkle'),
+                bullet(55.4, 207), span(60.5, 207, ' gabapentin solution/tablet (generic for'),
+                span(69.9, 221, 'Neurontin)'),
+                bullet(307.5, 207), span(312.5, 207, ' Humira injection'), span(400, 205, '1', size=7),
+                bullet(55.4, 236), span(60.5, 236, ' Fycompa tablet – '), span(160, 236, 'Clinical Criteria', bold),
+                span(69.9, 250, 'Applies', bold),
+                span(307.5, 236, 'Trial and failure of 1 Preferred product required', bold),
+                span(307.5, 250, 'prior to Non-Preferred products', bold),
+                span(54, 300, 'ANTIHYPERLIPIDEMICS – PCSK9 INHIBITORS', bold),
+                span(54, 325, 'Clinical Criteria applies to all medications in this class', bold),
+                *header(350),
+                bullet(55.4, 367), span(73.5, 367, 'Repatha injection'),
+                bullet(307.5, 367), span(325.5, 367, 'Praluent injection'),
+                span(54, 747, '© 2026 Prime Therapeutics Management LLC')]
+
+    def rows(self, spans: list[tuple]) -> list[dict]:
+        state = P.SouthCarolinaState()
+        P.parse_southcarolina_spans(spans, state, 3)
+        P._sc_flush(state)
+        return state.out
+
+    def test_side_by_side_lists_continuations_and_class_notes(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['duloxetine capsule (generic for Cymbalta)', 'Drizalma Sprinkle',
+                                      'gabapentin solution/tablet (generic for Neurontin)', 'Humira injection',
+                                      'Fycompa tablet', 'Repatha injection', 'Praluent injection'])
+        expect = {'duloxetine capsule (generic for Cymbalta)': ('Preferred', []),
+                  'Drizalma Sprinkle': ('Non-preferred', ['PA']),
+                  'gabapentin solution/tablet (generic for Neurontin)': ('Preferred', []),
+                  'Fycompa tablet': ('Preferred', ['PA']),
+                  'Repatha injection': ('Preferred', ['PA']),
+                  'Praluent injection': ('Non-preferred', ['PA'])}
+        for drug, (status, flags) in expect.items():
+            with self.subTest(drug=drug):
+                self.assertEqual((rows[drug]['status'], rows[drug]['flags']), (status, flags))
+        self.assertEqual(rows['duloxetine capsule (generic for Cymbalta)']['section'], 'NEUROPATHIC PAIN AND SELECT AGENTS')
+        self.assertIn('Clinical Criteria Applies', rows['Fycompa tablet']['notes'])
+        self.assertIn('marked 1 (see class note)', rows['Humira injection']['notes'])
+        self.assertIn('class note: Trial and failure of 1 Preferred product required prior to Non-Preferred products',
+                      rows['Drizalma Sprinkle']['notes'])
+        self.assertEqual(rows['Repatha injection']['section'], 'ANTIHYPERLIPIDEMICS – PCSK9 INHIBITORS')
+
+    def test_products_need_a_table(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([span(55.4, 192, '\uf09f', 'Wingdings-Regular'), span(60.5, 192, ' duloxetine capsule')])
+
+
+class LouisianaPdl(unittest.TestCase):
+    """Fixture modelled on pp.3, 4, 31-32 and 46 of the 2026-07-01 (updated 10/23/2026) LA PDL/NPDL."""
+
+    def page(self) -> list[dict]:
+        return [seg(76.7, 75.9, 'ADD/ADHD', bold=True),
+                seg(183.9, 75.9, 'Amphetamine Salt Combo ER Capsule(AG; Generic)'),
+                seg(434.1, 75.9, 'Amphetamine ODT (Adzenys XR ODT®)'),
+                seg(41.5, 91.7, 'Stimulants and Related Agents', bold=True),
+                seg(183.9, 91.7, 'Atomoxetine Capsule (Generic)'),
+                seg(434.1, 91.7, 'MVI/Minerals No.89/Iron/FA (DermacinRx – Folitin-Z™ /'),
+                seg(24.5, 107.6, '*Criteria'), seg(436.3, 107.6, 'Ribotin-E™)'),
+                seg(274, 123.5, 'ORAL AGENTS', bold=True), seg(436.3, 123.5, 'NONE', bold=True),
+                seg(183.9, 139.4, 'Linagliptin/Empagliflozin (Glyxambi®) (See SGLT2 Criteria)'),
+                seg(187.3, 316.8, 'Clonidine Patch (AG; Generic)'),
+                seg(25.8, 317.0, 'HEART DISEASE, HYPERLIPIDEMIA', bold=True),
+                seg(436.3, 316.8, 'Clonidine ER Tablet (AG; Nexiclon XR®)'),
+                seg(71.3, 334.1, 'Sympatholytics', bold=True)]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.LouisianaState()
+        P.parse_louisiana_segments(segments, state, 3)
+        return P.louisiana_rows(state.items)
+
+    def test_class_column_wrapped_products_and_subheadings(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'Amphetamine Salt Combo ER Capsule(AG; Generic)', 'Amphetamine ODT (Adzenys XR ODT)',
+            'Atomoxetine Capsule (Generic)', 'MVI/Minerals No.89/Iron/FA (DermacinRx – Folitin-Z / Ribotin-E)',
+            'Linagliptin/Empagliflozin (Glyxambi)', 'Clonidine Patch (AG; Generic)',
+            'Clonidine ER Tablet (AG; Nexiclon XR)'])
+        stim = rows['Amphetamine Salt Combo ER Capsule(AG; Generic)']
+        self.assertEqual((stim['status'], stim['flags'], stim['section']),
+                         ('Preferred', [], 'ADD/ADHD – Stimulants and Related Agents'))
+        self.assertEqual((rows['Amphetamine ODT (Adzenys XR ODT)']['status'],
+                          rows['Amphetamine ODT (Adzenys XR ODT)']['flags']), ('Non-preferred', ['PA']))
+        self.assertEqual(rows['Linagliptin/Empagliflozin (Glyxambi)']['subsection'], 'ORAL AGENTS')
+        self.assertIn('See SGLT2 Criteria', rows['Linagliptin/Empagliflozin (Glyxambi)']['notes'])
+        # The class name sits 0.2pt below its first row; the row still belongs to it.
+        self.assertEqual(rows['Clonidine Patch (AG; Generic)']['section'], 'HEART DISEASE, HYPERLIPIDEMIA – Sympatholytics')
+        self.assertEqual(rows['Clonidine ER Tablet (AG; Nexiclon XR)']['status'], 'Non-preferred')
+
+    def test_continued_class_keeps_its_name(self) -> None:
+        rows = self.rows([seg(45.8, 75.9, 'ACNE AGENTS, TOPICAL', bold=True), seg(187.3, 75.9, 'Adapalene Gel (Generic)'),
+                          seg(25, 600, 'ACNE AGENTS, TOPICAL Continued', bold=True),
+                          seg(200, 600, '(Preferred agents listed on page 1)', bold=True),
+                          seg(436.3, 600, 'Tazarotene Foam (AG; Fabior®)')])
+        self.assertEqual([(r['drug'], r['section']) for r in rows],
+                         [('Adapalene Gel (Generic)', 'ACNE AGENTS, TOPICAL'),
+                          ('Tazarotene Foam (AG; Fabior)', 'ACNE AGENTS, TOPICAL')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(187.3, 75.9, 'Adapalene Gel (Generic)')])
+
+
+class ArkansasPdl(unittest.TestCase):
+    """Fixture modelled on pp.7, 9 and 11 of the 2026-10-01 Arkansas Medicaid PDL."""
+
+    def page(self) -> list[dict]:
+        b = '\uf09f '
+        return [seg(54, 42.9, 'ANALGESICS', bold=True),
+                seg(54, 68.9, 'Medications marked with an asterisk (*) may be subject to clinical criteria', bold=True),
+                seg(54, 124.4, 'NARCOTIC AGONIST ANALGESICS – LONG-ACTING OPIOIDS', bold=True),
+                seg(54, 149.1, 'Updated: 07/01/2025'),
+                seg(54, 174.2, 'PREFERRED AGENTS', bold=True),
+                seg(54, 196.1, b + 'BUTRANS (buprenorphine)* BRAND ONLY'),
+                seg(54, 213.4, b + 'morphine sulfate ER tablet (generic for MS CONTIN)*'),
+                seg(54, 251.6, 'NON-PREFERRED AGENTS', bold=True),
+                seg(54, 273.6, b + 'buprenorphine patch (generic for BUTRANS)'),
+                seg(54, 290.8, b + 'diclofenac sodium 1% topical gel (generic for VOLTAREN) – As of 03/20/2026, there are no'),
+                seg(68.4, 306.0, 'rebate eligible products.'),
+                seg(54, 323.0, b + 'NONE'),
+                seg(54, 360.0, 'MAY BILL THROUGH PHARMACY OR MEDICAL BENEFITS', bold=True),
+                seg(54, 380.0, 'PREFERRED MAT INJECTABLES – NO PA REQUIRED (PHARMACY)', bold=True),
+                seg(54, 400.0, b + 'VIVITROL IM (naltrexone)'),
+                seg(54, 500.0, 'REVISION HISTORY', bold=True),
+                seg(54, 520.0, b + 'Updated PDL classes')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.ArkansasState()
+        P.parse_arkansas_segments(segments, state, 7)
+        return P.arkansas_rows(state.items)
+
+    def test_lists_asterisks_and_wrapped_remarks(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['BUTRANS (buprenorphine)', 'morphine sulfate ER tablet (generic for MS CONTIN)',
+                                      'buprenorphine patch (generic for BUTRANS)',
+                                      'diclofenac sodium 1% topical gel (generic for VOLTAREN)', 'VIVITROL IM (naltrexone)'])
+        for row in rows.values():
+            self.assertEqual(row['section'], 'NARCOTIC AGONIST ANALGESICS – LONG-ACTING OPIOIDS')
+        self.assertEqual((rows['BUTRANS (buprenorphine)']['status'], rows['BUTRANS (buprenorphine)']['flags']),
+                         ('Preferred', ['PA']))
+        self.assertIn('BRAND ONLY', rows['BUTRANS (buprenorphine)']['notes'])
+        self.assertEqual(rows['buprenorphine patch (generic for BUTRANS)']['status'], 'Non-preferred')
+        self.assertIn('As of 03/20/2026, there are no rebate eligible products.',
+                      rows['diclofenac sodium 1% topical gel (generic for VOLTAREN)']['notes'])
+        vivitrol = rows['VIVITROL IM (naltrexone)']
+        self.assertEqual((vivitrol['status'], vivitrol['flags']), ('Preferred', []))
+        self.assertIn('class note: MAY BILL THROUGH PHARMACY OR MEDICAL BENEFITS', vivitrol['notes'])
+
+    def test_products_need_a_class_and_a_list(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([seg(54, 196.1, '\uf09f BUTRANS (buprenorphine)')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(54, 149.1, 'Updated: 07/01/2025')])
+
+
+class IdahoPdl(unittest.TestCase):
+    """Fixture modelled on pp.2, 3, 23 and 25 of the 2026-09-01 Idaho Medicaid PDL."""
+
+    COLS = (36.0, 216.0, 396.0)
+
+    def page(self) -> list[dict]:
+        return [seg(35.8, 124, 'ANALGESICS, OPIOID – LONG-ACTING {CC}'),
+                seg(90.4, 136, 'Preferred Agents'), seg(260.6, 136, 'Non-Preferred Agents'),
+                seg(448.3, 136, 'Additional Criteria'),
+                seg(35.8, 147, 'BELBUCA (buprenorphine buccal film)'), seg(216.0, 147, 'buprenorphine transdermal'),
+                seg(396.0, 147, '■ Link to PA Form for Opioid Analgesics'),
+                seg(35.8, 159, 'morphine ER tablets'), seg(216.0, 159, 'fentanyl transdermal {CC}'),
+                seg(432.0, 159, 'continued criteria'),
+                seg(35.8, 341, 'ANALGESICS, OPIOID – SHORT-ACTING {CC,}'), seg(35.8, 353, 'QTY'),
+                seg(90.4, 363, 'Preferred Agents'), seg(255.0, 363, 'Non-Preferred Agents {CC}'),
+                seg(35.8, 375, 'oxycodone tablets, capsules, solution,'), seg(39.1, 386, 'concentrate and oral syringe'),
+                seg(35.8, 500, 'HIV AGENTS'),
+                seg(90.4, 512, 'Preferred Agents'), seg(260.6, 512, 'Non-Preferred Agents'),
+                seg(219.0, 523, 'Combination Products – Multiple Classes'),
+                seg(35.8, 535, 'BIKTARVY'), seg(216.0, 535, 'efavirenz/lamivudine/tenofovir disoproxil'),
+                seg(35.8, 546, '(bictegravir/emtricitabine/tenofovir'), seg(216.0, 546, 'fumarate (SYMFI)'),
+                seg(35.8, 557, 'alafenamide)'), seg(216.0, 557, 'INVOKAMET XR (canagliflozin/metformin'),
+                seg(216.0, 568, 'SEGLUROMET (ertugliflozin/metformin)'),
+                seg(35.8, 579, 'REPATHA sureclick, syringe'), seg(39.4, 590, '(evolocumab){PC}')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.IdahoState()
+        headings = {'ANALGESICS, OPIOID – LONG-ACTING {CC}', 'ANALGESICS, OPIOID – SHORT-ACTING {CC,}', 'QTY', 'HIV AGENTS'}
+        P.parse_idaho_segments(segments, lambda g: g['text'] in headings, self.COLS, state, 3,
+                               lambda g: g['text'].startswith('Combination Products'))
+        return P.idaho_rows(state.items)
+
+    def test_columns_codes_criteria_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'BELBUCA (buprenorphine buccal film)', 'buprenorphine transdermal', 'morphine ER tablets',
+            'fentanyl transdermal', 'oxycodone tablets, capsules, solution, concentrate and oral syringe',
+            'BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)',
+            'efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)', 'INVOKAMET XR (canagliflozin/metformin',
+            'SEGLUROMET (ertugliflozin/metformin)', 'REPATHA sureclick, syringe (evolocumab)'])
+        belbuca = rows['BELBUCA (buprenorphine buccal film)']
+        self.assertEqual((belbuca['status'], belbuca['flags'], belbuca['section']),
+                         ('Preferred', ['PA'], 'ANALGESICS, OPIOID – LONG-ACTING'))
+        self.assertIn('criteria: Link to PA Form for Opioid Analgesics continued criteria', belbuca['notes'])
+        fentanyl = rows['fentanyl transdermal']
+        self.assertEqual((fentanyl['status'], fentanyl['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('codes: CC', fentanyl['notes'])
+        oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
+        self.assertEqual((oxy['section'], oxy['flags']), ('ANALGESICS, OPIOID – SHORT-ACTING', ['PA', 'QL']))
+        biktarvy = rows['BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)']
+        self.assertEqual((biktarvy['status'], biktarvy['flags'], biktarvy['subsection']),
+                         ('Preferred', [], 'Combination Products – Multiple Classes'))
+        self.assertEqual(rows['efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)']['status'], 'Non-preferred')
+        repatha = rows['REPATHA sureclick, syringe (evolocumab)']
+        self.assertEqual((repatha['status'], repatha['flags']), ('Preferred', ['PA']))
+
+    def test_products_need_a_class(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([seg(35.8, 147, 'BELBUCA (buprenorphine buccal film)')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(35.8, 124, 'ANALGESICS, OPIOID – LONG-ACTING {CC}'), seg(39.4, 147, 'syringe')])
+
+
+def mt_seg(x: float, y: float, text: str, font: str = 'Calibri') -> dict:
+    return {'x0': x, 'x1': x + 100, 'y': y, 'text': text, 'fonts': {font}, 'size': 10}
+
+
+class MontanaPdl(unittest.TestCase):
+    """Fixture modelled on pp.1, 15 and 17 of the 2026-07-30 Montana Medicaid PDL."""
+
+    def page(self) -> list[dict]:
+        b, i = 'Calibri-Bold', 'Calibri-Italic'
+        header = lambda y: [mt_seg(37.4, y, 'Preferred Agents', b), mt_seg(217.4, y, 'Non-Preferred', b),
+                            mt_seg(343.4, y, 'Non-Preferred Cont.', b), mt_seg(469.4, y - 3, 'Limitations', b)]
+        return [mt_seg(36.0, 101.9, 'ANALGESICS', b), mt_seg(36.0, 116.6, 'ANALGESICS, OPIOID – LONG-ACTING', b),
+                *header(133.3),
+                mt_seg(469.4, 150.5, 'No more than one long', b), mt_seg(37.4, 150.6, 'Butrans Patch #'),
+                mt_seg(217.4, 150.6, 'Belbuca #', i), mt_seg(343.4, 162.6, 'morphine sulfate ER cap', i),
+                mt_seg(469.4, 161.4, 'acting opioid allowed.', b), mt_seg(347.0, 173.5, '(Kadian) #', i),
+                mt_seg(469.4, 185.4, '# Quantity limits apply', b), mt_seg(217.4, 186.5, 'Duragesic patch * #', i),
+                mt_seg(217.4, 222.5, 'hydrocodone ER tab # %', i),
+                mt_seg(36.0, 300.0, 'MOVEMENT DISORDER DRUGS', b), *header(316.0),
+                mt_seg(469.4, 333.0, 'Clinical criteria applies to', b), mt_seg(37.4, 333.0, 'Austedo'),
+                mt_seg(217.4, 333.0, 'saxagliptin-metformin ER (gen', i), mt_seg(343.4, 333.0, 'N/A', i),
+                mt_seg(469.4, 344.0, 'this class', b), mt_seg(217.4, 345.0, 'Kombiglyze)', i),
+                mt_seg(37.4, 345.0, 'Ingrezza Sprinkles @'),
+                mt_seg(36.0, 370.0, 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL', b), *header(386.0),
+                mt_seg(37.4, 400.0, 'TRANSDERMAL', b), mt_seg(469.4, 400.0, 'N/A', b),
+                mt_seg(217.4, 400.0, 'Climara', i), mt_seg(37.4, 412.0, 'estradiol patch (generic for Climara)'),
+                mt_seg(343.4, 412.0, 'piperonyl butoxide/pyrethrins kit', i), mt_seg(343.4, 424.0, 'OTC', i)]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.MontanaState()
+        P.parse_montana_segments(segments, state, 1)
+        return P.montana_rows(state.items)
+
+    def test_columns_markers_class_notes_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'Butrans Patch', 'Belbuca', 'morphine sulfate ER cap (Kadian)', 'Duragesic patch', 'hydrocodone ER tab',
+            'Austedo', 'saxagliptin-metformin ER (gen Kombiglyze)', 'Ingrezza Sprinkles', 'Climara',
+            'estradiol patch (generic for Climara)', 'piperonyl butoxide/pyrethrins kit OTC'])
+        butrans = rows['Butrans Patch']
+        self.assertEqual((butrans['status'], butrans['flags'], butrans['section']),
+                         ('Preferred', ['QL'], 'ANALGESICS, OPIOID – LONG-ACTING'))
+        self.assertIn('class note: No more than one long acting opioid allowed.', butrans['notes'])
+        self.assertNotIn('# Quantity limits apply', butrans['notes'])
+        self.assertEqual(rows['hydrocodone ER tab']['flags'], ['PA', 'QL'])
+        self.assertIn('* generic available without PA', rows['Duragesic patch']['notes'])
+        self.assertEqual(rows['morphine sulfate ER cap (Kadian)']['status'], 'Non-preferred')
+        austedo = rows['Austedo']
+        self.assertEqual((austedo['status'], austedo['flags']), ('Preferred', ['PA']))
+        self.assertEqual(rows['Ingrezza Sprinkles']['flags'], ['PA'])
+        estradiol = rows['estradiol patch (generic for Climara)']
+        self.assertEqual((estradiol['status'], estradiol['flags'], estradiol['subsection']),
+                         ('Preferred', [], 'TRANSDERMAL'))
+        self.assertEqual(estradiol['section'], 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL')
+
+    def test_products_need_a_table(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([mt_seg(37.4, 150.6, 'Butrans Patch #')])
+        with self.assertRaises(ValueError):
+            self.rows([mt_seg(36.0, 116.6, 'ANALGESICS', 'Calibri-Bold'),
+                       mt_seg(37.4, 133.3, 'Preferred Agents', 'Calibri-Bold'), mt_seg(217.4, 133.3, 'Non-Preferred', 'Calibri-Bold'),
+                       mt_seg(343.4, 133.3, 'Non-Preferred Cont.', 'Calibri-Bold'), mt_seg(41.0, 150.0, 'nasal spray')])
+
+
+def ak_line(y: float, *cells: str) -> list[tuple]:
+    xs = (61.8, 75.2, 207.3, 348.2, 365.2, 438.9, 476.7, 498.9, 529.5)
+    return [(x, y, x + 20, y + 5.3, text, 'Calibri', 3.96) for x, text in zip(xs, cells) if text]
+
+
+class AlaskaPdl(unittest.TestCase):
+    """Fixture modelled on pp.1, 2 and 37 of the 2026-11-01 Alaska Medicaid PDL."""
+
+    def page(self) -> list[tuple]:
+        return [*ak_line(75.8, 'A', 'ANDROGENIC AGENTS', 'ANDROGEL GEL PUMP (TRANSDERM)', 'SSB', 'TESTOSTERONE',
+                         '20.25/1.25', 'ON', '11/1/2026', 'NO CHANGE'),
+                *ak_line(81.4, 'A', 'ANDROGENIC AGENTS', 'ANDRODERM (TRANSDERM)', 'SSB', 'TESTOSTERONE',
+                         '2 MG/24 HR', 'OFF', '11/1/2026', 'CHANGE'),
+                *ak_line(86.9, 'A', 'ANGIOTENSIN MODULATORS', 'LISINOPRIL (ORAL)', 'GEN', 'LISINOPRIL',
+                         '10 MG', 'ON', '6/1/2026', 'NO CHANGE'),
+                *ak_line(92.4, 'A', 'ANGIOTENSIN MODULATORS', 'QBRELIS (ORAL)', 'BWG', 'LISINOPRIL',
+                         '1 MG/ML', 'OFF', '11/1/2026', 'NO CHANGE'),
+                (425.0, 97.9, 470.0, 103.2, '80MG / 0.8 - 40MG/ 0.4', 'Calibri', 3.96),
+                *ak_line(97.9, 'A', 'CYTOKINE AND CAM ANTAGONISTS', 'HUMIRA PEDIATRIC CROHN START', 'SSB',
+                         'ADALIMUMAB', '', 'ON', '11/1/2026', 'NO CHANGE'),
+                *ak_line(103.4, 'A', 'ANTICOAGULANTS', 'ELIQUIS (ORAL)', 'SSB', 'APIXABAN', '5 MG', 'ON',
+                         '11/1/2026', 'NO CHANGE'),
+                (51.0, 763.0, 90.0, 770.0, 'Posted 09/29/2026 ', 'Calibri', 8), (304.0, 763.0, 310.0, 770.0, '1 ', 'Calibri', 8)]
+
+    def test_one_row_per_status_cell(self) -> None:
+        rows = {r['drug']: r for r in P.alaska_rows(P.alaska_page_rows(self.page(), 1))}
+        self.assertEqual(list(rows), [
+            'ANDROGEL GEL PUMP (TRANSDERM) 20.25/1.25', 'ANDRODERM (TRANSDERM) 2 MG/24 HR', 'LISINOPRIL (ORAL) 10 MG',
+            'QBRELIS (ORAL) 1 MG/ML', 'HUMIRA PEDIATRIC CROHN START 80MG / 0.8 - 40MG/ 0.4', 'ELIQUIS (ORAL) 5 MG'])
+        androgel = rows['ANDROGEL GEL PUMP (TRANSDERM) 20.25/1.25']
+        self.assertEqual((androgel['status'], androgel['flags'], androgel['section'], androgel['genericReference']),
+                         ('Preferred', [], 'ANDROGENIC AGENTS', 'TESTOSTERONE'))
+        androderm = rows['ANDRODERM (TRANSDERM) 2 MG/24 HR']
+        self.assertEqual((androderm['status'], androderm['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('status changed from the previous PDL', androderm['notes'])
+        self.assertEqual(rows['QBRELIS (ORAL) 1 MG/ML']['status'], 'Non-preferred')
+        self.assertIn('drug type: brand with generic', rows['QBRELIS (ORAL) 1 MG/ML']['notes'])
+        self.assertEqual(rows['LISINOPRIL (ORAL) 10 MG']['status'], 'Preferred')
+
+    def test_text_outside_a_row_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            P.alaska_page_rows(self.page() + [(207.3, 200.0, 240.0, 205.3, 'STRAY TEXT', 'Calibri', 3.96)], 1)
+        with self.assertRaises(ValueError):
+            P.alaska_page_rows([(476.7, 75.8, 482.8, 81.1, 'ON', 'Calibri', 3.96)], 1)
 
 
 if __name__ == '__main__':

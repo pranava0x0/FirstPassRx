@@ -908,3 +908,62 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (2026-12-14).** `/albuterol/` matched "levalbuterol", so the levalbuterol rule below it never
   ran and every levalbuterol cell showed albuterol prices; oral albuterol and Airsupra fell to the
   HFA-inhaler rule too. Write `\balbuterol`, and put the longer name's rule first.
+- **New state, start to finish (2026-12-22): `scaffold-state-gather.mjs` → 5 Haiku batches → 2 Sonnet
+  reviews → `land-state.mjs`.** Add the state's PDL to `scripts/data/gather/state-sources.json`,
+  download it, scaffold, launch one Haiku agent per batch (old8, new4pc, A, B, common6) with a
+  one-line prompt pointing at the generated BRIEF.md, then two Sonnet reviews (old8+new4pc;
+  A+B+common6) pointing at CHECK.md plus the gatherers' flagged points. Measured: a batch is 3-5 min
+  and 170-230K tokens, a review 4-5 min and 190-250K, `npm test` 25 s. A state lands in about 30
+  agent-minutes, so the limit is how fast sources are found, not the agents.
+- **The landing found four things a clean checkpoint validation did not (Indiana).** (1) `validate()`
+  rejects `boglActive` without `preferredAgent.genericAvailable` (land-state now sets it). (2) A
+  "verified" note that says "a human should confirm" fails a dataset test: open questions go in the
+  agent's report, or the cell is partial. (3) H. pylori kits (Voquezna Triple/Dual Pak) filed as
+  acid-reflux alternatives fail a test. (4) Picks spelled differently from the sig table keep the
+  gatherer's sig; `align-gather-picks.mjs` renames the known ones. If a later step fails after the
+  merge, re-run with `--derived-only` (a second merge is a no-op: guide ids are never overwritten).
+- **A code agent editing a build step breaks `npm test` for everyone in the same worktree until it
+  finishes.** The priorities agent had `build-priorities.mjs` reading a file it had not generated
+  yet, so pretest failed for 20 minutes while Indiana waited to be committed. Run code agents with
+  `isolation: "worktree"` (symlink `node_modules`, no install) and cherry-pick their commits; keep
+  data gathers, which only write under `data-gathering/`, in the main worktree.
+- **The generic `pdlcols` reader misreads Minnesota's PDL and still reports 1,439 rows.** It files
+  the preferred column as the section heading and every drug as non-preferred, so the audit said
+  "record says no PA; source row has PA" for most preferred picks. An audit whose mismatches are
+  nearly all on preferred picks is a reader fault: open three rows before trusting it.
+- **Kentucky is the export source for the two national payers, and its prose names Kentucky.**
+  `scaffold-state-gather.mjs` exports with `--allow-state-text` and rewrites "Kentucky"/"KY" in the
+  prose fields; it refuses CT, NJ and NY, where UHC's "E" code means something else.
+- **A committed brief template must not carry a home-directory path.** The PyMuPDF one-liner had the
+  literal site-packages path and the push check rejected it; use `os.path.expanduser('~/Library/...')`.
+- **State PA law lives in `src/data/pa-state-rules.json`, built from `scripts/data/pa-law/*.json`.**
+  `npm run pa-rules:check` runs in pretest; `npm run pa-rules:live` re-opens every cited statute and
+  looks for the recorded quote (PDFs through PyMuPDF). Only entries with a citation, URL and quote
+  count as verified; the builder downgrades the rest. Legislature sites that block scripts (CA, NY:
+  403; CT, IL: TLS chain) report BLOCKED, which is not a failed quote.
+- **Reusing a national payer in every new state skews anything that counts spellings (2026-12-22).**
+  Each new state copies the UnitedHealthcare and Humana picks, so "most widely listed spelling"
+  renamed the across-states entry for Dovato twice in one night and broke five tests each time.
+  `split-formulary.mjs` now counts a spelling once per plan document (the payer's formulary URL) and
+  prefers a spelling without a strength tail. Any count over records should ask whether it means
+  records or documents.
+- **A form word in one state's pick splits a brand in two.** Louisiana wrote "…tenofovir alafenamide
+  tablet [Biktarvy]"; every other state left "tablet" out, so the bare-brand alias vanished and
+  `?med=biktarvy` matched nothing. `brandAliases` now treats spellings that differ only by a missing
+  form word as one product. If a MedicationMap test times out looking for a star, check the alias
+  table before blaming load.
+- **Changing `scripts/source_rows.py` marks every cached document STALE_EXTRACTOR, and pretest
+  fails.** Run `npm run sources:replay` (about four minutes for 209 documents) after merging a
+  reader change, then `npm test`.
+- **"Not a PDL class; covered on the state formulary" is for old generics only.** A brand with no
+  generic that a PDL leaves out (vonoprazan, Prolia), weight-loss drugs, and BPH tadalafil printed
+  only as a pulmonary-hypertension product are "Not listed on PDL; coverage is not confirmed".
+  `align-gather-picks.mjs` applies this when a state lands.
+- **A gather agent that sees `git status` change will report it as its own accident.** Two agents
+  warned that tracked files had changed while the coordinator was landing another state. Tell
+  agents in the prompt that another process is merging, and check the diff touches only the
+  landing state's guides before committing (compare parsed guides against HEAD).
+- **A PDL that prints no PA rule needs one official sentence, and the sentence may not say PA.**
+  Alaska's page asks for "a prescriber's documentation of medical necessity" for an off-list drug;
+  Montana's rule is in the administrative code, not the PDL; Arkansas's is in a pharmacy policy the
+  PDL links. Quote it in the checkpoint `notes` and in the commit; without one the cells stay partial.

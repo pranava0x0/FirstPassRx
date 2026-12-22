@@ -1,0 +1,1261 @@
+{
+  "id": "ne-diabetes",
+  "label": "NE · Diabetes",
+  "stateCode": "NE",
+  "region": "Nebraska",
+  "topicId": "diabetes",
+  "topic": "Diabetes",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-22",
+  "capturedAt": "2026-12-22",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "id": "ne-medicaid",
+      "name": "Nebraska Medicaid",
+      "shortName": "NE Medicaid",
+      "aka": "Nebraska Medicaid; Division of Medicaid and Long-Term Care, Nebraska DHHS; the Heritage Health plans (Molina Healthcare of Nebraska, Nebraska Total Care, UnitedHealthcare Community Plan of Nebraska) are required to follow this list",
+      "pbm": "Prime Therapeutics (state PDL vendor; site nebraska.fhsc.com)",
+      "productName": "Nebraska Medicaid Preferred Drug List with Prior Authorization Criteria",
+      "formularyId": "Nebraska Medicaid Preferred Drug List with Prior Authorization Criteria, December 2026 (updated 12/1/2026)",
+      "formularyUrl": "https://nebraska.fhsc.com/downloads/PDL/NE_PDL-20261201.pdf"
+    },
+    {
+      "id": "uhc-ne",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "metformin-oral",
+      "name": "Metformin (biguanide)",
+      "shortName": "Metformin",
+      "plainName": "First diabetes pill",
+      "description": "Biguanide oral therapy (metformin IR/ER) — guideline first-line pharmacotherapy for type 2 diabetes.",
+      "plainDescription": "The standard first pill for type 2 diabetes. Cheap, effective, decades of use.",
+      "indication": "Type 2 diabetes (first-line)",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ]
+    },
+    {
+      "id": "glp1",
+      "name": "GLP-1 receptor agonists",
+      "shortName": "GLP-1",
+      "plainName": "Weekly diabetes injection",
+      "description": "GLP-1 receptor agonists (semaglutide, dulaglutide, liraglutide) and the dual GIP/GLP-1 agonist tirzepatide — for type 2 diabetes with weight and cardiovascular benefit.",
+      "plainDescription": "Injectable (usually weekly) diabetes medicines that also help with weight. Most plans require approval first.",
+      "indication": "Type 2 diabetes",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ]
+    },
+    {
+      "id": "sglt2",
+      "name": "SGLT2 inhibitors",
+      "shortName": "SGLT2",
+      "plainName": "Daily diabetes pill (SGLT2)",
+      "description": "SGLT2 inhibitors (empagliflozin, dapagliflozin, canagliflozin) — oral therapy with heart-failure and kidney benefit.",
+      "plainDescription": "A once-a-day pill that lowers blood sugar and protects the heart and kidneys.",
+      "indication": "Type 2 diabetes; heart failure & CKD benefit",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ]
+    },
+    {
+      "id": "insulin",
+      "name": "Insulins (basal & rapid)",
+      "shortName": "Insulin",
+      "plainName": "Insulin",
+      "description": "Basal (glargine, degludec) and rapid-acting (lispro, aspart) insulins; formulary preference is brand-specific on most plans.",
+      "plainDescription": "Daily long-acting and mealtime insulins. Which exact brand is covered differs plan to plan.",
+      "indication": "Type 2 & type 1 diabetes (dosing individualized)",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "metformin-oral",
+      "preferredAgent": {
+        "inn": "Metformin hydrochloride (immediate-release) tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "500 mg",
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Metformin ER (generic Glucophage XR)",
+          "note": "Preferred, no PA (p. 42): the row reads \"metformin IR & ER (generic Glucophage/Glucophage XR)\"",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Metformin IR 750 mg tablet",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 42); prior authorization required: no class trial is printed for this subclass",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Metformin ER (generic Fortamet/Glumetza)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 42); prior authorization required: clinical reason generic Glucophage XR cannot be used",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Metformin solution (generic Riomet)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 42); prior authorization required: no PA under age 7",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Riomet ER (metformin ER)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 42); prior authorization required: no class trial is printed for this subclass",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 42 (Diabetes mellitus, metformins). Preferred column: metformin IR & ER (generic Glucophage/Glucophage XR), no code; 500 mg is the label starting strength (not printed). Non-preferred metformin items: metformin ER (generic Fortamet/Glumetza) requires a clinical reason generic Glucophage XR cannot be used; metformin solution has no PA for age under 7 (p. 42). The PDL's criteria column does not state a separate criterion for the printed non-preferred metformin IR 750 mg row; it is listed as non-preferred per the PDL's own status. Combinations (Janumet, Jentadueto, Synjardy, Xigduo, Trijardy, Kombiglyze) are excluded from this single-agent class. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.] [Review 2026-12-22: preferred ER form added as an alternative.]",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "coverageSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "restrictionSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ne-medicaid"
+    },
+    {
+      "classId": "glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (Ozempic pen)",
+        "brand": "Ozempic",
+        "genericAvailable": false,
+        "strength": "0.25 mg per dose (2 mg/3 mL pen)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5 mg weekly; increase in 4-week steps to 1 mg, then 2 mg, if needed (label).",
+        "sigShort": "0.25 mg SC qwk x4, then 0.5 mg",
+        "plainSig": "One shot under the skin once a week; the dose goes up after a month."
+      },
+      "preferredRestriction": "Class criteria apply (p. 39): preferred agents require a type 2 diabetes diagnosis AND a trial and failure or intolerance of metformin, OR an ASCVD diagnosis with type 2 diabetes (no metformin trial); Ozempic injection also needs no metformin trial for chronic kidney disease with type 2 diabetes. Age limit (AL) and quantity limit (QL) apply.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Trulicity (dulaglutide)",
+          "note": "Preferred; age limit (AL) and quantity limit (QL) apply (p. 39); the class criteria (type 2 diabetes and a metformin trial) apply",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Victoza (liraglutide)",
+          "note": "Preferred; age limit (AL) and quantity limit (QL) apply (p. 39); the class criteria (type 2 diabetes and a metformin trial) apply",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Mounjaro (tirzepatide) pen",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Ozempic (semaglutide) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Liraglutide (generic Victoza)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Bydureon BCise pen (exenatide)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Byetta (exenatide)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Exenatide (generic Byetta)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 39); prior authorization required: failed trial of TWO preferred GLP-1 agents, diabetes diagnosis with HbA1c 7 or above, and a metformin trial or contraindication/intolerance",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "stepTherapy": "Metformin trial and failure or intolerance (p. 39), not required with ASCVD or, for Ozempic injection, chronic kidney disease with type 2 diabetes.",
+      "verification": "verified",
+      "verificationNote": "PDL p. 39 (Diabetes mellitus, incretin mimetics). Preferred column: Ozempic (semaglutide) AL,QL; Trulicity and Victoza also AL,QL. Class criteria (p. 39): preferred agents require a type 2 diabetes diagnosis and a trial and failure or intolerance to metformin, unless the patient has ASCVD. Non-preferred GLP-1 agents: failed TWO preferred agents within GLP-1 RA, HbA1c 7 or above and a metformin trial. The strength is the label starting dose (not printed). The printed Ozempic tablet is non-preferred (p. 39, NR). Insulin/GLP-1 combinations (Soliqua, Xultophy) and the amylin analog Symlin are excluded. Wegovy, Zepbound and Saxenda are not printed in this PDL. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.] [Review 2026-12-22: pick respelled for the sig table; metformin trial moved into stepTherapy. Ozempic tablet is printed in the non-preferred column (p. 39, NR) and stays a PA item.]",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "coverageSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "restrictionSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": true,
+      "payerId": "ne-medicaid"
+    },
+    {
+      "classId": "sglt2",
+      "preferredAgent": {
+        "inn": "Dapagliflozin tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Type 2 diabetes: 5 or 10 mg by mouth once daily in the morning. Heart failure or chronic kidney disease: 10 mg once daily (label).",
+        "sigShort": "10 mg QAM",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": "Class criteria apply (CL, p. 43): type 2 diabetes with a trial and failure or intolerance of metformin, OR ASCVD, heart failure or chronic kidney disease with type 2 diabetes (no metformin trial); quantity limit (QL) applies.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Jardiance (empagliflozin)",
+          "note": "Preferred; quantity limit (QL) applies (p. 43); the class criteria (type 2 diabetes and a metformin trial) apply",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Authorized-generic dapagliflozin (AG, generic Farxiga; CL, QL)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Farxiga (dapagliflozin)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Invokana (canagliflozin)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Steglatro (ertugliflozin)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Inpefa (sotagliflozin) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Brenzavvy (bexagliflozin)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 43); prior authorization required: failed trial of ONE preferred agent in the SGLT2 class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "stepTherapy": "Metformin trial and failure or intolerance (p. 43), not required with ASCVD, heart failure or chronic kidney disease.",
+      "verification": "verified",
+      "verificationNote": "PDL p. 43 (Diabetes mellitus, SGLT2). Preferred column: dapagliflozin (generic Farxiga) CL,QL; Jardiance QL; Synjardy and Xigduo XR are combinations. Class criteria (p. 43): preferred agents need a type 2 diabetes diagnosis and a metformin trial with failure or intolerance, or an ASCVD, heart failure or CKD diagnosis (no metformin trial). Non-preferred SGLT2 agents: approved after failing ONE preferred agent in the class. The PDL also lists dapagliflozin (AG) (generic Farxiga) as non-preferred, the same molecule. Strength is the label dose (not printed). Non-preferred combinations (Invokamet, Invokamet XR, Segluromet, Synjardy XR, dapagliflozin/metformin) are excluded from this single-agent class. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.] [Review 2026-12-22: preferred pick carries the CL tag and criteria that apply before the first fill; recorded as PA on the preferred drug. Authorized-generic row renamed so it is not confused with the pick.]",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "coverageSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "restrictionSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": true,
+      "payerId": "ne-medicaid"
+    },
+    {
+      "classId": "insulin",
+      "preferredAgent": {
+        "inn": "Insulin glargine (Lantus SoloStar pen)",
+        "brand": "Lantus",
+        "genericAvailable": true,
+        "strength": "100 units/mL pen",
+        "sig": "Type 2 diabetes, insulin-naive: start up to 10 units (or 0.2 units/kg) subcutaneously once daily at the same time each day, then adjust to fasting glucose. Type 1: about one-third of the total daily insulin dose, with a mealtime insulin (label).",
+        "sigShort": "up to 10 units SC QD, titrate",
+        "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Humalog U-100 (insulin lispro) cartridge, pen or vial",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Humalog Jr. KwikPen (insulin lispro U-100)",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Humalog Mix 50-50 pen (insulin lispro protamine/lispro)",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Humalog Mix 75-25 pen (insulin lispro protamine/lispro)",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin lispro (generic Humalog) pen, vial or KwikPen",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin lispro/lispro protamine KwikPen (generic Humalog Mix)",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin aspart/insulin aspart protamine (generic Novolog Mix) pen or vial",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Lantus (insulin glargine) vial",
+          "note": "Preferred, no PA (p. 41)",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Basaglar (insulin glargine, rec) pen",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Semglee (insulin glargine) pen or vial",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Toujeo (insulin glargine 300 units/mL)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin glargine (unbranded) pen or vial",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin degludec (generic Tresiba) 100 units/mL pen or vial",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Insulin degludec (generic Tresiba) 200 units/mL pen",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Novolog (insulin aspart)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 42); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Fiasp (insulin aspart)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Humalog U-200 (insulin lispro) pen",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class; needs more than 100 units/day",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Afrezza (inhaled regular insulin)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class; type 1 diabetes on long-acting insulin, no current smoking or chronic lung disease",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Levemir (insulin detemir)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Apidra (insulin glulisine)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Admelog (insulin lispro)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Lyumjev (insulin lispro-aabc)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        },
+        {
+          "drug": "Humalog Mix (insulin lispro/lispro protamine)",
+          "outcome": "pa",
+          "reason": "Not preferred (p. 41); prior authorization required: failed trial of ONE preferred agent in the class",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 41 (Diabetes mellitus, insulin). Preferred column: LANTUS SOLOSTAR PEN (insulin glargine), no code; the 10-unit start is the label starting dose for type 2 diabetes (not printed). Unbranded insulin glargine is printed non-preferred (p. 41) as a biologic: no AB rating applies, so BOGL is not set. Non-preferred insulins: approved after failing ONE preferred agent in the class (p. 41); Afrezza and Humalog U-200 carry CL. Human insulins (Humulin, Novolin) and the Humulin U-500 entries are not analog basal or rapid insulins and are excluded from alternatives. Non-preferred list capped at 15 (most commonly prescribed first); Awiqli, Merilog, Rezvoglar, Novolin, Novolog Mix and Semglee YFGN are printed but not listed. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.]",
+      "sourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "coverageSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "restrictionSourceIds": [
+        "ne-medicaid-pdl-2026-12"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ne-medicaid"
+    },
+    {
+      "classId": "metformin-oral",
+      "preferredAgent": {
+        "inn": "metformin hcl",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "500 mg oral tablet (also available 850 mg, 1000 mg)",
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "alternatives": [
+        {
+          "drug": "metformin hcl er (extended-release, standard formulation)",
+          "note": "Tier 1, preferred generic extended-release, no PA",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "glipizide xl oral tablet extended release",
+          "note": "Tier 1, covered alternative first-line oral agent (sulfonylurea class)",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "glimepiride oral tablet (1mg, 2mg, 4mg)",
+          "note": "Tier 1, covered alternative oral agent (sulfonylurea class)",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "pioglitazone hcl",
+          "note": "Tier 1, quantity limit, covered alternative oral agent (thiazolidinedione class)",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "metformin hcl oral tablet 625mg, 750mg",
+          "outcome": "pa",
+          "reason": "Listed as \"E\" -- may be excluded from coverage or subject to PA; the higher-strength tablets are not covered as cleanly as the standard 500/850/1000mg strengths",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "metformin hcl er (mod)",
+          "outcome": "pa",
+          "reason": "Marked \"E PA\" -- modified-release extended formulation requires prior authorization",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "metformin hcl er (osm)",
+          "outcome": "pa",
+          "reason": "Marked \"E PA\" -- osmotic extended-release formulation (e.g., Glumetza-type) requires prior authorization",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "GLUMETZA ORAL TABLET (branded osmotic ER metformin)",
+          "outcome": "pa",
+          "reason": "Marked \"E PA\" -- brand extended-release product requires prior authorization",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "tier": "Tier 1 (lowest member cost) for standard metformin HCl tablets and standard ER",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'metformin hcl er 1' and 'metformin hcl oral tablet 1000 mg, 500 mg, 850 mg 1' (page 31, Tier 1, no restriction symbol). Confirmed 'metformin hcl er (mod) E PA' and 'metformin hcl er (osm) E PA' (page 31) and 'metformin hcl oral tablet 625 mg, 750 mg E' (page 31) -- all marked with PA/exclusion flags. 'GLUMETZA ORAL TABLET EXTENDED RELEASE 24 HOUR 1000 MG, 500 MG E PA' (page 31) confirms the brand ER product also requires PA. Alternatives (glipizide XL, glimepiride, pioglitazone) confirmed Tier 1 on page 30-31 as other first-line-adjacent oral options in the same Non-Insulin Agents section. Sig (500mg BID with meals, titrate) is standard metformin FDA-label dosing, not stated verbatim in the PDL, which lists coverage/tier only. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-ne"
+    },
+    {
+      "classId": "glp1",
+      "preferredAgent": {
+        "inn": "semaglutide",
+        "brand": "Ozempic",
+        "genericAvailable": false,
+        "strength": "subcutaneous injection pen (0.25mg/0.5mg/1mg/2mg dose escalation)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5 mg weekly; increase in 4-week steps to 1 mg, then 2 mg, if needed (label).",
+        "sigShort": "0.25 mg SC qwk x4, then 0.5 mg",
+        "plainSig": "One shot under the skin once a week; the dose goes up after a month."
+      },
+      "preferredRestriction": "Requires prior authorization (PA) and has a quantity limit (QL) even as the preferred agent -- Tier 2.",
+      "boglActive": false,
+      "boglNote": null,
+      "alternatives": [
+        {
+          "drug": "TRULICITY (dulaglutide)",
+          "note": "Tier 2, PA required, quantity limit -- covered alternative GLP-1",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
+          "note": "Tier 2, PA required, quantity limit -- covered dual-agonist alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide)",
+          "note": "Tier 2, PA required, quantity limit -- covered oral GLP-1 alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "liraglutide solution pen-injector 18mg/3ml (2-pack)",
+          "note": "Tier 2, PA required, quantity limit -- covered generic-class GLP-1 alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "liraglutide solution pen-injector 18mg/3ml (3-pack)",
+          "note": "Tier 3, PA required, quantity limit -- covered but higher cost-share pack size",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SOLIQUA (insulin glargine-lixisenatide combo)",
+          "note": "Tier 2, quantity limit -- covered combination product containing a GLP-1 component",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "BYDUREON BCISE (exenatide extended-release auto-injector)",
+          "outcome": "pa",
+          "reason": "Tier 2, marked PA and QL -- covered class member but requires prior authorization like the rest of the class",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "tier": "Tier 2 (mid-range member cost) for Ozempic and all GLP-1 class members",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'OZEMPIC 2 PA, QL' (page 31), 'TRULICITY 2 PA, QL' (page 31), 'MOUNJARO 2 PA, QL' (page 31), 'RYBELSUS 2 PA, QL' (page 31), 'liraglutide solution pen-injector 18 mg/3ml subcutaneous 2 PA, QL (2-pack)' and '...3 PA, QL (3-pack)' (page 31), 'BYDUREON BCISE AUTOINJECTOR SUBCUTANEOUS AUTO-INJECTOR 2 MG/0.85ML 2 PA, QL' (page 30), 'SOLIQUA 2 QL' (page 31). Every GLP-1 agent on this PDL requires PA regardless of tier -- this is a class-wide pattern, not specific to non-preferred agents, so Ozempic was selected as the preferred/most commonly first-line agent per current ADA/clinical guidance, all sitting at the same Tier 2 with the same PA+QL restriction profile. No agent in this class is PA-free on this PDL. Sig reflects standard Ozempic FDA-label dose-titration schedule, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-ne"
+    },
+    {
+      "classId": "sglt2",
+      "preferredAgent": {
+        "inn": "empagliflozin",
+        "brand": "Jardiance",
+        "genericAvailable": false,
+        "strength": "10 mg oral tablet (also 25 mg)",
+        "sig": "10 mg by mouth once daily in the morning; may increase to 25 mg for blood sugar control (label).",
+        "sigShort": "10 mg QAM",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": "Quantity limit (QL) applies; no PA required -- the only SGLT2 agent on this PDL without a PA/step-therapy requirement.",
+      "boglActive": false,
+      "boglNote": null,
+      "alternatives": [
+        {
+          "drug": "GLYXAMBI (empagliflozin-linagliptin combo)",
+          "note": "Tier 2, step therapy, quantity limit -- covered combination product",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SYNJARDY (empagliflozin-metformin combo)",
+          "note": "Tier 2, quantity limit -- covered combination product",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SYNJARDY XR (empagliflozin-metformin extended release)",
+          "note": "Tier 2, quantity limit -- covered combination product",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "FARXIGA (dapagliflozin)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- step therapy required before this brand SGLT2 is covered",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INVOKANA (canagliflozin)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- step therapy required before this brand SGLT2 is covered",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "DAPAGLIFLOZIN PROPANEDIOL (generic Farxiga)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- generic still requires step therapy on this PDL",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "DAPAGLIFLOZIN PRO-METFORMIN ER (generic Xigduo XR)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- combination generic still requires step therapy",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "XIGDUO XR (dapagliflozin-metformin combo, brand)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- step therapy required for this combination brand",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BRENZAVVY (bexagliflozin)",
+          "outcome": "step",
+          "reason": "Tier 3, marked ST and QL -- newer SGLT2 entrant requires step therapy",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": "Step therapy (ST) is explicitly required for dapagliflozin-based products (Farxiga and its generics, Xigduo XR) and for Brenzavvy -- members must generally try Jardiance (empagliflozin) first before these agents are approved.",
+      "tier": "Tier 2 (mid-range member cost) for Jardiance, no PA",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'JARDIANCE 2 QL' (page 31) with no PA or ST symbol, in contrast to 'FARXIGA E ST, QL' (page 30), 'DAPAGLIFLOZIN PRO-METFORMIN ER E ST, QL' (page 30), 'DAPAGLIFLOZIN PROPANEDIOL E ST, QL' (page 30), 'INVOKANA E ST, QL' (page 31), 'XIGDUO XR E ST, QL' (page 31), and 'BRENZAVVY 3 ST, QL' (page 30). 'GLYXAMBI 2 ST, QL' (page 31) confirms even the empagliflozin combination product carries step therapy, distinguishing it from empagliflozin monotherapy (Jardiance) which is the only clean, PA/ST-free option in the class. 'SYNJARDY 2 QL' and 'SYNJARDY XR 2 QL' (page 31) confirmed as clean-covered empagliflozin combinations. Sig reflects standard Jardiance FDA-label dosing, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-ne"
+    },
+    {
+      "classId": "insulin",
+      "preferredAgent": {
+        "inn": "insulin glargine",
+        "brand": "Lantus (Solostar pen and vial)",
+        "genericAvailable": true,
+        "strength": "100 units/mL (U-100), Solostar pen or vial",
+        "sig": "Type 2 diabetes, insulin-naive: start up to 10 units (or 0.2 units/kg) subcutaneously once daily at the same time each day, then adjust to fasting glucose. Type 1: about one-third of the total daily insulin dose, with a mealtime insulin (label).",
+        "sigShort": "up to 10 units SC QD, titrate",
+        "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
+      },
+      "preferredRestriction": "Quantity limit (QL) applies; no PA required for LANTUS SOLOSTAR/vial. For rapid-acting coverage, HUMALOG VIAL and HUMALOG MIX 50/50 VIAL / MIX 75/25 VIAL are Tier 1 with QL, no PA.",
+      "boglActive": true,
+      "boglNote": "LANTUS SOLOSTAR and LANTUS U-100 VIAL (brand insulin glargine) sit at Tier 1 with only a quantity limit, while the unbranded 'insulin glargine' and 'insulin glargine solostar/maxsolostar' generic/authorized-generic entries are marked \"E\" (PA/exclusion-eligible) -- the brand is the cleaner-covered option for this basal insulin on this specific PDL.",
+      "alternatives": [
+        {
+          "drug": "HUMALOG VIAL / HUMALOG MIX 50/50 VIAL / HUMALOG MIX 75/25 VIAL (insulin lispro, rapid-acting)",
+          "note": "Tier 1, quantity limit, no PA -- preferred rapid-acting option",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "insulin lispro vial (generic Humalog)",
+          "note": "Tier 1, quantity limit -- covered generic rapid-acting alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TOUJEO SOLOSTAR / TOUJEO MAX SOLOSTAR (insulin glargine U-300, brand)",
+          "note": "Tier 2, quantity limit -- covered concentrated basal alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LYUMJEV VIAL (insulin lispro-aabc, ultra-rapid)",
+          "note": "Tier 1, quantity limit -- covered ultra-rapid alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LYUMJEV KWIKPEN",
+          "note": "Tier 2, quantity limit -- covered pen delivery alternative",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "insulin glargine (unbranded)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- may be excluded from coverage or subject to PA despite Lantus brand being clean-covered",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INSULIN GLARGINE SOLOSTAR / INSULIN GLARGINE MAX SOLOSTAR (unbranded authorized generic)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- same PA/exclusion flag as the unbranded vial",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRESIBA FLEXTOUCH (insulin degludec)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- brand long-acting insulin requires PA/exclusion review",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INSULIN DEGLUDEC FLEXTOUCH (generic Tresiba)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- generic still carries the PA/exclusion flag",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INSULIN ASPART / INSULIN ASPART FLEXPEN (generic Novolog)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- explicit step therapy required for generic rapid-acting insulin aspart",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "NOVOLOG / NOVOLOG FLEXPEN / NOVOLOG RELION (brand and store-brand insulin aspart)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- step therapy required across all Novolog-family products",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "NOVOLIN 70/30, NOVOLIN N, NOVOLIN R (all forms including ReliOn)",
+          "outcome": "step",
+          "reason": "Marked \"E ST, QL\" -- step therapy required for all Novolin human insulin products",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BASAGLAR TEMPO PEN (insulin glargine biosimilar)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- biosimilar glargine still requires PA/exclusion review",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ADMELOG / ADMELOG SOLOSTAR (insulin lispro biosimilar/follow-on)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" -- follow-on rapid-acting insulin requires PA/exclusion review",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "HUMALOG TEMPO PEN / HUMALOG VIAL (note: only certain Humalog presentations are marked E)",
+          "outcome": "pa",
+          "reason": "HUMALOG TEMPO PEN specifically marked \"E QL\" (distinct from the clean Tier-1/2 HUMALOG VIAL/KWIKPEN/cartridge entries)",
+          "sourceIds": [
+            "uhc-md-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": "Step therapy (ST) is explicitly required for insulin aspart (generic and Novolog brand/ReliOn) and for the entire Novolin human-insulin line -- members must generally try a preferred rapid-acting analog (e.g., Humalog) or preferred basal (e.g., Lantus) before these are approved.",
+      "tier": "Tier 1 (lowest member cost) for LANTUS SOLOSTAR/vial and HUMALOG VIAL/MIX vials",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 29-30 (Diabetes - Insulin). Confirmed: 'LANTUS SOLOSTAR 1 QL' and 'LANTUS U-100 VIAL 1 QL' (page 30) vs. 'INSULIN GLARGINE E QL', 'INSULIN GLARGINE MAX SOLOSTAR E QL', 'INSULIN GLARGINE SOLOSTAR E QL' (page 30) -- brand clean-covered, generic/authorized-generic PA-flagged. Confirmed 'HUMALOG MIX 50/50 VIAL...1 QL', 'HUMALOG MIX 75/25 VIAL 1 QL', 'HUMULIN N VIAL 1 QL', 'HUMULIN R VIAL 1 QL' (pages 29-30) at Tier 1. Confirmed 'INSULIN ASPART E ST, QL', 'INSULIN ASPART FLEXPEN E ST, QL' (page 30) and the full NOVOLIN/NOVOLOG family all marked 'E ST, QL' (page 30) -- explicit step-therapy symbol. Confirmed 'TRESIBA FLEXTOUCH E QL', 'INSULIN DEGLUDEC FLEXTOUCH E QL', 'BASAGLAR TEMPO PEN E QL', 'ADMELOG E QL', 'ADMELOG SOLOSTAR E QL', 'HUMALOG TEMPO PEN E QL' (pages 29-30) -- all PA/exclusion-flagged. TOUJEO and LYUMJEV confirmed Tier 1-2 with QL only, no PA/ST symbol (page 30). This class shows the most brand-over-generic (BOGL) activity of the ten classes reviewed: multiple brand insulins (Lantus, Humalog) are cleanly covered while their own authorized generics or class competitors carry PA/ST flags. Sig reflects standard basal-insulin dosing convention, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-diabetes-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-ne"
+    },
+    {
+      "classId": "metformin-oral",
+      "preferredAgent": {
+        "inn": "Metformin hydrochloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "500 mg immediate-release tablet",
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Metformin ER 500 mg extended-release tablet",
+          "note": "Tier 1, QL 120 per 30 days (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Metformin ER 750 mg extended-release tablet",
+          "note": "Tier 1, QL 60 per 30 days (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Metformin 850 mg tablet",
+          "note": "Tier 1 (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 43: metformin 500 mg and 1,000 mg immediate-release tablets, Tier 1, no UM; ER 500 and 750 mg Tier 1 with QL. Combination products (glipizide-metformin, page 43; pioglitazone-metformin, page 44) are excluded as single-agent alternatives. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide",
+        "brand": "OZEMPIC",
+        "genericAvailable": false,
+        "strength": "0.25 mg or 0.5 mg per dose (2 mg/3 mL pen)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5 mg weekly; increase in 4-week steps to 1 mg, then 2 mg, if needed (label).",
+        "sigShort": "0.25 mg SC qwk x4, then 0.5 mg",
+        "plainSig": "One shot under the skin once a week; the dose goes up after a month."
+      },
+      "preferredRestriction": "PA required (page 44); QL 3 pens per 28 days",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, PA, QL 3 per 28 days",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "MOUNJARO (tirzepatide) 2.5 to 15 mg/0.5 mL pen",
+          "outcome": "pa",
+          "reason": "PA required (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read page 44 (OZEMPIC pen, Tier 3, PA, QL 3 per 28 days) and page 43 (MOUNJARO pen, Tier 3, PA, QL 2 per 28 days). Both products are diabetes-labeled. Every covered GLP-1 on the list needs PA, so the lowest-barrier pick is Ozempic (same tier, same restriction) and the barrier is stated in preferredRestriction. Trulicity, Victoza/liraglutide, Rybelsus, Byetta and Bydureon are not on the list; the document does not say the list is complete, so they are not recorded as excluded. Wegovy, Zepbound and Saxenda do not appear on the list; weight-loss products are not recorded as covered or excluded. Partial because absent GLP-1 products cannot be confirmed as non-covered from this document. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "sglt2",
+      "preferredAgent": {
+        "inn": "Dapagliflozin",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg tablet",
+        "sig": "Type 2 diabetes: 5 or 10 mg by mouth once daily in the morning. Heart failure or chronic kidney disease: 10 mg once daily (label).",
+        "sigShort": "10 mg QAM",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, QL 30 per 30 days",
+      "alternatives": [
+        {
+          "drug": "FARXIGA (dapagliflozin) 5 mg and 10 mg tablet",
+          "note": "Brand; Tier 3, QL 30 per 30 days (page 42)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "JARDIANCE (empagliflozin) 10 mg and 25 mg tablet",
+          "note": "Brand; Tier 3, QL 30 per 30 days (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 42: dapagliflozin 5 and 10 mg tablet (generic), Tier 3, QL 30 per 30 days, no PA/ST; FARXIGA on the same page is Tier 3 with the same QL. Page 43: JARDIANCE 10 and 25 mg Tier 3 with the same QL. The document does not indicate a brand preference between the generic and FARXIGA, so boglActive false. Canagliflozin and generic empagliflozin do not appear on the list. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "insulin",
+      "preferredAgent": {
+        "inn": "Insulin glargine",
+        "brand": "LANTUS SOLOSTAR",
+        "genericAvailable": false,
+        "strength": "U-100 pen (100 units/mL, 3 mL)",
+        "sig": "Type 2 diabetes, insulin-naive: start up to 10 units (or 0.2 units/kg) subcutaneously once daily at the same time each day, then adjust to fasting glucose. Type 1: about one-third of the total daily insulin dose, with a mealtime insulin (label).",
+        "sigShort": "up to 10 units SC QD, titrate",
+        "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, CI (covered insulin), MO",
+      "alternatives": [
+        {
+          "drug": "Insulin lispro 100 units/mL solution (generic)",
+          "note": "Tier 3, CI, MO (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Insulin aspart U-100 pen, cartridge, solution (generic)",
+          "note": "Tier 3, CI, MO (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "TRESIBA FlexTouch (insulin degludec) U-100 and U-200 pen",
+          "note": "Tier 3, CI, MO (page 44)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "TOUJEO SoloStar (insulin glargine U-300) pen",
+          "note": "Tier 3, CI, MO (page 44)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "NOVOLOG FlexPen (insulin aspart) U-100 pen",
+          "note": "Tier 3, CI, MO (page 43)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read pages 43 and 44: LANTUS SoloStar U-100 pen and vial, Tier 3, CI and MO, no PA/ST. Page 10 defines CI as Part D covered insulin products. LANTUS was picked as the basal preferred agent because it is the most-prescribed basal product of the covered basal lines; no generic glargine is on the list, so boglActive false. Basaglar, Semglee, Rezvoglar, Humalog, Admelog and Lyumjev do not appear on the list. The document does not state the list is complete, so these are not recorded as excluded; partial because the preferred basal pick could differ if one of them is covered. Humulin R U-500 (page 43, Tier 5, DL) is a concentrated regular insulin and excluded from the basal alternatives. Soliqua (page 44) is a glargine-lixisenatide combination and excluded. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "ne-medicaid-pdl-2026-12",
+      "label": "Nebraska Medicaid Preferred Drug List with Prior Authorization Criteria, December 2026 (updated 12/1/2026)",
+      "publisher": "Nebraska DHHS, Division of Medicaid and Long-Term Care (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nebraska.fhsc.com/downloads/PDL/NE_PDL-20261201.pdf",
+      "effectiveDate": "2026-12-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "uhc-md-diabetes-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

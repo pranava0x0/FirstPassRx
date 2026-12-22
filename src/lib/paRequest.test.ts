@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, responseClock, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
+import rulesFile from '../data/pa-state-rules.json'
+import { paRules, type PaStateRulesFile } from './paRules'
 
 const record: FormularyRecord = {
   payerId: 'p',
@@ -99,24 +101,6 @@ describe('paChecklist', () => {
   })
 })
 
-describe('responseClock', () => {
-  it('cites the Medicaid 24-hour / 72-hour emergency supply rule for Medicaid plans', () => {
-    expect(responseClock(payer('medicaid-mco'), 'NY')).toMatch(/24 hours.*72-hour/)
-  })
-  it('cites Part D 72h standard / 24h expedited', () => {
-    expect(responseClock(payer('medicare-part-d'), 'NY')).toMatch(/72 hours.*24 hours/)
-  })
-  it('names the Massachusetts deemed-approval law only for MA commercial plans', () => {
-    expect(responseClock(payer('commercial-employer'), 'MA')).toMatch(/176O/)
-    expect(responseClock(payer('commercial-employer'), 'VA')).not.toMatch(/176O/)
-  })
-  it('never cites CMS-0057-F, whose PA timeframes exclude drugs', () => {
-    for (const seg of ['medicaid-ffs', 'medicaid-mco', 'commercial-exchange', 'commercial-employer', 'medicare-part-d'] as const) {
-      expect(responseClock(payer(seg), 'MA')).not.toMatch(/0057/)
-    }
-  })
-})
-
 describe('buildPaRequest', () => {
   it('puts the request and diagnosis before the history and rationale (reviewer order)', () => {
     const input = { ...emptyPaRequest(record, item), steps: [{ drug: 'Jardiance', outcome: 'inadequate' as const, dates: '2025', detail: '25 mg daily; A1c 8.4% to 8.3%' }] }
@@ -189,9 +173,6 @@ describe('buildPaRequest', () => {
     expect(buildPaRequest(record, item, p, drugClass, onlyCustom)).not.toMatch(/423\.578/)
     const both = { ...base, steps: [row('Farxiga', 'inadequate'), row('Jardiance', 'adverse')] }
     expect(buildPaRequest(record, item, p, drugClass, both)).toMatch(/423\.578\(b\)/)
-    const ny = (input: typeof base) => buildPaRequest(record, item, payer('commercial-employer'), drugClass, input, {}, undefined, '[Date]', 'NY')
-    expect(ny(onlyCustom)).not.toMatch(/4903/)
-    expect(ny(notAppropriate)).toMatch(/4903/)
   })
 
   it('says the plan drugs are addressed only when the letter addresses one', () => {
@@ -230,8 +211,8 @@ describe('buildPaRequest', () => {
   it('cites a verified state step-therapy law only for commercial step requests', () => {
     const input = { ...emptyPaRequest(record, item), steps: [{ drug: 'Jardiance', outcome: 'adverse' as const, dates: '2025', detail: 'GMI x2' }] }
     const cite = (segment: PayerMeta['marketSegment'], state: string) =>
-      buildPaRequest(record, item, payer(segment), drugClass, input, {}, undefined, '[Date]', state)
-    expect(cite('commercial-employer', 'NY')).toMatch(/subject to N\.Y\. Ins\. Law §4903/)
+      buildPaRequest(record, item, payer(segment), drugClass, input, {}, undefined, '[Date]', paRules(rulesFile as unknown as PaStateRulesFile, state, segment))
+    expect(cite('commercial-employer', 'NY')).toMatch(/If this plan is subject to N\.Y\. Insurance Law § 4903/)
     expect(cite('medicaid-mco', 'NY')).not.toMatch(/4903/)
     expect(cite('commercial-employer', 'AL')).not.toMatch(/subject to/)
   })

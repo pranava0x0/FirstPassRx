@@ -134,6 +134,53 @@ summary you hand back.
 6. If a name column carries abbreviations the matcher should ignore (`SOSY`, `TBEC`), add them to `NOISE`
    in `audit-cells.mjs`.
 
+### State Medicaid PDL readers (2026-12-22)
+
+A state PDL whose first two pages carry a string in `STATE_PDL_SIGNATURES` goes to its own PyMuPDF
+reader instead of the generic layouts. Each writes preferred rows as "Preferred" and non-preferred
+rows as "Non-preferred (requires prior authorization)" with flag PA, and each has a fixture test in
+`scripts/tests/test_source_rows.py`.
+
+- **`minnesota-pdl-mupdf`** (MN uniform PDL): a bold class heading, then Preferred | Nonpreferred side
+  by side. A line continues the product above it when it starts with "(", a digit, "W/", "PUMP",
+  "PEN" or a lower-case word, or the line above ended in "," "-" "/" "&" or a conjunction. "See ..."
+  notes and "*" footnotes are not products.
+- **`indiana-supdl-mupdf`** (IN statewide uniform PDL): ruled boxes with Preferred | Non-preferred |
+  PA criteria columns. Segments are cut at the header bounds and at each bullet cluster, since a
+  sub-list can sit beside another. A heading with "*" points to a footnote in the PA column; its rows
+  get "PA only when: ..." and no PA flag. "– continued" classes keep the previous name and subclass.
+- **`southcarolina-pdl-mupdf`** (SC Medicaid PDL): PREFERRED | NON-PREFERRED, split at the midpoint
+  between the two headers. Upper-case bold lines are classes, mixed-case bold lines class notes; a
+  class note saying clinical criteria apply to all flags every row. A superscript "1" adds a note.
+  The diabetic-supply pages give one row per product with its NDC notes.
+- **`louisiana-pdl-mupdf`** (LA PDL/NPDL): class | PDL | NPDL columns at x 182 and 429, read by word
+  because spans cross columns. "Continued" is stripped from a class; "(See ...)" becomes a note. Pages
+  without an NPDL header (cover, appendices) are skipped.
+- **`arkansas-pdl-mupdf`** (AR Medicaid PDL): the class is the bold upper-case line above "Updated:";
+  "PREFERRED ..." and "NON-PREFERRED ..." lines open lists and their label is kept. "*" (clinical
+  criteria) and a "WITH CRITERIA" list flag PA. Reading stops at REVISION HISTORY; the footer cut is
+  taken from the "Orange Text = Important" line on each page.
+- **`idaho-pdl-mupdf`** (ID Medicaid PDL): column edges come from the blue header row. A line outside
+  the yellow product cells is the class heading; a light-blue row across both product columns is a
+  subclass. Superscript codes: CC, DS and PC flag PA, QTY flags QL, AGE flags AGE, PAD and NR are
+  notes. Additional Criteria text is a note on every row of the class. Wraps are indented 3.6pt, but
+  the HIV combinations wrap at the column edge, so an open parenthesis or a trailing conjunction also
+  joins the next line.
+- **`montana-pdl-mupdf`** (MT Medicaid PDL): column edges from each Preferred Agents | Non-Preferred |
+  Non-Preferred Cont. | Limitations header row (one table is shifted 4pt). Markers: % and @ flag PA,
+  # flags QL, * notes a generic available without PA. Limitations text becomes class notes; "clinical
+  criteria applies to this class" flags PA and "quantity limits apply to this class" flags QL on every
+  row. A class heading can start a point above the page header's last line, so the body cut uses the
+  span's bottom edge.
+- **`alaska-pdl-mupdf`** (AK Medicaid PDL): one line per product and strength, 5.5pt apart. Each row is
+  anchored on its ON/OFF cell (legend: ON preferred, OFF non-preferred); the drug is brand name plus
+  strength, the generic name is `genericReference` and the market basket is the section. Any text left
+  outside a row, other than the footer, is an error. The source repeats 79 lines on the same page, so
+  distinct rows are 5,546 of 5,625.
+
+The Vermont PDL still goes through generic `pdlcols` and is not right: about 4,500 of its 9,335 rows are
+PA-criteria prose, column captions ("(PA required)") or bullets read as drugs.
+
 ## Known limits
 
 - **Generic layouts are noisy (2026-11-22 baseline).** Over the 15 common-drug states, Sonnet reviewers
@@ -529,3 +576,10 @@ matcher picked a sibling row (InPen, hydrocodone ER, Macrodantin capsules), miss
 abbreviation or wrap, or the absence is the claim (nonformulary, medical benefit, "not listed").
 Fixes: `data-gathering/audit-2026-12-11/ny-excellus-fixes.json`. Excellus Medicare's 62
 NOT_FOUND and 105 AMBIGUOUS checks are not reviewed yet.
+
+UHC commercial tier E (2026-12-19): the PDL key on p.5 says E "may be excluded from coverage or
+subject to Prior Authorization in Connecticut, New Jersey and New York". `evalRow` now treats an
+E row in the `uhc-commercial-mupdf` layout as backing a PA claim (not a step claim) for guides
+whose `stateCode` is CT, NJ or NY; other states keep reading bare E as nonformulary. NY UHC
+FLAG_MISMATCH went 139 → 1 (116 OK, 22 now AMBIGUOUS because they match both E and numbered-tier
+rows); the last one was a real error (Breztri, Tier 3 QL RS, filed as a PA item in ICS/LABA; removed).

@@ -1,0 +1,924 @@
+{
+  "topics": {
+    "inhalers": {
+      "topic": "Inhalers",
+      "unitNoun": "inhaler",
+      "slug": "inhalers",
+      "classes": [
+        {
+          "id": "saba",
+          "name": "SABA (Rescue)",
+          "shortName": "SABA",
+          "plainName": "Rescue inhaler",
+          "description": "Short-acting beta-agonist for acute bronchospasm; quick relief, not a controller.",
+          "plainDescription": "The inhaler you grab when you suddenly can't breathe. Works in minutes.",
+          "indication": "Asthma & COPD (rescue)"
+        },
+        {
+          "id": "ics",
+          "name": "ICS (Maintenance)",
+          "shortName": "ICS",
+          "plainName": "Daily steroid controller",
+          "description": "Inhaled corticosteroid; the anti-inflammatory foundation of daily asthma control.",
+          "plainDescription": "A daily inhaler that calms airway inflammation so attacks happen less.",
+          "indication": "Asthma controller"
+        },
+        {
+          "id": "icslaba",
+          "name": "ICS/LABA (Combo)",
+          "shortName": "ICS/LABA",
+          "plainName": "Daily combo controller",
+          "description": "Steroid + long-acting bronchodilator in one inhaler for moderate-to-severe asthma or COPD.",
+          "plainDescription": "A daily inhaler that combines the steroid with a long-acting opener.",
+          "indication": "Asthma & COPD maintenance"
+        },
+        {
+          "id": "lama",
+          "name": "LAMA",
+          "shortName": "LAMA",
+          "plainName": "Long-acting opener (COPD)",
+          "description": "Long-acting muscarinic antagonist. FDA-indicated for COPD maintenance, not asthma monotherapy; not for rescue.",
+          "plainDescription": "A once-daily opener used mainly for COPD — not a rescue inhaler.",
+          "indication": "COPD only (FDA)"
+        }
+      ]
+    },
+    "menopause-ht": {
+      "topic": "Menopause HT",
+      "unitNoun": "medication",
+      "slug": "menopause",
+      "classes": [
+        {
+          "id": "est-td",
+          "name": "Estrogen — transdermal",
+          "shortName": "Estrogen (patch)",
+          "plainName": "Estrogen patch/gel",
+          "description": "Transdermal 17β-estradiol (patch, gel, or spray); skips first-pass hepatic metabolism, lower VTE risk than oral.",
+          "plainDescription": "An estrogen patch or gel absorbed through the skin — gentler on clot risk than pills.",
+          "indication": "Menopause vasomotor symptoms"
+        },
+        {
+          "id": "est-oral",
+          "name": "Estrogen — oral",
+          "shortName": "Estrogen (oral)",
+          "plainName": "Estrogen pill",
+          "description": "Oral estradiol or conjugated estrogens; effective, but first-pass hepatic metabolism raises VTE/clot and stroke risk vs transdermal.",
+          "plainDescription": "An estrogen pill taken by mouth. Works well, but carries a higher clot risk than the patch.",
+          "indication": "Menopause vasomotor symptoms"
+        },
+        {
+          "id": "progestogen",
+          "name": "Progestogen",
+          "shortName": "Progestogen",
+          "plainName": "Uterus-protecting hormone",
+          "description": "Progestogen added to systemic estrogen for endometrial protection in patients with an intact uterus; micronized progesterone preferred.",
+          "plainDescription": "Added to estrogen if you still have a uterus, to protect the uterine lining.",
+          "indication": "Endometrial protection"
+        },
+        {
+          "id": "vaginal",
+          "name": "Vaginal (local) estrogen",
+          "shortName": "Vaginal estrogen",
+          "plainName": "Local vaginal estrogen",
+          "description": "Low-dose vaginal estradiol (cream, tablet, insert, or ring) for genitourinary syndrome of menopause; minimal systemic absorption.",
+          "plainDescription": "Low-dose estrogen placed vaginally for dryness and urinary symptoms (GSM).",
+          "indication": "GSM (local)"
+        },
+        {
+          "id": "combo",
+          "name": "Estrogen–progestin (oral combo)",
+          "shortName": "Combo (oral)",
+          "plainName": "Combination pill",
+          "description": "A single oral tablet with both an estrogen and a progestin, for a person with an intact uterus; generic estradiol/norethindrone acetate is the usual first-pass.",
+          "plainDescription": "One pill that combines estrogen and the uterus-protecting hormone.",
+          "indication": "Menopause (intact uterus)"
+        }
+      ]
+    },
+    "ace-inhibitors": {
+      "topic": "ACE Inhibitors",
+      "unitNoun": "medication",
+      "slug": "ace",
+      "classes": [
+        {
+          "id": "ace-inhibitor",
+          "name": "ACE inhibitors",
+          "shortName": "ACE inhibitor",
+          "plainName": "Blood pressure pill (ACE)",
+          "description": "Angiotensin-converting-enzyme inhibitors (lisinopril, enalapril, benazepril, ramipril, etc.) -- first-line oral therapy for hypertension and heart failure.",
+          "plainDescription": "A common daily pill for high blood pressure or heart failure.",
+          "indication": "Hypertension & heart failure"
+        }
+      ]
+    },
+    "diabetes": {
+      "topic": "Diabetes",
+      "unitNoun": "medication",
+      "slug": "diabetes",
+      "classes": [
+        {
+          "id": "metformin-oral",
+          "name": "Metformin (biguanide)",
+          "shortName": "Metformin",
+          "plainName": "First diabetes pill",
+          "description": "Biguanide oral therapy (metformin IR/ER) — guideline first-line pharmacotherapy for type 2 diabetes.",
+          "plainDescription": "The standard first pill for type 2 diabetes. Cheap, effective, decades of use.",
+          "indication": "Type 2 diabetes (first-line)"
+        },
+        {
+          "id": "glp1",
+          "name": "GLP-1 receptor agonists",
+          "shortName": "GLP-1",
+          "plainName": "Weekly diabetes injection",
+          "description": "GLP-1 receptor agonists (semaglutide, dulaglutide, liraglutide) and the dual GIP/GLP-1 agonist tirzepatide — for type 2 diabetes with weight and cardiovascular benefit.",
+          "plainDescription": "Injectable (usually weekly) diabetes medicines that also help with weight. Most plans require approval first.",
+          "indication": "Type 2 diabetes"
+        },
+        {
+          "id": "sglt2",
+          "name": "SGLT2 inhibitors",
+          "shortName": "SGLT2",
+          "plainName": "Daily diabetes pill (SGLT2)",
+          "description": "SGLT2 inhibitors (empagliflozin, dapagliflozin, canagliflozin) — oral therapy with heart-failure and kidney benefit.",
+          "plainDescription": "A once-a-day pill that lowers blood sugar and protects the heart and kidneys.",
+          "indication": "Type 2 diabetes; heart failure & CKD benefit"
+        },
+        {
+          "id": "insulin",
+          "name": "Insulins (basal & rapid)",
+          "shortName": "Insulin",
+          "plainName": "Insulin",
+          "description": "Basal (glargine, degludec) and rapid-acting (lispro, aspart) insulins; formulary preference is brand-specific on most plans.",
+          "plainDescription": "Daily long-acting and mealtime insulins. Which exact brand is covered differs plan to plan.",
+          "indication": "Type 2 & type 1 diabetes (dosing individualized)"
+        }
+      ]
+    },
+    "nsaids": {
+      "topic": "NSAIDs",
+      "unitNoun": "medication",
+      "slug": "nsaids",
+      "classes": [
+        {
+          "id": "nsaid-oral",
+          "name": "Oral NSAIDs",
+          "shortName": "NSAID",
+          "plainName": "Anti-inflammatory pain reliever",
+          "description": "Oral nonsteroidal anti-inflammatory drugs (naproxen, ibuprofen, meloxicam, celecoxib, diclofenac, etc.) — first-line therapy for musculoskeletal pain and inflammation.",
+          "plainDescription": "A pill that reduces pain, swelling, and inflammation — commonly used for joint and muscle pain.",
+          "indication": "Musculoskeletal pain & inflammation (e.g. osteoarthritis, back pain)"
+        }
+      ]
+    },
+    "osteoporosis": {
+      "topic": "Osteoporosis",
+      "unitNoun": "medication",
+      "slug": "osteoporosis",
+      "classes": [
+        {
+          "id": "oral-bisphosphonate",
+          "name": "Oral bisphosphonates",
+          "shortName": "Oral bisphosphonate",
+          "plainName": "Bone-strengthening pill",
+          "description": "Alendronate, risedronate, ibandronate — first-line oral therapy for osteoporosis.",
+          "plainDescription": "A weekly or monthly pill that slows bone loss.",
+          "indication": "Osteoporosis (first-line)"
+        },
+        {
+          "id": "iv-bisphosphonate",
+          "name": "IV bisphosphonate",
+          "shortName": "IV bisphosphonate",
+          "plainName": "Once-yearly bone infusion",
+          "description": "Zoledronic acid (Reclast) — for patients who can't tolerate oral bisphosphonates or need stronger therapy.",
+          "plainDescription": "A once-a-year IV infusion that slows bone loss.",
+          "indication": "Osteoporosis (oral-intolerant or higher-risk)"
+        },
+        {
+          "id": "rankl-inhibitor",
+          "name": "RANKL inhibitor",
+          "shortName": "RANKL inhibitor",
+          "plainName": "Twice-yearly bone injection",
+          "description": "Denosumab (Prolia) — alternative to bisphosphonates, especially with renal impairment.",
+          "plainDescription": "A shot every six months that slows bone loss.",
+          "indication": "Osteoporosis (bisphosphonate alternative)"
+        },
+        {
+          "id": "anabolic",
+          "name": "Anabolic bone-building agent",
+          "shortName": "Anabolic agent",
+          "plainName": "Daily/monthly bone-building injection",
+          "description": "Teriparatide, abaloparatide, romosozumab — for severe osteoporosis or bisphosphonate failure.",
+          "plainDescription": "An injection that builds new bone rather than just slowing loss.",
+          "indication": "Severe osteoporosis / bisphosphonate failure"
+        },
+        {
+          "id": "serm",
+          "name": "SERM",
+          "shortName": "SERM",
+          "plainName": "Bone + breast-cancer-risk pill",
+          "description": "Raloxifene — for postmenopausal women who can't use estrogen or bisphosphonates.",
+          "plainDescription": "A daily pill that helps bones and also lowers breast-cancer risk.",
+          "indication": "Postmenopausal osteoporosis (estrogen/bisphosphonate alternative)"
+        }
+      ]
+    },
+    "doac": {
+      "topic": "DOAC Anticoagulants",
+      "unitNoun": "medication",
+      "slug": "doac",
+      "classes": [
+        {
+          "id": "doac-anticoagulant",
+          "name": "Oral Anticoagulants (DOACs)",
+          "shortName": "DOAC",
+          "plainName": "Blood thinner",
+          "description": "Direct oral anticoagulants (apixaban, rivaroxaban, dabigatran, edoxaban) — first-line therapy for stroke prevention in atrial fibrillation and treatment/prevention of venous thromboembolism, largely supplanting warfarin.",
+          "plainDescription": "A daily pill that prevents dangerous blood clots and stroke.",
+          "indication": "Atrial fibrillation & venous thromboembolism (DVT/PE) prevention and treatment"
+        }
+      ]
+    },
+    "ssris": {
+      "topic": "SSRIs",
+      "unitNoun": "medication",
+      "slug": "ssris",
+      "classes": [
+        {
+          "id": "ssri-oral",
+          "name": "Oral SSRIs",
+          "shortName": "SSRI",
+          "plainName": "Antidepressant (SSRI)",
+          "description": "Selective serotonin reuptake inhibitors (fluoxetine, sertraline, citalopram, escitalopram, paroxetine, fluvoxamine) — first-line oral therapy for major depressive disorder and anxiety disorders.",
+          "plainDescription": "A daily pill for depression or anxiety that works by increasing serotonin levels.",
+          "indication": "Major depressive disorder & anxiety disorders"
+        }
+      ]
+    },
+    "adhd": {
+      "topic": "ADHD",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "stimulant-mph",
+          "name": "Methylphenidate stimulants",
+          "shortName": "MPH",
+          "plainName": "Methylphenidate (Ritalin/Concerta type)",
+          "description": "CNS stimulants in the methylphenidate family: methylphenidate IR/ER (Ritalin, Concerta, Metadate, Aptensio, Jornay PM, Quillichew, Cotempla), dexmethylphenidate IR/ER (Focalin), serdexmethylphenidate/dexmethylphenidate (Azstarys), methylphenidate patch (Daytrana).",
+          "plainDescription": "A stimulant pill or patch for ADHD from the Ritalin/Concerta family.",
+          "indication": "ADHD"
+        },
+        {
+          "id": "stimulant-amph",
+          "name": "Amphetamine stimulants",
+          "shortName": "AMPH",
+          "plainName": "Amphetamine (Adderall/Vyvanse type)",
+          "description": "CNS stimulants in the amphetamine family: mixed amphetamine salts IR/ER (Adderall, Adderall XR, Mydayis), lisdexamfetamine (Vyvanse, capsule and chewable), dextroamphetamine (Dexedrine, Zenzedi, Xelstrym patch), amphetamine sulfate (Evekeo), amphetamine ER (Adzenys, Dyanavel).",
+          "plainDescription": "A stimulant for ADHD from the Adderall/Vyvanse family.",
+          "indication": "ADHD"
+        },
+        {
+          "id": "adhd-nonstimulant",
+          "name": "Non-stimulant ADHD agents",
+          "shortName": "NON-STIM",
+          "plainName": "Non-stimulant",
+          "description": "Non-stimulant ADHD agents: atomoxetine (Strattera), viloxazine ER (Qelbree), guanfacine ER (Intuniv), clonidine ER (Kapvay).",
+          "plainDescription": "A daily ADHD medicine that is not a stimulant.",
+          "indication": "ADHD"
+        }
+      ]
+    },
+    "lipids": {
+      "topic": "Cholesterol",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "statin",
+          "name": "Statins",
+          "shortName": "STATIN",
+          "plainName": "Statin",
+          "description": "HMG-CoA reductase inhibitors: atorvastatin (Lipitor), rosuvastatin (Crestor, Ezallor), simvastatin (Zocor), pravastatin, lovastatin (Altoprev), pitavastatin (Livalo, Zypitamag), fluvastatin, and statin combinations (Vytorin, Roszet).",
+          "plainDescription": "A daily pill that lowers LDL cholesterol.",
+          "indication": "Hyperlipidemia / ASCVD risk reduction"
+        },
+        {
+          "id": "ezetimibe",
+          "name": "Ezetimibe & other non-statin oral agents",
+          "shortName": "EZE",
+          "plainName": "Ezetimibe / non-statin pill",
+          "description": "Non-statin oral LDL-lowering agents: ezetimibe (Zetia), bempedoic acid (Nexletol) and bempedoic acid/ezetimibe (Nexlizet).",
+          "plainDescription": "A cholesterol pill used with or instead of a statin.",
+          "indication": "Hyperlipidemia"
+        },
+        {
+          "id": "pcsk9",
+          "name": "PCSK9 inhibitors & siRNA",
+          "shortName": "PCSK9",
+          "plainName": "Injectable LDL lowerer (PCSK9)",
+          "description": "Injectable PCSK9-pathway agents: evolocumab (Repatha), alirocumab (Praluent), inclisiran (Leqvio).",
+          "plainDescription": "An injection every 2 weeks to 6 months that strongly lowers LDL cholesterol.",
+          "indication": "Hyperlipidemia / ASCVD"
+        }
+      ]
+    },
+    "weight": {
+      "topic": "Weight loss",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "aom-glp1",
+          "name": "GLP-1-based anti-obesity medications",
+          "shortName": "GLP-1 AOM",
+          "plainName": "GLP-1 for weight loss",
+          "description": "Injectable or oral GLP-1/GIP agents labeled for chronic weight management (NOT their diabetes-labeled versions): semaglutide (Wegovy, including Wegovy tablets), tirzepatide (Zepbound), liraglutide (Saxenda). Many plans exclude weight-loss drugs entirely; an exclusion is a valid finding (outcome nonformulary).",
+          "plainDescription": "A weekly shot (or daily pill) for weight loss, like Wegovy or Zepbound.",
+          "indication": "Chronic weight management (obesity)"
+        },
+        {
+          "id": "aom-oral",
+          "name": "Oral anti-obesity medications",
+          "shortName": "ORAL AOM",
+          "plainName": "Weight-loss pill",
+          "description": "Oral anti-obesity agents: phentermine (Adipex-P, Lomaira), phentermine/topiramate ER (Qsymia), naltrexone/bupropion ER (Contrave), orlistat (Xenical). Many plans exclude weight-loss drugs; an exclusion is a valid finding (outcome nonformulary).",
+          "plainDescription": "A pill for weight loss, like phentermine or Contrave.",
+          "indication": "Chronic weight management (obesity)"
+        }
+      ]
+    },
+    "migraine": {
+      "topic": "Migraine",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "triptan",
+          "name": "Triptans",
+          "shortName": "TRIPTAN",
+          "plainName": "Triptan (acute)",
+          "description": "Acute migraine 5-HT1B/1D agonists: sumatriptan (tablet, nasal, injection; Imitrex, Tosymra, Zembrace), rizatriptan (Maxalt, MLT), zolmitriptan (Zomig), eletriptan (Relpax), naratriptan, almotriptan, frovatriptan, sumatriptan/naproxen (Treximet).",
+          "plainDescription": "A pill (or spray/shot) taken when a migraine starts.",
+          "indication": "Acute migraine"
+        },
+        {
+          "id": "gepant-acute",
+          "name": "Acute CGRP antagonists (gepants) & ditans",
+          "shortName": "GEPANT",
+          "plainName": "Gepant (Nurtec/Ubrelvy)",
+          "description": "Acute CGRP receptor antagonists and ditans: rimegepant (Nurtec ODT, also preventive), ubrogepant (Ubrelvy), zavegepant nasal (Zavzpret), lasmiditan (Reyvow).",
+          "plainDescription": "A newer migraine pill (or nasal spray) for when triptans don't work or aren't safe.",
+          "indication": "Acute migraine"
+        },
+        {
+          "id": "cgrp-preventive",
+          "name": "CGRP preventives",
+          "shortName": "CGRP PREV",
+          "plainName": "Migraine preventive (CGRP)",
+          "description": "Migraine-preventive CGRP agents: erenumab (Aimovig), fremanezumab (Ajovy), galcanezumab (Emgality), eptinezumab (Vyepti, IV), atogepant (Qulipta, oral).",
+          "plainDescription": "A monthly shot (or daily pill) that prevents migraines.",
+          "indication": "Migraine prevention"
+        }
+      ]
+    },
+    "antipsychotics": {
+      "topic": "Antipsychotics",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "antipsychotic-oral",
+          "name": "Oral atypical antipsychotics",
+          "shortName": "ORAL AAP",
+          "plainName": "Daily antipsychotic pill",
+          "description": "Second-generation oral antipsychotics: aripiprazole, quetiapine IR/ER, olanzapine, risperidone, ziprasidone, lurasidone (Latuda), paliperidone ER, cariprazine (Vraylar), brexpiprazole (Rexulti), lumateperone (Caplyta), asenapine, iloperidone, clozapine, olanzapine/samidorphan (Lybalvi).",
+          "plainDescription": "A daily pill for schizophrenia, bipolar disorder or add-on treatment for depression.",
+          "indication": "Schizophrenia, bipolar disorder, adjunct MDD"
+        },
+        {
+          "id": "antipsychotic-lai",
+          "name": "Long-acting injectable antipsychotics",
+          "shortName": "LAI",
+          "plainName": "Monthly or longer antipsychotic shot",
+          "description": "Long-acting injectables: aripiprazole (Abilify Maintena, Abilify Asimtufii, Aristada), paliperidone palmitate (Invega Sustenna/Trinza/Hafyera), risperidone (Risperdal Consta, Perseris, Uzedy, Rykindo), olanzapine pamoate (Zyprexa Relprevv), haloperidol and fluphenazine decanoate.",
+          "plainDescription": "A shot every few weeks or months instead of a daily pill.",
+          "indication": "Schizophrenia, bipolar I maintenance"
+        }
+      ]
+    },
+    "antidepressants": {
+      "topic": "Depression (beyond SSRIs)",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "snri",
+          "name": "SNRIs",
+          "shortName": "SNRI",
+          "plainName": "Serotonin-norepinephrine reuptake inhibitor",
+          "description": "Venlafaxine IR/ER (tablet and capsule), desvenlafaxine (Pristiq), duloxetine (Cymbalta, Drizalma), levomilnacipran (Fetzima).",
+          "plainDescription": "A daily antidepressant that also helps some nerve pain.",
+          "indication": "Major depression, anxiety, neuropathic pain"
+        },
+        {
+          "id": "bupropion",
+          "name": "Bupropion",
+          "shortName": "NDRI",
+          "plainName": "Bupropion (Wellbutrin type)",
+          "description": "Bupropion IR, SR, XL (Wellbutrin, Wellbutrin XL, Forfivo XL, Aplenzin); exclude Zyban labeling for smoking cessation and naltrexone/bupropion (Contrave).",
+          "plainDescription": "A daily antidepressant that does not usually cause weight gain or sexual side effects.",
+          "indication": "Major depression, seasonal affective disorder"
+        },
+        {
+          "id": "antidepressant-other",
+          "name": "Other antidepressants",
+          "shortName": "OTHER",
+          "plainName": "Mirtazapine, trazodone and newer agents",
+          "description": "Mirtazapine (Remeron, ODT), trazodone, vilazodone (Viibryd), vortioxetine (Trintellix), dextromethorphan/bupropion (Auvelity), nefazodone.",
+          "plainDescription": "Other daily antidepressants, including ones often used at night for sleep.",
+          "indication": "Major depression"
+        }
+      ]
+    },
+    "dermatology": {
+      "topic": "Eczema, psoriasis and acne",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "topical-steroid",
+          "name": "Topical corticosteroids",
+          "shortName": "TCS",
+          "plainName": "Steroid cream or ointment",
+          "description": "Topical corticosteroids by potency: hydrocortisone, triamcinolone, fluocinolone, mometasone, betamethasone, fluocinonide, clobetasol, halobetasol, desoximetasone (creams, ointments, lotions, foams, solutions).",
+          "plainDescription": "A steroid cream or ointment for eczema, psoriasis or rashes.",
+          "indication": "Eczema, psoriasis, dermatitis"
+        },
+        {
+          "id": "topical-nonsteroid",
+          "name": "Non-steroid topicals for eczema",
+          "shortName": "NON-STEROID",
+          "plainName": "Non-steroid eczema cream",
+          "description": "Topical calcineurin inhibitors (tacrolimus ointment, pimecrolimus/Elidel), PDE4 (crisaborole/Eucrisa, roflumilast/Zoryve), JAK cream (ruxolitinib/Opzelura), tapinarof (Vtama).",
+          "plainDescription": "A non-steroid cream for eczema, often for the face or long-term use.",
+          "indication": "Atopic dermatitis, psoriasis"
+        },
+        {
+          "id": "topical-acne",
+          "name": "Topical acne treatments",
+          "shortName": "ACNE",
+          "plainName": "Acne gel or cream",
+          "description": "Topical retinoids (tretinoin, adapalene, tazarotene, trifarotene), clindamycin and benzoyl peroxide combinations, clascoterone (Winlevi), azelaic acid, dapsone gel.",
+          "plainDescription": "A gel or cream for acne.",
+          "indication": "Acne vulgaris"
+        },
+        {
+          "id": "ad-biologic",
+          "name": "Systemic treatment for moderate-to-severe eczema",
+          "shortName": "AD SYSTEMIC",
+          "plainName": "Eczema shot or pill",
+          "description": "Biologics and JAK inhibitors for atopic dermatitis: dupilumab (Dupixent), tralokinumab (Adbry), lebrikizumab (Ebglyss), nemolizumab (Nemluvio), abrocitinib (Cibinqo), upadacitinib (Rinvoq) for AD.",
+          "plainDescription": "A shot or pill for eczema that creams have not controlled.",
+          "indication": "Moderate-to-severe atopic dermatitis"
+        }
+      ]
+    },
+    "sleep-anxiety": {
+      "topic": "Insomnia and anxiety",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "z-drug",
+          "name": "Z-drug hypnotics",
+          "shortName": "Z-DRUG",
+          "plainName": "Sleep pill (zolpidem type)",
+          "description": "Zolpidem IR/ER/SL (Ambien, Ambien CR, Edluar), eszopiclone (Lunesta), zaleplon; ramelteon (Rozerem) and low-dose doxepin (Silenor) may be listed as alternatives.",
+          "plainDescription": "A bedtime pill for trouble falling or staying asleep.",
+          "indication": "Insomnia"
+        },
+        {
+          "id": "dora",
+          "name": "Orexin receptor antagonists",
+          "shortName": "DORA",
+          "plainName": "Orexin blocker sleep pill",
+          "description": "Dual orexin receptor antagonists: suvorexant (Belsomra), lemborexant (Dayvigo), daridorexant (Quviviq).",
+          "plainDescription": "A newer bedtime pill that blocks the brain's wake signal.",
+          "indication": "Insomnia"
+        },
+        {
+          "id": "benzodiazepine",
+          "name": "Benzodiazepines and buspirone for anxiety",
+          "shortName": "BZD",
+          "plainName": "Anxiety medicine",
+          "description": "Benzodiazepines (alprazolam IR/ER, lorazepam, clonazepam, diazepam, chlordiazepoxide, clorazepate) and the non-benzodiazepine anxiolytics buspirone and hydroxyzine as alternatives.",
+          "plainDescription": "A medicine for anxiety or panic attacks.",
+          "indication": "Generalized anxiety, panic disorder"
+        }
+      ]
+    },
+    "immunology": {
+      "topic": "Rheumatoid arthritis, psoriasis and IBD biologics",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "tnf-inhibitor",
+          "name": "TNF inhibitors",
+          "shortName": "TNF",
+          "plainName": "TNF blocker (Humira type)",
+          "description": "Adalimumab and biosimilars (Humira, Hadlima, Hyrimoz, Cyltezo, Yusimry, Simlandi, Amjevita, unbranded adalimumab-adaz/-fkjp/-aacf), etanercept (Enbrel, Erelzi, Eticovo), certolizumab (Cimzia), golimumab (Simponi). Infliximab is infusion/medical benefit.",
+          "plainDescription": "A shot for rheumatoid arthritis, psoriasis, psoriatic arthritis or Crohn's/colitis.",
+          "indication": "RA, PsA, AS, psoriasis, Crohn's, UC"
+        },
+        {
+          "id": "il17-il23",
+          "name": "IL-17 and IL-23 inhibitors",
+          "shortName": "IL-17/23",
+          "plainName": "IL-17 or IL-23 blocker",
+          "description": "Secukinumab (Cosentyx), ixekizumab (Taltz), bimekizumab (Bimzelx), brodalumab (Siliq); guselkumab (Tremfya), risankizumab (Skyrizi), tildrakizumab (Ilumya), ustekinumab and biosimilars (Stelara, Wezlana, Selarsdi, Pyzchiva, Otulfi, Imuldosa, Yesintek, Steqeyma).",
+          "plainDescription": "A shot for psoriasis, psoriatic arthritis or Crohn's/colitis.",
+          "indication": "Psoriasis, PsA, Crohn's, UC"
+        },
+        {
+          "id": "jak-inhibitor",
+          "name": "Oral JAK inhibitors",
+          "shortName": "JAK",
+          "plainName": "JAK inhibitor pill",
+          "description": "Tofacitinib (Xeljanz, XR), upadacitinib (Rinvoq), baricitinib (Olumiant) for RA/PsA/UC; deucravacitinib (Sotyktu, TYK2) for psoriasis; apremilast (Otezla, PDE4) as an oral psoriasis alternative.",
+          "plainDescription": "A daily pill for rheumatoid arthritis, psoriasis or colitis.",
+          "indication": "RA, PsA, UC, psoriasis"
+        }
+      ]
+    },
+    "pain": {
+      "topic": "Pain (opioids, nerve pain, muscle relaxants)",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "opioid-ir",
+          "name": "Short-acting opioids",
+          "shortName": "OPIOID IR",
+          "plainName": "Short-acting opioid",
+          "description": "Immediate-release opioids for acute pain: hydrocodone/acetaminophen, oxycodone IR and oxycodone/acetaminophen, tramadol, tapentadol IR (Nucynta), morphine IR, hydromorphone IR, codeine/acetaminophen.",
+          "plainDescription": "A short-acting opioid pain pill for acute pain.",
+          "indication": "Acute pain"
+        },
+        {
+          "id": "gabapentinoid",
+          "name": "Gabapentinoids",
+          "shortName": "GABA",
+          "plainName": "Gabapentin or pregabalin",
+          "description": "Gabapentin (Neurontin, Gralise, Horizant), pregabalin IR/CR (Lyrica, Lyrica CR).",
+          "plainDescription": "A daily pill for nerve pain or shingles pain.",
+          "indication": "Neuropathic pain, postherpetic neuralgia, fibromyalgia"
+        },
+        {
+          "id": "muscle-relaxant",
+          "name": "Skeletal muscle relaxants",
+          "shortName": "MUSCLE",
+          "plainName": "Muscle relaxant",
+          "description": "Cyclobenzaprine (IR, ER/Amrix), methocarbamol, tizanidine, baclofen, metaxalone, carisoprodol, orphenadrine, chlorzoxazone.",
+          "plainDescription": "A short-term pill for muscle spasms.",
+          "indication": "Musculoskeletal spasm, spasticity"
+        }
+      ]
+    },
+    "testosterone": {
+      "topic": "Testosterone",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "testosterone",
+          "name": "Testosterone replacement",
+          "shortName": "TRT",
+          "plainName": "Testosterone gel, shot or pill",
+          "description": "Testosterone gel/solution (AndroGel, Testim, Fortesta, Vogelxo, generic 1%/1.62%), injections (cypionate, enanthate, Xyosted, Aveed undecanoate), patch (Androderm), oral undecanoate (Jatenzo, Tlando, Kyzatrex), nasal (Natesto), pellets (Testopel).",
+          "plainDescription": "Testosterone replacement for low testosterone, as a gel, shot or pill.",
+          "indication": "Male hypogonadism"
+        }
+      ]
+    },
+    "oab": {
+      "topic": "Overactive bladder",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "oab-antimuscarinic",
+          "name": "Antimuscarinics for overactive bladder",
+          "shortName": "ANTIMUSC",
+          "plainName": "Bladder pill (oxybutynin type)",
+          "description": "Oxybutynin IR/ER/patch/gel, tolterodine IR/ER, solifenacin, darifenacin, trospium IR/ER, fesoterodine (Toviaz).",
+          "plainDescription": "A daily pill to calm an overactive bladder.",
+          "indication": "Overactive bladder"
+        },
+        {
+          "id": "oab-beta3",
+          "name": "Beta-3 agonists for overactive bladder",
+          "shortName": "BETA-3",
+          "plainName": "Bladder pill (Myrbetriq type)",
+          "description": "Mirabegron (Myrbetriq, generic mirabegron ER) and vibegron (Gemtesa).",
+          "plainDescription": "A newer daily bladder pill with fewer dry-mouth and memory side effects.",
+          "indication": "Overactive bladder"
+        }
+      ]
+    },
+    "hypertension": {
+      "topic": "Blood pressure (beyond ACE inhibitors)",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "arb",
+          "name": "ARBs",
+          "shortName": "ARB",
+          "plainName": "Angiotensin receptor blocker",
+          "description": "Losartan, valsartan, irbesartan, olmesartan, telmisartan, candesartan, azilsartan (Edarbi); single-agent tablets (combinations with HCTZ or amlodipine are alternatives only if listed separately). Sacubitril/valsartan (Entresto) is heart failure and out of scope.",
+          "plainDescription": "A daily blood pressure pill, often used when an ACE inhibitor causes cough.",
+          "indication": "Hypertension, diabetic kidney disease"
+        },
+        {
+          "id": "ccb",
+          "name": "Calcium channel blockers",
+          "shortName": "CCB",
+          "plainName": "Calcium channel blocker",
+          "description": "Dihydropyridines (amlodipine, nifedipine ER, felodipine ER, nicardipine) and non-dihydropyridines (diltiazem IR/ER, verapamil IR/ER).",
+          "plainDescription": "A daily blood pressure pill that relaxes blood vessels.",
+          "indication": "Hypertension, angina"
+        },
+        {
+          "id": "beta-blocker",
+          "name": "Beta blockers",
+          "shortName": "BB",
+          "plainName": "Beta blocker",
+          "description": "Metoprolol tartrate/succinate, carvedilol IR/CR, atenolol, bisoprolol, nebivolol (Bystolic), propranolol IR/ER, labetalol, nadolol.",
+          "plainDescription": "A daily pill that slows the heart and lowers blood pressure.",
+          "indication": "Hypertension, heart failure, post-MI, angina"
+        },
+        {
+          "id": "thiazide",
+          "name": "Thiazide diuretics",
+          "shortName": "THIAZIDE",
+          "plainName": "Water pill (thiazide)",
+          "description": "Hydrochlorothiazide, chlorthalidone, indapamide, metolazone.",
+          "plainDescription": "A daily water pill for blood pressure.",
+          "indication": "Hypertension, edema"
+        }
+      ]
+    },
+    "hiv": {
+      "topic": "HIV prevention and treatment",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "hiv-prep",
+          "name": "HIV pre-exposure prophylaxis (PrEP)",
+          "shortName": "PrEP",
+          "plainName": "HIV prevention pill or shot",
+          "description": "Emtricitabine/tenofovir disoproxil (Truvada and generics), emtricitabine/tenofovir alafenamide (Descovy), cabotegravir LA (Apretude), lenacapavir (Yeztugo).",
+          "plainDescription": "A daily pill or long-acting shot that prevents HIV.",
+          "indication": "HIV PrEP"
+        },
+        {
+          "id": "hiv-art",
+          "name": "Single-tablet HIV treatment regimens",
+          "shortName": "STR",
+          "plainName": "Once-daily HIV treatment pill",
+          "description": "Complete single-tablet regimens: bictegravir/FTC/TAF (Biktarvy), dolutegravir/abacavir/lamivudine (Triumeq), dolutegravir/lamivudine (Dovato), dolutegravir/rilpivirine (Juluca), darunavir/cobicistat/FTC/TAF (Symtuza), elvitegravir/cobi/FTC/TAF (Genvoya), rilpivirine/FTC/TAF (Odefsey), efavirenz/FTC/TDF and generics; cabotegravir/rilpivirine LA (Cabenuva).",
+          "plainDescription": "A once-a-day pill that treats HIV.",
+          "indication": "HIV-1 infection"
+        }
+      ]
+    },
+    "hepatitis-c": {
+      "topic": "Hepatitis C",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "hcv-daa",
+          "name": "Hepatitis C direct-acting antivirals",
+          "shortName": "DAA",
+          "plainName": "Hepatitis C cure pills",
+          "description": "Sofosbuvir/velpatasvir (Epclusa and authorized generic), glecaprevir/pibrentasvir (Mavyret), ledipasvir/sofosbuvir (Harvoni and authorized generic), sofosbuvir/velpatasvir/voxilaprevir (Vosevi), elbasvir/grazoprevir (Zepatier).",
+          "plainDescription": "An 8 to 12 week course of pills that cures hepatitis C.",
+          "indication": "Chronic hepatitis C"
+        }
+      ]
+    },
+    "acid-reflux": {
+      "topic": "Acid reflux & ulcers",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "ppi",
+          "name": "Proton pump inhibitors",
+          "shortName": "PPI",
+          "plainName": "Acid blocker (PPI)",
+          "description": "Proton pump inhibitors: omeprazole (Prilosec), pantoprazole (Protonix), esomeprazole (Nexium), lansoprazole (Prevacid, SoluTab), rabeprazole (Aciphex), dexlansoprazole (Dexilant), omeprazole/sodium bicarbonate (Zegerid, Konvomep). Capsules, tablets, packets and suspensions. Not H2 blockers or vonoprazan.",
+          "plainDescription": "A once-a-day pill that shuts down most stomach acid. Used for reflux, ulcers and to protect the stomach.",
+          "indication": "GERD, erosive esophagitis, ulcers, H. pylori"
+        },
+        {
+          "id": "pcab",
+          "name": "Potassium-competitive acid blocker",
+          "shortName": "P-CAB",
+          "plainName": "Newer acid blocker (vonoprazan)",
+          "description": "Vonoprazan (Voquezna tablets; Voquezna Triple Pak and Dual Pak for H. pylori). Brand only, no generic. Usually a step after PPIs. If the plan lists no vonoprazan, that is the finding: pick Voquezna as the reference product and record the barrier.",
+          "plainDescription": "A newer brand-name acid blocker, used when the usual acid pills haven't worked.",
+          "indication": "Erosive esophagitis, heartburn from GERD, H. pylori"
+        },
+        {
+          "id": "h2ra",
+          "name": "H2 blockers",
+          "shortName": "H2RA",
+          "plainName": "Milder acid reducer (H2 blocker)",
+          "description": "Histamine-2 receptor antagonists: famotidine (Pepcid; tablets, suspension), cimetidine, nizatidine. Prescription strengths. Not PPIs.",
+          "plainDescription": "A milder acid pill, often taken at bedtime or as needed.",
+          "indication": "Reflux, ulcers"
+        }
+      ]
+    },
+    "thyroid": {
+      "topic": "Thyroid",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "levothyroxine",
+          "name": "Levothyroxine (T4)",
+          "shortName": "T4",
+          "plainName": "Thyroid hormone (levothyroxine)",
+          "description": "Levothyroxine sodium: generic tablets and the brands Synthroid, Levoxyl, Unithroid, Euthyrox; Tirosint capsules; oral solutions Tirosint-SOL, Thyquidity, Ermeza. Generic tablets are AB-rated to specific reference brands, so a brand-only rule matters. Not liothyronine or desiccated thyroid.",
+          "plainDescription": "The standard daily pill that replaces thyroid hormone when your thyroid is underactive.",
+          "indication": "Hypothyroidism"
+        },
+        {
+          "id": "thyroid-t3-ndt",
+          "name": "Liothyronine (T3) and desiccated thyroid",
+          "shortName": "T3/NDT",
+          "plainName": "T3 or natural thyroid",
+          "description": "Liothyronine (Cytomel, generic tablets) and desiccated thyroid (Armour Thyroid, NP Thyroid; unapproved drugs under FDA enforcement action, often non-formulary; Adthyza reportedly discontinued). Levothyroxine is never this class's pick.",
+          "plainDescription": "Other thyroid pills, used alongside or instead of levothyroxine in some patients.",
+          "indication": "Hypothyroidism (second line)"
+        }
+      ]
+    },
+    "oral-steroids": {
+      "topic": "Oral steroids",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "oral-corticosteroid",
+          "name": "Oral corticosteroids",
+          "shortName": "Oral steroid",
+          "plainName": "Steroid pills",
+          "description": "Systemic oral corticosteroids: prednisone (tablets, solution; Rayos delayed-release appears discontinued), methylprednisolone (Medrol, dose pack), prednisolone (solution, Orapred ODT, Millipred), dexamethasone (tablets, solution, Dexamethasone Intensol, TaperDex/Dxevo/HiDex packs; Hemady 20 mg is labeled for multiple myeloma only, an alternative, never the pick), hydrocortisone (Cortef; Alkindi Sprinkle and Khindivi oral solution for children). Deflazacort (Emflaza) and vamorolone (Agamree) for Duchenne are specialty alternatives only, never the pick. Not budesonide (Entocort, Uceris, Tarpeyo) or inhaled/topical steroids.",
+          "plainDescription": "Short courses of steroid pills that calm inflammation fast, for flares of asthma, COPD, arthritis, allergies and more.",
+          "indication": "Inflammatory flares, asthma/COPD exacerbations, autoimmune disease, adrenal insufficiency"
+        }
+      ]
+    },
+    "antibiotics": {
+      "topic": "Antibiotics",
+      "unitNoun": "antibiotic",
+      "classes": [
+        {
+          "id": "abx-penicillin",
+          "name": "Penicillins",
+          "shortName": "Penicillin",
+          "plainName": "Amoxicillin-type antibiotic",
+          "description": "Oral penicillins: amoxicillin (capsules, tablets, chewables, suspension), amoxicillin-clavulanate (Augmentin, Augmentin XR, suspension), penicillin V potassium, dicloxacillin. Amoxicillin-clavulanate belongs to this class.",
+          "plainDescription": "The most common antibiotic family, for ear, sinus, throat, dental and skin infections.",
+          "indication": "Ear, sinus, strep throat, dental, skin infections"
+        },
+        {
+          "id": "abx-cephalosporin",
+          "name": "Oral cephalosporins",
+          "shortName": "Cephalosporin",
+          "plainName": "Cephalexin-type antibiotic",
+          "description": "Oral cephalosporins: cephalexin (Keflex), cefadroxil, cefuroxime axetil (Ceftin), cefprozil, cefaclor, cefdinir, cefpodoxime, cefixime (Suprax).",
+          "plainDescription": "A common antibiotic family for skin, urinary and ear infections, often used with a mild penicillin allergy.",
+          "indication": "Skin, urinary tract, ear and respiratory infections"
+        },
+        {
+          "id": "abx-macrolide",
+          "name": "Macrolides",
+          "shortName": "Macrolide",
+          "plainName": "Azithromycin-type antibiotic",
+          "description": "Oral macrolides: azithromycin (Zithromax, Z-Pak, suspension), clarithromycin (Biaxin, ER), erythromycin base/stearate/ethylsuccinate (Ery-Tab, Erythrocin, E.E.S., PCE).",
+          "plainDescription": "A short-course antibiotic for chest infections and for people allergic to penicillin.",
+          "indication": "Respiratory infections, penicillin allergy"
+        },
+        {
+          "id": "abx-tetracycline",
+          "name": "Tetracyclines",
+          "shortName": "Tetracycline",
+          "plainName": "Doxycycline-type antibiotic",
+          "description": "Oral tetracyclines: doxycycline hyclate and monohydrate (Vibramycin, Doryx, Doryx MPC, Acticlate, Targadox; Lymepak discontinued 2025), minocycline IR and ER (Minocin, Solodyn, Minolira, Ximino), tetracycline, sarecycline (Seysara), omadacycline (Nuzyra). Branded doxycycline/minocycline ER products are usually PA or excluded.",
+          "plainDescription": "Antibiotics for tick bites and Lyme disease, chest infections, MRSA skin infections and acne.",
+          "indication": "Lyme disease, respiratory and skin infections, acne"
+        },
+        {
+          "id": "abx-fluoroquinolone",
+          "name": "Fluoroquinolones",
+          "shortName": "Fluoroquinolone",
+          "plainName": "Cipro-type antibiotic",
+          "description": "Oral fluoroquinolones: ciprofloxacin (Cipro), levofloxacin (Levaquin), moxifloxacin (Avelox), ofloxacin, delafloxacin (Baxdela). Not ophthalmic/otic drops.",
+          "plainDescription": "Strong antibiotics kept for specific infections because of tendon and nerve side effects.",
+          "indication": "Complicated UTI, pneumonia, specific resistant infections"
+        },
+        {
+          "id": "abx-uti",
+          "name": "Urinary tract antibiotics",
+          "shortName": "UTI",
+          "plainName": "Bladder infection antibiotic",
+          "description": "Agents used mainly for uncomplicated urinary tract infection: nitrofurantoin (Macrobid, Macrodantin, suspension), sulfamethoxazole-trimethoprim (Bactrim, Bactrim DS), trimethoprim, fosfomycin (Monurol), methenamine hippurate (Hiprex; prophylaxis), and the newer brands pivmecillinam (Pivya), sulopenem etzadroxil/probenecid (Orlynvah), gepotidacin (Blujepa; also labeled for gonorrhea since 2025-12). Fluoroquinolones and cephalosporins belong to their own classes.",
+          "plainDescription": "Antibiotics for bladder infections.",
+          "indication": "Uncomplicated urinary tract infection"
+        },
+        {
+          "id": "abx-cdiff",
+          "name": "C. difficile treatments",
+          "shortName": "C. diff",
+          "plainName": "C. diff treatment",
+          "description": "Oral treatments for Clostridioides difficile infection: vancomycin capsules and oral solution (Vancocin, Firvanq kit), fidaxomicin (Dificid; an AB-rated generic is approved), fecal microbiota spores (Vowst, recurrence prevention). Metronidazole is an alternative only (guidelines reserve it for non-severe cases when the others are unavailable), never the pick. Rebyota and bezlotoxumab are provider-administered.",
+          "plainDescription": "Medicines for a serious gut infection that can follow antibiotic use.",
+          "indication": "C. difficile infection and recurrence"
+        }
+      ]
+    },
+    "bph": {
+      "topic": "Enlarged prostate (BPH)",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "bph-alpha",
+          "name": "Alpha-1 blockers",
+          "shortName": "Alpha blocker",
+          "plainName": "Prostate flow pill (alpha blocker)",
+          "description": "Alpha-1 blockers for BPH: tamsulosin (Flomax), alfuzosin ER (Uroxatral), silodosin (Rapaflo), doxazosin (Cardura; Cardura XL is brand-only), terazosin. Combination dutasteride/tamsulosin (Jalyn) belongs to the 5-ARI class.",
+          "plainDescription": "A daily pill that relaxes the prostate so urine flows more easily.",
+          "indication": "Benign prostatic hyperplasia (BPH)"
+        },
+        {
+          "id": "bph-5ari",
+          "name": "5-alpha reductase inhibitors",
+          "shortName": "5-ARI",
+          "plainName": "Prostate-shrinking pill",
+          "description": "5-alpha reductase inhibitors for BPH: finasteride 5 mg (Proscar), dutasteride (Avodart), dutasteride/tamsulosin (Jalyn), finasteride/tadalafil (Entadfi; up to 26 weeks, not with alpha blockers). The pick is a single agent; the combinations are alternatives. Finasteride 1 mg (Propecia, hair loss) is not this class.",
+          "plainDescription": "A daily pill that slowly shrinks an enlarged prostate over months.",
+          "indication": "Benign prostatic hyperplasia (BPH)"
+        },
+        {
+          "id": "bph-pde5",
+          "name": "Tadalafil for BPH",
+          "shortName": "PDE5 (BPH)",
+          "plainName": "Daily tadalafil for BPH",
+          "description": "Tadalafil 2.5 mg and 5 mg once daily (Cialis, generic) for BPH symptoms. Plans often cover it for BPH only with a diagnosis-based PA and exclude it for erectile dysfunction: record the BPH rule. Sildenafil and vardenafil are not labeled for BPH.",
+          "plainDescription": "A low daily dose of tadalafil that eases urinary symptoms of an enlarged prostate.",
+          "indication": "BPH (with or without erectile dysfunction)"
+        }
+      ]
+    },
+    "loop-diuretics": {
+      "topic": "Loop diuretics",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "loop-diuretic",
+          "name": "Loop diuretics",
+          "shortName": "Loop",
+          "plainName": "Water pill (loop diuretic)",
+          "description": "Loop diuretics: furosemide (Lasix; tablets, oral solution; Furoscix subcutaneous on-body infusor and Lasix ONYU subcutaneous, alternatives only, never the pick), torsemide (generic; Soaanz), bumetanide (Bumex), ethacrynic acid (Edecrin; for sulfa allergy). Not thiazides.",
+          "plainDescription": "A strong water pill that removes extra fluid, for heart failure, kidney and liver disease and swelling.",
+          "indication": "Edema, heart failure, CKD, cirrhosis"
+        }
+      ]
+    },
+    "potassium": {
+      "topic": "Potassium replacement",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "potassium-chloride",
+          "name": "Oral potassium chloride",
+          "shortName": "Potassium chloride",
+          "plainName": "Potassium replacement (oral)",
+          "description": "Oral potassium chloride only. Extended-release tablets, capsules, packets and liquids have product-specific administration instructions; do not automatically interchange them. Excludes potassium citrate, bicarbonate and IV products.",
+          "plainDescription": "Replaces potassium when food changes or a lower water-pill dose are not enough. Your dose depends on blood tests.",
+          "indication": "Treatment and prevention of hypokalemia",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        }
+      ]
+    },
+    "antiplatelets": {
+      "topic": "Clopidogrel",
+      "unitNoun": "medication",
+      "classes": [
+        {
+          "id": "clopidogrel",
+          "name": "Clopidogrel",
+          "shortName": "Clopidogrel",
+          "plainName": "Clopidogrel (antiplatelet)",
+          "description": "Clopidogrel 75 mg maintenance tablets and plan-specific brand requirements. Other antiplatelets and acute loading regimens are outside this guide. Check bleeding risk, CYP2C19 function and interacting medicines; the label says to avoid omeprazole and esomeprazole.",
+          "plainDescription": "Helps prevent harmful blood clots after certain heart attacks or strokes, or with artery disease in the legs.",
+          "indication": "Recent MI, recent stroke or established peripheral arterial disease",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        }
+      ]
+    }
+  }
+}
