@@ -248,6 +248,9 @@ export function stepLawFor(rules: PaRules | null | undefined, item: PaItem, hasP
 
 /** Letter sentence citing the state step-therapy law, conditional on plan type. */
 export function stepLawSentence(law: StepTherapyLaw, expedited: boolean): string {
+  if (law.noRepeat) {
+    return `If this plan is subject to ${law.citation}, it may not require this patient to repeat a step already tried under this or an earlier plan. Please count the trial described above.`
+  }
   if (law.ban) {
     return `If this plan is subject to ${law.citation}, it may not require step therapy ("${law.quote.replace(/[.\s]+$/, '')}"). Please review this request without a step requirement.`
   }
@@ -259,8 +262,14 @@ export function stepLawSentence(law: StepTherapyLaw, expedited: boolean): string
 }
 
 /** Extra lines for a letter: the Medicaid response clock (requests only) or the state step-therapy law. */
-export function letterLawLines(rules: PaRules | null | undefined, item: PaItem, expedited: boolean, letter: 'request' | 'appeal'): string[] {
-  const law = stepLawFor(rules, item)
+export function letterLawLines(
+  rules: PaRules | null | undefined,
+  item: PaItem,
+  expedited: boolean,
+  letter: 'request' | 'appeal',
+  priorTrial = false,
+): string[] {
+  const law = stepLawFor(rules, item, priorTrial)
   if (law) return [stepLawSentence(law, expedited)]
   const clock = rules?.clock
   if (letter === 'request' && clock?.source === 'medicaid') {

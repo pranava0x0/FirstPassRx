@@ -227,6 +227,17 @@ describe('paRules: review findings on PR #49', () => {
     }
   })
 
+  it('cites a no-repeat rule in the letter only once a trial is recorded', () => {
+    for (const code of ['MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      for (const letter of ['request', 'appeal'] as const) {
+        const lines = letterLawLines(r, { outcome: 'step' } as PaItem, false, letter, true)
+        expect(lines, code).toHaveLength(1)
+        expect(lines[0], code).toMatch(/may not require this patient to repeat a step already tried/)
+      }
+    }
+  })
+
   it('names the plans a law leaves out (New Mexico small group)', () => {
     expect(paRules(real, 'NM', 'commercial-employer').stepLaw?.condition).toBe('Applies to group plans other than small group.')
   })

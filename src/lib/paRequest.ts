@@ -138,6 +138,11 @@ export function isTrial(outcome: StepOutcome): boolean {
   return outcome === 'inadequate' || outcome === 'adverse'
 }
 
+/** A named drug the patient has taken: what a "do not repeat a step" law needs. */
+export function hasPriorTrial(steps: StepEntry[]): boolean {
+  return steps.some((s) => isTrial(s.outcome) && s.drug.trim() !== '')
+}
+
 export interface StepEntry {
   drug: string
   outcome: StepOutcome
@@ -709,7 +714,7 @@ export function buildPaRequest(
     opening,
     '',
     ...clinicalBody(item, payer, input),
-    ...withBlank(letterLawLines(rules, item, input.expedited, 'request')),
+    ...withBlank(letterLawLines(rules, item, input.expedited, 'request', hasPriorTrial(input.steps))),
     `Please approve ${item.drug} for ${fill(input.duration, '[duration]')}. ${contactLine(prescriber)}`,
     '',
     enclosures(input),
