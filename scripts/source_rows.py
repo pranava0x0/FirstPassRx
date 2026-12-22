@@ -2304,6 +2304,7 @@ class IndianaState:
 
     def __init__(self) -> None:
         self.section = ""
+        self.class_heading = ""
         self.sub_headings: dict[tuple[str, str], str] = {}  # (column, subclass) -> its criteria heading
         self.box: dict[str, str] = {"name": ""}          # shared by a class's items: names wrap below the first item
         self.previous: tuple[str, dict[tuple[str, str], str]] = ("", {})  # the class before, for "– continued"
@@ -2531,9 +2532,191 @@ def extract_indiana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return indiana_rows(state.out), stats
 
 
+SC_BULLET = ""  # Wingdings bullet
+# A line in a product list continues the product above when it starts like the rest of a name...
+SC_CONT_START_RE = re.compile(r"[a-z(\d]")
+# ...or when the line above stopped mid-phrase.
+SC_OPEN_END_RE = re.compile(r"(?:[,/\-–(]|\b(?:for|of|and|or|with|generic|all|except|by))$", re.I)
+# Where a product line's own note starts: "... – Clinical Criteria Applies", "... covered ≤ 12 years of
+# age ...", "... *all except 625 mg ...", "... (generic for Diabeta). Note: ...".
+SC_QUALIFIER_RE = re.compile(r"\s+–\s+(?!\d)|\)\s*-\s+(?=all\b)|\s+(?=covered\s)|\s+(?=\*)|(?<=\))\.\s+(?=Note:)")
+
+
+def _sc_bold(seg: dict[str, Any]) -> bool:
+    fonts = [f for f in seg["fonts"] if "Wingdings" not in f]
+    return bool(fonts) and all("Bold" in f for f in fonts)
+
+
+def _sc_open(text: str) -> bool:
+    return text.count("(") > text.count(")") or bool(SC_OPEN_END_RE.search(text.rstrip()))
+
+
+class SouthCarolinaState:
+    def __init__(self) -> None:
+        self.headings: list[str] = []          # bold lines since the last table header
+        self.section = ""
+        self.class_notes: list[str] = []
+        self.split: Optional[float] = None    # x between the PREFERRED and NON-PREFERRED lists
+        self.ndc = False                       # a supplies table: product | National Drug Codes Covered
+        self.items: list[dict[str, Any]] = []  # products of the open class
+        self.last: dict[str, dict[str, Any]] = {}  # column -> last product or note line
+        self.out: list[dict[str, Any]] = []
+
+
+def _sc_flush(state: SouthCarolinaState) -> None:
+    """Emit the open class's rows: a column note naming a product goes on that product, others on all."""
+    if not state.items:
+        return
+    loose: list[str] = []
+    products = [i for i in state.items if i["kind"] == "product"]
+    for item in state.items:
+        if item["kind"] != "note":
+            continue
+        lead = item["text"].split(" – ")[0].split(" - ")[0].strip().lower()
+        owners = [p for p in products if p["text"].lower().startswith(lead)] if lead else []
+        if owners:
+            for owner in owners:
+                owner["notes"].append(item["text"])
+        elif item["text"] not in loose:
+            loose.append(item["text"])
+    criteria_all = any(re.search(r"clinical criteria appl(?:y|ies) to all", n, re.I) for n in state.class_notes)
+    for item in products:
+        parts = SC_QUALIFIER_RE.split(item["text"], maxsplit=1)
+        drug = parts[0].rstrip(")") + ")" if parts[0].count("(") > parts[0].count(")") else parts[0]
+        drug = re.sub(r"\s*\(see below\)", "", drug)
+        tail = parts[1].strip() if len(parts) > 1 else ""
+        notes = ([tail] if tail else []) + item["notes"] + [f"class note: {n}" for n in state.class_notes + loose]
+        # "Clinical Criteria Applies" is South Carolina's clinical prior authorization.
+        flags = ["PA"] if criteria_all or re.search(r"clinical criteria", tail, re.I) else []
+        raw = " | ".join([state.section, item["text"], "Preferred" if item["col"] == "pref" else "Non-preferred",
+                          *item["notes"]])
+        state.out.append(pdl_row(drug.strip(), item["col"] == "pref", state.section, notes, flags, raw,
+                                 page=item["page"]))
+    state.items = []
+
+
+def parse_southcarolina_spans(spans: list[tuple], state: SouthCarolinaState, page: int) -> None:
+    """SC Medicaid PDL (Prime Therapeutics): a bold upper-case class heading, optional bold class
+    notes ("Clinical Criteria applies to all medications in this class", "Removed: ..."), then
+    PREFERRED | NON-PREFERRED lists side by side. Each product starts with a Wingdings bullet; a line
+    without one continues the product above when it starts in lower case, "(" or a digit, or when
+    the line above stopped mid-phrase (open parenthesis, "generic for", a trailing comma). Any
+    other unbulleted line is a note ("Journavx – 18 years of age and older: ...").
+    """
+    labels = {s[4].strip(): s for s in spans if s[4].strip() in ("PREFERRED", "NON-PREFERRED") and "Bold" in s[5]}
+    if "PREFERRED" in labels and "NON-PREFERRED" in labels:
+        state.split = (labels["PREFERRED"][2] + labels["NON-PREFERRED"][0]) / 2
+    footer = min([s[1] for s in spans if s[4].startswith("©")] + [10_000])
+    split = state.split if state.split is not None else 10_000
+    body = [s for s in spans if 100 < s[1] < footer]
+    # A small superscript "1" marks biosimilar-step products ("Non-Preferred products marked with the
+    # number one ..."); it sits off the line's midline, so take it out and tag the product beside it.
+    supers = [s for s in body if s[4].strip().isdigit() and s[6] < 8]
+    body = [s for s in body if s not in supers]
+    segments = line_segments(body, gap=1000, cuts=(split,))
+    lines: dict[float, list[dict[str, Any]]] = {}
+    for g in segments:
+        lines.setdefault(round(g["y"], 1), []).append(g)
+    for y in sorted(lines):
+        line = sorted(lines[y], key=lambda g: g["x0"])
+        text = " ".join(g["text"] for g in line)
+        ndc_header = len(line) == 2 and line[1]["text"] == "National Drug Codes Covered" and all(_bold(g) for g in line)
+        if ndc_header or ([g["text"] for g in line] == ["PREFERRED", "NON-PREFERRED"] and all(_bold(g) for g in line)):
+            # A new table: the class is the last upper-case heading; the mixed-case ones are its notes.
+            # The diabetic-supply pages list covered products against their NDCs instead (pp.61-62).
+            if ndc_header:
+                _sc_flush(state)
+                if state.headings:
+                    state.class_heading = [h for h in state.headings if h == h.upper()][-1]
+                    state.class_notes = [h for h in state.headings if h != h.upper()]
+                    state.headings = []
+                state.section = f"{state.class_heading} – {line[0]['text']}"
+            state.ndc = ndc_header
+            if not ndc_header and state.headings:
+                _sc_flush(state)
+                caps = [h for h in state.headings if h == h.upper()]
+                if not caps:
+                    raise ValueError(f"South Carolina table without a class heading on page {page}")
+                state.section = state.class_heading = caps[-1]
+                state.class_notes = [h for h in state.headings if h != h.upper()]
+                state.headings = []
+            state.last = {}
+            continue
+        first = line[0]
+        heading = SC_BULLET not in text and first["x0"] < 60 and _bold(first)
+        if heading or (state.headings and SC_BULLET not in text):
+            # Between a class heading and its table: a heading, or a class note (possibly wrapped).
+            caps = heading and text == text.upper()
+            prev = state.headings[-1] if state.headings else ""
+            if prev and prev != prev.upper() and not caps and (text[:1].islower() or not heading):
+                state.headings[-1] = norm_space(f"{prev} {text}")
+            else:
+                state.headings.append(text)
+            continue
+        for g in line:
+            col = "pref" if g["x0"] < split else "nonpref"
+            if not state.section or state.split is None:
+                raise ValueError(f"South Carolina product before any table on page {page}: {g['text']}")
+            pieces = g["text"].split(SC_BULLET)
+            head, rest = pieces[0].strip(), [p.strip() for p in pieces[1:]]
+            if state.ndc and col == "nonpref":
+                owner = state.last.get("pref")
+                if owner is None or abs(owner["y"] - g["y"]) > 3 or len(rest) != 1:
+                    raise ValueError(f"South Carolina NDC without its product on page {page}: {g['text']}")
+                owner["notes"].append(f"NDC {rest[0]}")
+                continue
+            if head:
+                last = state.last.get(col)
+                # After a product, an unbulleted line continues it ("Pen/injection", "OTC", "Criteria
+                # Applies") unless it reads as a note: it has " – " or ":", or it is bold under a line with no bold.
+                note_like = " – " in head or ":" in head or (_sc_bold(g) and not last.get("bold")) if last else True
+                if last is not None and last["kind"] == "product" and (
+                        SC_CONT_START_RE.match(head) or _sc_open(last["text"]) or not note_like):
+                    last["text"] = norm_space(f"{last['text']} {head}")
+                    last["bold"] = last["bold"] or any("Bold" in f for f in g["fonts"])
+                elif last is not None and last["kind"] == "note" and g["y"] - last["y"] < 16:
+                    last["text"] = norm_space(f"{last['text']} {head}")
+                    last["y"] = g["y"]
+                else:
+                    item = {"kind": "note", "text": head, "col": col, "page": page, "y": g["y"]}
+                    state.items.append(item)
+                    state.last[col] = item
+            for piece in rest:
+                if not piece or piece.upper() == "NONE":
+                    continue
+                item = {"kind": "product", "text": piece, "col": col, "notes": [], "page": page,
+                        "bold": any("Bold" in f for f in g["fonts"]),
+                        "y": g["y"]}
+                state.items.append(item)
+                state.last[col] = item
+            marks = [m[4].strip() for m in supers if abs(m[1] - g["y"]) < 6 and g["x0"] <= m[0] <= g["x1"] + 2]
+            owner = state.last.get(col)
+            if marks and owner is not None and owner["kind"] == "product":
+                owner["notes"] += [f"marked {m} (see class note)" for m in marks]
+
+
+def extract_southcarolina_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "southcarolina-pdl-mupdf"
+    state = SouthCarolinaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            if state.split is None and not any(s[4].strip() == "NON-PREFERRED" for s in spans):
+                stats["skipped_pages"].append(pn)
+                continue
+            parse_southcarolina_spans(spans, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+        _sc_flush(state)
+    return state.out, stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
+    ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
 ]
 
 

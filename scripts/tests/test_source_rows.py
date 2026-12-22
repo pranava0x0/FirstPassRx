@@ -1364,5 +1364,66 @@ class IndianaPdl(unittest.TestCase):
         self.assertFalse([r for r in rows if re.search(r'criteria must be met|^(?:NON-)?PREFERRED$|^(?:•|o\b)', r['drug'])])
 
 
+def span(x: float, y: float, text: str, font: str = 'ArialMT', size: float = 11) -> tuple:
+    return (x, y, x + len(text) * 5.2, y + 12, text, font, size)
+
+
+class SouthCarolinaPdl(unittest.TestCase):
+    """Fixture modelled on pp.3, 14, 19 and 42 of the 2026-12-01 SC Medicaid PDL."""
+
+    def page(self) -> list[tuple]:
+        bullet = lambda x, y: span(x, y, '\uf09f', 'Wingdings-Regular')
+        bold = 'Arial-BoldMT'
+        header = lambda y: [span(146.1, y, 'PREFERRED', bold), span(384.1, y, 'NON-PREFERRED', bold)]
+        return [span(54, 121, 'ANALGESICS', bold), span(54, 149, 'NEUROPATHIC PAIN AND SELECT AGENTS', bold),
+                *header(175),
+                bullet(55.4, 192), span(60.5, 192, ' duloxetine capsule (generic for Cymbalta)'),
+                bullet(307.5, 192), span(312.5, 192, ' Drizalma Sprinkle'),
+                bullet(55.4, 207), span(60.5, 207, ' gabapentin solution/tablet (generic for'),
+                span(69.9, 221, 'Neurontin)'),
+                bullet(307.5, 207), span(312.5, 207, ' Humira injection'), span(400, 205, '1', size=7),
+                bullet(55.4, 236), span(60.5, 236, ' Fycompa tablet – '), span(160, 236, 'Clinical Criteria', bold),
+                span(69.9, 250, 'Applies', bold),
+                span(307.5, 236, 'Trial and failure of 1 Preferred product required', bold),
+                span(307.5, 250, 'prior to Non-Preferred products', bold),
+                span(54, 300, 'ANTIHYPERLIPIDEMICS – PCSK9 INHIBITORS', bold),
+                span(54, 325, 'Clinical Criteria applies to all medications in this class', bold),
+                *header(350),
+                bullet(55.4, 367), span(73.5, 367, 'Repatha injection'),
+                bullet(307.5, 367), span(325.5, 367, 'Praluent injection'),
+                span(54, 747, '© 2026 Prime Therapeutics Management LLC')]
+
+    def rows(self, spans: list[tuple]) -> list[dict]:
+        state = P.SouthCarolinaState()
+        P.parse_southcarolina_spans(spans, state, 3)
+        P._sc_flush(state)
+        return state.out
+
+    def test_side_by_side_lists_continuations_and_class_notes(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['duloxetine capsule (generic for Cymbalta)', 'Drizalma Sprinkle',
+                                      'gabapentin solution/tablet (generic for Neurontin)', 'Humira injection',
+                                      'Fycompa tablet', 'Repatha injection', 'Praluent injection'])
+        expect = {'duloxetine capsule (generic for Cymbalta)': ('Preferred', []),
+                  'Drizalma Sprinkle': ('Non-preferred', ['PA']),
+                  'gabapentin solution/tablet (generic for Neurontin)': ('Preferred', []),
+                  'Fycompa tablet': ('Preferred', ['PA']),
+                  'Repatha injection': ('Preferred', ['PA']),
+                  'Praluent injection': ('Non-preferred', ['PA'])}
+        for drug, (status, flags) in expect.items():
+            with self.subTest(drug=drug):
+                self.assertEqual((rows[drug]['status'], rows[drug]['flags']), (status, flags))
+        self.assertEqual(rows['duloxetine capsule (generic for Cymbalta)']['section'], 'NEUROPATHIC PAIN AND SELECT AGENTS')
+        self.assertIn('Clinical Criteria Applies', rows['Fycompa tablet']['notes'])
+        self.assertIn('marked 1 (see class note)', rows['Humira injection']['notes'])
+        self.assertIn('class note: Trial and failure of 1 Preferred product required prior to Non-Preferred products',
+                      rows['Drizalma Sprinkle']['notes'])
+        self.assertEqual(rows['Repatha injection']['section'], 'ANTIHYPERLIPIDEMICS – PCSK9 INHIBITORS')
+
+    def test_products_need_a_table(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([span(55.4, 192, '\uf09f', 'Wingdings-Regular'), span(60.5, 192, ' duloxetine capsule')])
+
+
 if __name__ == '__main__':
     unittest.main()
