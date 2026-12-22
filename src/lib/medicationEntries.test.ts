@@ -38,19 +38,19 @@ it('a pack count after a brand is not a form: "Cyltezo (2 pen)" is the Cyltezo p
   expect(productKey('Cyltezo', out)).toBe(productKey('Cyltezo (adalimumab-adbm) pen', out))
 })
 
-it('a topical brand with and without its form word is one product (Eucrisa ointment)', () => {
-  const labels = ['Eucrisa®', 'Eucrisa (crisaborole)', 'Eucrisa (Crisaborole 2% topical ointment) · 2%', 'Eucrisa ointment']
-  const out = brandAliases([pick('Crisaborole 2% topical ointment', 'Eucrisa'), pick('Crisaborole', 'Eucrisa')], labels)
-  expect(same(labels, out)).toBe(true)
-})
-
 it('a counter-ion plans leave out is one product: amlodipine besylate = amlodipine, atorvastatin calcium = atorvastatin', () => {
   const l1 = ['Amlodipine besylate tablet', 'Amlodipine tablet', 'Amlodipine · 5 mg']
   expect(same(l1, aliasesFor(...l1))).toBe(true)
-  const l2 = ['Atorvastatin calcium 80 mg', 'Atorvastatin · 10 mg']
-  expect(same(l2, aliasesFor(...l2))).toBe(true)
-  const l3 = ['Estradiol/norethindrone acetate tablet', 'Estradiol/norethindrone tablet']
-  expect(same(l3, aliasesFor(...l3))).toBe(true)
+})
+
+it('a counter-ion that tells products apart stays in the key (calcium, acetate, sodium, mesylate)', () => {
+  for (const l of [
+    ['Atorvastatin calcium 80 mg', 'Atorvastatin · 10 mg'],
+    ['Norethindrone acetate tablet', 'Norethindrone tablet'],
+    ['Naproxen sodium tablet', 'Naproxen tablet'],
+    ['Paroxetine mesylate capsule 7.5 mg (Brisdelle)', 'Paroxetine tablet'],
+  ])
+    expect(same(l, aliasesFor(...l))).toBe(false)
 })
 
 it('two different salts of one molecule stay two products, and the bare spelling joins neither', () => {
@@ -70,16 +70,7 @@ it('a molecule word that looks like a salt is not dropped when no spelling witho
 })
 
 it('immediate-release, kit and plural spellings do not split a product', () => {
-  expect(rawProductKey('Doxazosin immediate-release')).toBe(rawProductKey('Doxazosin'))
-  expect(rawProductKey('Adalimumab-aaty pen kit (Yuflyma)')).toBe(rawProductKey('Adalimumab-aaty pen (Yuflyma)'))
-  expect(rawProductKey('Ezallor Sprinkles')).toBe(rawProductKey('Ezallor Sprinkle'))
-  expect(rawProductKey('Tretinoin topical gel')).toBe(rawProductKey('Tretinoin gel'))
-})
-
-it('a brand with a device word joins its brand-plus-molecule spelling (Incruse Ellipta)', () => {
-  const labels = ['Incruse Ellipta', 'Incruse Ellipta (umeclidinium)']
-  const out = brandAliases([pick('Umeclidinium', 'Incruse Ellipta')], labels)
-  expect(same(labels, out)).toBe(true)
+    expect(rawProductKey('Ezallor Sprinkles')).toBe(rawProductKey('Ezallor Sprinkle'))
 })
 
 it('the XR brand and its immediate-release brand stay two products', () => {

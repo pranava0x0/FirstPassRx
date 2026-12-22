@@ -137,6 +137,17 @@ describe('status of one plan', () => {
       expect(uhc(g).status).toBe('unknown')
     }
   })
+  it('a pick whose own tier says "Not covered" is a not-covered cell, not a preferred one (BCBS Michigan Voquezna)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = "the pick is not covered under this plan"; r.preferredPaRequired = false })
+    expect(uhc(g).status).toBe('nonformulary')
+    expect(outcomeOf(uhc(g).status)).toBe('no')
+  })
+  it('a medical-benefit note that also states a PA requirement is PA, not unconfirmed (Molina IL zoledronic acid)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Medical benefit'; r.preferredRestriction = 'Medical benefit drug; PA required for all indications'; r.preferredPaRequired = true })
+    expect(uhc(g).status).toBe('pa')
+    const noPa = tnWith((r) => { r.verification = 'verified'; r.tier = 'Medical benefit'; r.preferredRestriction = 'Medical benefit drug'; r.preferredPaRequired = false })
+    expect(uhc(noPa).status).toBe('unknown')
+  })
   it('partial pick verification does not erase a separate explicit alternative or barrier', () => {
     const g = tnWith((r) => {
       biktarvyPick(r)
@@ -185,7 +196,7 @@ describe('a plan whose list does not carry the pick', () => {
     expect(names).toContain(brand)
     expect(cell(await mapFor(brand), 'GA', 'uhc-ga')?.status).toBe('unknown')
     // CareFirst Maryland: "Covered under the medical benefit only (not the retail pharmacy benefit)"
-    const generic = 'zoledronic acid · 5 mg/100 mL single-dose IV infusion bag'
+    const generic = 'Zoledronic acid infusion'
     expect(names).toContain(generic)
     expect(cell(await mapFor(generic), 'MD', 'carefirst')?.status).toBe('unknown')
   })
@@ -222,7 +233,8 @@ describe('topDrugEntry (state top-drug entry point)', () => {
   const cat = catalog as Record<string, string[]>
   it('links a common generic to the product plans in that state list most widely', () => {
     expect(topDrugEntry(cat, 'Lisinopril', 'VA')).toMatch(/^lisinopril/i)
-    expect(topDrugEntry(cat, 'Atorvastatin Calcium', 'TX')).toMatch(/^atorvastatin/i)
+    expect(topDrugEntry(cat, 'Amlodipine Besylate', 'TX')).toMatch(/^amlodipine/i)
+    expect(topDrugEntry(cat, 'Losartan Potassium', 'CA')).toMatch(/^losartan/i)
   })
   it('gives nothing for a drug that fits two forms about equally, an unknown name, or a state with no listing', () => {
     const scopes = (n: number) => Array.from({ length: n }, (_, i) => `va-c${i}/x`)
@@ -231,17 +243,35 @@ describe('topDrugEntry (state top-drug entry point)', () => {
     expect(topDrugEntry(cat, 'Zzzzzmab', 'VA')).toBeUndefined()
     expect(topDrugEntry({ 'Lisinopril tablet': ['tx-hypertension/ace'] }, 'Lisinopril', 'VA')).toBeUndefined()
   })
-  it('every shipped top-drug link opens a product some plan in that state lists', async () => {
-    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, [string, number][]> }
+  it('never links an entry whose name carries a strength: the view would show only plans listing that strength', () => {
+    const scopes = Array.from({ length: 30 }, (_, i) => `va-c${i}/x`)
+    expect(topDrugEntry({ 'Losartan potassium 25 mg tablet': scopes }, 'Losartan Potassium', 'VA')).toBeUndefined()
+    expect(topDrugEntry({ 'Losartan potassium tablet': scopes }, 'Losartan Potassium', 'VA')).toBe('Losartan potassium tablet')
+  })
+  type TopFile = { states: Record<string, [string, number, string | null][]> }
+  it('every shipped link opens a strength-free product that some plan in that state lists', async () => {
+    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as TopFile
     let links = 0
     for (const [st, rows] of Object.entries(top.states))
-      for (const [drug] of rows) {
-        const entry = topDrugEntry(cat, drug, st)
+      for (const [drug, , entry] of rows) {
+        // the precomputed link is the one the shared rule gives now
+        expect(entry, `${st} ${drug}`).toBe(topDrugEntry(cat, drug, st) ?? null)
         if (!entry) continue
         links++
         expect(cat[entry]!.some((s) => s.startsWith(`${st.toLowerCase()}-`))).toBe(true)
+        expect(entry).not.toMatch(/\d+(?:\.\d+)?\s*(?:mcg|mg|ml|g|meq|%|units?)(?![a-z])/i)
       }
-    expect(links).toBeGreaterThan(150)
+    expect(links).toBeGreaterThan(200)
+  }, 60_000)
+  it('a link opens a state where the plans list the product, not a wall of "Not listed" (amlodipine, losartan)', async () => {
+    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as TopFile
+    for (const [st, drug] of [['TX', 'Amlodipine Besylate'], ['CA', 'Losartan Potassium'], ['VA', 'Lisinopril']] as const) {
+      const entry = top.states[st]!.find((r) => r[0] === drug)?.[2]
+      expect(entry, `${st} ${drug}`).toBeTruthy()
+      const state = (await mapFor(entry!)).states.find((x) => x.stateCode === st)!
+      const listed = state.plans.filter((p) => p.status !== 'notListed').length
+      expect(listed, `${st} ${entry}: ${listed} of ${state.plans.length} plans list it`).toBeGreaterThan(state.plans.length / 2)
+    }
   }, 60_000)
   it('covers exactly the states that have guides, ten drugs each', async () => {
     const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, unknown[]> }

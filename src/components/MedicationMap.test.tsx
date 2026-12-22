@@ -123,7 +123,7 @@ it('counts plans by outcome and payer type, and filters the state list by outcom
 
 it('offers a state’s most-claimed Part D drugs as an entry point, only for drugs the catalog places on one product', async () => {
   window.history.replaceState({}, '', '/')
-  const top = { year: 2024, source: 'test', states: { VA: [['Atorvastatin Calcium', 111], ['Zzzzzmab Not A Drug', 5]] } }
+  const top = { year: 2024, source: 'test', states: { VA: [['Atorvastatin Calcium', 111, Object.keys(catalog).find((n) => /^Atorvastatin(?! \()/.test(n)) ?? null], ['Zzzzzmab Not A Drug', 5, null]] } }
   vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (String(url).includes('state-top-drugs') ? top : catalog) })))
   const user = userEvent.setup()
   render(<MedicationMap />)

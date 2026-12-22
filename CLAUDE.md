@@ -968,13 +968,22 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   Montana's rule is in the administrative code, not the PDL; Arkansas's is in a pharmacy policy the
   PDL links. Quote it in the checkpoint `notes` and in the commit; without one the cells stay partial.
 - **Catalog audit (2026-12-22): `node scripts/audit-medication-map.mjs` lists splits, merges, prose keys and
-  odd names in "By medication"; it is a survey, so read the buckets, not an exit code.** A counter-ion
-  ("amlodipine besylate"), a "kit"/"bag"/"topical", a "(2 pen)" pack count or a brand with a device word each
-  split one product in two until `brandAliases` learned them; two salts or two real forms of one molecule
-  (metoprolol tartrate/succinate, Adderall IR/XR) must stay apart. Tablet and capsule are one `~po` bucket, so
-  an entry's name can show one while holding both (levothyroxine). A restriction or tier opening "Not listed
-  anywhere...", "Medical benefit...", "Carved out..." is unconfirmed, not preferred and not PA
-  (`coverageUnconfirmed`). The state top-drug links (`state-top-drugs.json`, written by split-formulary) go
-  only to a product some plan in that state lists and that is clearly the widest for the name
-  (`topDrugEntry`); metformin tablet and ER tie, so it has no link.
+  odd names in "By medication"; it is a survey, so read the buckets, not an exit code.** A review of the
+  first version found it had merged topical into oral/nasal products, IR into ER (Adderall, Ambien, Seroquel,
+  Detrol), Brisdelle into paroxetine and naproxen sodium into naproxen, because the key dropped the words
+  "ir", "immediate", "topical", "external" and every salt. Rules now: those words stay in the key; only
+  besylate and fumarate may be left out of a key (never sodium, potassium, mesylate, acetate, tartrate,
+  succinate, calcium: they name other products); a bare spelling joins the product's only `~` form, and that
+  is all. `scripts/check-medication-catalog.mjs` reads route and release from each label's own words (not
+  from the key, so a key rule cannot hide a merge) and fails on two routes or two releases in one entry;
+  `catalogMerges.test.ts` pins named pairs. Compare a key change against the previous catalog before
+  trusting it: old key → new keys must never split, and a new key must not join two molecules. Tablet and
+  capsule are one `~po` bucket, so an entry's name is chosen from the labels naming the majority dose form.
+  A restriction or tier opening "Not listed anywhere...", "Medical benefit...", "Carved out..." is
+  unconfirmed, not preferred; one that also says "PA required"/"requires prior authorization" stays PA
+  (`coverageUnconfirmed`, `statesPaRequired`), and a pick whose tier is "Not covered" is not covered
+  (`coverageDenied`). An entry named with a strength filters the view to that strength, so a pick's
+  "name · strength" label names its entry by the part before " · ". State top-drug links
+  (`state-top-drugs.json`) are computed by split-formulary (`topDrugEntry`, not per render): only the
+  widest entry for the name, with no strength in its name; metformin tablet and ER tie, so no link.
 
