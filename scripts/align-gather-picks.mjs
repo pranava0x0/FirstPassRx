@@ -50,6 +50,15 @@ for (const g of data.guides.filter((x) => x.id.startsWith(`${st}-`))) {
       r.paRequired = kept;
       changed.push(`${g.id}/${r.classId}: pick removed from its own PA list`);
     }
+    // "Not a PDL class; covered on the state formulary" is the convention for old generics a PDL
+    // leaves out. A brand with no generic that the PDL does not print is not known to be covered.
+    // HIV antiretrovirals stay: states keep them off the PDL and cover them.
+    if (/^not a pdl class/i.test(r.tier ?? '') && a.genericAvailable === false && !/^hiv-/.test(r.classId)) {
+      r.tier = 'Not listed on PDL';
+      r.verification = 'partial';
+      r.preferredRestriction = 'Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.';
+      changed.push(`${g.id}/${r.classId}: brand-only pick not on the PDL marked coverage not confirmed`);
+    }
     const after = `${a.inn} | ${a.strength ?? ''}`;
     if (after !== before) changed.push(`${g.id}/${r.classId}: ${before} -> ${after}`);
   }
