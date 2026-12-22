@@ -63,15 +63,15 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 
 | Generic | States missing a mention | Part D claims in those states |
 |---|---|---:|
-| Allopurinol | AK, AL, AR, CA, DC, GA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV | 7,027,597 |
-| Montelukast Sodium | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, MI, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV | 9,356,674 |
-| Latanoprost | AL, AR, CA, DC, FL, GA, ID, IL, LA, MA, MD, MI, MN, MT, NC, NE, NY, OH, PA, SC, TX, VA, WA, WI | 8,063,072 |
+| Allopurinol | AK, AL, AR, CA, DC, GA, ID, IL, IN, KY, LA, MA, MD, ME, MI, MN, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV | 7,072,133 |
+| Montelukast Sodium | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, ME, MI, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV | 9,396,776 |
+| Latanoprost | AL, AR, CA, DC, FL, GA, ID, IL, LA, MA, MD, ME, MI, MN, MT, NC, NE, NY, OH, PA, SC, TX, VA, WA, WI | 8,102,762 |
 | Spironolactone | AK, AR, DC, GA, ID, IL, IN, KY, MA, MI, MN, MT, NC, NE, OH, PA, SC, TN, TX, VA, WA, WI, WV | 5,053,699 |
 | Potassium Chloride | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 5,501,427 |
 | Clopidogrel Bisulfate | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 4,936,731 |
 | Donepezil Hcl | AL, FL, GA, IL, IN, NY, TN, TX | 3,086,920 |
+| Varicella-Zoster Ge/As01b/Pf | IL, ME, NE | 526,692 |
 | Glipizide | CA, IL | 1,300,531 |
-| Varicella-Zoster Ge/As01b/Pf | IL, NE | 486,565 |
 | Hydralazine Hcl | DC, GA | 330,765 |
 | Rsvpref3 Antigen/As01e/Pf | NE | 80,425 |
 | Isosorbide Mononitrate | WV | 64,224 |
@@ -102,7 +102,7 @@ CMS 2024 Medicare Part D claims, generic names aggregated across brand rows. Med
 - **LA**: Atorvastatin Calcium (1,065,410; mentioned); Amlodipine Besylate (931,561; mentioned); Levothyroxine Sodium (727,490; mentioned); Gabapentin (724,560; mentioned); Pantoprazole Sodium (628,568; mentioned); Hydrocodone/Acetaminophen (564,805; mentioned); Rosuvastatin Calcium (547,838; mentioned); Metoprolol Succinate (543,920; mentioned); Metformin Hcl (528,488; mentioned); Losartan Potassium (527,802; mentioned).
 - **MA**: Atorvastatin Calcium (1,877,368; mentioned); Amlodipine Besylate (1,144,689; mentioned); Lisinopril (1,057,403; mentioned); Levothyroxine Sodium (999,330; mentioned); Metoprolol Succinate (946,495; mentioned); Gabapentin (840,347; mentioned); Omeprazole (836,317; mentioned); Metformin Hcl (748,520; mentioned); Losartan Potassium (702,387; mentioned); Apixaban (694,916; mentioned).
 - **MD**: Atorvastatin Calcium (1,133,640; mentioned); Amlodipine Besylate (803,462; mentioned); Levothyroxine Sodium (609,743; mentioned); Losartan Potassium (521,575; mentioned); Metoprolol Succinate (481,567; mentioned); Gabapentin (480,900; mentioned); Lisinopril (470,130; mentioned); Metformin Hcl (466,003; mentioned); Rosuvastatin Calcium (428,889; mentioned); Pantoprazole Sodium (347,347; mentioned).
-- **ME** (no guides): Atorvastatin Calcium (376,663); Levothyroxine Sodium (262,639); Lisinopril (241,901); Amlodipine Besylate (209,713); Metoprolol Succinate (172,912); Losartan Potassium (171,960); Omeprazole (166,806); Gabapentin (153,604); Metformin Hcl (148,547); Rosuvastatin Calcium (134,356).
+- **ME**: Atorvastatin Calcium (376,663; mentioned); Levothyroxine Sodium (262,639; mentioned); Lisinopril (241,901; mentioned); Amlodipine Besylate (209,713; mentioned); Metoprolol Succinate (172,912; mentioned); Losartan Potassium (171,960; mentioned); Omeprazole (166,806; mentioned); Gabapentin (153,604; mentioned); Metformin Hcl (148,547; mentioned); Rosuvastatin Calcium (134,356; mentioned).
 - **MI**: Atorvastatin Calcium (2,606,646; mentioned); Amlodipine Besylate (1,626,060; mentioned); Levothyroxine Sodium (1,622,066; mentioned); Lisinopril (1,389,682; mentioned); Losartan Potassium (1,274,737; mentioned); Metoprolol Succinate (1,174,752; mentioned); Omeprazole (1,170,905; mentioned); Metformin Hcl (1,150,600; mentioned); Hydrocodone/Acetaminophen (1,149,101; mentioned); Gabapentin (1,080,554; mentioned).
 - **MN**: Atorvastatin Calcium (1,257,714; mentioned); Amlodipine Besylate (812,356; mentioned); Levothyroxine Sodium (805,867; mentioned); Lisinopril (790,363; mentioned); Losartan Potassium (691,964; mentioned); Metoprolol Succinate (670,302; mentioned); Omeprazole (626,242; mentioned); Gabapentin (599,779; mentioned); Metformin Hcl (586,046; mentioned); Rosuvastatin Calcium (524,783; mentioned).
 - **MO** (no guides): Atorvastatin Calcium (1,598,276); Levothyroxine Sodium (1,130,829); Amlodipine Besylate (1,105,174); Lisinopril (935,054); Gabapentin (858,846); Losartan Potassium (761,263); Metformin Hcl (730,417); Metoprolol Succinate (691,715); Pantoprazole Sodium (681,828); Omeprazole (680,373).
@@ -152,38 +152,38 @@ Signal source capture: 2026-12-22. Each signal stays in its own column. No blend
 
 Topics ranked by how many jurisdictions list one of their drugs as a priority gap. A gap is a drug in the state's top 25 by Part D claims or Medicaid prescriptions, or in the WA PA-burden top 25, that no guide in the state mentions. In a jurisdiction with no guides every ranked drug counts. A drug that no existing topic mentions is listed as a new topic. Signal columns count jurisdictions where that signal put a drug of the topic on the gap list.
 
-| Rank | Topic | Jurisdictions | With guides (of 29) | Without guides | Part D | Medicaid | WA PA burden | Top gap drugs (jurisdictions) |
+| Rank | Topic | Jurisdictions | With guides (of 30) | Without guides | Part D | Medicaid | WA PA burden | Top gap drugs (jurisdictions) |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| 1 | new topic: Cyclosporine (ophthalmic) | 51 | 29 | 22 | 0 | 0 | 51 | Cyclosporine (ophthalmic) (51) |
-| 2 | new topic: Ondansetron | 50 | 28 | 22 | 0 | 50 | 0 | Ondansetron (50) |
-| 3 | new topic: Cetirizine | 44 | 26 | 18 | 0 | 44 | 0 | Cetirizine (44) |
-| 4 | dermatology | 37 | 15 | 22 | 4 | 15 | 37 | Dupilumab (37); Clobetasol Propionate (22); Tretinoin (22); Fluticasone (15) |
-| 5 | pain | 36 | 14 | 22 | 22 | 36 | 22 | Gabapentin (22); Hydrocodone/Acetaminophen (22); Oxycodone Hcl (22); Oxycodone/Acetaminophen (22) |
-| 6 | inhalers | 32 | 10 | 22 | 26 | 31 | 22 | Albuterol Sulfate (22); Budesonide/Formoterol (22); Fluticasone (15); Montelukast Sodium (15) |
+| 1 | new topic: Cyclosporine (ophthalmic) | 51 | 30 | 21 | 0 | 0 | 51 | Cyclosporine (ophthalmic) (51) |
+| 2 | new topic: Ondansetron | 50 | 29 | 21 | 0 | 50 | 0 | Ondansetron (50) |
+| 3 | new topic: Cetirizine | 44 | 27 | 17 | 0 | 44 | 0 | Cetirizine (44) |
+| 4 | dermatology | 37 | 16 | 21 | 4 | 15 | 37 | Dupilumab (37); Clobetasol Propionate (21); Tretinoin (21); Fluticasone (15) |
+| 5 | pain | 35 | 14 | 21 | 21 | 35 | 21 | Gabapentin (21); Hydrocodone/Acetaminophen (21); Oxycodone Hcl (21); Oxycodone/Acetaminophen (21) |
+| 6 | inhalers | 31 | 10 | 21 | 25 | 30 | 21 | Albuterol Sulfate (21); Budesonide/Formoterol (21); Fluticasone (15); Montelukast Sodium (15) |
 | 7 | nsaids | 25 | 9 | 16 | 5 | 24 | 0 | Aspirin (13); Ibuprofen (12); Meloxicam (4); Ketorolac (1) |
-| 8 | diabetes | 25 | 3 | 22 | 22 | 17 | 25 | Liraglutide (25); Dulaglutide (22); Empagliflozin (22); Metformin Hcl (22) |
-| 9 | migraine | 25 | 3 | 22 | 0 | 0 | 25 | Galcanezumab (25); Rimegepant (22); Ubrogepant (22) |
-| 10 | weight | 25 | 3 | 22 | 2 | 5 | 25 | Liraglutide (25); Semaglutide (22); Tirzepatide (22) |
-| 11 | immunology | 23 | 1 | 22 | 0 | 0 | 23 | Adalimumab (23) |
-| 12 | ace-inhibitors | 22 | 0 | 22 | 22 | 14 | 0 | Lisinopril (22) |
-| 13 | acid-reflux | 22 | 0 | 22 | 22 | 21 | 0 | Omeprazole (22); Pantoprazole Sodium (22); Famotidine (7) |
-| 14 | adhd | 22 | 0 | 22 | 0 | 21 | 22 | Amphetamine/Dextroamphetamine (22); Lisdexamfetamine (22); Methylphenidate (22); Clonidine (15) |
-| 15 | bph | 22 | 0 | 22 | 22 | 0 | 0 | Tamsulosin Hcl (22) |
-| 16 | doac | 22 | 0 | 22 | 22 | 0 | 22 | Apixaban (22); Rivaroxaban (22) |
-| 17 | hypertension | 22 | 0 | 22 | 22 | 10 | 0 | Amlodipine Besylate (22); Hydrochlorothiazide (22); Losartan Potassium (22); Metoprolol Succinate (22) |
-| 18 | lipids | 22 | 0 | 22 | 22 | 19 | 0 | Atorvastatin Calcium (22); Rosuvastatin Calcium (22); Simvastatin (15) |
-| 19 | loop-diuretics | 22 | 0 | 22 | 22 | 0 | 0 | Furosemide (22) |
-| 20 | thyroid | 22 | 0 | 22 | 22 | 17 | 0 | Levothyroxine Sodium (22) |
-| 21 | new topic: Buprenorphine/Naloxone | 21 | 13 | 8 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
-| 22 | antibiotics | 21 | 0 | 21 | 0 | 21 | 0 | Amoxicillin (21); Amoxicillin/Clavulanate (7); Azithromycin (4); Cefdinir (1) |
-| 23 | antidepressants | 21 | 0 | 21 | 20 | 20 | 0 | Trazodone Hcl (21); Bupropion (17); Duloxetine Hcl (11) |
-| 24 | ssris | 21 | 0 | 21 | 19 | 21 | 0 | Sertraline Hcl (21); Escitalopram (19); Fluoxetine (17) |
-| 25 | oral-steroids | 20 | 0 | 20 | 17 | 8 | 0 | Prednisone (19); Dexamethasone (1); Prednisolone (1) |
-| 26 | sleep-anxiety | 20 | 0 | 20 | 8 | 20 | 0 | Hydroxyzine (20); Buspirone (6); Alprazolam (4); Clonazepam (2) |
-| 27 | potassium | 19 | 7 | 12 | 19 | 0 | 0 | Potassium Chloride (19) |
+| 8 | diabetes | 24 | 3 | 21 | 21 | 17 | 24 | Liraglutide (24); Dulaglutide (21); Empagliflozin (21); Metformin Hcl (21) |
+| 9 | migraine | 24 | 3 | 21 | 0 | 0 | 24 | Galcanezumab (24); Rimegepant (21); Ubrogepant (21) |
+| 10 | weight | 24 | 3 | 21 | 2 | 5 | 24 | Liraglutide (24); Semaglutide (21); Tirzepatide (21) |
+| 11 | immunology | 22 | 1 | 21 | 0 | 0 | 22 | Adalimumab (22) |
+| 12 | new topic: Buprenorphine/Naloxone | 21 | 14 | 7 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
+| 13 | ace-inhibitors | 21 | 0 | 21 | 21 | 13 | 0 | Lisinopril (21) |
+| 14 | acid-reflux | 21 | 0 | 21 | 21 | 20 | 0 | Omeprazole (21); Pantoprazole Sodium (21); Famotidine (6) |
+| 15 | adhd | 21 | 0 | 21 | 0 | 20 | 21 | Amphetamine/Dextroamphetamine (21); Lisdexamfetamine (21); Methylphenidate (21); Clonidine (14) |
+| 16 | bph | 21 | 0 | 21 | 21 | 0 | 0 | Tamsulosin Hcl (21) |
+| 17 | doac | 21 | 0 | 21 | 21 | 0 | 21 | Apixaban (21); Rivaroxaban (21) |
+| 18 | hypertension | 21 | 0 | 21 | 21 | 10 | 0 | Amlodipine Besylate (21); Hydrochlorothiazide (21); Losartan Potassium (21); Metoprolol Succinate (21) |
+| 19 | lipids | 21 | 0 | 21 | 21 | 18 | 0 | Atorvastatin Calcium (21); Rosuvastatin Calcium (21); Simvastatin (14) |
+| 20 | loop-diuretics | 21 | 0 | 21 | 21 | 0 | 0 | Furosemide (21) |
+| 21 | thyroid | 21 | 0 | 21 | 21 | 16 | 0 | Levothyroxine Sodium (21) |
+| 22 | antibiotics | 20 | 0 | 20 | 0 | 20 | 0 | Amoxicillin (20); Amoxicillin/Clavulanate (6); Azithromycin (4); Cefdinir (1) |
+| 23 | antidepressants | 20 | 0 | 20 | 19 | 19 | 0 | Trazodone Hcl (20); Bupropion (16); Duloxetine Hcl (10) |
+| 24 | ssris | 20 | 0 | 20 | 18 | 20 | 0 | Sertraline Hcl (20); Escitalopram (18); Fluoxetine (16) |
+| 25 | potassium | 19 | 7 | 12 | 19 | 0 | 0 | Potassium Chloride (19) |
+| 26 | oral-steroids | 19 | 0 | 19 | 16 | 7 | 0 | Prednisone (18); Dexamethasone (1); Prednisolone (1) |
+| 27 | sleep-anxiety | 19 | 0 | 19 | 8 | 19 | 0 | Hydroxyzine (19); Buspirone (6); Alprazolam (4); Clonazepam (2) |
 | 28 | new topic: Ergocalciferol | 17 | 13 | 4 | 0 | 17 | 0 | Ergocalciferol (17) |
-| 29 | antipsychotics | 14 | 0 | 14 | 0 | 14 | 0 | Quetiapine (12); Aripiprazole (6); Risperidone (1) |
-| 30 | new topic: Lamotrigine | 13 | 5 | 8 | 0 | 13 | 0 | Lamotrigine (13) |
+| 29 | new topic: Lamotrigine | 13 | 6 | 7 | 0 | 13 | 0 | Lamotrigine (13) |
+| 30 | antipsychotics | 13 | 0 | 13 | 0 | 13 | 0 | Quetiapine (11); Aripiprazole (6); Risperidone (1) |
 
 ## National spending (CMS, before rebates)
 
@@ -265,8 +265,8 @@ Generic names with at least 50,000 claims in 2023.
 | 4 | Tirzepatide (weight management) | 3,317 | 69.7% | 8 | None |
 | 5 | Lisdexamfetamine | 3,266 | 54.0% | 5 | None |
 | 6 | Adalimumab | 2,370 | 13.5% | 10 | VA |
-| 7 | Cyclosporine (ophthalmic) | 1,973 | 27.7% | 5 | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV |
-| 8 | Dupilumab | 1,886 | 20.5% | 8 | FL, GA, ID, IN, KY, LA, MA, MI, MN, MT, NE, PA, TX, WA, WV |
+| 7 | Cyclosporine (ophthalmic) | 1,973 | 27.7% | 5 | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, MA, MD, ME, MI, MN, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV |
+| 8 | Dupilumab | 1,886 | 20.5% | 8 | FL, GA, ID, IN, KY, LA, MA, ME, MI, MN, MT, NE, PA, TX, WA, WV |
 | 9 | Hydrocodone/Acetaminophen | 1,816 | 22.5% | 4 | None |
 | 10 | Liraglutide | 1,634 | 46.9% | 5 | AK, LA, NC |
 | 11 | Empagliflozin | 1,451 | 15.1% | 6 | None |
@@ -598,12 +598,21 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 | Ondansetron | N/A | 19 | N/A |
 | Cyclosporine (ophthalmic) | N/A | N/A | 7 |
 
-### ME (no guides yet)
+### ME
 
 - Medicaid by prescriptions: Buprenorphine/Naloxone (122,665); Albuterol (91,936); Methylphenidate (71,286); Amphetamine/Dextroamphetamine (69,597); Lisdexamfetamine (65,840).
 - Medicaid by amount reimbursed: Adalimumab ($26,382,726); Buprenorphine/Naloxone ($25,677,790); Lisdexamfetamine ($22,209,647); Dulaglutide ($21,644,460); Ustekinumab ($16,096,105).
 - Conditions above the national median: Arthritis 26.5% (+3.3 vs median; -1.8 since 2024); Depression 26.8% (+3.1 vs median; -2.3 since 2024); Current asthma 13.2% (+2.4 vs median; -1.2 since 2024).
-- Priority gaps: no guides yet.
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Buprenorphine/Naloxone | N/A | 1 | N/A |
+| Ondansetron | N/A | 12 | N/A |
+| Cetirizine | N/A | 16 | N/A |
+| Lamotrigine | N/A | 18 | N/A |
+| Loratadine | N/A | 22 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
 
 ### MI
 
