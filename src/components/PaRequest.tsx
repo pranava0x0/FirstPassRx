@@ -8,6 +8,7 @@ import {
   buildFaxCover,
   buildPaRequest,
   emptyPaRequest,
+  hasPriorTrial,
   isTrial,
   paChecklist,
   paWarnings,
@@ -200,7 +201,7 @@ export function PaRequest({
       <PaLawNotes
         rules={rules}
         clock={clockFor(rules, item)}
-        stepLaw={stepLawFor(rules, item, input.steps.some((s) => isTrial(s.outcome) && s.drug.trim() !== ''))}
+        stepLaw={stepLawFor(rules, item, hasPriorTrial(input.steps))}
         commercial={payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'}
       />
 
