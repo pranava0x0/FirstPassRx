@@ -26,6 +26,7 @@ import { PaLawNotes } from './PaLawNotes'
 import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
 import { PlanDocuments } from './PlanDocuments'
+import { ClassPeers } from './ClassPeers'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -481,6 +482,7 @@ export function MedicationMap() {
           ) : (
             <>
               <StatStrip map={map} />
+              <ClassPeers key={med} label={med} scopes={scopes} guides={guides.views!} names={names} onPick={(name) => choose(name, stateCode)} />
               <TileMap map={map} selected={stateCode} onSelect={pickState} />
               <ul className="med-legend" aria-label="Legend">
                 {STATUS_ORDER.map((s) => (

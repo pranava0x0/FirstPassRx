@@ -153,3 +153,21 @@ it('lists no multi-state documents when only one state is loaded', async () => {
   await screen.findByRole('table', { name: /Plans by outcome/ }, { timeout: 30000 })
   expect(screen.queryByText(/National and multi-state lists/)).toBeNull()
 })
+
+it('lists the other products in the class on demand and opens one', async () => {
+  window.history.replaceState({}, '', '/?med=dovato')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  const user = userEvent.setup()
+  render(<MedicationMap />)
+  const summary = await screen.findByText('Others in this class', undefined, { timeout: 30000 })
+  const block = summary.closest('details')!
+  expect(within(block).queryByRole('button')).toBeNull()
+  await user.click(summary)
+  const first = (await within(block).findAllByRole('button', { name: /of \d+ plans/ }))[0]!
+  expect(within(block).getAllByRole('listitem').length).toBeLessThanOrEqual(12)
+  await user.click(within(block).getByRole('button', { name: /^Show all \d+/ }))
+  expect(within(block).getAllByRole('listitem').length).toBeGreaterThan(12)
+  const name = first.querySelector('strong')!.textContent!
+  await user.click(within(block).getAllByRole('button', { name: /of \d+ plans/ })[0]!)
+  expect(screen.getByRole('combobox', { name: 'Medication' })).toHaveValue(name)
+})
