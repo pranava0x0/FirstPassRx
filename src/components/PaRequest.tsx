@@ -200,7 +200,7 @@ export function PaRequest({
       <PaLawNotes
         rules={rules}
         clock={clockFor(rules, item)}
-        stepLaw={stepLawFor(rules, item)}
+        stepLaw={stepLawFor(rules, item, input.steps.some((s) => isTrial(s.outcome) && s.drug.trim() !== ''))}
         commercial={payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'}
       />
 
