@@ -59,6 +59,14 @@ for (const g of data.guides.filter((x) => x.id.startsWith(`${st}-`))) {
       r.preferredRestriction = 'Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.';
       changed.push(`${g.id}/${r.classId}: brand-only pick not on the PDL marked coverage not confirmed`);
     }
+    // Tadalafil printed only as a pulmonary-hypertension product says nothing about the 5 mg BPH use,
+    // which many Medicaid programs restrict.
+    if (r.classId === 'bph-pde5' && /^not a pdl class/i.test(r.tier ?? '')) {
+      r.tier = 'Not listed on PDL';
+      r.verification = 'partial';
+      r.preferredRestriction = 'Not listed for BPH in this document; coverage is not confirmed. Confirm with the plan before prescribing.';
+      changed.push(`${g.id}/${r.classId}: BPH tadalafil not on the PDL marked coverage not confirmed`);
+    }
     const after = `${a.inn} | ${a.strength ?? ''}`;
     if (after !== before) changed.push(`${g.id}/${r.classId}: ${before} -> ${after}`);
   }
