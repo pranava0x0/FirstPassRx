@@ -5,8 +5,8 @@
 //
 // The table is { "<old label>": "<new label>" | ["<label>", ...] }. A string renames the item; a
 // list splits one item naming several products into one item per product, each keeping the item's
-// reason, note, outcome and sources. Only the label changes, so no audit note is added to the
-// record. A label already present in the same collection is merged away, never duplicated.
+// reason, note, outcome and sources. An entry may be { drug, reason|note } where the shared text
+// was true of only some of the products. No audit note is added to the record. A label already present in the same collection is merged away, never duplicated.
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { FORMULARY, writeValidatedFormulary } from './write-formulary.mjs'
@@ -22,8 +22,10 @@ export function renameLabels(data, table) {
         record[key] = list.flatMap((item) => {
           if (!Object.hasOwn(table, item.drug)) return [item]
           counts.set(item.drug, counts.get(item.drug) + 1)
-          return [table[item.drug]].flat().filter((drug) => !taken.has(drug) && taken.add(drug))
-            .map((drug) => ({ ...item, drug }))
+          return [table[item.drug]].flat()
+            .map((entry) => (typeof entry === 'string' ? { drug: entry } : entry))
+            .filter(({ drug }) => !taken.has(drug) && taken.add(drug))
+            .map((entry) => ({ ...item, ...entry }))
         })
       }
     }

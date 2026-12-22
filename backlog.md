@@ -25,20 +25,18 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in
   [prescriber-test-script.md](docs/pa-design/prescriber-test-script.md).
-- **(medium, 2026-12-22) "By medication" data errors the audit found but did not edit** (`node scripts/audit-medication-map.mjs`
-  lists them; `formulary.json` untouched). Label typos ("risendronate", "Relexxi"/"Relexxii", "Erythromycins"). About 995
-  prose or multi-product labels (Humalog/Novolin lists) that cannot become one product key. "Levothyroxine sodium (capsule)"
-  (30 scopes) holds the tablet picks because tablet and capsule share the `~po` bucket. A stale "Ozempic tabs ... no such
-  product exists" label (the tablet is real in 2026). Digits are dropped from keys, so Humalog Mix 50/50 and 75/25 share one
-  entry. Entry names sometimes carry a strength ("Atorvastatin 10 mg, 20 mg"). Metformin IR and ER tie, so it has no
-  state top-drug link. Immediate-release bupropion is three entries ("Bupropion HCl immediate-release tablet", "... IR
-  tablet", "Bupropion IR"; as on main): mapping "immediate" to "ir" splits other products through "IR and ER" labels.
-  Generic Victoza and generic Saxenda share one entry because `dropReferenceBrand` removes the reference brand and
-  leaves "liraglutide pen"; the weight-management wording is the only difference. "Zolpidem capsule" is the plans' own
-  wording for 11 of 15 labels. Norethindrone acetate and Mimvey have small side entries beside the main one;
-  metoprolol succinate ER and ER tablet, and "Atorvastatin" and "Atorvastatin calcium", are each two entries
-  (the top-drug link follows the one most plans list). The By-medication map reads a "Not covered" tier as not
-  covered, but the result card still shows it under "Preferred option".
+- **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** The data errors
+  are fixed (typos, the stale "Ozempic tabs" label, bupropion IR spellings, generic Saxenda, 436
+  multi-product labels split, three mislabelled brands; `scripts/data/drug-label-*.json`, applied by
+  `scripts/rename-drug-labels.mjs`), and a "Not covered" pick no longer reads as preferred on the
+  card. Left for `src/lib/medicationEntries.mjs`: tablet and capsule share `~po`
+  ("Levothyroxine sodium (capsule)" holds tablet picks); digits are dropped from keys (Humalog Mix
+  50/50 = 75/25); some entry names carry a strength; metformin IR/ER tie so there is no top-drug
+  link; generic Victoza and Saxenda keys differ only by the weight-management wording. Labels left
+  unsplit because the source does not say which strength or release belongs to which product:
+  fyavolv/jinteli strengths, Asmanex HFA/Twisthaler, ProAir RespiClick/Digihaler, Aristada/Initio,
+  Humulin R U-100/U-500, DETROL/DETROL LA and CARDIZEM CD/LA lists, lisinopril-HCTZ combo lists.
+
 - **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
   but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
   form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
