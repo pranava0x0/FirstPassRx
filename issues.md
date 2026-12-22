@@ -1,5 +1,27 @@
 # Issues
 
+- **2026-12-22 · Across-states entry renamed each time a state landed · Fixed.** Code bug.
+  `split-formulary.mjs` named a product by its most-listed spelling, counted per record, so every
+  new state that reused the UnitedHealthcare and Humana picks moved Dovato to a national list's
+  wording and failed five tests. A spelling now counts once per plan document and a strength-free
+  spelling wins. Tests: the existing Dovato catalog tests.
+
+- **2026-12-22 · `?med=biktarvy` matched nothing after Louisiana · Fixed.** Code bug. One state's
+  pick carried the word "tablet", which split the brand into two products and dropped the
+  bare-brand alias. `brandAliases` treats spellings that differ only by a missing form word as one
+  product. Test: `src/lib/medicationEntries.test.ts`.
+
+- **2026-12-22 · A fixed batch file did not reach the merge · Fixed.** Code bug. `land-state.mjs`
+  combined batches only when the whole-payer file was missing, so a batch corrected after a failed
+  merge was ignored (Nebraska). It now rebuilds a whole file older than any of its batches.
+
+- **2026-12-22 · Vermont PDL reader · Open.** The generic reader returns about 4,500 junk rows of
+  9,335. Vermont needs a dedicated reader before its cells can be audited.
+
+- **2026-12-22 · Legislature sites that block scripts · Open (known gap).** `pa-rules:live` reports
+  BLOCKED, not a failed quote, for CA and NY (403) and CT and IL (TLS chain). Those statutes were
+  read by hand.
+
 - **2026-12-01 · PA checklist has no path to missing evidence · Fixed.** Incomplete items
   now focus the relevant input or explicit policy/intake gap within the same request. Radio
   review preserves the selected answer; programmatically focused gap notices show a visible

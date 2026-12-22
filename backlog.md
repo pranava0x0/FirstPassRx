@@ -11,6 +11,32 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
+  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME). Scaffolded and ready to
+  gather: CO, AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
+  generic one reads about 4,500 junk rows of 9,335). Sources found, not scaffolded: UT, NH, ND, DE
+  (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
+  tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
+  scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ. Loop: `.claude/skills/formulary-data/SKILL.md`.
+  **Impact: high. Effort: about 30 agent-minutes a state.**
+- **Confirm who each new state PDL binds.** (2026-12-22) West Virginia's and Nebraska's PDLs do
+  not say that managed-care plans must follow them, and the scout found no official sentence.
+  Utah and Delaware bind plans only partly. Find the contract or statute sentence per state, or
+  label the Medicaid payer "fee-for-service" in the UI. **Impact: high. Effort: low per state.**
+- **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
+  were audited against extracted rows (no preferred pick disagreed). The other seven have a
+  registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
+  Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
+- **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
+  the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
+  and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
+  atenolol tablet, and West Virginia's "Estradiol (transdermal patch)"-style spellings (rename or
+  add `\W+` rows). `node scripts/apply-label-sigs.mjs --dry-run`. **Impact: medium. Effort: low.**
+- **Coded PA on a preferred drug needs a human read in three states.** (2026-12-22) Wisconsin:
+  five preferred drugs in a green cell ("Uses specific Drug PA Form") are recorded as preferred
+  with PA; the key does not say so outright. Nebraska: CL is recorded as PA only where the printed
+  criteria ask for a trial or a form. Alaska: an off-list drug needs "documentation of medical
+  necessity" (7 AAC 120.140 not read). **Impact: medium. Effort: low.**
 - **PA letters rewrite — DONE 2026-12-14.** Reviewer-order letter with request kinds
   (new start / already on it / renewal), dated trial rows, prescriber appeal, peer-to-peer
   points, fax cover, per-class guidance and verified state step-therapy citations. Research and
