@@ -16,6 +16,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
   tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
   scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ. Loop: `.claude/skills/formulary-data/SKILL.md`.
+  Utah: the state list binds the four ACOs only for the Hybrid Unified PDL classes (FAQ p.1:
+  diabetes drugs, inhaled asthma/COPD, HCV, HIV, atopic dermatitis, immunomodulators; the
+  bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
+  payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
 - **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
   were audited against extracted rows (no preferred pick disagreed). The other seven have a
@@ -37,22 +41,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   fyavolv/jinteli strengths, Asmanex HFA/Twisthaler, ProAir RespiClick/Digihaler, Aristada/Initio,
   Humulin R U-100/U-500, DETROL/DETROL LA and CARDIZEM CD/LA lists, lisinopril-HCTZ combo lists.
 
-- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
-  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
-  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
-  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
-  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
-  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
-  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
-  state's definition of "health care service" and drop the caveat where it covers drugs.
-  (4) DONE 2026-12-22: `scripts/tests/state-landing.test.mjs`. (5) Wisconsin nitrofurantoin
-  reads "coverage is not confirmed" where the old-generic convention would say covered.
-  **Impact: medium. Effort: low.**
-- **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
-  and Nebraska are settled from official pages (WV: pharmacy is carved out of managed care, so the
-  BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
-  list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
-  how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
 - **Coded PA on a preferred drug: three readings still rest on inference.** (2026-12-22)
   Checked with official sources on 2026-12-22 (`data-gathering/overnight-2026-12-22/judgment/`).
   Settled: Wisconsin weight-management drugs need PA even when preferred (ForwardHealth Update
