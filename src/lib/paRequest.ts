@@ -42,13 +42,27 @@ const NOT_ON_LIST = /^(?:not (?:on|listed|printed)\b(?!.*\b(?:considered preferr
 // then not a pharmacy-list answer. "Not preferred" is a barrier, not this, and is not matched.
 const NOT_CARRIED_NOTE = /^(?!.*\b(?:considered preferred|covered without)\b)(?:not (?:listed|present|found|itemized|carried|billed|recorded|applicable within|on the (?:retail )?(?:pharmacy )?(?:formulary|PDL))\b|billed as a physician-administered|administered as a physician|covered under the medical benefit only|carved out\b|medical benefit\b|common formulary: carved out|not PDL-managed)/i
 
+// A restriction that affirmatively requires a review ("PA required for all indications", "PA per CC-0019",
+// "requires prior authorization", "step therapy applies"). Looser than nothing, stricter than
+// preferredNeedsPa: "Prior authorization ... is typically managed under a separate medical policy, which this
+// document does not itself state" names PA without requiring it.
+const PA_STATED = /\b(?:PA|prior auth\w*)\s+(?:is\s+|are\s+)?(?:required|needed|per|applies|apply|through)\b|(?<!\b(?:would|could|may|might|if)\s)\brequires?\s+(?:a\s+|an\s+)?(?:PA|prior auth\w*|step therapy|trial of)\b|\bstep therapy\s+(?:is\s+)?(?:required|applies)\b|\bPA\s*\(/i
+export function statesPaRequired(record: FormularyRecord): boolean {
+  if (record.noCoveredAgent) return false
+  if (record.preferredPaRequired !== undefined) return record.preferredPaRequired
+  return !!record.preferredCriteria?.length || PA_STATED.test(affirmativeRestriction(record.preferredRestriction ?? ''))
+}
+
+/** The record itself says the plan does not cover its pick ("Not covered", Voquezna on Michigan BCBSM). */
+export const coverageDenied = (record: FormularyRecord): boolean => !record.noCoveredAgent && /^not covered\b/i.test(record.tier ?? '')
+
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
   return (
     UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) ||
     NOT_ON_LIST.test(record.tier ?? '') ||
-    NOT_CARRIED_NOTE.test(record.tier ?? '') ||
-    NOT_CARRIED_NOTE.test(record.preferredRestriction ?? '')
+    // A medical-benefit or carved-out note that also states a PA requirement is a PA, not an unknown.
+    (!statesPaRequired(record) && (NOT_CARRIED_NOTE.test(record.tier ?? '') || NOT_CARRIED_NOTE.test(record.preferredRestriction ?? '')))
   )
 }
 

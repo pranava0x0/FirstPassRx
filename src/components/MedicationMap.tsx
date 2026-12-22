@@ -14,7 +14,6 @@ import {
   resolveMed,
   stateOutcomes,
   statesWithOutcome,
-  topDrugEntry,
   type MedCell,
   type MedMap,
   type MedPlan,
@@ -33,7 +32,7 @@ type Catalog = Record<string, string[]>
 interface TopDrugs {
   year: number
   source: string
-  states: Record<string, [string, number][]>
+  states: Record<string, [string, number, string | null][]>
 }
 
 /** Glyph + word, never hue alone (DESIGN.md). */
@@ -273,10 +272,8 @@ function useTopDrugs(): TopDrugs | null {
  * drug in that state. A name the catalog cannot place on one product is left out, not linked.
  */
 function TopDrugsList({ top, catalog, stateCode, region, onPick }: { top: TopDrugs; catalog: Catalog; stateCode: string; region: string; onPick: (entry: string, stateCode: string) => void }) {
-  const rows = (top.states[stateCode] ?? []).flatMap(([drug, claims]) => {
-    const entry = topDrugEntry(catalog, drug, stateCode)
-    return entry ? [{ drug, claims, entry }] : []
-  })
+  // the entry each name stands for is worked out when the data is generated (split-formulary.mjs)
+  const rows = (top.states[stateCode] ?? []).flatMap(([drug, claims, entry]) => (entry && catalog[entry] ? [{ drug, claims, entry }] : []))
   if (!rows.length) return null
   return (
     <div className="med-top">

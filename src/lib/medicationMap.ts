@@ -1,9 +1,9 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { productKey } from './medicationEntries.mjs'
+import { productKey, topDrugEntry as sharedTopDrugEntry } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
-import { coverageUnconfirmed } from './paRequest'
+import { coverageDenied, coverageUnconfirmed } from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -159,7 +159,8 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
     // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
     // state earns its star on verified cells.
-    const status: MedStatus = coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
+    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one.
+    const status: MedStatus = coverageDenied(record) ? 'nonformulary' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
@@ -289,27 +290,11 @@ export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedStat
   return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
 }
 
-const baseWords = (key: string) =>
-  key
-    .split(' ')
-    .filter((w) => !w.startsWith('~') && w !== 'sodium' && w !== 'potassium')
-    .join(' ')
-
 /**
  * The catalog product a state's top-drug name ("Atorvastatin Calcium", from CMS) stands for: the entry
  * with the same molecules that plans list most widely, when it is clearly the one (at least half again
  * as many guides as the next form, or the only one). A name that fits two forms about equally
  * (metformin tablets and ER) or no entry at all gives undefined: show no link rather than a guess.
  */
-export function topDrugEntry(catalog: Record<string, readonly string[]>, drug: string, stateCode: string): string | undefined {
-  const base = baseWords(productKey(drug, aliases))
-  if (!base) return undefined
-  const prefix = `${stateCode.toLowerCase()}-`
-  // only products some plan in that state lists: the link must open a state with something to show
-  const same = Object.keys(catalog)
-    .filter((n) => baseWords(productKey(n, aliases)) === base && catalog[n]!.some((s) => s.startsWith(prefix)))
-    .sort((a, b) => catalog[b]!.length - catalog[a]!.length)
-  if (!same.length) return undefined
-  if (same.length === 1) return same[0]
-  return catalog[same[0]!]!.length >= 1.5 * catalog[same[1]!]!.length ? same[0] : undefined
-}
+export const topDrugEntry = (catalog: Record<string, readonly string[]>, drug: string, stateCode: string): string | undefined =>
+  sharedTopDrugEntry(catalog, aliases, drug, stateCode)

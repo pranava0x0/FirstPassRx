@@ -491,7 +491,7 @@ it('does not let a negative icon description swallow a later explicit PA require
 })
 
 // ---- Audit 2026-12-22: a restriction or tier saying the pharmacy list does not carry the pick ----
-import { coverageUnconfirmed } from './paRequest'
+import { coverageUnconfirmed, statesPaRequired } from './paRequest'
 
 describe('coverageUnconfirmed: lists that say they do not carry the pick', () => {
   const rec = (tier: string | undefined, preferredRestriction: string | undefined) => ({ ...record, tier, preferredRestriction }) as FormularyRecord
@@ -524,7 +524,8 @@ it('no record whose tier or restriction opens with "not listed/found/carried" or
     for (const r of g.records) {
       if (r.noCoveredAgent || r.verification === 'example') continue
       const text = [r.tier, r.preferredRestriction].filter((t): t is string => !!t && opens.test(t) && !/considered preferred|covered without/i.test(t))
-      if (text.length && !coverageUnconfirmed(r)) missed.push(`${g.id}/${r.payerId}/${r.classId}: ${text[0]!.slice(0, 60)}`)
+      // a note that states a PA requirement (medical-benefit PA under a named policy) is a PA, not an unknown
+      if (text.length && !coverageUnconfirmed(r) && !statesPaRequired(r)) missed.push(`${g.id}/${r.payerId}/${r.classId}: ${text[0]!.slice(0, 60)}`)
     }
   expect(missed).toEqual([])
 })

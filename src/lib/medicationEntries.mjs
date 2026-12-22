@@ -37,16 +37,18 @@ const FORM = {
 }
 // Words that are form-like but must stay as written (topical gel ≠ topical solution).
 const KEEP_FORM = new Set(['gel', 'cream', 'ointment', 'lotion', 'foam', 'shampoo', 'solution', 'suspension', 'granules', 'packet', 'packets', 'chewable', 'odt', 'film', 'spray', 'drops', 'sublingual', 'buccal', 'ophthalmic', 'otic', 'topical', 'rectal', 'suppository', 'enema', 'lozenge', 'troche'])
-const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'kit', 'kits', 'immediate', 'ir', 'topical', 'external', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
+const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
   'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only'])
 const SALTS = new Set(['sodium', 'potassium'])
 // Counter-ion words a plan may print or leave out ("amlodipine besylate" / "amlodipine"). Merged only when
 // one product's spellings carry at most one of them (see brandAliases) and the spelling without it is also
-// listed; citrate and chloride are left out because they are also the molecule ("potassium chloride").
-const OPTIONAL_SALTS = new Set(['sodium', 'potassium', 'magnesium', 'phosphate', 'acetate', 'besylate', 'fumarate', 'tartrate', 'bitartrate', 'succinate', 'maleate', 'mesylate', 'hydrobromide', 'tosylate', 'calcium'])
+// listed. Only salts that never tell two marketed products apart: sodium/potassium (naproxen sodium,
+// diclofenac potassium), mesylate (Brisdelle paroxetine), acetate (norethindrone acetate is another
+// molecule), tartrate/succinate (metoprolol) and calcium/magnesium/phosphate stay in the key.
+const OPTIONAL_SALTS = new Set(['besylate', 'fumarate'])
 
 // Plural spellings of a form-like word that stays in the key ("Ezallor Sprinkles" / "Sprinkle").
-const PLURAL = { sprinkles: 'sprinkle', packets: 'packet', packs: 'pack' }
+const PLURAL = { sprinkles: 'sprinkle' }
 
 function words(text) {
   return String(text)
@@ -93,8 +95,8 @@ export function productKey(label, aliases) {
 }
 // A form is a ~token or a kept form word (gel, ointment, ...): "Adquey (difamilast)" and "Adquey (difamilast)
 // ointment" are one product when no other form of it is listed.
-const isForm = (w) => w.startsWith('~') || KEEP_FORM.has(w)
-export const keyForm = (key) => key.split(' ').filter(isForm).sort().join(' ')
+const isForm = (w) => w.startsWith('~')
+export const keyForm = (key) => key.split(' ').filter((w) => isForm(w) || KEEP_FORM.has(w)).sort().join(' ')
 const formOf = (key) => key.split(' ').filter(isForm).sort().join(' ')
 const baseOf = (key) => key.split(' ').filter((w) => !isForm(w)).join(' ')
 
@@ -112,7 +114,7 @@ export function brandAliases(records, labels) {
     if (!a?.brand || a.brand === a.inn) continue
     const bare = rawProductKey(a.brand)
     for (const w of bare.split(' ')) if (w && !isForm(w)) brandWords.add(w)
-    if (!bare) continue
+    if (!bare || bare.includes(' ')) continue
     const full = rawProductKey(`${a.brand} (${a.inn})`)
     if (full === bare) continue
     if (!bareToFull.has(bare)) bareToFull.set(bare, new Set())
@@ -147,49 +149,69 @@ export function brandAliases(records, labels) {
       if (without !== k) out[k] = without
     }
   }
-  // an optional counter-ion ("amlodipine besylate" beside "amlodipine"): one salt per product at most
-  const saltsOf = new Map()
+  // an optional counter-ion ("amlodipine besylate" beside "amlodipine"): one salt per product at most. The
+  // salt leaves the whole key, form tokens included, so "enalapril maleate vasotec ~po" and the bare
+  // "enalapril maleate vasotec" land on the same salt-free product before the form join below.
+  const saltFree = (k) => k.split(' ').filter((w) => !OPTIONAL_SALTS.has(w)).join(' ')
+  const saltsByBase = new Map()
+  const plainBases = new Set()
+  for (const k of keys) {
+    const salt = [...new Set(k.split(' ').filter((w) => OPTIONAL_SALTS.has(w)))]
+    const base = baseOf(saltFree(k))
+    if (!base) continue
+    if (salt.length === 0) plainBases.add(base)
+    else if (salt.length === 1) {
+      if (!saltsByBase.has(base)) saltsByBase.set(base, new Set())
+      saltsByBase.get(base).add(salt[0])
+    }
+  }
   for (const k of keys) {
     const salt = [...new Set(k.split(' ').filter((w) => OPTIONAL_SALTS.has(w)))]
     if (salt.length !== 1) continue
-    const without = k.split(' ').filter((w) => w !== salt[0]).join(' ')
-    if (!without || without.split(' ').every(isForm)) continue
-    if (!keys.has(without)) continue
-    if (!saltsOf.has(without)) saltsOf.set(without, new Set())
-    saltsOf.get(without).add(salt[0])
+    const without = saltFree(k)
+    const base = baseOf(without)
+    if (!base || without.split(' ').every(isForm)) continue
+    if (!plainBases.has(base) || saltsByBase.get(base).size > 1) continue
     out[k] = without
   }
-  for (const [without, salts] of saltsOf) if (salts.size > 1) for (const k of keys) if (out[k] === without && k !== without) delete out[k]
-  const molOf = (b) => b.split(' ').filter((w) => !OPTIONAL_SALTS.has(w)).join(' ')
-  const tildeMols = new Set()
+  // A spelling with no form joins the product's only ~ form ("Dovato" → "dovato ~po"; Ozempic has tablets and
+  // pens, so it stays apart). Kept form words (gel, packet, suspension) never decide this join.
+  const tilde = (k) => k.split(' ').filter((w) => w.startsWith('~')).sort().join(' ')
+  const noTilde = (k) => k.split(' ').filter((w) => !w.startsWith('~')).join(' ')
+  const formsByBase = new Map()
   for (const k of keys) {
     const r = resolve(out[k] ?? k)
-    if (r.split(' ').some((w) => w.startsWith('~'))) tildeMols.add(molOf(baseOf(r)))
+    const b = noTilde(r)
+    if (!formsByBase.has(b)) formsByBase.set(b, new Set())
+    formsByBase.get(b).add(tilde(r))
   }
-  // A spelling with no form joins the product's only form. Two passes: first by the ~ tokens alone (tablet,
-  // pen, patch...), as before, so "Aripiprazole" stays the oral product though an oral solution is also
-  // listed; then by kept form words (gel, ointment...) for products with no ~ form ("Adquey (difamilast)").
-  for (const [formFn, baseFn] of [
-    [(k) => k.split(' ').filter((w) => w.startsWith('~')).sort().join(' '), (k) => k.split(' ').filter((w) => !w.startsWith('~')).join(' ')],
-    [formOf, baseOf],
-  ]) {
-    const formsByBase = new Map()
-    for (const k of keys) {
-      const r = resolve(out[k] ?? k)
-      const b = baseFn(r)
-      if (!formsByBase.has(b)) formsByBase.set(b, new Set())
-      formsByBase.get(b).add(formFn(r))
-    }
-    for (const [b, forms] of formsByBase) {
-      const real = [...forms].filter(Boolean)
-      if (!forms.has('') || real.length !== 1) continue
-      // a kept form word (suspension, gel) must not take a bare spelling that may mean the ~ form
-      // ("megestrol acetate" is the tablet or the suspension): only when the molecule has no ~ form listed
-      if (baseFn === baseOf && tildeMols.has(molOf(b))) continue
-      out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
-    }
+  for (const [b, forms] of formsByBase) {
+    const real = [...forms].filter(Boolean)
+    if (forms.has('') && real.length === 1) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])
   for (const k of Object.keys(out)) if (out[k] === k) delete out[k]
   return Object.fromEntries(Object.entries(out).sort())
+}
+
+// A state's top-drug name ("Atorvastatin Calcium", from CMS) → the catalog entry that stands for it, or
+// undefined. Computed at split time (split-formulary.mjs), never per render. The entry is the one with the
+// same molecules that plans list most widely when it is clearly the one (at least half again as many guides
+// as the next form, or the only one). It must also have a name with no strength: a strength in the name
+// filters the view to plans listing that strength, so a link to "Losartan potassium 25 mg tablet" would show
+// most plans as "Not listed". Names that fit two forms about equally (metformin tablets and ER) give none.
+const strengthNamed = (name) => /\d+(?:\.\d+)?\s*(?:mcg|mg|ml|g|meq|%|units?)(?![a-z])/i.test(name)
+const TOP_SALTS = new Set(['sodium', 'potassium', 'besylate', 'fumarate'])
+const baseWords = (key) => key.split(' ').filter((w) => !w.startsWith('~') && !TOP_SALTS.has(w)).join(' ')
+export function topDrugEntry(catalog, aliases, drug, stateCode) {
+  const base = baseWords(productKey(drug, aliases))
+  if (!base) return undefined
+  const prefix = `${stateCode.toLowerCase()}-`
+  // only products some plan in that state lists: the link must open a state with something to show
+  const same = Object.keys(catalog)
+    .filter((n) => baseWords(productKey(n, aliases)) === base && catalog[n].some((s) => s.startsWith(prefix)))
+    .sort((a, b) => catalog[b].length - catalog[a].length)
+  if (!same.length) return undefined
+  const best = same.length === 1 || catalog[same[0]].length >= 1.5 * catalog[same[1]].length ? same[0] : undefined
+  return best && !strengthNamed(best) ? best : undefined
 }
