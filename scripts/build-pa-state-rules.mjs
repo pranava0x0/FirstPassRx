@@ -43,6 +43,8 @@ export const FEDERAL = {
     label: 'Marketplace (ACA individual and small-group) plans: formulary exception requests',
     standardDeadline: '72 hours',
     urgentDeadline: '24 hours',
+    // § 156.122(c) covers requests for "drugs not otherwise covered by the health plan", not every PA.
+    exceptionOnly: true,
     citation: '45 CFR § 156.122(c)',
     url: 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-156/subpart-B/section-156.122',
     quote: 'no later than 72 hours following receipt of the request',
@@ -51,6 +53,8 @@ export const FEDERAL = {
     label: 'Medicare Part D coverage determinations',
     standardDeadline: '72 hours',
     urgentDeadline: '24 hours',
+    // § 423.568(b): "no later than 72 hours after receipt of the physician's or other prescriber's supporting statement".
+    startsNote: 'For an exception request, the clock starts when the plan receives the prescriber’s supporting statement.',
     citation: '42 CFR §§ 423.568(b), 423.572(a)',
     url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-423/subpart-M/section-423.568',
     quote: 'no later than 72 hours after receipt of the request',

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import rulesJson from '../data/pa-state-rules.json'
-import { letterLawLines, paRules, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
+import { clockFor, letterLawLines, paRules, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
 import { buildPaRequest, emptyPaRequest } from './paRequest'
 import { buildPrescriberAppeal } from './appealLetter'
 
@@ -116,6 +116,70 @@ describe('paRules step-therapy law', () => {
     expect(stepLawFor(r, { outcome: 'step' } as PaItem)).toBeDefined()
     expect(stepLawFor(r, { outcome: 'pa' } as PaItem)).toBeUndefined()
     expect(stepLawFor(null, { outcome: 'step' } as PaItem)).toBeUndefined()
+  })
+})
+
+describe('paRules: review findings on PR #49', () => {
+  it('reads "not more than" as a clock (Iowa), like "no later than"', () => {
+    const r = paRules(real, 'IA', 'commercial-employer')
+    expect(r.clock).toMatchObject({ source: 'state', standardDeadline: expect.stringMatching(/^Not more than 5 calendar days/) })
+    expect(r.clock?.urgentDeadline).toMatch(/^Not more than 72 hours/)
+    expect(paRules(real, 'IA', 'commercial-exchange').clock?.source).toBe('state')
+    expect(paRules(file(step(), pa({ standardDeadline: 'Not read' })), 'ZZ', 'commercial-employer').clock).toBeUndefined()
+  })
+
+  it('leaves out a law before its effective date and names the renewal condition after it (Alaska)', () => {
+    for (const seg of ['commercial-employer', 'commercial-exchange'] as const) {
+      const before = paRules(real, 'AK', seg, '2026-12-31')
+      expect(before.stepLaw).toBeUndefined()
+      expect(before.clock?.source === 'state').toBe(false)
+      const after = paRules(real, 'AK', seg, '2027-01-01')
+      expect(after.stepLaw?.condition).toBe('Applies to plans issued or renewed on or after 2027-01-01.')
+      expect(after.clock).toMatchObject({ source: 'state', condition: 'Applies to plans issued or renewed on or after 2027-01-01.' })
+    }
+    const item = { outcome: 'step' } as PaItem
+    expect(letterLawLines(paRules(real, 'AK', 'commercial-employer', '2026-12-31'), item, false, 'request')).toEqual([])
+  })
+
+  it('gates every entry that carries an effective date', () => {
+    const f = file(step({ effectiveFrom: '2030-01-01' }), pa({ effectiveFrom: '2030-01-01' }))
+    expect(paRules(f, 'ZZ', 'commercial-employer', '2029-12-31')).toEqual({ clock: undefined, stepLaw: undefined })
+    expect(paRules(f, 'ZZ', 'commercial-employer', '2030-01-01').clock).toBeDefined()
+  })
+
+  it('shows the Marketplace exception clock for a not-covered drug only', () => {
+    const r = paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange')
+    expect(r.clock).toMatchObject({ source: 'marketplace', exceptionOnly: true })
+    expect(clockFor(r, { outcome: 'nonformulary' } as PaItem)?.citation).toBe('45 CFR § 156.122(c)')
+    expect(clockFor(r, { outcome: 'pa' } as PaItem)).toBeUndefined()
+    expect(clockFor(r, { outcome: 'step' } as PaItem)).toBeUndefined()
+    const state = paRules(file(step(), pa()), 'ZZ', 'commercial-exchange')
+    expect(clockFor(state, { outcome: 'pa' } as PaItem)?.source).toBe('state')
+    expect(clockFor(paRules(real, 'VA', 'medicaid-mco'), { outcome: 'pa' } as PaItem)?.source).toBe('medicaid')
+  })
+
+  it('says when the Part D exception clock starts', () => {
+    expect(paRules(real, 'NY', 'medicare-part-d').clock?.startsNote).toMatch(/starts when the plan receives the prescriber’s supporting statement/)
+  })
+
+  it('Massachusetts: the standard-form rule with its deemed-granted protection, not the general review rule', () => {
+    const c = paRules(real, 'MA', 'commercial-employer').clock
+    expect(c).toMatchObject({ source: 'state', citation: 'M.G.L. c. 176O, § 25(b)', deemedGranted: true })
+    expect(c?.standardDeadline).toMatch(/2 business days after the plan receives a completed request on the Massachusetts standard prior authorization form/)
+    expect(c?.urgentDeadline).toBeUndefined()
+  })
+
+  it('Maryland: no admission deadlines shown as an urgent drug deadline', () => {
+    const c = paRules(real, 'MD', 'commercial-employer').clock
+    expect(c?.source).toBe('state')
+    expect(c?.urgentDeadline).toBeUndefined()
+  })
+
+  it('never shows an urgent deadline that is about admissions, stays or visits', () => {
+    for (const [code] of Object.entries(real.states)) {
+      const u = paRules(real, code, 'commercial-employer', '2030-01-01').clock?.urgentDeadline ?? ''
+      expect(u, code).not.toMatch(/inpatient|admission|extended[- ]stay|additional[- ]visit|concurrent review/i)
+    }
   })
 })
 
