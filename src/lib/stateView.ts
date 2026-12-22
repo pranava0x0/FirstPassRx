@@ -241,6 +241,8 @@ export interface TopDrugRow {
   claims: number
   entry: string
   clear: number
+  /** Plans whose record doesn't name the drug, or gives no confirmed answer: not a barrier. */
+  unconfirmed: number
   plans: number
 }
 
@@ -260,6 +262,6 @@ export function topDrugRows(rows: readonly (readonly [string, number, string | n
     if (!entry) return []
     const map = buildMedMap(entry, scopesFor(entry, guides), guides)
     if (!map.plans) return []
-    return [{ drug, claims, entry, clear: map.totals.preferred + map.totals.alternative, plans: map.plans }]
+    return [{ drug, claims, entry, clear: map.totals.preferred + map.totals.alternative, unconfirmed: map.totals.notListed + map.totals.unknown, plans: map.plans }]
   })
 }
