@@ -335,6 +335,7 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
       const r = guide.getRecord(p.id, classId)
       return r && productFindings(r, drug).length > 0
     }) ?? []
+  const shown = plan ? (guide?.payers.filter((p) => p.id === plan) ?? []) : matched
   const scopeLabel = (s: string) => {
     const [g, c] = s.split('/')
     const summary = guideOptions.find((x) => x.id === g)
@@ -404,7 +405,7 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
               >
                 Compare plans
               </button>
-              {(plan ? guide.payers.filter((p) => p.id === plan) : matched).map((p) => (
+              {shown.map((p) => (
                 <article className="med-card" key={[selected, drug, p.id].join('|')}>
                   <h3>{p.productName || p.name}</h3>
                   <Coverage guide={guide} classId={classId} payerId={p.id} drug={drug} actions />
@@ -414,16 +415,17 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
                     payerId={p.id}
                     classId={classId}
                   />
-                  <details className="med-price">
-                    <summary>Cash price and copay card</summary>
-                    <CashBlock labels={[drug, ...planListings(guide.getRecord(p.id, classId), drug)]} />
-                    <CopayBlock
-                      label={drug}
-                      note={payerType(p.marketSegment) === 'commercial' ? '' : ' (this is not a commercial plan)'}
-                    />
-                  </details>
                 </article>
               ))}
+              {/* A cash price does not depend on the plan, so it is said once for the whole lookup. */}
+              <details className="med-price" key={drug}>
+                <summary>Cash price and copay card</summary>
+                <CashBlock labels={[drug, ...shown.flatMap((p) => planListings(guide.getRecord(p.id, classId), drug))]} />
+                <CopayBlock
+                  label={drug}
+                  note={shown.some((p) => payerType(p.marketSegment) === 'commercial') ? '' : ' (no commercial plan among the plans shown)'}
+                />
+              </details>
             </>
           )}
         </>

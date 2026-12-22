@@ -179,7 +179,7 @@ it('beside a barrier, names the plan’s own pick with a link to it, and says no
   expect(screen.queryByText(/This plan’s pick/)).toBeNull()
 })
 
-it('offers the cash price and copay card on the plan card', async () => {
+it('offers the cash price and copay card below the plan cards', async () => {
   const drug = 'Dovato (dolutegravir-lamivudine)'
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [drug]: ['va-hiv/hiv-art'] }) }))
   const user = userEvent.setup()
@@ -187,9 +187,23 @@ it('offers the cash price and copay card on the plan card', async () => {
   await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
   await user.click(screen.getByRole('option', { name: drug }))
   await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'va-medicaid-ffs')
-  const card = await screen.findByRole('article')
+  await screen.findByRole('article')
+  const card = screen.getByText('Cash price and copay card').closest('details')!
   await user.click(within(card).getByText('Cash price and copay card'))
   expect(within(card).getByRole('link', { name: /GoodRx: \$3,223 for 30 tablets/ })).toBeVisible()
   expect(within(card).getByRole('link', { name: /ViiVConnect Copay Program/ })).toBeVisible()
-  expect(within(card).getByText(/this is not a commercial plan/)).toBeVisible()
+  expect(within(card).getByText(/no commercial plan among the plans shown/)).toBeVisible()
+})
+
+it('says the cash price once, whatever the number of plan cards', async () => {
+  const drug = 'Albuterol HFA inhaler (generic)'
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [drug]: ['ma-inhalers/saba'] }) }))
+  const user = userEvent.setup()
+  render(<MedicationLookup compare={vi.fn()} />)
+  await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: drug }))
+  expect((await screen.findAllByRole('article')).length).toBeGreaterThan(1)
+  const sections = screen.getAllByText('Cash price and copay card')
+  expect(sections).toHaveLength(1)
+  expect(sections[0]!.closest('article')).toBeNull()
 })
