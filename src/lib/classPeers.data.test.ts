@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import catalog from '../data/generated/medications.json'
 import { guideOptions, loadGuideView } from './formulary'
+import { medMapCsv } from './medMapCsv'
 import { buildMedMap, classPeers, guidesToLoad, outcomeCounts, resolveMed } from './medicationMap'
 
 const names = Object.keys(catalog)
@@ -16,8 +17,11 @@ describe.each(['Jardiance', 'Eliquis', 'atorvastatin', 'Ozempic', 'Albuterol HFA
       const map = buildMedMap(label, scopes, guides)
       const started = performance.now()
       const peers = classPeers(label, scopes, guides, names)
-      console.log(`classPeers ${label}: ${peers.length} products, ${map.plans} plans, ${Math.round(performance.now() - started)} ms`)
+      expect(performance.now() - started, 'class peers stay quick to open').toBeLessThan(3000)
       expect(peers.length).toBeGreaterThan(0)
+      // one CSV row per plan cell, after the header (no cell holds a line break)
+      const cells = map.states.reduce((n, st) => n + st.plans.reduce((m, p) => m + p.cells.length, 0), 0)
+      expect(medMapCsv(map).split('\r\n').filter(Boolean)).toHaveLength(cells + 1)
       for (const p of peers) {
         expect(p.plans, p.name).toBe(map.plans)
         expect(Object.values(p.counts).reduce((a, b) => a + b, 0), p.name).toBe(map.plans)

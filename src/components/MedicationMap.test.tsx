@@ -25,6 +25,8 @@ vi.mock('../lib/formulary', async (importOriginal) => {
 
 afterEach(() => {
   statusFixture.verification = null
+  localStorage.clear()
+  sessionStorage.clear()
   vi.unstubAllGlobals()
   window.history.replaceState({}, '', '/')
 })
@@ -170,4 +172,22 @@ it('lists the other products in the class on demand and opens one', async () => 
   const name = first.querySelector('strong')!.textContent!
   await user.click(within(block).getAllByRole('button', { name: /of \d+ plans/ })[0]!)
   expect(screen.getByRole('combobox', { name: 'Medication' })).toHaveValue(name)
+})
+
+it('downloads the plan table as a CSV file named for the product', async () => {
+  window.history.replaceState({}, '', '/?med=dovato')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  const create = vi.fn((_: Blob) => 'blob:csv')
+  Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() })
+  let name = ''
+  const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    name = this.download
+  })
+  const user = userEvent.setup()
+  render(<MedicationMap />)
+  await user.click(await screen.findByRole('button', { name: 'Download CSV' }, { timeout: 30000 }))
+  expect(name).toMatch(/^firstpassrx-dovato-dolutegravir-lamivudine-.+\.csv$/)
+  expect(create.mock.calls[0]![0].type).toContain('text/csv')
+  expect(document.querySelector('a[download]')).toBeNull()
+  click.mockRestore()
 })
