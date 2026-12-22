@@ -7,7 +7,7 @@ import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
 import { plansByKey, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { OUTCOME_ORDER, buildMedMap, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -169,6 +169,40 @@ describe('status of one plan', () => {
     })
     expect(uhc(g, DOVATO).status).toBe('alternative')
     expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
+  })
+  it('an alternative whose own note states PA or step is a barrier, with the note as the reason', () => {
+    const alt = (note: string) =>
+      uhc(tnWith((r) => { biktarvyPick(r); r.alternatives = [{ drug: DOVATO, note, sourceIds: r.coverageSourceIds }] }), DOVATO)
+    const pa = alt('Tier 2, PA required, quantity limit -- covered alternative')
+    expect(pa.status).toBe('pa')
+    expect(pa.cells[0]).toMatchObject({ restriction: 'Tier 2, PA required, quantity limit -- covered alternative', item: { outcome: 'pa', drug: DOVATO } })
+    expect(alt('Tier 2 ST; QL').status).toBe('pa')
+    expect(alt('Preferred; clinical criteria apply (p. 23)').status).toBe('pa')
+    // A note that says this listing needs no PA stays a clean alternative, whatever else it mentions.
+    expect(alt('Tier 4 on p.8, no PA, step or QL printed').status).toBe('alternative')
+    expect(alt('Preferred (no PA); only the tablet form; the capsule requires PA.').status).toBe('alternative')
+    expect(alt('Tier 3, QL; still covered, no explicit step-therapy code').status).toBe('alternative')
+  })
+  it('a rule the plan prints for the whole class reaches a listed alternative and leaves none to offer', () => {
+    const RULE = "Clinical PA 'Duplicate Therapy' applies to all drugs in this class (page 58), so preferred status does not waive it."
+    const g = tnWith((r) => {
+      biktarvyPick(r)
+      r.preferredRestriction = RULE
+      r.alternatives = [{ drug: DOVATO, note: 'Preferred generic, no PA (page 58)', sourceIds: r.coverageSourceIds }]
+    })
+    const cell = uhc(g, DOVATO)
+    expect(cell.status).toBe('pa')
+    expect(cell.cells[0]!.restriction).toBe(`Preferred generic, no PA (page 58) · Class rule: ${RULE}`)
+    const record = g.getRecord('uhc-tn', cell.cells[0]!.classId)!
+    const pick = planPick(record, 'Some other drug')!
+    expect(pick.alternatives).toEqual([])
+    expect('reason' in pick && pick.reason).toMatch(/every drug in the class/)
+  })
+  it('the Texas Medicaid statin record offers no alternative as barrier-free', () => {
+    const tx = (formulary as { guides: Guide[] }).guides.find((x) => x.id === 'tx-lipids')!
+    const record = tx.records.find((r) => r.payerId === 'tx-medicaid' && r.classId === 'statin')!
+    expect(record.alternatives!.length).toBeGreaterThan(0)
+    expect(planPick(record, 'Crestor (rosuvastatin)')!.alternatives).toEqual([])
   })
   it('an illustrative record is unknown', () => {
     expect(uhc(tnWith((r) => { r.verification = 'example' })).status).toBe('unknown')
