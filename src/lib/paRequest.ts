@@ -162,6 +162,22 @@ export function classWideRule(record: FormularyRecord): string | undefined {
   return text && CLASS_WIDE.test(text) && preferredPaItem(record) ? text : undefined
 }
 
+// A requirement tied to an age, a diagnosis or another drug: the clause names PA or step and a condition.
+// A quantity alone ("PA above 2 units/day") is a quantity limit, which no view counts as a barrier.
+const CONDITIONAL = /\b(?:if|when|unless|under|over|younger|older|ages?|aged|years?|members?|children|adults?|concurrent\w*|used with|taking)\b/i
+// In a note that says this listing needs no PA, a PA whose subject is another form or the brand/generic twin
+// ("naproxen suspension carries a PA", "the brand needs PA when the generic exists", "generic ..., which is
+// Non-Preferred PA") belongs to that other listing.
+const OTHER_LISTING = /\b(?:suspension|solution|capsules?|brand|generic)\b[^;]*?\b(?:carries (?:a )?PA|needs? PA|requires? PA|(?:is|are) (?:non-preferred )?PA)\b/i
+
+/** The clauses of a "no PA" note that still state a PA or step requirement under a condition. */
+function conditionalClauses(note: string): string {
+  return ownRequirementText(note)
+    .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s/)
+    .filter((clause) => !NO_PA_STATED.test(clause) && !OTHER_LISTING.test(clause) && CONDITIONAL.test(clause) && noteRequiresReview(clause))
+    .join('; ')
+}
+
 /**
  * What a listed alternative's own note asks for before the plan pays: 'nonformulary' when the note says the
  * plan does not cover it, 'step' or 'pa' when it asks for a trial, PA or clinical criteria ("Tier 2, PA required,
@@ -172,8 +188,9 @@ export function classWideRule(record: FormularyRecord): string | undefined {
 export function alternativeBarrier(note: string | undefined): PaItem['outcome'] | undefined {
   if (!note) return undefined
   if (ALT_NOT_COVERED.test(note)) return 'nonformulary'
-  if (NO_PA_STATED.test(note)) return undefined
-  const text = ownRequirementText(note)
+  // "Preferred, no PA" settles it unless the note goes on to state a requirement of its own for some patients
+  // ("PA required when used with clopidogrel", "PA for members 12 and younger").
+  const text = ownRequirementText(NO_PA_STATED.test(note) ? conditionalClauses(note) : note)
   const pa = noteRequiresReview(text)
   const step = stepCoded(text) || ALT_TRIAL.test(text)
   if (!pa && !step) return undefined
