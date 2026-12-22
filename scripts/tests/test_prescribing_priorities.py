@@ -99,5 +99,127 @@ class OrangeBookCandidates(unittest.TestCase):
         self.assertEqual([r['brand'] for r in result['substitutionCandidates']], ['Brand'])
 
 
+def ndc_zip(rows: list[tuple[str, str]]) -> bytes:
+    raw = P.io.BytesIO()
+    with P.ZipFile(raw, 'w') as z:
+        z.writestr('product.txt', 'PRODUCTNDC\tNONPROPRIETARYNAME\tSUBSTANCENAME\n' + ''.join(f'{n}\t\t{s}\n' for n, s in rows))
+    return raw.getvalue()
+
+
+def sdud(rows: list[list], suppressed: int = 0) -> dict:
+    return {'year': '2025', 'states': {'VT': {'suppressedRows': suppressed, 'rows': rows}}}
+
+
+class MedicaidUtilization(unittest.TestCase):
+    def test_ingredient_names_collapse_salts_but_keep_combinations_and_metoprolol_salts(self) -> None:
+        self.assertEqual(P.ingredient_name(['ATORVASTATIN CALCIUM TRIHYDRATE']), 'Atorvastatin')
+        self.assertEqual(P.ingredient_name(['BENAZEPRIL HYDROCHLORIDE', ' AMLODIPINE BESYLATE']), 'Amlodipine/Benazepril')
+        self.assertEqual(P.ingredient_name(['METOPROLOL SUCCINATE']), 'Metoprolol Succinate')
+        self.assertEqual(P.ingredient_name(['INSULIN GLARGINE']), 'Insulin Glargine')
+        self.assertEqual(P.ingredient_name(['HUMAN IMMUNOGLOBULIN G']), 'Human Immunoglobulin')
+
+    def test_ndc_directory_pads_to_5_4_and_the_first_listing_wins(self) -> None:
+        directory = P.ndc_directory(ndc_zip([('0002-1433', 'DULAGLUTIDE'), ('0002-1433', 'OTHER'), ('12345-678', 'LISINOPRIL')]))
+        self.assertEqual(directory[('00002', '1433')], 'Dulaglutide')
+        self.assertEqual(directory[('12345', '0678')], 'Lisinopril')
+
+    def test_products_sum_to_one_ingredient_and_unmapped_or_suppressed_rows_are_never_imputed(self) -> None:
+        directory = {('00001', '0001'): 'Atorvastatin', ('00002', '0002'): 'Atorvastatin', ('00003', '0003'): 'Lisinopril'}
+        result = P.aggregate_sdud(sdud([['00001', '0001', 'LIPITOR', '10', '100.50'], ['00002', '0002', 'ATORVASTAT', '5', '20.00'],
+                                        ['00003', '0003', 'LISINOPRIL', '15', '30.00'], ['09999', '0001', 'MYSTERY', '7', '9.00'],
+                                        ['09998', '0001', 'TEST STRIP', '50', '500']], suppressed=4), directory)
+        vt = result['states']['VT']
+        self.assertEqual([r['drug'] for r in vt['byPrescriptions']], ['Atorvastatin', 'Lisinopril'])  # 15 = 15: tie by name
+        self.assertEqual(vt['byPrescriptions'][0], {'rank': 1, 'drug': 'Atorvastatin', 'prescriptions': 15, 'amountReimbursed': 120})
+        self.assertEqual([r['drug'] for r in vt['bySpend']], ['Atorvastatin', 'Lisinopril'])
+        self.assertEqual((vt['mappedPrescriptions'], vt['unmappedPrescriptions'], vt['supplyPrescriptions'], vt['suppressedRows']), (30, 7, 50, 4))
+        self.assertEqual(result['topUnmappedProducts'], [{'product': 'MYSTERY', 'prescriptions': 7}])
+
+    def test_invalid_counts_and_amounts_fail(self) -> None:
+        for bad in ['-1', '1.5', 'NaN']:
+            with self.assertRaises(ValueError):
+                P.count(bad)
+        with self.assertRaises(ValueError):
+            P.cents('-3')
+        self.assertEqual((P.count(None), P.cents('')), (0, 0))
+
+
+def spending_row(brand: str, generic: str, spend: str, c23: str, c24: str) -> dict:
+    return {'Mftr_Name': 'Overall', 'Brnd_Name': brand, 'Gnrc_Name': generic,
+            'Tot_Spndng_2024': spend, 'Tot_Clms_2023': c23, 'Tot_Clms_2024': c24}
+
+
+class NationalSpending(unittest.TestCase):
+    def test_brands_sum_by_generic_and_growth_respects_the_floor_and_ties(self) -> None:
+        rows = [spending_row('Brand', 'Drug A', '100.00', '60000', '90000'), spending_row('Generic', 'Drug A', '50.00', '40000', '30000'),
+                spending_row('B', 'Drug B', '150.00', '100000', '120000'), spending_row('C', 'Drug C', '1.00', '10', '1000'),
+                spending_row('D', 'Drug D', '1.00', '50000', '65000'), spending_row('Pen', 'Pen Needle, Diabetic', '999', '1', '1')]
+        result = P.aggregate_spending(rows, 2024)
+        self.assertEqual([(r['drug'], r['spending']) for r in result['bySpend']], [('Drug A', 150), ('Drug B', 150), ('Drug C', 1), ('Drug D', 1)])
+        # Drug C is below the prior-year floor; A and B tie at 20% and sort by name.
+        self.assertEqual([r['drug'] for r in result['byClaimGrowth']], ['Drug D', 'Drug A', 'Drug B'])
+        self.assertEqual(result['byClaimGrowth'][0]['growthPercent'], 30.0)
+        self.assertEqual(result['byClaimGrowth'][1], {'rank': 2, 'drug': 'Drug A', 'claims2023': 100000, 'claims2024': 120000, 'growthPercent': 20.0})
+
+    def test_non_overall_rows_fail(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'Overall'):
+            P.aggregate_spending([dict(spending_row('a', 'b', '1', '1', '1'), Mftr_Name='Maker')], 2024)
+
+
+WA_HEADER = 'carrier,year,service_category,request,drug_name,drug_brand_names,number_of_requests_per_code,approval_rate\n'
+MOST = P.PA_REQUESTS + ' during the previous plan year'
+
+
+def wa_row(carrier: str, drug: str, brands: str, requests: int, rate: str, year: str = '2024', category: str = 'Prescription Drugs') -> str:
+    return f'{carrier},{year},{category},{MOST},{drug},{brands},{requests},{rate}\n'
+
+
+class WashingtonPriorAuthorization(unittest.TestCase):
+    MAP = {'semaglutide | ozempic': 'Semaglutide', 'semaglutide | wegovy': 'Semaglutide (weight management)',
+           'dexcom | dexcom g7': None, 'tretinoin | retin-a': 'Tretinoin'}
+
+    def test_brand_decides_the_generic_and_newest_year_carriers_sum(self) -> None:
+        text = WA_HEADER + ''.join([wa_row('A', 'Semaglutide', 'Ozempic', 300, '0.5'), wa_row('B', 'semaglutide', 'OZEMPIC', 100, '1'),
+                                    wa_row('A', 'semaglutide', 'Wegovy', 300, '0.1'), wa_row('A', 'Dexcom', 'Dexcom G7', 900, '0.5'),
+                                    wa_row('A', 'tretinoin', 'Retin-A', 400, '0.5', year='2023'),
+                                    wa_row('A', 'tretinoin', 'Retin-A', 999, '0.5', category='DME')])
+        result = P.aggregate_wa_pa(text, self.MAP)
+        self.assertEqual(result['year'], 2024)
+        self.assertEqual([(r['drug'], r['requests'], r['carriers']) for r in result['byRequests']],
+                         [('Semaglutide', 400, 2), ('Semaglutide (weight management)', 300, 1)])
+        self.assertEqual(result['byRequests'][0]['denialRatePercent'], 37.5)
+        self.assertEqual([r['drug'] for r in result['byDenialRate']], ['Semaglutide (weight management)', 'Semaglutide'])
+        self.assertIn('not national', result['scope'])
+
+    def test_unreviewed_names_fail_and_small_counts_are_not_ranked_by_denial(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'need review'):
+            P.aggregate_wa_pa(WA_HEADER + wa_row('A', 'newdrug', 'Newbrand', 10, '0.5'), self.MAP)
+        result = P.aggregate_wa_pa(WA_HEADER + wa_row('A', 'tretinoin', 'Retin-A', 100, '0'), self.MAP)
+        self.assertEqual((len(result['byRequests']), result['byDenialRate']), (1, []))
+
+
+def brfss(state: str, year: str, value: str, question: str = 'DIABETE4') -> dict:
+    return {'locationabbr': state, 'year': year, 'questionid': question, 'responseid': 'RESP046', 'data_value': value}
+
+
+class ConditionPrevalence(unittest.TestCase):
+    CONDITIONS = {'DIABETE4': {'responseid': 'RESP046', 'condition': 'Diabetes', 'topics': ['diabetes']}}
+
+    def test_newest_two_years_median_over_states_and_change(self) -> None:
+        rows = [brfss('AL', '2023', '14.0'), brfss('AL', '2024', '15.0'), brfss('AK', '2024', '9.0'), brfss('AZ', '2024', '11.0'),
+                brfss('AZ', '2022', '1.0'), brfss('PR', '2024', '30.0'), brfss('US', '2024', '12.0'), brfss('CA', '2024', '')]
+        result = P.aggregate_brfss(rows, self.CONDITIONS)
+        self.assertEqual(result['conditions']['Diabetes']['nationalMedian'], 11.0)
+        self.assertEqual((result['conditions']['Diabetes']['previousYear'], result['conditions']['Diabetes']['latestYear']), (2023, 2024))
+        al = result['states']['AL'][0]
+        self.assertEqual((al['prevalence'], al['vsNationalMedian'], al['change']), (15.0, 4.0, 1.0))
+        self.assertEqual((result['states']['AK'][0]['change'], result['states']['CA'][0]['prevalence']), (None, None))
+        self.assertNotIn('PR', result['states'])
+
+    def test_an_unmapped_question_fails(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'no reviewed condition'):
+            P.aggregate_brfss([brfss('AL', '2024', '1', 'OTHER')], self.CONDITIONS)
+
+
 if __name__ == '__main__':
     unittest.main()

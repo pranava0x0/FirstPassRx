@@ -94,6 +94,83 @@ a single-agent query must reject a combination with a component outside the top 
 Standalone counterions and numeric diluents are not ingredient roots; “with” separates the
 components of names such as acetaminophen with codeine.
 
+## More demand signals (added 2026-12-22)
+
+Part D alone under-counts children and working-age adults. The same pipeline now adds four
+public signals and one hand-curated table. Each signal keeps its own column. No blended score
+is computed. Sources are pinned in `scripts/data/priorities/signal-sources.json`; aggregates
+are in `scripts/data/priorities/signals.json`. Raw responses are cached in the ignored
+`data-gathering/priorities/` folder.
+
+- **Medicaid State Drug Utilization Data, 2025** (data.medicaid.gov dataset
+  `158a1baa-5506-400a-8ec3-97756f0b0536`). The fetch asks the API to filter by state and year
+  and to sum prescriptions and amount reimbursed per NDC product (labeler + product code), in
+  pages of 8,000. It never downloads the national file. Products map to ingredients through the
+  FDA NDC Directory (`product.txt`, substance names). Salts and hydrates collapse to the
+  ingredient, as in the Part D mention matcher; metoprolol succinate and tartrate stay apart.
+  Fee-for-service and managed care rows are summed. Suppressed rows (fewer than 11
+  prescriptions) carry no values: they are counted per state and never imputed. Products not in
+  the current NDC Directory (mostly discontinued NDCs) are reported as unmapped, about 1% of
+  prescriptions; the FDA excluded-NDC file has no substance names and cannot fill this.
+  Supplies are excluded. Amounts are before rebates. OTC products billed to Medicaid count.
+- **CMS Medicare Part D and Medicaid Spending by Drug, 2024.** National only. Manufacturer
+  "Overall" rows are summed by generic name. Top 25 by total spending, and top 25 by claim
+  growth from 2023 to 2024 among generics with at least 50,000 claims in 2023. Spending is gross.
+- **Washington OIC prior authorization data** (data.wa.gov `fysr-7kwx`), newest plan year
+  (2024). Prescription-drug rows from the "most requests" category only. This is one state's
+  fully insured commercial market; every table says so. Each carrier reports only its own top
+  codes, so totals are floors. Approvals are estimated as requests times each carrier's approval
+  rate. Denial-rate ranks need at least 250 requests. Source names map to generics in the
+  reviewed table `wa-pa-drug-map.json`; brand names decide diabetes versus weight-management
+  semaglutide and tirzepatide. A new source name fails the extract until it is reviewed.
+- **CDC BRFSS age-adjusted adult prevalence** (data.cdc.gov `d2rk-yvas`): diabetes, obesity,
+  COPD, current asthma, depression, high blood pressure, high cholesterol, arthritis and kidney
+  disease. For each question the two newest survey years are used; blood pressure and
+  cholesterol are asked in odd years only. The national median is the median of the 50 states
+  and DC. Conditions map to guide topics in the reviewed table `condition-topics.json`. These are
+  self-reported diagnoses, not clinical prevalence. CDC PLACES has no state-level estimates.
+- **Press and industry figures** (`curated-signals.json`): TV ad spend and global sales rows
+  copied from the 2026-12-22 research notes, each with its URL and year, marked `press` or
+  `industry`. They are displayed only. They never enter the gap rule.
+
+**Gap rule.** In a state with guides, a priority gap is a drug in the state's top 25 by Part D
+claims, or its top 25 by Medicaid prescriptions, or the WA PA-burden top 25, that no guide in
+the state mentions. Spellings of one ingredient merge into one row (`ingredientKey`). In a
+state with no guides every ranked drug lacks a mention, so the report says "no guides yet"
+instead of listing them. The number of states with guides is read from `formulary.json` on each
+build; nothing is hard-coded.
+
+**What to build next.** Each gap drug is assigned to every topic whose guides, in any state,
+mention it. A drug no topic mentions is listed as a new topic. Topics are ranked by the number
+of jurisdictions where one of their drugs is a gap, then by the number of those with guides.
+Per-signal counts show which signal put the topic there.
+
+Limits: SDUD ranks prescriptions paid by Medicaid, not prescribing. The WA data is a floor
+from one state's commercial market. BRFSS change between two years is within sampling error
+for many states; no significance is claimed. A missing mention is a research task, not a
+nonformulary finding.
+
+Refresh and check:
+
+```sh
+npm run priorities:fetch -- --only=signals --captured-at=YYYY-MM-DD   # cached files are reused
+npm run priorities:fetch -- --only=signals --refresh --captured-at=YYYY-MM-DD   # re-download, hold drift as .candidate
+npm run priorities:extract -- --only=signals
+npm run priorities:extract -- --only=signals --check
+npm run priorities:build
+npm run priorities:check
+```
+
+`priorities:fetch` and `priorities:extract` with no `--only` run both the original sources and
+the new signals. The SDUD fetch makes about 180 requests at 1.5 s spacing.
+
+Findings on 2026-12-22 (19 states with guides at build time). In states that already have
+guides, the most common gaps come from Medicaid and the WA PA data, not Part D: ophthalmic
+cyclosporine (WA PA, all 19), cetirizine and ondansetron (Medicaid, 19 and 18), pain drugs
+(10), dermatology drugs such as dupilumab, clobetasol and tretinoin (9), buprenorphine/naloxone
+(Medicaid, 10), ergocalciferol (Medicaid, 9) and inhaler drugs (7). CA, MS and NV have no 2025
+BRFSS estimates; their condition rows show N/A for 2025 and keep the earlier year.
+
 ## Findings used for the backlog (2026-11-28)
 
 All ten national leaders are mentioned somewhere in each of the 18 jurisdictions with guides.
