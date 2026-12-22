@@ -84,6 +84,25 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
   **Closed 2026-12-22:** *Closed 2026-12-22:* MassHealth doxycycline rows split as the list prints them; Tirosint-SOL is no longer flagged. Re-run: MA 24 not found and 1 mismatch, AL 16 and 0, DC 13 and 0. The five CareFirst misses are printed in the list and already recorded correctly; the Alabama ones are non-PDL picks or the PDL's 'Voquenza' spelling; the Massachusetts ones are unlisted brands covered by the List's page 2 rule. Ambiguous matches were read by row text only, not each against its page.
 
+- **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
+  2026-11-29). From the PR #38 clinical review: omeprazole 40 mg for gastric ulcer, furosemide
+  patient text, "do not stop suddenly" on oral steroids, levothyroxine spacing from calcium and
+  iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
+  spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
+  nothing wrong is on screen; they must be right before the copy-sig control returns.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* rows rewritten from current labels and applied in all 30 states (895 records).
+
+- **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
+  These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
+  and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
+  them: omeprazole 20 mg is given for "ulcer healing" (label gastric ulcer dose is 40 mg);
+  furosemide's patient text says "one pill in the morning" against a 20 to 80 mg sig; steroid
+  patient text has no "do not stop suddenly"; levothyroxine has no 4-hour spacing from calcium,
+  iron and antacids; vonoprazan's short text gives 20 mg for 8 weeks to everyone; liothyronine
+  reads as a 25 mcg monotherapy start; doxycycline and ciprofloxacin omit cation spacing;
+  doxycycline tablet picks say "capsule" in nine cells.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* same change: gastric ulcer 40 mg, furosemide patient text, steroid taper warning, levothyroxine spacing, vonoprazan by indication, liothyronine as sole therapy only, cation spacing for doxycycline, ciprofloxacin and levofloxacin, 'pill' instead of 'capsule' for doxycycline. 25 picks in these topics still match no row and keep the gatherer's sig.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
