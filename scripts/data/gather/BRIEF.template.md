@@ -100,3 +100,15 @@ Return a SHORT summary (≤120 words): file path, records verified/partial, nota
 - Spell out "Virginia"; "VA" is never used for the State of Virginia in labels or notes.
 - Every record needs non-empty sourceIds, coverageSourceIds and restrictionSourceIds resolving to your
   references.
+
+## Added 2026-12-22 (from the Indiana landing)
+- Spell these picks the way the reviewed sig table keys on them: "Clopidogrel tablet" 75 mg;
+  "Risperidone (long-acting injection)" 25 mg/2 mL; for a class with no PDL section use prednisone
+  10 mg tablet, amoxicillin 500 mg capsule ("Amoxicillin capsule"), levothyroxine 50 mcg tablet.
+- The penicillin pick is plain amoxicillin (never amoxicillin/clavulanate) unless the document
+  prints plain amoxicillin with a barrier.
+- H. pylori kits (Voquezna Triple/Dual Pak, Pylera, Talicia, lansoprazole/amoxicillin/clarithromycin)
+  are antibiotic kits: never an acid-reflux pick, alternative or PA item.
+- A "verified" record's verificationNote never says "a human should confirm", "assumed" or "not
+  verified here". Put open questions in your final report; if the doubt is about coverage itself,
+  mark the record "partial" and say what was not read.

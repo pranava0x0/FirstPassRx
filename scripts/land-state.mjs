@@ -1,7 +1,7 @@
 // Land a gathered state: combine batch checkpoints, merge whole guides, apply reviewed label sigs,
 // regenerate every derived file, record new unpriced names, then report audit and dose findings.
 //
-//   node scripts/land-state.mjs --state=IN --dir=data-gathering/in-all-2026-12-22 [--dry-run] [--skip-audit]
+//   node scripts/land-state.mjs --state=IN --dir=data-gathering/in-all-2026-12-22 [--dry-run] [--derived-only] [--skip-audit]
 //
 // Expects the directory scaffold-state-gather.mjs wrote, with every <payer>-<batch>.json present for
 // the Medicaid payer (the national payers are exported whole). Stops at the first failing step and
@@ -36,44 +36,53 @@ function run(label, cmd, args, { allowFail = false, tail = 6 } = {}) {
 const state = String(arg('state') || '').toUpperCase();
 const dirArg = arg('dir');
 if (!/^[A-Z]{2}$/.test(state) || !dirArg || dirArg === true) {
-  console.error('usage: node scripts/land-state.mjs --state=XX --dir=data-gathering/<xx>-all-<date> [--dry-run] [--skip-audit]');
+  console.error('usage: node scripts/land-state.mjs --state=XX --dir=data-gathering/<xx>-all-<date> [--dry-run] [--derived-only] [--skip-audit]');
   process.exit(2);
 }
 const st = state.toLowerCase();
 const dir = path.resolve(ROOT, dirArg);
 const dry = Boolean(arg('dry-run'));
+// --derived-only: the merge already landed (a later step failed); redo steps 4-6 only.
+const derivedOnly = Boolean(arg('derived-only'));
 const payersFile = path.join(dir, `${st}-payers.json`);
 const roster = JSON.parse(fs.readFileSync(payersFile, 'utf8'));
 const taxonomy = JSON.parse(fs.readFileSync(path.join(dir, 'taxonomy.json'), 'utf8'));
 const topicIds = Object.keys(taxonomy.topics);
 
-// 1. Combine the gathered payer(s): any payer without a whole <payer>.json but with batch files.
-const toCombine = roster.payers.map((p) => p.id).filter((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
-if (toCombine.length) run(`combine ${toCombine.join(', ')}`, 'python3', [path.join(dir, 'combine.py'), ...toCombine]);
+let merged = 0;
+if (!derivedOnly) {
+  // 1. Combine the gathered payer(s): any payer without a whole <payer>.json but with batch files.
+  const toCombine = roster.payers.map((p) => p.id).filter((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
+  if (toCombine.length) run(`combine ${toCombine.join(', ')}`, 'python3', [path.join(dir, 'combine.py'), ...toCombine]);
 
-// 2. Merge whole guides (count floor: every payer x class, or the topic is skipped).
-const mergeArgs = ['scripts/merge-gather.mjs', `--dir=${path.relative(ROOT, dir)}`, `--state=${state}`, `--payers-file=${path.relative(ROOT, payersFile)}`];
-if (dry) mergeArgs.push('--dry-run');
-const mergeOut = run('merge-gather', 'node', mergeArgs, { tail: 40 });
-const merged = mergeOut.filter((l) => l.startsWith('merge ')).length;
-const skipped = mergeOut.filter((l) => /skip/i.test(l));
-if (dry) {
-  console.log(`\n(dry run) ${merged} guides would merge; ${skipped.length} skipped line(s).`);
-  process.exit(0);
-}
-if (merged !== topicIds.length) {
-  console.error(`\n✗ merged ${merged} of ${topicIds.length} topics: a payer is missing records. Fix the checkpoints and re-run (existing guide ids are never overwritten).`);
-}
+  // 2. Merge whole guides (count floor: every payer x class, or the topic is skipped).
+  const mergeArgs = ['scripts/merge-gather.mjs', `--dir=${path.relative(ROOT, dir)}`, `--state=${state}`, `--payers-file=${path.relative(ROOT, payersFile)}`];
+  if (dry) mergeArgs.push('--dry-run');
+  const mergeOut = run('merge-gather', 'node', mergeArgs, { tail: 40 });
+  merged = mergeOut.filter((l) => l.startsWith('merge ')).length;
+  const skipped = mergeOut.filter((l) => /skip/i.test(l));
+  if (dry) {
+    console.log(`\n(dry run) ${merged} guides would merge; ${skipped.length} skipped line(s).`);
+    process.exit(0);
+  }
+  if (merged !== topicIds.length) {
+    console.error(`\n✗ merged ${merged} of ${topicIds.length} topics: a payer is missing records. Fix the checkpoints and re-run (existing guide ids are never overwritten).`);
+  }
 
-// 3. Reviewed label sigs (deterministic; unmatched picks keep the gatherer's sig and are listed).
-run('apply-label-sigs', 'node', ['scripts/apply-label-sigs.mjs', `--state=${state}`, `--topics=${topicIds.join(',')}`], { tail: 12 });
+  // 3. Reviewed label sigs (deterministic; unmatched picks keep the gatherer's sig and are listed).
+  run('align picks to the sig table', 'node', ['scripts/align-gather-picks.mjs', `--state=${state}`], { tail: 8 });
+  run('apply-label-sigs', 'node', ['scripts/apply-label-sigs.mjs', `--state=${state}`, `--topics=${topicIds.join(',')}`], { tail: 12 });
+}
 
 // 4. Derived files, in pretest order.
 run('data:split', 'node', ['scripts/split-formulary.mjs']);
 run('build:seo', 'node', ['scripts/build-seo.mjs']);
 run('medication catalog', 'node', ['scripts/check-medication-catalog.mjs']);
-run('priorities:build', 'node', ['scripts/build-priorities.mjs']);
-run('top-drugs', 'node', ['scripts/state-top-drugs.mjs', '--top=50']);
+// --skip-priorities: for a run while the priorities pipeline itself is being changed; rebuild before npm test.
+if (!arg('skip-priorities')) {
+  run('priorities:build', 'node', ['scripts/build-priorities.mjs']);
+  run('top-drugs', 'node', ['scripts/state-top-drugs.mjs', '--top=50']);
+}
 run('sources:build', 'node', ['scripts/source-registry.mjs', '--build']);
 
 // 5. Cash-gap ledger: list the names this state adds, then record them (exact names, reviewed in the diff).
@@ -95,4 +104,4 @@ if (!arg('skip-audit')) {
 }
 
 const head = execFileSync('git', ['status', '--short'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((l) => l && !l.includes('generated/guides/')).length;
-console.log(`\n✓ ${state}: ${merged} guides merged · ${added.length} new unpriced names · ${head} changed files outside guide chunks · → npm test, npm run archive-sources -- --only=${st}-medicaid, then commit`);
+console.log(`\n✓ ${state}: ${derivedOnly ? 'derived files rebuilt' : `${merged} guides merged`} · ${added.length} new unpriced names · ${head} changed files outside guide chunks · → npm test, npm run archive-sources -- --only=${st}-medicaid, then commit`);
