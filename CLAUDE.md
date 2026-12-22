@@ -967,3 +967,14 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   Alaska's page asks for "a prescriber's documentation of medical necessity" for an off-list drug;
   Montana's rule is in the administrative code, not the PDL; Arkansas's is in a pharmacy policy the
   PDL links. Quote it in the checkpoint `notes` and in the commit; without one the cells stay partial.
+- **Catalog audit (2026-12-22): `node scripts/audit-medication-map.mjs` lists splits, merges, prose keys and
+  odd names in "By medication"; it is a survey, so read the buckets, not an exit code.** A counter-ion
+  ("amlodipine besylate"), a "kit"/"bag"/"topical", a "(2 pen)" pack count or a brand with a device word each
+  split one product in two until `brandAliases` learned them; two salts or two real forms of one molecule
+  (metoprolol tartrate/succinate, Adderall IR/XR) must stay apart. Tablet and capsule are one `~po` bucket, so
+  an entry's name can show one while holding both (levothyroxine). A restriction or tier opening "Not listed
+  anywhere...", "Medical benefit...", "Carved out..." is unconfirmed, not preferred and not PA
+  (`coverageUnconfirmed`). The state top-drug links (`state-top-drugs.json`, written by split-formulary) go
+  only to a product some plan in that state lists and that is clearly the widest for the name
+  (`topDrugEntry`); metformin tablet and ER tie, so it has no link.
+

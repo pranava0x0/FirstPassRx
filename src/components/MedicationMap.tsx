@@ -95,6 +95,11 @@ function Confetti() {
   )
 }
 
+/** A label inside a sentence: first letter down, "PA" left alone. */
+const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
+
+const OUTCOME_SHORT: Record<Outcome, string> = { clear: 'No barrier', pa: 'PA or step', no: 'Not covered', unconfirmed: 'Unconfirmed' }
+
 const ROW_LABEL = { ...PAYER_TYPE_LABEL, medicare: 'Medicare Part D', all: 'All plans' } as const
 
 /** Plans by outcome, split by payer type. Counts are plans (one insurer product in one state), not states. */
@@ -108,8 +113,9 @@ function OutcomeTable({ map }: { map: MedMap }) {
           <tr>
             <th scope="col">Plans</th>
             {OUTCOME_ORDER.map((o) => (
-              <th key={o} scope="col">
-                {OUTCOME_LABEL[o]}
+              <th key={o} scope="col" title={OUTCOME_LABEL[o]}>
+                {OUTCOME_SHORT[o]}
+                <span className="sr-only"> ({OUTCOME_LABEL[o]})</span>
               </th>
             ))}
           </tr>
@@ -121,7 +127,7 @@ function OutcomeTable({ map }: { map: MedMap }) {
                 {ROW_LABEL[r.type]} <span className="med-note">({r.plans})</span>
               </th>
               {OUTCOME_ORDER.map((o) => (
-                <td key={o} aria-label={`${ROW_LABEL[r.type]}, ${OUTCOME_LABEL[o].toLowerCase()}: ${r.counts[o]} of ${r.plans} plans`}>
+                <td key={o} aria-label={`${ROW_LABEL[r.type]}, ${lc(OUTCOME_LABEL[o])}: ${r.counts[o]} of ${r.plans} plans`}>
                   <span className={`med-outcomes__n med-outcomes__n--${o}`}>{r.counts[o]}</span>
                 </td>
               ))}
@@ -557,7 +563,7 @@ export function MedicationMap() {
               </div>
               <p className="med-note" role="status">
                 {outcome
-                  ? `${shown.length} of ${map.states.length} states have at least one plan that is: ${OUTCOME_LABEL[outcome].toLowerCase()}.`
+                  ? `${shown.length} of ${map.states.length} states have at least one plan with this outcome: ${lc(OUTCOME_LABEL[outcome])}.`
                   : `${map.states.length} states. Pick one to see each plan.`}
               </p>
               {shown.length === 0 && <p className="med-note">No state has a plan with that outcome for this medication.</p>}
@@ -569,7 +575,7 @@ export function MedicationMap() {
                         {s.region} ({s.stateCode}){s.allPreferred && ' ★'}
                       </span>
                       <span className="med-state-list__count">
-                        {outcome ? `${stateOutcomes(s)[outcome]} of ${s.plans.length} plans: ${OUTCOME_LABEL[outcome].toLowerCase()}` : stateLine(s)}
+                        {outcome ? `${stateOutcomes(s)[outcome]} of ${s.plans.length} plans: ${lc(OUTCOME_LABEL[outcome])}` : stateLine(s)}
                       </span>
                       <span className="med-state-list__dots" aria-hidden="true">
                         {s.plans.map((p) => (
