@@ -4,7 +4,7 @@ import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import { buildMedMap, cellFor, payerType, type MedStatus, type PayerType } from './medicationMap'
 import { molecule } from './molecule'
-import { coverageUnconfirmed, preferredNeedsPa } from './paRequest'
+import { alternativeNeedsReview, coverageUnconfirmed } from './paRequest'
 
 /**
  * One state across every plan and class we hold. Pure functions over loaded guides; the status of a
@@ -180,7 +180,8 @@ const nameOf = (label: string) => label.split(' · ')[0]!
 function noteStatesBarrier(record: FormularyRecord, note: string | undefined): boolean {
   if (!note) return false
   const asPick: FormularyRecord = { ...record, noCoveredAgent: false, preferredPaRequired: undefined, preferredCriteria: undefined, tier: undefined, preferredRestriction: note }
-  return preferredNeedsPa(asPick) || coverageUnconfirmed(asPick) || /\bunconfirmed\b/i.test(note)
+  // alternativeNeedsReview is the shared rule the map status and the lookup use for the same question.
+  return alternativeNeedsReview(note) || coverageUnconfirmed(asPick) || /\bunconfirmed\b/i.test(note)
 }
 
 /**
