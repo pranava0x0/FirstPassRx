@@ -205,9 +205,11 @@ function TileMap({ map, selected, onSelect }: { map: MedMap; selected: string; o
 }
 
 let topDrugsPending: Promise<TopDrugs | null> | null = null
-/** Each covered state's top Medicare Part D drugs. null while loading or when the file is unavailable (nothing is shown then). */
-export function useTopDrugs(): TopDrugs | null {
+/** Each covered state's top Medicare Part D drugs. `top` is null while loading and when the file failed. */
+export function useTopDrugs(): { top: TopDrugs | null; failed: boolean; retry: () => void } {
   const [top, setTop] = useState<TopDrugs | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let live = true
     topDrugsPending ??= fetch(topDrugsUrl)
@@ -221,15 +223,20 @@ export function useTopDrugs(): TopDrugs | null {
       })
       .catch((e: unknown) => {
         console.error(e)
-        topDrugsPending = null // a later mount retries; the view shows nothing meanwhile
+        topDrugsPending = null // a retry or a later mount fetches again
         return null
       })
-    void topDrugsPending.then((t) => live && setTop(t))
+    setFailed(false)
+    void topDrugsPending.then((t) => {
+      if (!live) return
+      setTop(t)
+      setFailed(!t)
+    })
     return () => {
       live = false
     }
-  }, [])
-  return top
+  }, [attempt])
+  return { top, failed, retry: () => setAttempt((n) => n + 1) }
 }
 
 /**
@@ -261,7 +268,7 @@ function TopDrugsList({ top, catalog, stateCode, region, onPick }: { top: TopDru
 
 /** Entry point for a visitor with no drug in mind: pick a state, then one of its top drugs. */
 function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: string, stateCode: string) => void }) {
-  const top = useTopDrugs()
+  const { top } = useTopDrugs()
   const [code, setCode] = useState('')
   if (!top) return null
   const states = US_TILES.filter(([c]) => top.states[c])
@@ -295,7 +302,7 @@ function CellLaw({ stateCode, plan, cell }: { stateCode: string; plan: MedPlan; 
 }
 
 function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedState; label: string; celebrate: number; catalog: Catalog; onPick: (entry: string, stateCode: string) => void }) {
-  const top = useTopDrugs()
+  const { top } = useTopDrugs()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })

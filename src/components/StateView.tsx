@@ -7,9 +7,11 @@ import {
   PICK_STATUS_LABEL,
   PICK_STATUS_MARK,
   classViews,
+  count,
+  missingPlans,
   planRows,
+  summaryLine,
   topDrugRows,
-  type ClassSummary,
   type ClassView,
   type PickStatus,
   type PlanRow,
@@ -35,8 +37,6 @@ function writeParams(st: string, topic: string) {
   else url.searchParams.delete('topic')
   if (url.toString() !== window.location.href) window.history.replaceState({}, '', url.toString())
 }
-
-const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
 
 function PickStatusWord({ status }: { status: PickStatus }) {
   const mark = PICK_STATUS_MARK[status]
@@ -281,31 +281,13 @@ function StateLaw({ rows, stateCode, region }: { rows: PlanRow[]; stateCode: str
   )
 }
 
-/** Whether the plans agree, and which products get past all of them. */
-export function summaryLine(s: ClassSummary, plans: number): string {
-  if (s.kind === 'same') return `Same pick on every plan: ${s.product}.`
-  const none = s.noPick ? ` ${count(s.noPick, 'plan')} ${s.noPick === 1 ? 'names' : 'name'} none.` : ''
-  const varies = s.picks > 1 ? `; the product or the wording differs (${s.picks} listings)` : ''
-  const lead =
-    s.kind === 'none'
-      ? 'No plan names a pick in this class.'
-      : s.kind === 'sameBarrier'
-        ? `Every plan picks ${s.product}, with no barrier on ${s.clearPlans} of ${plans}.`
-        : s.kind === 'sameDrug'
-          ? `Every plan picks ${s.molecule}${varies}. No barrier on ${s.clearPlans} of ${plans}.`
-          : s.kind === 'someNone'
-            ? `Every plan that names a pick names ${s.molecule}${varies}.${none} No barrier on ${s.clearPlans} of ${plans}.`
-            : `Plans differ: ${s.molecules} distinct drugs.${none}`
-  return s.clears.length ? `${lead} Clears every plan without PA: ${s.clears.join('; ')}.` : lead
-}
-
-function ClassBlock({ view }: { view: ClassView }) {
+function ClassBlock({ view, complete }: { view: ClassView; complete: boolean }) {
   const id = `state-class-${view.classId}`
   return (
     <section className="med-card" aria-labelledby={id}>
       <h4 id={id}>{view.name}</h4>
       <p className="med-note">{view.plainName}</p>
-      <p className="state-summary">{summaryLine(view.summary, view.plans.length)}</p>
+      <p className="state-summary">{summaryLine(view.summary, view.plans.length, complete)}</p>
       <ul className="med-plans">
         {view.plans.map((p) => (
           <li key={p.payer.id} className="med-plan">
@@ -339,8 +321,9 @@ function ClassBlock({ view }: { view: ClassView }) {
   )
 }
 
-function Preferences({ guide, topics, onTopic }: { guide: GuideView; topics: { id: string; label: string }[]; onTopic: (id: string) => void }) {
+function Preferences({ guide, rows, topics, onTopic }: { guide: GuideView; rows: PlanRow[]; topics: { id: string; label: string }[]; onTopic: (id: string) => void }) {
   const views = useMemo(() => classViews(guide), [guide])
+  const missing = missingPlans(guide, rows)
   return (
     <section className="state-block" aria-labelledby="state-prefers-h">
       <h3 id="state-prefers-h" tabIndex={-1}>What each plan prefers</h3>
@@ -354,11 +337,12 @@ function Preferences({ guide, topics, onTopic }: { guide: GuideView; topics: { i
           ))}
         </select>
       </label>
+      {missing.length > 0 && <p data-testid="plans-not-read">We have not read {missing.join('; ')} for this condition.</p>}
       <p className="med-note">
         A brand and its generic are different products of one drug. Strengths can differ by plan.
       </p>
       {views.map((v) => (
-        <ClassBlock key={v.classId} view={v} />
+        <ClassBlock key={v.classId} view={v} complete={missing.length === 0} />
       ))}
     </section>
   )
@@ -372,10 +356,10 @@ const SECTIONS = [
 ]
 
 /** Moves focus as well as the view, and leaves the URL to the lane's own params. */
-function JumpLinks({ hasTop }: { hasTop: boolean }) {
+function JumpLinks() {
   return (
     <nav className="state-jump" aria-label="On this page">
-      {SECTIONS.filter((s) => hasTop || s.id !== 'state-top-h').map((s) => (
+      {SECTIONS.map((s) => (
         <a
           key={s.id}
           href={`#${s.id}`}
@@ -393,10 +377,33 @@ function JumpLinks({ hasTop }: { hasTop: boolean }) {
   )
 }
 
-function TopDrugs({ rows, year, stateCode, region, onOpenDrug }: { rows: TopDrugRow[]; year: number; stateCode: string; region: string; onOpenDrug: (entry: string, stateCode: string) => void }) {
+function TopDrugs({ guides, stateCode, region, onOpenDrug }: { guides: GuideView[]; stateCode: string; region: string; onOpenDrug: (entry: string, stateCode: string) => void }) {
+  const { top, failed, retry } = useTopDrugs()
+  const listed = top?.states[stateCode]
+  const rows = useMemo(() => topDrugRows(listed ?? [], guides), [listed, guides])
   return (
     <section className="state-block" aria-labelledby="state-top-h">
       <h3 id="state-top-h" tabIndex={-1}>Most-claimed Part D drugs in {region}</h3>
+      {failed ? (
+        <p role="alert">
+          The top-drug list could not load. <button type="button" onClick={retry}>Retry</button>
+        </p>
+      ) : !top ? (
+        <p role="status">Loading top drugs…</p>
+      ) : !listed?.length ? (
+        <p>No top-drug data for {region}.</p>
+      ) : !rows.length ? (
+        <p>None of {region}’s top drugs matches one product in our list.</p>
+      ) : (
+        <TopDrugList rows={rows} year={top.year} stateCode={stateCode} onOpenDrug={onOpenDrug} />
+      )}
+    </section>
+  )
+}
+
+function TopDrugList({ rows, year, stateCode, onOpenDrug }: { rows: TopDrugRow[]; year: number; stateCode: string; onOpenDrug: (entry: string, stateCode: string) => void }) {
+  return (
+    <>
       <ul className="med-state-list state-top">
         {rows.map((r) => (
           <li key={r.drug}>
@@ -414,7 +421,7 @@ function TopDrugs({ rows, year, stateCode, region, onOpenDrug }: { rows: TopDrug
         Medicare Part D claims, {year} (CMS). Plan counts cover every plan type in our data. Each drug opens in Across states. A drug that
         doesn’t match one product in our list is left out.
       </p>
-    </section>
+    </>
   )
 }
 
@@ -452,8 +459,6 @@ export function StateView({ onOpenDrug }: { onOpenDrug: (entry: string, stateCod
   const current = loaded.code === stateCode ? loaded : null
   const guides = current?.guides
   const rows = useMemo(() => (guides ? planRows(guides) : []), [guides])
-  const top = useTopDrugs()
-  const drugs = useMemo(() => (top && guides ? topDrugRows(top.states[stateCode] ?? [], guides) : []), [top, stateCode, guides])
   const guide = guides?.find((g) => g.topicId === (topic || topics[0]?.id))
 
   return (
@@ -484,11 +489,11 @@ export function StateView({ onOpenDrug }: { onOpenDrug: (entry: string, stateCod
         <p role="status">Loading {count(summaries.length, 'guide')}…</p>
       ) : (
         <>
-          <JumpLinks hasTop={drugs.length > 0} />
+          <JumpLinks />
           <PlanList rows={rows} region={region} />
-          {guide ? <Preferences guide={guide} topics={topics} onTopic={setTopicId} /> : <p className="med-note">No condition on file for {region}.</p>}
+          {guide ? <Preferences guide={guide} rows={rows} topics={topics} onTopic={setTopicId} /> : <p className="med-note">No condition on file for {region}.</p>}
           <StateLaw rows={rows} stateCode={stateCode} region={region} />
-          {top && drugs.length > 0 && <TopDrugs rows={drugs} year={top.year} stateCode={stateCode} region={region} onOpenDrug={onOpenDrug} />}
+          <TopDrugs guides={guides} stateCode={stateCode} region={region} onOpenDrug={onOpenDrug} />
         </>
       )}
     </section>
