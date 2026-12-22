@@ -4,6 +4,17 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
 
 ## Closed in the 2026-12-22 burndown
 
+- **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
+  (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
+  (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity
+  requirement: `ak-sleep-anxiety` and `ak-bph` (AK Medicaid dora, bph-pde5), `nc-sleep-anxiety` and
+  `tn-sleep-anxiety` (Medicaid dora), `id-immunology` Medicaid il17-il23, `pa-osteoporosis` Highmark
+  iv-bisphosphonate. (2) `pa-oab` Highmark oxybutynin pick is "Tier 3 / Non-Formulary Drug" yet shows
+  no barrier. (3) Fourteen picks name a brand their own `paRequired` restricts; check VA Medicaid
+  metformin 500 mg and VA UHC ipratropium HFA first. Check each against its source.
+  **Impact: high. Effort: medium.**
+  *Closed 2026-12-22:* four picks flagged PA (the two Alaska ones already were); Highmark PA now picks oxybutynin 5 mg (Tier 1) from the smooth muscle relaxant class page; 14 picks corrected from their sources, except Washington Lantus, where the pen pick and the vial PA item are both right.
+
 - **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
   but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
   form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
