@@ -63,13 +63,13 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 
 | Generic | States missing a mention | Part D claims in those states |
 |---|---|---:|
-| Allopurinol | AL, CA, DC, GA, IL, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 5,659,028 |
-| Montelukast Sodium | AL, CA, DC, FL, GA, IL, KY, MI, NC, NY, OH, PA, TN, TX, VA, WA | 7,927,762 |
+| Allopurinol | AL, CA, DC, GA, IL, IN, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA | 5,896,274 |
+| Montelukast Sodium | AL, CA, DC, FL, GA, IL, IN, KY, MI, NC, NY, OH, PA, TN, TX, VA, WA | 8,226,945 |
 | Latanoprost | AL, CA, DC, FL, GA, IL, MA, MD, MI, NC, NY, OH, PA, TX, VA, WA | 7,021,759 |
-| Spironolactone | DC, GA, IL, KY, MA, MI, NC, OH, PA, TN, TX, VA, WA | 3,879,776 |
+| Spironolactone | DC, GA, IL, IN, KY, MA, MI, NC, OH, PA, TN, TX, VA, WA | 4,128,875 |
 | Potassium Chloride | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 5,501,427 |
 | Clopidogrel Bisulfate | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 4,936,731 |
-| Donepezil Hcl | AL, FL, GA, IL, NY, TN, TX | 2,868,760 |
+| Donepezil Hcl | AL, FL, GA, IL, IN, NY, TN, TX | 3,086,920 |
 | Glipizide | CA, IL | 1,300,531 |
 | Hydralazine Hcl | DC, GA | 330,765 |
 | Varicella-Zoster Ge/As01b/Pf | IL | 384,829 |
@@ -94,7 +94,7 @@ CMS 2024 Medicare Part D claims, generic names aggregated across brand rows. Med
 - **IA** (no guides): Atorvastatin Calcium (816,836); Levothyroxine Sodium (621,322); Amlodipine Besylate (495,944); Lisinopril (454,662); Metoprolol Succinate (429,391); Omeprazole (426,171); Losartan Potassium (387,095); Metformin Hcl (362,929); Gabapentin (361,913); Furosemide (353,373).
 - **ID** (no guides): Atorvastatin Calcium (330,345); Levothyroxine Sodium (308,410); Omeprazole (205,370); Amlodipine Besylate (202,603); Lisinopril (201,087); Losartan Potassium (195,351); Gabapentin (189,206); Metformin Hcl (179,227); Hydrocodone/Acetaminophen (165,858); Metoprolol Succinate (152,659).
 - **IL**: Atorvastatin Calcium (2,910,903; mentioned); Amlodipine Besylate (1,839,951; mentioned); Levothyroxine Sodium (1,684,226; mentioned); Metoprolol Succinate (1,367,153; mentioned); Lisinopril (1,358,038; mentioned); Metformin Hcl (1,289,915; mentioned); Losartan Potassium (1,259,849; mentioned); Gabapentin (1,163,611; mentioned); Furosemide (958,457; mentioned); Omeprazole (954,002; mentioned).
-- **IN** (no guides): Atorvastatin Calcium (1,792,972); Levothyroxine Sodium (1,190,043); Amlodipine Besylate (1,149,102); Lisinopril (878,303); Gabapentin (864,368); Metoprolol Succinate (799,293); Hydrocodone/Acetaminophen (768,186); Metformin Hcl (744,770); Losartan Potassium (736,000); Omeprazole (698,368).
+- **IN**: Atorvastatin Calcium (1,792,972; mentioned); Levothyroxine Sodium (1,190,043; mentioned); Amlodipine Besylate (1,149,102; mentioned); Lisinopril (878,303; mentioned); Gabapentin (864,368; mentioned); Metoprolol Succinate (799,293; mentioned); Hydrocodone/Acetaminophen (768,186; mentioned); Metformin Hcl (744,770; mentioned); Losartan Potassium (736,000; mentioned); Omeprazole (698,368; mentioned).
 - **KS** (no guides): Atorvastatin Calcium (691,259); Levothyroxine Sodium (558,458); Amlodipine Besylate (442,805); Lisinopril (375,574); Losartan Potassium (361,647); Gabapentin (352,367); Metformin Hcl (313,870); Pantoprazole Sodium (311,113); Omeprazole (282,949); Furosemide (268,769).
 - **KY**: Atorvastatin Calcium (1,165,302; mentioned); Levothyroxine Sodium (939,583; mentioned); Gabapentin (840,410; mentioned); Amlodipine Besylate (814,705; mentioned); Hydrocodone/Acetaminophen (759,120; mentioned); Lisinopril (747,215; mentioned); Omeprazole (619,909; mentioned); Pantoprazole Sodium (600,390; mentioned); Metoprolol Succinate (578,382; mentioned); Metformin Hcl (570,594; mentioned).
 - **LA** (no guides): Atorvastatin Calcium (1,065,410); Amlodipine Besylate (931,561); Levothyroxine Sodium (727,490); Gabapentin (724,560); Pantoprazole Sodium (628,568); Hydrocodone/Acetaminophen (564,805); Rosuvastatin Calcium (547,838); Metoprolol Succinate (543,920); Metformin Hcl (528,488); Losartan Potassium (527,802).
@@ -133,3 +133,739 @@ CMS 2024 Medicare Part D claims, generic names aggregated across brand rows. Med
 - **WI** (no guides): Atorvastatin Calcium (1,490,833); Amlodipine Besylate (910,155); Levothyroxine Sodium (901,086); Lisinopril (778,971); Metoprolol Succinate (738,159); Losartan Potassium (735,220); Omeprazole (678,181); Metformin Hcl (651,814); Gabapentin (628,222); Furosemide (566,777).
 - **WV** (no guides): Atorvastatin Calcium (436,321); Levothyroxine Sodium (400,337); Amlodipine Besylate (305,017); Metoprolol Succinate (293,362); Lisinopril (290,905); Gabapentin (272,234); Omeprazole (255,346); Pantoprazole Sodium (253,710); Metformin Hcl (231,633); Losartan Potassium (220,030).
 - **WY** (no guides): Levothyroxine Sodium (93,651); Atorvastatin Calcium (86,071); Lisinopril (57,049); Amlodipine Besylate (55,311); Losartan Potassium (52,189); Gabapentin (50,378); Metformin Hcl (43,334); Omeprazole (42,506); Pantoprazole Sodium (42,316); Metoprolol Succinate (41,176).
+
+## More demand signals
+
+Signal source capture: 2026-12-22. Each signal stays in its own column. No blended score is computed. Sources, years and limits are in [prescribing-priorities.md](prescribing-priorities.md).
+
+| Signal | Data year | Scope |
+|---|---|---|
+| Medicare Part D claims by state | 2024 | Medicare Part D enrollees; under-counts children and working-age adults |
+| Medicaid State Drug Utilization Data | 2025 | Medicaid fee-for-service and managed care, before rebates; suppressed cells (under 11 prescriptions) excluded, never imputed |
+| CMS Medicare Part D and Medicaid Spending by Drug | 2024 | National only, before rebates |
+| WA OIC prior authorization data | 2024 | Washington State fully insured commercial carriers only; not national |
+| CDC BRFSS age-adjusted adult prevalence | 2023, 2024, 2025 | Adults 18 and older, by state |
+
+## What to build next
+
+Topics ranked by how many jurisdictions list one of their drugs as a priority gap. A gap is a drug in the state's top 25 by Part D claims or Medicaid prescriptions, or in the WA PA-burden top 25, that no guide in the state mentions. In a jurisdiction with no guides every ranked drug counts. A drug that no existing topic mentions is listed as a new topic. Signal columns count jurisdictions where that signal put a drug of the topic on the gap list.
+
+| Rank | Topic | Jurisdictions | With guides (of 19) | Without guides | Part D | Medicaid | WA PA burden | Top gap drugs (jurisdictions) |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | new topic: Cyclosporine (ophthalmic) | 51 | 19 | 32 | 0 | 0 | 51 | Cyclosporine (ophthalmic) (51) |
+| 2 | new topic: Ondansetron | 50 | 18 | 32 | 0 | 50 | 0 | Ondansetron (50) |
+| 3 | new topic: Cetirizine | 44 | 19 | 25 | 0 | 44 | 0 | Cetirizine (44) |
+| 4 | pain | 42 | 10 | 32 | 32 | 42 | 32 | Gabapentin (32); Hydrocodone/Acetaminophen (32); Oxycodone Hcl (32); Oxycodone/Acetaminophen (32) |
+| 5 | dermatology | 41 | 9 | 32 | 5 | 23 | 41 | Dupilumab (41); Clobetasol Propionate (32); Tretinoin (32); Fluticasone (23) |
+| 6 | inhalers | 39 | 7 | 32 | 34 | 38 | 32 | Albuterol Sulfate (32); Budesonide/Formoterol (32); Fluticasone (23); Montelukast Sodium (15) |
+| 7 | migraine | 35 | 3 | 32 | 0 | 0 | 35 | Galcanezumab (35); Rimegepant (32); Ubrogepant (32) |
+| 8 | diabetes | 33 | 1 | 32 | 32 | 26 | 33 | Liraglutide (33); Dulaglutide (32); Empagliflozin (32); Metformin Hcl (32) |
+| 9 | immunology | 33 | 1 | 32 | 0 | 0 | 33 | Adalimumab (33) |
+| 10 | weight | 33 | 1 | 32 | 3 | 8 | 33 | Liraglutide (33); Semaglutide (32); Tirzepatide (32) |
+| 11 | ace-inhibitors | 32 | 0 | 32 | 32 | 20 | 0 | Lisinopril (32) |
+| 12 | acid-reflux | 32 | 0 | 32 | 32 | 31 | 0 | Omeprazole (32); Pantoprazole Sodium (32); Famotidine (10) |
+| 13 | adhd | 32 | 0 | 32 | 0 | 31 | 32 | Amphetamine/Dextroamphetamine (32); Lisdexamfetamine (32); Methylphenidate (32); Clonidine (22) |
+| 14 | bph | 32 | 0 | 32 | 32 | 0 | 0 | Tamsulosin Hcl (32) |
+| 15 | doac | 32 | 0 | 32 | 32 | 0 | 32 | Apixaban (32); Rivaroxaban (32); Warfarin Sodium (1) |
+| 16 | hypertension | 32 | 0 | 32 | 32 | 15 | 0 | Amlodipine Besylate (32); Hydrochlorothiazide (32); Losartan Potassium (32); Metoprolol Succinate (32) |
+| 17 | lipids | 32 | 0 | 32 | 32 | 29 | 0 | Atorvastatin Calcium (32); Rosuvastatin Calcium (32); Simvastatin (20) |
+| 18 | loop-diuretics | 32 | 0 | 32 | 32 | 0 | 0 | Furosemide (32) |
+| 19 | thyroid | 32 | 0 | 32 | 32 | 25 | 0 | Levothyroxine Sodium (32) |
+| 20 | nsaids | 31 | 6 | 25 | 9 | 28 | 0 | Ibuprofen (19); Aspirin (13); Meloxicam (8); Ketorolac (1) |
+| 21 | antidepressants | 31 | 0 | 31 | 30 | 30 | 0 | Trazodone Hcl (31); Bupropion (23); Duloxetine Hcl (18) |
+| 22 | ssris | 31 | 0 | 31 | 27 | 31 | 0 | Sertraline Hcl (31); Fluoxetine (27); Escitalopram (26) |
+| 23 | antibiotics | 30 | 0 | 30 | 0 | 30 | 0 | Amoxicillin (30); Amoxicillin/Clavulanate (8); Azithromycin (7); Cephalexin (2) |
+| 24 | sleep-anxiety | 30 | 0 | 30 | 9 | 30 | 0 | Hydroxyzine (30); Buspirone (7); Alprazolam (5); Clonazepam (2) |
+| 25 | potassium | 28 | 7 | 21 | 28 | 0 | 0 | Potassium Chloride (28) |
+| 26 | oral-steroids | 28 | 0 | 28 | 25 | 9 | 0 | Prednisone (27); Dexamethasone (1); Prednisolone (1) |
+| 27 | new topic: Buprenorphine/Naloxone | 21 | 10 | 11 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
+| 28 | antipsychotics | 18 | 0 | 18 | 0 | 18 | 0 | Quetiapine (16); Aripiprazole (7); Risperidone (1) |
+| 29 | new topic: Ergocalciferol | 17 | 9 | 8 | 0 | 17 | 0 | Ergocalciferol (17) |
+| 30 | new topic: Lamotrigine | 13 | 1 | 12 | 0 | 13 | 0 | Lamotrigine (13) |
+
+## National spending (CMS, before rebates)
+
+[Medicare Part D Spending by Drug](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug) and [Medicaid Spending by Drug](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicaid-spending-by-drug), manufacturer "Overall" rows summed by generic name. Claim growth is the "trending sales" signal. Spending is gross; rebates are not public.
+
+### Medicare Part D: top 10 by total spending, 2024
+
+| Rank | Generic | Total spending | Claims |
+|---|---|---:|---:|
+| 1 | Apixaban | $20,774,929,225 | 24,061,332 |
+| 2 | Semaglutide | $15,161,661,664 | 11,880,490 |
+| 3 | Empagliflozin | $11,435,997,421 | 11,368,280 |
+| 4 | Lenalidomide | $6,820,366,286 | 437,910 |
+| 5 | Tirzepatide | $6,337,329,984 | 5,105,750 |
+| 6 | Rivaroxaban | $6,232,231,840 | 6,660,246 |
+| 7 | Adalimumab | $5,715,863,100 | 652,028 |
+| 8 | Dapagliflozin Propanediol | $5,492,482,711 | 6,026,406 |
+| 9 | Dulaglutide | $5,454,134,725 | 4,305,141 |
+| 10 | Fluticasone/Umeclidin/Vilanter | $5,294,401,777 | 6,250,872 |
+
+### Medicare Part D: top 10 by claim growth, 2023 to 2024
+
+Generic names with at least 50,000 claims in 2023.
+
+| Rank | Generic | Claims 2023 | Claims 2024 | Growth |
+|---|---|---:|---:|---:|
+| 1 | Insulin Aspart (Niacinamide) | 121,666 | 487,776 | +300.9% |
+| 2 | Tirzepatide | 1,821,486 | 5,105,750 | +180.3% |
+| 3 | Fluticasone Furoate | 289,514 | 659,581 | +127.8% |
+| 4 | Zanubrutinib | 59,762 | 130,764 | +118.8% |
+| 5 | Tafamidis | 52,375 | 109,373 | +108.8% |
+| 6 | Atogepant | 108,350 | 209,816 | +93.6% |
+| 7 | Relugolix | 100,329 | 180,761 | +80.2% |
+| 8 | Vibegron | 758,224 | 1,361,795 | +79.6% |
+| 9 | Insulin Lispro-Aabc | 56,711 | 99,910 | +76.2% |
+| 10 | Oseltamivir Phosphate | 401,738 | 639,302 | +59.1% |
+
+### Medicaid: top 10 by total spending, 2024
+
+| Rank | Generic | Total spending | Claims |
+|---|---|---:|---:|
+| 1 | Semaglutide | $4,966,865,267 | 4,651,186 |
+| 2 | Adalimumab | $4,311,498,013 | 477,748 |
+| 3 | Bictegrav/Emtricit/Tenofov Ala | $3,219,361,291 | 761,489 |
+| 4 | Dupilumab | $2,368,257,754 | 626,913 |
+| 5 | Paliperidone Palmitate | $2,322,594,720 | 705,289 |
+| 6 | Empagliflozin | $2,241,267,228 | 2,720,387 |
+| 7 | Dulaglutide | $2,169,295,698 | 2,106,289 |
+| 8 | Ustekinumab | $1,613,516,259 | 67,770 |
+| 9 | Elexacaftor/Tezacaftor/IVacaft | $1,561,883,078 | 60,733 |
+| 10 | Cariprazine HCl | $1,469,714,924 | 1,043,161 |
+
+### Medicaid: top 10 by claim growth, 2023 to 2024
+
+Generic names with at least 50,000 claims in 2023.
+
+| Rank | Generic | Claims 2023 | Claims 2024 | Growth |
+|---|---|---:|---:|---:|
+| 1 | Tirzepatide | 435,638 | 1,218,285 | +179.7% |
+| 2 | Nirmatrelvir/Ritonavir | 139,394 | 272,107 | +95.2% |
+| 3 | Prednisolone | 509,753 | 994,886 | +95.2% |
+| 4 | Propylene Glycol | 134,224 | 236,798 | +76.4% |
+| 5 | Serdexmethylphen/Dexmethylphen | 107,867 | 182,086 | +68.8% |
+| 6 | Semaglutide | 2,780,883 | 4,651,186 | +67.3% |
+| 7 | Polyvinyl Alcohol/Povidone/PF | 54,553 | 90,167 | +65.3% |
+| 8 | Carboxymethylcellulose Sodium | 584,968 | 943,309 | +61.3% |
+| 9 | Atogepant | 94,921 | 152,475 | +60.6% |
+| 10 | Viloxazine HCl | 249,078 | 394,647 | +58.4% |
+
+## Prior-authorization burden: Washington fully insured carriers, plan year 2024
+
+[WA OIC dataset fysr-7kwx](https://data.wa.gov/Health/Health-Plan-Prior-Authorization-Data/fysr-7kwx). Washington State fully insured commercial carriers only (WA OIC); not national. Each carrier reports only its own most-requested codes, so totals are floors. Approvals are estimated from each carrier's reported approval rate. Denial-rate ranks need at least 250 requests.
+
+| Rank | Generic | Requests | Denial rate | Carriers | States with guides not mentioning it |
+|---|---|---:|---:|---:|---|
+| 1 | Semaglutide | 13,968 | 45.4% | 14 | None |
+| 2 | Tirzepatide | 4,802 | 61.5% | 13 | None |
+| 3 | Semaglutide (weight management) | 4,537 | 76.6% | 9 | None |
+| 4 | Tirzepatide (weight management) | 3,317 | 69.7% | 8 | None |
+| 5 | Lisdexamfetamine | 3,266 | 54.0% | 5 | None |
+| 6 | Adalimumab | 2,370 | 13.5% | 10 | VA |
+| 7 | Cyclosporine (ophthalmic) | 1,973 | 27.7% | 5 | AL, CA, DC, FL, GA, IL, IN, KY, MA, MD, MI, NC, NY, OH, PA, TN, TX, VA, WA |
+| 8 | Dupilumab | 1,886 | 20.5% | 8 | FL, GA, IN, KY, MA, MI, PA, TX, WA |
+| 9 | Hydrocodone/Acetaminophen | 1,816 | 22.5% | 4 | None |
+| 10 | Liraglutide | 1,634 | 46.9% | 5 | NC |
+| 11 | Empagliflozin | 1,451 | 15.1% | 6 | None |
+| 12 | Rimegepant | 1,397 | 27.2% | 6 | None |
+| 13 | Amphetamine/Dextroamphetamine | 1,296 | 12.8% | 2 | None |
+| 14 | Oxycodone | 1,233 | 23.0% | 3 | None |
+| 15 | Budesonide/Formoterol | 1,191 | 45.0% | 2 | None |
+| 16 | Apixaban | 1,104 | 42.3% | 4 | None |
+| 17 | Rivaroxaban | 823 | 13.1% | 3 | None |
+| 18 | Clobetasol Propionate | 818 | 69.8% | 1 | None |
+| 19 | Dulaglutide | 681 | 7.2% | 2 | None |
+| 20 | Tretinoin | 662 | 52.4% | 2 | None |
+| 21 | Pregabalin | 488 | 67.6% | 1 | None |
+| 22 | Oxycodone/Acetaminophen | 486 | 25.9% | 2 | None |
+| 23 | Methylphenidate | 468 | 17.5% | 1 | None |
+| 24 | Ubrogepant | 468 | 17.7% | 2 | None |
+| 25 | Galcanezumab | 448 | 3.3% | 2 | CA, PA, TX |
+
+### Highest denial rates
+
+| Rank | Generic | Requests | Denial rate |
+|---|---|---:|---:|
+| 1 | Semaglutide (weight management) | 4,537 | 76.6% |
+| 2 | Clobetasol Propionate | 818 | 69.8% |
+| 3 | Tirzepatide (weight management) | 3,317 | 69.7% |
+| 4 | Pregabalin | 488 | 67.6% |
+| 5 | Tirzepatide | 4,802 | 61.5% |
+| 6 | Lisdexamfetamine | 3,266 | 54.0% |
+| 7 | Tretinoin | 662 | 52.4% |
+| 8 | Liraglutide | 1,634 | 46.9% |
+| 9 | Semaglutide | 13,968 | 45.4% |
+| 10 | Budesonide/Formoterol | 1,191 | 45.0% |
+
+## Press and industry figures
+
+Hand-curated from cited press and industry reports. Not official statistics. Not used in the gap rule.
+
+| Signal | Year | Rank | Product (generic) | Value | Quality | Source |
+|---|---|---|---|---|---|---|
+| US TV ad spend | 2025 | 1 | Skyrizi (Risankizumab) | $439.6M | press | [gxpnews.net](https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/) |
+| US TV ad spend | 2025 | 2 | Tremfya (Guselkumab) | $431M | press | [gxpnews.net](https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/) |
+| US TV ad spend | 2025 | 3 | Rinvoq (Upadacitinib) | $376.4M | press | [gxpnews.net](https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/) |
+| US TV ad spend | 2025 | 4 | Wegovy (Semaglutide (weight management)) | $298.1M | press | [gxpnews.net](https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/) |
+| US TV ad spend | 2025 | 5 | Dupixent (Dupilumab) | $241.3M | press | [gxpnews.net](https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/) |
+| Global product sales | 2025 | not ranked | Keytruda (Pembrolizumab) | about $31.7B | press | [www.biospace.com](https://www.biospace.com/business/keytruda-hangs-on-to-best-seller-crown-as-glp-1s-gain-ground) |
+| Global product sales | 2025 | not ranked | Mounjaro (Tirzepatide) | about $22.97B | press | [www.biospace.com](https://www.biospace.com/business/keytruda-hangs-on-to-best-seller-crown-as-glp-1s-gain-ground) |
+| Global product sales | 2025 | not ranked | Ozempic (Semaglutide) | about $19B to $20B | press | [www.drugdiscoverytrends.com](https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/) |
+| Global product sales | 2025 | not ranked | Zepbound (Tirzepatide (weight management)) | about $13.5B | press | [www.biospace.com](https://www.biospace.com/business/keytruda-hangs-on-to-best-seller-crown-as-glp-1s-gain-ground) |
+
+## Condition prevalence by state
+
+[CDC BRFSS age-adjusted prevalence](https://data.cdc.gov/Behavioral-Risk-Factors/Behavioral-Risk-Factor-Surveillance-System-BRFSS-A/d2rk-yvas), adults. The national median is the median of the 50 states and DC. Change is between the two newest survey years for that question; blood pressure and cholesterol are asked in odd years only. Self-reported diagnosis, not clinical prevalence.
+
+| Condition | Newest year | National median | Previous year | Previous median | Guide topics |
+|---|---|---:|---|---:|---|
+| Arthritis | 2025 | 23.2% | 2024 | 24.3% | nsaids, immunology, pain |
+| COPD | 2025 | 5.2% | 2024 | 5.8% | inhalers |
+| Current asthma | 2025 | 10.7% | 2024 | 10.9% | inhalers |
+| Depression | 2025 | 23.7% | 2024 | 22.6% | antidepressants, ssris |
+| Diabetes | 2025 | 10.5% | 2024 | 10.5% | diabetes |
+| High blood pressure | 2025 | 30.5% | 2023 | 30.5% | hypertension, ace-inhibitors |
+| High cholesterol | 2025 | 34.1% | 2023 | 32.1% | lipids |
+| Kidney disease | 2025 | 3.2% | 2024 | 3.4% | none yet |
+| Obesity | 2025 | 33.5% | 2024 | 34.0% | weight |
+
+## Per-jurisdiction signals and priority gaps
+
+Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three conditions furthest above the national median, with change since the previous survey; and the priority gaps. Gap columns give each signal's rank (N/A = not in that signal's top 25). Rows are ordered by Part D rank, then Medicaid rank, then PA-burden rank. A missing mention is a research task, never a nonformulary finding. Top 25 lists are in [priority-lists.json](priority-lists.json).
+
+### AK (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (34,967); Ibuprofen (29,500); Gabapentin (27,705); Ondansetron (27,010); Hydroxyzine (22,731).
+- Medicaid by amount reimbursed: Semaglutide ($17,122,727); Adalimumab ($13,541,169); Buprenorphine ($8,981,538); Dupilumab ($7,164,207); Glecaprevir/Pibrentasvir ($7,053,290).
+- Conditions above the national median: High blood pressure 32.8% (+2.3 vs median; +0.3 since 2023); Arthritis 23.3% (+0.1 vs median; -1.8 since 2024).
+- Priority gaps: no guides yet.
+
+### AL
+
+- Medicaid by prescriptions: Albuterol (222,251); Cetirizine (220,091); Amoxicillin (205,073); Ondansetron (144,350); Fluticasone (110,853).
+- Medicaid by amount reimbursed: Dupilumab ($59,107,141); Adalimumab ($49,516,498); Elexacaftor ($37,703,676); Semaglutide ($35,752,681); Paliperidone ($35,490,633).
+- Conditions above the national median: High blood pressure 39.4% (+8.8 vs median; -1.0 since 2023); Obesity 40.2% (+6.7 vs median; +0.9 since 2024); Arthritis 29.2% (+6.0 vs median; -1.3 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Montelukast Sodium | 24 | 16 | N/A |
+| Cetirizine | N/A | 2 | N/A |
+| Ondansetron | N/A | 4 | N/A |
+| Levocetirizine | N/A | 25 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### AR (no guides yet)
+
+- Medicaid by prescriptions: Cetirizine (175,762); Albuterol (164,016); Amoxicillin (123,259); Hydroxyzine (110,419); Atorvastatin (101,937).
+- Medicaid by amount reimbursed: Adalimumab ($23,124,474); Lisdexamfetamine ($18,553,864); Dupilumab ($18,204,446); Paliperidone ($15,453,954); Empagliflozin ($11,420,145).
+- Conditions above the national median: High blood pressure 38.8% (+8.3 vs median; +0.1 since 2023); Arthritis 28.2% (+4.9 vs median; +0.2 since 2024); Obesity 36.9% (+3.4 vs median; -2.7 since 2024).
+- Priority gaps: no guides yet.
+
+### AZ (no guides yet)
+
+- Medicaid by prescriptions: Buprenorphine/Naloxone (436,452); Albuterol (363,102); Gabapentin (284,975); Hydroxyzine (283,878); Ibuprofen (268,590).
+- Medicaid by amount reimbursed: Paliperidone ($107,530,699); Bictegravir/Emtricitabine/Tenofovir ($89,209,372); Dulaglutide ($79,920,570); Aripiprazole ($62,614,235); Dupilumab ($43,793,722).
+- Conditions above the national median: High cholesterol 35.3% (+1.2 vs median; +1.1 since 2023); Kidney disease 4.2% (+0.9 vs median; +0.7 since 2024); Diabetes 11.4% (+0.8 vs median; +1.1 since 2024).
+- Priority gaps: no guides yet.
+
+### CA
+
+- Medicaid by prescriptions: Ibuprofen (3,041,055); Albuterol (2,398,373); Semaglutide (2,000,820); Atorvastatin (1,884,145); Fluticasone (1,577,953).
+- Medicaid by amount reimbursed: Semaglutide ($2,324,988,618); Tirzepatide ($991,749,768); Empagliflozin ($533,846,381); Bictegravir/Emtricitabine/Tenofovir ($529,261,054); Adalimumab ($432,741,606).
+- Conditions: no 2025 BRFSS estimates for this state; earlier values are in priority-lists.json.
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Ondansetron | N/A | 10 | N/A |
+| Aspirin | N/A | 11 | N/A |
+| Ergocalciferol | N/A | 13 | N/A |
+| Cetirizine | N/A | 14 | N/A |
+| Acetaminophen | N/A | 22 | N/A |
+| Lidocaine | N/A | 25 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Galcanezumab | N/A | N/A | 25 |
+
+### CO (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (312,084); Gabapentin (225,228); Ondansetron (193,074); Amphetamine/Dextroamphetamine (186,982); Hydroxyzine (183,085).
+- Medicaid by amount reimbursed: Adalimumab ($80,400,578); Dulaglutide ($62,737,177); Dupilumab ($52,706,613); Elexacaftor ($46,127,794); Bictegravir/Emtricitabine/Tenofovir ($39,207,235).
+- Conditions above the national median: Current asthma 11.2% (+0.4 vs median; -0.6 since 2024).
+- Priority gaps: no guides yet.
+
+### CT (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (283,913); Ibuprofen (188,838); Gabapentin (171,405); Fluticasone (169,180); Hydroxyzine (134,714).
+- Medicaid by amount reimbursed: Semaglutide ($121,985,660); Adalimumab ($81,358,925); Dupilumab ($66,808,732); Tirzepatide ($64,571,070); Risankizumab ($57,172,727).
+- Conditions above the national median: High cholesterol 35.6% (+1.6 vs median; +1.6 since 2023); Current asthma 12.1% (+1.4 vs median; +0.2 since 2024).
+- Priority gaps: no guides yet.
+
+### DC
+
+- Medicaid by prescriptions: Albuterol (65,412); Atorvastatin (53,443); Amlodipine (50,392); Ibuprofen (50,132); Fluticasone (45,219).
+- Medicaid by amount reimbursed: Bictegravir/Emtricitabine/Tenofovir ($73,275,114); Cabotegravir ($18,143,419); Semaglutide ($16,526,190); Aripiprazole ($9,190,779); Dupilumab ($8,965,004).
+- Conditions above the national median: Current asthma 12.5% (+1.8 vs median; +1.0 since 2024); High cholesterol 34.9% (+0.8 vs median; +1.7 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Latanoprost | 19 | N/A | N/A |
+| Acetaminophen | N/A | 6 | N/A |
+| Cetirizine | N/A | 7 | N/A |
+| Ergocalciferol | N/A | 11 | N/A |
+| Aspirin | N/A | 13 | N/A |
+| Ondansetron | N/A | 20 | N/A |
+| Loratadine | N/A | 22 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### DE (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (61,504); Gabapentin (55,081); Cetirizine (51,009); Buprenorphine/Naloxone (50,853); Omeprazole (48,141).
+- Medicaid by amount reimbursed: Semaglutide ($17,638,532); Bictegravir/Emtricitabine/Tenofovir ($17,165,663); Iron ($14,847,286); Adalimumab ($11,470,043); Methoxy ($9,392,554).
+- Conditions above the national median: High cholesterol 38.6% (+4.5 vs median; +1.1 since 2023); Obesity 36.6% (+3.1 vs median; +0.3 since 2024); High blood pressure 33.3% (+2.7 vs median; +0.6 since 2023).
+- Priority gaps: no guides yet.
+
+### FL
+
+- Medicaid by prescriptions: Albuterol (809,872); Amoxicillin (534,677); Fluticasone (500,776); Ondansetron (470,638); Ibuprofen (347,931).
+- Medicaid by amount reimbursed: Dupilumab ($131,848,285); Adalimumab ($119,714,971); Bictegravir/Emtricitabine/Tenofovir ($95,151,989); Semaglutide ($86,839,666); Somatropin ($80,538,681).
+- Conditions above the national median: High cholesterol 34.8% (+0.7 vs median; +1.8 since 2023); Kidney disease 3.7% (+0.4 vs median; -0.2 since 2024); Diabetes 10.7% (+0.2 vs median; +1.0 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Ondansetron | N/A | 4 | N/A |
+| Cetirizine | N/A | 6 | N/A |
+| Montelukast | N/A | 7 | N/A |
+| Brompheniramine/Dextromethorphan/Pseudoephedrine | N/A | 20 | N/A |
+| Mupirocin | N/A | 24 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### GA
+
+- Medicaid by prescriptions: Albuterol (506,439); Amoxicillin (392,484); Cetirizine (391,011); Fluticasone (323,287); Ondansetron (283,982).
+- Medicaid by amount reimbursed: Dupilumab ($84,153,977); Paliperidone ($48,745,857); Bictegravir/Emtricitabine/Tenofovir ($44,012,100); Elexacaftor ($40,749,531); Adalimumab ($31,247,375).
+- Conditions above the national median: High blood pressure 34.5% (+3.9 vs median; +1.8 since 2023); Obesity 35.9% (+2.4 vs median; +0.5 since 2024); Diabetes 11.8% (+1.3 vs median; +0.2 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Cetirizine | N/A | 3 | N/A |
+| Ondansetron | N/A | 5 | N/A |
+| Loratadine | N/A | 10 | N/A |
+| Montelukast | N/A | 15 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### HI (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (71,336); Ibuprofen (51,396); Heparin (48,572); Acetaminophen (46,920); Atorvastatin (46,630).
+- Medicaid by amount reimbursed: Semaglutide ($26,870,646); Dupilumab ($14,660,177); Paliperidone ($12,294,007); Aripiprazole ($9,243,078); Risankizumab ($8,285,719).
+- Conditions above the national median: Kidney disease 3.6% (+0.4 vs median; -0.6 since 2024).
+- Priority gaps: no guides yet.
+
+### IA (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (176,542); Omeprazole (143,002); Trazodone (137,228); Bupropion (134,840); Sertraline (133,562).
+- Medicaid by amount reimbursed: Semaglutide ($52,260,679); Adalimumab ($38,917,507); Cariprazine ($32,830,295); Dupilumab ($30,286,793); Paliperidone ($24,469,154).
+- Conditions above the national median: Obesity 36.7% (+3.2 vs median; +0.2 since 2024); COPD 5.3% (+0.1 vs median; +0.3 since 2024).
+- Priority gaps: no guides yet.
+
+### ID (no guides yet)
+
+- Medicaid by prescriptions: Ondansetron (86,981); Omeprazole (85,680); Amphetamine/Dextroamphetamine (76,776); Gabapentin (74,176); Albuterol (73,387).
+- Medicaid by amount reimbursed: Adalimumab ($32,239,744); Semaglutide ($28,639,026); Cariprazine ($22,929,188); Dupilumab ($19,842,354); Elexacaftor ($16,821,267).
+- Conditions above the national median: none.
+- Priority gaps: no guides yet.
+
+### IL
+
+- Medicaid by prescriptions: Albuterol (751,430); Atorvastatin (518,317); Gabapentin (402,898); Ergocalciferol (395,890); Metformin (379,352).
+- Medicaid by amount reimbursed: Dulaglutide ($192,124,221); Bictegravir/Emtricitabine/Tenofovir ($149,935,557); Empagliflozin ($145,370,637); Adalimumab ($103,283,037); Dupilumab ($85,192,582).
+- Conditions above the national median: Kidney disease 3.8% (+0.6 vs median; 0.0 since 2024); Diabetes 10.9% (+0.4 vs median; -0.4 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 18 | N/A | N/A |
+| Ergocalciferol | N/A | 4 | N/A |
+| Ondansetron | N/A | 17 | N/A |
+| Cetirizine | N/A | 20 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### IN
+
+- Medicaid by prescriptions: Albuterol (470,277); Buprenorphine/Naloxone (404,711); Gabapentin (329,632); Cetirizine (298,307); Atorvastatin (294,276).
+- Medicaid by amount reimbursed: Semaglutide ($150,828,703); Adalimumab ($93,458,641); Cariprazine ($83,068,643); Dupilumab ($76,920,581); Elexacaftor ($70,628,288).
+- Conditions above the national median: Obesity 37.6% (+4.1 vs median; -0.8 since 2024); Arthritis 26.4% (+3.2 vs median; -0.3 since 2024); High blood pressure 33.8% (+3.2 vs median; -0.3 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Buprenorphine/Naloxone | N/A | 2 | N/A |
+| Cetirizine | N/A | 4 | N/A |
+| Ondansetron | N/A | 9 | N/A |
+| Aspirin | N/A | 12 | N/A |
+| Loratadine | N/A | 18 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### KS (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (85,360); Cetirizine (76,425); Ondansetron (71,101); Methylphenidate (65,576); Guanfacine (64,721).
+- Medicaid by amount reimbursed: Tirzepatide ($35,938,437); Paliperidone ($15,577,837); Semaglutide ($14,755,438); Cariprazine ($12,542,087); Dupilumab ($9,558,404).
+- Conditions above the national median: Obesity 37.5% (+4.0 vs median; -0.3 since 2024); High blood pressure 32.1% (+1.5 vs median; +0.5 since 2023); Diabetes 11.6% (+1.0 vs median; +0.5 since 2024).
+- Priority gaps: no guides yet.
+
+### KY
+
+- Medicaid by prescriptions: Ondansetron (702,639); Buprenorphine/Naloxone (626,857); Albuterol (620,849); Cetirizine (609,477); Ibuprofen (520,655).
+- Medicaid by amount reimbursed: Semaglutide ($154,485,980); Cariprazine ($145,683,617); Buprenorphine ($81,079,842); Adalimumab ($79,493,987); Dupilumab ($77,763,172).
+- Conditions above the national median: High blood pressure 37.3% (+6.7 vs median; N/A since 2023); Arthritis 29.6% (+6.4 vs median; -0.9 since 2024); Depression 29.9% (+6.2 vs median; +0.7 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Montelukast Sodium | 18 | 23 | N/A |
+| Ondansetron | N/A | 1 | N/A |
+| Buprenorphine/Naloxone | N/A | 2 | N/A |
+| Cetirizine | N/A | 4 | N/A |
+| Acetaminophen | N/A | 12 | N/A |
+| Ergocalciferol | N/A | 14 | N/A |
+| Sodium Chloride | N/A | 15 | N/A |
+| Loratadine | N/A | 17 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### LA (no guides yet)
+
+- Medicaid by prescriptions: Cetirizine (446,350); Amphetamine/Dextroamphetamine (351,813); Albuterol (343,413); Atorvastatin (341,448); Amlodipine (318,430).
+- Medicaid by amount reimbursed: Dupilumab ($114,592,794); Adalimumab ($111,572,941); Tirzepatide ($108,126,634); Semaglutide ($104,019,974); Bictegravir/Emtricitabine/Tenofovir ($98,529,191).
+- Conditions above the national median: High blood pressure 37.9% (+7.4 vs median; -2.0 since 2023); Depression 27.4% (+3.6 vs median; -0.1 since 2024); Diabetes 13.6% (+3.1 vs median; -0.2 since 2024).
+- Priority gaps: no guides yet.
+
+### MA
+
+- Medicaid by prescriptions: Albuterol (381,361); Amphetamine/Dextroamphetamine (359,179); Gabapentin (335,715); Ibuprofen (284,956); Tirzepatide (269,381).
+- Medicaid by amount reimbursed: Tirzepatide ($278,783,999); Adalimumab ($107,488,800); Dupilumab ($79,553,755); Buprenorphine/Naloxone ($77,570,579); Dulaglutide ($70,851,427).
+- Conditions above the national median: none.
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Buprenorphine/Naloxone | N/A | 7 | N/A |
+| Ondansetron | N/A | 9 | N/A |
+| Cetirizine | N/A | 16 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### MD
+
+- Medicaid by prescriptions: Albuterol (421,118); Ibuprofen (311,636); Gabapentin (276,659); Atorvastatin (273,251); Buprenorphine/Naloxone (263,604).
+- Medicaid by amount reimbursed: Bictegravir/Emtricitabine/Tenofovir ($107,739,261); Semaglutide ($105,938,649); Buprenorphine/Naloxone ($100,670,557); Dupilumab ($51,173,928); Lisdexamfetamine ($44,458,111).
+- Conditions above the national median: High cholesterol 37.2% (+3.2 vs median; +1.8 since 2023); High blood pressure 33.2% (+2.7 vs median; +0.7 since 2023); Diabetes 10.6% (+0.1 vs median; -0.3 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Buprenorphine/Naloxone | N/A | 5 | N/A |
+| Ergocalciferol | N/A | 7 | N/A |
+| Cetirizine | N/A | 13 | N/A |
+| Ondansetron | N/A | 19 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### ME (no guides yet)
+
+- Medicaid by prescriptions: Buprenorphine/Naloxone (122,665); Albuterol (91,936); Methylphenidate (71,286); Amphetamine/Dextroamphetamine (69,597); Lisdexamfetamine (65,840).
+- Medicaid by amount reimbursed: Adalimumab ($26,382,726); Buprenorphine/Naloxone ($25,677,790); Lisdexamfetamine ($22,209,647); Dulaglutide ($21,644,460); Ustekinumab ($16,096,105).
+- Conditions above the national median: Arthritis 26.5% (+3.3 vs median; -1.8 since 2024); Depression 26.8% (+3.1 vs median; -2.3 since 2024); Current asthma 13.2% (+2.4 vs median; -1.2 since 2024).
+- Priority gaps: no guides yet.
+
+### MI
+
+- Medicaid by prescriptions: Albuterol (735,142); Ibuprofen (664,067); Ergocalciferol (656,165); Omeprazole (573,661); Cetirizine (570,554).
+- Medicaid by amount reimbursed: Semaglutide ($343,995,075); Tirzepatide ($240,888,284); Adalimumab ($162,613,877); Secukinumab ($119,532,598); Dupilumab ($116,722,507).
+- Conditions above the national median: Depression 28.6% (+4.9 vs median; +0.4 since 2024); Arthritis 26.1% (+2.8 vs median; -1.4 since 2024); Current asthma 12.9% (+2.1 vs median; -0.1 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 24 | N/A | N/A |
+| Ergocalciferol | N/A | 3 | N/A |
+| Cetirizine | N/A | 5 | N/A |
+| Acetaminophen | N/A | 7 | N/A |
+| Loratadine | N/A | 10 | N/A |
+| Aspirin | N/A | 11 | N/A |
+| Ondansetron | N/A | 15 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### MN (no guides yet)
+
+- Medicaid by prescriptions: Amphetamine/Dextroamphetamine (284,985); Acetaminophen (264,825); Gabapentin (260,535); Albuterol (252,890); Hydroxyzine (193,511).
+- Medicaid by amount reimbursed: Semaglutide ($191,364,356); Adalimumab ($80,816,620); Tirzepatide ($51,138,308); Dupilumab ($50,523,913); Empagliflozin ($37,695,150).
+- Conditions above the national median: Depression 25.4% (+1.6 vs median; +0.1 since 2024).
+- Priority gaps: no guides yet.
+
+### MO (no guides yet)
+
+- Medicaid by prescriptions: Atorvastatin (348,912); Albuterol (301,203); Gabapentin (277,728); Sertraline (258,403); Hydroxyzine (252,041).
+- Medicaid by amount reimbursed: Tirzepatide ($134,042,374); Adalimumab ($103,796,071); Bictegravir/Emtricitabine/Tenofovir ($82,133,782); Paliperidone ($75,277,664); Dulaglutide ($74,678,635).
+- Conditions above the national median: Obesity 36.8% (+3.3 vs median; +2.2 since 2024); Arthritis 26.3% (+3.1 vs median; -0.9 since 2024); High blood pressure 32.4% (+1.9 vs median; 0.0 since 2023).
+- Priority gaps: no guides yet.
+
+### MS (no guides yet)
+
+- Medicaid by prescriptions: Cetirizine (203,295); Amoxicillin (137,073); Albuterol (134,879); Ondansetron (103,616); Azithromycin (93,268).
+- Medicaid by amount reimbursed: Semaglutide ($44,598,418); Dupilumab ($29,059,152); Adalimumab ($28,065,303); Paliperidone ($25,643,431); Elexacaftor ($22,935,440).
+- Conditions: no 2025 BRFSS estimates for this state; earlier values are in priority-lists.json.
+- Priority gaps: no guides yet.
+
+### MT (no guides yet)
+
+- Medicaid by prescriptions: Methadone (223,211); Gabapentin (60,576); Albuterol (59,143); Buprenorphine/Naloxone (52,399); Omeprazole (52,098).
+- Medicaid by amount reimbursed: Adalimumab ($18,586,160); Semaglutide ($15,238,381); Elexacaftor ($14,174,793); Secukinumab ($11,392,019); Buprenorphine/Naloxone ($10,164,400).
+- Conditions above the national median: Depression 26.8% (+3.1 vs median; +0.9 since 2024); Current asthma 11.5% (+0.8 vs median; -1.3 since 2024); Arthritis 23.5% (+0.3 vs median; -2.6 since 2024).
+- Priority gaps: no guides yet.
+
+### NC
+
+- Medicaid by prescriptions: Cetirizine (620,103); Albuterol (593,978); Ondansetron (467,159); Amoxicillin (425,658); Amphetamine/Dextroamphetamine (384,067).
+- Medicaid by amount reimbursed: Semaglutide ($454,711,669); Adalimumab ($186,428,524); Dupilumab ($173,184,312); Bictegravir/Emtricitabine/Tenofovir ($161,231,004); Tirzepatide ($96,405,681).
+- Conditions above the national median: High blood pressure 32.7% (+2.2 vs median; -1.0 since 2023); COPD 6.2% (+0.9 vs median; +0.2 since 2024); High cholesterol 34.9% (+0.9 vs median; +3.4 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 20 | N/A | N/A |
+| Cetirizine | N/A | 1 | N/A |
+| Ondansetron | N/A | 3 | N/A |
+| Buprenorphine/Naloxone | N/A | 23 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Liraglutide | N/A | N/A | 10 |
+
+### ND (no guides yet)
+
+- Medicaid by prescriptions: Ondansetron (20,893); Methylphenidate (17,819); Gabapentin (15,750); Albuterol (15,669); Hydroxyzine (15,395).
+- Medicaid by amount reimbursed: Adalimumab ($9,992,963); Sofosbuvir/Velpatasvir ($4,672,778); Cariprazine ($3,931,266); Lisdexamfetamine ($3,927,005); Empagliflozin ($3,901,448).
+- Conditions above the national median: Obesity 39.6% (+6.1 vs median; +2.6 since 2024); Kidney disease 3.3% (+0.1 vs median; +0.3 since 2024).
+- Priority gaps: no guides yet.
+
+### NE (no guides yet)
+
+- Medicaid by prescriptions: Acetaminophen (92,675); Cetirizine (91,371); Albuterol (89,528); Ondansetron (70,202); Amphetamine/Dextroamphetamine (61,944).
+- Medicaid by amount reimbursed: Semaglutide ($23,330,881); Adalimumab ($21,895,313); Dupilumab ($21,706,108); Paliperidone ($15,922,861); Cariprazine ($14,526,764).
+- Conditions above the national median: Obesity 35.7% (+2.2 vs median; -2.0 since 2024); Diabetes 11.0% (+0.5 vs median; +1.6 since 2024); COPD 5.6% (+0.3 vs median; +0.4 since 2024).
+- Priority gaps: no guides yet.
+
+### NH (no guides yet)
+
+- Medicaid by prescriptions: Amphetamine/Dextroamphetamine (60,929); Albuterol (54,962); Buprenorphine/Naloxone (53,674); Gabapentin (45,933); Methylphenidate (41,554).
+- Medicaid by amount reimbursed: Semaglutide ($24,683,784); Elexacaftor ($14,243,198); Adalimumab ($12,418,732); Buprenorphine ($9,958,715); Dupilumab ($9,857,616).
+- Conditions above the national median: Depression 24.3% (+0.5 vs median; -0.5 since 2024); Current asthma 10.9% (+0.2 vs median; -2.2 since 2024).
+- Priority gaps: no guides yet.
+
+### NJ (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (599,157); Atorvastatin (525,086); Ibuprofen (425,108); Fluticasone (357,973); Amoxicillin (326,691).
+- Medicaid by amount reimbursed: Bictegravir/Emtricitabine/Tenofovir ($95,428,849); Dupilumab ($85,888,685); Semaglutide ($72,594,409); Tirzepatide ($47,989,091); Paliperidone ($46,549,094).
+- Conditions above the national median: High cholesterol 38.6% (+4.5 vs median; +3.2 since 2023).
+- Priority gaps: no guides yet.
+
+### NM (no guides yet)
+
+- Medicaid by prescriptions: Faricimab (687,869); Albuterol (173,146); Ondansetron (141,092); Ibuprofen (126,096); Amoxicillin (112,509).
+- Medicaid by amount reimbursed: Semaglutide ($39,225,879); Tirzepatide ($19,743,322); Dupilumab ($17,457,574); Adalimumab ($15,984,134); Glecaprevir/Pibrentasvir ($14,804,760).
+- Conditions above the national median: Obesity 36.4% (+2.9 vs median; +0.9 since 2024); Current asthma 11.3% (+0.5 vs median; +1.0 since 2024); Diabetes 10.7% (+0.2 vs median; -0.2 since 2024).
+- Priority gaps: no guides yet.
+
+### NV (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (220,832); Ibuprofen (172,921); Ondansetron (152,840); Atorvastatin (130,879); Gabapentin (120,275).
+- Medicaid by amount reimbursed: Semaglutide ($51,017,628); Bictegravir/Emtricitabine/Tenofovir ($39,700,597); Dupilumab ($28,459,381); Paliperidone ($26,230,024); Tirzepatide ($24,208,669).
+- Conditions: no 2025 BRFSS estimates for this state; earlier values are in priority-lists.json.
+- Priority gaps: no guides yet.
+
+### NY
+
+- Medicaid by prescriptions: Albuterol (1,929,159); Acetaminophen (1,837,668); Ergocalciferol (1,764,847); Aspirin (1,566,388); Ibuprofen (1,529,930).
+- Medicaid by amount reimbursed: Bictegravir/Emtricitabine/Tenofovir ($796,486,060); Semaglutide ($579,714,089); Empagliflozin ($354,710,038); Dupilumab ($348,128,228); Adalimumab ($344,449,224).
+- Conditions above the national median: High cholesterol 37.2% (+3.1 vs median; +2.5 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Acetaminophen | N/A | 2 | N/A |
+| Ergocalciferol | N/A | 3 | N/A |
+| Aspirin | N/A | 4 | N/A |
+| Cetirizine | N/A | 9 | N/A |
+| Carboxymethylcellulose | N/A | 14 | N/A |
+| Loratadine | N/A | 16 | N/A |
+| Folic | N/A | 22 | N/A |
+| Docusate | N/A | 23 | N/A |
+| Lidocaine | N/A | 24 | N/A |
+| Polyethylene | N/A | 25 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### OH
+
+- Medicaid by prescriptions: Albuterol (978,757); Buprenorphine/Naloxone (847,555); Gabapentin (742,927); Ibuprofen (698,781); Ondansetron (675,639).
+- Medicaid by amount reimbursed: Dulaglutide ($343,834,015); Adalimumab ($179,905,114); Cariprazine ($149,812,968); Empagliflozin ($140,639,048); Dupilumab ($113,737,789).
+- Conditions above the national median: Depression 29.2% (+5.5 vs median; +1.5 since 2024); Arthritis 26.0% (+2.8 vs median; -2.5 since 2024); Obesity 36.0% (+2.5 vs median; -0.8 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Buprenorphine/Naloxone | N/A | 2 | N/A |
+| Ondansetron | N/A | 5 | N/A |
+| Cetirizine | N/A | 6 | N/A |
+| Acetaminophen | N/A | 15 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### OK (no guides yet)
+
+- Medicaid by prescriptions: Methadone (495,023); Albuterol (258,023); Amoxicillin (198,280); Ondansetron (170,890); Cetirizine (150,982).
+- Medicaid by amount reimbursed: Adalimumab ($74,245,187); Paliperidone ($60,957,580); Dulaglutide ($43,985,838); Dupilumab ($35,019,462); Etanercept ($34,538,269).
+- Conditions above the national median: High blood pressure 37.0% (+6.4 vs median; +1.5 since 2023); Obesity 38.3% (+4.8 vs median; +1.4 since 2024); COPD 7.4% (+2.2 vs median; -0.4 since 2024).
+- Priority gaps: no guides yet.
+
+### OR (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (275,206); Amphetamine/Dextroamphetamine (264,696); Bupropion (255,325); Sertraline (226,407); Gabapentin (220,790).
+- Medicaid by amount reimbursed: Bictegravir/Emtricitabine/Tenofovir ($34,817,343); Semaglutide ($30,483,694); Paliperidone ($28,394,508); Cariprazine ($24,095,066); Dulaglutide ($24,036,020).
+- Conditions above the national median: Depression 26.6% (+2.9 vs median; -1.8 since 2024); Current asthma 13.1% (+2.3 vs median; -1.5 since 2024); Kidney disease 4.0% (+0.7 vs median; +0.2 since 2024).
+- Priority gaps: no guides yet.
+
+### PA
+
+- Medicaid by prescriptions: Albuterol (962,324); Gabapentin (683,428); Cetirizine (540,398); Buprenorphine/Naloxone (532,851); Omeprazole (527,954).
+- Medicaid by amount reimbursed: Semaglutide ($573,300,419); Tirzepatide ($261,442,371); Bictegravir/Emtricitabine/Tenofovir ($185,929,929); Adalimumab ($173,072,195); Dupilumab ($137,076,109).
+- Conditions above the national median: Arthritis 26.6% (+3.3 vs median; +1.2 since 2024); High blood pressure 32.8% (+2.3 vs median; N/A since 2023); Depression 25.6% (+1.8 vs median; +2.3 since 2024).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 21 | N/A | N/A |
+| Cetirizine | N/A | 3 | N/A |
+| Buprenorphine/Naloxone | N/A | 4 | N/A |
+| Ondansetron | N/A | 14 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+| Galcanezumab | N/A | N/A | 25 |
+
+### RI (no guides yet)
+
+- Medicaid by prescriptions: Ibuprofen (98,576); Albuterol (95,671); Amphetamine/Dextroamphetamine (92,075); Acetaminophen (76,806); Omeprazole (70,775).
+- Medicaid by amount reimbursed: Semaglutide ($31,272,026); Bictegravir/Emtricitabine/Tenofovir ($17,516,708); Dupilumab ($14,139,407); Tirzepatide ($13,398,075); Paliperidone ($11,200,599).
+- Conditions above the national median: Depression 26.6% (+2.8 vs median; +0.6 since 2024); Current asthma 12.5% (+1.8 vs median; +0.2 since 2024); High blood pressure 30.7% (+0.1 vs median; +0.8 since 2023).
+- Priority gaps: no guides yet.
+
+### SC (no guides yet)
+
+- Medicaid by prescriptions: Cetirizine (241,399); Albuterol (226,009); Amoxicillin (187,805); Amphetamine/Dextroamphetamine (176,198); Fluticasone (157,874).
+- Medicaid by amount reimbursed: Semaglutide ($46,877,833); Dupilumab ($45,243,182); Adalimumab ($35,053,018); Paliperidone ($29,531,304); Elexacaftor ($25,836,791).
+- Conditions above the national median: High blood pressure 35.0% (+4.4 vs median; +1.4 since 2023); Obesity 36.7% (+3.2 vs median; +2.0 since 2024); Arthritis 25.4% (+2.2 vs median; -1.0 since 2024).
+- Priority gaps: no guides yet.
+
+### SD (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (36,821); Cetirizine (26,280); Fluoxetine (25,890); Amoxicillin (25,880); Omeprazole (25,613).
+- Medicaid by amount reimbursed: Dupilumab ($10,695,443); Paliperidone ($8,103,644); Tirzepatide ($7,848,232); Adalimumab ($7,664,066); Ocrelizumab ($7,401,785).
+- Conditions above the national median: Obesity 34.1% (+0.6 vs median; -2.9 since 2024).
+- Priority gaps: no guides yet.
+
+### TN
+
+- Medicaid by prescriptions: Methadone (352,090); Albuterol (337,239); Ondansetron (305,851); Amoxicillin (292,557); Cetirizine (219,063).
+- Medicaid by amount reimbursed: Semaglutide ($92,966,566); Dupilumab ($63,025,621); Adalimumab ($58,629,625); Cariprazine ($51,348,650); Tirzepatide ($47,034,888).
+- Conditions above the national median: Obesity 38.4% (+4.9 vs median; N/A since 2024); Arthritis 27.9% (+4.7 vs median; N/A since 2024); High blood pressure 35.0% (+4.5 vs median; -1.9 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 16 | N/A | N/A |
+| Methadone | N/A | 1 | N/A |
+| Ondansetron | N/A | 3 | N/A |
+| Cetirizine | N/A | 5 | N/A |
+| Buprenorphine/Naloxone | N/A | 7 | N/A |
+| Montelukast | N/A | 21 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### TX
+
+- Medicaid by prescriptions: Cetirizine (1,206,288); Albuterol (1,009,799); Ibuprofen (954,423); Amoxicillin (950,317); Ondansetron (711,129).
+- Medicaid by amount reimbursed: Paliperidone ($115,520,023); Semaglutide ($101,925,081); Dupilumab ($95,845,052); Methylphenidate ($93,009,413); Elexacaftor ($91,902,885).
+- Conditions above the national median: Obesity 36.2% (+2.7 vs median; +0.5 since 2024); Diabetes 12.4% (+1.8 vs median; -0.6 since 2024); High blood pressure 32.3% (+1.8 vs median; +1.5 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Montelukast Sodium | 21 | 15 | N/A |
+| Cetirizine | N/A | 1 | N/A |
+| Ondansetron | N/A | 5 | N/A |
+| Brompheniramine/Dextromethorphan/Pseudoephedrine | N/A | 7 | N/A |
+| Acetaminophen | N/A | 8 | N/A |
+| Oseltamivir | N/A | 13 | N/A |
+| Ergocalciferol | N/A | 18 | N/A |
+| Triprolidine | N/A | 21 | N/A |
+| Mupirocin | N/A | 24 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+| Galcanezumab | N/A | N/A | 25 |
+
+### UT (no guides yet)
+
+- Medicaid by prescriptions: Amphetamine/Dextroamphetamine (84,994); Gabapentin (82,427); Albuterol (72,802); Omeprazole (69,786); Ondansetron (64,456).
+- Medicaid by amount reimbursed: Paliperidone ($20,567,142); Buprenorphine ($16,049,759); Cariprazine ($15,114,725); Aripiprazole ($13,591,623); Elexacaftor ($12,510,601).
+- Conditions above the national median: Kidney disease 3.4% (+0.2 vs median; 0.0 since 2024).
+- Priority gaps: no guides yet.
+
+### VA
+
+- Medicaid by prescriptions: Methadone (2,830,034); Albuterol (469,295); Buprenorphine/Naloxone (437,807); Ondansetron (336,677); Atorvastatin (300,484).
+- Medicaid by amount reimbursed: Dulaglutide ($113,536,971); Adalimumab ($104,971,483); Bictegravir/Emtricitabine/Tenofovir ($79,091,136); Dupilumab ($69,508,392); Buprenorphine/Naloxone ($67,869,191).
+- Conditions above the national median: Arthritis 25.8% (+2.5 vs median; +0.6 since 2024); High blood pressure 32.8% (+2.3 vs median; +0.3 since 2023); High cholesterol 36.1% (+2.0 vs median; +1.0 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 23 | N/A | N/A |
+| Montelukast Sodium | 24 | N/A | N/A |
+| Methadone | N/A | 1 | N/A |
+| Buprenorphine/Naloxone | N/A | 3 | N/A |
+| Ondansetron | N/A | 4 | N/A |
+| Ergocalciferol | N/A | 10 | N/A |
+| Cetirizine | N/A | 12 | N/A |
+| Adalimumab | N/A | N/A | 6 |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+
+### VT (no guides yet)
+
+- Medicaid by prescriptions: Buprenorphine/Naloxone (87,168); Methylphenidate (42,836); Albuterol (41,182); Amphetamine/Dextroamphetamine (36,535); Sertraline (30,002).
+- Medicaid by amount reimbursed: Buprenorphine/Naloxone ($14,555,736); Lisdexamfetamine ($10,614,147); Methylphenidate ($10,216,992); Adalimumab ($9,551,417); Semaglutide ($9,444,647).
+- Conditions above the national median: Depression 28.6% (+4.8 vs median; +0.5 since 2024); Current asthma 13.7% (+3.0 vs median; +1.2 since 2024); Arthritis 25.2% (+2.0 vs median; +0.5 since 2024).
+- Priority gaps: no guides yet.
+
+### WA
+
+- Medicaid by prescriptions: Albuterol (326,088); Gabapentin (242,716); Amphetamine/Dextroamphetamine (239,472); Ondansetron (231,681); Buprenorphine/Naloxone (213,956).
+- Medicaid by amount reimbursed: Adalimumab ($76,076,986); Empagliflozin ($69,963,906); Dupilumab ($57,368,892); Paliperidone ($47,297,593); Buprenorphine/Naloxone ($47,160,786).
+- Conditions above the national median: Depression 25.1% (+1.3 vs median; -0.1 since 2024); High cholesterol 34.3% (+0.2 vs median; +2.4 since 2023).
+
+| Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
+|---|---:|---:|---:|
+| Potassium Chloride | 21 | N/A | N/A |
+| Ondansetron | N/A | 4 | N/A |
+| Buprenorphine/Naloxone | N/A | 5 | N/A |
+| Acetaminophen | N/A | 12 | N/A |
+| Aspirin | N/A | 13 | N/A |
+| Cetirizine | N/A | 19 | N/A |
+| Lamotrigine | N/A | 22 | N/A |
+| Cyclosporine (ophthalmic) | N/A | N/A | 7 |
+| Dupilumab | N/A | N/A | 8 |
+
+### WI (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (362,602); Lisdexamfetamine (253,227); Omeprazole (246,687); Acetaminophen (219,013); Gabapentin (213,907).
+- Medicaid by amount reimbursed: Adalimumab ($147,442,189); Tirzepatide ($126,184,574); Semaglutide ($108,391,971); Lisdexamfetamine ($101,261,943); Dulaglutide ($89,071,310).
+- Conditions above the national median: Obesity 36.3% (+2.8 vs median; -0.8 since 2024); Depression 26.1% (+2.3 vs median; +0.7 since 2024); Arthritis 24.3% (+1.1 vs median; -0.6 since 2024).
+- Priority gaps: no guides yet.
+
+### WV (no guides yet)
+
+- Medicaid by prescriptions: Buprenorphine/Naloxone (323,687); Albuterol (191,594); Ondansetron (128,647); Gabapentin (125,439); Cetirizine (122,340).
+- Medicaid by amount reimbursed: Semaglutide ($73,624,792); Adalimumab ($54,872,998); Buprenorphine/Naloxone ($53,333,411); Buprenorphine ($36,999,522); Elexacaftor ($29,036,784).
+- Conditions above the national median: Arthritis 34.0% (+10.7 vs median; -1.6 since 2024); Depression 31.9% (+8.2 vs median; -0.7 since 2024); High blood pressure 38.5% (+7.9 vs median; -0.6 since 2023).
+- Priority gaps: no guides yet.
+
+### WY (no guides yet)
+
+- Medicaid by prescriptions: Albuterol (11,744); Amoxicillin (9,759); Sertraline (8,828); Fluoxetine (8,517); Methylphenidate (8,403).
+- Medicaid by amount reimbursed: Ocrelizumab ($3,028,777); Adalimumab ($2,695,725); Methylphenidate ($2,357,771); Elexacaftor ($1,903,923); Lisdexamfetamine ($1,653,653).
+- Conditions above the national median: Depression 25.5% (+1.7 vs median; +0.3 since 2024); Arthritis 24.2% (+1.0 vs median; -0.9 since 2024); Current asthma 11.5% (+0.8 vs median; +0.9 since 2024).
+- Priority gaps: no guides yet.
