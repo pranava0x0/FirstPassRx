@@ -37,9 +37,19 @@ const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not con
 // "Not stated ..." is different: the product is listed and only its tier is missing.
 const NOT_ON_LIST = /^(?:not (?:on|listed|printed)\b(?!.*\b(?:considered preferred|covered without)\b)|E \(may be excluded)/i
 
+// A restriction (or a tier) that opens by saying the plan's pharmacy list does not carry the pick: an infusion
+// or injection billed under the medical benefit, a class carved out to fee-for-service. The record's pick is
+// then not a pharmacy-list answer. "Not preferred" is a barrier, not this, and is not matched.
+const NOT_CARRIED_NOTE = /^(?!.*\b(?:considered preferred|covered without)\b)(?:not (?:listed|present|found|itemized|carried|billed|recorded|applicable within|on the (?:retail )?(?:pharmacy )?(?:formulary|PDL))\b|billed as a physician-administered|administered as a physician|covered under the medical benefit only|carved out\b|medical benefit\b|common formulary: carved out|not PDL-managed)/i
+
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
-  return UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) || NOT_ON_LIST.test(record.tier ?? '')
+  return (
+    UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) ||
+    NOT_ON_LIST.test(record.tier ?? '') ||
+    NOT_CARRIED_NOTE.test(record.tier ?? '') ||
+    NOT_CARRIED_NOTE.test(record.preferredRestriction ?? '')
+  )
 }
 
 export function preferredNeedsPa(record: FormularyRecord): boolean {
