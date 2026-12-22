@@ -140,4 +140,4 @@ function main() {
   console.log(`\n✓ ${state}: ${derivedOnly ? 'derived files rebuilt' : `${merged} guides merged`} · ${added.length} new unpriced names · ${head} changed files outside guide chunks · → npm test, npm run archive-sources -- --only=${st}-medicaid, then commit`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -4155,6 +4155,23 @@ def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
+def maine_hidden(blocks: list[dict], drawings: list[dict]) -> set[tuple[int, int]]:
+    """Positions of text a reader cannot see: white spans with no dark fill behind them. The PDL
+    leaves old step-order numbers in the Step Order column this way; white heading text on the teal
+    bars is visible and kept.
+    """
+    dark = [d["rect"] for d in drawings if d.get("fill") and min(d["fill"]) < 0.95]
+    hidden = set()
+    for block in blocks:
+        for line in block.get("lines", []):
+            for s in line["spans"]:
+                x0, y0, x1, y1 = s["bbox"]
+                x, y = (x0 + x1) / 2, (y0 + y1) / 2
+                if s["color"] == 0xFFFFFF and not any(r[0] <= x <= r[2] and r[1] <= y <= r[3] for r in dark):
+                    hidden.add((round(x0), round(y0)))
+    return hidden
+
+
 def extract_maine_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # installed physical PDF reader
     layout = "maine-pdl-mupdf"
@@ -4181,11 +4198,14 @@ def extract_maine_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
             teal = [d["rect"] for d in drawings if d.get("fill") and d["fill"][0] < 0.3 and d["fill"][1] > 0.75
                     and d["fill"][2] > 0.75 and d["rect"].width > 100]
             # Re-read the colour: subheadings inside the lists are the only blue text there.
-            blue = {(round(s["bbox"][0]), round(s["bbox"][1])) for b in page.get_text("dict")["blocks"]
+            blocks = page.get_text("dict")["blocks"]
+            blue = {(round(s["bbox"][0]), round(s["bbox"][1])) for b in blocks
                     for line in b.get("lines", []) for s in line["spans"] if s["color"] in (255, 3563666)}
+            hidden = maine_hidden(blocks, drawings)
             head = next(s for s in spans if s[4].strip() == "Coverage")
             tops = [y for y in rules if y > head[3]]  # rules under the repeated column header
-            body = [s for s in spans if tops[0] - 1 < (s[1] + s[3]) / 2 < bottom]
+            body = [s for s in spans if tops[0] - 1 < (s[1] + s[3]) / 2 < bottom
+                    and (round(s[0]), round(s[1])) not in hidden]
             bars = sorted((r for r in teal if r.y0 > tops[0] - 2), key=lambda r: r.y0)
             cuts = sorted({*tops, round(bottom)})
             for top, end in zip(cuts, cuts[1:]):

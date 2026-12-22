@@ -47,8 +47,9 @@ export function PaLawNotes({
           {stepLaw.noRepeat ? (
             <p>
               <b>Step already tried:</b> <Cite citation={stepLaw.citation} url={stepLaw.url} />: “{stepLaw.quote}” It
-              reaches a drug or drug class tried under this or an earlier plan and stopped for lack of effect, an adverse
-              event or a contraindication; document that trial.
+              reaches the required drug, or another in the same pharmacologic class with a similar efficacy and side-effect
+              profile or the same mechanism of action, used under this or an earlier plan and stopped for lack of effect,
+              an adverse event or a contraindication; document that trial.
               {stepLaw.condition ? ` ${stepLaw.condition}` : ''}
             </p>
           ) : stepLaw.ban ? (
