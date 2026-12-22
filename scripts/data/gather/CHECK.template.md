@@ -28,3 +28,8 @@ Check every record against the document:
 Spot-check at least 3 alternatives and 3 PA items per record against the page; check every preferred
 pick. Lower verification to "partial" where you cannot confirm. Append "[Review {{TODAY}}: …]" to
 verificationNote on changed records. Report ≤200 words: changes made, and items a human should confirm.
+
+Added 2026-12-22: no "verified" note may say "human should confirm", "assumed" or "criteria are not
+verified here" (move the question to your report, or lower to "partial"); no H. pylori kit in any
+acid-reflux list; penicillin pick is plain amoxicillin; picks spelled "Clopidogrel tablet" and
+"Risperidone (long-acting injection)" 25 mg/2 mL so the reviewed sig table matches.

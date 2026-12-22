@@ -9,6 +9,34 @@ The data lives in `src/data/formulary.json`, shaped by `src/types/formulary.ts` 
 `validate()` in `src/lib/formulary.ts`. This skill produces sourced cells with honest verification
 states, **without losing work when an agent or connection drops mid-run.**
 
+## Start here (current practice, 2026-12)
+
+The procedure further down was written for the first guides. The dataset now has 31 topics per
+state, and the cheap path is scripted. Pick the row that matches the job:
+
+| Job | Do this |
+|---|---|
+| **A new state, every topic** | Add the state to `scripts/data/gather/state-sources.json` (Medicaid payer metadata, the downloaded document, reader notes), then `node scripts/scaffold-state-gather.mjs --state=XX --src=<dir with the PDF>`. It writes the gather directory (brief, check brief, the 80 classes in five batches, payer roster) and exports the national UnitedHealthcare and Humana PDP records. Run one fast agent per batch (5), two reviewers (old8+new4pc, A+B+common6), then `node scripts/land-state.mjs --state=XX --dir=<dir>`, `npm test`, `npm run archive-sources -- --only=<xx>-medicaid`, commit. |
+| **A new topic in covered states** | Copy the newest `data-gathering/<st>-common6-*` folder pattern: one agent per payer document, every class of the topic in one read, one reviewer per payer, `merge-gather.mjs --payers-from=<existing guide>`. Read from `sources/` before the network. |
+| **Checking existing cells** | `node scripts/audit-cells.mjs --state=XX`, review only the flagged checks, `apply-cell-fixes.mjs` (docs/data-audit.md). |
+| **PA approval criteria** | `build-pa-targets.mjs --summary` → extract → adjudicate → `apply-pa-criteria.mjs` (docs/daily-burndown.md item 2). |
+| **State PA law (deadlines, step-therapy exceptions)** | Edit `scripts/data/pa-law/*.json`, `npm run pa-rules:build`, `npm run pa-rules:live` (re-opens every cited page and looks for the recorded quote). |
+| **What to cover next** | `npm run priorities:build` and docs/priority-lists.md (per-state demand signals and gaps). |
+
+Rules that changed since the procedure below was written:
+
+- **One agent per payer document per batch of classes, never one per cell.** A batch is 12 to 22
+  classes; a fast model returns it in about five minutes. Write the brief to a file and launch each
+  agent with a one-line prompt that names the brief, the payer and the batch.
+- **Models:** fast model for reading a document, mid model for the review pass and for legal or
+  web research, the strongest model only for code and for coordination. At most four agents at once.
+- **Only one process writes `src/data/formulary.json`.** Agents write checkpoint files; the
+  coordinator merges. Never let two merges overlap.
+- **Extract before you read.** Try `python3 scripts/source_rows.py <pdf>` first. If the generic
+  layouts read the document, agents review rows instead of pages, and the audit works from day one.
+- **A fact shown to a prescriber needs a check a script can re-run** (the row audit for coverage,
+  the quote trace for statutes). Research with no re-runnable check stays in `docs/research/`.
+
 ## Schema: guides, not a flat file
 
 The file is `{ meta, guides[] }`. Global `meta` holds only `title`, `disclaimer`, `version`,
@@ -53,7 +81,7 @@ downloaded PDF with real page text over a metadata-only "verified" flag.
 
 ## Procedure — checkpoint every source to disk
 
-Run gathering as a Workflow with **one agent per (payer × topic)**, and make each agent **Write its
+(Older shape, kept for single-class updates.) Run gathering with **one agent per payer document**, and make each agent **Write its
 result to a checkpoint file as its final step, before returning.** This is the resilience fix: if a
 later agent or the connection dies, every completed source is already on disk.
 
