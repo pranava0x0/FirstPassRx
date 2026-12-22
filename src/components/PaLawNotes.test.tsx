@@ -82,6 +82,11 @@ describe('PA worksheet: decision deadline and state law', () => {
     expect(await screen.findByTestId('pa-decision-deadline')).toHaveTextContent(/72 hours; urgent or expedited: 24 hours.*formulary exception requests/)
   })
 
+  it('Louisiana commercial: the general deadline carries its caveat', async () => {
+    renderIn('LA', 'commercial-employer', { drug: 'Steglatro', sourceIds: ['x'], outcome: 'pa', reason: 'Prior authorization required' })
+    expect(await screen.findByTestId('pa-decision-deadline')).toHaveTextContent(/5 business days.*general prior authorization deadline; the statute does not name prescription drugs/)
+  })
+
   it('Part D: says the exception clock starts at the supporting statement', async () => {
     renderIn('NY', 'medicare-part-d', { drug: 'Steglatro', sourceIds: ['x'], outcome: 'pa', reason: 'Prior authorization required' })
     expect(await screen.findByTestId('pa-decision-deadline')).toHaveTextContent(/clock starts when the plan receives the prescriber’s supporting statement/)

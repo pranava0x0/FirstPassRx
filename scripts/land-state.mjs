@@ -61,7 +61,7 @@ if (!derivedOnly) {
     const built = fs.statSync(whole).mtimeMs;
     return batchFiles.some((f) => f.startsWith(`${id}-`) && f.endsWith('.json') && fs.statSync(path.join(dir, f)).mtimeMs > built);
   };
-  const toCombine = roster.payers.map((p) => p.id).filter(stale);
+  const toCombine = dry ? [] : roster.payers.map((p) => p.id).filter(stale);
   if (toCombine.length) run(`combine ${toCombine.join(', ')}`, 'python3', [path.join(dir, 'combine.py'), ...toCombine]);
 
   // 1b. A brand-over-generic record implies a generic exists: validate() rejects boglActive without it.
@@ -71,7 +71,7 @@ if (!derivedOnly) {
     const ck = JSON.parse(fs.readFileSync(file, 'utf8'));
     const fixed = (ck.records ?? []).filter((r) => r.boglActive && r.preferredAgent && r.preferredAgent.genericAvailable !== true);
     for (const r of fixed) r.preferredAgent.genericAvailable = true;
-    if (fixed.length) {
+    if (fixed.length && !dry) {
       fs.writeFileSync(file, `${JSON.stringify(ck, null, 2)}\n`);
       console.log(`  set genericAvailable on ${fixed.length} brand-over-generic record(s) in ${id}: ${fixed.map((r) => r.classId).join(', ')}`);
     }
@@ -87,8 +87,12 @@ if (!derivedOnly) {
     console.log(`\n(dry run) ${merged} guides would merge; ${skipped.length} skipped line(s).`);
     process.exit(0);
   }
-  if (merged !== topicIds.length) {
-    console.error(`\n✗ merged ${merged} of ${topicIds.length} topics: a payer is missing records. Fix the checkpoints and re-run (existing guide ids are never overwritten).`);
+  // Guides already in the dataset are never overwritten, so a re-run merges only what is missing.
+  const present = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/formulary.json'), 'utf8')).guides.map((g) => g.id));
+  const absent = topicIds.filter((t) => !present.has(`${state.toLowerCase()}-${taxonomy.topics[t].slug ?? t}`));
+  if (absent.length) {
+    console.error(`\n✗ ${absent.length} of ${topicIds.length} topics did not merge (${absent.join(', ')}): a payer is missing records. Fix the checkpoints and re-run (existing guide ids are never overwritten).`);
+    process.exit(1);
   }
 
   // 3. Reviewed label sigs (deterministic; unmatched picks keep the gatherer's sig and are listed).
