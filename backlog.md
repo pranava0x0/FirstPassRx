@@ -47,7 +47,7 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
   general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
   state's definition of "health care service" and drop the caveat where it covers drugs.
-  (4) `land-state.mjs` and `scaffold-state-gather.mjs` have no tests. (5) Wisconsin nitrofurantoin
+  (4) DONE 2026-12-22: `scripts/tests/state-landing.test.mjs`. (5) Wisconsin nitrofurantoin
   reads "coverage is not confirmed" where the old-generic convention would say covered.
   **Impact: medium. Effort: low.**
 - **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
