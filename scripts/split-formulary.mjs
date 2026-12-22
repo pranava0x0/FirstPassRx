@@ -61,7 +61,9 @@ const catalog = new Map()
 for (const { scopes, labels } of byKey.values()) {
   // A spelling without a " · strength" tail names the product; a pick's label names one strength of
   // it. Prefer the former, or each state that reuses a national plan's pick renames the entry.
-  const bare = (l) => (l.includes(' · ') ? 1 : 0)
+  // Then one with no digits at all: "Atorvastatin" over "Atorvastatin 10 mg, 20 mg", so the picker and
+  // the entry's link read as the product, not as one strength a single plan printed.
+  const bare = (l) => (l.includes(' · ') ? 2 : /\d/.test(l) ? 1 : 0)
   const name = [...labels].sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
   catalog.set(name, scopes)
 }
@@ -69,6 +71,15 @@ for (const { scopes, labels } of byKey.values()) {
 const labels = [...catalog.keys()].sort()
 outputs.set(path.join(outputDir, 'medications.json'),
   '{\n' + labels.map(label => JSON.stringify(label) + ':' + JSON.stringify([...catalog.get(label)].sort())).join(',\n') + '\n}\n')
+
+// Each covered state's ten top Medicare Part D drugs by 2024 claims (CMS), for the entry point from a state
+// into "By medication". Loaded on demand by the view; the names are CMS's, resolved to catalog products there.
+const partD = JSON.parse(fs.readFileSync(path.join(root, 'scripts/data/priorities/aggregates.json'), 'utf8')).cms.states
+const coveredStates = [...new Set(formulary.guides.map((g) => g.stateCode))].sort()
+outputs.set(
+  path.join(outputDir, 'state-top-drugs.json'),
+  JSON.stringify({ year: 2024, source: 'CMS Medicare Part D Prescribers by Geography and Drug, 2024 claims', states: Object.fromEntries(coveredStates.map((st) => [st, partD[st].slice(0, 10).map((r) => [r.drug, r.claims])])) }, null, 1) + '\n',
+)
 
 const expectedPaths = new Set(outputs.keys())
 const existingGuidePaths = fs.existsSync(guidesDir)
