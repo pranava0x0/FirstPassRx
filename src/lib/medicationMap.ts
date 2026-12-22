@@ -359,3 +359,43 @@ export const stateOutcomes = (state: MedState): OutcomeCounts => outcomeCounts(s
 export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedState[] {
   return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
 }
+
+export interface PlanDocument {
+  url: string
+  name: string
+  /** State codes the document's plans are in, sorted. */
+  states: string[]
+  plans: number
+  counts: OutcomeCounts
+}
+
+/**
+ * Plans grouped by the list they are read from, so one national list reads once. Only documents used in
+ * two or more states, most states first. Counts are plans, as everywhere else.
+ */
+export function planDocuments(map: MedMap): PlanDocument[] {
+  const groups = new Map<string, MedPlan[]>()
+  for (const state of map.states)
+    for (const plan of state.plans) {
+      const url = plan.payer.formularyUrl
+      if (url) groups.set(url, [...(groups.get(url) ?? []), plan])
+    }
+  return [...groups]
+    .map(([url, plans]) => {
+      const names = new Map<string, number>()
+      for (const p of plans) {
+        const name = p.payer.productName || p.payer.name
+        names.set(name, (names.get(name) ?? 0) + 1)
+      }
+      return {
+        url,
+        // the wording most plans use; states sometimes print the same list under slightly different names
+        name: [...names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0],
+        states: [...new Set(plans.map((p) => p.stateCode))].sort(),
+        plans: plans.length,
+        counts: outcomeCounts(plans.map((p) => p.status)),
+      }
+    })
+    .filter((d) => d.states.length > 1)
+    .sort((a, b) => b.states.length - a.states.length || a.name.localeCompare(b.name))
+}

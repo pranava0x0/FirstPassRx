@@ -25,6 +25,7 @@ import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PaLawNotes } from './PaLawNotes'
 import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
+import { PlanDocuments } from './PlanDocuments'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -158,6 +159,7 @@ function StatStrip({ map }: { map: MedMap }) {
         name it; it is not the same as excluded. Unconfirmed counts plans we hold no confirmed answer for, including not listed.
       </p>
       <OutcomeTable map={map} />
+      <PlanDocuments map={map} />
     </div>
   )
 }
