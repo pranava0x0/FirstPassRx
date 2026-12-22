@@ -2951,12 +2951,199 @@ def extract_arkansas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
     return arkansas_rows(state.items), stats
 
 
+ID_FLAGS = {"CC", "QTY", "AGE", "DS", "PC", "PAD", "NR"}
+ID_FLAG_RE = re.compile(r"\{([A-Z, ]+)\}")
+ID_WRAP_START_RE = re.compile(r"(?:fumarate|disoproxil|alafenamide|solution|suspension|injection|pack)\b")
+
+
+def page_spans_marked(page: Any) -> list[tuple]:
+    """page_spans, with superscript text wrapped in braces ("fentanyl transdermal {CC}")."""
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        for line in b.get("lines", []):
+            for sp in line["spans"]:
+                if not sp["text"].strip():
+                    continue
+                text = sp["text"]
+                if sp["flags"] & 1:
+                    text = "{" + text.strip() + "} "
+                out.append((sp["bbox"][0], sp["bbox"][1], sp["bbox"][2], sp["bbox"][3], text, sp["font"], sp["size"]))
+    return out
+
+
+def _id_split_flags(text: str) -> tuple[str, list[str]]:
+    flags: list[str] = []
+    for m in ID_FLAG_RE.finditer(text):
+        for token in re.split(r"[,\s]+", m.group(1)):
+            if token in ID_FLAGS and token not in flags:
+                flags.append(token)
+            elif token and token not in ID_FLAGS:
+                raise ValueError(f"Unknown Idaho flag {token!r} in {text!r}")
+    return norm_space(ID_FLAG_RE.sub(" ", text)).rstrip(" ,"), flags
+
+
+class IdahoState:
+    def __init__(self) -> None:
+        self.box: dict[str, Any] = {"name": "", "flags": [], "criteria": []}
+        self.heading_y: Optional[float] = None
+        self.sub: Optional[dict[str, Any]] = None  # shaded subclass row: {name, flags, y}
+        self.last: dict[str, dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+
+
+def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[dict[str, Any]], bool],
+                         cols: tuple[float, float, float], state: IdahoState, page: int,
+                         is_subheading: Callable[[dict[str, Any]], bool] = lambda g: False) -> None:
+    """ID Medicaid PDL: a class heading (outside the table's cells, with superscript criteria codes
+    such as CC, QTY, AGE), a header row, then Preferred Agents | Non-Preferred Agents | Additional
+    Criteria. A product line starts at its column's left edge and wraps 3.6pt further in. The
+    criteria column is kept whole on every row of the class. A shaded full-width row inside the
+    table ("Cholinesterase Inhibitors") heads the products below it.
+    """
+    pref_x, nonpref_x, crit_x = cols
+    for g in segments:
+        text = g["text"]
+        if text.startswith("Preferred Agents") and "Non-Preferred" in " ".join(
+                t["text"] for t in segments if abs(t["y"] - g["y"]) < 2):
+            state.last = {}
+            continue
+        if is_subheading(g):
+            name, flags = _id_split_flags(text)
+            sub = state.sub
+            if sub is not None and g["y"] - sub["y"] < 14:
+                sub["name"] = norm_space(f"{sub['name']} {name}")
+                sub["flags"] += [f for f in flags if f not in sub["flags"]]
+                sub["y"] = g["y"]
+            else:
+                state.sub = {"name": name, "flags": flags, "y": g["y"]}
+            state.last = {}
+            continue
+        if g["x0"] < nonpref_x - 1 and is_heading(g):
+            # A code that wraps onto its own line under the heading is not superscript ("QTY", p.3).
+            name, flags = _id_split_flags(re.sub(r"^((?:CC|QTY|AGE|DS|PC|PAD|NR)(?:,\s*(?:CC|QTY|AGE|DS|PC|PAD|NR))*)$",
+                                                 r"{\1}", text))
+            if state.heading_y is not None and g["y"] - state.heading_y < 14:
+                state.box["name"] = norm_space(f"{state.box['name']} {name}") if name else state.box["name"]
+                state.box["flags"] += [f for f in flags if f not in state.box["flags"]]
+            else:
+                state.box = {"name": name, "flags": flags, "criteria": []}
+                state.last, state.sub = {}, None
+            state.heading_y = g["y"]
+            continue
+        if text.startswith("Non-Preferred Agents") or text.startswith("Additional Criteria"):
+            continue
+        if not state.box["name"]:
+            raise ValueError(f"Idaho product before any class on page {page}: {text}")
+        if g["x0"] >= crit_x - 1:
+            crit = state.box["criteria"]
+            body = text.lstrip("■").strip()
+            if text.startswith("■") or not crit:
+                crit.append(body)
+            else:
+                crit[-1] = norm_space(f"{crit[-1]} {body}")
+            continue
+        col, start = ("pref", pref_x) if g["x0"] < nonpref_x - 1 else ("nonpref", nonpref_x)
+        last = state.last.get(col)
+        # Wraps sit 3.4-3.8pt in; a few products start up to 2.5pt in, so read the word as well.
+        wrapped = g["x0"] > start + 3 or (g["x0"] > start + 2 and re.match(r"[a-z(\d]", text))
+        # Some wraps (HIV combinations, p.23) start at the column edge; read the text instead.
+        if last is not None and not wrapped:
+            prev = ID_FLAG_RE.sub("", last["text"]).rstrip()
+            # A brand name followed by "(" starts a new product even after an unclosed parenthesis
+            # ("INVOKAMET XR (canagliflozin/metformin" has none in the source, p.25).
+            new_brand = re.match(r"[A-Z][A-Z0-9 .-]+ \(", text)
+            wrapped = bool((prev.count("(") > prev.count(")") and not new_brand)
+                           or re.search(r"[-/,]$|\b(?:and|or)$", prev)
+                           or text.startswith("(") or ID_WRAP_START_RE.match(text))
+        if wrapped and last is not None:
+            last["text"] = norm_space(f"{last['text']} {text}")
+            continue
+        if wrapped:
+            raise ValueError(f"Orphaned Idaho continuation on page {page}: {text}")
+        item = {"text": text, "col": col, "section": state.box, "page": page, "sub": state.sub}
+        state.items.append(item)
+        state.last[col] = item
+
+
+def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    mapping = {"QTY": "QL", "AGE": "AGE"}
+    for item in items:
+        box, sub = item["section"], item["sub"] or {"name": "", "flags": []}
+        drug, flags = _id_split_flags(item["text"])
+        flags += [f for f in sub["flags"] if f not in flags]
+        # CC (class/clinical criteria), DS (drug-specific) and PC (criteria for a preferred agent)
+        # are prior-authorization criteria; QTY and AGE are quantity and age limits (PDL p.1 legend).
+        codes = flags + [f for f in box["flags"] if f not in flags]
+        out = []
+        for code in codes:
+            flag = "PA" if code in {"CC", "DS", "PC"} else mapping.get(code)
+            if flag and flag not in out:
+                out.append(flag)
+        notes = []
+        if flags:
+            notes.append(f"codes: {', '.join(flags)}")
+        if box["flags"]:
+            notes.append(f"class codes: {', '.join(box['flags'])}")
+        if box["criteria"]:
+            notes.append("criteria: " + " | ".join(box["criteria"]))
+        raw = " | ".join([t for t in (box["name"], sub["name"]) if t] + [
+            item["text"], "Preferred Agents" if item["col"] == "pref" else "Non-Preferred Agents"])
+        extra = {"subsection": sub["name"]} if sub["name"] else {}
+        rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, out, raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_idaho_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "idaho-pdl-mupdf"
+    state = IdahoState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        cols: Optional[tuple[float, float, float]] = None
+        for pn, page in enumerate(document, start=1):
+            drawings = [d for d in page.get_drawings() if d.get("fill")]
+            header = sorted({round(d["rect"].x0, 1) for d in drawings
+                             if abs(d["fill"][2] - 0.6) < 0.01 and abs(d["fill"][0] - 0.129) < 0.01})
+            if len(header) == 3:
+                cols = (header[0], header[1], header[2])
+            if cols is None:
+                stats["skipped_pages"].append(pn)  # p.1: general information
+                continue
+            # Product cells in the preferred column are filled; a class heading sits outside them.
+            cells = [d["rect"] for d in drawings if d["rect"].x0 < cols[1] - 1 and d["rect"].height > 5 and d["rect"].width > 5]
+            spans = page_spans_marked(page)
+            footer = min([s[1] for s in spans if re.search(r"Page \d+ of \d+", s[4])] + [740])
+            body = [s for s in spans if 100 < s[1] < footer - 1]
+            segments = line_segments(body, gap=10, cuts=(cols[1] - 1, cols[2] - 1))
+
+            # A subclass row is shaded light blue across the preferred and non-preferred cells alike.
+            blue = [d["rect"] for d in drawings if 0.8 < d["fill"][0] < 0.9 and d["fill"][2] > 0.9 and d["rect"].height > 5]
+            shaded = [r for r in blue if r.x0 < cols[0] + 2
+                      and any(abs(o.x0 - cols[1]) < 2 and abs(o.y0 - r.y0) < 1 for o in blue)]
+
+            def is_heading(g: dict[str, Any]) -> bool:
+                mid = g["y"] + 5
+                return not any(r.y0 - 1 <= mid <= r.y1 + 1 for r in cells)
+
+            def is_subheading(g: dict[str, Any]) -> bool:
+                mid = g["y"] + 5
+                return g["x0"] < cols[2] - 1 and any(r.y0 - 1 <= mid <= r.y1 + 1 for r in shaded)
+
+            state.heading_y = None
+            parse_idaho_segments(segments, is_heading, cols, state, pn, is_subheading)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return idaho_rows(state.items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
     ("Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL)", extract_louisiana_pdf),
     ("Arkansas Medicaid Pharmacy Program", extract_arkansas_pdf),
+    ("Idaho Medicaid Preferred Drug List", extract_idaho_pdf),
 ]
 
 
