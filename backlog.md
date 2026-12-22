@@ -11,6 +11,55 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## High
 
+- **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
+  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME). Scaffolded and ready to
+  gather: CO, AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
+  generic one reads about 4,500 junk rows of 9,335). Sources found, not scaffolded: UT, NH, ND, DE
+  (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
+  tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
+  scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ. Loop: `.claude/skills/formulary-data/SKILL.md`.
+  **Impact: high. Effort: about 30 agent-minutes a state.**
+- **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
+  requested by the user) Check every product × state card for the twelve new states, split
+  entries and names, and that "Not a PDL class" / "Not listed on PDL" cells read as unconfirmed.
+  Then: show the state's PA law (`src/data/pa-state-rules.json`, verified entries only) beside a
+  barrier; a per-state summary that scales to 30 states (covered / needs PA / unconfirmed, by payer
+  type) at 375 px; an entry from the per-state priority lists. **Impact: high. Effort: medium.**
+- **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
+  and Nebraska are settled from official pages (WV: pharmacy is carved out of managed care, so the
+  BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
+  list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
+  how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
+- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
+  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
+  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
+  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
+  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
+  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
+  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
+  state's definition of "health care service" and drop the caveat where it covers drugs.
+  (4) `land-state.mjs` and `scaffold-state-gather.mjs` have no tests. (5) Wisconsin nitrofurantoin
+  reads "coverage is not confirmed" where the old-generic convention would say covered.
+  **Impact: medium. Effort: low.**
+- **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
+  were audited against extracted rows (no preferred pick disagreed). The other seven have a
+  registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
+  Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
+- **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
+  the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
+  and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
+  atenolol tablet, and West Virginia's "Estradiol (transdermal patch)"-style spellings (rename or
+  add `\W+` rows). `node scripts/apply-label-sigs.mjs --dry-run`. **Impact: medium. Effort: low.**
+- **Coded PA on a preferred drug: three readings still rest on inference.** (2026-12-22)
+  Checked with official sources on 2026-12-22 (`data-gathering/overnight-2026-12-22/judgment/`).
+  Settled: Wisconsin weight-management drugs need PA even when preferred (ForwardHealth Update
+  2026-15). Still inferred: (1) Wisconsin Praluent and Repatha, where only the PDL's green-cell key
+  and a 2015 Update say PA; (2) Nebraska's CL code, which the state never says is enforced by a
+  request or by a claim edit, so it is recorded as PA only where the criteria ask for a trial or a
+  form (review Redemplo, Tryngolza, Palforzia if those classes are added); (3) Alaska's off-list
+  rule, read from a 2018 draft of 7 AAC 120.140: the adopted text and 7 AAC 120.112(7) (what the
+  prescriber must write) were blocked to scripts and need the in-app browser.
+  **Impact: medium. Effort: low.**
 - **PA letters rewrite — DONE 2026-12-14.** Reviewer-order letter with request kinds
   (new start / already on it / renewal), dated trial rows, prescriber appeal, peer-to-peer
   points, fax cover, per-class guidance and verified state step-therapy citations. Research and
@@ -19,10 +68,12 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
   DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
   re-check the thresholds. **Impact: medium. Effort: medium.**
-- **PA letters: primary-source the remaining state step-therapy laws.** (2026-12-14) CA, TX,
-  MD, PA, TN and DC rest on secondary pages (docs/pa-drafting/research-2026-12/05-state-laws.md);
-  read each on the legislature's site before adding it to `STEP_THERAPY_LAW`. **Impact: medium.
-  Effort: low.**
+- **PA letters: primary-source the remaining state step-therapy laws — mostly DONE 2026-12-22.**
+  `src/data/pa-state-rules.json` now holds 40 verified step-therapy laws and 37 verified PA
+  deadlines, each with a quote that `npm run pa-rules:live` re-finds. Left: Tennessee (law found,
+  quote not read on a primary page), Texas (the statute page is client-rendered, so the live trace
+  cannot match its quote), and the four legislature sites that block scripts (CA, NY, CT, IL: read
+  by hand). **Impact: low. Effort: low.**
 - **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
   triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
   Effort: medium.**
@@ -324,7 +375,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn
   commercial and Medicare cells into deterministic reads, and the first run doubles as an audit of the
   agent-gathered UHC/Humana/Anthem cells. [Plan §1](docs/expansion-plan-2026-11.md). Added 2026-11-22.
-- **All 50 states, then territories, in waves** (high). Wave A (single Medicaid PDL): MN, LA, IN, MS,
+- **All 50 states, then territories, in waves** (high). **Progress 2026-12-22:** 30 jurisdictions
+  have guides; the 21 left and their state (scaffolded, scouted, blocked, not scouted) are in the
+  first item of this section. Original plan: Wave A (single Medicaid PDL): MN, LA, IN, MS,
   SC, ND, AR, WY, AK, VT, KS, MO, ID, MT; IA after its 2026-12-01 move to one Optum PDL. Then hybrid
   (AZ, CO, NE, NJ, NM, UT, NH, DE, CT, ME, WI), per-MCO (HI, OK, OR, NV, RI, SD; WV not researched),
   then PR via Part D PUF, and GU/VI/AS/MP as Part D-only with an explicit "no published Medicaid
@@ -520,8 +573,9 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   (patient-safety-adjacent, but only for a bounded set of ~6-8 classes with real cutoffs).
   **Effort: medium** (new optional schema field + UI treatment + sourcing each cutoff from the FDA
   label, one class at a time — start with osteoporosis given the CrCl relevance). **Cost: zero.**
-- **National coverage: 43 states still have zero guides — needs an explicit prioritization
-  decision, not an assumed default.** Flagged 2026-08-05 after CA shipped; the user was asked which
+- **National coverage — SUPERSEDED 2026-12-22** (the user asked on 2026-12-22 to fill out all
+  states; 21 are left, tracked in the first item of this section). Original note: 43 states still
+  had zero guides and needed a prioritization decision. Flagged 2026-08-05 after CA shipped; the user was asked which
   axis to prioritize by (Medicaid population size, single-statewide-PDL states first — cheaper/
   less error-prone than fragmented per-MCO states, Texas already flagged as a strong candidate on
   this basis — or a specific state list) and hasn't answered yet. Don't pick unilaterally next

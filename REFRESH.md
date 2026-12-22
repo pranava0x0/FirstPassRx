@@ -38,6 +38,28 @@ npm run archive-sources           # when sources changed: snapshot them (live pa
 
 Don't retry blocked hosts in a loop — bot-blocks are a wall, not a transient.
 
+### PA law and demand signals (quarterly, or when a legislature session ends)
+
+```bash
+npm run pa-rules:check            # offline: pa-state-rules.json matches scripts/data/pa-law/*.json
+npm run pa-rules:live             # re-opens every cited statute and looks for the recorded quote
+                                  # (PDFs through PyMuPDF). BLOCKED (CA, NY: 403; CT, IL: TLS chain)
+                                  # is expected; "not on the page" for TX is a client-rendered site.
+npm run priorities:fetch -- --only=signals --refresh --captured-at=YYYY-MM-DD
+npm run priorities:extract -- --only=signals     # add --check to replay the pinned raw files
+npm run priorities:build && npm run priorities:check
+```
+
+Signal sources (Medicaid State Drug Utilization, CMS spending, Washington OIC prior-authorization
+report, CDC BRFSS, FDA NDC) are pinned in `scripts/data/priorities/signal-sources.json`; a new
+year means a new URL there, then `--refresh`. `docs/prescribing-priorities.md` has the method.
+
+### A new state
+
+`scripts/data/gather/state-sources.json` entry → `node scripts/scaffold-state-gather.mjs --state=XX
+--src=<dir with pdl.pdf>` → five Haiku batches and two Sonnet reviews → `node scripts/land-state.mjs
+--state=XX --dir=data-gathering/xx-all-<date>`. The `formulary-data` skill has the whole loop.
+
 ## 3. Gap report (the actual deliverable)
 
 Per guide (`ma-inhalers`, `md-menopause`, …), report:

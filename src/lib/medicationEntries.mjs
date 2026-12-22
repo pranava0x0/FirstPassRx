@@ -107,14 +107,23 @@ export function brandAliases(records, labels) {
   }
   const out = {}
   const resolve = (k) => { let seen = 0; while (out[k] && seen++ < 5) k = out[k]; return k }
-  for (const [bare, fulls] of bareToFull) if (fulls.size === 1) out[bare] = [...fulls][0]
+  // One brand is one product when its spellings differ only by a form word one of them leaves out
+  // ("Farxiga (dapagliflozin)" and "Farxiga (dapagliflozin tablet)"); two real forms stay apart.
+  const brandFull = new Map()
+  for (const [bare, fulls] of bareToFull) {
+    if (new Set([...fulls].map(baseOf)).size !== 1) continue
+    const withForm = [...fulls].filter((f) => formOf(f))
+    if (new Set(withForm.map(formOf)).size > 1) continue
+    brandFull.set(bare, withForm[0] ?? [...fulls][0])
+  }
+  for (const [bare, full] of brandFull) out[bare] = full
   const keys = new Set([...(labels ?? [])].map(rawProductKey))
   // a bare brand with a form ("Dovato® tabs" → "dovato ~po") joins the brand's product, keeping its form
   for (const k of keys) {
     const b = baseOf(k)
     const f = formOf(k)
-    if (!f || b.includes(' ') || bareToFull.get(b)?.size !== 1) continue
-    const full = [...bareToFull.get(b)][0]
+    if (!f || b.includes(' ') || !brandFull.has(b)) continue
+    const full = brandFull.get(b)
     if (formOf(full) && formOf(full) !== f) continue // "Adderall XR" is not the IR Adderall pick
     out[k] = [...new Set([...full.split(' '), ...f.split(' ')])].sort().join(' ')
   }

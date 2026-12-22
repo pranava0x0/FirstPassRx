@@ -1,0 +1,1186 @@
+{
+  "id": "wi-adhd",
+  "label": "WI · ADHD",
+  "stateCode": "WI",
+  "region": "Wisconsin",
+  "topicId": "adhd",
+  "topic": "ADHD",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-22",
+  "capturedAt": "2026-12-22",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "id": "wi-medicaid",
+      "name": "Wisconsin Medicaid",
+      "shortName": "WI Medicaid",
+      "aka": "Wisconsin Medicaid, BadgerCare Plus Standard, SeniorCare; ForwardHealth; Wisconsin Department of Health Services",
+      "pbm": "State-administered",
+      "productName": "Preferred Drug List - Quick Reference",
+      "formularyId": "Wisconsin Medicaid, BadgerCare Plus Standard, and SeniorCare Preferred Drug List - Quick Reference, revised 11/12/2026, effective 11/01/2026",
+      "formularyUrl": "https://www.forwardhealth.wi.gov/WIPortal/content/provider/medicaid/pharmacy/pdl/pdfs/quickref11122026.pdf.spage"
+    },
+    {
+      "id": "uhc-wi",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "stimulant-mph",
+      "name": "Methylphenidate stimulants",
+      "shortName": "MPH",
+      "plainName": "Methylphenidate (Ritalin/Concerta type)",
+      "description": "CNS stimulants in the methylphenidate family: methylphenidate IR/ER (Ritalin, Concerta, Metadate, Aptensio, Jornay PM, Quillichew, Cotempla), dexmethylphenidate IR/ER (Focalin), serdexmethylphenidate/dexmethylphenidate (Azstarys), methylphenidate patch (Daytrana).",
+      "plainDescription": "A stimulant pill or patch for ADHD from the Ritalin/Concerta family.",
+      "indication": "ADHD",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "stimulant-amph",
+      "name": "Amphetamine stimulants",
+      "shortName": "AMPH",
+      "plainName": "Amphetamine (Adderall/Vyvanse type)",
+      "description": "CNS stimulants in the amphetamine family: mixed amphetamine salts IR/ER (Adderall, Adderall XR, Mydayis), lisdexamfetamine (Vyvanse, capsule and chewable), dextroamphetamine (Dexedrine, Zenzedi, Xelstrym patch), amphetamine sulfate (Evekeo), amphetamine ER (Adzenys, Dyanavel).",
+      "plainDescription": "A stimulant for ADHD from the Adderall/Vyvanse family.",
+      "indication": "ADHD",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "adhd-nonstimulant",
+      "name": "Non-stimulant ADHD agents",
+      "shortName": "NON-STIM",
+      "plainName": "Non-stimulant",
+      "description": "Non-stimulant ADHD agents: atomoxetine (Strattera), viloxazine ER (Qelbree), guanfacine ER (Intuniv), clonidine ER (Kapvay).",
+      "plainDescription": "A daily ADHD medicine that is not a stimulant.",
+      "indication": "ADHD",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "stimulant-mph",
+      "preferredAgent": {
+        "inn": "Methylphenidate (immediate-release tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "Children 6+: 5 mg by mouth twice daily before breakfast and lunch, raised by 5-10 mg weekly; max 60 mg/day. Adults: 20-30 mg/day in 2 or 3 divided doses 30-45 minutes before meals (label).",
+        "sigShort": "5 mg BID, titrate",
+        "plainSig": "One pill before breakfast and one before lunch; the dose goes up slowly."
+      },
+      "preferredRestriction": "Diagnosis restriction (DR, p. 13)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Dexmethylphenidate tablet",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dexmethylphenidate ER capsule",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER tablet (generic Concerta)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER tablet (generic Metadate ER / Methylin ER)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate LA capsule (generic Ritalin LA)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate chewable tablet (generic Methylin chewable)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate CD",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate solution (generic Methylin solution)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylin solution",
+          "note": "Preferred, DR; SeniorCare non-coverage (SCN) marker (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Quillichew ER",
+          "note": "Preferred, DR; SCN marker (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Quillivant XR",
+          "note": "Preferred, DR; SCN marker (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate patch (generic Daytrana)",
+          "note": "Preferred, DR; SCN marker (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Methylphenidate ER capsule (generic Aptensio XR)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER tablet (generic Relexxii)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER ODT (generic Cotempla XR)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Azstarys",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Cotempla XR",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Jornay PM",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Relexxii ER",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 13 (Stimulants). Key p. 1: P = preferred, NP = not preferred (PA required), DR = diagnosis restriction (the PDL does not say which diagnoses qualify), SCN = SeniorCare non-coverage. The PDL prints no strength or sig; 5 mg BID is the label starting dose for immediate-release methylphenidate. Pick is the generic IR tablet (cheapest preferred methylphenidate). Brand Ritalin is not printed as its own line; the generic-named Gen-Ritalin tablet is preferred. The class description's Focalin is printed as dexmethylphenidate (preferred). Alternatives and PA items listed as printed, both capped under 15 (12 and 7). [Review 2026-12-22: DR is printed on every stimulant row on p. 13; the PDL does not state which diagnoses qualify, so the earlier 'labeled ADHD diagnosis' wording was removed.]",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "wi-medicaid"
+    },
+    {
+      "classId": "stimulant-amph",
+      "preferredAgent": {
+        "inn": "Lisdexamfetamine (capsule)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "30 mg",
+        "sig": "1 capsule by mouth once daily in the morning; adjust per label",
+        "sigShort": "30 mg QAM",
+        "plainSig": "One capsule each morning."
+      },
+      "preferredRestriction": "Diagnosis restriction (DR, p. 13)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Lisdexamfetamine chewable tablet (generic Vyvanse chewable)",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Vyvanse capsule",
+          "note": "Preferred, DR (PDL p. 13); also on the brand-with-generic-copay list (PDL p. 14)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Vyvanse chewable tablet",
+          "note": "Preferred, DR (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Adderall (dextroamphetamine-amphetamine, immediate-release)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker; PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Amphetamine/dextroamphetamine (mixed amphetamine salts, immediate-release tablet)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine-amphetamine ER (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Adderall XR",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine-amphetamine ER (generic Mydayis ER)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Amphetamine sulfate (generic Evekeo)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Evekeo",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine (immediate-release)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Zenzedi",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine ER",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine solution",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker; PA not required for members 6 years and younger (footnote *)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Adzenys XR ODT",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Amphetamine ER ODT (generic Adzenys XR ODT)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dyanavel XR",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Xelstrym Patch (dextroamphetamine)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; diagnosis restriction (DR); SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 13 (Stimulants, amphetamine and lisdexamfetamine products) and p. 14 (brand-with-generic-copay list). Key p. 1: P, NP, DR and SCN as above; footnote * on p. 13: PA is not required for members 6 years and younger. Pick is generic lisdexamfetamine capsule, which is printed as preferred with DR. The PDL does not print a strength or sig; 30 mg once each morning is the label starting dose for ADHD. Vyvanse (brand) appears on the brand-with-generic-copay list on p. 14, so the brand is covered with a generic copay; it is not marked as a brand-before-generic requirement and boglActive stays false. Amphetamine-family PA items are capped at 15: Arynta solution, Dexedrine Spansule and methamphetamine (not in the class description) were left out and are on p. 13 as NP with DR. [Review 2026-12-22: DR wording now as printed. Mixed amphetamine salts IR (generic and Adderall) are NP, so the P lisdexamfetamine capsule stays the pick. Pick is a P row with DR; Vyvanse brand and generic are both P, so no BOGL.]",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "wi-medicaid"
+    },
+    {
+      "classId": "adhd-nonstimulant",
+      "preferredAgent": {
+        "inn": "Atomoxetine (capsule)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "40 mg",
+        "sig": "Under 70 kg: 0.5 mg/kg/day, raised after at least 3 days to about 1.2 mg/kg/day. 70 kg and over: 40 mg daily, raised after at least 3 days to 80 mg daily; max 100 mg/day. Once daily in the morning or split morning and late afternoon (label).",
+        "sigShort": "0.5 mg/kg QD (40 mg if 70 kg+), titrate",
+        "plainSig": "One capsule a day; the dose goes up after a few days."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Clonidine ER tablet",
+          "note": "Preferred, no PA (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Guanfacine ER tablet",
+          "note": "Preferred, no PA (PDL p. 13)",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Atomoxetine solution (generic Atoncy solution)",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Atoncy solution",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Onyda XR suspension",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Qelbree ER",
+          "outcome": "pa",
+          "reason": "Not preferred (NP, p. 13); prior authorization required; SCN marker",
+          "sourceIds": [
+            "wi-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 13 (Stimulants, Related Agents). Atomoxetine, clonidine ER and guanfacine ER are printed as preferred with no DR or PA. The PDL prints no strength or sig; 40 mg once daily is the label starting dose for adult atomoxetine. Brand Strattera, Intuniv and Kapvay are not printed; the generic-named products are the printed lines.",
+      "sourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "wi-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "wi-medicaid"
+    },
+    {
+      "classId": "stimulant-mph",
+      "preferredAgent": {
+        "inn": "Methylphenidate hydrochloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "Children 6+: 5 mg by mouth twice daily before breakfast and lunch, raised by 5-10 mg weekly; max 60 mg/day. Adults: 20-30 mg/day in 2 or 3 divided doses 30-45 minutes before meals (label).",
+        "sigShort": "5 mg BID, titrate",
+        "plainSig": "One pill before breakfast and one before lunch; the dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": false,
+      "tier": "Tier 1 (generic)",
+      "alternatives": [
+        {
+          "drug": "Dexmethylphenidate hydrochloride tablet (generic Focalin)",
+          "note": "Tier 1, no PA/QL flag (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate hydrochloride oral solution",
+          "note": "Tier 1, no flag (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate hydrochloride oral tablet chewable",
+          "note": "Tier 3, no flag (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER oral tablet (osm) 18, 27, 36, 54 mg (generic Concerta)",
+          "note": "Tier 2, QL (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER capsule (cd) (generic Metadate CD)",
+          "note": "Tier 2, QL (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER capsule (la) (generic Ritalin LA)",
+          "note": "Tier 2, QL (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER oral tablet (generic)",
+          "note": "Tier 2, QL (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dexmethylphenidate hydrochloride ER (generic Focalin XR)",
+          "note": "Tier 2, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Onyda XR (methylphenidate ER suspension)",
+          "note": "Tier 3, QL (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Focalin (brand dexmethylphenidate)",
+          "note": "Tier 4 (may be covered in select benefits only), p.22",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Concerta (methylphenidate ER, brand)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Metadate CD",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Cotempla XR-ODT",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Aptensio XR",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER (osm) 45 mg, 63 mg",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER (osm) 72 mg",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER (xr) oral tablet",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate ER oral tablet 24 hour",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Ritalin (brand methylphenidate)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Ritalin LA",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Quillichew ER",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Quillivant XR",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Relexxii",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Jornay PM",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL (p.22); tier 3",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Azstarys (serdexmethylphenidate/dexmethylphenidate)",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL (p.22); tier 3",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "Step therapy flag printed on Jornay PM and Azstarys (p.22).",
+      "verification": "verified",
+      "verificationNote": "Read from the PDL text layer, pp.22-23 (section 'Central Nervous System Agents - Drugs for Attention Deficit Disorder'). Legend p.5: E = may be excluded from coverage or subject to PA in CT, NJ and NY; ST = step therapy; QL = quantity limit. E-flagged brands are recorded as outcome 'pa' because the legend names PA as the NY mechanism; the document does not separate exclusion from PA. Concerta brand is E-flagged while generic methylphenidate ER (osm) is covered tier 2 QL, so the plan does not prefer the brand (boglActive false). Daytrana and Adhansia do not appear in this PDL text. Methylin (tier 4) is not separately assessed. Sig is standard FDA labeling, not the PDL. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-wi"
+    },
+    {
+      "classId": "stimulant-amph",
+      "preferredAgent": {
+        "inn": "Amphetamine-dextroamphetamine (mixed amphetamine salts)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "Ages 6+: 5 mg by mouth once or twice daily, raised by 5 mg weekly; first dose on waking, extra doses 4 to 6 hours apart. Ages 3-5: start 2.5 mg daily (label).",
+        "sigShort": "5 mg QD-BID, titrate",
+        "plainSig": "One pill in the morning (and sometimes one more 4 to 6 hours later); the dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": "Not BOGL: brand Vyvanse is E-flagged; generic lisdexamfetamine is covered (tier 3 QL). Plan does not prefer the brand.",
+      "noCoveredAgent": false,
+      "tier": "Tier 1 (generic)",
+      "alternatives": [
+        {
+          "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR)",
+          "note": "Tier 2, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Amphetamine sulfate (generic Evekeo)",
+          "note": "Tier 2, no flag (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine sulfate tablet 5 mg, 10 mg",
+          "note": "Tier 2, no flag (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine sulfate ER capsule 5 mg",
+          "note": "Tier 2, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine sulfate ER capsule 10 mg, 15 mg",
+          "note": "Tier 3, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Amphet-dextroamphet 3-bead ER capsule (generic Mydayis)",
+          "note": "Tier 3, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Lisdexamfetamine dimesylate (generic Vyvanse)",
+          "note": "Tier 3, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Adderall (brand)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Adderall XR",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Adzenys XR-ODT",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dyanavel XR (amphetamine ER tablet)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Evekeo (amphetamine sulfate, brand)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dexedrine (brand dextroamphetamine)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine sulfate tablet 7.5 mg, 15 mg, 20 mg, 30 mg, 2.5 mg",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Mydayis",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zenzedi",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Vyvanse (brand lisdexamfetamine)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read from PDL text layer, pp.22-23. Legend p.5 (E, ST, QL). Generic amphetamine-dextroamphetamine IR tablet is tier 1 with no flag. Vyvanse brand is E-flagged while generic lisdexamfetamine is covered tier 3 QL; the plan does not prefer the brand, so boglActive false. Sig is standard FDA labeling, not the PDL. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-wi"
+    },
+    {
+      "classId": "adhd-nonstimulant",
+      "preferredAgent": {
+        "inn": "Guanfacine extended-release",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "1 mg",
+        "sig": "1 mg by mouth once daily, raised by no more than 1 mg a week; usual 1-4 mg/day (ages 6-12) or up to 7 mg/day (ages 13-17). Swallow whole; do not stop suddenly (label).",
+        "sigShort": "1 mg QD, titrate",
+        "plainSig": "One pill a day, swallowed whole; do not stop suddenly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": false,
+      "tier": "Tier 2 (generic)",
+      "alternatives": [
+        {
+          "drug": "Clonidine hydrochloride ER (generic Kapvay)",
+          "note": "Tier 2, no flag (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Atomoxetine hydrochloride (generic Strattera)",
+          "note": "Tier 3, QL (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Strattera (atomoxetine, brand)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Qelbree (viloxazine ER)",
+          "outcome": "pa",
+          "reason": "PA required and E flag (p.23); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Intuniv (guanfacine ER, brand)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Kapvay (clonidine ER, brand, 0.1 mg)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.22)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read from PDL text layer, pp.22-23. Generic guanfacine ER is tier 2 with no flag; brands Intuniv and Kapvay are E-flagged; Qelbree is PA+QL. Atomoxetine (generic) is tier 3 QL. Sig is standard FDA labeling, not the PDL. [Sonnet check 2026-10-21: spot-checked p.22: guanfacine ER tier 2, clonidine ER tier 2, atomoxetine tier 3 QL; Qelbree E/PA (p.23) - match.] [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-wi"
+    },
+    {
+      "classId": "stimulant-mph",
+      "preferredAgent": {
+        "inn": "Methylphenidate HCl (immediate-release)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg, 10 mg, 20 mg tablet",
+        "sig": "Children 6+: 5 mg by mouth twice daily before breakfast and lunch, raised by 5-10 mg weekly; max 60 mg/day. Adults: 20-30 mg/day in 2 or 3 divided doses 30-45 minutes before meals (label).",
+        "sigShort": "5 mg BID, titrate",
+        "plainSig": "One pill before breakfast and one before lunch; the dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3 (per document)",
+      "alternatives": [
+        {
+          "drug": "Dexmethylphenidate IR tablet (2.5 mg, 5 mg, 10 mg)",
+          "note": "Tier 3, QL 60 per 30 days (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methylphenidate HCl ER tablet (10 mg, 20 mg)",
+          "note": "Tier 3, QL 180 per 30 days (10 mg) / 90 per 30 days (20 mg) (page 52)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Methylphenidate IR tablet chosen as the lowest-barrier generic with no PA (all three methylphenidate-family generics listed carry Tier 3 and QL only). Document shows: methylphenidate HCl 5/10/20 mg tablet, Tier 3, QL 90 per 30 days (page 52); dexmethylphenidate tablet, Tier 3, QL 60 per 30 days (page 51); methylphenidate HCl ER tablets 10 mg and 20 mg, Tier 3 (page 52). Not listed in the document: Concerta, Ritalin, Focalin, Daytrana, Azstarys, Jornay PM, Aptensio and other brands; not assessed (document does not state it is a complete list). Strengths and sig are not printed for these lines; sig is standard label dosing. QL is not a PA barrier and is not in preferredRestriction. [Sonnet check 2026-10-21: spot-checked tiers and QL against pp.46-52; no change.] [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "stimulant-amph",
+      "preferredAgent": {
+        "inn": "Dextroamphetamine-amphetamine (mixed salts, immediate-release)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg to 20 mg, 30 mg tablet",
+        "sig": "Ages 6+: 5 mg by mouth once or twice daily, raised by 5 mg weekly; first dose on waking, extra doses 4 to 6 hours apart. Ages 3-5: start 2.5 mg daily (label).",
+        "sigShort": "5 mg QD-BID, titrate",
+        "plainSig": "One pill in the morning (and sometimes one more 4 to 6 hours later); the dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3 (per document)",
+      "alternatives": [
+        {
+          "drug": "Dextroamphetamine-amphetamine ER capsule (5 mg, 10 mg, 15 mg)",
+          "note": "Tier 3, QL 30 per 30 days (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine-amphetamine ER capsule (20 mg, 25 mg, 30 mg)",
+          "note": "Tier 3, QL 60 per 30 days (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine-amphetamine IR tablet (30 mg)",
+          "note": "Tier 3, QL 60 per 30 days (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Dextroamphetamine sulfate IR tablet (2.5 mg to 30 mg)",
+          "note": "Tier 4, QL (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Mixed-salts IR tablet chosen as the lowest-barrier generic with no PA. Document lines on page 51: dextroamphetamine-amphetamine tablet 5/7.5/10/12.5/15/20 mg, Tier 3, QL 90 per 30 days; ER capsules and 30 mg tablet as listed in alternatives. Not listed in the document: Adderall, Adderall XR, Mydayis, Vyvanse (lisdexamfetamine), Evekeo, Zenzedi, Adzenys, Dyanavel, Xelstrym; not assessed. Strengths and sig are not printed for the preferred line; sig is standard label dosing. QL is not a PA barrier. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "adhd-nonstimulant",
+      "preferredAgent": {
+        "inn": "Guanfacine ER",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "1 mg, 2 mg, 3 mg, 4 mg ER tablet",
+        "sig": "1 mg by mouth once daily, raised by no more than 1 mg a week; usual 1-4 mg/day (ages 6-12) or up to 7 mg/day (ages 13-17). Swallow whole; do not stop suddenly (label).",
+        "sigShort": "1 mg QD, titrate",
+        "plainSig": "One pill a day, swallowed whole; do not stop suddenly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2 (per document)",
+      "alternatives": [
+        {
+          "drug": "Atomoxetine capsule (10 mg to 100 mg)",
+          "note": "Tier 4, QL 60 per 30 days (10-40 mg) / 30 per 30 days (60-100 mg) (page 51)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Guanfacine ER tablet (page 52: Tier 2, QL 30 per 30 days) chosen as the lowest-tier non-stimulant with no PA. Atomoxetine capsules (page 51) are covered at Tier 4 and are listed as an alternative. Not on this list: Qelbree (viloxazine), Kapvay (clonidine ER), Intuniv brand. The guanfacine 1 mg and 2 mg IR tablet (page 47, Tier 2) and clonidine IR tablets and patch (pages 46-47) are not ADHD extended-release products and are excluded from alternatives. Not assessed: brands absent from the document. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "wi-medicaid-pdl-2026-11",
+      "label": "Wisconsin Medicaid, BadgerCare Plus Standard, and SeniorCare Preferred Drug List - Quick Reference, revised 11/12/2026, effective 11/01/2026",
+      "publisher": "Wisconsin Department of Health Services (ForwardHealth)",
+      "type": "gov",
+      "url": "https://www.forwardhealth.wi.gov/WIPortal/content/provider/medicaid/pharmacy/pdl/pdfs/quickref11122026.pdf.spage",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ny-uhc-commercial-newtopics-2026-10",
+      "label": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

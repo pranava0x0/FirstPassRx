@@ -1,0 +1,325 @@
+{
+  "id": "wv-weight",
+  "label": "WV · Weight loss",
+  "stateCode": "WV",
+  "region": "West Virginia",
+  "topicId": "weight",
+  "topic": "Weight loss",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-22",
+  "capturedAt": "2026-12-22",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "id": "wv-medicaid",
+      "name": "West Virginia Medicaid",
+      "shortName": "WV Medicaid",
+      "aka": "West Virginia Medicaid; Bureau for Medical Services (BMS), Office of Pharmacy Services; also covers Mountain Health Trust and Mountain Health Promise members, because outpatient pharmacy is carved out of managed care and paid fee-for-service",
+      "pbm": "State-administered (BMS; Change Healthcare supports PDL development per BMS page)",
+      "productName": "Preferred Drug List and Prior Authorization Criteria",
+      "formularyId": "West Virginia Preferred Drug List and Prior Authorization Criteria, Q4 v7, effective 10/1/2026",
+      "formularyUrl": "https://bms.wv.gov/media/41460/download?inline"
+    },
+    {
+      "id": "uhc-wv",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "aom-glp1",
+      "name": "GLP-1-based anti-obesity medications",
+      "shortName": "GLP-1 AOM",
+      "plainName": "GLP-1 for weight loss",
+      "description": "Injectable or oral GLP-1/GIP agents labeled for chronic weight management (NOT their diabetes-labeled versions): semaglutide (Wegovy, including Wegovy tablets), tirzepatide (Zepbound), liraglutide (Saxenda). Many plans exclude weight-loss drugs entirely; an exclusion is a valid finding (outcome nonformulary).",
+      "plainDescription": "A weekly shot (or daily pill) for weight loss, like Wegovy or Zepbound.",
+      "indication": "Chronic weight management (obesity)",
+      "sourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ]
+    },
+    {
+      "id": "aom-oral",
+      "name": "Oral anti-obesity medications",
+      "shortName": "ORAL AOM",
+      "plainName": "Weight-loss pill",
+      "description": "Oral anti-obesity agents: phentermine (Adipex-P, Lomaira), phentermine/topiramate ER (Qsymia), naltrexone/bupropion ER (Contrave), orlistat (Xenical). Many plans exclude weight-loss drugs; an exclusion is a valid finding (outcome nonformulary).",
+      "plainDescription": "A pill for weight loss, like phentermine or Contrave.",
+      "indication": "Chronic weight management (obesity)",
+      "sourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "aom-glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (weight management)",
+        "brand": "Wegovy",
+        "genericAvailable": false,
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg by subcutaneous injection once weekly for 4 weeks, then increase per label",
+        "sigShort": "0.25 mg SC weekly",
+        "plainSig": "A weekly shot, starting low."
+      },
+      "preferredRestriction": "Wegovy is printed preferred only under the MACE reduction and MASH headings (PDF p. 44) and Zepbound only under obstructive sleep apnea (PDF p. 47), each with criteria on the PA Criteria page. Weight-loss coverage is not confirmed: the PDL prints none, and a state Medicaid program may exclude weight-loss drugs.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Listed only for cardiovascular risk reduction/MASH (Wegovy) and sleep apnea (Zepbound) (PDF p. 44, 47); not listed for weight loss",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "PDF p. 44, 47 and 62. WEGOVY (injection, tablets) is printed preferred under MACE reduction GLP-1 agonists and under MASH (PDF p. 44; printed 43); ZEPBOUND is printed preferred under obstructive sleep apnea (PDF p. 47; printed 46). Both also appear in the Miscellaneous Covered Agents list (PDF p. 62). Neither the PDL nor its legend states weight-management coverage or an exclusion, so the weight-management tier is not confirmed. Saxenda is not printed. Wegovy 0.25 mg is the class reference product.",
+      "sourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "noCoveredAgent": true,
+      "payerId": "wv-medicaid"
+    },
+    {
+      "classId": "aom-oral",
+      "preferredAgent": {
+        "inn": "Phentermine (weight management)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "37.5 mg tablet",
+        "sig": "1 tablet (37.5 mg) by mouth once daily before breakfast",
+        "sigShort": "37.5 mg QD",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": "None of the oral weight-loss products is printed on the PDL, and the PDL does not state whether weight-loss drugs are covered; coverage is not confirmed.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not listed on PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Keyword search of all 62 PDF pages. No phentermine, phentermine/topiramate (Qsymia), naltrexone/bupropion (Contrave) or orlistat product is printed (only VIVITROL, naltrexone for alcohol and opioid use, appears). The PDL does not state a weight-loss exclusion or coverage. Coverage of oral weight-loss drugs is not confirmed. Phentermine is a controlled substance, and no day-supply or quantity limit is printed for it, so none is recorded.",
+      "sourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "wv-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "noCoveredAgent": true,
+      "payerId": "wv-medicaid"
+    },
+    {
+      "classId": "aom-glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (weight management)",
+        "brand": "Wegovy",
+        "genericAvailable": false,
+        "strength": "2.4 mg",
+        "sig": "2.4 mg by subcutaneous injection once weekly (chronic weight management labeling)",
+        "sigShort": "2.4 mg SC weekly",
+        "plainSig": "A weekly shot for weight loss."
+      },
+      "preferredRestriction": "No weight-loss GLP-1 (Wegovy, Zepbound, Saxenda) appears on this plan's 2026 PDL; coverage likely excluded (confirm with plan)",
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": true,
+      "tier": "Not listed on this PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Searched full PDL text for Wegovy, Zepbound, Saxenda, semaglutide, tirzepatide, liraglutide, and weight/obesity terms. No weight-management GLP-1 is listed. Diabetes-labeled GLP-1s appear on p.31 (Ozempic PA+QL, Rybelsus PA+QL, Trulicity PA+QL, Mounjaro PA+QL, generic liraglutide 18 mg/3 mL pen PA+QL) and are not counted as weight-loss coverage. The document says it is not a complete list, so absence is recorded as not listed, not as nonformulary. Confirm with plan. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-wv"
+    },
+    {
+      "classId": "aom-oral",
+      "preferredAgent": {
+        "inn": "Phentermine hydrochloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "37.5 mg",
+        "sig": "37.5 mg by mouth once daily before breakfast (label)",
+        "sigShort": "37.5 mg QD",
+        "plainSig": "One small pill once a day, in the morning."
+      },
+      "preferredRestriction": "No oral weight-loss agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) appears on this plan's 2026 PDL; coverage likely excluded (confirm with plan)",
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": true,
+      "tier": "Not listed on this PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Searched full PDL text for phentermine, Adipex, Lomaira, Qsymia (phentermine/topiramate), Contrave (naltrexone/bupropion), orlistat/Xenical, diethylpropion, phendimetrazine, benzphetamine: none listed. The document says it is not a complete list, so absence is recorded as not listed, not as nonformulary. Confirm with plan. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-wv"
+    },
+    {
+      "classId": "aom-glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (weight management)",
+        "brand": "Wegovy",
+        "genericAvailable": false,
+        "strength": "Standard label dosing",
+        "sig": "As directed per FDA label (weight management; dose not stated in document)",
+        "sigShort": "Per label",
+        "plainSig": "Taken as your doctor directs."
+      },
+      "preferredRestriction": "No weight-loss GLP-1 appears on this plan's 2026 list (Wegovy, Zepbound, Saxenda absent); coverage likely excluded (confirm with plan). Part D generally excludes weight-loss drugs; the document does not state this exclusion.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not on plan list",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Weight-loss GLP-1s are not on this plan's list. Wegovy, Zepbound and Saxenda do not appear anywhere in the document (full text searched). Mounjaro (page 43) and Ozempic (page 44) are listed under the Blood Glucose Regulators category (page 42) with PA and QL; the document does not give them a weight-management indication, so they are not treated as covered weight-loss options. The document contains no statement that it is a complete list, so absence is recorded as a finding to confirm, not a stated exclusion. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "noCoveredAgent": true,
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "aom-oral",
+      "preferredAgent": {
+        "inn": "Phentermine (weight management)",
+        "brand": "Adipex-P",
+        "genericAvailable": true,
+        "strength": "Standard label dosing",
+        "sig": "As directed per FDA label (weight management; dose not stated in document)",
+        "sigShort": "Per label",
+        "plainSig": "Taken as your doctor directs."
+      },
+      "preferredRestriction": "No oral weight-loss agent appears on this plan's 2026 list (phentermine, Qsymia, Contrave, orlistat absent); coverage likely excluded (confirm with plan). Part D generally excludes weight-loss drugs; the document does not state this exclusion.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not on plan list",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "No phentermine, phentermine/topiramate (Qsymia), naltrexone/bupropion ER (Contrave) or orlistat (Xenical) line appears in the document (full text searched). Lines that look similar but are not weight-loss agents: naltrexone 50 mg tablet (anti-addiction, Tier 2, page 13), bupropion SR/ER (smoking deterrent, Tier 3, pages 13 and 21-22), topiramate tablet and solution (anticonvulsant, page 20). The document contains no statement that it is a complete list, so absence is recorded as a finding to confirm, not a stated exclusion. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "noCoveredAgent": true,
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "wv-medicaid-pdl-2026-10",
+      "label": "West Virginia Preferred Drug List and Prior Authorization Criteria, Q4 v7, effective 10/1/2026",
+      "publisher": "West Virginia Bureau for Medical Services",
+      "type": "gov",
+      "url": "https://bms.wv.gov/media/41460/download?inline",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ny-uhc-commercial-newtopics-2026-10",
+      "label": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

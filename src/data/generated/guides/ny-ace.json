@@ -509,6 +509,20 @@
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ]
+        },
+        {
+          "drug": "LOTENSIN (brand benazepril)",
+          "note": "Tier 4 on p.20, no PA, step or QL printed",
+          "sourceIds": [
+            "ny-uhc-commercial-pdl-2026-01"
+          ]
+        },
+        {
+          "drug": "LOTENSIN HCT (brand benazepril-hydrochlorothiazide)",
+          "note": "Tier 4 on p.20, no PA, step or QL printed",
+          "sourceIds": [
+            "ny-uhc-commercial-pdl-2026-01"
+          ]
         }
       ],
       "paRequired": [
@@ -522,7 +536,7 @@
         },
         {
           "drug": "ALTACE (brand ramipril)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded from coverage or subject to PA in CT, NJ, and NY (this PDL's footprint); generic ramipril is Tier 1 unrestricted",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -530,7 +544,7 @@
         },
         {
           "drug": "VASOTEC (brand enalapril)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic enalapril tablet is Tier 1 unrestricted",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -538,7 +552,7 @@
         },
         {
           "drug": "VASERETIC (enalapril-hydrochlorothiazide brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic enalapril-hydrochlorothiazide combo is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -546,7 +560,7 @@
         },
         {
           "drug": "ZESTRIL (brand lisinopril)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic lisinopril is Tier 1 unrestricted",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
@@ -554,24 +568,8 @@
         },
         {
           "drug": "ZESTORETIC (brand lisinopril-hydrochlorothiazide)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Marked 'E' - excluded/PA in NY; generic lisinopril-hydrochlorothiazide combo carries no such flag on this page",
-          "sourceIds": [
-            "ny-uhc-commercial-pdl-2026-01"
-          ]
-        },
-        {
-          "drug": "LOTENSIN (brand benazepril)",
-          "outcome": "nonformulary",
-          "reason": "Tier 4 (highest cost tier), no generic equivalent needed since benazepril generic is Tier 1 unrestricted",
-          "sourceIds": [
-            "ny-uhc-commercial-pdl-2026-01"
-          ]
-        },
-        {
-          "drug": "LOTENSIN HCT (brand benazepril-hydrochlorothiazide)",
-          "outcome": "nonformulary",
-          "reason": "Tier 4 (highest cost tier); generic benazepril-hydrochlorothiazide is Tier 1",
           "sourceIds": [
             "ny-uhc-commercial-pdl-2026-01"
           ]
@@ -580,7 +578,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - lowest-cost generic tier (of 3 standard tiers; some plans have a 4th tier)",
       "verification": "verified",
-      "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, but a direct curl download succeeded and returned a genuine PDF, consistent with this repo's known pattern of plain-fetch bypassing bot/safety blocks that trip agentic browser tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Pages 19-22 (Cardiovascular Agents section) list every ACE inhibitor generic name and brand alphabetically with Tier and Requirements/Limits columns: benazepril hcl oral (Tier 1), captopril oral (Tier 1), enalapril maleate oral solution (Tier 3, PA), enalapril maleate oral tablet (Tier 1), fosinopril sodium (Tier 1), lisinopril oral (Tier 1), ramipril (Tier 1), trandolapril (Tier 1) - all with no PA/ST/QL codes except the enalapril oral solution. Brand entries ALTACE, VASOTEC, VASERETIC, ZESTRIL, ZESTORETIC are marked 'E' and LOTENSIN/LOTENSIN HCT are Tier 4; the legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell and the document's footer on every drug-list page states 'CT, NJ and NY.' No quinapril/Accupril, moexipril/Univasc, or perindopril/Aceon entries exist anywhere in the 80-page document (confirmed via full-text scan) - they are simply absent from this PDL, not merely unlisted due to a search gap. Preferred agent selection (lisinopril) is inferred rather than explicitly named 'preferred' in prose - the PDL lists all Tier 1 generics as equally unrestricted with no single agent singled out as 'preferred' by name; lisinopril is the most commonly prescribed ACE inhibitor in practice and carries no distinguishing restriction here, consistent with every other Tier-1 generic in the class. Representative strength (10 mg) and sig are standard prescribing convention, not read from the PDL (which does not include dosing directions). BOGL (brand-over-generic) is not active for this class: all Tier 1 generics are unrestricted while every brand name in the class is either excluded/PA-flagged (E) or pushed to Tier 4, i.e. the formulary favors generic, not brand.",
+      "verificationNote": "Fetched the actual 80-page PDF directly (WebFetch was blocked by a domain safe-browsing check on uhcprovider.com, but a direct curl download succeeded and returned a genuine PDF, consistent with this repo's known pattern of plain-fetch bypassing bot/safety blocks that trip agentic browser tools). Page 1 confirms publisher 'UnitedHealthcare & affiliated companies', document title '2026 Prescription Drug List', effective January 1, 2026. Pages 19-22 (Cardiovascular Agents section) list every ACE inhibitor generic name and brand alphabetically with Tier and Requirements/Limits columns: benazepril hcl oral (Tier 1), captopril oral (Tier 1), enalapril maleate oral solution (Tier 3, PA), enalapril maleate oral tablet (Tier 1), fosinopril sodium (Tier 1), lisinopril oral (Tier 1), ramipril (Tier 1), trandolapril (Tier 1) - all with no PA/ST/QL codes except the enalapril oral solution. Brand entries ALTACE, VASOTEC, VASERETIC, ZESTRIL, ZESTORETIC are marked 'E' and LOTENSIN/LOTENSIN HCT are Tier 4; the legend on page 5 defines 'E' as 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly applicable since this is the NY-scoped cell and the document's footer on every drug-list page states 'CT, NJ and NY.' No quinapril/Accupril, moexipril/Univasc, or perindopril/Aceon entries exist anywhere in the 80-page document (confirmed via full-text scan) - they are simply absent from this PDL, not merely unlisted due to a search gap. Preferred agent selection (lisinopril) is inferred rather than explicitly named 'preferred' in prose - the PDL lists all Tier 1 generics as equally unrestricted with no single agent singled out as 'preferred' by name; lisinopril is the most commonly prescribed ACE inhibitor in practice and carries no distinguishing restriction here, consistent with every other Tier-1 generic in the class. Representative strength (10 mg) and sig are standard prescribing convention, not read from the PDL (which does not include dosing directions). BOGL (brand-over-generic) is not active for this class: all Tier 1 generics are unrestricted while every brand name in the class is either excluded/PA-flagged (E) or pushed to Tier 4, i.e. the formulary favors generic, not brand. [Audit 2026-12-20: UHC NY ALTACE (brand ramipril) is tier E on p.18; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY VASOTEC (brand enalapril) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY VASERETIC (enalapril-hydrochlorothiazide brand) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZESTRIL (brand lisinopril) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: UHC NY ZESTORETIC (brand lisinopril-hydrochlorothiazide) is tier E on p.22; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-20: LOTENSIN (brand benazepril) is tier 4 on p.20 with no PA/ST printed: covered at a higher cost, not nonformulary] [Audit 2026-12-20: LOTENSIN HCT (brand benazepril-hydrochlorothiazide) is tier 4 on p.20 with no PA/ST printed: covered at a higher cost, not nonformulary]",
       "sourceIds": [
         "ny-uhc-commercial-pdl-2026-01"
       ],
