@@ -463,10 +463,10 @@
         "inn": "metformin",
         "brand": null,
         "genericAvailable": true,
-        "strength": "500 mg tablet",
-        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
-        "sigShort": "500 mg BID with meals",
-        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
+        "strength": "850 mg tablet",
+        "sig": "850 mg once daily with a meal; increase by 850 mg every 2 weeks as tolerated; max 2550 mg/day (label).",
+        "sigShort": "850 mg daily",
+        "plainSig": "One pill a day with a meal."
       },
       "boglActive": false,
       "boglNote": null,
@@ -532,7 +532,7 @@
       "stepTherapy": null,
       "tier": "PDL preferred generic · flat Medicaid copay",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List PDF (effective May 1, 2026), *BIGUANIDES* section, p. 24: metformin 1000 mg and 850 mg tablets carry only an age-limit (AL) flag; metformin 500 mg tablets and metformin ER 24-hr both carry PA. No brand metformin (Glucophage/Fortamet/Glumetza/Riomet) appears anywhere in the document. [Audit 2026-11-02: pick strength 1000 mg tablet -> 500 mg tablet: the sig starts at 500 mg (scripts/check-dose-strength.mjs)]",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List PDF (effective May 1, 2026), *BIGUANIDES* section, p. 24: metformin 1000 mg and 850 mg tablets carry only an age-limit (AL) flag; metformin 500 mg tablets and metformin ER 24-hr both carry PA. No brand metformin (Glucophage/Fortamet/Glumetza/Riomet) appears anywhere in the document. [Audit 2026-11-02: pick strength 1000 mg tablet -> 500 mg tablet: the sig starts at 500 mg (scripts/check-dose-strength.mjs)] [Audit 2026-12-22: the 500 mg tablet needs PA; 850 and 1000 mg carry only an age limit (PDL p. 24)]",
       "sourceIds": [
         "va-medicaid-ffs-pdl-2026"
       ],
@@ -542,7 +542,9 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-07-02",
+      "preferredRestriction": "Age limit (AL, PDL p. 24).",
+      "preferredPaRequired": false
     },
     {
       "payerId": "va-medicaid-ffs",
