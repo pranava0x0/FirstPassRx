@@ -1,0 +1,230 @@
+{
+  "id": "ar-antiplatelets",
+  "label": "AR · Clopidogrel",
+  "stateCode": "AR",
+  "region": "Arkansas",
+  "topicId": "antiplatelets",
+  "topic": "Clopidogrel",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-22",
+  "capturedAt": "2026-12-22",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "id": "ar-medicaid",
+      "name": "Arkansas Medicaid",
+      "shortName": "AR Medicaid",
+      "aka": "Arkansas Medicaid Preferred Drug List: fee-for-service and PASSE plans; Prime Therapeutics administers the pharmacy program",
+      "pbm": "Prime Therapeutics",
+      "productName": "Arkansas Medicaid Preferred Drug List",
+      "formularyId": "Arkansas Medicaid Preferred Drug List (PDL), revised October 1, 2026",
+      "formularyUrl": "https://ar.primetherapeutics.com/documents/d/arkansas/crm-attachment_pdl-document"
+    },
+    {
+      "id": "uhc-ar",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "clopidogrel",
+      "name": "Clopidogrel",
+      "shortName": "Clopidogrel",
+      "plainName": "Clopidogrel (antiplatelet)",
+      "description": "Clopidogrel 75 mg maintenance tablets and plan-specific brand requirements. Other antiplatelets and acute loading regimens are outside this guide. Check bleeding risk, CYP2C19 function and interacting medicines; the label says to avoid omeprazole and esomeprazole.",
+      "plainDescription": "Helps prevent harmful blood clots after certain heart attacks or strokes, or with artery disease in the legs.",
+      "indication": "Recent MI, recent stroke or established peripheral arterial disease",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "PLAVIX (clopidogrel)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read the platelet aggregation inhibitors section (printed p. 33). Preferred: clopidogrel (generic for PLAVIX), no asterisk; pick is clopidogrel 75 mg tablet (maintenance dose, no loading dose). Not preferred (PA): PLAVIX brand. Prasugrel, ticagrelor, dipyridamole and aspirin/dipyridamole are preferred on the same list but are other antiplatelets outside this guide, so not listed as alternatives. [Review 2026-12-22: Page cites use printed footer numbers (PDF page = printed + 1). Items not on the preferred list need PA per the Arkansas Medicaid General Pharmacy Medication Policy (January 15, 2025); a star means preferred with criteria. Alternatives and PA items re-checked against the printed list.]",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ar-medicaid"
+    },
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel (oral tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg tablet",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "January 1, 2026 commercial PDL, PDF p.17: clopidogrel bisulfate oral is Tier 1 without a marker. Tablet form and 75 mg strength are not printed and remain representative label context. Preserved the original November 6 source capture date; reviewed archived bytes November 28. [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026",
+        "label-clopidogrel-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "uhc-ar"
+    },
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel (oral tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg tablet",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+      },
+      "preferredRestriction": "Quantity limit: 30 tablets per 30 days.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Humana Premier Rx PDP formulary 26402 v18, updated November 2, 2026, PDF p.44: clopidogrel 75 mg TABLET is Tier 1, QL 30 per 30 days; MO means Mail Order. The 300 mg tablet is separately Tier 4 and is outside this maintenance guide. Preserved the original November 6 source capture date; reviewed archived bytes November 28. [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11",
+        "label-clopidogrel-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "ar-medicaid-pdl-2026-10",
+      "label": "Arkansas Medicaid Preferred Drug List (PDL), revised October 1, 2026",
+      "publisher": "Arkansas Department of Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://ar.primetherapeutics.com/documents/d/arkansas/crm-attachment_pdl-document",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "uhc-commercial-pdl-2026",
+      "label": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-11-06"
+    },
+    {
+      "id": "label-clopidogrel-2026-11-28",
+      "label": "DailyMed: clopidogrel tablets, dosing for recent MI, recent stroke or established PAD",
+      "publisher": "National Library of Medicine / DailyMed",
+      "type": "gov",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16aef4f6-6b90-4d5f-9e07-c9927adf3841",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "humana-premier-rx-pdp-2026-11",
+      "label": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-11-02",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
