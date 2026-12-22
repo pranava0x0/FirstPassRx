@@ -40,10 +40,45 @@ const KEEP_FORM = new Set(['gel', 'cream', 'ointment', 'lotion', 'foam', 'shampo
 const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
   'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only'])
 const SALTS = new Set(['sodium', 'potassium'])
-// "Amlodipine besylate" and "amlodipine" are one product on every plan; no other counter-ion merges
-// (venlafaxine besylate is not venlafaxine HCl, desvenlafaxine fumarate is not the succinate product, naproxen
-// sodium is not naproxen). Named per molecule, never a rule over salts.
-const SAME_PRODUCT_SALTS = { amlodipine: new Set(['besylate']) }
+// Molecules sold in the US as one salt for every route we hold: "atorvastatin calcium" and "atorvastatin" are
+// one product. Named per molecule, never a rule over salts: venlafaxine besylate is not venlafaxine HCl,
+// desvenlafaxine fumarate is not the succinate product, naproxen sodium is not naproxen. A molecule belongs
+// here only while no other salt of it appears in the labels (catalogMerges.test.ts checks; the one exception is
+// Katerzia, amlodipine benzoate suspension, which keeps "benzoate" in its key). Left out on purpose:
+// sitagliptin and dapagliflozin, whose free-base products are listed too.
+export const SAME_PRODUCT_SALTS = {
+  amlodipine: ['besylate'],
+  atorvastatin: ['calcium'], rosuvastatin: ['calcium'], pravastatin: ['sodium'],
+  losartan: ['potassium'], enalapril: ['maleate'], warfarin: ['sodium'], levothyroxine: ['sodium'],
+  pantoprazole: ['sodium'], rabeprazole: ['sodium'],
+  escitalopram: ['oxalate'], citalopram: ['hydrobromide', 'hbr'], quetiapine: ['fumarate'],
+  zolpidem: ['tartrate'], lisdexamfetamine: ['dimesylate'],
+  alendronate: ['sodium'], risedronate: ['sodium'], ibandronate: ['sodium'],
+  rizatriptan: ['benzoate'], eletriptan: ['hydrobromide', 'hbr'],
+  solifenacin: ['succinate'], tolterodine: ['tartrate'], fesoterodine: ['fumarate'],
+  darifenacin: ['hydrobromide'], trospium: ['chloride'], oxybutynin: ['chloride'],
+  mometasone: ['furoate'], tiotropium: ['bromide'], medroxyprogesterone: ['acetate'],
+}
+// The optional salts a product's labels carry. A salt counts only when it directly follows its molecule every
+// time it appears, so another drug's salt in a combination or a list stays ("mometasone; fluticasone furoate").
+// A label naming the molecule with and without the salt ("Risedronate sodium and risedronate DR") lists two
+// products; it is no evidence on its own.
+function optionalSalts(productLabels) {
+  const found = new Set()
+  const blocked = new Set()
+  for (const label of productLabels) {
+    const ws = words(String(label).split(' · ')[0])
+    ws.forEach((w) => {
+      const salts = Object.hasOwn(SAME_PRODUCT_SALTS, w) ? SAME_PRODUCT_SALTS[w] : []
+      for (const s of salts) {
+        if (!ws.includes(s)) continue
+        if (ws.some((x, j) => x === s && ws[j - 1] !== w)) blocked.add(s)
+        else if (ws.every((x, j) => x !== w || ws[j + 1] === s)) found.add(s)
+      }
+    })
+  }
+  return new Set([...found].filter((s) => !blocked.has(s)))
+}
 
 // Plural spellings of a form-like word that stays in the key ("Ezallor Sprinkles" / "Sprinkle").
 const PLURAL = { sprinkles: 'sprinkle' }
@@ -166,16 +201,6 @@ export function brandAliases(records, labels) {
       if (without !== k) out[k] = without
     }
   }
-  // an optional counter-ion ("amlodipine besylate" beside "amlodipine"): one salt per product at most. The
-  // salt leaves the whole key, form tokens included, so "enalapril maleate vasotec ~po" and the bare
-  // "enalapril maleate vasotec" land on the same salt-free product before the form join below.
-  const sameSalts = (k) => SAME_PRODUCT_SALTS[baseOf(k).split(' ').find((w) => SAME_PRODUCT_SALTS[w]) ?? '']
-  for (const k of keys) {
-    const salts = sameSalts(k)
-    if (!salts) continue
-    const without = k.split(' ').filter((w) => !salts.has(w)).join(' ')
-    if (without !== k && without.split(' ').some((w) => !isForm(w))) out[k] = without
-  }
   // A spelling with no form joins the product's only ~ form ("Dovato" → "dovato ~po"; Ozempic has tablets and
   // pens, so it stays apart). Kept form words (gel, packet, suspension) never decide this join.
   const tilde = (k) => k.split(' ').filter((w) => w.startsWith('~')).sort().join(' ')
@@ -197,6 +222,32 @@ export function brandAliases(records, labels) {
   for (const [b, forms] of formsByBase) {
     const real = [...forms].filter(Boolean)
     if (forms.has('') && real.length === 1 && !mixes(b, real[0])) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
+  }
+  // Last, the optional salts leave each finished product, so an entry moves whole: "atorvastatin calcium ~po"
+  // becomes "atorvastatin ~po". A spelling that is still without any form then joins the only form its other
+  // spellings name ("Crestor (rosuvastatin calcium)"), under the same refusals; one with a kept form word stays.
+  const labelsOf = new Map()
+  for (const l of labels ?? []) {
+    const r = resolve(rawProductKey(l))
+    if (!labelsOf.has(r)) labelsOf.set(r, new Set())
+    labelsOf.get(r).add(l)
+  }
+  const finals = new Map()
+  for (const [r, ls] of labelsOf) {
+    const salts = optionalSalts(ls)
+    finals.set(r, salts.size ? resolve(r.split(' ').filter((w) => !salts.has(w)).join(' ')) : r)
+  }
+  const finalForms = new Map()
+  for (const f of finals.values()) {
+    const b = noTilde(f)
+    if (!finalForms.has(b)) finalForms.set(b, new Set())
+    if (tilde(f)) finalForms.get(b).add(tilde(f))
+  }
+  for (const [r, f] of finals) {
+    const forms = [...(finalForms.get(f) ?? [])]
+    const join = !tilde(f) && !keyForm(f) && forms.length === 1 && !mixes(f, forms[0])
+    const to = join ? `${f} ${forms[0]}`.split(' ').sort().join(' ') : f
+    if (to !== r) out[r] = to
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])
   for (const k of Object.keys(out)) if (out[k] === k) delete out[k]

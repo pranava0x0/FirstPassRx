@@ -4,6 +4,7 @@ export function medicationEntries(record: FormularyRecord): (
   { label: string; kind: 'pick' } | { label: string; kind: 'alternative' | 'barrier'; index: number }
 )[]
 export function productKey(label: string, aliases?: Record<string, string>): string
+export const SAME_PRODUCT_SALTS: Readonly<Record<string, readonly string[]>>
 export function rawProductKey(label: string): string
 export function brandAliases(records: FormularyRecord[], labels?: Iterable<string>): Record<string, string>
 export function keyForm(key: string): string

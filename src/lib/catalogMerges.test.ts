@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import aliases from '../data/generated/medication-aliases.json'
 import catalog from '../data/generated/medications.json'
-import { productKey } from './medicationEntries.mjs'
+import formulary from '../data/formulary.json'
+import type { FormularyRecord } from '../types/formulary'
+import { SAME_PRODUCT_SALTS, medicationEntries, productKey } from './medicationEntries.mjs'
 
 // Real labels from the shipped plans, run through the shipped alias table: a key rule that joins two
 // products fails here by name, not only in the dataset-wide check (scripts/check-medication-catalog.mjs).
@@ -44,6 +46,15 @@ describe('products the catalog keeps apart', () => {
     apart('Norethindrone acetate (generic)', 'norethindrone 5 mg tablet')
     apart('Metoprolol tartrate', 'Metoprolol succinate ER tablet')
     apart('diclofenac potassium oral tablet 50 mg', 'Diclofenac sodium tablet (generic for Voltaren)')
+    apart('naproxen sodium oral tablet (275 mg, 550 mg)', 'naproxen · 500 mg oral tablet')
+    expect(key('Potassium chloride (oral ER capsule)')).toContain('chloride')
+    expect(key('Potassium chloride (oral ER capsule)')).toContain('potassium')
+  })
+  it('a combination stays apart from its single drug', () => {
+    apart('SITAGLIPTIN BASE-METFORMIN HCL', 'Metformin tablet')
+    apart('Losartan potassium-hydrochlorothiazide', 'Losartan potassium')
+    apart('Amlodipine/atorvastatin (generic)', 'Atorvastatin')
+    apart('Amlodipine/atorvastatin (generic)', 'Amlodipine tablet')
   })
 })
 
@@ -68,5 +79,36 @@ describe('one product stays one entry', () => {
     together('Morphine sulfate IR tablets (15, 30 mg)', 'Morphine IR')
     together('norethindrone acetate tab 5 mg', 'Norethindrone acetate (generic)')
     together('Amlodipine besylate tablet', 'Amlodipine tablet')
+  })
+  it('a drug sold as one salt is one entry with or without the salt named', () => {
+    for (const [a, b] of [
+      ['Atorvastatin calcium · 20 mg tablet', 'Atorvastatin'],
+      ['Rosuvastatin calcium', 'Rosuvastatin'],
+      ['Losartan potassium', 'Losartan'],
+      ['Levothyroxine sodium tablet · 50 mcg', 'Levothyroxine tablet · 50 mcg'],
+      ['Pantoprazole sodium', 'Pantoprazole (generic)'],
+      ['Citalopram HBr 20 mg tablet', 'Citalopram (tablet)'],
+      ['Quetiapine fumarate ER tablet', 'Quetiapine extended-release tablet'],
+      ['Zolpidem tartrate ER', 'Zolpidem ER'],
+      ['Mometasone furoate', 'Mometasone'],
+      ['Mometasone furoate topical', 'Mometasone topical'],
+      ['Crestor (rosuvastatin calcium)', 'Crestor (rosuvastatin, brand)'],
+    ] as const)
+      together(a, b)
+  })
+  it('no drug on the one-salt list shows a second salt in the labels', () => {
+    const SALT = /^(?:sodium|potassium|calcium|magnesium|zinc|strontium|hydrobromide|hbr|hcl|hydrochloride|maleate|succinate|tartrate|bitartrate|mesylate|besylate|camsylate|tosylate|fumarate|phosphate|acetate|citrate|bromide|chloride|nitrate|sulfate|bisulfate|oxalate|benzoate|dimesylate|propanediol|formate|furoate|propionate|free|base)$/
+    // Katerzia is amlodipine benzoate; it keeps the word, so it never joins the besylate tablets
+    const known = new Set(['amlodipine benzoate'])
+    const second = new Set<string>()
+    for (const g of formulary.guides) for (const r of g.records as unknown as FormularyRecord[]) for (const { label } of medicationEntries(r)) {
+      const ws = label.toLowerCase().split(/[^a-z]+/).filter(Boolean)
+      ws.forEach((w, i) => {
+        const next = ws[i + 1]
+        if (!next || !(w in SAME_PRODUCT_SALTS) || !SALT.test(next)) return
+        if (!SAME_PRODUCT_SALTS[w]!.includes(next) && !known.has(`${w} ${next}`)) second.add(`${w} ${next}`)
+      })
+    }
+    expect([...second]).toEqual([])
   })
 })
