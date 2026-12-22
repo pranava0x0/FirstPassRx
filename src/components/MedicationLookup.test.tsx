@@ -148,3 +148,31 @@ it('retains the low Trulicity concentration in Illinois BCBS’s shared-denomina
   expect(within(region).getByText(/Listed as:.*0.75\/3\/4.5 mg\/0.5mL/)).toBeVisible()
   expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
 })
+
+it('beside a barrier, names the plan’s own pick with a link to it, and says nothing when the drug is the pick', async () => {
+  const generic = 'Albuterol HFA inhaler (generic)'
+  const pick = 'Ventolin HFA (Albuterol sulfate HFA)'
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [generic]: ['ma-inhalers/saba'], [pick]: ['ma-inhalers/saba'] }) }),
+  )
+  const user = userEvent.setup()
+  render(<MedicationLookup compare={vi.fn()} />)
+  await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: generic }))
+  await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'masshealth')
+  const card = (await screen.findByText('PA required', { selector: 'strong' })).closest('article')!
+  expect(within(card).getByText(/This plan’s pick in this class:/).parentElement).toHaveTextContent(
+    'Ventolin HFA (Albuterol sulfate HFA) · 90 mcg · Brand Preferred, PA-exempt',
+  )
+  expect(within(card).getByText(/Also listed with no PA or step: ProAir RespiClick/)).toBeVisible()
+  expect(within(card).getByRole('link', { name: 'Open this class in By plan' })).toHaveAttribute(
+    'href',
+    '?guide=ma-inhalers&plan=masshealth&class=saba',
+  )
+  await user.click(screen.getByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: pick }))
+  await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'masshealth')
+  await screen.findByRole('article')
+  expect(screen.queryByText(/This plan’s pick/)).toBeNull()
+})

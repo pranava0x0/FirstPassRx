@@ -2,6 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { readerNote } from '../lib/readerNote'
 import { GuideProvider, guideOptions, loadGuideView, type GuideView } from '../lib/formulary'
 import { productFindings } from '../lib/medicationLookup'
+import { cellFor } from '../lib/medicationMap'
+import { PlanPickLine } from './PlanPick'
 import catalogUrl from '../data/generated/medications.json?url'
 import { PaRequest } from './PaRequest'
 
@@ -399,6 +401,12 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
                 <article className="med-card" key={[selected, drug, p.id].join('|')}>
                   <h3>{p.productName || p.name}</h3>
                   <Coverage guide={guide} classId={classId} payerId={p.id} drug={drug} actions />
+                  <PlanPickLine
+                    pick={cellFor(guide, guide.getRecord(p.id, classId), classId, drug).pick}
+                    guideId={id}
+                    payerId={p.id}
+                    classId={classId}
+                  />
                 </article>
               ))}
             </>
