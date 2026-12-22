@@ -290,7 +290,8 @@ function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: 
 function CellLaw({ stateCode, plan, cell }: { stateCode: string; plan: MedPlan; cell: MedCell }) {
   const rules = usePaRules(stateCode, plan.payer.marketSegment)
   if (!cell.item || (cell.status !== 'pa' && cell.status !== 'nonformulary')) return null
-  return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} />
+  // No worksheet on this page, so the default hint ("answer in the drugs-tried rows below") would point at nothing.
+  return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} groundsHint="Exception grounds the law lists:" />
 }
 
 function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedState; label: string; celebrate: number; catalog: Catalog; onPick: (entry: string, stateCode: string) => void }) {
