@@ -3,7 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { brandAliases, medicationEntries, productKey, topDrugEntry } from '../src/lib/medicationEntries.mjs'
+import { brandAliases, medicationEntries, plansByKey, productKey, topDrugEntry } from '../src/lib/medicationEntries.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sourcePath = path.join(root, 'src/data/formulary.json')
@@ -58,6 +58,7 @@ for (const guide of formulary.guides) {
   }
 }
 const catalog = new Map()
+const nameByKey = new Map()
 for (const [key, { scopes, labels: spellings }] of byKey) {
   // A pick's label is "name · strength". An entry named with its strength reads as a filter (the view then
   // shows only plans listing that strength), so a pick names its entry by the part before " · " when that
@@ -83,7 +84,9 @@ for (const [key, { scopes, labels: spellings }] of byKey) {
   const pool = [...labels].filter(([l]) => !majority || !formWord(l) || formWord(l) === majority)
   const name = (pool.length ? pool : [...labels]).sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
   catalog.set(name, scopes)
+  nameByKey.set(key, name)
 }
+const planIndex = plansByKey(formulary.guides, aliases)
 // One product per line keeps policy-data changes readable in a diff.
 const labels = [...catalog.keys()].sort()
 outputs.set(path.join(outputDir, 'medications.json'),
@@ -92,11 +95,10 @@ outputs.set(path.join(outputDir, 'medications.json'),
 // Each covered state's ten top Medicare Part D drugs by 2024 claims (CMS), for the entry point from a state
 // into "By medication". Loaded on demand by the view; the names are CMS's, resolved to catalog products there.
 const partD = JSON.parse(fs.readFileSync(path.join(root, 'scripts/data/priorities/aggregates.json'), 'utf8')).cms.states
-const catalogObject = Object.fromEntries([...catalog].map(([name, scopes]) => [name, [...scopes].sort()]))
 const coveredStates = [...new Set(formulary.guides.map((g) => g.stateCode))].sort()
 outputs.set(
   path.join(outputDir, 'state-top-drugs.json'),
-  JSON.stringify({ year: 2024, source: 'CMS Medicare Part D Prescribers by Geography and Drug, 2024 claims', states: Object.fromEntries(coveredStates.map((st) => [st, partD[st].slice(0, 10).map((r) => [r.drug, r.claims, topDrugEntry(catalogObject, aliases, r.drug, st) ?? null])])) }, null, 1) + '\n',
+  JSON.stringify({ year: 2024, source: 'CMS Medicare Part D Prescribers by Geography and Drug, 2024 claims', states: Object.fromEntries(coveredStates.map((st) => [st, partD[st].slice(0, 10).map((r) => [r.drug, r.claims, topDrugEntry(planIndex, aliases, r.drug, st, (k) => nameByKey.get(k)) ?? null])])) }, null, 1) + '\n',
 )
 
 const expectedPaths = new Set(outputs.keys())

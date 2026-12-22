@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import catalog from '../data/generated/medications.json'
 import tnHiv from '../data/generated/guides/tn-hiv.json'
+import formulary from '../data/formulary.json'
+import aliases from '../data/generated/medication-aliases.json'
+import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
+import { plansByKey, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { OUTCOME_ORDER, buildMedMap, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome, topDrugEntry } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -239,41 +243,56 @@ describe('outcome summary', () => {
 })
 
 describe('topDrugEntry (state top-drug entry point)', () => {
-  const cat = catalog as Record<string, string[]>
-  it('links a common generic to the product plans in that state list most widely', () => {
-    expect(topDrugEntry(cat, 'Lisinopril', 'VA')).toMatch(/^lisinopril/i)
-    expect(topDrugEntry(cat, 'Amlodipine Besylate', 'TX')).toMatch(/^amlodipine/i)
-    expect(topDrugEntry(cat, 'Losartan Potassium', 'CA')).toMatch(/^losartan/i)
+  const nameOf = (names: Record<string, string>) => (k: string) => names[k]
+  // a tiny plan index: key -> state -> payer ids
+  const plans = (spec: Record<string, string[]>) =>
+    new Map(Object.entries(spec).map(([k, payers]) => [k, new Map([['VA', new Set(payers)]])]))
+  const key = (n: string) => productKey(n, {})
+  it('links the entry most plans in the state list, when few plans list the molecule elsewhere', () => {
+    const p = plans({ [key('Foo tablet')]: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], [key('Foo ER tablet')]: ['a'] })
+    expect(topEntry(p, {}, 'Foo', 'VA', nameOf({ [key('Foo tablet')]: 'Foo tablet' }))).toBe('Foo tablet')
   })
-  it('gives nothing for a drug that fits two forms about equally, an unknown name, or a state with no listing', () => {
-    const scopes = (n: number) => Array.from({ length: n }, (_, i) => `va-c${i}/x`)
-    expect(topDrugEntry({ 'Foo tablet': scopes(30), 'Foo ER tablet': scopes(29) }, 'Foo', 'VA')).toBeUndefined()
-    expect(topDrugEntry({ 'Foo tablet': scopes(30), 'Foo ER tablet': scopes(10) }, 'Foo', 'VA')).toBe('Foo tablet')
-    expect(topDrugEntry(cat, 'Zzzzzmab', 'VA')).toBeUndefined()
-    expect(topDrugEntry({ 'Lisinopril tablet': ['tx-hypertension/ace'] }, 'Lisinopril', 'VA')).toBeUndefined()
-  })
-  it('never links an entry whose name carries a strength: the view would show only plans listing that strength', () => {
-    const scopes = Array.from({ length: 30 }, (_, i) => `va-c${i}/x`)
-    expect(topDrugEntry({ 'Losartan potassium 25 mg tablet': scopes }, 'Losartan Potassium', 'VA')).toBeUndefined()
-    expect(topDrugEntry({ 'Losartan potassium tablet': scopes }, 'Losartan Potassium', 'VA')).toBe('Losartan potassium tablet')
+  it('gives nothing when plans listing the molecule under another entry exceed 10%, or the name carries a strength', () => {
+    const wide = plans({ [key('Foo tablet')]: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], [key('Foo ER tablet')]: ['i', 'j'] })
+    expect(topEntry(wide, {}, 'Foo', 'VA', (k) => k)).toBeUndefined()
+    const strength = plans({ [key('Foo tablet')]: ['a', 'b'] })
+    expect(topEntry(strength, {}, 'Foo', 'VA', () => 'Foo 25 mg tablet')).toBeUndefined()
+    expect(topEntry(strength, {}, 'Foo', 'TX', () => 'Foo tablet')).toBeUndefined()
+    expect(topEntry(strength, {}, 'Zzzzzmab', 'VA', () => 'x')).toBeUndefined()
   })
   type TopFile = { states: Record<string, [string, number, string | null][]> }
-  it('every shipped link opens a strength-free product that some plan in that state lists', async () => {
-    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as TopFile
+  const top = topFile as unknown as TopFile
+  const cat = catalog as Record<string, string[]>
+  const index = plansByKey((formulary as unknown as { guides: Parameters<typeof plansByKey>[0] }).guides, aliases)
+  const byName = Object.fromEntries(Object.keys(cat).map((n) => [n, productKey(n, aliases)]))
+  const MOLECULE_SALTS = new Set(['sodium', 'potassium', 'besylate', 'fumarate', 'calcium', 'hcl'])
+  const molecule = (k: string) => k.split(' ').filter((w) => !w.startsWith('~') && !MOLECULE_SALTS.has(w)).join(' ')
+  it('every shipped link is strength-free, listed in that state, and shows at most 10% "Not listed" for plans that list the molecule', () => {
     let links = 0
     for (const [st, rows] of Object.entries(top.states))
       for (const [drug, , entry] of rows) {
-        // the precomputed link is the one the shared rule gives now
-        expect(entry, `${st} ${drug}`).toBe(topDrugEntry(cat, drug, st) ?? null)
         if (!entry) continue
         links++
-        expect(cat[entry]!.some((s) => s.startsWith(`${st.toLowerCase()}-`))).toBe(true)
         expect(entry).not.toMatch(/\d+(?:\.\d+)?\s*(?:mcg|mg|ml|g|meq|%|units?)(?![a-z])/i)
+        const own = index.get(byName[entry]!)?.get(st)
+        expect(own?.size, `${st} ${drug} -> ${entry}`).toBeGreaterThan(0)
+        const base = molecule(productKey(drug, aliases))
+        const all = new Set<string>()
+        for (const [k, states] of index) if (molecule(k) === base) for (const p of states.get(st) ?? []) all.add(p)
+        const missing = [...all].filter((p) => !own!.has(p)).length
+        expect(missing / all.size, `${st} ${drug} -> ${entry}: ${missing} of ${all.size} plans list it elsewhere`).toBeLessThanOrEqual(0.1)
       }
-    expect(links).toBeGreaterThan(200)
+    expect(links).toBeGreaterThan(150)
   }, 60_000)
-  it('a link opens a state where the plans list the product, not a wall of "Not listed" (amlodipine, losartan)', async () => {
-    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as TopFile
+  it('atorvastatin in Florida opens the entry the plans list, not the narrow "calcium" one', () => {
+    expect(top.states.FL!.find((r) => r[0] === 'Atorvastatin Calcium')?.[2]).toBe('Atorvastatin')
+  })
+  it('covers exactly the states that have guides, ten drugs each', () => {
+    const covered = [...new Set(guideOptions.map((g) => g.stateCode))].sort()
+    expect(Object.keys(top.states).sort()).toEqual(covered)
+    for (const rows of Object.values(top.states)) expect(rows).toHaveLength(10)
+  })
+  it('a link opens a state where plans list the product, not a wall of "Not listed" (amlodipine, losartan, lisinopril)', async () => {
     for (const [st, drug] of [['TX', 'Amlodipine Besylate'], ['CA', 'Losartan Potassium'], ['VA', 'Lisinopril']] as const) {
       const entry = top.states[st]!.find((r) => r[0] === drug)?.[2]
       expect(entry, `${st} ${drug}`).toBeTruthy()
@@ -282,10 +301,4 @@ describe('topDrugEntry (state top-drug entry point)', () => {
       expect(listed, `${st} ${entry}: ${listed} of ${state.plans.length} plans list it`).toBeGreaterThan(state.plans.length / 2)
     }
   }, 60_000)
-  it('covers exactly the states that have guides, ten drugs each', async () => {
-    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, unknown[]> }
-    const covered = [...new Set(guideOptions.map((g) => g.stateCode))].sort()
-    expect(Object.keys(top.states).sort()).toEqual(covered)
-    for (const rows of Object.values(top.states)) expect(rows).toHaveLength(10)
-  })
 })

@@ -40,12 +40,10 @@ const KEEP_FORM = new Set(['gel', 'cream', 'ointment', 'lotion', 'foam', 'shampo
 const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
   'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only'])
 const SALTS = new Set(['sodium', 'potassium'])
-// Counter-ion words a plan may print or leave out ("amlodipine besylate" / "amlodipine"). Merged only when
-// one product's spellings carry at most one of them (see brandAliases) and the spelling without it is also
-// listed. Only salts that never tell two marketed products apart: sodium/potassium (naproxen sodium,
-// diclofenac potassium), mesylate (Brisdelle paroxetine), acetate (norethindrone acetate is another
-// molecule), tartrate/succinate (metoprolol) and calcium/magnesium/phosphate stay in the key.
-const OPTIONAL_SALTS = new Set(['besylate', 'fumarate'])
+// "Amlodipine besylate" and "amlodipine" are one product on every plan; no other counter-ion merges
+// (venlafaxine besylate is not venlafaxine HCl, desvenlafaxine fumarate is not the succinate product, naproxen
+// sodium is not naproxen). Named per molecule, never a rule over salts.
+const SAME_PRODUCT_SALTS = { amlodipine: new Set(['besylate']) }
 
 // Plural spellings of a form-like word that stays in the key ("Ezallor Sprinkles" / "Sprinkle").
 const PLURAL = { sprinkles: 'sprinkle' }
@@ -152,27 +150,12 @@ export function brandAliases(records, labels) {
   // an optional counter-ion ("amlodipine besylate" beside "amlodipine"): one salt per product at most. The
   // salt leaves the whole key, form tokens included, so "enalapril maleate vasotec ~po" and the bare
   // "enalapril maleate vasotec" land on the same salt-free product before the form join below.
-  const saltFree = (k) => k.split(' ').filter((w) => !OPTIONAL_SALTS.has(w)).join(' ')
-  const saltsByBase = new Map()
-  const plainBases = new Set()
+  const sameSalts = (k) => SAME_PRODUCT_SALTS[baseOf(k).split(' ').find((w) => SAME_PRODUCT_SALTS[w]) ?? '']
   for (const k of keys) {
-    const salt = [...new Set(k.split(' ').filter((w) => OPTIONAL_SALTS.has(w)))]
-    const base = baseOf(saltFree(k))
-    if (!base) continue
-    if (salt.length === 0) plainBases.add(base)
-    else if (salt.length === 1) {
-      if (!saltsByBase.has(base)) saltsByBase.set(base, new Set())
-      saltsByBase.get(base).add(salt[0])
-    }
-  }
-  for (const k of keys) {
-    const salt = [...new Set(k.split(' ').filter((w) => OPTIONAL_SALTS.has(w)))]
-    if (salt.length !== 1) continue
-    const without = saltFree(k)
-    const base = baseOf(without)
-    if (!base || without.split(' ').every(isForm)) continue
-    if (!plainBases.has(base) || saltsByBase.get(base).size > 1) continue
-    out[k] = without
+    const salts = sameSalts(k)
+    if (!salts) continue
+    const without = k.split(' ').filter((w) => !salts.has(w)).join(' ')
+    if (without !== k && without.split(' ').some((w) => !isForm(w))) out[k] = without
   }
   // A spelling with no form joins the product's only ~ form ("Dovato" → "dovato ~po"; Ozempic has tablets and
   // pens, so it stays apart). Kept form words (gel, packet, suspension) never decide this join.
@@ -194,24 +177,44 @@ export function brandAliases(records, labels) {
   return Object.fromEntries(Object.entries(out).sort())
 }
 
+// The plans (payer ids) that list each product in each state, built at split time: key → state → payer ids.
+export function plansByKey(guides, aliases) {
+  const out = new Map()
+  for (const guide of guides)
+    for (const record of guide.records)
+      for (const { label } of medicationEntries(record)) {
+        const key = productKey(label, aliases) || label
+        if (!out.has(key)) out.set(key, new Map())
+        const states = out.get(key)
+        if (!states.has(guide.stateCode)) states.set(guide.stateCode, new Set())
+        states.get(guide.stateCode).add(record.payerId)
+      }
+  return out
+}
+
 // A state's top-drug name ("Atorvastatin Calcium", from CMS) → the catalog entry that stands for it, or
-// undefined. Computed at split time (split-formulary.mjs), never per render. The entry is the one with the
-// same molecules that plans list most widely when it is clearly the one (at least half again as many guides
-// as the next form, or the only one). It must also have a name with no strength: a strength in the name
-// filters the view to plans listing that strength, so a link to "Losartan potassium 25 mg tablet" would show
-// most plans as "Not listed". Names that fit two forms about equally (metformin tablets and ER) give none.
+// undefined. Computed at split time (split-formulary.mjs), never per render. Entries with the same molecule
+// (counter-ions aside) compete; the link goes to the one the most plans in that state list, only when the plans
+// that list the molecule under another entry are at most 10% of all plans listing it (else the link would open
+// a view full of "Not listed" for plans that do list it), and only when its name has no strength: a strength
+// in the name filters the view to plans listing that strength. Metformin tablets and ER share plans about
+// equally, so they get no link.
+const MAX_ELSEWHERE = 0.1
 const strengthNamed = (name) => /\d+(?:\.\d+)?\s*(?:mcg|mg|ml|g|meq|%|units?)(?![a-z])/i.test(name)
-const TOP_SALTS = new Set(['sodium', 'potassium', 'besylate', 'fumarate'])
+const TOP_SALTS = new Set(['sodium', 'potassium', 'besylate', 'fumarate', 'calcium', 'hcl'])
 const baseWords = (key) => key.split(' ').filter((w) => !w.startsWith('~') && !TOP_SALTS.has(w)).join(' ')
-export function topDrugEntry(catalog, aliases, drug, stateCode) {
+export function topDrugEntry(plans, aliases, drug, stateCode, nameOf) {
   const base = baseWords(productKey(drug, aliases))
   if (!base) return undefined
-  const prefix = `${stateCode.toLowerCase()}-`
-  // only products some plan in that state lists: the link must open a state with something to show
-  const same = Object.keys(catalog)
-    .filter((n) => baseWords(productKey(n, aliases)) === base && catalog[n].some((s) => s.startsWith(prefix)))
-    .sort((a, b) => catalog[b].length - catalog[a].length)
-  if (!same.length) return undefined
-  const best = same.length === 1 || catalog[same[0]].length >= 1.5 * catalog[same[1]].length ? same[0] : undefined
-  return best && !strengthNamed(best) ? best : undefined
+  const rows = [...plans]
+    .filter(([key]) => baseWords(key) === base && plans.get(key).has(stateCode))
+    .map(([key, states]) => ({ key, set: states.get(stateCode) }))
+    .sort((a, b) => b.set.size - a.set.size)
+  if (!rows.length) return undefined
+  const all = new Set(rows.flatMap((r) => [...r.set]))
+  const best = rows[0]
+  const elsewhere = [...all].filter((p) => !best.set.has(p)).length
+  if (elsewhere > MAX_ELSEWHERE * all.size) return undefined
+  const name = nameOf(best.key)
+  return name && !strengthNamed(name) ? name : undefined
 }

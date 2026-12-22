@@ -21,6 +21,12 @@ describe('products the catalog keeps apart', () => {
     apart('Tazarotene (topical)', 'Tazarotene aerosol 0.1%')
     apart('diclofenac sodium external gel 1%', 'Diclofenac sodium tablet (Generic)')
   })
+  it('a besylate or fumarate salt is its own product unless named as the same (venlafaxine, desvenlafaxine)', () => {
+    apart('Venlafaxine besylate ER tablet', 'Venlafaxine ER tablet (AG; generic)')
+    apart('Venlafaxine besylate ER', 'Venlafaxine ER tablets (non-besylate)')
+    apart('desvenlafaxine fumarate ER', 'Desvenlafaxine ER (gen Pristiq)')
+    apart('desvenlafaxine fumarate ER', 'Desvenlafaxine succinate ER')
+  })
   it('immediate release stays apart from extended release', () => {
     apart('Adderall IR tablets (brand)', 'Adderall XR (brand)')
     apart('Adderall (brand mixed amphetamine salts IR)', 'Adderall XR (brand mixed amphetamine salts ER)')
@@ -41,5 +47,6 @@ describe('one product stays one entry', () => {
   it('IR spellings that differ by a form word are not split in two', () => {
     together('Morphine sulfate IR tablets (15, 30 mg)', 'Morphine IR')
     together('norethindrone acetate tab 5 mg', 'Norethindrone acetate (generic)')
+    together('Amlodipine besylate tablet', 'Amlodipine tablet')
   })
 })

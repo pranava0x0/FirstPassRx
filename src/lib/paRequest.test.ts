@@ -529,3 +529,31 @@ it('no record whose tier or restriction opens with "not listed/found/carried" or
     }
   expect(missed).toEqual([])
 })
+
+it('records that state a PA, exception or coverage fact keep their status; only a bare "not carried" note is unconfirmed (named cases)', () => {
+  const rec = (g: string, p: string, c: string) => {
+    const r = (data as unknown as Formulary).guides.find((x) => x.id === g)?.records.find((x) => x.payerId === p && x.classId === c)
+    expect(r, `${g}/${p}/${c}`).toBeTruthy()
+    return r!
+  }
+  // stated requirement: medical necessity, formulary exception, "would require PA as non-formulary", exception process
+  const stated: [string, string, string][] = [
+    ['pa-osteoporosis', 'highmark-bcbs', 'iv-bisphosphonate'],
+    ['il-osteoporosis', 'countycare', 'iv-bisphosphonate'],
+    ['il-osteoporosis', 'countycare', 'rankl-inhibitor'],
+    ['il-osteoporosis', 'countycare', 'anabolic'],
+    ['il-osteoporosis', 'countycare', 'serm'],
+    ['ca-osteoporosis', 'medi-cal-rx', 'rankl-inhibitor'],
+    ['ca-osteoporosis', 'medi-cal-rx', 'anabolic'],
+    ['ca-menopause', 'kaiser-permanente-ca', 'combo'],
+    ['il-osteoporosis', 'molina-il', 'iv-bisphosphonate'],
+    ['ny-osteoporosis', 'ny-anthem-bcbs', 'iv-bisphosphonate'],
+  ]
+  for (const [g, p, c] of stated) expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(false)
+  // stated coverage: preferred without PA, or every covered drug stays available
+  for (const [g, p, c] of [['va-osteoporosis', 'sentara-commercial', 'rankl-inhibitor'], ['ny-antidepressants', 'ny-medicaid', 'bupropion'], ['ny-hypertension', 'ny-medicaid', 'thiazide']] as const)
+    expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(false)
+  // names the benefit but states no requirement
+  for (const [g, p, c] of [['md-osteoporosis', 'carefirst', 'iv-bisphosphonate'], ['ma-osteoporosis', 'harvardpilgrim', 'iv-bisphosphonate'], ['ga-osteoporosis', 'uhc-ga', 'iv-bisphosphonate']] as const)
+    expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
+})
