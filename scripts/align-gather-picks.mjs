@@ -40,6 +40,8 @@ for (const g of data.guides.filter((x) => x.id.startsWith(`${st}-`))) {
       changed.push(`${g.id}/${r.classId}: unlisted weight-loss class marked coverage not confirmed`);
       continue;
     }
+    if (r.classId === 'h2ra' && /^famotidine\b/i.test(a.inn) && !/suspension|injection/i.test(a.inn) && !/^20\b/.test(a.strength ?? '')) a.strength = '20 mg';
+    if (r.classId === 'stimulant-amph' && /amphetamine.*salt/i.test(a.inn) && !/immediate-release/i.test(a.inn) && !/\b(ER|XR|extended)\b/i.test(a.inn)) a.inn = 'Amphetamine/dextroamphetamine (mixed amphetamine salts, immediate-release tablet)';
     const after = `${a.inn} | ${a.strength ?? ''}`;
     if (after !== before) changed.push(`${g.id}/${r.classId}: ${before} -> ${after}`);
   }
