@@ -38,6 +38,8 @@ interface StateStepTherapy {
   effectiveFrom?: string | null
   /** 'narrow': not a general exception process (one disease, or only a bar on repeating a step). Not shown. */
   scope?: string | null
+  /** A narrow law that bars making a patient repeat a step already tried. Shown once a trial is recorded. */
+  noRepeat?: boolean | null
   /** Which plans the law reaches, when narrower than the segment (e.g. not small group). */
   planNote?: string | null
   /** The law reaches group plans only, so not individual (exchange) plans. */
@@ -89,6 +91,8 @@ export interface StepTherapyLaw {
   url: string
   /** The statute bars step therapy outright; `quote` is its own sentence saying so. */
   ban: boolean
+  /** The law only bars repeating a step already tried; it applies once a prior trial exists. */
+  noRepeat?: boolean
   quote: string
   grounds: string[]
   standardDeadline?: string
@@ -178,18 +182,21 @@ function stepLaw(file: PaStateRulesFile, stateCode: string, segment: Segment, to
   const s = file.states[stateCode]?.stepTherapy
   if (!s || s.hasLaw !== true || s.verified !== true || !s.citation || !s.url) return undefined
   if (!inForce(s.effectiveFrom, today)) return undefined
-  // A law for one disease, or one that only bars repeating a step, is not this drug's exception process.
-  if (s.scope === 'narrow') return undefined
+  // A law for one disease is not this drug's exception process. A no-repeat rule is shown on its own
+  // terms once the worksheet records a trial (stepLawFor).
+  if (s.scope === 'narrow' && s.noRepeat !== true) return undefined
   // A law written for group plans alone does not reach individual (exchange) plans. The research
   // entry says so with a flag: the word "group" in its scope text proves nothing (Louisiana's
   // "Office of Group Benefits").
   if (segment === 'commercial-exchange' && s.groupOnly === true) return undefined
-  const all = s.exceptionGrounds ?? []
+  const narrow = s.scope === 'narrow'
+  const all = narrow ? [] : (s.exceptionGrounds ?? [])
   const ban = all.some((g) => BAN_MARKER.test(g))
   return {
     citation: s.citation,
     url: s.url,
     ban,
+    ...(narrow ? { noRepeat: true } : {}),
     quote: s.quote ?? '',
     grounds: ban ? [] : all,
     standardDeadline: ban ? undefined : clockText(s.standardDeadline),
@@ -233,9 +240,10 @@ export function clockFor(rules: PaRules | null | undefined, item: PaItem): Decis
   return clock
 }
 
-/** The step law to show and cite for this barrier: step requests only. */
-export function stepLawFor(rules: PaRules | null | undefined, item: PaItem): StepTherapyLaw | undefined {
-  return item.outcome === 'step' ? rules?.stepLaw : undefined
+/** The step law to show and cite for this barrier: step requests only. A no-repeat rule needs a trial. */
+export function stepLawFor(rules: PaRules | null | undefined, item: PaItem, hasPriorTrial = false): StepTherapyLaw | undefined {
+  if (item.outcome !== 'step' || (rules?.stepLaw?.noRepeat && !hasPriorTrial)) return undefined
+  return rules?.stepLaw
 }
 
 /** Letter sentence citing the state step-therapy law, conditional on plan type. */
