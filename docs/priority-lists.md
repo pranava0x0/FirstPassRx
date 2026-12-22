@@ -164,14 +164,14 @@ Topics ranked by how many jurisdictions list one of their drugs as a priority ga
 | 8 | diabetes | 24 | 3 | 21 | 21 | 17 | 24 | Liraglutide (24); Dulaglutide (21); Empagliflozin (21); Metformin Hcl (21) |
 | 9 | migraine | 24 | 3 | 21 | 0 | 0 | 24 | Galcanezumab (24); Rimegepant (21); Ubrogepant (21) |
 | 10 | weight | 24 | 3 | 21 | 2 | 5 | 24 | Liraglutide (24); Semaglutide (21); Tirzepatide (21) |
-| 11 | immunology | 22 | 1 | 21 | 0 | 0 | 22 | Adalimumab (22) |
-| 12 | new topic: Buprenorphine/Naloxone | 21 | 14 | 7 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
-| 13 | ace-inhibitors | 21 | 0 | 21 | 21 | 13 | 0 | Lisinopril (21) |
-| 14 | acid-reflux | 21 | 0 | 21 | 21 | 20 | 0 | Omeprazole (21); Pantoprazole Sodium (21); Famotidine (6) |
-| 15 | adhd | 21 | 0 | 21 | 0 | 20 | 21 | Amphetamine/Dextroamphetamine (21); Lisdexamfetamine (21); Methylphenidate (21); Clonidine (14) |
-| 16 | bph | 21 | 0 | 21 | 21 | 0 | 0 | Tamsulosin Hcl (21) |
-| 17 | doac | 21 | 0 | 21 | 21 | 0 | 21 | Apixaban (21); Rivaroxaban (21) |
-| 18 | hypertension | 21 | 0 | 21 | 21 | 10 | 0 | Amlodipine Besylate (21); Hydrochlorothiazide (21); Losartan Potassium (21); Metoprolol Succinate (21) |
+| 11 | new topic: Buprenorphine/Naloxone | 21 | 14 | 7 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
+| 12 | ace-inhibitors | 21 | 0 | 21 | 21 | 13 | 0 | Lisinopril (21) |
+| 13 | acid-reflux | 21 | 0 | 21 | 21 | 20 | 0 | Omeprazole (21); Pantoprazole Sodium (21); Famotidine (6) |
+| 14 | adhd | 21 | 0 | 21 | 0 | 20 | 21 | Amphetamine/Dextroamphetamine (21); Lisdexamfetamine (21); Methylphenidate (21); Clonidine (14) |
+| 15 | bph | 21 | 0 | 21 | 21 | 0 | 0 | Tamsulosin Hcl (21) |
+| 16 | doac | 21 | 0 | 21 | 21 | 0 | 21 | Apixaban (21); Rivaroxaban (21) |
+| 17 | hypertension | 21 | 0 | 21 | 21 | 10 | 0 | Amlodipine Besylate (21); Hydrochlorothiazide (21); Losartan Potassium (21); Metoprolol Succinate (21) |
+| 18 | immunology | 21 | 0 | 21 | 0 | 0 | 21 | Adalimumab (21) |
 | 19 | lipids | 21 | 0 | 21 | 21 | 18 | 0 | Atorvastatin Calcium (21); Rosuvastatin Calcium (21); Simvastatin (14) |
 | 20 | loop-diuretics | 21 | 0 | 21 | 21 | 0 | 0 | Furosemide (21) |
 | 21 | thyroid | 21 | 0 | 21 | 21 | 16 | 0 | Levothyroxine Sodium (21) |
@@ -264,7 +264,7 @@ Generic names with at least 50,000 claims in 2023.
 | 3 | Semaglutide (weight management) | 4,537 | 76.6% | 9 | None |
 | 4 | Tirzepatide (weight management) | 3,317 | 69.7% | 8 | None |
 | 5 | Lisdexamfetamine | 3,266 | 54.0% | 5 | None |
-| 6 | Adalimumab | 2,370 | 13.5% | 10 | VA |
+| 6 | Adalimumab | 2,370 | 13.5% | 10 | None |
 | 7 | Cyclosporine (ophthalmic) | 1,973 | 27.7% | 5 | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, MA, MD, ME, MI, MN, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV |
 | 8 | Dupilumab | 1,886 | 20.5% | 8 | FL, GA, ID, IN, KY, LA, MA, ME, MI, MN, MT, NE, PA, TX, WA, WV |
 | 9 | Hydrocodone/Acetaminophen | 1,816 | 22.5% | 4 | None |
@@ -897,7 +897,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 | Ondansetron | N/A | 4 | N/A |
 | Ergocalciferol | N/A | 10 | N/A |
 | Cetirizine | N/A | 12 | N/A |
-| Adalimumab | N/A | N/A | 6 |
 | Cyclosporine (ophthalmic) | N/A | N/A | 7 |
 
 ### VT (no guides yet)
