@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import rulesJson from '../data/pa-state-rules.json'
+import { HAS_DURATION } from './paRulesCopy'
 import { clockFor, letterLawLines, paRules, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
 import { buildPaRequest, emptyPaRequest } from './paRequest'
 import { buildPrescriberAppeal } from './appealLetter'
@@ -51,9 +52,11 @@ describe('paRules decision clock', () => {
     expect(r.stepLaw).toBeUndefined()
   })
 
-  it('uses a verified state clock for exchange plans, else the Marketplace exception rule', () => {
+  it('uses a verified state clock for exchange plans, with the Marketplace exception rule beside it', () => {
     expect(paRules(file(step(), pa()), 'ZZ', 'commercial-exchange').clock).toMatchObject({ source: 'state', citation: 'Test Code § 2', erisaCaveat: false })
-    expect(paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange').clock).toMatchObject({ source: 'marketplace', citation: '45 CFR § 156.122(c)' })
+    const none = paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange')
+    expect(none.clock).toBeUndefined()
+    expect(none.exceptionClock).toMatchObject({ source: 'marketplace', citation: '45 CFR § 156.122(c)' })
   })
 
   it('uses a verified state clock for employer plans with the ERISA caveat, else nothing', () => {
@@ -147,15 +150,70 @@ describe('paRules: review findings on PR #49', () => {
     expect(paRules(f, 'ZZ', 'commercial-employer', '2030-01-01').clock).toBeDefined()
   })
 
-  it('shows the Marketplace exception clock for a not-covered drug only', () => {
-    const r = paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange')
-    expect(r.clock).toMatchObject({ source: 'marketplace', exceptionOnly: true })
-    expect(clockFor(r, { outcome: 'nonformulary' } as PaItem)?.citation).toBe('45 CFR § 156.122(c)')
-    expect(clockFor(r, { outcome: 'pa' } as PaItem)).toBeUndefined()
-    expect(clockFor(r, { outcome: 'step' } as PaItem)).toBeUndefined()
+  it('exchange plans: the federal exception clock for a not-covered drug, the state clock for anything else', () => {
+    const none = paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange')
+    expect(none.clock).toBeUndefined()
+    expect(none.exceptionClock).toMatchObject({ source: 'marketplace', exceptionOnly: true })
+    expect(clockFor(none, { outcome: 'nonformulary' } as PaItem)?.citation).toBe('45 CFR § 156.122(c)')
+    expect(clockFor(none, { outcome: 'pa' } as PaItem)).toBeUndefined()
+    expect(clockFor(none, { outcome: 'step' } as PaItem)).toBeUndefined()
     const state = paRules(file(step(), pa()), 'ZZ', 'commercial-exchange')
     expect(clockFor(state, { outcome: 'pa' } as PaItem)?.source).toBe('state')
+    // Ohio's 10-day PA deadline does not displace the 72-hour federal rule for a not-covered drug.
+    const oh = paRules(real, 'OH', 'commercial-exchange')
+    expect(clockFor(oh, { outcome: 'pa' } as PaItem)?.standardDeadline).toMatch(/10 calendar days/)
+    expect(clockFor(oh, { outcome: 'nonformulary' } as PaItem)).toMatchObject({ source: 'marketplace', standardDeadline: '72 hours' })
+    // Employer plans have no federal exception clock.
+    const emp = paRules(real, 'OH', 'commercial-employer')
+    expect(emp.exceptionClock).toBeUndefined()
+    expect(clockFor(emp, { outcome: 'nonformulary' } as PaItem)?.source).toBe('state')
     expect(clockFor(paRules(real, 'VA', 'medicaid-mco'), { outcome: 'pa' } as PaItem)?.source).toBe('medicaid')
+  })
+
+  it('a general review deadline that does not name drugs says so (Louisiana)', () => {
+    const general = ['GA', 'KY', 'LA', 'MO', 'NC', 'NV', 'WV']
+    for (const code of general) {
+      expect(paRules(real, code, 'commercial-employer').clock?.condition, code).toMatch(/general prior authorization deadline; the statute does not name prescription drugs/)
+    }
+    expect(paRules(real, 'IL', 'commercial-employer').clock?.condition).toBeUndefined()
+    // The research note and the flag agree: no verified entry admits doubt about drugs without the flag.
+    for (const [code, st] of Object.entries(real.states)) {
+      const p = st.paDecision as { verified?: boolean; appliesTo?: string | null; drugScope?: string | null }
+      if (p?.verified && /does not mention drugs|not confirmed|not separately|does not single out drugs/i.test(p.appliesTo ?? '')) {
+        expect(p.drugScope, code).toBe('general')
+      }
+    }
+  })
+
+  it('a law for one disease, or one that only bars repeating a step, is not shown as an exception process', () => {
+    for (const code of ['ND', 'MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      expect(r.stepLaw, code).toBeUndefined()
+      expect(letterLawLines(r, { outcome: 'step' } as PaItem, false, 'request'), code).toEqual([])
+    }
+    for (const [code, st] of Object.entries(real.states)) {
+      const law = paRules(real, code, 'commercial-employer', '2030-01-01').stepLaw
+      if (!law || law.ban) continue
+      expect(`${law.citation} ${law.grounds.join(' ')}`, code).not.toMatch(/metastatic cancer only|not an exception process|not a full exception/i)
+      expect((st.stepTherapy as { appliesTo?: string }).appliesTo ?? '', code).not.toMatch(/not a full exception process|covers only/i)
+    }
+  })
+
+  it('names the plans a law leaves out (New Mexico small group)', () => {
+    expect(paRules(real, 'NM', 'commercial-employer').stepLaw?.condition).toBe('Applies to group plans other than small group.')
+  })
+
+  it('shows a deadline only when the text states a length of time', () => {
+    expect(paRules(real, 'FL', 'commercial-employer').stepLaw?.standardDeadline).toBeUndefined()
+    expect(paRules(real, 'ME', 'commercial-employer').clock?.urgentDeadline).toBeUndefined()
+    expect(paRules(real, 'NV', 'commercial-employer').clock?.urgentDeadline).toBeUndefined()
+    for (const code of Object.keys(real.states)) {
+      const r = paRules(real, code, 'commercial-employer', '2030-01-01')
+      for (const t of [r.clock?.standardDeadline, r.clock?.urgentDeadline, r.stepLaw?.standardDeadline, r.stepLaw?.urgentDeadline]) {
+        if (t) expect(t, code).toMatch(HAS_DURATION)
+        if (t) expect(t, code).not.toMatch(/^['"(]|handled under|set by specific|where applicable|not read/i)
+      }
+    }
   })
 
   it('says when the Part D exception clock starts', () => {

@@ -18,6 +18,12 @@ export const BAN_MARKER = /^not an exception statute\b/i
 /** Deadline text that records an absence or an unread figure rather than a clock ("no later than" and "not more than" are clocks). */
 export const NO_CLOCK = [/^\s*(?:no|not|none)\b(?!\s+(?:later|more)\b)/i, /\bnot read\b/i, /\bnot applicable\b/i]
 
+/** A deadline shown to a prescriber has to state a length of time. */
+export const HAS_DURATION = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|sixty|seventy|ninety)\b/i
+
+/** A state's general utilization-review deadline whose text does not name prescription drugs. */
+export const GENERAL_CLOCK_NOTE = 'This is the state’s general prior authorization deadline; the statute does not name prescription drugs.'
+
 /** Shown under a state deadline whose verified entry says a missed deadline grants the request. */
 export const DEEMED_GRANTED_NOTE = 'If the plan does not answer in that time, the law treats the request as granted.'
 
