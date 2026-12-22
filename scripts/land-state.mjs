@@ -55,6 +55,19 @@ if (!derivedOnly) {
   const toCombine = roster.payers.map((p) => p.id).filter((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
   if (toCombine.length) run(`combine ${toCombine.join(', ')}`, 'python3', [path.join(dir, 'combine.py'), ...toCombine]);
 
+  // 1b. A brand-over-generic record implies a generic exists: validate() rejects boglActive without it.
+  for (const id of roster.payers.map((x) => x.id)) {
+    const file = path.join(dir, `${id}.json`);
+    if (!fs.existsSync(file)) continue;
+    const ck = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const fixed = (ck.records ?? []).filter((r) => r.boglActive && r.preferredAgent && r.preferredAgent.genericAvailable !== true);
+    for (const r of fixed) r.preferredAgent.genericAvailable = true;
+    if (fixed.length) {
+      fs.writeFileSync(file, `${JSON.stringify(ck, null, 2)}\n`);
+      console.log(`  set genericAvailable on ${fixed.length} brand-over-generic record(s) in ${id}: ${fixed.map((r) => r.classId).join(', ')}`);
+    }
+  }
+
   // 2. Merge whole guides (count floor: every payer x class, or the topic is skipped).
   const mergeArgs = ['scripts/merge-gather.mjs', `--dir=${path.relative(ROOT, dir)}`, `--state=${state}`, `--payers-file=${path.relative(ROOT, payersFile)}`];
   if (dry) mergeArgs.push('--dry-run');
