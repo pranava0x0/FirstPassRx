@@ -177,6 +177,23 @@ rows as "Non-preferred (requires prior authorization)" with flag PA, and each ha
   strength, the generic name is `genericReference` and the market basket is the section. Any text left
   outside a row, other than the footer, is an error. The source repeats 79 lines on the same page, so
   distinct rows are 5,546 of 5,625.
+- **`wisconsin-pdl-mupdf`** (WI ForwardHealth PDL quick reference): four ruled panels per page, each
+  name | DR / SCN | P or NP, under white-on-black class bars. NP is the list's "requires PA". The status
+  cell's colour names the PA form (key on p.1) and is kept in the notes; an unknown colour, or a ruled
+  row with no P or NP, stops the run. A coloured P cell (growth hormone, PCSK9, weight management) is
+  preferred and flagged PA: only the weight class says so in words, the other two are read from the
+  colour. DR (diagnosis restriction) is a note, not a PA flag. "*" footnotes apply to the starred
+  products of their class; one naming an age sets AGE. NOTE rows and the "Brand Name Drugs with Generic
+  Copay" table are not rows. A white P cell has no PA mark, which does not show that the class has no
+  clinical criteria.
+- **`westvirginia-pdl-mupdf`** (WV PDL): Preferred | Non-Preferred | PA Criteria under 12pt class
+  headings and grey subclass bars. PA comes from the non-preferred column, a CL or CL/PA superscript on
+  the product, class or subclass, a class that says all agents need it, or a class band pointing to
+  "Full PA criteria". Preferred products with AP or a starred condition are flagged PA with a
+  "PA condition:" note, so the audit reads them as conditional. Age rules set AGE, "Quantity Limits"
+  footnotes set QL. A class-wide AP superscript on a preferred product is a note only. Wrapped names are
+  joined on textual signals (nothing is indented), and lines where the source runs two products together
+  are split. Reading stops at "Miscellaneous Covered Agents", whose names have no preferred status.
 
 The Vermont PDL still goes through generic `pdlcols` and is not right: about 4,500 of its 9,335 rows are
 PA-criteria prose, column captions ("(PA required)") or bullets read as drugs.
