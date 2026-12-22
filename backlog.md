@@ -22,6 +22,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
   Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
+  **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
+  20-minute session script and record sheet are ready in
+  [prescriber-test-script.md](docs/pa-design/prescriber-test-script.md).
 - **(medium, 2026-12-22) "By medication" data errors the audit found but did not edit** (`node scripts/audit-medication-map.mjs`
   lists them; `formulary.json` untouched). Label typos ("risendronate", "Relexxi"/"Relexxii", "Erythromycins"). About 995
   prose or multi-product labels (Humalog/Novolin lists) that cannot become one product key. "Levothyroxine sodium (capsule)"
