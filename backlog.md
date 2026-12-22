@@ -33,8 +33,14 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   Generic Victoza and generic Saxenda share one entry because `dropReferenceBrand` removes the reference brand and
   leaves "liraglutide pen"; the weight-management wording is the only difference. "Zolpidem capsule" is the plans' own
   wording for 11 of 15 labels. Norethindrone acetate and Mimvey have small side entries beside the main one;
-  metoprolol succinate ER and ER tablet, and "Atorvastatin" and "Atorvastatin calcium", are each two entries
-  (the top-drug link follows the one most plans list). The By-medication map reads a "Not covered" tier as not
+  metoprolol succinate ER and ER tablet are two entries (the top-drug link follows the one most plans list).
+  Key-split round (2026-12-22, later): one-salt drugs, "combo" brands and "also listed" strength notes are fixed in
+  `medicationEntries.mjs`. Left open: (a) generic "dapagliflozin" and "dapagliflozin propanediol" stay two entries,
+  because the lists also carry free-base dapagliflozin-metformin; sitagliptin likewise (free base). (b) Three older wrong
+  joins: "Ditropan (oxybutynin brand)" (ME Medicaid, IR) sits under Ditropan XL, "ADDERALL (amphetamine salt combination)
+  brand" under Adderall XR, and "medroxyprogesterone acetate (generic for Depo-Provera)" (an injection) under Provera
+  tablets, since `dropReferenceBrand` drops only the first word of the brand. (c) "Synjardy / Synjardy XR" labels name two
+  releases and sit with Synjardy XR. The By-medication map reads a "Not covered" tier as not
   covered, but the result card still shows it under "Preferred option".
 - **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
   but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
