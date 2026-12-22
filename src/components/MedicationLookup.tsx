@@ -2,7 +2,9 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { readerNote } from '../lib/readerNote'
 import { GuideProvider, guideOptions, loadGuideView, type GuideView } from '../lib/formulary'
 import { productFindings } from '../lib/medicationLookup'
-import { cellFor } from '../lib/medicationMap'
+import type { FormularyRecord } from '../types/formulary'
+import { cellFor, payerType } from '../lib/medicationMap'
+import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
 import catalogUrl from '../data/generated/medications.json?url'
 import { PaRequest } from './PaRequest'
@@ -295,6 +297,11 @@ export function PlanComparison({ start, back }: { start: CompareStart; back: () 
   )
 }
 
+/** The plan's own wording for the product, which may carry the strength a cash price keys on. */
+function planListings(record: FormularyRecord | undefined, drug: string): string[] {
+  return record && record.verification !== 'example' ? productFindings(record, drug).map((f) => f.matched) : []
+}
+
 export function MedicationLookup({ compare }: { compare: (start: CompareStart) => void }) {
   const [catalog, setCatalog] = useState<Catalog | null>(null),
     [failed, setFailed] = useState(false),
@@ -407,6 +414,14 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
                     payerId={p.id}
                     classId={classId}
                   />
+                  <details className="med-price">
+                    <summary>Cash price and copay card</summary>
+                    <CashBlock labels={[drug, ...planListings(guide.getRecord(p.id, classId), drug)]} />
+                    <CopayBlock
+                      label={drug}
+                      note={payerType(p.marketSegment) === 'commercial' ? '' : ' (this is not a commercial plan)'}
+                    />
+                  </details>
                 </article>
               ))}
             </>

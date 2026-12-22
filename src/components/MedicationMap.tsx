@@ -23,8 +23,7 @@ import {
 } from '../lib/medicationMap'
 import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PaLawNotes } from './PaLawNotes'
-import { cashNote, costPlusPrice, costPlusUrl, goodRxPrice, goodRxUrl, hasCashLinkRule, pricesCapturedAt } from '../lib/cash'
-import { copayProgramFor } from '../lib/copayPrograms'
+import { CashBlock, CopayBlock } from './CashAndCopay'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -63,8 +62,6 @@ function writeParams(med: string, state: string) {
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
 
 /** "Covered, no PA on 8 of 8 · not the preferred pick" — the line a state tile and row read. */
 export function stateLine(s: MedState): string {
@@ -205,40 +202,6 @@ function TileMap({ map, selected, onSelect }: { map: MedMap; selected: string; o
   )
 }
 
-function CashBlock({ labels }: { labels: string[] }) {
-  // Cash prices key on the drug name; different labels can resolve to the same rule, so
-  // de-duplicate by what is shown.
-  const rows = new Map<string, { vendor: string; price: string; quantity: string; date: string | null; url: string; note?: string | null }>()
-  for (const label of labels) {
-    if (!hasCashLinkRule(label)) continue
-    const g = goodRxPrice(label)
-    const c = costPlusPrice(label)
-    const captured = pricesCapturedAt(label)
-    if (g) rows.set(`g${g.price}${g.quantity}`, { vendor: 'GoodRx', price: money(g.price), quantity: g.quantity, date: g.capturedAt ?? captured, url: goodRxUrl(label), note: cashNote(label) })
-    const cpUrl = costPlusUrl(label)
-    if (c && cpUrl) rows.set(`c${c.price}${c.quantity}`, { vendor: 'Cost Plus Drugs', price: money(c.price), quantity: c.quantity, date: c.capturedAt ?? captured, url: cpUrl })
-  }
-  return (
-    <div className="med-cash">
-      <h4>Cash price, without insurance</h4>
-      {rows.size ? (
-        <ul>
-          {[...rows.values()].map((r) => (
-            <li key={r.vendor + r.price + r.quantity}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer">
-                {r.vendor}: <span className="mono">{r.price}</span> for {r.quantity} ↗
-              </a>{' '}
-              <span className="med-note">as of {r.date ?? 'unknown date'}; live price may differ.{r.note && ' ' + r.note}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="med-note">No captured cash price for these listings.</p>
-      )}
-    </div>
-  )
-}
-
 let topDrugsPending: Promise<TopDrugs | null> | null = null
 /** Each covered state's top Medicare Part D drugs. null while loading or when the file is unavailable (nothing is shown then). */
 export function useTopDrugs(): TopDrugs | null {
@@ -336,7 +299,6 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
     heading.current?.scrollIntoView?.({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' })
   }, [state.stateCode])
   const listed = [...new Set(state.plans.flatMap((p) => p.cells.flatMap((c) => c.labels)))]
-  const copay = copayProgramFor(label)
   const hasCommercial = state.plans.some((p) => p.type === 'commercial')
   return (
     <section className="med-state" aria-labelledby="med-state-h">
@@ -397,24 +359,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
       </ul>
       <CashBlock labels={[label, ...listed]} />
       {top && <TopDrugsList top={top} catalog={catalog} stateCode={state.stateCode} region={state.region} onPick={onPick} />}
-      {copay && (
-        <div className="med-cash">
-          <h4>Manufacturer copay card</h4>
-          <p>
-            <a href={copay.url} target="_blank" rel="noopener noreferrer">
-              {copay.name} ↗
-            </a>
-            {hasCommercial ? '' : ' (no commercial plan in this state in our data)'}
-          </p>
-          <p className="med-note">
-            {copay.terms} Per{' '}
-            <a href={copay.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {copay.sourceLabel} ↗
-            </a>
-            , read {copay.capturedAt}.
-          </p>
-        </div>
-      )}
+      <CopayBlock label={label} note={hasCommercial ? '' : ' (no commercial plan in this state in our data)'} />
     </section>
   )
 }
