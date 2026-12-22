@@ -110,7 +110,14 @@
           ]
         },
         {
-          "drug": "Oxybutynin ER (generic); OXYTROL (oxybutynin) transdermal",
+          "drug": "Oxybutynin ER (generic)",
+          "note": "Preferred (PDL p.34)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "OXYTROL (oxybutynin) transdermal",
           "note": "Preferred (PDL p.34)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -177,7 +184,24 @@
           ]
         },
         {
-          "drug": "OXYTROL FOR WOMEN (oxybutynin); oxybutynin IR 2.5 mg",
+          "drug": "OXYTROL FOR WOMEN (oxybutynin)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.34",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 30-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-oab-antimuscarinic-2026-11"
+          ]
+        },
+        {
+          "drug": "oxybutynin IR 2.5 mg",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.34",
           "sourceIds": [
