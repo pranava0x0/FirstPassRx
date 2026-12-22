@@ -115,8 +115,8 @@ it('counts plans by outcome and payer type, and filters the state list by outcom
   // Filter: Virginia has PA plans for this product, so it stays under "Needs PA or step" and leaves "Not covered".
   await user.click(screen.getByRole('button', { name: /^Needs PA or step \(/ }))
   expect(screen.getByRole('button', { name: /^Needs PA or step \(/ })).toHaveAttribute('aria-pressed', 'true')
-  expect(await screen.findByText(/states have at least one plan that is: needs pa or step/)).toBeVisible()
-  expect(screen.getByText(/\d+ of \d+ plans: needs pa or step/)).toBeVisible()
+  expect(await screen.findByText(/states have at least one plan with this outcome: needs PA or step/)).toBeVisible()
+  expect(screen.getByText(/\d+ of \d+ plans: needs PA or step/)).toBeVisible()
   await user.click(screen.getByRole('button', { name: /^All states \(/ }))
   expect(screen.getByRole('button', { name: /^All states \(/ })).toHaveAttribute('aria-pressed', 'true')
 })
