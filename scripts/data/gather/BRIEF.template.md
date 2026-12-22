@@ -112,3 +112,11 @@ Return a SHORT summary (≤120 words): file path, records verified/partial, nota
 - A "verified" record's verificationNote never says "a human should confirm", "assumed" or "not
   verified here". Put open questions in your final report; if the doubt is about coverage itself,
   mark the record "partial" and say what was not read.
+
+## Read the rules pages first (added 2026-12-22, from Louisiana)
+Before extracting, read the document's introduction and legend pages and write down, with the page:
+what it says about prior authorization for preferred versus non-preferred drugs, what its codes and
+footnotes mean, and what it says about drugs or classes it does not list. Apply that reading to
+every record and state it in one sentence in your report. Class-level links to request forms or
+criteria documents are not a PA on preferred agents unless the document says so; do not mark a
+record partial, or write a restriction, only because a linked document was not opened.
