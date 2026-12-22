@@ -3137,6 +3137,149 @@ def extract_idaho_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return idaho_rows(state.items), stats
 
 
+# Montana PDL markers (repeated in each class's Limitations column): % clinical criteria, # quantity
+# limit (#1 one dose a day), @ alternative dosage forms require PA, * generic available without PA.
+MT_MARK_RE = re.compile(r"(?<![\d.])([%#@*]+)(1?)(?=\s|$|[)/])")
+MT_CLASS_PA_RE = re.compile(r"clinical criteria appl(?:y|ies) to (?:this |the )?class", re.I)
+MT_CLASS_QL_RE = re.compile(r"quantity limits? appl(?:y|ies) to (?:this |the )?class", re.I)
+
+
+def _mt_split_marks(text: str) -> tuple[str, list[str], list[str]]:
+    flags: list[str] = []
+    notes: list[str] = []
+    for m in MT_MARK_RE.finditer(text):
+        for ch in m.group(1):
+            flag, note = {"%": ("PA", "% clinical criteria"), "#": ("QL", "# quantity limit"),
+                          "@": ("PA", "@ alternative dosage form requires PA"),
+                          "*": (None, "* generic available without PA")}[ch]
+            if flag and flag not in flags:
+                flags.append(flag)
+            if note not in notes:
+                notes.append(note)
+        if m.group(2):
+            notes.append("dose limit 1/day")
+    return norm_space(MT_MARK_RE.sub(" ", text)), flags, notes
+
+
+class MontanaState:
+    def __init__(self) -> None:
+        self.box: dict[str, Any] = {"name": "", "notes": [], "category": ""}
+        self.cols: Optional[list[float]] = None
+        self.sub = ""
+        self.last: dict[int, dict[str, Any]] = {}
+        self.limit_y: Optional[float] = None
+        self.headed = False  # a class heading was read since the last header row
+        self.items: list[dict[str, Any]] = []
+
+
+def parse_montana_segments(segments: list[dict[str, Any]], state: MontanaState, page: int) -> None:
+    """MT Medicaid PDL: a bold class heading at the margin, then a header row Preferred Agents |
+    Non-Preferred | Non-Preferred Cont. | Limitations. Preferred products are roman, non-preferred
+    italic; a wrapped name is indented 3.6pt. A bold upper-case line in the preferred column
+    ("ORAL", "TRANSDERMAL") heads the products beside and below it. The Limitations column is
+    kept as class notes. A table that runs onto the next page repeats only its header row.
+    """
+    for g in segments:
+        text, bold = g["text"], any("Bold" in f for f in g["fonts"])
+        if text.startswith("Preferred Agents"):
+            # "Limitations" can sit 3pt above the rest of its header row (p.3).
+            row = sorted(t["x0"] for t in segments if abs(t["y"] - g["y"]) < 4)
+            if len(row) < 3:
+                raise ValueError(f"Montana header row without its columns on page {page}: {row}")
+            state.cols, state.sub, state.last, state.limit_y = row, "", {}, None
+            state.headed = False
+            continue
+        if bold and g["x0"] < 36.8:
+            if text.upper() != text:
+                state.box["notes"].append(text)
+            elif state.headed:  # two headings in a row: the first names a category ("ANALGESICS")
+                state.box = {"name": text, "notes": [], "category": state.box["name"]}
+            else:
+                state.box = {"name": text, "notes": [], "category": ""}
+                state.cols, state.headed = None, True
+            continue
+        if text in ("Non-Preferred", "Non-Preferred Cont.", "Limitations"):
+            continue
+        if state.cols is None:
+            raise ValueError(f"Montana line outside a table on page {page}: {text}")
+        if not state.box["name"]:
+            raise ValueError(f"Montana product before any class on page {page}: {text}")
+        col = max(i for i, x in enumerate(state.cols) if g["x0"] >= x - 2)
+        if col == 3:
+            notes = state.box["notes"]
+            if text != "N/A" and not MT_MARK_RE.match(text):
+                if notes and state.limit_y is not None and g["y"] - state.limit_y < 13:
+                    notes[-1] = norm_space(f"{notes[-1]} {text}")
+                else:
+                    notes.append(text)
+            state.limit_y = g["y"]
+            continue
+        if col == 0 and bold and text.upper() == text and not MT_MARK_RE.search(text):
+            state.sub, state.last = text, {}
+            continue
+        if text == "N/A":  # an empty list
+            continue
+        last = state.last.get(col)
+        # Most wraps are indented; some start at the column edge but close the parenthesis the
+        # line above left open ("saxagliptin-metformin ER (gen" / "Kombiglyze)").
+        opened = last is not None and last["text"].count("(") > last["text"].count(")")
+        if g["x0"] > state.cols[col] + 2 or text.startswith("(") or text in ("OTC", "Rx") or (
+                opened and text.count(")") > text.count("(")):
+            if last is None:
+                raise ValueError(f"Orphaned Montana continuation on page {page}: {text}")
+            last["text"] = norm_space(f"{last['text']} {text}")
+            continue
+        item = {"text": text, "col": col, "section": state.box, "sub": state.sub, "page": page}
+        state.items.append(item)
+        state.last[col] = item
+
+
+
+def montana_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        box = item["section"]
+        drug, flags, notes = _mt_split_marks(item["text"])
+        class_notes = [n for n in box["notes"]]
+        for note in class_notes:
+            if MT_CLASS_PA_RE.search(note) and "PA" not in flags:
+                flags.append("PA")
+            if MT_CLASS_QL_RE.search(note) and "QL" not in flags:
+                flags.append("QL")
+        notes += [f"class note: {n}" for n in class_notes]
+        preferred = item["col"] == 0
+        raw = " | ".join([t for t in (box["name"], item["sub"]) if t] + [
+            item["text"], ["Preferred Agents", "Non-Preferred", "Non-Preferred Cont."][item["col"]]])
+        extra = {"subsection": item["sub"]} if item["sub"] else {}
+        rows.append(pdl_row(drug, preferred, box["name"], notes, flags, raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_montana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "montana-pdl-mupdf"
+    state = MontanaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            # The page header ends with the "Note: Brand Named Drugs..." line; the footer starts at
+            # "For Prior Authorization please call or fax".
+            top = max([s[3] for s in spans if s[4].startswith("Note: Brand Named")] + [0])
+            bottom = min([s[1] for s in spans if s[4].startswith("For Prior Authorization")] + [page.rect.height])
+            if not top:
+                stats["skipped_pages"].append(pn)
+                continue
+            # A class heading can start 1pt above the page header's last line (p.2 "NSAIDS").
+            body = [s for s in spans if s[3] > top + 2 and s[1] < bottom - 1]
+            header = [s for s in body if s[4].startswith(("Non-Preferred", "Limitations"))]
+            cuts = tuple(sorted({round(s[0] - 2, 1) for s in header}))
+            parse_montana_segments(line_segments(body, gap=10, cuts=cuts), state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return montana_rows(state.items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
@@ -3144,6 +3287,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL)", extract_louisiana_pdf),
     ("Arkansas Medicaid Pharmacy Program", extract_arkansas_pdf),
     ("Idaho Medicaid Preferred Drug List", extract_idaho_pdf),
+    ("Montana Healthcare Programs Preferred Drug List", extract_montana_pdf),
 ]
 
 
