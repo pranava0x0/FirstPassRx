@@ -49,7 +49,11 @@ for (const guide of formulary.guides) {
       if (!byKey.has(key)) byKey.set(key, { scopes: new Set(), labels: new Map() })
       const entry = byKey.get(key)
       entry.scopes.add(guide.id + '/' + record.classId)
-      entry.labels.set(label, (entry.labels.get(label) ?? 0) + 1)
+      // Count a spelling once per plan document: a national list reused in 25 states is one voice,
+      // or each new state renames the entry after that list's wording.
+      const doc = guide.payers.find((p) => p.id === record.payerId)?.formularyUrl ?? record.payerId
+      if (!entry.labels.has(label)) entry.labels.set(label, new Set())
+      entry.labels.get(label).add(doc)
     }
   }
 }
@@ -58,7 +62,7 @@ for (const { scopes, labels } of byKey.values()) {
   // A spelling without a " · strength" tail names the product; a pick's label names one strength of
   // it. Prefer the former, or each state that reuses a national plan's pick renames the entry.
   const bare = (l) => (l.includes(' · ') ? 1 : 0)
-  const name = [...labels].sort((a, b) => bare(a[0]) - bare(b[0]) || b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
+  const name = [...labels].sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
   catalog.set(name, scopes)
 }
 // One product per line keeps policy-data changes readable in a diff.
