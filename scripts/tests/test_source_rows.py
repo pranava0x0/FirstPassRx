@@ -1657,5 +1657,51 @@ class MontanaPdl(unittest.TestCase):
                        mt_seg(343.4, 133.3, 'Non-Preferred Cont.', 'Calibri-Bold'), mt_seg(41.0, 150.0, 'nasal spray')])
 
 
+def ak_line(y: float, *cells: str) -> list[tuple]:
+    xs = (61.8, 75.2, 207.3, 348.2, 365.2, 438.9, 476.7, 498.9, 529.5)
+    return [(x, y, x + 20, y + 5.3, text, 'Calibri', 3.96) for x, text in zip(xs, cells) if text]
+
+
+class AlaskaPdl(unittest.TestCase):
+    """Fixture modelled on pp.1, 2 and 37 of the 2026-11-01 Alaska Medicaid PDL."""
+
+    def page(self) -> list[tuple]:
+        return [*ak_line(75.8, 'A', 'ANDROGENIC AGENTS', 'ANDROGEL GEL PUMP (TRANSDERM)', 'SSB', 'TESTOSTERONE',
+                         '20.25/1.25', 'ON', '11/1/2026', 'NO CHANGE'),
+                *ak_line(81.4, 'A', 'ANDROGENIC AGENTS', 'ANDRODERM (TRANSDERM)', 'SSB', 'TESTOSTERONE',
+                         '2 MG/24 HR', 'OFF', '11/1/2026', 'CHANGE'),
+                *ak_line(86.9, 'A', 'ANGIOTENSIN MODULATORS', 'LISINOPRIL (ORAL)', 'GEN', 'LISINOPRIL',
+                         '10 MG', 'ON', '6/1/2026', 'NO CHANGE'),
+                *ak_line(92.4, 'A', 'ANGIOTENSIN MODULATORS', 'QBRELIS (ORAL)', 'BWG', 'LISINOPRIL',
+                         '1 MG/ML', 'OFF', '11/1/2026', 'NO CHANGE'),
+                (425.0, 97.9, 470.0, 103.2, '80MG / 0.8 - 40MG/ 0.4', 'Calibri', 3.96),
+                *ak_line(97.9, 'A', 'CYTOKINE AND CAM ANTAGONISTS', 'HUMIRA PEDIATRIC CROHN START', 'SSB',
+                         'ADALIMUMAB', '', 'ON', '11/1/2026', 'NO CHANGE'),
+                *ak_line(103.4, 'A', 'ANTICOAGULANTS', 'ELIQUIS (ORAL)', 'SSB', 'APIXABAN', '5 MG', 'ON',
+                         '11/1/2026', 'NO CHANGE'),
+                (51.0, 763.0, 90.0, 770.0, 'Posted 09/29/2026 ', 'Calibri', 8), (304.0, 763.0, 310.0, 770.0, '1 ', 'Calibri', 8)]
+
+    def test_one_row_per_status_cell(self) -> None:
+        rows = {r['drug']: r for r in P.alaska_rows(P.alaska_page_rows(self.page(), 1))}
+        self.assertEqual(list(rows), [
+            'ANDROGEL GEL PUMP (TRANSDERM) 20.25/1.25', 'ANDRODERM (TRANSDERM) 2 MG/24 HR', 'LISINOPRIL (ORAL) 10 MG',
+            'QBRELIS (ORAL) 1 MG/ML', 'HUMIRA PEDIATRIC CROHN START 80MG / 0.8 - 40MG/ 0.4', 'ELIQUIS (ORAL) 5 MG'])
+        androgel = rows['ANDROGEL GEL PUMP (TRANSDERM) 20.25/1.25']
+        self.assertEqual((androgel['status'], androgel['flags'], androgel['section'], androgel['genericReference']),
+                         ('Preferred', [], 'ANDROGENIC AGENTS', 'TESTOSTERONE'))
+        androderm = rows['ANDRODERM (TRANSDERM) 2 MG/24 HR']
+        self.assertEqual((androderm['status'], androderm['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('status changed from the previous PDL', androderm['notes'])
+        self.assertEqual(rows['QBRELIS (ORAL) 1 MG/ML']['status'], 'Non-preferred')
+        self.assertIn('drug type: brand with generic', rows['QBRELIS (ORAL) 1 MG/ML']['notes'])
+        self.assertEqual(rows['LISINOPRIL (ORAL) 10 MG']['status'], 'Preferred')
+
+    def test_text_outside_a_row_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            P.alaska_page_rows(self.page() + [(207.3, 200.0, 240.0, 205.3, 'STRAY TEXT', 'Calibri', 3.96)], 1)
+        with self.assertRaises(ValueError):
+            P.alaska_page_rows([(476.7, 75.8, 482.8, 81.1, 'ON', 'Calibri', 3.96)], 1)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -3280,6 +3280,75 @@ def extract_montana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
     return montana_rows(state.items), stats
 
 
+# AK PDL columns by left edge (2026-11-01 edition): group, market basket, brand name + route, drug type,
+# generic name, strength, PDL status (ON preferred / OFF non-preferred), effective date, status change.
+# Generic names start at x 365; strengths are centred on x ~448, so a long one starts near x 425.
+AK_COLUMNS = [("group", 55), ("basket", 70), ("bn", 205), ("type", 345), ("gnn", 362), ("str", 400),
+              ("status", 470), ("date", 495), ("change", 527)]
+AK_DRUG_TYPES = {"SSB": "single-source brand", "GEN": "generic", "BWG": "brand with generic"}
+
+
+def alaska_page_rows(spans: list[tuple], page: int) -> list[dict[str, Any]]:
+    """AK Medicaid PDL: one ruled line per product and strength, anchored on its ON/OFF status cell.
+    A cell is the text whose vertical middle is within 2pt of the status cell's (rows are 5.5pt apart)."""
+    anchors = [s for s in spans if 470 <= s[0] < 495 and s[4].strip() in ("ON", "OFF")]
+    used: set[int] = set()
+    out = []
+    for a in anchors:
+        mid = (a[1] + a[3]) / 2
+        cells: dict[str, list[str]] = {}
+        for i, sp in enumerate(spans):
+            if abs((sp[1] + sp[3]) / 2 - mid) < 2 and sp[0] >= 55:
+                name = [n for n, x in AK_COLUMNS if sp[0] >= x][-1]
+                cells.setdefault(name, []).append(sp[4].strip())
+                used.add(i)
+        row = {k: norm_space(" ".join(v)) for k, v in cells.items()}
+        if not row.get("bn") or not row.get("basket") or row.get("type") not in AK_DRUG_TYPES:
+            raise ValueError(f"Incomplete Alaska row on page {page}: {row}")
+        row["page"] = page
+        out.append(row)
+    stray = [spans[i][4] for i in range(len(spans)) if i not in used and spans[i][1] > 70
+             and not re.match(r"Posted |Effective Date |\d+\s*$", spans[i][4])]
+    if stray:
+        raise ValueError(f"Alaska text outside a row on page {page}: {stray[:5]}")
+    return out
+
+
+def alaska_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        preferred = item["status"] == "ON"
+        drug = norm_space(f"{item['bn']} {item.get('str', '')}")
+        notes = [f"drug type: {AK_DRUG_TYPES[item['type']]}"]
+        if item.get("date"):
+            notes.append(f"status effective {item['date']}")
+        if item.get("change") == "CHANGE":
+            notes.append("status changed from the previous PDL")
+        raw = " | ".join(item.get(k, "") for k, _ in AK_COLUMNS)
+        rows.append(pdl_row(drug, preferred, item["basket"], notes, [], raw, page=item["page"],
+                            genericReference=item.get("gnn", "")))
+    return rows
+
+
+def extract_alaska_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "alaska-pdl-mupdf"
+    items: list[dict[str, Any]] = []
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            header = [s for s in spans if s[4].strip() == "PDL GROUP"]
+            if not header:
+                stats["skipped_pages"].append(pn)
+                continue
+            body = [s for s in spans if s[1] > header[0][3] + 4]
+            items += alaska_page_rows(body, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return alaska_rows(items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
@@ -3288,6 +3357,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Arkansas Medicaid Pharmacy Program", extract_arkansas_pdf),
     ("Idaho Medicaid Preferred Drug List", extract_idaho_pdf),
     ("Montana Healthcare Programs Preferred Drug List", extract_montana_pdf),
+    ("Alaska Medicaid Preferred Drug List (PDL)", extract_alaska_pdf),
 ]
 
 
