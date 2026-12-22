@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { MedicationLookup, PlanComparison } from './MedicationLookup'
 
 afterEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
   vi.unstubAllGlobals()
 })
 

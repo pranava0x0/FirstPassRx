@@ -27,6 +27,7 @@ import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
 import { PlanDocuments } from './PlanDocuments'
 import { ClassPeers } from './ClassPeers'
+import { DownloadCsv } from './DownloadCsv'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -161,6 +162,7 @@ function StatStrip({ map }: { map: MedMap }) {
       </p>
       <OutcomeTable map={map} />
       <PlanDocuments map={map} />
+      <DownloadCsv map={map} />
     </div>
   )
 }
