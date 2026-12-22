@@ -21,10 +21,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
   payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
-- **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
-  were audited against extracted rows (no preferred pick disagreed). The other seven have a
-  registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
-  Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in
@@ -41,16 +37,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   fyavolv/jinteli strengths, Asmanex HFA/Twisthaler, ProAir RespiClick/Digihaler, Aristada/Initio,
   Humulin R U-100/U-500, DETROL/DETROL LA and CARDIZEM CD/LA lists, lisinopril-HCTZ combo lists.
 
-- **Coded PA on a preferred drug: three readings still rest on inference.** (2026-12-22)
-  Checked with official sources on 2026-12-22 (`data-gathering/overnight-2026-12-22/judgment/`).
-  Settled: Wisconsin weight-management drugs need PA even when preferred (ForwardHealth Update
-  2026-15). Still inferred: (1) Wisconsin Praluent and Repatha, where only the PDL's green-cell key
-  and a 2015 Update say PA; (2) Nebraska's CL code, which the state never says is enforced by a
-  request or by a claim edit, so it is recorded as PA only where the criteria ask for a trial or a
-  form (review Redemplo, Tryngolza, Palforzia if those classes are added); (3) Alaska's off-list
-  rule, read from a 2018 draft of 7 AAC 120.140: the adopted text and 7 AAC 120.112(7) (what the
-  prescriber must write) were blocked to scripts and need the in-app browser.
-  **Impact: medium. Effort: low.**
 - **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
   the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
   and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
