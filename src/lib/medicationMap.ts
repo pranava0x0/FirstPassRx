@@ -121,7 +121,7 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
   return options.filter((g) => topics.has(g.topicId)).map((g) => g.id)
 }
 
-function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
+export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
   if (!record || record.verification === 'example')
     return {
