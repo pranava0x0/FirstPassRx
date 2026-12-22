@@ -2713,10 +2713,130 @@ def extract_southcarolina_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[st
     return state.out, stats
 
 
+def page_word_spans(page: Any) -> list[tuple]:
+    """PyMuPDF words as (x0, y0, x1, y1, text, font, size), each with the font of the span it sits in.
+
+    For PDFs whose spans run across columns ("... Syringe Kit)  Factor IX ..." is one span in the
+    Louisiana PDL), words are the unit that respects the column edges.
+    """
+    spans = page_spans(page)
+    out: list[tuple] = []
+    for x0, y0, x1, y1, text, *_ in page.get_text("words"):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        home = next((s for s in spans if s[0] - 0.5 <= mx <= s[2] + 0.5 and s[1] - 0.5 <= my <= s[3] + 0.5), None)
+        out.append((x0, y0, x1, y1, text, home[5] if home else "", home[6] if home else 0.0))
+    return out
+
+
+LA_SUBHEAD_RE = re.compile(r"^[A-Z][A-Z &/-]+$")
+
+
+class LouisianaState:
+    def __init__(self) -> None:
+        self.box: dict[str, str] = {"name": ""}  # shared by a class's rows: the name can wrap below them
+        self.class_y: Optional[float] = None
+        self.parts: list[str] = []
+        self.subsections: dict[str, str] = {}
+        self.last: dict[str, dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+
+
+def parse_louisiana_segments(segments: list[dict[str, Any]], state: LouisianaState, page: int,
+                             cuts: tuple[float, float] = (182.0, 429.0)) -> None:
+    """LA PDL/NPDL: Descriptive Therapeutic Class | Drugs on PDL | Drugs on NPDL which Require PA.
+
+    One product per line; a line that starts with "(" or lower case, or follows a line with an open
+    parenthesis, continues the product above. Bold lines in the class column are the class name
+    (it wraps, and "<class> Continued (...)" carries it over a page break); the "*Criteria"-style
+    links under it are skipped. Bold upper-case lines in a drug column ("ORAL AGENTS") head the
+    products below them.
+    """
+    ordered: list[dict[str, Any]] = []
+    for g in sorted(segments, key=lambda g: g["y"]):
+        # A class name can sit 0.2pt below its first products; read a physical row left to right.
+        if ordered and g["y"] - ordered[-1][0]["y"] < 2:
+            ordered[-1].append(g)
+        else:
+            ordered.append([g])
+    for g in [g for row in ordered for g in sorted(row, key=lambda g: g["x0"])]:
+        text, x = g["text"], g["x0"]
+        if x < cuts[0]:
+            if not _bold(g):
+                continue  # "*Request Form", "*Criteria", "*POS Edits" links
+            name = re.sub(r"[\s\-–]*\b(?:Continued|Cont\.)(?:\s.*)?$", "", text, flags=re.I)
+            if state.class_y is not None and g["y"] - state.class_y < 22:
+                # A wrapped name, or "ALLERGY" over "Antihistamines – First Generation".
+                if name:
+                    prev = state.parts[-1]
+                    state.parts.append(name)
+                    joiner = " – " if prev == prev.upper() and name != name.upper() else " "
+                    state.box["name"] = norm_space(f"{state.box['name']}{joiner}{name}")
+            else:
+                state.parts = [name]
+                state.box = {"name": name}
+                state.subsections, state.last = {}, {}
+            state.class_y = g["y"]
+            continue
+        col = "pdl" if x < cuts[1] else "npdl"
+        if not state.box["name"]:
+            raise ValueError(f"Louisiana product before any class on page {page}: {text}")
+        if text.upper() == "NONE" or re.fullmatch(r"\(Preferred agents listed on page \d+\)", text):
+            continue  # the tail of "<class> Continued (Preferred agents listed on page N)"
+        if _bold(g) and LA_SUBHEAD_RE.match(text):
+            state.subsections[col] = text
+            state.last.pop(col, None)
+            continue
+        last = state.last.get(col)
+        if last is not None and (text[:1] in "(" or text[:1].islower() or last["text"].count("(") > last["text"].count(")")):
+            last["text"] = norm_space(f"{last['text']} {text}")
+            continue
+        item = {"text": text, "col": col, "section": state.box, "subsection": state.subsections.get(col, ""),
+                "page": page}
+        state.items.append(item)
+        state.last[col] = item
+
+
+def louisiana_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        text = item["text"]
+        aside = r"\((See [^)]*)\)"
+        notes = re.findall(aside, text)
+        drug = norm_space(re.sub(r"\s*" + aside, "", text).replace("®", "").replace("™", ""))
+        preferred = item["col"] == "pdl"
+        raw = " | ".join([text, "Drugs on PDL" if preferred else "Drugs on NPDL which Require Prior Authorization (PA)"])
+        extra = {"subsection": item["subsection"]} if item["subsection"] else {}
+        rows.append(pdl_row(drug, preferred, item["section"]["name"], notes, [], raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_louisiana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "louisiana-pdl-mupdf"
+    state = LouisianaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            words = page_word_spans(page)
+            header = [w for w in words if w[4] == "NPDL" and w[1] < 70]
+            if not header:
+                stats["skipped_pages"].append(pn)  # cover page; pp.70-72 list agents with POS edits, not PDL status
+                continue
+            top = header[0][3] + 4
+            footer = min([w[1] for w in words if w[4] == "Additional" and w[1] > 500] + [10_000])
+            body = [w for w in words if top < w[1] < footer - 1]
+            state.class_y = None
+            parse_louisiana_segments(line_segments(body, gap=1000, cuts=(182.0, 429.0)), state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return louisiana_rows(state.items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
+    ("Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL)", extract_louisiana_pdf),
 ]
 
 

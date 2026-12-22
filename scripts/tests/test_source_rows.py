@@ -1425,5 +1425,58 @@ class SouthCarolinaPdl(unittest.TestCase):
             self.rows([span(55.4, 192, '\uf09f', 'Wingdings-Regular'), span(60.5, 192, ' duloxetine capsule')])
 
 
+class LouisianaPdl(unittest.TestCase):
+    """Fixture modelled on pp.3, 4, 31-32 and 46 of the 2026-07-01 (updated 10/23/2026) LA PDL/NPDL."""
+
+    def page(self) -> list[dict]:
+        return [seg(76.7, 75.9, 'ADD/ADHD', bold=True),
+                seg(183.9, 75.9, 'Amphetamine Salt Combo ER Capsule(AG; Generic)'),
+                seg(434.1, 75.9, 'Amphetamine ODT (Adzenys XR ODT®)'),
+                seg(41.5, 91.7, 'Stimulants and Related Agents', bold=True),
+                seg(183.9, 91.7, 'Atomoxetine Capsule (Generic)'),
+                seg(434.1, 91.7, 'MVI/Minerals No.89/Iron/FA (DermacinRx – Folitin-Z™ /'),
+                seg(24.5, 107.6, '*Criteria'), seg(436.3, 107.6, 'Ribotin-E™)'),
+                seg(274, 123.5, 'ORAL AGENTS', bold=True), seg(436.3, 123.5, 'NONE', bold=True),
+                seg(183.9, 139.4, 'Linagliptin/Empagliflozin (Glyxambi®) (See SGLT2 Criteria)'),
+                seg(187.3, 316.8, 'Clonidine Patch (AG; Generic)'),
+                seg(25.8, 317.0, 'HEART DISEASE, HYPERLIPIDEMIA', bold=True),
+                seg(436.3, 316.8, 'Clonidine ER Tablet (AG; Nexiclon XR®)'),
+                seg(71.3, 334.1, 'Sympatholytics', bold=True)]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.LouisianaState()
+        P.parse_louisiana_segments(segments, state, 3)
+        return P.louisiana_rows(state.items)
+
+    def test_class_column_wrapped_products_and_subheadings(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'Amphetamine Salt Combo ER Capsule(AG; Generic)', 'Amphetamine ODT (Adzenys XR ODT)',
+            'Atomoxetine Capsule (Generic)', 'MVI/Minerals No.89/Iron/FA (DermacinRx – Folitin-Z / Ribotin-E)',
+            'Linagliptin/Empagliflozin (Glyxambi)', 'Clonidine Patch (AG; Generic)',
+            'Clonidine ER Tablet (AG; Nexiclon XR)'])
+        stim = rows['Amphetamine Salt Combo ER Capsule(AG; Generic)']
+        self.assertEqual((stim['status'], stim['flags'], stim['section']),
+                         ('Preferred', [], 'ADD/ADHD – Stimulants and Related Agents'))
+        self.assertEqual((rows['Amphetamine ODT (Adzenys XR ODT)']['status'],
+                          rows['Amphetamine ODT (Adzenys XR ODT)']['flags']), ('Non-preferred', ['PA']))
+        self.assertEqual(rows['Linagliptin/Empagliflozin (Glyxambi)']['subsection'], 'ORAL AGENTS')
+        self.assertIn('See SGLT2 Criteria', rows['Linagliptin/Empagliflozin (Glyxambi)']['notes'])
+        # The class name sits 0.2pt below its first row; the row still belongs to it.
+        self.assertEqual(rows['Clonidine Patch (AG; Generic)']['section'], 'HEART DISEASE, HYPERLIPIDEMIA – Sympatholytics')
+        self.assertEqual(rows['Clonidine ER Tablet (AG; Nexiclon XR)']['status'], 'Non-preferred')
+
+    def test_continued_class_keeps_its_name(self) -> None:
+        rows = self.rows([seg(45.8, 75.9, 'ACNE AGENTS, TOPICAL', bold=True), seg(187.3, 75.9, 'Adapalene Gel (Generic)'),
+                          seg(25, 600, 'ACNE AGENTS, TOPICAL Continued', bold=True),
+                          seg(200, 600, '(Preferred agents listed on page 1)', bold=True),
+                          seg(436.3, 600, 'Tazarotene Foam (AG; Fabior®)')])
+        self.assertEqual([(r['drug'], r['section']) for r in rows],
+                         [('Adapalene Gel (Generic)', 'ACNE AGENTS, TOPICAL'),
+                          ('Tazarotene Foam (AG; Fabior)', 'ACNE AGENTS, TOPICAL')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(187.3, 75.9, 'Adapalene Gel (Generic)')])
+
+
 if __name__ == '__main__':
     unittest.main()
