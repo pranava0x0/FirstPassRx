@@ -145,3 +145,11 @@ it('names the plan’s pick under a PA cell, linked to By plan, and nothing unde
     expect(cell.querySelector('.med-status')!.className).toMatch(/--(pa|nonformulary|notListed)$/)
   }
 })
+
+it('lists no multi-state documents when only one state is loaded', async () => {
+  window.history.replaceState({}, '', '/?med=dovato')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  render(<MedicationMap />)
+  await screen.findByRole('table', { name: /Plans by outcome/ }, { timeout: 30000 })
+  expect(screen.queryByText(/National and multi-state lists/)).toBeNull()
+})
