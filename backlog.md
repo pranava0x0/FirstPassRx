@@ -58,13 +58,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
-- **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
-  `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
-  DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
-  re-check the thresholds. **Impact: medium. Effort: medium.**
-- **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
-  triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
-  Effort: medium.**
 - **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
   jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
   montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
