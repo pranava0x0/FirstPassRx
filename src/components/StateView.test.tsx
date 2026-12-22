@@ -95,7 +95,7 @@ it('opens from the deep link in the app, and a top drug switches to Across state
   const user = userEvent.setup()
   render(<App />)
   expect(screen.getByRole('button', { name: 'By state' })).toHaveAttribute('aria-pressed', 'true')
-  const drug = await screen.findByRole('button', { name: /^Atorvastatin Calcium\s*No barrier on \d+ of \d+ plans · 1,234 claims/ }, WAIT)
+  const drug = await screen.findByRole('button', { name: /^Atorvastatin Calcium\s*No barrier on \d+ of \d+ plans.* · 1,234 claims/ }, WAIT)
   expect(screen.queryByText(/Zzzzzmab/)).toBeNull()
   await user.click(drug)
   expect(screen.getByRole('button', { name: 'Across states' })).toHaveAttribute('aria-pressed', 'true')

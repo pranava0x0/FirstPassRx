@@ -140,9 +140,9 @@ describe('productsClearingEveryPlan', () => {
 
 describe('topDrugRows', () => {
   it('drops a name with no catalog entry and a product no guide lists', () => {
-    const g = guide([record('a', 'lisinopril'), record('b', 'lisinopril', { preferredRestriction: 'PA required' })])
+    const g = guide([record('a', 'lisinopril'), record('b', 'lisinopril', { preferredRestriction: 'PA required' }), record('c', 'ramipril')])
     expect(topDrugRows([['Lisinopril', 9, 'lisinopril'], ['Zzz', 5, null], ['Other', 4, 'other']], [g])).toEqual([
-      { drug: 'Lisinopril', claims: 9, entry: 'lisinopril', clear: 1, plans: 2 },
+      { drug: 'Lisinopril', claims: 9, entry: 'lisinopril', clear: 1, unconfirmed: 1, plans: 3 },
     ])
     expect(scopesFor('', [g])).toEqual([])
   })

@@ -260,7 +260,8 @@ function TopDrugs({ guides, stateCode, region, onOpenDrug }: { guides: GuideView
             <button type="button" onClick={() => onOpenDrug(r.entry, stateCode)}>
               <span>{r.drug}</span>
               <span className="med-state-list__count">
-                No barrier on {r.clear} of {count(r.plans, 'plan')} · {r.claims.toLocaleString('en-US')} claims
+                No barrier on {r.clear} of {count(r.plans, 'plan')}
+                {r.unconfirmed > 0 && ` · not listed or unconfirmed on ${r.unconfirmed}`} · {r.claims.toLocaleString('en-US')} claims
               </span>
             </button>
           </li>
