@@ -53,6 +53,37 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   **Impact: medium. Effort: low.**
   **Closed 2026-12-22:** (1) Wisconsin Praluent and Repatha need PA even when preferred (ForwardHealth Update 2024-16 p.26). (2) Nebraska's key reads "CL - Prior Authorization / Class Criteria apply" (PDL p.2); no official text says whether every CL drug needs a submitted request, so the recorded reading (PA only where criteria ask for a trial or form) stands. (3) Alaska's adopted 7 AAC 120.112(7)(B) was read on akleg.gov: it speaks of brands with a generic equivalent and does not spell out what an off-list generic needs (a05bf5c).
 
+- **Review NC common-six findings before further expansion** (high; 2026-11-29).
+  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
+  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
+  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
+  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
+  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
+  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
+  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
+  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
+  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
+  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
+  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
+  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
+  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
+  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
+  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
+  arguments fail before extraction/output. Reviewed removals now require an explicit collection
+  for ambiguous labels; bad batches fail without partial writes.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* Blue Cross NC prednisone 5 mg/5 mL moved to step therapy (Restricted Access, PDF p.23). Re-run: 325 OK, 4 mismatches, 9 not found, 89 ambiguous, 0 skipped. All four mismatches are audit matching faults (capsule vs tablet, Cardura brand vs generic, tadalafil vs the pulmonary-hypertension product); UHC NC azithromycin tablet and Voquezna are already partial.
+
+- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
+  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
+  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
+  keeping sibling-product statements separate; no clinical claim was changed. Review exact
+  products/policies rather than accepting all.
+  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
+  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
+  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
+  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
+  **Closed 2026-12-22:** *Closed 2026-12-22:* MassHealth doxycycline rows split as the list prints them; Tirosint-SOL is no longer flagged. Re-run: MA 24 not found and 1 mismatch, AL 16 and 0, DC 13 and 0. The five CareFirst misses are printed in the list and already recorded correctly; the Alabama ones are non-PDL picks or the PDL's 'Voquenza' spelling; the Massachusetts ones are unlisted brands covered by the List's page 2 rule. Ambiguous matches were read by row text only, not each against its page.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
