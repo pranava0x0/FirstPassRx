@@ -1804,5 +1804,105 @@ class WestVirginiaPdl(unittest.TestCase):
         self.assertEqual(P._wv_bands(bars, [grey], 12.5), [(215, 225)])
 
 
+class NebraskaPdl(unittest.TestCase):
+    """Fixture modelled on pp.5, 16, 31 and 89 of the 2026-12 NE Medicaid PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [
+            span(36, 100, 'ZOLEPLON{CL}'),
+            span(36, 118, 'zolpidem tablet (generic AMBIEN)'), span(216, 100, 'BELSOMRA{AL, QL}'),
+            span(216, 118, 'temazepam 7.5 mg, 22.5 mg'), span(216, 136, 'EDLUAR (zolpidem'), span(216, 150, 'tartrate)'),
+            span(384, 100, '• Trial of two preferred agents'), span(384, 114, 'is required'),
+            span(36, 190, 'OTHERS{CL}', bold),
+            span(36, 215, 'eszopiclone (generic LUNESTA)'), span(216, 215, 'LUNESTA{NR}'),
+        ]
+        state = P.NebraskaState()
+        P.parse_nebraska_table(spans, (214, 382), [183, 207], 'SEDATIVE HYPNOTICS{QL}', state, 3)
+        return P.nebraska_rows(state.items)
+
+    def test_columns_legend_codes_subclass_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        self.assertEqual(list(rows), [
+            'ZOLEPLON', 'zolpidem tablet', 'eszopiclone', 'BELSOMRA', 'temazepam 7.5 mg, 22.5 mg',
+            'EDLUAR (zolpidem tartrate)', 'LUNESTA'])
+        self.assertEqual((rows['ZOLEPLON']['status'], rows['ZOLEPLON']['flags']), ('Preferred', ['PA', 'QL']))
+        self.assertEqual((rows['zolpidem tablet']['flags'], rows['zolpidem tablet']['genericReference']),
+                         (['QL'], 'AMBIEN'))
+        self.assertEqual((rows['BELSOMRA']['status'], rows['BELSOMRA']['flags']), ('Non-preferred', ['PA', 'QL', 'AL']))
+        self.assertIn('criteria: Trial of two preferred agents is required', rows['BELSOMRA']['notes'])
+        self.assertEqual(rows['eszopiclone']['flags'], ['PA', 'QL'])
+        self.assertIn('subclass codes: CL', rows['eszopiclone']['notes'])
+        self.assertEqual(rows['LUNESTA']['flags'], ['PA', 'QL'])
+        self.assertIn('codes: NR', rows['LUNESTA']['notes'])
+        self.assertEqual(rows['eszopiclone']['section'], 'SEDATIVE HYPNOTICS')
+        self.assertNotIn('OTHERS', rows)
+
+    def test_table_needs_a_class_heading_and_known_codes(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([], (214, 382), [], '', P.NebraskaState(), 3)
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([span(36, 100, 'ZOLEPLON{XX}')], (214, 382), [], 'SEDATIVE HYPNOTICS',
+                                   P.NebraskaState(), 3)
+
+
+class MainePdl(unittest.TestCase):
+    """Fixture modelled on pp.11, 19, 27 and 47 of the 2026-10 MaineCare PDL."""
+
+    def rows(self, spans: list[tuple], indicators: list[tuple], subheads: list[tuple] = ()) -> list[dict]:
+        state = P.MaineState()
+        P.parse_maine_box(spans, list(subheads), indicators, state, 11)
+        self.skipped = state.skipped
+        return P.maine_rows(state.items)
+
+    def box(self) -> tuple[list[tuple], list[tuple]]:
+        pref = lambda y, text: (125, y, 200, y + 7, text, 'ArialNarrow', 4.8)
+        nonpref = lambda y, text: (266, y, 350, y + 7, text, 'ArialNarrow', 4.8)
+        note = lambda y, text: (362, y, 450, y + 7, text, 'ArialNarrow', 4.8)
+        mark = lambda x, y, text='MC/DEL': (x, y, x + 16, y + 7, text, 'ArialNarrow', 4.8)
+        step = lambda y, n: (253, y, 256, y + 7, n, 'ArialNarrow', 4.8)
+        spans = [(18, 100, 90, 107, 'DIABETIC - DPP- 4', 'ArialNarrow', 4.8),
+                 (18, 107, 90, 114, 'ENZYME INHIBITOR', 'ArialNarrow', 4.8),
+                 pref(100, 'JANUVIA {1,2}'), pref(114, 'GLYBURIDE TABS {3}'), pref(128, 'BIVIGAM {4}'),
+                 pref(142, 'DOXYCYCLINE MONOHYDRATE'), (129, 149, 180, 156, '100mg CAPS', 'ArialNarrow', 4.8),
+                 pref(200, 'DIABETIC- LANCETS'),
+                 nonpref(100, 'BRYNOVIN'), nonpref(114, 'OZEMPIC {3}'),
+                 note(100, '1. Preferred if therapeutic doses of metformin are seen in the profile.'),
+                 note(108, '2. Dosing limits apply.'),
+                 note(116, '3. PA required for members ≥65. Greater risk,'), note(124, 'in older adults.'),
+                 note(132, '4. Clinical PA required for appropriate diagnosis.'),
+                 (457, 100, 700, 107, 'Preferred drugs must be tried first.', 'ArialNarrow', 4.8)]
+        indicators = [mark(101, 100), mark(101, 114), mark(101, 128, 'MC'), mark(101, 145),
+                      mark(220, 100), mark(220, 114), step(100, '8'), step(114, '6')]
+        return spans, indicators
+
+    def test_columns_steps_footnotes_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(*self.box())}
+        self.assertEqual(list(rows), ['JANUVIA', 'GLYBURIDE TABS', 'BIVIGAM', 'DOXYCYCLINE MONOHYDRATE 100mg CAPS',
+                                      'BRYNOVIN', 'OZEMPIC'])
+        self.assertEqual(self.skipped, ['p.11: DIABETIC- LANCETS'])
+        januvia = rows['JANUVIA']
+        self.assertEqual((januvia['status'], januvia['flags'], januvia['section']),
+                         ('Preferred', ['ST', 'QL'], 'DIABETIC - DPP- 4 ENZYME INHIBITOR'))
+        self.assertEqual(januvia['criteria'], 'Preferred drugs must be tried first.')
+        glyburide = rows['GLYBURIDE TABS']
+        self.assertEqual(glyburide['flags'], [])
+        self.assertIn('PA only when: PA required for members ≥65. Greater risk - in older adults.', glyburide['notes'])
+        self.assertEqual(rows['BIVIGAM']['flags'], ['PA'])
+        self.assertEqual((rows['BRYNOVIN']['status'], rows['BRYNOVIN']['flags']), ('Non-preferred', ['PA', 'ST']))
+        self.assertIn('step order 8', rows['BRYNOVIN']['notes'])
+        self.assertIn('step order 6', rows['OZEMPIC']['notes'])
+        self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
+
+    def test_coloured_bars_are_subheadings_and_text_needs_a_category(self) -> None:
+        spans = [(18, 100, 90, 107, 'TOPICAL - CORTICOSTEROIDS', 'ArialNarrow', 4.8),
+                 (140, 100, 200, 107, 'LOW POTENCY', 'ArialNarrow', 4.8),
+                 (125, 114, 200, 121, 'DESONIDE', 'ArialNarrow', 4.8)]
+        rows = self.rows(spans, [(101, 114, 117, 121, 'MC', 'ArialNarrow', 4.8)], [spans[1]])
+        self.assertEqual([(r['drug'], r['subsection']) for r in rows], [('DESONIDE', 'LOW POTENCY')])
+        with self.assertRaises(ValueError):
+            self.rows(spans[2:], [])
+
+
 if __name__ == '__main__':
     unittest.main()
