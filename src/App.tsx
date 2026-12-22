@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { ClassId, PayerId } from './types/formulary'
 import {
   GuideProvider,
@@ -18,6 +18,24 @@ import { ResultCard } from './components/ResultCard'
 import { MedicationLookup, PlanComparison, type CompareStart } from './components/MedicationLookup'
 import { PaDraftProvider } from './lib/paDrafts'
 import { MedicationMap } from './components/MedicationMap'
+
+// Loaded when the lane opens. A chunk that cannot load (offline, or replaced by a deploy) must not blank the app.
+const StateView = lazy(() =>
+  import('./components/StateView').then(
+    (m) => ({ default: m.StateView }),
+    (e: unknown) => {
+      console.error(e)
+      return { default: StateViewFailed }
+    },
+  ),
+)
+function StateViewFailed(_: { onOpenDrug: (med: string, state: string) => void }) {
+  return (
+    <p role="alert">
+      By state could not load. <button className="desk-action" onClick={() => window.location.reload()}>Reload the page</button>
+    </p>
+  )
+}
 
 const PANEL_ID = 'result-panel'
 const LAST_PICK_KEY = 'fprx:last-pick'
@@ -48,6 +66,20 @@ function writeLastPick(pick: Pick): void {
     // Storage unavailable: the URL still carries the pick.
   }
 }
+type Lane = 'plan' | 'drug' | 'state' | 'map'
+// The URL params each lane owns; opening a lane clears the others'.
+const LANE_PARAMS: Record<Lane, readonly string[]> = {
+  plan: ['guide', 'plan', 'class'],
+  drug: ['guide', 'plan', 'class'],
+  state: ['view', 'st', 'topic'],
+  map: ['med', 'state'],
+}
+function initialLane(): Lane {
+  if (typeof window === 'undefined') return 'plan'
+  const params = new URLSearchParams(window.location.search)
+  return params.get('view') === 'state' ? 'state' : params.has('med') ? 'map' : 'plan'
+}
+
 const tabId = (c: ClassId) => `tab-${c}`
 
 export default function App() {
@@ -55,15 +87,35 @@ export default function App() {
 }
 
 function CoverageDesk() {
-  // ?med= deep-links the per-medication map.
-  const [lane,setLaneState] = useState<'plan'|'drug'|'map'>(() =>
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('med') ? 'map' : 'plan')
-  function setLane(next: 'plan'|'drug'|'map') {
+  // ?med= deep-links the per-medication map, ?view=state the state view.
+  const [lane,setLaneState] = useState<Lane>(initialLane)
+  // `params` seed the lane being opened, which reads them from the URL as it mounts.
+  // `push` adds a history entry, so Back returns to the lane being left.
+  function setLane(next: Lane, params: Record<string, string> = {}, push = false) {
     const url = new URL(window.location.href)
-    for (const k of next === 'map' ? ['guide', 'plan', 'class'] : ['med', 'state']) url.searchParams.delete(k)
-    if (url.toString() !== window.location.href) window.history.replaceState({}, '', url.toString())
+    for (const k of Object.values(LANE_PARAMS).flat()) if (!LANE_PARAMS[next].includes(k)) url.searchParams.delete(k)
+    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
+    if (push) {
+      // The entry being left may be the page's first, whose state is null; mark it so Back is recognised.
+      window.history.replaceState({}, '')
+      window.history.pushState({}, '', url.toString())
+    } else if (url.toString() !== window.location.href) window.history.replaceState({}, '', url.toString())
     setLaneState(next)
   }
+  // Back and Forward re-open the lane the URL names. Remounted (popped), since both views read the URL as they
+  // mount. By plan keeps its loaded guide, and By medication has no URL of its own to leave.
+  const [popped, setPopped] = useState(0)
+  useEffect(() => {
+    function onPop(e: PopStateEvent) {
+      if (e.state === null) return // a skip link or other #fragment, not a lane
+      const next = initialLane()
+      setLaneState((current) => (next === 'plan' && current === 'drug' ? current : next))
+      if (next !== 'plan') setComparison(null)
+      setPopped((n) => n + 1)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
   const [visitedLookup,setVisitedLookup] = useState(false)
   const [comparison,setComparison] = useState<CompareStart|null>(null)
   const compareTrigger = useRef<HTMLElement | null>(null)
@@ -134,10 +186,10 @@ function CoverageDesk() {
   // this device. Only once the loaded guide matches the picker, so a half-switched state
   // never gets written.
   useEffect(() => {
-    // The medication map owns the URL while it is open (?med=, ?state=); the plan pick is still
-    // remembered on this device.
+    // The medication map (?med=, ?state=) and the state view (?view=, ?st=, ?topic=) own the URL
+    // while open; the plan pick is still remembered on this device.
     if (!hydrated.current || activeGuideId === undefined || activeGuideId !== guide.id) return
-    if (lane === 'map') {
+    if (lane === 'map' || lane === 'state') {
       writeLastPick({ guideId: guide.id, payerId, classId })
       return
     }
@@ -236,7 +288,7 @@ function CoverageDesk() {
 
   return (
     <GuideProvider value={guide}>
-      <a className="skip-link" href={lane==='map' && !comparison ? '#map-panel' : comparison || lane==='drug' ? '#med-panel' : `#${PANEL_ID}`}>
+      <a className="skip-link" href={lane==='map' && !comparison ? '#map-panel' : lane==='state' && !comparison ? '#state-panel' : comparison || lane==='drug' ? '#med-panel' : `#${PANEL_ID}`}>
         Skip to result
       </a>
 
@@ -253,6 +305,7 @@ function CoverageDesk() {
           <nav className="lookup-nav" aria-label="Lookup method">
             <button aria-pressed={lane==='plan'} onClick={()=>{setLane('plan');setComparison(null)}}>By plan</button>
             <button aria-pressed={lane==='drug'} onClick={()=>{setVisitedLookup(true);setLane('drug');setComparison(null)}}>By medication</button>
+            <button aria-pressed={lane==='state'} onClick={()=>{setLane('state',{view:'state'});setComparison(null)}}>By state</button>
             <button aria-pressed={lane==='map'} onClick={()=>{setLane('map');setComparison(null)}}>Across states</button>
           </nav>
           <div hidden={lane!=='plan' || !!comparison}>
@@ -328,7 +381,8 @@ function CoverageDesk() {
             {visitedLookup && <div hidden={lane!=='drug' || !!comparison}><MedicationLookup compare={openComparison}/></div>}
             {comparison && <PlanComparison start={comparison} back={closeComparison}/>}
           </div>
-          {lane==='map' && !comparison && <div id="map-panel" tabIndex={-1}><MedicationMap/></div>}
+          {lane==='state' && !comparison && <div id="state-panel" tabIndex={-1}><Suspense fallback={<p role="status">Loading…</p>}><StateView key={popped} onOpenDrug={(med,state)=>setLane('map',{med,state},true)}/></Suspense></div>}
+          {lane==='map' && !comparison && <div id="map-panel" tabIndex={-1}><MedicationMap key={popped}/></div>}
         </main>
 
         <section className="disclaimer-group">

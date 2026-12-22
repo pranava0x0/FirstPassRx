@@ -974,7 +974,7 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   "ir", "immediate", "topical", "external" and every salt. Rules now: those words stay in the key; only
   HCl and sulfate are left out of a key (as on main); no other salt is, because venlafaxine besylate is not
   venlafaxine HCl and desvenlafaxine fumarate is not the succinate product. A molecule whose salt is optional
-  everywhere is named in `SAME_PRODUCT_SALTS` (amlodipine besylate), never a rule over salts; a bare spelling joins the product's only `~` form, and that
+  everywhere is named in `SAME_PRODUCT_SALTS` (amlodipine besylate, and 28 one-salt drugs added later that day; a test fails if a second salt of any appears), never a rule over salts; a bare spelling joins the product's only `~` form, and that
   is all. `scripts/check-medication-catalog.mjs` reads route and release from each label's own words (not
   from the key, so a key rule cannot hide a merge) and fails on two routes or two releases in one entry;
   `catalogMerges.test.ts` pins named pairs. Compare a key change against the previous catalog before
@@ -989,6 +989,27 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   plans in that state list, only when at most 10% of the plans listing the molecule list it under another entry
   (atorvastatin and "atorvastatin calcium" compete as one molecule) and its name has no strength; metformin
   tablet and ER split the plans, so no link.
+- **An `alternatives` note can state a barrier, and nothing stopped the UI from counting it as covered (2026-12-22).**
+  About 1,150 of 31,519 alternatives say "Tier 2, PA required", "clinical criteria apply", "ST" or "trial and
+  failure"; Across states counted each as covered with no PA. `alternativeBarrier(note)` in `src/lib/paRequest.ts`
+  is the one reader (pa, step, nonformulary or none): the map status, the lookup finding, the plan's-pick line and By
+  state all ask it. A note that says "no PA" outright wins, unless an age follows ("no PA under 21"). When a
+  matcher is loosened or tightened, dump every distinct note it flags and every PA-worded note it does not, and
+  read both lists: the first version had 150 false positives from "no PA, step or QL printed".
+- **"Not preferred: PA required" was read as a negated clause, so 11 Medicaid picks showed as no barrier.**
+  `affirmativeRestriction` drops "no/not/without ... PA" clauses; "not preferred/on/listed/printed" describes the
+  listing and no longer negates, and a colon ends the clause. Old rule, harmless until a view summed it into
+  "Same pick on every plan". A new view that aggregates an old status turns its rare misreads into headlines:
+  review the aggregate lines against the records, not only the new code.
+- **A pick behind a barrier beside a clean alternative usually means a class-wide rule the alternative's note
+  does not repeat** (Texas Medicaid statins: duplicate-therapy PA on every statin, stated on the pick). By state
+  says a product "clears every plan" only when every plan's own pick is clear, and "every plan" only when the
+  topic's guide holds all of the state's plans (49 of 910 guides hold fewer); otherwise it gives the number read.
+- **Tab build method that worked (2026-12-22):** a question list per user type first (`docs/pharmacy-questions.md`),
+  then one agent per disjoint file set in its own worktree (Opus for the new lane and for product keys, Sonnet for
+  additions), cherry-picked onto one branch, then two read-only Sonnet reviews: one running the new functions over
+  the whole dataset and reading the output, one on UI, URL state and tests. The data-run review found both P1s;
+  reading the diff would not have. About 250K tokens per build round, 260-360K per review.
 
 - **A label clean-up is a data edit: replay the derived files.** After any `formulary.json` change run
   `data:split`, `build:seo`, `priorities:build`, `state-top-drugs.mjs --top=50` and

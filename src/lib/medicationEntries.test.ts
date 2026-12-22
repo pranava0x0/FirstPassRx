@@ -41,11 +41,28 @@ it('a pack count after a brand is not a form: "Cyltezo (2 pen)" is the Cyltezo p
 it('a counter-ion plans leave out is one product: amlodipine besylate = amlodipine, atorvastatin calcium = atorvastatin', () => {
   const l1 = ['Amlodipine besylate tablet', 'Amlodipine tablet', 'Amlodipine · 5 mg']
   expect(same(l1, aliasesFor(...l1))).toBe(true)
+  const l2 = ['Atorvastatin calcium 80 mg', 'Atorvastatin · 10 mg', 'Atorvastatin calcium · 20 mg tablet', 'Atorvastatin tablet']
+  expect(same(l2, aliasesFor(...l2))).toBe(true)
 })
 
-it('a counter-ion that tells products apart stays in the key (calcium, acetate, sodium, mesylate)', () => {
+it('an optional salt is dropped only where it follows its own molecule', () => {
+  // fluticasone furoate is not fluticasone propionate; its salt must not leave with mometasone's
+  const l = ['Mometasone cream; fluticasone furoate', 'Mometasone cream; fluticasone', 'Mometasone furoate cream', 'Mometasone cream']
+  const out = aliasesFor(...l)
+  expect(productKey(l[0]!, out)).not.toBe(productKey(l[1]!, out))
+  expect(productKey(l[2]!, out)).toBe(productKey(l[3]!, out))
+  // a label naming the IR salt and the DR tablet lists two products, not the DR one
+  const r = ['Risedronate sodium and risedronate DR (generic)', 'Risedronate DR (generic Atelvia)']
+  expect(same(r, aliasesFor(...r))).toBe(false)
+})
+
+it('a liquid whose label drops its salt does not join an entry that lists ER tablets', () => {
+  const l = ['Oxybutynin chloride solution and syrup', 'Oxybutynin solution, syrup, ER tablets']
+  expect(same(l, aliasesFor(...l))).toBe(false)
+})
+
+it('a counter-ion that tells products apart stays in the key (acetate, sodium, mesylate)', () => {
   for (const l of [
-    ['Atorvastatin calcium 80 mg', 'Atorvastatin · 10 mg'],
     ['Norethindrone acetate tablet', 'Norethindrone tablet'],
     ['Naproxen sodium tablet', 'Naproxen tablet'],
     ['Paroxetine mesylate capsule 7.5 mg (Brisdelle)', 'Paroxetine tablet'],

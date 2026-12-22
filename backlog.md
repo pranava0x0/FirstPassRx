@@ -36,6 +36,13 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   unsplit because the source does not say which strength or release belongs to which product:
   fyavolv/jinteli strengths, Asmanex HFA/Twisthaler, ProAir RespiClick/Digihaler, Aristada/Initio,
   Humulin R U-100/U-500, DETROL/DETROL LA and CARDIZEM CD/LA lists, lisinopril-HCTZ combo lists.
+  Key-split round (2026-12-22, tab PR): one-salt drugs, "combo" brands and "also listed" strength notes are fixed in
+  `medicationEntries.mjs`. Left open: (a) generic "dapagliflozin" and "dapagliflozin propanediol" stay two entries,
+  because the lists also carry free-base dapagliflozin-metformin; sitagliptin likewise. (b) Three older wrong joins:
+  "Ditropan (oxybutynin brand)" (ME Medicaid, IR) under Ditropan XL, "ADDERALL (amphetamine salt combination) brand"
+  under Adderall XR, and "medroxyprogesterone acetate (generic for Depo-Provera)" (an injection) under Provera tablets,
+  since `dropReferenceBrand` drops only the first word of the brand. (c) "Synjardy / Synjardy XR" labels name two
+  releases and sit with Synjardy XR.
 
 - **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
   the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
@@ -144,6 +151,21 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
 
 ## Medium
+
+- **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
+  `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,
+  about 13,800px at 375px): try one compact row per plan per class with details on demand. (2) "By medication" and
+  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (3) Age-only and
+  interaction-only PA notes on alternatives ("PA only under 6 years", "PA if used with clopidogrel"; about 150
+  listings) read as "PA or step": show them as "PA for some patients" instead. (4) The plan's-pick line offers class
+  alternatives that are often another route or device (inhaler to nebulizer): filter to the looked-up product's form
+  when the labels say it. (5) `planDocuments` groups a plan by the first URL it loaded; 18 of 120 plans cite more than
+  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (7) No test checks that
+  every `formularyUrl`, reference and law link is http(s). (8) Back and forward restore only the By state lane.
+  (9) California's standard PA form link returned 403 to a script: open it in a browser and confirm. (10) Gold-card
+  entries have no `appliesTo` text, so the page gives a general line about self-funded and Medicare plans.
+  (11) `statesPaRequired`: a tier "Not on PDL" with restriction "PA required" would read as unconfirmed (no record
+  today). **Impact: medium. Effort: medium.**
 
 - **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
   carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs

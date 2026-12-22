@@ -60,9 +60,31 @@ interface StatePaDecision {
   verified: boolean
 }
 
+interface StateGoldCard {
+  hasLaw: boolean | null
+  citation?: string | null
+  url?: string | null
+  /** Who earns the exemption, in the research entry's words. */
+  threshold?: string | null
+  /** null: the statute text read does not say. */
+  coversDrugs?: boolean | null
+  appliesTo?: string | null
+  verified: boolean
+}
+
+interface StateUniformForm {
+  hasLaw: boolean | null
+  citation?: string | null
+  url?: string | null
+  formName?: string | null
+  formUrl?: string | null
+  appliesTo?: string | null
+  verified: boolean
+}
+
 export interface PaStateRulesFile {
   meta: { capturedAt: string; federal: { medicaid: FederalClock; marketplace: FederalClock; partD: FederalClock } }
-  states: Record<string, { code: string; name: string; stepTherapy: StateStepTherapy; paDecision: StatePaDecision }>
+  states: Record<string, { code: string; name: string; stepTherapy: StateStepTherapy; paDecision: StatePaDecision; goldCard?: StateGoldCard; uniformPaForm?: StateUniformForm }>
 }
 
 export interface DecisionClock {
@@ -278,6 +300,86 @@ export function letterLawLines(
   return []
 }
 
+export interface GoldCardLaw {
+  hasLaw: boolean
+  citation: string
+  url?: string
+  threshold?: string
+  coversDrugs: boolean | null
+  appliesTo?: string
+  /** ISO date, when the citation says the law is not in force yet. */
+  notUntil?: string
+}
+
+export interface UniformFormLaw {
+  citation: string
+  url?: string
+  formName?: string
+  formUrl?: string
+  appliesTo?: string
+}
+
+export interface StateProgramLaw {
+  goldCard?: GoldCardLaw
+  uniformForm?: UniformFormLaw
+}
+
+/** A researcher's aside about how or whether something was read; not part of the law. */
+const RESEARCH_ASIDE = /\bnot (?:legible|read|opened|checked|fetched)\b|\bsearch results?\b|\bcould not\b|\bto me\b|\bI (?:read|did|have|found)\b/i
+
+/** The text without such asides: each "; " part of a parenthetical is kept or dropped on its own. */
+function withoutAsides(text: string | null | undefined): string | undefined {
+  return (
+    text
+      ?.replace(/\s*\(([^()]*)\)/g, (all: string, inner: string) => {
+        if (!RESEARCH_ASIDE.test(inner)) return all
+        const kept = inner.split(/;\s*/).filter((part) => !RESEARCH_ASIDE.test(part))
+        return kept.length ? ` (${kept.join('; ')})` : ''
+      })
+      .trim() || undefined
+  )
+}
+
+const EFFECTIVE = /\beff(?:ective|\.)\s+(\d{4}-\d{2}-\d{2})/i
+
+/**
+ * A state's gold-card law and its standard PA form, from verified entries that carry a citation. A state
+ * with neither gets an empty object: an unverified or missing entry is never reported as "no law".
+ */
+export function stateProgramLaw(file: PaStateRulesFile, stateCode: string, today: string = isoToday()): StateProgramLaw {
+  const { goldCard: g, uniformPaForm: f } = file.states[stateCode] ?? {}
+  const out: StateProgramLaw = {}
+  const goldCitation = withoutAsides(g?.citation)
+  const formCitation = withoutAsides(f?.citation)
+  if (g?.verified === true && goldCitation && g.hasLaw !== null) {
+    const from = EFFECTIVE.exec(goldCitation)?.[1]
+    out.goldCard = {
+      hasLaw: g.hasLaw,
+      citation: goldCitation,
+      url: g.url ?? undefined,
+      threshold: withoutAsides(g.threshold),
+      coversDrugs: g.coversDrugs ?? null,
+      appliesTo: withoutAsides(g.appliesTo),
+      notUntil: inForce(from, today) ? undefined : from,
+    }
+  }
+  if (f?.verified === true && formCitation && f.hasLaw === true)
+    out.uniformForm = {
+      citation: formCitation,
+      url: f.url ?? undefined,
+      formName: withoutAsides(f.formName),
+      formUrl: f.formUrl ?? undefined,
+      appliesTo: withoutAsides(f.appliesTo),
+    }
+  return out
+}
+
+/** What two plan types share: the same state clock and step law, apart from the employer-plan caveat. */
+export function sameStateRules(a: PaRules, b: PaRules): boolean {
+  const bare = (r: PaRules) => JSON.stringify([r.clock && { ...r.clock, erisaCaveat: false }, r.stepLaw && { ...r.stepLaw, erisaCaveat: false }])
+  return bare(a) === bare(b)
+}
+
 let loaded: PaStateRulesFile | null = null
 let pending: Promise<PaStateRulesFile> | null = null
 
@@ -297,8 +399,7 @@ export function loadPaStateRules(): Promise<PaStateRulesFile> {
   return pending
 }
 
-/** null until the rules file has loaded (or if it failed to load: then nothing is cited). */
-export function usePaRules(stateCode: string, segment: Segment): PaRules | null {
+function usePaFile(): PaStateRulesFile | null {
   const [file, setFile] = useState<PaStateRulesFile | null>(loaded)
   useEffect(() => {
     if (file) return
@@ -308,5 +409,17 @@ export function usePaRules(stateCode: string, segment: Segment): PaRules | null 
       live = false
     }
   }, [file])
+  return file
+}
+
+/** null until the rules file has loaded. */
+export function useStateProgramLaw(stateCode: string): StateProgramLaw | null {
+  const file = usePaFile()
+  return useMemo(() => (file ? stateProgramLaw(file, stateCode) : null), [file, stateCode])
+}
+
+/** null until the rules file has loaded (or if it failed to load: then nothing is cited). */
+export function usePaRules(stateCode: string, segment: Segment): PaRules | null {
+  const file = usePaFile()
   return useMemo(() => (file ? paRules(file, stateCode, segment) : null), [file, stateCode, segment])
 }

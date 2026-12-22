@@ -1,9 +1,17 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { productKey } from './medicationEntries.mjs'
-import { productFindings } from './medicationLookup'
-import { coverageDenied, coverageUnconfirmed, statesPaRequired } from './paRequest'
+import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings } from './medicationLookup'
+import {
+  coverageDenied,
+  coverageUnconfirmed,
+  alternativeBarrier,
+  classWideRule,
+  alternativeNeedsReview,
+  preferredPaItem,
+  statesPaRequired,
+} from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -56,6 +64,8 @@ export interface MedCell {
   item: PaItem | null
   verification: FormularyRecord['verification'] | null
   sources: Reference[]
+  /** On a PA, not-covered or not-listed cell: what the plan offers instead (see planPick). */
+  pick: PlanPick | null
   /** The guide's capture date and the record's own review date. */
   capturedAt: string
   lastReviewed: string | null
@@ -121,7 +131,14 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
   return options.filter((g) => topics.has(g.topicId)).map((g) => g.id)
 }
 
-function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
+export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
+  const cell = statusCell(guide, record, classId, label)
+  const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
+  return { ...cell, pick: record && barred ? planPick(record, label) : null }
+}
+
+/** The one status rule: what this record says about the product. */
+function statusCell(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): Omit<MedCell, 'pick'> {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
   if (!record || record.verification === 'example')
     return {
@@ -152,6 +169,18 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
     // preferred pick (with or without its own PA): the record's tier and restriction.
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
+    // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
+    // with the note as the reason so the state's decision clock shows beside it.
+    if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
+      // The listing's own note decides the kind; a class rule appended to it is a plan review.
+      const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
+      return {
+        status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
+        tier: null,
+        restriction: f.detail,
+        item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
+      }
+    }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
@@ -183,23 +212,83 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
   }
 }
 
+/**
+ * The plan's own pick in a class, or why the pick cannot be offered. `alternatives` are the listed drugs
+ * with no barrier, in either case.
+ */
+export type PlanPick =
+  | { name: string; tier: string | null; restriction: string | null; alternatives: string[] }
+  | { reason: string; alternatives: string[] }
+
+const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
+
+/**
+ * What to try instead of `drug` on this record: the plan's pick and the listed alternatives that carry no
+ * barrier. Null when we hold no confirmed pick to offer, or when `drug` is the pick itself.
+ */
+export function planPick(record: FormularyRecord, drug?: string): PlanPick | null {
+  if (record.verification === 'example') return null
+  if (record.noCoveredAgent)
+    return {
+      reason: ["This plan's list names no drug in this class in our data.", record.preferredRestriction]
+        .filter(Boolean)
+        .join(' '),
+      alternatives: [],
+    }
+  const name = preferredLabel(record.preferredAgent)
+  const asked = drug ? productKey(drug, aliases) : ''
+  // Also the same name with no strength: a pick listing several forms keys apart from its own brand entry.
+  if (asked && (asked === productKey(name, aliases) || drug!.toLowerCase() === name.split(' · ')[0]!.toLowerCase())) return null
+  if (coverageDenied(record)) return null
+  const review = preferredPaItem(record)
+  const unconfirmed = coverageUnconfirmed(record)
+  const needsReview = !!review && (statesPaRequired(record) || !unconfirmed)
+  if (unconfirmed && !needsReview) return null
+  // An alternative's own note can say it needs PA, and the same product can also sit in paRequired.
+  const alternatives = (record.alternatives ?? [])
+    .filter(
+      (a) =>
+        !alternativeNeedsReview(a.note) &&
+        productKey(a.drug, aliases) !== asked &&
+        !productFindings(record, a.drug).some((f) => f.item),
+    )
+    .map((a) => a.drug)
+  // A rule printed for the whole class leaves no listed alternative clear of it.
+  const classWide = !!classWideRule(record)
+  const clear = classWide ? [] : [...new Set(alternatives)]
+  if (review && needsReview)
+    return {
+      reason:
+        `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
+        (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
+      alternatives: clear,
+    }
+  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, alternatives: clear }
+}
+
 const best = (statuses: MedStatus[]): MedStatus =>
   statuses.reduce<MedStatus>((a, b) => (STATUS_ORDER.indexOf(b) < STATUS_ORDER.indexOf(a) ? b : a), 'unknown')
 
 const zero = (): Record<MedStatus, number> => ({ preferred: 0, alternative: 0, pa: 0, nonformulary: 0, notListed: 0, unknown: 0 })
+
+/** The classes a product sits in, by topic, so every guide on that topic is read for the same ones. */
+function scopeClasses(scopes: readonly string[], guides: readonly GuideView[]): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>()
+  for (const s of scopes) {
+    const [gid, cid] = s.split('/')
+    const g = guides.find((x) => x.id === gid)
+    if (!g || !cid) continue
+    out.set(g.topicId, (out.get(g.topicId) ?? new Set()).add(cid))
+  }
+  return out
+}
 
 /**
  * Pure: the drug's status on every plan of every loaded guide. A plan is one payer in one state;
  * a payer that appears in two guides (two topics) is still one plan, at its best status.
  */
 export function buildMedMap(label: string, scopes: readonly string[], guides: readonly GuideView[]): MedMap {
-  const classesByTopic = new Map<string, Set<string>>()
-  for (const s of scopes) {
-    const [gid, cid] = s.split('/')
-    const g = guides.find((x) => x.id === gid)
-    if (!g || !cid) continue
-    classesByTopic.set(g.topicId, (classesByTopic.get(g.topicId) ?? new Set()).add(cid))
-  }
+  const classesByTopic = scopeClasses(scopes, guides)
   const planMap = new Map<string, MedPlan>()
   const regions = new Map<string, string>()
   for (const guide of guides) {
@@ -298,4 +387,107 @@ export const stateOutcomes = (state: MedState): OutcomeCounts => outcomeCounts(s
 /** States with at least one plan in the outcome, or every state for null. */
 export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedState[] {
   return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
+}
+
+export interface PlanDocument {
+  url: string
+  name: string
+  /** State codes the document's plans are in, sorted. */
+  states: string[]
+  plans: number
+  counts: OutcomeCounts
+}
+
+/**
+ * Plans grouped by the list they are read from, so one national list reads once. Only documents used in
+ * two or more states, most states first. Counts are plans, as everywhere else.
+ */
+export function planDocuments(map: MedMap): PlanDocument[] {
+  const groups = new Map<string, MedPlan[]>()
+  for (const state of map.states)
+    for (const plan of state.plans) {
+      const url = plan.payer.formularyUrl
+      if (url) groups.set(url, [...(groups.get(url) ?? []), plan])
+    }
+  return [...groups]
+    .map(([url, plans]) => {
+      const names = new Map<string, number>()
+      for (const p of plans) {
+        const name = p.payer.productName || p.payer.name
+        names.set(name, (names.get(name) ?? 0) + 1)
+      }
+      return {
+        url,
+        // the wording most plans use; states sometimes print the same list under slightly different names
+        name: [...names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0],
+        states: [...new Set(plans.map((p) => p.stateCode))].sort(),
+        plans: plans.length,
+        counts: outcomeCounts(plans.map((p) => p.status)),
+      }
+    })
+    .filter((d) => d.states.length > 1)
+    .sort((a, b) => b.states.length - a.states.length || a.name.localeCompare(b.name))
+}
+
+export interface ClassPeer {
+  /** productKey of the product, with the generated aliases. */
+  key: string
+  name: string
+  /** True when `name` is a catalog entry, so the view can open it. */
+  inCatalog: boolean
+  plans: number
+  counts: OutcomeCounts
+}
+
+/**
+ * Every other product in the classes `label` sits in, counted by outcome over the same plans as `label`.
+ * One pass over the records, with the same status rule as buildMedMap (statusCell): a plan whose record
+ * does not name a product is unconfirmed for it.
+ */
+export function classPeers(label: string, scopes: readonly string[], guides: readonly GuideView[], catalogNames: readonly string[] = []): ClassPeer[] {
+  const classesByTopic = scopeClasses(scopes, guides)
+  const own = labelKey(label)
+  const entry = new Map<string, string>()
+  for (const name of catalogNames) if (!entry.has(labelKey(name))) entry.set(labelKey(name), name)
+  const plans = new Set<string>()
+  const peers = new Map<string, { plans: Map<string, MedStatus>; wordings: Map<string, number> }>()
+  for (const guide of guides) {
+    const classIds = [...(classesByTopic.get(guide.topicId) ?? [])]
+    if (!classIds.length) continue
+    for (const payer of guide.payers) {
+      const planKey = `${guide.stateCode}|${payer.id}`
+      plans.add(planKey)
+      for (const classId of classIds) {
+        const record = guide.getRecord(payer.id, classId)
+        if (!record) continue
+        const listed = new Map<string, Set<string>>()
+        for (const e of medicationEntries(record)) {
+          const key = labelKey(e.label)
+          if (key && key !== own) listed.set(key, (listed.get(key) ?? new Set()).add(e.label))
+        }
+        for (const [key, labels] of listed) {
+          const peer = peers.get(key) ?? { plans: new Map<string, MedStatus>(), wordings: new Map<string, number>() }
+          peers.set(key, peer)
+          for (const l of labels) {
+            const head = l.split(' · ')[0]!
+            peer.wordings.set(head, (peer.wordings.get(head) ?? 0) + 1)
+          }
+          // A catalog product is asked for by its catalog name, as opening it would. One without an
+          // entry is asked for by each of this record's own wordings.
+          const asked = entry.has(key) ? [entry.get(key)!] : [...labels]
+          const status = best(asked.map((a) => statusCell(guide, record, classId, a).status))
+          const before = peer.plans.get(planKey)
+          peer.plans.set(planKey, before ? best([before, status]) : status)
+        }
+      }
+    }
+  }
+  return [...peers]
+    .map(([key, peer]) => {
+      const counts = outcomeCounts(peer.plans.values())
+      counts.unconfirmed += plans.size - peer.plans.size
+      const name = entry.get(key) ?? [...peer.wordings].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0]
+      return { key, name, inCatalog: entry.has(key), plans: plans.size, counts }
+    })
+    .sort((a, b) => b.counts.clear - a.counts.clear || a.counts.no - b.counts.no || a.name.localeCompare(b.name))
 }

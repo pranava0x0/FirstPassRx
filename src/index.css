@@ -1732,6 +1732,9 @@ button {
 .med-card { border:1px solid var(--rule-faint); border-radius:9px; padding:14px; margin:12px 0 }
 .med-finding a { color:var(--accent-deep); font-size:14px }
 .med-finding+.med-finding { border-top:1px solid var(--rule-faint); padding-top:8px }
+.med-pick { border-left:3px solid var(--accent); padding-left:10px; margin:8px 0 }
+.med-pick p { margin:0 0 4px }
+.med-pick a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent-deep); font-size:14px }
 .med-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
 @media(max-width:650px){.med-columns{grid-template-columns:1fr;gap:0}}
 
@@ -1808,6 +1811,8 @@ button.us-tile:hover { transform:scale(1.06) }
 .med-sources { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px }
 .med-sources a { display:inline-flex; align-items:center; min-height:44px }
 .med-cash { border-top:1px solid var(--rule); padding-top:10px; margin-top:6px }
+.med-price summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent-deep); font-weight:600 }
+.med-price h4 { font:600 1rem var(--font-serif); margin:0 0 6px }
 .med-cash ul { padding-left:18px; margin:0 }
 .med-cash a { overflow-wrap:anywhere }
 .mono { font-family:var(--font-mono) }
@@ -1829,6 +1834,19 @@ button.us-tile:hover { transform:scale(1.06) }
 .med-outcomes th, .med-outcomes td { padding:6px 4px; border-top:1px solid var(--rule-faint); text-align:center; vertical-align:bottom; min-width:0 }
 .med-outcomes thead th { font-weight:600; font-size:11px; line-height:1.2; border-top:0; padding-top:0; overflow-wrap:normal; hyphens:none }
 .med-outcomes thead th:first-child { text-align:left; width:30% }
+.med-docs summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent-deep); font-weight:600 }
+.med-docs ul { list-style:none; padding:0; margin:0 }
+.med-docs li { border-top:1px solid var(--rule-faint); padding:8px 0 }
+.med-docs p { margin:0 0 4px }
+.med-docs a { display:inline-flex; align-items:center; min-height:44px }
+.med-counts { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:14px }
+.med-peers { margin-bottom:14px }
+.med-peers summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--accent-deep); font-weight:600 }
+.med-outcomes.med-outcomes--peers th, .med-outcomes.med-outcomes--peers td { vertical-align:middle; padding-left:2px; padding-right:2px }
+.med-outcomes.med-outcomes--peers thead th { vertical-align:bottom; font-size:10px }
+.med-outcomes.med-outcomes--peers thead th:first-child { width:46% }
+.med-outcomes.med-outcomes--peers tbody th { font-weight:400; overflow-wrap:break-word }
+.med-map .med-outcomes--peers button { width:100%; min-height:44px; padding:4px 0; border:0; background:none; text-align:left; font-weight:600; font-size:13px; overflow-wrap:break-word }
 .med-outcomes tbody th { text-align:left; font-weight:600 }
 .med-outcomes__all th, .med-outcomes__all td { border-top:2px solid var(--ink); font-weight:700 }
 .med-outcomes__n { display:inline-block; min-width:2em; padding:2px 4px; border-radius:4px; font-variant-numeric:tabular-nums }
@@ -1847,3 +1865,18 @@ button.us-tile:hover { transform:scale(1.06) }
 .med-top button { min-height:44px; padding:0 12px; text-align:left }
 .med-top-start { margin:12px 0 }
 .med-top-start select { min-height:44px; font-size:16px; max-width:100% }
+/* By state */
+.state-block { border-top:3px solid var(--ink); padding-top:12px; margin-top:16px }
+.state-block h3 { font:600 1.35rem var(--font-serif) }
+.state-block h4 { font:600 1rem var(--font-serif); margin:0 0 4px }
+.state-block h3:focus { outline:none }
+.state-block h3:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.state-block h5 { font:600 .95rem var(--font-sans); margin:8px 0 2px }
+.state-jump { display:flex; flex-wrap:wrap; gap:2px 16px; margin:4px 0 }
+.state-jump a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent-deep); font-weight:600 }
+.state-law { margin:10px 0 }
+.state-law .pa-law { margin:4px 0 }
+.state-summary { font-weight:600 }
+.state-captured { display:inline-flex; align-items:center }
+.state-view select { font-size:16px }
+.state-view .state-top button { width:100%; display:grid; gap:3px; text-align:left }
