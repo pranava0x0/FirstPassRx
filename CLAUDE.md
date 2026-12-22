@@ -908,3 +908,36 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (2026-12-14).** `/albuterol/` matched "levalbuterol", so the levalbuterol rule below it never
   ran and every levalbuterol cell showed albuterol prices; oral albuterol and Airsupra fell to the
   HFA-inhaler rule too. Write `\balbuterol`, and put the longer name's rule first.
+- **New state, start to finish (2026-12-22): `scaffold-state-gather.mjs` → 5 Haiku batches → 2 Sonnet
+  reviews → `land-state.mjs`.** Add the state's PDL to `scripts/data/gather/state-sources.json`,
+  download it, scaffold, launch one Haiku agent per batch (old8, new4pc, A, B, common6) with a
+  one-line prompt pointing at the generated BRIEF.md, then two Sonnet reviews (old8+new4pc;
+  A+B+common6) pointing at CHECK.md plus the gatherers' flagged points. Measured: a batch is 3-5 min
+  and 170-230K tokens, a review 4-5 min and 190-250K, `npm test` 25 s. A state lands in about 30
+  agent-minutes, so the limit is how fast sources are found, not the agents.
+- **The landing found four things a clean checkpoint validation did not (Indiana).** (1) `validate()`
+  rejects `boglActive` without `preferredAgent.genericAvailable` (land-state now sets it). (2) A
+  "verified" note that says "a human should confirm" fails a dataset test: open questions go in the
+  agent's report, or the cell is partial. (3) H. pylori kits (Voquezna Triple/Dual Pak) filed as
+  acid-reflux alternatives fail a test. (4) Picks spelled differently from the sig table keep the
+  gatherer's sig; `align-gather-picks.mjs` renames the known ones. If a later step fails after the
+  merge, re-run with `--derived-only` (a second merge is a no-op: guide ids are never overwritten).
+- **A code agent editing a build step breaks `npm test` for everyone in the same worktree until it
+  finishes.** The priorities agent had `build-priorities.mjs` reading a file it had not generated
+  yet, so pretest failed for 20 minutes while Indiana waited to be committed. Run code agents with
+  `isolation: "worktree"` (symlink `node_modules`, no install) and cherry-pick their commits; keep
+  data gathers, which only write under `data-gathering/`, in the main worktree.
+- **The generic `pdlcols` reader misreads Minnesota's PDL and still reports 1,439 rows.** It files
+  the preferred column as the section heading and every drug as non-preferred, so the audit said
+  "record says no PA; source row has PA" for most preferred picks. An audit whose mismatches are
+  nearly all on preferred picks is a reader fault: open three rows before trusting it.
+- **Kentucky is the export source for the two national payers, and its prose names Kentucky.**
+  `scaffold-state-gather.mjs` exports with `--allow-state-text` and rewrites "Kentucky"/"KY" in the
+  prose fields; it refuses CT, NJ and NY, where UHC's "E" code means something else.
+- **A committed brief template must not carry a home-directory path.** The PyMuPDF one-liner had the
+  literal site-packages path and the push check rejected it; use `os.path.expanduser('~/Library/...')`.
+- **State PA law lives in `src/data/pa-state-rules.json`, built from `scripts/data/pa-law/*.json`.**
+  `npm run pa-rules:check` runs in pretest; `npm run pa-rules:live` re-opens every cited statute and
+  looks for the recorded quote (PDFs through PyMuPDF). Only entries with a citation, URL and quote
+  count as verified; the builder downgrades the rest. Legislature sites that block scripts (CA, NY:
+  403; CT, IL: TLS chain) report BLOCKED, which is not a failed quote.
