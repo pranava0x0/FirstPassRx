@@ -2,6 +2,28 @@
 
 Finished and superseded backlog entries, moved here unchanged. Newest batch first.
 
+## Closed in the 2026-12-22 burndown
+
+- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
+  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
+  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
+  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
+  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
+  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
+  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
+  state's definition of "health care service" and drop the caveat where it covers drugs.
+  (4) DONE 2026-12-22: `scripts/tests/state-landing.test.mjs`. (5) Wisconsin nitrofurantoin
+  reads "coverage is not confirmed" where the old-generic convention would say covered.
+  **Impact: medium. Effort: low.**
+  **Closed 2026-12-22:** Idaho's HCV form and PDL show no PA for preferred Mavyret, so the record stands; definitions checked for all seven deadlines (GA, KY, LA, MO, WV cover drugs; NC and NV are silent and keep the caveat); Montana and Wyoming no-repeat rules show after a recorded trial; tests added for the state scripts; Wisconsin nitrofurantoin stays unconfirmed because no official statement says unlisted drugs are covered without PA (0b14945).
+
+- **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
+  and Nebraska are settled from official pages (WV: pharmacy is carved out of managed care, so the
+  BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
+  list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
+  how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
+  **Closed 2026-12-22:** Both settled from state documents. Delaware: AmeriHealth Caritas, Highmark Health Options and Delaware First Health follow the state PDL at minimum for every PDL class (2026 MCO agreement p.99); printed PA criteria apply to fee-for-service only (PDL p.1). Utah: the four ACOs share the state list only for the Hybrid Unified PDL classes (provider FAQ, September 2025, p.1) and antidepressants, antipsychotics, ADHD, anxiety and anticonvulsant drugs are carved out to fee-for-service (pharmacy manual p.13). UI naming: the payer stays "<State> Medicaid"; when Utah's guides land its `aka` must say the list binds the plans only for the shared classes, and cells outside them must not claim plan coverage.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
