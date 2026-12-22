@@ -80,7 +80,7 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
 
 ## Queue (top = next)
 
-State pass, 2026-12-22: 40 jurisdictions now have all 31 topics. Next in order: (1) gather the
+State pass, 2026-12-22: 30 jurisdictions and 910 guides; the twelve new states have all 31 topics. Next in order: (1) gather the
 five scaffolded states (CO, AZ, NM, CT Medicaid-only, VT after its reader); (2) scaffold and gather
 UT, NH, ND, DE from `data-gathering/overnight-2026-12-22/scout/`; (3) browser-fetch SD and KS,
 decide how to model OK's per-category tier pages; (4) scout NV, OR, RI, WY, MS, IA, MO, HI, NJ;
