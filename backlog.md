@@ -51,6 +51,16 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
+- **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
+  (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
+  (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity
+  requirement: `ak-sleep-anxiety` and `ak-bph` (AK Medicaid dora, bph-pde5), `nc-sleep-anxiety` and
+  `tn-sleep-anxiety` (Medicaid dora), `id-immunology` Medicaid il17-il23, `pa-osteoporosis` Highmark
+  iv-bisphosphonate. (2) `pa-oab` Highmark oxybutynin pick is "Tier 3 / Non-Formulary Drug" yet shows
+  no barrier. (3) Fourteen picks name a brand their own `paRequired` restricts; check VA Medicaid
+  metformin 500 mg and VA UHC ipratropium HFA first. Check each against its source.
+  **Impact: high. Effort: medium.**
+
 - **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
   `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
   DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
@@ -134,6 +144,15 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
 
 ## Medium
+
+- **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
+  carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs
+  PA belongs in `paRequired`. Move the unconditional ones with `apply-cell-fixes` (`moveToPaRequired`).
+  **Impact: medium. Effort: medium.**
+
+- **Nebraska audit ignores the generic reference.** (2026-12-22) `source_rows.py` puts "(generic X)"
+  in `genericReference`, so 13 pairs share a name with opposite status and `audit-cells` reports
+  AMBIGUOUS. Use it as a discriminator. **Impact: low. Effort: low.**
 
 - **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
   HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior

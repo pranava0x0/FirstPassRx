@@ -155540,7 +155540,7 @@
             {
               "drug": "Ozempic (semaglutide) tablets",
               "outcome": "pa",
-              "reason": "PA required (page 21); printed name not a real product, so do not read as an Ozempic tablet",
+              "reason": "PA required (page 21)",
               "sourceIds": [
                 "dc-medicaid-newtopics-2026-10"
               ],
@@ -155576,7 +155576,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL page 21 (Incretin Mimetics, GLP-1 Receptor Agonists). Preferred pick is Ozempic injection (no PA). Scope is diabetes-labeled products only, as the brief requires: Wegovy, Zepbound and Saxenda are not on the PDL, and page 1 excludes anti-obesity drugs. The PDL lists 'Ozempic tabs' under PA; no oral Ozempic tablet is known, so this entry is flagged for verification and not used as a pick. Liraglutide's product identity is not stated. [Sonnet check 2026-10-21: relabeled the \"Ozempic tabs\" PA row as a likely table artifact or oral semaglutide (Rybelsus is separately listed PA); not presented as an Ozempic tablet.] [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Strength 2026-11-04: list names no strength (\"injection pen, standard label strength (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL page 21 (Incretin Mimetics, GLP-1 Receptor Agonists). Preferred pick is Ozempic injection (no PA). Scope is diabetes-labeled products only, as the brief requires: Wegovy, Zepbound and Saxenda are not on the PDL, and page 1 excludes anti-obesity drugs. The PDL lists 'Ozempic tabs' under PA; oral semaglutide tablets (1.5 / 4 / 9 mg) are a 2026 product. Liraglutide's product identity is not stated. [Strength 2026-11-04: list names no strength (\"injection pen, standard label strength (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-22: Ozempic tablets are a real 2026 product; the reason no longer says otherwise]",
           "sourceIds": [
             "dc-medicaid-newtopics-2026-10"
           ],
@@ -796929,15 +796929,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
-          "alternatives": [
-            {
-              "drug": "REPATHA SureClick, syringe (evolocumab)",
-              "note": "Preferred, no PA, with PC (criteria for a preferred agent, PDL p. 29): chart notes documenting HeFH, HoFH or ASCVD; failure to reach 50% LDL-C reduction or goal after at least 12 weeks of a maximally tolerated high-intensity statin plus ezetimibe; used with other lipid-lowering agents; prescribed by or with a cardiologist, lipidologist or endocrinologist",
-              "sourceIds": [
-                "id-medicaid-pdl-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "LEQVIO (inclisiran)",
@@ -796954,11 +796946,19 @@
               "sourceIds": [
                 "id-medicaid-pdl-2026-07"
               ]
+            },
+            {
+              "drug": "REPATHA SureClick, syringe (evolocumab)",
+              "outcome": "pa",
+              "reason": "Preferred, with criteria for a preferred agent (PC, PDL p. 29): submit chart notes documenting HeFH, HoFH or ASCVD; LDL-C goal or 50% reduction not reached after at least 12 weeks of a maximally tolerated high-intensity statin plus ezetimibe; used with other lipid-lowering agents; prescribed by or with a cardiologist, lipidologist or endocrinologist.",
+              "sourceIds": [
+                "id-medicaid-pdl-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 29 (PCSK9 Inhibitors). PRALUENT is preferred with no code; the class-level 'Link to PCSK9 Inhibitors Form' is not a PA on a preferred agent. REPATHA sureclick/syringe is preferred and carries PC (criteria for a preferred agent, p. 1), so it is an alternative with its criteria, not a PA item. LEQVIO is not preferred and coded PAD (medical benefit only); REPATHA pushtronex is not preferred. Praluent's 75 mg/mL pen is the label starting dose. [Review 2026-12-22: Moved Repatha SureClick from paRequired to alternatives with its PC criteria; Praluent carries no PC code.]",
+          "verificationNote": "PDL p. 29 (PCSK9 Inhibitors). PRALUENT is preferred with no code; the class-level 'Link to PCSK9 Inhibitors Form' is not a PA on a preferred agent. REPATHA sureclick/syringe is preferred and carries PC (criteria for a preferred agent, p. 1), so it is listed with the barriers. LEQVIO is not preferred and coded PAD (medical benefit only); REPATHA pushtronex is not preferred. Praluent's 75 mg/mL pen is the label starting dose. [Audit 2026-12-22: Repatha SureClick needs chart notes (PC, p. 29)]",
           "sourceIds": [
             "id-medicaid-pdl-2026-07"
           ],
@@ -804405,7 +804405,7 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "5 mg/325 mg",
-            "sig": "1 to 2 tablets (5/325 mg) every 4 to 6 hours as needed for acute pain; max 8 tablets/day; shortest course needed (label).",
+            "sig": "1 to 2 tablets (5/325 mg) every 4 to 6 hours as needed for acute pain; max 6 tablets/day under this plan (the label allows 8); shortest course needed.",
             "sigShort": "1-2 tabs q4-6h PRN",
             "plainSig": "One or two pills every 4 to 6 hours if needed for pain."
           },
@@ -804542,7 +804542,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 3, ANALGESICS, OPIOID - SHORT-ACTING, read by x-coordinate. Hydrocodone/APAP row prints only the class link to the Opioid Analgesics PA form (a class link, not a PA on the agent).Other short-acting opioids on p. 3 (benzhydrocodone/APAP, butorphanol, fentanyl OTFC, levorphanol, meperidine, oxymorphone, pentazocine/naloxone) fall outside this class's description and are not listed. Non-preferred items capped at the 11 class-relevant lines. Strength 5/325 mg is the label strength; the PDL prints none. CC on the header applies to non-preferred items. [Review 2026-12-22: Heading codes CC and QTY confirmed by position (QTY wraps to the next line); QTY now recorded on the pick as printed. The preferred tramadol line excludes 25, 75 and 100 mg (the 75 mg wraps into the next column in a flat read).] Reviewed 2026-12-22 against the page: the not-preferred opioids need a trial of 3 preferred agents, not 2. [Audit 2026-12-22: PDL p. 3: the trial of 3 preferred agents applies to the not-preferred opioids; the preferred pick carries quantity limits only]",
+          "verificationNote": "PDL p. 3, ANALGESICS, OPIOID - SHORT-ACTING, read by x-coordinate. Hydrocodone/APAP row prints only the class link to the Opioid Analgesics PA form (a class link, not a PA on the agent).Other short-acting opioids on p. 3 (benzhydrocodone/APAP, butorphanol, fentanyl OTFC, levorphanol, meperidine, oxymorphone, pentazocine/naloxone) fall outside this class's description and are not listed. Non-preferred items capped at the 11 class-relevant lines. Strength 5/325 mg is the label strength; the PDL prints none. CC on the header applies to non-preferred items. [Review 2026-12-22: Heading codes CC and QTY confirmed by position (QTY wraps to the next line); QTY now recorded on the pick as printed. The preferred tramadol line excludes 25, 75 and 100 mg (the 75 mg wraps into the next column in a flat read).] Reviewed 2026-12-22 against the page: the not-preferred opioids need a trial of 3 preferred agents, not 2. [Audit 2026-12-22: PDL p. 3: the trial of 3 preferred agents applies to the not-preferred opioids; the preferred pick carries quantity limits only] [Audit 2026-12-22: the plan limit is 6 tablets a day (p. 3)]",
           "sourceIds": [
             "id-medicaid-pdl-2026-07"
           ],
@@ -811344,7 +811344,7 @@
               ]
             },
             {
-              "drug": "DIFICID (fidaxomicin) (clinical criteria: C. difficile ICD-10 and trial of vancomycin)",
+              "drug": "DIFICID (fidaxomicin)",
               "outcome": "step",
               "reason": "Prior authorization required (PDL p. 6): ICD-10 diagnosis of C. difficile enterocolitis, and trial and failure of vancomycin",
               "sourceIds": [
@@ -867407,7 +867407,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 9 (Hypoglycemics, GLP 1). Ozempic subQ printed P with DR. Strength is the pen that delivers the 0.25 mg starting dose; the PDL prints no strength. The 'DR' tag is printed on every GLP-1 row and the PDL key (p. 1) defines it as Diagnosis Restriction; the PDL does not print which diagnoses qualify. Wegovy and Zepbound are not diabetes products and are not in this class. Xultophy and Soliqua are combinations and are excluded. [Review 2026-12-22: liraglutide (Gen-Victoza) carries a '*' on p. 9: 'Product is moving to Preferred status temporarily due to shortage/access issues for Victoza'; Victoza brand and generic are both P with DR. Ozempic tablet, Rybelsus, Xultophy, Soliqua and generic exenatide are NP.]",
+          "verificationNote": "PDL p. 9 (Hypoglycemics, GLP 1). Ozempic subQ printed P with DR. Strength is the pen that delivers the 0.25 mg starting dose; the PDL prints no strength. The 'DR' tag is printed on every GLP-1 row and the PDL key (p. 1) defines it as Diagnosis Restriction; the PDL does not print which diagnoses qualify. Wegovy and Zepbound are not diabetes products and are not in this class. Xultophy and Soliqua are combinations and are excluded. [Review 2026-12-22: liraglutide (Gen-Victoza) carries a '*' on p. 9: 'Product is moving to Preferred status temporarily due to shortage/access issues for Victoza'; Victoza brand and generic are both P with DR. Ozempic tablet, Rybelsus, Xultophy and generic exenatide are NP; Soliqua is P with DR (a combination, not listed here).] [Audit 2026-12-22: Soliqua is printed P with a diagnosis restriction (p. 9)]",
           "sourceIds": [
             "wi-medicaid-pdl-2026-11"
           ],
@@ -872974,7 +872974,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 14 (Weight Management Agents): Foundayo and Zepbound are the only products printed, both P. Class note, verbatim: \"Prior Authorization is required for all drugs in this class.\" Prescribers request it through the DAPO Center (portal, fax or mail). The note does not limit coverage to an indication. Zepbound is the pick (injectable tirzepatide, once-weekly start); Foundayo (orforglipron, an oral GLP-1 approved April 2026 for chronic weight management) is filed here as an alternative because this class includes oral GLP-1 weight products. Strength and sig are from the label starting dose; the PDL prints none. Wegovy and Saxenda are not printed; under the ForwardHealth Update quoted below, weight-management drugs outside this class are noncovered. [Review 2026-12-22: raised to verified; the pick is cleanly printed P with the PA requirement recorded; Foundayo moved from the PA list to alternatives because it is P.] [Review 2026-12-22: the Zepbound and Foundayo cells are green on a P row, read as PA required via the specific drug PA form (paper only), in addition to the class-wide PA note.] Reviewed 2026-12-22 against ForwardHealth Update 2026-15 (June 2026), p. 4: \"PA will be required for all weight management agents, including preferred weight management agents.\" The class was added to the PDL on July 1, 2026. [Audit 2026-12-22: Wegovy is not on the weight-management PDL class but has its own clinical PA criteria (ForwardHealth Update 2026-15, pp. 46-47), so the earlier sentence that weight drugs outside the class are noncovered does not apply to Wegovy; Saxenda is named as no longer covered (p. 39)]",
+          "verificationNote": "PDL p. 14 (Weight Management Agents): Foundayo and Zepbound are the only products printed, both P. Class note, verbatim: \"Prior Authorization is required for all drugs in this class.\" Prescribers request it through the DAPO Center (portal, fax or mail). The note does not limit coverage to an indication. Zepbound is the pick (injectable tirzepatide, once-weekly start); Foundayo (orforglipron, an oral GLP-1 approved April 2026 for chronic weight management) is filed here as an alternative because this class includes oral GLP-1 weight products. Strength and sig are from the label starting dose; the PDL prints none. Wegovy and Saxenda are not printed. [Review 2026-12-22: raised to verified; the pick is cleanly printed P with the PA requirement recorded; Foundayo moved from the PA list to alternatives because it is P.] [Review 2026-12-22: the Zepbound and Foundayo cells are green on a P row, read as PA required via the specific drug PA form (paper only), in addition to the class-wide PA note.] Reviewed 2026-12-22 against ForwardHealth Update 2026-15 (June 2026), p. 4: \"PA will be required for all weight management agents, including preferred weight management agents.\" The class was added to the PDL on July 1, 2026. [Audit 2026-12-22: Wegovy is not on the weight-management PDL class but has its own clinical PA criteria (ForwardHealth Update 2026-15, pp. 46-47), so the earlier sentence that weight drugs outside the class are noncovered does not apply to Wegovy; Saxenda is named as no longer covered (p. 39)] [Audit 2026-12-22: the sentence on other weight drugs was superseded]",
           "sourceIds": [
             "wi-medicaid-pdl-2026-11",
             "wi-forwardhealth-update-2026-15"
@@ -895256,13 +895256,6 @@
               ]
             },
             {
-              "drug": "Rivaroxaban 2.5 mg tablets (generic)",
-              "note": "Preferred with footnote: may be approved for chronic CAD or PAD with concurrent aspirin (PDF p. 10)",
-              "sourceIds": [
-                "wv-medicaid-pdl-2026-10"
-              ]
-            },
-            {
               "drug": "Xarelto starter pack and 10, 15, 20 mg tablets (rivaroxaban)",
               "note": "Preferred, no PA (PDF p. 10)",
               "sourceIds": [
@@ -895326,11 +895319,19 @@
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
+            },
+            {
+              "drug": "Rivaroxaban 2.5 mg tablets (generic)",
+              "outcome": "pa",
+              "reason": "Preferred, with limited approval (PDF p. 10 footnote): may be approved for chronic coronary artery disease or peripheral artery disease when used with aspirin",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDF p. 10 (ANTICOAGULANTS, ORAL; printed footer 9). Class criteria: non-preferred agents need a trial of each preferred agent in the same subclass. Eliquis 2.5 mg and 5 mg tablets are printed preferred with no footnote, the same freedom from restriction as generic dabigatran, so Eliquis is the pick (the most prescribed oral anticoagulant); dabigatran moves to alternatives. The PDL prints no strength or sig; Eliquis 5 mg twice daily is the label dose for atrial fibrillation without dose-reduction criteria. No generic apixaban is printed, so no BOGL. Eliquis sprinkle capsules are not preferred. Warfarin and enoxaparin are preferred but are not direct oral anticoagulants, so they are not listed here. Xarelto suspension is preferred over rivaroxaban suspension (footnote **).",
+          "verificationNote": "PDF p. 10 (ANTICOAGULANTS, ORAL; printed footer 9). Class criteria: non-preferred agents need a trial of each preferred agent in the same subclass. Eliquis 2.5 mg and 5 mg tablets are printed preferred with no footnote, the same freedom from restriction as generic dabigatran, so Eliquis is the pick (the most prescribed oral anticoagulant); dabigatran moves to alternatives. The PDL prints no strength or sig; Eliquis 5 mg twice daily is the label dose for atrial fibrillation without dose-reduction criteria. No generic apixaban is printed, so no BOGL. Eliquis sprinkle capsules are not preferred. Warfarin and enoxaparin are preferred but are not direct oral anticoagulants, so they are not listed here. Xarelto suspension is preferred over rivaroxaban suspension (footnote **). [Audit 2026-12-22: rivaroxaban 2.5 mg is approved only for the diagnosis the footnote names (p. 10)]",
           "sourceIds": [
             "wv-medicaid-pdl-2026-10"
           ],
@@ -899609,20 +899610,6 @@
               ]
             },
             {
-              "drug": "Cariprazine (Vraylar)",
-              "note": "Preferred with restriction: for major depressive disorder only after a 30-day trial and failure of two preferred antidepressants; other indications after a 30-day trial of one preferred antipsychotic (PDF p. 22, footnote ******); PA required up to age 18 (PDF p. 21)",
-              "sourceIds": [
-                "wv-medicaid-pdl-2026-10"
-              ]
-            },
-            {
-              "drug": "Quetiapine 25 mg tablet",
-              "note": "Preferred with automatic PA for the 25 mg tablet only, for schizophrenia, bipolar disorder or titration (PDF p. 21, footnote ***); PA required up to age 18 (PDF p. 21)",
-              "sourceIds": [
-                "wv-medicaid-pdl-2026-10"
-              ]
-            },
-            {
               "drug": "Risperidone orally disintegrating tablet and oral solution",
               "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)",
               "sourceIds": [
@@ -899750,11 +899737,27 @@
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
+            },
+            {
+              "drug": "Cariprazine (Vraylar)",
+              "outcome": "step",
+              "reason": "Preferred, with step therapy: for major depressive disorder, a 30-day trial and failure of two preferred antidepressants; for other indications, a 30-day trial of one preferred antipsychotic (PDF p. 22, footnote ******). PA required up to age 18 (PDF p. 21)",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
+            },
+            {
+              "drug": "Quetiapine 25 mg tablet",
+              "outcome": "pa",
+              "reason": "Preferred, with automatic PA for the 25 mg tablet only: approved for schizophrenia, bipolar disorder or alongside other strengths to reach the dose (PDF p. 21, footnote ***). PA required up to age 18 (PDF p. 21)",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDF p. 21-22 (ANTIPSYCHOTICS, ATYPICAL AND COMBINATION; preferred column at x=78, non-preferred at x=303). Class criteria (PDF p. 21): all antipsychotics need PA for children up to 18; non-preferred agents need 30-day trials of two preferred atypicals. Preferred oral products include olanzapine, risperidone, aripiprazole tablets, lurasidone, ziprasidone, clozapine, asenapine, paliperidone ER, quetiapine ER and cariprazine (restricted). Pick risperidone tablet 1 mg: the PDL prints no strength or sig; 1 mg BID is the label starting schedule for schizophrenia (2 mg/day). Non-preferred list capped at 15 of about 30 printed oral items (list capped at 15). Long-acting injectables are in the antipsychotic-lai record. [Review 2026-12-22: every antipsychotic needs PA under age 18 (PDF p. 21); recorded as the pick's restriction, adults have no PA on risperidone. Pick, 12 preferred alternatives and PA rows re-read against the page by column.] [Audit 2026-12-22: every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)]",
+          "verificationNote": "Read PDF p. 21-22 (ANTIPSYCHOTICS, ATYPICAL AND COMBINATION; preferred column at x=78, non-preferred at x=303). Class criteria (PDF p. 21): all antipsychotics need PA for children up to 18; non-preferred agents need 30-day trials of two preferred atypicals. Preferred oral products include olanzapine, risperidone, aripiprazole tablets, lurasidone, ziprasidone, clozapine, asenapine, paliperidone ER, quetiapine ER and cariprazine (restricted). Pick risperidone tablet 1 mg: the PDL prints no strength or sig; 1 mg BID is the label starting schedule for schizophrenia (2 mg/day). Non-preferred list capped at 15 of about 30 printed oral items (list capped at 15). Long-acting injectables are in the antipsychotic-lai record. [Review 2026-12-22: every antipsychotic needs PA under age 18 (PDF p. 21); recorded as the pick's restriction, adults have no PA on risperidone. Pick, 12 preferred alternatives and PA rows re-read against the page by column.] [Audit 2026-12-22: every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)] [Audit 2026-12-22: a preferred drug with its own approval rule belongs with the barriers (pp. 21-22)]",
           "sourceIds": [
             "wv-medicaid-pdl-2026-10"
           ],
@@ -899813,20 +899816,6 @@
               ]
             },
             {
-              "drug": "Invega Trinza (paliperidone palmitate)",
-              "note": "Preferred; authorized after four-month treatment with Invega Sustenna (PDF p. 21, footnote **); PA required up to age 18 (PDF p. 21)",
-              "sourceIds": [
-                "wv-medicaid-pdl-2026-10"
-              ]
-            },
-            {
-              "drug": "Invega Hafyera (paliperidone palmitate)",
-              "note": "Preferred; authorized only after four-month Invega Sustenna or one three-month Invega Trinza cycle (PDF p. 21, footnote *); PA required up to age 18 (PDF p. 21)",
-              "sourceIds": [
-                "wv-medicaid-pdl-2026-10"
-              ]
-            },
-            {
               "drug": "Perseris (risperidone) long-acting injectable",
               "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)",
               "sourceIds": [
@@ -899872,11 +899861,27 @@
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
+            },
+            {
+              "drug": "Invega Trinza (paliperidone palmitate)",
+              "outcome": "step",
+              "reason": "Preferred, with step therapy: authorized after four months of Invega Sustenna (PDF p. 21, footnote **). PA required up to age 18 (PDF p. 21)",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
+            },
+            {
+              "drug": "Invega Hafyera (paliperidone palmitate)",
+              "outcome": "step",
+              "reason": "Preferred, with step therapy: authorized after four months of Invega Sustenna or one three-month cycle of Invega Trinza (PDF p. 21, footnote *). PA required up to age 18 (PDF p. 21)",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDF p. 21-22 (antipsychotic class criteria and the long-acting products). Preferred long-acting injectables: Abilify Asimtufii, Abilify Maintena, Aristada, Aristada Initio, Invega Hafyera/Sustenna/Trinza, Perseris, Rykindo, Uzedy. Pick Abilify Maintena 400 mg monthly (sig rule: label maintenance dose after a 14-day oral overlap). Provider-administered: the PDL does not say whether the product is paid under the pharmacy or the medical benefit. Haloperidol decanoate and fluphenazine decanoate are not printed; the PDL is not all-inclusive, so no barrier is inferred. [Review 2026-12-22: under-18 PA recorded (PDF p. 21). Risperdal Consta is printed not preferred (PDF p. 22), so the pick stays Abilify Maintena (aripiprazole monthly injection); Consta stays a PA item.] [Audit 2026-12-22: every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)]",
+          "verificationNote": "Read PDF p. 21-22 (antipsychotic class criteria and the long-acting products). Preferred long-acting injectables: Abilify Asimtufii, Abilify Maintena, Aristada, Aristada Initio, Invega Hafyera/Sustenna/Trinza, Perseris, Rykindo, Uzedy. Pick Abilify Maintena 400 mg monthly (sig rule: label maintenance dose after a 14-day oral overlap). Provider-administered: the PDL does not say whether the product is paid under the pharmacy or the medical benefit. Haloperidol decanoate and fluphenazine decanoate are not printed; the PDL is not all-inclusive, so no barrier is inferred. [Review 2026-12-22: under-18 PA recorded (PDF p. 21). Risperdal Consta is printed not preferred (PDF p. 22), so the pick stays Abilify Maintena (aripiprazole monthly injection); Consta stays a PA item.] [Audit 2026-12-22: every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)] [Audit 2026-12-22: a preferred drug with its own approval rule belongs with the barriers (p. 21)]",
           "sourceIds": [
             "wv-medicaid-pdl-2026-10"
           ],
@@ -903469,14 +903474,14 @@
           "alternatives": [
             {
               "drug": "Zolpidem tablet 5 mg",
-              "note": "Preferred other hypnotic, no PA (PDF p. 54)",
+              "note": "Preferred other hypnotic, no PA; limit 15 tablets per 30 days (PDF p. 54)",
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
             },
             {
               "drug": "Ramelteon tablet",
-              "note": "Preferred other hypnotic, no PA (PDF p. 54)",
+              "note": "Preferred other hypnotic, no PA; limit 15 tablets per 30 days (PDF p. 54)",
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
@@ -903502,7 +903507,7 @@
           ],
           "stepTherapy": "Trial of zolpidem or temazepam before approval (PDF p. 54, footnote **).",
           "verification": "verified",
-          "verificationNote": "Read PDF p. 54. Belsomra is the only DORA printed as preferred (x=78) and carries footnote ** (approval after a trial of zolpidem or temazepam). Dayvigo and Quviviq are non-preferred (x=303). Pick 10 mg, the labeled dose (sig rule). No other DORA is printed as preferred, so the alternatives are the preferred hypnotics from the same subclass. [Review 2026-12-22: Belsomra is the only DORA printed preferred (Other subclass, with a footnote **); quantity limit added to the restriction; preferredPaRequired set because approval follows the step.]",
+          "verificationNote": "Read PDF p. 54. Belsomra is the only DORA printed as preferred (x=78) and carries footnote ** (approval after a trial of zolpidem or temazepam). Dayvigo and Quviviq are non-preferred (x=303). Pick 10 mg, the labeled dose (sig rule). No other DORA is printed as preferred, so the alternatives are the preferred hypnotics from the same subclass. [Review 2026-12-22: Belsomra is the only DORA printed preferred (Other subclass, with a footnote **); quantity limit added to the restriction; preferredPaRequired set because approval follows the step.] [Audit 2026-12-22: the 15-tablet limit covers every agent but melatonin (p. 54)]",
           "sourceIds": [
             "wv-medicaid-pdl-2026-10"
           ],
@@ -904469,11 +904474,19 @@
               "sourceIds": [
                 "wv-medicaid-pdl-2026-10"
               ]
+            },
+            {
+              "drug": "Icotyde (icotrokinra)",
+              "outcome": "pa",
+              "reason": "Not preferred (PDF p. 30); prior authorization required: 90-day trials of all preferred agents indicated for the diagnosis (PDF p. 29)",
+              "sourceIds": [
+                "wv-medicaid-pdl-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDF pp. 29-31 (CYTOKINE & CAM ANTAGONISTS, CL/PA; class criteria PDF p. 29; IL-17/IL-23 products PDF pp. 30-31). Pick is Starjemza (ustekinumab-hmny), preferred with no marker (PDF p. 30). Pyzchiva and Taltz are preferred with footnotes and are alternatives with those notes. Pyzchiva brand is preferred while its generic ustekinumab-ttwe is printed non-preferred (PDF p. 31); the BOGL flag is not set because the pick is not Pyzchiva. Brand and generic names are listed as printed. PA list is exactly the 15 non-preferred IL-17/IL-23 items printed on PDF pp. 30-31. [Review 2026-12-22: Pyzchiva is a ustekinumab biosimilar, so no BOGL flag.] Reviewed 2026-12-22: the class heading on PDF p. 29 reads \"CYTOKINE & CAM ANTAGONISTS CL/PA\", so the preferred drugs need clinical PA too; the record no longer says they need none. [Audit 2026-12-22: a preferred drug that still needs clinical PA belongs with the barriers, not the open alternatives]",
+          "verificationNote": "Read PDF pp. 29-31 (CYTOKINE & CAM ANTAGONISTS, CL/PA; class criteria PDF p. 29; IL-17/IL-23 products PDF pp. 30-31). Pick is Starjemza (ustekinumab-hmny), preferred with no marker (PDF p. 30). Pyzchiva and Taltz are preferred with footnotes and are listed with the barriers. Pyzchiva brand is preferred while its generic ustekinumab-ttwe is printed non-preferred (PDF p. 31); the BOGL flag is not set because the pick is not Pyzchiva. Brand and generic names are listed as printed. The PA list holds the not-preferred IL-17/IL-23 items on PDF pp. 30-31 plus Pyzchiva and Taltz. [Review 2026-12-22: Pyzchiva is a ustekinumab biosimilar, so no BOGL flag.] Reviewed 2026-12-22: the class heading on PDF p. 29 reads \"CYTOKINE & CAM ANTAGONISTS CL/PA\", so the preferred drugs need clinical PA too; the record no longer says they need none. [Audit 2026-12-22: a preferred drug that still needs clinical PA belongs with the barriers, not the open alternatives] [Audit 2026-12-22: the note had fallen behind the lists; Icotyde is printed not preferred (p. 30)]",
           "sourceIds": [
             "wv-medicaid-pdl-2026-10"
           ],
@@ -921082,13 +921095,6 @@
               ]
             },
             {
-              "drug": "Xarelto (rivaroxaban) 2.5 mg tablet",
-              "note": "Preferred; class criteria (CL) and quantity limit (QL) apply (p. 14)",
-              "sourceIds": [
-                "ne-medicaid-pdl-2026-12"
-              ]
-            },
-            {
               "drug": "Xarelto DOSE PACK (rivaroxaban)",
               "note": "Preferred, no PA (p. 14)",
               "sourceIds": [
@@ -921151,11 +921157,19 @@
               "sourceIds": [
                 "ne-medicaid-pdl-2026-12"
               ]
+            },
+            {
+              "drug": "Xarelto (rivaroxaban) 2.5 mg tablet",
+              "outcome": "pa",
+              "reason": "Preferred, with prior authorization or class criteria (CL) and a quantity limit (p. 14)",
+              "sourceIds": [
+                "ne-medicaid-pdl-2026-12"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 14 (Anticoagulants). Preferred column: ELIQUIS (apixaban) DOSE PACK, TAB, no code. The 5 mg tablet is the labeled maintenance strength for the atrial fibrillation indication (not printed). Warfarin and enoxaparin are preferred but are not DOACs and are excluded from this class. Non-preferred anticoagulants: approved after failing ONE preferred agent within the class within the last 12 months (p. 14). Savaysa requires an approved diagnosis (NVAF or DVT/PE after parenteral therapy). Rivaroxaban generic tablets are non-preferred while Xarelto brand 10/15/20 mg is preferred; this is the printed status. Sunharbo (asundexian) is NR and is not a DOAC. The DOSE PACK is the starter pack, not the pick strength. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.]",
+          "verificationNote": "PDL p. 14 (Anticoagulants). Preferred column: ELIQUIS (apixaban) DOSE PACK, TAB, no code. The 5 mg tablet is the labeled maintenance strength for the atrial fibrillation indication (not printed). Warfarin and enoxaparin are preferred but are not DOACs and are excluded from this class. Non-preferred anticoagulants: approved after failing ONE preferred agent within the class within the last 12 months (p. 14). Savaysa requires an approved diagnosis (NVAF or DVT/PE after parenteral therapy). Rivaroxaban generic tablets are non-preferred while Xarelto brand 10/15/20 mg is preferred; this is the printed status. Sunharbo (asundexian) is NR and is not a DOAC. The DOSE PACK is the starter pack, not the pick strength. [Review 2026-12-22: PA reasons now state the class trial printed in the criteria column.] [Audit 2026-12-22: Xarelto 2.5 mg carries CL (p. 14)]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -921899,13 +921913,6 @@
               ]
             },
             {
-              "drug": "Daytrana patch (methylphenidate)",
-              "note": "Preferred brand; class criteria and QL (CL,QL), p. 95; class age limit applies (AL, p. 95; ages not printed)",
-              "sourceIds": [
-                "ne-medicaid-pdl-2026-12"
-              ]
-            },
-            {
               "drug": "Dexmethylphenidate (generic Focalin IR)",
               "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)",
               "sourceIds": [
@@ -921922,13 +921929,6 @@
             {
               "drug": "Methylin solution (methylphenidate)",
               "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)",
-              "sourceIds": [
-                "ne-medicaid-pdl-2026-12"
-              ]
-            },
-            {
-              "drug": "Methylphenidate TD24 patch (generic Daytrana)",
-              "note": "Preferred; age and class criteria (AL,CL), p. 95",
               "sourceIds": [
                 "ne-medicaid-pdl-2026-12"
               ]
@@ -922075,11 +922075,27 @@
               "sourceIds": [
                 "ne-medicaid-pdl-2026-12"
               ]
+            },
+            {
+              "drug": "Daytrana patch (methylphenidate)",
+              "outcome": "pa",
+              "reason": "Preferred, with prior authorization (CL, p. 95): may be approved for a history of substance use disorder in the parent, caregiver or patient, or with documented difficulty swallowing. Quantity limit applies.",
+              "sourceIds": [
+                "ne-medicaid-pdl-2026-12"
+              ]
+            },
+            {
+              "drug": "Methylphenidate TD24 patch (generic Daytrana)",
+              "outcome": "pa",
+              "reason": "Preferred, with prior authorization (CL, p. 95): may be approved for a history of substance use disorder in the parent, caregiver or patient, or with documented difficulty swallowing. Age limit applies.",
+              "sourceIds": [
+                "ne-medicaid-pdl-2026-12"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly on PDL pp. 94-96 (Stimulants and related ADHD drugs). Preferred column read by x-position (Preferred text x<200, Non-Preferred 200-395, criteria >=395). Non-preferred agents need a trial of two preferred agents in the subclass (p. 95). Pick is generic IR methylphenidate with no code; the class max-dose text is recorded as preferredRestriction. Brand Concerta is preferred while generic methylphenidate ER 18-54 mg is non-preferred; the pick is IR, so boglActive is false. The PDL shows 19 non-preferred items; 15 listed. Omitted, most commonly prescribed first: methylphenidate 50/50 (generic Ritalin LA), 30/70 (generic Metadate CD), ER ODT (generic Cotempla), TD24 AG patch. List capped at 15. [Audit 2026-12-22: the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)]",
+          "verificationNote": "Read directly on PDL pp. 94-96 (Stimulants and related ADHD drugs). Preferred column read by x-position (Preferred text x<200, Non-Preferred 200-395, criteria >=395). Non-preferred agents need a trial of two preferred agents in the subclass (p. 95). Pick is generic IR methylphenidate with no code; the class max-dose text is recorded as preferredRestriction. Brand Concerta is preferred while generic methylphenidate ER 18-54 mg is non-preferred; the pick is IR, so boglActive is false. The PDL shows 19 non-preferred items; 15 listed. Omitted, most commonly prescribed first: methylphenidate 50/50 (generic Ritalin LA), 30/70 (generic Metadate CD), ER ODT (generic Cotempla), TD24 AG patch. List capped at 15. [Audit 2026-12-22: the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)] [Audit 2026-12-22: the methylphenidate patches print PA criteria (CL, p. 95)]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -922260,7 +922276,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly on PDL p. 94 (CNS stimulants, amphetamine type). Pick: amphetamine salt combination IR, the preferred generic with no code. Non-preferred agents need a trial of one preferred agent in the subclass (p. 94). The age-limit tag on the subheader (AL) attaches to specific products, not this pick. The 14 non-preferred items printed are all listed. [Audit 2026-12-22: the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)]",
+          "verificationNote": "Read directly on PDL p. 94 (CNS stimulants, amphetamine type). Pick: amphetamine salt combination IR, the preferred generic with no code. Non-preferred agents need a trial of one preferred agent in the subclass (p. 94). The 14 non-preferred items printed are all listed. [Audit 2026-12-22: the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)] [Audit 2026-12-22: the class heading age limit applies to the pick]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -925166,7 +925182,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Searched all 99 pages of the December 2026 PDL text: no section for this class and none of the named products appears. Covered on the state formulary; no PDL barrier is inferred from absence. No long-acting antipsychotic appears (Abilify Maintena, Aristada, Invega Sustenna, Risperdal Consta, Perseris, Uzedy, Zyprexa Relprevv, haloperidol or fluphenazine decanoate). Provider-administered injectables may be paid under the medical benefit rather than the pharmacy benefit; this PDL does not say. Starting dose per label. [Review 2026-12-22: Re-searched all 99 pages: no product of this class is printed outside a migraine criterion on p. 19. Neb. Rev. Stat. § 68-954 keeps antidepressant, antipsychotic and anticonvulsant drugs off the PDL, so absence is expected and no barrier is inferred. Pick changed from Risperidone (long-acting injection) to the standard Risperidone (long-acting injection) 25 mg/2 mL; partial because the state formulary was not opened.] [Audit 2026-12-22: this list does not confirm coverage of a long-acting injectable, so the earlier sentence that it is covered on the state formulary does not stand]",
+          "verificationNote": "Searched all 99 pages of the December 2026 PDL text: no section for this class and none of the named products appears. No long-acting antipsychotic appears (Abilify Maintena, Aristada, Invega Sustenna, Risperdal Consta, Perseris, Uzedy, Zyprexa Relprevv, haloperidol or fluphenazine decanoate). Provider-administered injectables may be paid under the medical benefit rather than the pharmacy benefit; this PDL does not say. Starting dose per label. [Review 2026-12-22: Re-searched all 99 pages: no product of this class is printed outside a migraine criterion on p. 19. Neb. Rev. Stat. § 68-954 keeps antidepressant, antipsychotic and anticonvulsant drugs off the PDL, so absence is expected and no barrier is inferred. Pick changed from Risperidone (long-acting injection) to the standard Risperidone (long-acting injection) 25 mg/2 mL; partial because the state formulary was not opened.] [Audit 2026-12-22: coverage of a long-acting injectable is not confirmed by this list]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -927313,7 +927329,7 @@
           "preferredAgent": {
             "inn": "Dupilumab",
             "brand": "Dupixent",
-            "genericAvailable": true,
+            "genericAvailable": false,
             "strength": "300 mg/2 mL pen",
             "sig": "Adults: 600 mg subcutaneously once (two 300 mg injections), then 300 mg every 2 weeks (label).",
             "sigShort": "600 mg once, then 300 mg q2wk",
@@ -927375,7 +927391,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read on PDL p. 59 (IMMUNOMODULATORS, ATOPIC DERMATITIS, with the self-administered injectables criteria) and p. 35 (Cibinqo/Rinvoq criteria in the TNF/JAK criteria column). Dupixent is the most commonly prescribed preferred biologic for AD; Adbry and Ebglyss are preferred alternatives. The Dupixent pen strength is the 300 mg/2 mL maintenance pen; the 600 mg loading dose follows the label. Cibinqo and Rinvoq are non-preferred on p. 35. Each record was read from its printed page and criteria column. [Review 2026-12-22: Dupixent printed with AL,CL; preferredPaRequired set.]",
+          "verificationNote": "Read on PDL p. 59 (IMMUNOMODULATORS, ATOPIC DERMATITIS, with the self-administered injectables criteria) and p. 35 (Cibinqo/Rinvoq criteria in the TNF/JAK criteria column). Dupixent is the most commonly prescribed preferred biologic for AD; Adbry and Ebglyss are preferred alternatives. The Dupixent pen strength is the 300 mg/2 mL maintenance pen; the 600 mg loading dose follows the label. Cibinqo and Rinvoq are non-preferred on p. 35. Each record was read from its printed page and criteria column. [Review 2026-12-22: Dupixent printed with AL,CL; preferredPaRequired set.] [Audit 2026-12-22: dupilumab has no generic]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -929313,7 +929329,7 @@
             "sigShort": "40 mg SC q2wk (per indication)",
             "plainSig": "A shot every 2 weeks; starting doses depend on the condition."
           },
-          "preferredRestriction": "Age limit (AL, PDL p. 35).",
+          "preferredRestriction": "ICD-10 diagnosis code for an FDA-approved indication required (PDL p. 36). Age limit (AL, PDL p. 35).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
@@ -929463,7 +929479,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read on PDL pp. 35-36 (CYTOKINE and CAM ANTAGONISTS, TNF-BLOCKERS). Pick is the unbranded adalimumab-adbm 100 mg/mL pen (preferred, AL, p. 35); the ICD-10 documentation criteria printed for preferred TNF agents (p. 36) apply to the pick but are not written into preferredRestriction, since they are not a PA, step, age or quantity edit. Brand Cyltezo is non-preferred while the unbranded adalimumab-adbm is preferred, so no BOGL. The PDL prints SIMLANDI (CF) twice: a preferred PEN KIT line (p. 35) and a non-preferred KIT line (p. 36); the preferred line is listed as an alternative and the non-preferred line is not listed separately. Quallent-labelled adalimumab-adbm lines are non-preferred (p. 35). Infliximab IV is not printed here. The non-preferred list has more than 15 items; 15 are listed; list capped at 15.",
+          "verificationNote": "Read on PDL pp. 35-36 (CYTOKINE and CAM ANTAGONISTS, TNF-BLOCKERS). Pick is the unbranded adalimumab-adbm 100 mg/mL pen (preferred, AL, p. 35); the ICD-10 documentation criteria printed for preferred TNF agents (p. 36) apply to the pick. Brand Cyltezo is non-preferred while the unbranded adalimumab-adbm is preferred, so no BOGL. The PDL prints SIMLANDI (CF) twice: a preferred PEN KIT line (p. 35) and a non-preferred KIT line (p. 36); the preferred line is listed as an alternative and the non-preferred line is not listed separately. Quallent-labelled adalimumab-adbm lines are non-preferred (p. 35). Infliximab IV is not printed here. The non-preferred list has more than 15 items; 15 are listed; list capped at 15. [Audit 2026-12-22: preferred TNF agents need an ICD-10 diagnosis code (p. 36)]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -929481,7 +929497,7 @@
           "preferredAgent": {
             "inn": "Ixekizumab (Taltz)",
             "brand": "Taltz",
-            "genericAvailable": true,
+            "genericAvailable": false,
             "strength": "80 mg/mL autoinjector",
             "sig": "Plaque psoriasis: 160 mg subcutaneously once, then 80 mg every 2 weeks through week 12, then 80 mg every 4 weeks. Psoriatic arthritis or ankylosing spondylitis: 160 mg once, then 80 mg every 4 weeks (use the psoriasis schedule if PsA coexists with moderate-to-severe plaque psoriasis) (label).",
             "sigShort": "160 mg, then 80 mg q2wk to wk 12 (PsO) or q4wk (PsA/AS)",
@@ -929631,7 +929647,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read on PDL p. 34 (CYTOKINE and CAM ANTAGONISTS, IL-6/IL-17/IL-23 blocks). Taltz is the only preferred IL-17 agent, carries AL only, and is the lowest-barrier preferred pick. The IL-23 preferred ustekinumab biosimilars carry CL (trial of a TNF blocker first) and are listed as alternatives. Tremfya, Skyrizi and Stelara are non-preferred. The IL-6/IL-23 criteria block on p. 34 prints the ICD-10 requirement for preferred agents; it is not restated on the pick. The ustekinumab vial and syringe rows are listed in one record each; the non-preferred IL-17/IL-23 list has more than 15 printed items; 15 are listed; list capped at 15.",
+          "verificationNote": "Read on PDL p. 34 (CYTOKINE and CAM ANTAGONISTS, IL-6/IL-17/IL-23 blocks). Taltz is the only preferred IL-17 agent, carries AL only, and is the lowest-barrier preferred pick. The IL-23 preferred ustekinumab biosimilars carry CL (trial of a TNF blocker first) and are listed as alternatives. Tremfya, Skyrizi and Stelara are non-preferred. The IL-6/IL-23 criteria block on p. 34 prints the ICD-10 requirement for preferred agents; it is not restated on the pick. The ustekinumab vial and syringe rows are listed in one record each; the non-preferred IL-17/IL-23 list has more than 15 printed items; 15 are listed; list capped at 15. [Audit 2026-12-22: ixekizumab has no generic]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -934929,15 +934945,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
-          "alternatives": [
-            {
-              "drug": "MAVYRET (glecaprevir/pibrentasvir)",
-              "note": "Preferred, CL (p. 53); pellet form AL,CL",
-              "sourceIds": [
-                "ne-medicaid-pdl-2026-12"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "HARVONI (ledipasvir/sofosbuvir) tablet 200/45 mg",
@@ -934994,11 +935002,19 @@
               "sourceIds": [
                 "ne-medicaid-pdl-2026-12"
               ]
+            },
+            {
+              "drug": "MAVYRET (glecaprevir/pibrentasvir)",
+              "outcome": "pa",
+              "reason": "Preferred, with prior authorization on the Hepatitis C PA form (CL, p. 53); the pellet form also has an age limit",
+              "sourceIds": [
+                "ne-medicaid-pdl-2026-12"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read on PDL p. 53 (HEPATITIS C TREATMENTS, DIRECT ACTING ANTI-VIRAL). The generic sofosbuvir/velpatasvir is the preferred DAA with CL only and is the pick. The brand Harvoni is non-preferred while its generic ledipasvir/sofosbuvir is also non-preferred, so no BOGL. Ribavirin and Pegasys (interferon, p. 53) are outside the DAA class and are not used. The class's Hepatitis C PA form is listed on p. 1. Verified. [Review 2026-12-22: generic Epclusa printed with CL; preferredPaRequired set.] [Audit 2026-12-22: Vosevi is preferred but requires a prior direct-acting antiviral course (p. 53)]",
+          "verificationNote": "Read on PDL p. 53 (HEPATITIS C TREATMENTS, DIRECT ACTING ANTI-VIRAL). The generic sofosbuvir/velpatasvir is the preferred DAA with CL only and is the pick. The brand Harvoni is non-preferred while its generic ledipasvir/sofosbuvir is also non-preferred, so no BOGL. Ribavirin and Pegasys (interferon, p. 53) are outside the DAA class and are not used. The class's Hepatitis C PA form is listed on p. 1. Verified. [Review 2026-12-22: generic Epclusa printed with CL; preferredPaRequired set.] [Audit 2026-12-22: Vosevi is preferred but requires a prior direct-acting antiviral course (p. 53)] [Audit 2026-12-22: Mavyret carries CL, the same PA form as the pick (p. 53)]",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ],
@@ -940731,7 +940747,7 @@
             {
               "drug": "Xopenex HFA (levalbuterol)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940739,7 +940755,7 @@
             {
               "drug": "Xopenex nebulizer solution",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940747,7 +940763,7 @@
             {
               "drug": "Albuterol HFA (labeler 66993001968)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940755,7 +940771,7 @@
             {
               "drug": "Vospire ER (albuterol extended-release tablet)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 4; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940763,7 +940779,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - BETA-ADRENERGICS). Albuterol HFA (MC/DEL) is a preferred generic with no PA and no step number. Non-preferred albuterol HFA is printed only for one labeler (66993001968) at step 8. Xopenex HFA, Xopenex nebulizer and Vospire ER carry printed step numbers (8, 8, 4) and are listed as not preferred with prior authorization. Footnote 2 (quantity limit 12 cc/day) sits on the Xopenex nebulizer row, not on albuterol nebulizer. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed Airsupra (albuterol/budesonide combination) from the single-agent class; added preferred levalbuterol tartrate HFA; corrected the footnote 2 placement.]",
+          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - BETA-ADRENERGICS). Albuterol HFA (MC/DEL) is a preferred generic with no PA and no step number. Non-preferred albuterol HFA is printed only for one labeler (66993001968). Xopenex HFA, Xopenex nebulizer and Vospire ER carry printed step numbers (8, 8, 4) and are listed as not preferred with prior authorization. Footnote 2 (quantity limit 12 cc/day) sits on the Xopenex nebulizer row, not on albuterol nebulizer. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed Airsupra (albuterol/budesonide combination) from the single-agent class; added preferred levalbuterol tartrate HFA; corrected the footnote 2 placement.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -940826,7 +940842,7 @@
             {
               "drug": "Aerospan (flunisolide HFA)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940834,7 +940850,7 @@
             {
               "drug": "Alvesco (ciclesonide)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940842,7 +940858,7 @@
             {
               "drug": "Armonair Digihaler (fluticasone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940850,7 +940866,7 @@
             {
               "drug": "Budesonide nebulizer 1 mg",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940858,7 +940874,7 @@
             {
               "drug": "Pulmicort Respules (budesonide suspension)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940866,7 +940882,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - STEROID INHALANTS). Arnuity Ellipta is the first preferred inhaled steroid (MC, no PA, no step). Pick is the brand: the PDL prints no generic fluticasone furoate Ellipta, and the Ellipta device has no AB-rated generic. The PDL prints no strength for Arnuity; 100 mcg once daily is the label strength for asthma in adults and adolescents. Budesonide nebulizer 0.25 and 0.5 mg is preferred only for members under 8; PA applies from age 8 (footnote 1). Non-preferred ICS items carry step 8. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.]",
+          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - STEROID INHALANTS). Arnuity Ellipta is the first preferred inhaled steroid (MC, no PA, no step). Pick is the brand: the PDL prints no generic fluticasone furoate Ellipta, and the Ellipta device has no AB-rated generic. The PDL prints no strength for Arnuity; 100 mcg once daily is the label strength for asthma in adults and adolescents. Budesonide nebulizer 0.25 and 0.5 mg is preferred only for members under 8; PA applies from age 8 (footnote 1). [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -940930,20 +940946,13 @@
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
-            },
-            {
-              "drug": "AirDuo RespiClick (fluticasone-salmeterol)",
-              "note": "Listed in the preferred column (MC), but the criteria text on the same page says it is not preferred and needs prior authorization; for ages 12 and older (PDL p. 20, note 2)",
-              "sourceIds": [
-                "me-medicaid-pdl-2026-10"
-              ]
             }
           ],
           "paRequired": [
             {
               "drug": "AirDuo Digihaler (fluticasone-salmeterol)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940951,7 +940960,15 @@
             {
               "drug": "Breyna (budesonide-formoterol)",
               "outcome": "step",
-              "reason": "Not preferred (p. 20); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 20); prior authorization required: preferred drugs must be tried first",
+              "sourceIds": [
+                "me-medicaid-pdl-2026-10"
+              ]
+            },
+            {
+              "drug": "AirDuo RespiClick (fluticasone-salmeterol)",
+              "outcome": "pa",
+              "reason": "Prior authorization required: the criteria text says it is not preferred, though the table lists it in the preferred column; ages 12 and older (PDL p. 20, note 2)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -940959,7 +940976,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - ADRENERGIC COMBINATIONS). Fluticasone-salmeterol generic (MC/DEL) is preferred with no PA and no step. The PDL prints no strength; 100/50 mcg is the label starting strength for the Diskus for asthma (lower strength). Legend E (p. 1): preferred brands lose preferred status where a preferred generic exists, and require PA for high-utilization members; this applies to the Advair Diskus alternative and is noted there, not as a PA item. Non-preferred combination inhalers carry step 8. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed the two triple-therapy products (Breztri, Trelegy; they add a LAMA) from the ICS/LABA class.] [Audit 2026-12-22: the table and the criteria text on p. 20 disagree about AirDuo RespiClick]",
+          "verificationNote": "Read PDL p. 20 (ANTIASTHMATIC - ADRENERGIC COMBINATIONS). Fluticasone-salmeterol generic (MC/DEL) is preferred with no PA and no step. The PDL prints no strength; 100/50 mcg is the label starting strength for the Diskus for asthma (lower strength). Legend E (p. 1): preferred brands lose preferred status where a preferred generic exists, and require PA for high-utilization members; this applies to the Advair Diskus alternative and is noted there, not as a PA item. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed the two triple-therapy products (Breztri, Trelegy; they add a LAMA) from the ICS/LABA class.] [Audit 2026-12-22: the table and the criteria text on p. 20 disagree about AirDuo RespiClick] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show] [Audit 2026-12-22: the criteria text says AirDuo RespiClick is not preferred (p. 20)]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -941024,7 +941041,7 @@
             {
               "drug": "Yupelri (revefenacin nebulizer solution)",
               "outcome": "step",
-              "reason": "Not preferred (p. 19); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 19); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -941032,7 +941049,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 19 (ANTIASTHMATIC - ANTICHOLINERGICS - INHALER). Spiriva HandiHaler and Spiriva Respimat (both MC/DEL) and Incruse Ellipta (MC) are printed preferred. Spiriva HandiHaler carries footnotes 1 and 2: quantity limit of 1 inhalation daily, PA required if Combivent or Atrovent nebulizer solution is in the member's drug profile, and a request to write 'asthma' on the prescription when used for that condition. Pick is Spiriva (HandiHaler capsule); the PDL prints no generic tiotropium, so no brand-over-generic preference is shown and boglActive is false. The PDL prints no strength; 18 mcg is the label capsule. Combination LAMA/LABA and LAMA/SABA products (Anoro, Stiolto, Duaklir, Bevespi, Combivent) are separate products and are not listed. [Review 2026-12-22: the gatherer picked Incruse Ellipta; Spiriva is preferred, so Spiriva HandiHaler is the pick and Incruse moves to alternatives. Footnote 3 sits on Incruse, not Respimat. Added Yupelri (step 8, not preferred).]",
+          "verificationNote": "Read PDL p. 19 (ANTIASTHMATIC - ANTICHOLINERGICS - INHALER). Spiriva HandiHaler and Spiriva Respimat (both MC/DEL) and Incruse Ellipta (MC) are printed preferred. Spiriva HandiHaler carries footnotes 1 and 2: quantity limit of 1 inhalation daily, PA required if Combivent or Atrovent nebulizer solution is in the member's drug profile, and a request to write 'asthma' on the prescription when used for that condition. Pick is Spiriva (HandiHaler capsule); the PDL prints no generic tiotropium, so no brand-over-generic preference is shown and boglActive is false. The PDL prints no strength; 18 mcg is the label capsule. Combination LAMA/LABA and LAMA/SABA products (Anoro, Stiolto, Duaklir, Bevespi, Combivent) are separate products and are not listed. [Review 2026-12-22: the gatherer picked Incruse Ellipta; Spiriva is preferred, so Spiriva HandiHaler is the pick and Incruse moves to alternatives. Footnote 3 sits on Incruse, not Respimat. Added Yupelri (not preferred).] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -945385,7 +945402,7 @@
             {
               "drug": "Actonel (risedronate)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945393,7 +945410,7 @@
             {
               "drug": "Fosamax tablets (alendronate, brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945401,7 +945418,7 @@
             {
               "drug": "Binosto (effervescent alendronate)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945409,7 +945426,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS). Alendronate tablet (MC/DEL) is the only preferred oral bisphosphonate, with no PA and no step. Actonel, Fosamax (and Fosamax Plus D, which is a combination and is not listed separately) and Binosto are printed non-preferred at step 8. Footnote 3 on Binosto says to use the preferred generic alendronate tablets. The PDL prints no ibandronate or generic risedronate. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.]",
+          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS). Alendronate tablet (MC/DEL) is the only preferred oral bisphosphonate, with no PA and no step. Actonel, Fosamax (and Fosamax Plus D, which is a combination and is not listed separately) and Binosto are printed non-preferred. Footnote 3 on Binosto says to use the preferred generic alendronate tablets. The PDL prints no ibandronate or generic risedronate. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -945484,7 +945501,7 @@
             {
               "drug": "Prolia (denosumab)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945492,7 +945509,7 @@
             {
               "drug": "Bildyos (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945500,7 +945517,7 @@
             {
               "drug": "Bosaya (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945508,7 +945525,7 @@
             {
               "drug": "Conexxence (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945516,7 +945533,7 @@
             {
               "drug": "Stoboclo (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945524,7 +945541,7 @@
             {
               "drug": "Osvyrti (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945532,7 +945549,7 @@
             {
               "drug": "Aukelso (denosumab biosimilar)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945540,7 +945557,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS, denosumab). Jubbonti (MC/DEL) is printed preferred with footnote 6 (clinical PA for the indication); footnote 7 (prior Prolia trial or intolerance before a non-preferred biosimilar is approved) is printed on the Wyost row and on non-preferred biosimilar rows, not on Jubbonti. Enoby is the other preferred product. Wyost and Xtrenbo are printed preferred but their indication is not stated in the PDL text read, so they are not listed. Non-preferred denosumab products carry step 8; molecule and indication for each biosimilar are not printed on the PDL, and the molecule is named here only for the brands the PDL prints. Dose is the labeled osteoporosis dose. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Jubbonti row carries footnote 6 only (clinical PA for indication), so preferredPaRequired is true. Prolia is printed not preferred (step 8, footnote 6). Spelling of the brand Stobocio corrected to Stoboclo as printed.]",
+          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS, denosumab). Jubbonti (MC/DEL) is printed preferred with footnote 6 (clinical PA for the indication); footnote 7 (prior Prolia trial or intolerance before a non-preferred biosimilar is approved) is printed on the Wyost row and on non-preferred biosimilar rows, not on Jubbonti. Enoby is the other preferred product. Wyost and Xtrenbo are printed preferred but their indication is not stated in the PDL text read, so they are not listed. Non-preferred denosumab products: molecule and indication for each biosimilar are not printed on the PDL, and the molecule is named here only for the brands the PDL prints. Dose is the labeled osteoporosis dose. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Jubbonti row carries footnote 6 only (clinical PA for indication), so preferredPaRequired is true. Prolia is printed not preferred (footnote 6). Spelling of the brand Stobocio corrected to Stoboclo as printed.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -945565,7 +945582,7 @@
             "sigShort": "20 mcg SC QD",
             "plainSig": "One shot under the skin each day."
           },
-          "preferredRestriction": "No anabolic agent is preferred; Forteo is printed not preferred at step order 8 and needs prior authorization (p. 12).",
+          "preferredRestriction": "No anabolic agent is preferred; Forteo is printed not preferred and needs prior authorization (p. 12).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Not preferred (p. 12); prior authorization required",
@@ -945574,7 +945591,7 @@
             {
               "drug": "Tymlos (abaloparatide)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945582,7 +945599,7 @@
             {
               "drug": "Evenity (romosozumab)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945590,7 +945607,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS). No anabolic agent is printed preferred. Forteo, Tymlos and Evenity are printed at step 8 with PA. The pick is Forteo, the most commonly written anabolic; the barrier is in preferredRestriction. Generic teriparatide is not printed; genericAvailable is recorded false for the brand pick. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Read the whole osteoporosis block: Forteo, Tymlos and Evenity are all printed not preferred at step 8; no generic teriparatide printed. Forteo is the pick and is not in its own PA list.]",
+          "verificationNote": "Read PDL p. 12 (OSTEOPOROSIS / BONE AGENTS). No anabolic agent is printed preferred. Forteo, Tymlos and Evenity are printed with PA. The pick is Forteo, the most commonly written anabolic; the barrier is in preferredRestriction. Generic teriparatide is not printed; genericAvailable is recorded false for the brand pick. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Read the whole osteoporosis block: Forteo, Tymlos and Evenity are all printed not preferred; no generic teriparatide printed. Forteo is the pick and is not in its own PA list.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -945624,7 +945641,7 @@
             {
               "drug": "Evista (raloxifene)",
               "outcome": "step",
-              "reason": "Not preferred (p. 12); step order 8; prior authorization required: preferred drugs must be tried first; approval requires only failure of alendronate (footnote 1)",
+              "reason": "Not preferred (p. 12); prior authorization required: preferred drugs must be tried first; approval requires only failure of alendronate (footnote 1)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -945632,7 +945649,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p. 12. Evista (raloxifene brand) is printed non-preferred at step 8 with PA. Generic raloxifene is not printed, so the pick is the generic and its coverage is not confirmed on this PDL. Evista is listed as a PA item, not as the pick. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Generic raloxifene is not printed. Evista (brand) is printed not preferred at step 8 with footnote 1 (approval needs only failure of alendronate); PDL p. 1 says cost-effective generics applicable to DEL are preferred, but a printed generic row is absent, so the record stays partial.]",
+          "verificationNote": "Read PDL p. 12. Evista (raloxifene brand) is printed non-preferred with PA. Generic raloxifene is not printed, so the pick is the generic and its coverage is not confirmed on this PDL. Evista is listed as a PA item, not as the pick. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Generic raloxifene is not printed. Evista (brand) is printed not preferred with footnote 1 (approval needs only failure of alendronate); PDL p. 1 says cost-effective generics applicable to DEL are preferred, but a printed generic row is absent, so the record stays partial.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -947432,21 +947449,21 @@
           "alternatives": [
             {
               "drug": "Dextroamphetamine sulfate tablet",
-              "note": "Preferred, no PA; notes 1-3 (PDL p. 26)",
+              "note": "Preferred; no PA for an ADHD or narcolepsy diagnosis; notes 1-3 (PDL p. 26)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
             },
             {
               "drug": "Amphetamine ER capsule (mixed salts)",
-              "note": "Preferred; no PA for ages 6 and older within dosing limits (PDL p. 27, notes 1, 3, 4, 7)",
+              "note": "Preferred; no PA for an ADHD diagnosis at ages 6 and older within dosing limits (PDL p. 27, notes 3, 4, 7)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
             },
             {
               "drug": "Adderall XR (brand, capsule)",
-              "note": "Preferred, MC; no PA for ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)",
+              "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -947460,7 +947477,7 @@
             },
             {
               "drug": "Vyvanse (brand)",
-              "note": "Preferred, MC; no PA for ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)",
+              "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -947474,7 +947491,7 @@
             },
             {
               "drug": "Dextroamphetamine sulfate ER capsule",
-              "note": "Preferred, no PA (PDL p. 27)",
+              "note": "Preferred; no PA for an ADHD diagnosis (PDL p. 27, note 1)",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -947594,7 +947611,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 26-27. Amphetamine-dextroamphetamine immediate-release tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 5 mg is the label starting dose. Footnote 1 (p. 26): preferred stimulants are available without PA if the diagnosis is ADHD or narcolepsy. Footnote 4 sets a 50 mg daily maximum; that is a dosing limit, not PA. Brand Adderall tablet is not preferred and uses PA form 20420. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Pick spelled to match the reviewed sig table (5 mg is the label starting dose; the PDL prints no strength). Footnote 1 on this block (p. 26) reads: available without PA for an ADHD or narcolepsy diagnosis.] [Audit 2026-12-22: the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)]",
+          "verificationNote": "Read PDL pp. 26-27. Amphetamine-dextroamphetamine immediate-release tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 5 mg is the label starting dose. Footnote 1 (p. 26): preferred stimulants are available without PA if the diagnosis is ADHD or narcolepsy. Footnote 4 sets a 50 mg daily maximum; that is a dosing limit, not PA. Brand Adderall tablet is not preferred and uses PA form 20420. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Pick spelled to match the reviewed sig table (5 mg is the label starting dose; the PDL prints no strength). Footnote 1 on this block (p. 26) reads: available without PA for an ADHD or narcolepsy diagnosis.] [Audit 2026-12-22: the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)] [Audit 2026-12-22: preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -948574,7 +948591,7 @@
             {
               "drug": "Altoprev",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948582,7 +948599,7 @@
             {
               "drug": "Livalo",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948590,7 +948607,7 @@
             {
               "drug": "Lescol XL",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948598,7 +948615,7 @@
             {
               "drug": "Mevacor",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948606,7 +948623,7 @@
             {
               "drug": "Pravachol",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948614,7 +948631,7 @@
             {
               "drug": "Fluvastatin ER tablet",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948630,7 +948647,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 17. Atorvastatin tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 10 mg is a label starting dose for moderate-intensity therapy. Lipitor and Crestor carry DDI notes that make doses above 20 mg/day PA-dependent for those brands only. Lovastatin and pravastatin carry dosing limits (Dosage Consolidation List), not PA. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed Pravigard (pravastatin/aspirin combination); added fluvastatin ER and simvastatin 80 mg (printed not preferred). Ezetimibe/simvastatin stays an alternative because the class description includes statin combinations.]",
+          "verificationNote": "Read PDL p. 17. Atorvastatin tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 10 mg is a label starting dose for moderate-intensity therapy. Lipitor and Crestor carry DDI notes that make doses above 20 mg/day PA-dependent for those brands only. Lovastatin and pravastatin carry dosing limits (Dosage Consolidation List), not PA. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Removed Pravigard (pravastatin/aspirin combination); added fluvastatin ER and simvastatin 80 mg (printed not preferred). Ezetimibe/simvastatin stays an alternative because the class description includes statin combinations.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -948672,7 +948689,7 @@
             {
               "drug": "Nexletol",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948680,7 +948697,7 @@
             {
               "drug": "Nexlizet",
               "outcome": "step",
-              "reason": "Not preferred (p. 17); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 17); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -948688,7 +948705,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 17. Ezetimibe tablet is preferred (MC/DEL) with no PA or step order, shown on the same row as Altoprev (step 8, which applies to Altoprev, not ezetimibe). Bempedoic acid products carry step order 8. The Zetia criteria text limits approval to patients unable to tolerate other therapies. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.]",
+          "verificationNote": "Read PDL p. 17. Ezetimibe tablet is preferred (MC/DEL) with no PA or step order, shown on the same row as Altoprev. The Zetia criteria text limits approval to patients unable to tolerate other therapies. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -953030,7 +953047,7 @@
             {
               "drug": "Vtama (tapinarof cream)",
               "outcome": "step",
-              "reason": "Not preferred (p. 46); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 46); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -953038,7 +953055,7 @@
             {
               "drug": "Zoryve (roflumilast cream)",
               "outcome": "step",
-              "reason": "Not preferred (p. 46); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 46); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -953046,7 +953063,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Tacrolimus ointment is preferred on p. 45 (MC/DEL, no PA printed). The 'preferred drugs must be tried and failed' legend on p. 45 sits with the non-preferred Anzupgo row and was not applied to tacrolimus. PDL prints no strength; 0.1% is the adult label strength. Roflumilast and tapinarof are class members printed non-preferred with step order 8 (p. 46). Anzupgo is not a class member and was left out. [Review 2026-12-22: Rows re-read on p. 45-46: tacrolimus ointment, Protopic and pimecrolimus preferred with no footnote; Eucrisa 2,4, Opzelura 2,3,4, Adbry 2,4, Ebglyss 2,3,4 and Rinvoq 5 carry clinical-PA or topical-failure notes; Vtama and Zoryve are step order 8 on p. 46.]",
+          "verificationNote": "Tacrolimus ointment is preferred on p. 45 (MC/DEL, no PA printed). The 'preferred drugs must be tried and failed' legend on p. 45 sits with the non-preferred Anzupgo row and was not applied to tacrolimus. PDL prints no strength; 0.1% is the adult label strength. Roflumilast and tapinarof are class members printed non-preferred (p. 46). Anzupgo is not a class member and was left out. [Review 2026-12-22: Rows re-read on p. 45-46: tacrolimus ointment, Protopic and pimecrolimus preferred with no footnote; Eucrisa 2,4, Opzelura 2,3,4, Adbry 2,4, Ebglyss 2,3,4 and Rinvoq 5 carry clinical-PA or topical-failure notes; Vtama and Zoryve are not preferred on p. 46.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -954303,7 +954320,7 @@
             {
               "drug": "Ambien (zolpidem IR)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 7; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954311,7 +954328,7 @@
             {
               "drug": "Eszopiclone (generic Lunesta)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 7; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954319,7 +954336,7 @@
             {
               "drug": "Zolpidem ER tablet",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 7; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954327,7 +954344,7 @@
             {
               "drug": "Ambien CR (zolpidem ER)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954335,7 +954352,7 @@
             {
               "drug": "Lunesta (eszopiclone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954343,7 +954360,7 @@
             {
               "drug": "Edluar (zolpidem SL)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954351,7 +954368,7 @@
             {
               "drug": "Intermezzo (zolpidem SL)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954359,7 +954376,7 @@
             {
               "drug": "Rozerem (ramelteon)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954367,7 +954384,7 @@
             {
               "drug": "Zolpimist (zolpidem oral spray)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954375,7 +954392,7 @@
             {
               "drug": "Sonata (zaleplon)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954383,7 +954400,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Pick zolpidem tartrate IR 5 mg (preferred, p. 25). Footnote 2 is a quantity limit (up to 30 per 30 days, intermittent use recommended), not a PA, so no restriction. Zaleplon preferred with zolpidem trial/failure (note 3). Ramelteon is printed as non-preferred, listed only as a PA item. Doxepin low-dose (generic Silenor) is printed under tricyclics with a PA note for members over 65; it is not in the sedative section and is not listed here. Benzodiazepine hypnotics (triazolam, estazolam, temazepam, flurazepam, quazepam) are out of scope for this record. [Review 2026-12-22: Footnote 2 (superscript right after ZOLPIDEM) is the quantity limit, now recorded as the restriction; zaleplon carries notes 2 and 3 (only a zolpidem trial is required for zaleplon). Sonata brand is step order 8 (it had no step recorded).]",
+          "verificationNote": "Pick zolpidem tartrate IR 5 mg (preferred, p. 25). Footnote 2 is a quantity limit (up to 30 per 30 days, intermittent use recommended), not a PA, so no restriction. Zaleplon preferred with zolpidem trial/failure (note 3). Ramelteon is printed as non-preferred, listed only as a PA item. Doxepin low-dose (generic Silenor) is printed under tricyclics with a PA note for members over 65; it is not in the sedative section and is not listed here. Benzodiazepine hypnotics (triazolam, estazolam, temazepam, flurazepam, quazepam) are out of scope for this record. [Review 2026-12-22: Footnote 2 (superscript right after ZOLPIDEM) is the quantity limit, now recorded as the restriction; zaleplon carries notes 2 and 3 (only a zolpidem trial is required for zaleplon).] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -954408,7 +954425,7 @@
             "sigShort": "10 mg QHS",
             "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
           },
-          "preferredRestriction": "No orexin antagonist is preferred. Belsomra is printed not preferred at step order 8, so prior authorization is required: preferred drugs must be tried first (PDL p. 25). Quantity limit of 12 per 34 days is printed as note 1 beside Belsomra.",
+          "preferredRestriction": "No orexin antagonist is preferred. Belsomra is printed not preferred, so prior authorization is required: preferred drugs must be tried first (PDL p. 25). Quantity limit of 12 per 34 days is printed as note 1 beside Belsomra.",
           "boglActive": false,
           "boglNote": null,
           "tier": "Not preferred (p. 25); prior authorization required",
@@ -954417,7 +954434,7 @@
             {
               "drug": "Dayvigo (lemborexant)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954425,7 +954442,7 @@
             {
               "drug": "Quviviq (daridorexant)",
               "outcome": "step",
-              "reason": "Not preferred (p. 25); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 25); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954433,7 +954450,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "No orexin receptor antagonist is preferred on the printed PDL. Belsomra is the common lowest-barrier product of the three and is the pick; its PA is recorded as the restriction, not a PA item. Belsomra and Dayvigo carry superscript 1 (quantity limit of 12 per 34 days, as printed). The note-4 sentence ('must fail all preferred products before non-preferred') sits beside the Dayvigo row but has no superscript there; it restates legend item B. Alternatives are empty because no DORA is preferred. [Review 2026-12-22: Belsomra is the pick with tier 'Not preferred (p. 25); prior authorization required'; step order 8 read from the column left of the name; Dayvigo and Quviviq are also step 8.]",
+          "verificationNote": "No orexin receptor antagonist is preferred on the printed PDL. Belsomra is the common lowest-barrier product of the three and is the pick; its PA is recorded as the restriction, not a PA item. Belsomra and Dayvigo carry superscript 1 (quantity limit of 12 per 34 days, as printed). The note-4 sentence ('must fail all preferred products before non-preferred') sits beside the Dayvigo row but has no superscript there; it restates legend item B. Alternatives are empty because no DORA is preferred. [Review 2026-12-22: Belsomra is the pick with tier 'Not preferred (p. 25); prior authorization required'; Dayvigo and Quviviq are printed the same way.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -954524,7 +954541,7 @@
             {
               "drug": "Alprazolam ER",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954532,7 +954549,7 @@
             {
               "drug": "Loreev XR (lorazepam ER)",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954540,7 +954557,7 @@
             {
               "drug": "Niravam (alprazolam ODT)",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954548,7 +954565,7 @@
             {
               "drug": "Tranxene (clorazepate brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954556,7 +954573,7 @@
             {
               "drug": "Xanax tablets (alprazolam)",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954564,7 +954581,7 @@
             {
               "drug": "Xanax XR (alprazolam ER)",
               "outcome": "step",
-              "reason": "Not preferred (p. 24); step order 9; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 24); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -954588,7 +954605,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 24 'Anxiolytics - benzodiazepines': alprazolam tablet, chlordiazepoxide, clorazepate, diazepam, oxazepam are preferred; alprazolam ER, Niravam, Xanax, Xanax XR, Loreev XR, Tranxene are non-preferred with PA. Lorazepam is not printed on the PDL (generic lorazepam is not listed, so no status is recorded). Strength 0.25 mg is not printed; the label starting strength (0.25 mg TID) is used. Hypnotic benzodiazepines (triazolam, estazolam, temazepam, flurazepam, quazepam) excluded per the brief. Buspirone is the non-benzodiazepine alternative and is not the pick. [Review 2026-12-22: Lorazepam is not printed (gap, not an exclusion). The 'Anxiolytics - benzodiazepines' block exists on p. 24 with alprazolam, chlordiazepoxide, clorazepate, diazepam and oxazepam preferred, so alprazolam tablet stays the pick. Hypnotic benzodiazepines (p. 25) are not in this record. Hydroxyzine HCl tablets carry note 1 (dosing limits).]",
+          "verificationNote": "PDL p. 24 'Anxiolytics - benzodiazepines': alprazolam tablet, chlordiazepoxide, clorazepate, diazepam, oxazepam are preferred; alprazolam ER, Niravam, Xanax, Xanax XR, Loreev XR, Tranxene are non-preferred with PA. Lorazepam is not printed on the PDL (generic lorazepam is not listed, so no status is recorded). Strength 0.25 mg is not printed; the label starting strength (0.25 mg TID) is used. Hypnotic benzodiazepines (triazolam, estazolam, temazepam, flurazepam, quazepam) excluded per the brief. Buspirone is the non-benzodiazepine alternative and is not the pick. [Review 2026-12-22: Lorazepam is not printed (gap, not an exclusion). The 'Anxiolytics - benzodiazepines' block exists on p. 24 with alprazolam, chlordiazepoxide, clorazepate, diazepam and oxazepam preferred, so alprazolam tablet stays the pick. Hypnotic benzodiazepines (p. 25) are not in this record. Hydroxyzine HCl tablets carry note 1 (dosing limits).] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -955260,7 +955277,7 @@
             {
               "drug": "Amjevita (adalimumab-atto)",
               "outcome": "step",
-              "reason": "Not preferred (p. 32); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 32); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -955316,7 +955333,7 @@
             {
               "drug": "Cimzia (certolizumab pegol)",
               "outcome": "step",
-              "reason": "Not preferred (p. 32); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 32); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -955332,7 +955349,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 32 (rheumatoid arthritis, which governs RA, Crohn's and UC use) and p. 49 (psoriasis biologics). The unbranded 'ADALIMUMAB-FKJP' is printed preferred on both pages (p. 32 note 7; p. 49 notes 5,7) and the brand 'HULIO' is printed not preferred on both pages, so the two spellings do not conflict: the plan prefers the unbranded product over the brand. Pick is adalimumab-fkjp; the PDL prints no strength, 40 mg/0.4 mL is the label presentation. Enbrel was the earlier pick; it stays preferred (p. 32 note 2 grandfathering only; p. 49 notes 1, 5) and is now an alternative. Hulio, Amjevita (step order 8), Cimzia (step order 8), Cyltezo, Hadlima, Hyrimoz, Yuflyma, Yusimry and Inflectra are printed not preferred. Infliximab products are infusion/medical benefit per the taxonomy. [Review 2026-12-22: pick moved to the preferred adalimumab product as the brief directs; footnotes read by x-position. Humira carries 1,2,7 on p. 32 and 1,5 on p. 49.]",
+          "verificationNote": "PDL p. 32 (rheumatoid arthritis, which governs RA, Crohn's and UC use) and p. 49 (psoriasis biologics). The unbranded 'ADALIMUMAB-FKJP' is printed preferred on both pages (p. 32 note 7; p. 49 notes 5,7) and the brand 'HULIO' is printed not preferred on both pages, so the two spellings do not conflict: the plan prefers the unbranded product over the brand. Pick is adalimumab-fkjp; the PDL prints no strength, 40 mg/0.4 mL is the label presentation. Enbrel was the earlier pick; it stays preferred (p. 32 note 2 grandfathering only; p. 49 notes 1, 5) and is now an alternative. Hulio, Amjevita, Cimzia, Cyltezo, Hadlima, Hyrimoz, Yuflyma, Yusimry and Inflectra are printed not preferred. Infliximab products are infusion/medical benefit per the taxonomy. [Review 2026-12-22: pick moved to the preferred adalimumab product as the brief directs; footnotes read by x-position. Humira carries 1,2,7 on p. 32 and 1,5 on p. 49.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -955539,7 +955556,7 @@
             {
               "drug": "Xeljanz XR oral solution",
               "outcome": "step",
-              "reason": "Not preferred (p. 32); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 32); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -955555,7 +955572,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Xeljanz is the most common JAK; it is preferred with a clinical PA (note 3), so the barrier sits in preferredRestriction. Olumiant is printed with step order 7 in the alopecia block (p. 32) and non-preferred in RA. Otezla is preferred with no PA printed and is listed as an alternative, not the pick, because the taxonomy describes it as an oral alternative. Dosing is the label RA dose. [Review 2026-12-22: Xeljanz carries notes 3,6 on p. 32 (clinical PA to establish diagnosis; adults with moderate to severe RA or UC after methotrexate). Olumiant has no step order in the RA block; step order 7 belongs to its separate alopecia areata row, so the RA PA item carries none.]",
+          "verificationNote": "Xeljanz is the most common JAK; it is preferred with a clinical PA (note 3), so the barrier sits in preferredRestriction. Olumiant is printed with step order 7 in the alopecia block (p. 32) and non-preferred in RA. Otezla is preferred with no PA printed and is listed as an alternative, not the pick, because the taxonomy describes it as an oral alternative. Dosing is the label RA dose. [Review 2026-12-22: Xeljanz carries notes 3,6 on p. 32 (clinical PA to establish diagnosis; adults with moderate to severe RA or UC after methotrexate). Olumiant has no step order in the RA block; step order 7 belongs to its separate alopecia areata row, so the RA PA item carries none.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -956712,7 +956729,7 @@
             {
               "drug": "Oxycodone/acetaminophen 10/650",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956720,7 +956737,7 @@
             {
               "drug": "Oxycodone/acetaminophen 7.5/500",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956728,7 +956745,7 @@
             {
               "drug": "Percocet (oxycodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956736,7 +956753,7 @@
             {
               "drug": "Norco (hydrocodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956744,7 +956761,7 @@
             {
               "drug": "Vicodin (hydrocodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956752,7 +956769,7 @@
             {
               "drug": "Lortab tablets (hydrocodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956760,7 +956777,7 @@
             {
               "drug": "Lorcet (hydrocodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956768,7 +956785,7 @@
             {
               "drug": "Roxicodone (oxycodone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956776,7 +956793,7 @@
             {
               "drug": "Oxycodone capsule",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956784,7 +956801,7 @@
             {
               "drug": "Dilaudid (hydromorphone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956792,7 +956809,7 @@
             {
               "drug": "Demerol (meperidine)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956800,7 +956817,7 @@
             {
               "drug": "Apadaz (benzhydrocodone/acetaminophen)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956816,7 +956833,7 @@
             {
               "drug": "Dilaudid-HP (hydromorphone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 30); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 30); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -956824,7 +956841,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Pick hydrocodone/acetaminophen (preferred, p. 30, no footnote). Strength 5/325 is not printed on the PDL; the label starting strength is used. The p. 30 notes (top of page) state that opioid prescriptions over a 7-day supply or over 30 MME/day require PA, recorded as the restriction. Preferred alternatives capped at 9; non-preferred list capped at 15 (most common brands first, plus the 10/650 and 7.5/500 oxycodone/acetaminophen strengths). Tapentadol IR (Nucynta) and morphine IR tablets are not printed and are not listed. Combination opioid products are allowed here because the class description includes hydrocodone/acetaminophen and oxycodone/acetaminophen. [Review 2026-12-22: p. 30 prints: 'opioid prescription(s) for more than a 7-day supply and/or more than 30 MME/day will require a prior authorization'; recorded as the restriction, preferredPaRequired false. Tapentadol IR and morphine IR tablets are not printed: gaps, not exclusions.]",
+          "verificationNote": "Pick hydrocodone/acetaminophen (preferred, p. 30, no footnote). Strength 5/325 is not printed on the PDL; the label starting strength is used. The p. 30 notes (top of page) state that opioid prescriptions over a 7-day supply or over 30 MME/day require PA, recorded as the restriction. Preferred alternatives capped at 9; non-preferred list capped at 15 (most common brands first, plus the 10/650 and 7.5/500 oxycodone/acetaminophen strengths). Tapentadol IR (Nucynta) and morphine IR tablets are not printed and are not listed. Combination opioid products are allowed here because the class description includes hydrocodone/acetaminophen and oxycodone/acetaminophen. [Review 2026-12-22: p. 30 prints: 'opioid prescription(s) for more than a 7-day supply and/or more than 30 MME/day will require a prior authorization'; recorded as the restriction, preferredPaRequired false. Tapentadol IR and morphine IR tablets are not printed: gaps, not exclusions.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -958524,7 +958541,7 @@
             {
               "drug": "Darifenacin ER tablet",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958532,7 +958549,7 @@
             {
               "drug": "Ditropan (oxybutynin brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958540,7 +958557,7 @@
             {
               "drug": "Ditropan XL (oxybutynin ER brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958548,7 +958565,7 @@
             {
               "drug": "Flavoxate HCl tablet",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958556,7 +958573,7 @@
             {
               "drug": "Enablex (darifenacin brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958564,7 +958581,7 @@
             {
               "drug": "Toviaz (fesoterodine brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958572,7 +958589,7 @@
             {
               "drug": "Vesicare (solifenacin brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958580,7 +958597,7 @@
             {
               "drug": "Vesicare LS (solifenacin oral suspension)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958588,7 +958605,7 @@
             {
               "drug": "Tolterodine tablet (second row, printed in the long-acting block)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958596,7 +958613,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Oxybutynin immediate-release is the preferred short-acting pick (p. 13, MC/DEL). PDL prints no strength; 5 mg is the label starting strength. The preferred 'TOLTERODINE' row sits in the short-acting antispasmodic block; a second 'TOLTERODINE TAB' row in the long-acting block is printed not preferred at step order 8, likely extended-release versus immediate-release or a strength split. It is recorded as printed and listed as a PA item. Vesicare notes 1 and 3 are maximum-dose and age limits; not applied. [Review 2026-12-22: Rows and step orders re-read on p. 13; the x-position of each step number is the column left of the non-preferred name.]",
+          "verificationNote": "Oxybutynin immediate-release is the preferred short-acting pick (p. 13, MC/DEL). PDL prints no strength; 5 mg is the label starting strength. The preferred 'TOLTERODINE' row sits in the short-acting antispasmodic block; a second 'TOLTERODINE TAB' row in the long-acting block is printed not preferred, likely extended-release versus immediate-release or a strength split. It is recorded as printed and listed as a PA item. Vesicare notes 1 and 3 are maximum-dose and age limits; not applied. [Review 2026-12-22: Rows and step orders re-read on p. 13; the x-position of each step number is the column left of the non-preferred name.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -958630,7 +958647,7 @@
             {
               "drug": "Gemtesa (vibegron)",
               "outcome": "step",
-              "reason": "Not preferred (p. 13); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 13); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -958638,7 +958655,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Myrbetriq is preferred with no PA printed (p. 13, MC/DEL). genericAvailable is set true from the taxonomy's note on generic mirabegron ER; the PDL prints Myrbetriq only, so the generic status is from the taxonomy, not from this PDL. Gemtesa is printed non-preferred with step order 8 and note 2 ('Use a preferred long acting antispasmodic'). No preferred vibegron exists on this PDL. [Review 2026-12-22: Generic mirabegron is not printed on p. 13, so no generic is shown not preferred and boglActive stays false. Myrbetriq is preferred (MC/DEL) with no footnote; Gemtesa is step order 8 with note 2.]",
+          "verificationNote": "Myrbetriq is preferred with no PA printed (p. 13, MC/DEL). genericAvailable is set true from the taxonomy's note on generic mirabegron ER; the PDL prints Myrbetriq only, so the generic status is from the taxonomy, not from this PDL. Gemtesa is printed non-preferred with note 2 ('Use a preferred long acting antispasmodic'). No preferred vibegron exists on this PDL. [Review 2026-12-22: Generic mirabegron is not printed on p. 13, so no generic is shown not preferred and boglActive stays false. Myrbetriq is preferred (MC/DEL) with no footnote; Gemtesa carries note 2.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -959099,7 +959116,7 @@
             {
               "drug": "Avapro (irbesartan brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959107,7 +959124,7 @@
             {
               "drug": "Benicar (olmesartan brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959115,7 +959132,7 @@
             {
               "drug": "Cozaar (losartan brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959123,7 +959140,7 @@
             {
               "drug": "Diovan (valsartan brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959131,7 +959148,7 @@
             {
               "drug": "Edarbi (azilsartan)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959139,7 +959156,7 @@
             {
               "drug": "Arbli (losartan oral suspension)",
               "outcome": "step",
-              "reason": "Not preferred (p. 16); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 16); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -959147,7 +959164,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Losartan is the preferred pick (p. 16, MC/DEL). Combination ARBs are excluded (single-agent class). Footnote 3 has its superscript on Micardis and on amlodipine-olmesartan (a combination, not listed); its text sits beside the olmesartan rows, but the olmesartan row's own superscript is 1 (dosing limits). Note 3 is therefore recorded on Micardis only. No generic valsartan or candesartan is printed; Diovan and Atacand are listed as printed. Eprosartan (Teveten) is not in the taxonomy and is left out. [Review 2026-12-22: Footnotes re-settled by x-position on p. 16. The block heading sentence 'per best practices ... ACE inhibitor or diabetic therapy' is guidance printed above the combination ARB blocks and is not a PA on losartan. Added Arbli (step order 8).]",
+          "verificationNote": "Losartan is the preferred pick (p. 16, MC/DEL). Combination ARBs are excluded (single-agent class). Footnote 3 has its superscript on Micardis and on amlodipine-olmesartan (a combination, not listed); its text sits beside the olmesartan rows, but the olmesartan row's own superscript is 1 (dosing limits). Note 3 is therefore recorded on Micardis only. No generic valsartan or candesartan is printed; Diovan and Atacand are listed as printed. Eprosartan (Teveten) is not in the taxonomy and is left out. [Review 2026-12-22: Footnotes re-settled by x-position on p. 16. The block heading sentence 'per best practices ... ACE inhibitor or diabetic therapy' is guidance printed above the combination ARB blocks and is not a PA on losartan. Added Arbli.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -960408,7 +960425,7 @@
             {
               "drug": "Truvada (emtricitabine-tenofovir disoproxil brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 4); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 4); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -960416,7 +960433,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Generic emtricitabine-tenofovir DF tablet is preferred (p. 4, MC); Truvada brand is printed non-preferred at step order 8 with the PA form. Strength is the label dose (PDL prints no strength). The taxonomy's PrEP class also lists Apretude; its medical-benefit status is not printed on this PDL. [Review 2026-12-22: Re-read on p. 4: generic emtricitabine-tenofovir DF (MC), Descovy (note 1, one per day), Apretude and Yeztugo preferred; Truvada is step order 8.]",
+          "verificationNote": "Generic emtricitabine-tenofovir DF tablet is preferred (p. 4, MC); Truvada brand is printed non-preferred with the PA form. Strength is the label dose (PDL prints no strength). The taxonomy's PrEP class also lists Apretude; its medical-benefit status is not printed on this PDL. [Review 2026-12-22: Re-read on p. 4: generic emtricitabine-tenofovir DF (MC), Descovy (note 1, one per day), Apretude and Yeztugo preferred; Truvada is not preferred.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -960500,7 +960517,7 @@
             {
               "drug": "Juluca (dolutegravir/rilpivirine)",
               "outcome": "step",
-              "reason": "Not preferred (p. 4); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 4); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -960508,7 +960525,7 @@
             {
               "drug": "Symtuza (darunavir/cobicistat/emtricitabine/TAF)",
               "outcome": "step",
-              "reason": "Not preferred (p. 4); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 4); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -960516,7 +960533,7 @@
             {
               "drug": "Atripla (efavirenz/emtricitabine/TDF brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 4); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 4); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -960532,7 +960549,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Biktarvy is preferred with no note printed on its row (p. 4, MC), so it is the pick per the taxonomy's single-tablet rule. Efavirenz combinations are not the pick. Dovato carries no note; note 5 on p. 4 belongs to Isentress 400 mg. Stribild is printed non-preferred with a PA-rationale note but is not a class member; left out. [Review 2026-12-22: Step orders and footnotes re-read on p. 4: Biktarvy has no superscript; Triumeq, Odefsey, Complera and Genvoya carry the one-per-day quantity limit; Juluca, Symtuza and Atripla are step order 8.] [Audit 2026-12-22: the Genvoya row carries footnote 4, clinical prior authorization required, which the pick does not (p. 4)]",
+          "verificationNote": "Biktarvy is preferred with no note printed on its row (p. 4, MC), so it is the pick per the taxonomy's single-tablet rule. Efavirenz combinations are not the pick. Dovato carries no note; note 5 on p. 4 belongs to Isentress 400 mg. Stribild is printed non-preferred with a PA-rationale note but is not a class member; left out. [Review 2026-12-22: Step orders and footnotes re-read on p. 4: Biktarvy has no superscript; Triumeq, Odefsey, Complera and Genvoya carry the one-per-day quantity limit; Juluca, Symtuza and Atripla are not preferred.] [Audit 2026-12-22: the Genvoya row carries footnote 4, clinical prior authorization required, which the pick does not (p. 4)] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -962748,7 +962765,7 @@
             {
               "drug": "Cortef 10 mg and 20 mg tablet (hydrocortisone)",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 4; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962756,7 +962773,7 @@
             {
               "drug": "Millipred (prednisolone) tablet",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 4; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962764,7 +962781,7 @@
             {
               "drug": "Prednisone Intensol concentrate",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 4; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962772,7 +962789,7 @@
             {
               "drug": "Hemady (dexamethasone 20 mg)",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962780,7 +962797,7 @@
             {
               "drug": "Khindivi (hydrocortisone oral solution)",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962788,7 +962805,7 @@
             {
               "drug": "Alkindi Sprinkle (hydrocortisone granules)",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962796,7 +962813,7 @@
             {
               "drug": "Medrol tablet (methylprednisolone brand)",
               "outcome": "step",
-              "reason": "Not preferred (p. 7); step order 8; prior authorization required: preferred drugs must be tried first",
+              "reason": "Not preferred (p. 7); prior authorization required: preferred drugs must be tried first",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -962836,7 +962853,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 7, Steroids block (glucocorticoids and mineralocorticoids), read by row position on a rendered image. Prednisone tablet chosen: preferred, MC/DEL, bold on the PDL, no PA. The PDL prints no strength; 10 mg is a marketed tablet strength. The sig is a placeholder for the label-sig pass; the taper is set by the prescriber. Budesonide EC is excluded (class description). Celestone, Depo-Medrol, Kenalog, Zilretta, Solu-Cortef and Solu-Medrol are injectables and are excluded. Khindivi carries note 1: trial and failure, contraindication or intolerance to Alkindi Sprinkle is required. Hemady is labelled for multiple myeloma and is a PA item here, not a prednisone alternative. [Review 2026-12-22: Step orders added from the p. 7 step-order column (Cortef 10/20, Millipred and Prednisone Intensol 4; Hemady, Khindivi, Medrol tablets and Alkindi Sprinkle 8; Medrol Dosepak prints none).] [Audit 2026-12-22: footnote 2 limits Emflaza to Duchenne muscular dystrophy with a documented intolerance of an oral corticosteroid (p. 7)]",
+          "verificationNote": "PDL p. 7, Steroids block (glucocorticoids and mineralocorticoids), read by row position on a rendered image. Prednisone tablet chosen: preferred, MC/DEL, bold on the PDL, no PA. The PDL prints no strength; 10 mg is a marketed tablet strength. The sig is a placeholder for the label-sig pass; the taper is set by the prescriber. Budesonide EC is excluded (class description). Celestone, Depo-Medrol, Kenalog, Zilretta, Solu-Cortef and Solu-Medrol are injectables and are excluded. Khindivi carries note 1: trial and failure, contraindication or intolerance to Alkindi Sprinkle is required. Hemady is labelled for multiple myeloma and is a PA item here, not a prednisone alternative. [Audit 2026-12-22: footnote 2 limits Emflaza to Duchenne muscular dystrophy with a documented intolerance of an oral corticosteroid (p. 7)] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],
@@ -966656,7 +966673,7 @@
             {
               "drug": "Plavix",
               "outcome": "step",
-              "reason": "Not preferred (p. 41); step order 8; prior authorization required: preferred drugs must be tried first; DDI: PA if used with omeprazole, esomeprazole, cimetidine, fluconazole, ketoconazole, Intelence, fluoxetine, ticlopidine or fluvoxamine; PA form 20715",
+              "reason": "Not preferred (p. 41); prior authorization required: preferred drugs must be tried first; DDI: PA if used with omeprazole, esomeprazole, cimetidine, fluconazole, ketoconazole, Intelence, fluoxetine, ticlopidine or fluvoxamine; PA form 20715",
               "sourceIds": [
                 "me-medicaid-pdl-2026-10"
               ]
@@ -966664,7 +966681,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 41 (platelet aggregation inhibitors). Clopidogrel 75 mg is preferred (MC/DEL) with no PA and no step order. Plavix (brand) carries step order 8 and a DDI note: PA is required when Plavix is used with omeprazole, esomeprazole, cimetidine, fluconazole, ketoconazole, Intelence, fluoxetine, ticlopidine or fluvoxamine. The printed DDI wording names Plavix only, so the generic pick carries no DDI edit as printed. Prasugrel, Brilinta and aspirin combinations are outside this class and are not listed. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Confirmed the DDI sentence names Plavix only; the generic clopidogrel 75 mg pick has no printed edit.]",
+          "verificationNote": "Read PDL p. 41 (platelet aggregation inhibitors). Clopidogrel 75 mg is preferred (MC/DEL) with no PA and no step order. Plavix (brand) carries a DDI note: PA is required when Plavix is used with omeprazole, esomeprazole, cimetidine, fluconazole, ketoconazole, Intelence, fluoxetine, ticlopidine or fluvoxamine. The printed DDI wording names Plavix only, so the generic pick carries no DDI edit as printed. Prasugrel, Brilinta and aspirin combinations are outside this class and are not listed. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Confirmed the DDI sentence names Plavix only; the generic clopidogrel 75 mg pick has no printed edit.] [Audit 2026-12-22: step-order number removed: it is hidden (white) text that the PDL page does not show]",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ],

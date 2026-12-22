@@ -1894,6 +1894,14 @@ class MainePdl(unittest.TestCase):
         self.assertIn('step order 6', rows['OZEMPIC']['notes'])
         self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
 
+    def test_white_text_without_a_dark_background_is_hidden(self) -> None:
+        def span(x, y, text, color):
+            return {'bbox': (x, y, x + 10, y + 7), 'text': text, 'color': color}
+        blocks = [{'lines': [{'spans': [span(253, 100, '8', 0xFFFFFF), span(253, 114, '6', 0),
+                                        span(150, 40, 'ANTIDIABETICS', 0xFFFFFF)]}]}]
+        drawings = [{'rect': (100, 38, 400, 50), 'fill': (0.2, 0.8, 0.8)}, {'rect': (240, 98, 270, 108), 'fill': (1, 1, 1)}]
+        self.assertEqual(P.maine_hidden(blocks, drawings), {(253, 100)})
+
     def test_coloured_bars_are_subheadings_and_text_needs_a_category(self) -> None:
         spans = [(18, 100, 90, 107, 'TOPICAL - CORTICOSTEROIDS', 'ArialNarrow', 4.8),
                  (140, 100, 200, 107, 'LOW POTENCY', 'ArialNarrow', 4.8),

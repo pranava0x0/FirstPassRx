@@ -249,7 +249,7 @@ export function stepLawFor(rules: PaRules | null | undefined, item: PaItem, hasP
 /** Letter sentence citing the state step-therapy law, conditional on plan type. */
 export function stepLawSentence(law: StepTherapyLaw, expedited: boolean): string {
   if (law.noRepeat) {
-    return `If this plan is subject to ${law.citation}, it may not require this patient to repeat a step already tried under this or an earlier plan. Please count the trial described above.`
+    return `If this plan is subject to ${law.citation}, it may not require this patient to repeat a step already tried under this or an earlier plan. Where a trial described above is of the required drug, or of a comparable drug in its class, please count it.`
   }
   if (law.ban) {
     return `If this plan is subject to ${law.citation}, it may not require step therapy ("${law.quote.replace(/[.\s]+$/, '')}"). Please review this request without a step requirement.`

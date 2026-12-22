@@ -228,6 +228,8 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                 <p className="step__body step__body--none">
                   Not applicable: no drug in this class is covered on this plan's list.
                 </p>
+              ) : coverageDenied(record) ? (
+                <p className="step__body step__body--none">Not applicable: this plan does not cover the drug.</p>
               ) : record.stepTherapy ? (
                 <p className="step__body">{record.stepTherapy}</p>
               ) : (
