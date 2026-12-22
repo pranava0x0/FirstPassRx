@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { guideOptions, loadGuideView, stateOptions, topicOptions, type GuideView } from '../lib/formulary'
 import { PAYER_TYPE_LABEL } from '../lib/medicationMap'
-import { loadPaStateRules, usePaRules } from '../lib/paRules'
+import { loadPaStateRules, sameStateRules, usePaRules, useStateProgramLaw, type PaRules } from '../lib/paRules'
+import { ERISA_CAVEAT } from '../lib/paRulesCopy'
 import {
   PICK_STATUS_LABEL,
   PICK_STATUS_MARK,
@@ -12,6 +13,7 @@ import {
   type ClassView,
   type PickStatus,
   type PlanRow,
+  type TopDrugRow,
 } from '../lib/stateView'
 import type { PayerMeta } from '../types/formulary'
 import { STATUS_GLYPH, useTopDrugs } from './MedicationMap'
@@ -48,10 +50,11 @@ function PickStatusWord({ status }: { status: PickStatus }) {
 function PlanList({ rows, region }: { rows: PlanRow[]; region: string }) {
   return (
     <section className="state-block" aria-labelledby="state-plans-h">
-      <h3 id="state-plans-h">Plans in our data ({rows.length})</h3>
+      <h3 id="state-plans-h" tabIndex={-1}>Plans in our data ({rows.length})</h3>
       <p className="med-note">
         These are the {region} plans we have read, not every plan sold there. Each count is over the drug classes we hold for that plan. “No
-        barrier” means the plan’s own pick needs no PA or step therapy; a quantity limit may apply.
+        barrier” means the plan’s own pick needs no PA or step therapy; a quantity limit may apply. “No agent listed” means the plan’s list names no drug in that class,
+        which is not a confirmed exclusion.
       </p>
       <ul className="med-plans">
         {rows.map((r) => (
@@ -69,13 +72,24 @@ function PlanList({ rows, region }: { rows: PlanRow[]; region: string }) {
               </span>{' '}
               on the pick in {r.clear} of {count(r.classes, 'class', 'classes')}
             </p>
-            <p>
-              <span className="med-status med-status--pa">
-                <span aria-hidden="true">{STATUS_GLYPH.pa}</span> PA, step or no covered agent
-              </span>{' '}
-              in {r.barrier} of {r.classes}
-              {r.unconfirmed > 0 && <span className="med-note"> · unconfirmed in {r.unconfirmed}</span>}
-            </p>
+            {r.barrier > 0 && (
+              <p>
+                <span className="med-status med-status--pa">
+                  <span aria-hidden="true">{STATUS_GLYPH.pa}</span> {r.notCovered > 0 ? 'PA, step or not covered' : 'PA or step'}
+                </span>{' '}
+                on the pick in {r.barrier} of {r.classes}
+              </p>
+            )}
+            {r.noAgent > 0 && (
+              <p>
+                <PickStatusWord status="noAgent" /> in {r.noAgent}
+              </p>
+            )}
+            {r.unconfirmed > 0 && (
+              <p>
+                <PickStatusWord status="unconfirmed" /> in {r.unconfirmed}
+              </p>
+            )}
             <p className="med-sources">
               {r.documents[0] ? (
                 <a href={r.documents[0].url} target="_blank" rel="noopener noreferrer">
@@ -107,30 +121,125 @@ function PlanList({ rows, region }: { rows: PlanRow[]; region: string }) {
   )
 }
 
-/** Plan types that get their own rules. Fee-for-service and managed Medicaid share one clock. */
-const LAW_GROUPS: readonly { label: string; segments: readonly Segment[] }[] = [
-  { label: 'Medicaid', segments: ['medicaid-ffs', 'medicaid-mco'] },
-  { label: 'Commercial, exchange plans', segments: ['commercial-exchange'] },
-  { label: 'Commercial, employer plans', segments: ['commercial-employer'] },
-  { label: 'Medicare Part D', segments: ['medicare-part-d'] },
-]
+const GROUNDS_HINT = 'Exception grounds the law lists:'
+
+/** The decision deadline and step-therapy law for one plan type, or a plain line where we hold none. */
+function Rules({ rules, region, commercial }: { rules: PaRules; region: string; commercial: boolean }) {
+  return (
+    <>
+      <PaLawNotes rules={rules} clock={rules.clock} stepLaw={rules.stepLaw} commercial={false} groundsHint={GROUNDS_HINT} />
+      {!rules.clock && <p className="med-note">We hold no verified {region} decision deadline for prior authorization on these plans.</p>}
+      {commercial && !rules.stepLaw && <p className="med-note">We hold no verified {region} step-therapy law for these plans.</p>}
+    </>
+  )
+}
 
 function LawGroup({ label, segment, stateCode, region }: { label: string; segment: Segment; stateCode: string; region: string }) {
   const rules = usePaRules(stateCode, segment)
   if (!rules) return null
-  const { clock, stepLaw, exceptionClock } = rules
-  const hint = 'Exception grounds the law lists:'
   return (
     <div className="state-law">
       <h4>{label}</h4>
-      <PaLawNotes rules={rules} clock={clock} stepLaw={stepLaw} commercial={false} groundsHint={hint} />
-      {exceptionClock && <PaLawNotes rules={rules} clock={exceptionClock} commercial={false} />}
-      {!clock && (
-        <p className="med-note">
-          We hold no verified {region} decision deadline for prior authorization on these plans.
+      <Rules rules={rules} region={region} commercial={false} />
+    </div>
+  )
+}
+
+/** Exchange and employer plans: the state rules once when both share them, then what differs. */
+function CommercialLaw({ exchange, employer, stateCode, region }: { exchange: boolean; employer: boolean; stateCode: string; region: string }) {
+  const ex = usePaRules(stateCode, 'commercial-exchange')
+  const em = usePaRules(stateCode, 'commercial-employer')
+  if (!ex || !em) return null
+  const exception = ex.exceptionClock && <PaLawNotes rules={ex} clock={ex.exceptionClock} commercial={false} />
+  if (exchange && employer && sameStateRules(ex, em))
+    return (
+      <div className="state-law">
+        <h4>Commercial plans (state-regulated)</h4>
+        <Rules rules={ex} region={region} commercial />
+        <h5>Exchange plans also</h5>
+        {exception}
+        {(em.clock || em.stepLaw) && (
+          <>
+            <h5>Employer plans</h5>
+            <p className="pa-law__hint">{ERISA_CAVEAT}</p>
+          </>
+        )}
+      </div>
+    )
+  return (
+    <>
+      {exchange && (
+        <div className="state-law">
+          <h4>Commercial, exchange plans</h4>
+          <Rules rules={ex} region={region} commercial />
+          {exception}
+        </div>
+      )}
+      {employer && (
+        <div className="state-law">
+          <h4>Commercial, employer plans</h4>
+          <Rules rules={em} region={region} commercial />
+        </div>
+      )}
+    </>
+  )
+}
+
+function LawCite({ citation, url }: { citation: string; url?: string }) {
+  return url ? (
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      {citation} ↗
+    </a>
+  ) : (
+    <>{citation}</>
+  )
+}
+
+const sentence = (text: string) => text.replace(/[.\s]*$/, '.')
+
+/** Gold-card law and standard PA form, verified entries only; nothing for a state that has neither. */
+function ProgramLaw({ stateCode, region }: { stateCode: string; region: string }) {
+  const law = useStateProgramLaw(stateCode)
+  const gold = law?.goldCard
+  const form = law?.uniformForm
+  if (!gold && !form) return null
+  return (
+    <div className="state-law">
+      <h4>{gold && form ? 'Gold card and standard form' : gold ? 'Gold card' : 'Standard form'}</h4>
+      {gold &&
+        (gold.hasLaw ? (
+          <p data-testid="gold-card">
+            <b>Gold-card law:</b> <LawCite citation={gold.citation} url={gold.url} />.
+            {gold.notUntil && ` Not in force until ${gold.notUntil}.`}
+            {gold.coversDrugs === true
+              ? ' Covers prescription drugs.'
+              : gold.coversDrugs === false
+                ? ' Does not cover prescription drugs.'
+                : ' We have not confirmed whether it covers prescription drugs.'}
+            {gold.threshold && ` Terms: ${sentence(gold.threshold)}`}
+            {gold.appliesTo && ` Applies to: ${sentence(gold.appliesTo)}`}
+          </p>
+        ) : (
+          <p data-testid="gold-card">
+            No gold-card law in {region}: <LawCite citation={gold.citation} url={gold.url} />.
+          </p>
+        ))}
+      {form && (
+        <p data-testid="uniform-form">
+          <b>Standard PA form:</b>{' '}
+          {form.formName &&
+            (form.formUrl ? (
+              <a href={form.formUrl} target="_blank" rel="noopener noreferrer">
+                {form.formName} ↗
+              </a>
+            ) : (
+              form.formName
+            ))}
+          {form.formName && '. '}
+          Required by <LawCite citation={form.citation} url={form.url} />.{form.appliesTo && ` Applies to: ${sentence(form.appliesTo)}`}
         </p>
       )}
-      {segment.startsWith('commercial') && !stepLaw && <p className="med-note">We hold no verified {region} step-therapy law for these plans.</p>}
+      <p className="med-note">State insurance law does not bind self-funded employer plans or Medicare. Check the citation for the plans it reaches.</p>
     </div>
   )
 }
@@ -152,7 +261,7 @@ function StateLaw({ rows, stateCode, region }: { rows: PlanRow[]; stateCode: str
   const present = new Set(rows.map((r) => r.payer.marketSegment))
   return (
     <section className="state-block" aria-labelledby="state-law-h">
-      <h3 id="state-law-h">Prior authorization law</h3>
+      <h3 id="state-law-h" tabIndex={-1}>Prior authorization law</h3>
       {status === 'failed' ? (
         <p role="alert">
           The law file could not load. <button onClick={() => setAttempt((n) => n + 1)}>Retry</button>
@@ -160,10 +269,13 @@ function StateLaw({ rows, stateCode, region }: { rows: PlanRow[]; stateCode: str
       ) : status === 'loading' ? (
         <p role="status">Loading law…</p>
       ) : (
-        LAW_GROUPS.flatMap((g) => {
-          const segment = g.segments.find((s) => present.has(s))
-          return segment ? [<LawGroup key={g.label} label={g.label} segment={segment} stateCode={stateCode} region={region} />] : []
-        })
+        <>
+          {/* Fee-for-service and managed Medicaid share one clock. */}
+          {(present.has('medicaid-ffs') || present.has('medicaid-mco')) && <LawGroup label="Medicaid" segment="medicaid-ffs" stateCode={stateCode} region={region} />}
+          <CommercialLaw exchange={present.has('commercial-exchange')} employer={present.has('commercial-employer')} stateCode={stateCode} region={region} />
+          {present.has('medicare-part-d') && <LawGroup label="Medicare Part D" segment="medicare-part-d" stateCode={stateCode} region={region} />}
+          <ProgramLaw stateCode={stateCode} region={region} />
+        </>
       )}
     </section>
   )
@@ -172,12 +284,18 @@ function StateLaw({ rows, stateCode, region }: { rows: PlanRow[]; stateCode: str
 /** Whether the plans agree, and which products get past all of them. */
 export function summaryLine(s: ClassSummary, plans: number): string {
   if (s.kind === 'same') return `Same pick on every plan: ${s.product}.`
+  const none = s.noPick ? ` ${count(s.noPick, 'plan')} ${s.noPick === 1 ? 'names' : 'name'} none.` : ''
+  const varies = s.picks > 1 ? `; the product or the wording differs (${s.picks} listings)` : ''
   const lead =
     s.kind === 'none'
       ? 'No plan names a pick in this class.'
       : s.kind === 'sameBarrier'
         ? `Every plan picks ${s.product}, with no barrier on ${s.clearPlans} of ${plans}.`
-        : `Plans differ: ${count(s.picks, 'distinct pick')}${s.noPick ? `; ${count(s.noPick, 'plan')} ${s.noPick === 1 ? 'names' : 'name'} none` : ''}.`
+        : s.kind === 'sameDrug'
+          ? `Every plan picks ${s.molecule}${varies}. No barrier on ${s.clearPlans} of ${plans}.`
+          : s.kind === 'someNone'
+            ? `Every plan that names a pick names ${s.molecule}${varies}.${none} No barrier on ${s.clearPlans} of ${plans}.`
+            : `Plans differ: ${s.molecules} distinct drugs.${none}`
   return s.clears.length ? `${lead} Clears every plan without PA: ${s.clears.join('; ')}.` : lead
 }
 
@@ -225,7 +343,7 @@ function Preferences({ guide, topics, onTopic }: { guide: GuideView; topics: { i
   const views = useMemo(() => classViews(guide), [guide])
   return (
     <section className="state-block" aria-labelledby="state-prefers-h">
-      <h3 id="state-prefers-h">What each plan prefers</h3>
+      <h3 id="state-prefers-h" tabIndex={-1}>What each plan prefers</h3>
       <label>
         Condition
         <select value={guide.topicId} onChange={(e) => onTopic(e.target.value)}>
@@ -237,8 +355,7 @@ function Preferences({ guide, topics, onTopic }: { guide: GuideView; topics: { i
         </select>
       </label>
       <p className="med-note">
-        Picks are compared by product name and form. A brand and its generic count as two, and so can one drug that two plans describe in different
-        words. Strengths can differ by plan.
+        A brand and its generic are different products of one drug. Strengths can differ by plan.
       </p>
       {views.map((v) => (
         <ClassBlock key={v.classId} view={v} />
@@ -247,13 +364,39 @@ function Preferences({ guide, topics, onTopic }: { guide: GuideView; topics: { i
   )
 }
 
-function TopDrugs({ guides, stateCode, region, onOpenDrug }: { guides: GuideView[]; stateCode: string; region: string; onOpenDrug: (entry: string, stateCode: string) => void }) {
-  const top = useTopDrugs()
-  const rows = useMemo(() => (top ? topDrugRows(top.states[stateCode] ?? [], guides) : []), [top, stateCode, guides])
-  if (!top || !rows.length) return null
+const SECTIONS = [
+  { id: 'state-plans-h', label: 'Plans' },
+  { id: 'state-prefers-h', label: 'What each plan prefers' },
+  { id: 'state-law-h', label: 'PA law' },
+  { id: 'state-top-h', label: 'Top drugs' },
+]
+
+/** Moves focus as well as the view, and leaves the URL to the lane's own params. */
+function JumpLinks({ hasTop }: { hasTop: boolean }) {
+  return (
+    <nav className="state-jump" aria-label="On this page">
+      {SECTIONS.filter((s) => hasTop || s.id !== 'state-top-h').map((s) => (
+        <a
+          key={s.id}
+          href={`#${s.id}`}
+          onClick={(e) => {
+            e.preventDefault()
+            const heading = document.getElementById(s.id)
+            heading?.focus({ preventScroll: true })
+            heading?.scrollIntoView?.({ block: 'start' })
+          }}
+        >
+          {s.label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+function TopDrugs({ rows, year, stateCode, region, onOpenDrug }: { rows: TopDrugRow[]; year: number; stateCode: string; region: string; onOpenDrug: (entry: string, stateCode: string) => void }) {
   return (
     <section className="state-block" aria-labelledby="state-top-h">
-      <h3 id="state-top-h">Most-claimed Part D drugs in {region}</h3>
+      <h3 id="state-top-h" tabIndex={-1}>Most-claimed Part D drugs in {region}</h3>
       <ul className="med-state-list state-top">
         {rows.map((r) => (
           <li key={r.drug}>
@@ -268,7 +411,7 @@ function TopDrugs({ guides, stateCode, region, onOpenDrug }: { guides: GuideView
         ))}
       </ul>
       <p className="med-note">
-        Medicare Part D claims, {top.year} (CMS). Plan counts cover every plan type in our data. Each drug opens in Across states. A drug that
+        Medicare Part D claims, {year} (CMS). Plan counts cover every plan type in our data. Each drug opens in Across states. A drug that
         doesn’t match one product in our list is left out.
       </p>
     </section>
@@ -309,6 +452,8 @@ export function StateView({ onOpenDrug }: { onOpenDrug: (entry: string, stateCod
   const current = loaded.code === stateCode ? loaded : null
   const guides = current?.guides
   const rows = useMemo(() => (guides ? planRows(guides) : []), [guides])
+  const top = useTopDrugs()
+  const drugs = useMemo(() => (top && guides ? topDrugRows(top.states[stateCode] ?? [], guides) : []), [top, stateCode, guides])
   const guide = guides?.find((g) => g.topicId === (topic || topics[0]?.id))
 
   return (
@@ -339,10 +484,11 @@ export function StateView({ onOpenDrug }: { onOpenDrug: (entry: string, stateCod
         <p role="status">Loading {count(summaries.length, 'guide')}…</p>
       ) : (
         <>
+          <JumpLinks hasTop={drugs.length > 0} />
           <PlanList rows={rows} region={region} />
-          <StateLaw rows={rows} stateCode={stateCode} region={region} />
           {guide ? <Preferences guide={guide} topics={topics} onTopic={setTopicId} /> : <p className="med-note">No condition on file for {region}.</p>}
-          <TopDrugs guides={guides} stateCode={stateCode} region={region} onOpenDrug={onOpenDrug} />
+          <StateLaw rows={rows} stateCode={stateCode} region={region} />
+          {top && drugs.length > 0 && <TopDrugs rows={drugs} year={top.year} stateCode={stateCode} region={region} onOpenDrug={onOpenDrug} />}
         </>
       )}
     </section>

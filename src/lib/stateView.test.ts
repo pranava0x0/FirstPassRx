@@ -80,14 +80,14 @@ describe('planRows', () => {
     ])
     const rows = planRows([older, newer])
     expect(rows.map((r) => r.payer.id)).toEqual(['a', 'b'])
-    expect(rows[0]).toMatchObject({ capturedAt: '2026-12-05', classes: 3, clear: 1, barrier: 1, unconfirmed: 1 })
+    expect(rows[0]).toMatchObject({ capturedAt: '2026-12-05', classes: 3, clear: 1, barrier: 1, notCovered: 0, noAgent: 0, unconfirmed: 1 })
     expect(rows[0]!.payer.pbm).toBe('Prime')
     expect(rows[0]!.documents.map((d) => d.url)).toEqual(['https://example.gov/new.pdf', 'https://example.gov/a.pdf'])
     expect(rows[1]!.capturedAt).toBe('2026-10-01')
   })
-  it('counts no covered agent as a barrier and an example record as unconfirmed', () => {
-    const g = guide([record('a', 'x', { noCoveredAgent: true, preferredRestriction: 'Excluded' }), record('a', 'y', { classId: 'c2', verification: 'example' })])
-    expect(planRows([g])[0]).toMatchObject({ classes: 2, clear: 0, barrier: 1, unconfirmed: 1 })
+  it('keeps no agent listed out of the PA count, and counts not covered in it', () => {
+    const g = guide([record('a', 'x', { noCoveredAgent: true, preferredRestriction: 'Excluded' }), record('a', 'y', { classId: 'c2', verification: 'example' }), record('a', 'z', { classId: 'c3', tier: 'Not covered' })])
+    expect(planRows([g])[0]).toMatchObject({ classes: 3, clear: 0, barrier: 1, notCovered: 1, noAgent: 1, unconfirmed: 1 })
   })
   it('sorts by payer type, then name, and takes no guides', () => {
     const ps = [payer('d', { marketSegment: 'medicare-part-d' }), payer('c', { marketSegment: 'commercial-exchange' }), payer('b'), payer('a')]
@@ -112,10 +112,17 @@ describe('classViews', () => {
     const h = guide([record('a', 'lisinopril'), record('b', 'ramipril', { alternatives: [alt('lisinopril 5 mg tablet')] })])
     expect(summary(h)).toMatchObject({ kind: 'differ', picks: 2, clears: ['lisinopril'] })
   })
-  it('a plan with no pick differs; no picks at all is none', () => {
+  it('one molecule under two products is not "plans differ"', () => {
+    const brand = (inn: string, b: string) => ({ preferredAgent: { ...record('a', inn).preferredAgent, brand: b } })
+    const g = guide([record('a', 'Evolocumab', brand('Evolocumab', 'Repatha')), record('b', 'Evolocumab', { ...brand('Evolocumab', 'Repatha SureClick'), preferredRestriction: 'PA required' })])
+    expect(summary(g)).toMatchObject({ kind: 'sameDrug', molecule: 'evolocumab', picks: 2, molecules: 1, clearPlans: 1 })
+    const h = guide([record('a', 'lisinopril'), record('b', 'ramipril'), record('c', 'Lisinopril oral solution')])
+    expect(summary(h)).toMatchObject({ kind: 'differ', picks: 3, molecules: 2 })
+  })
+  it('a plan with no pick is not a different drug; no picks at all is none', () => {
     const none = { noCoveredAgent: true, preferredRestriction: 'Excluded' }
     const g = guide([record('a', 'x', { alternatives: [alt('y')] }), record('b', 'x', none)])
-    expect(summary(g)).toMatchObject({ kind: 'differ', picks: 1, noPick: 1, clears: [] })
+    expect(summary(g)).toMatchObject({ kind: 'someNone', molecule: 'x', picks: 1, noPick: 1, clears: [] })
     expect(classViews(g)[0]!.plans[1]).toMatchObject({ status: 'noAgent', pick: null, key: null })
     expect(summary(guide([record('a', 'x', none), record('b', 'x', none)])).kind).toBe('none')
   })
@@ -159,13 +166,15 @@ it('builds every state from the real data without an unsafe line', { timeout: 12
     for (const r of rows) {
       expect(r.payer.name, code).toBeTruthy()
       expect(r.documents[0]?.url, `${code} ${r.payer.id}`).toMatch(/^https?:\/\//)
-      expect(r.clear + r.barrier + r.unconfirmed).toBe(r.classes)
+      expect(r.clear + r.barrier + r.noAgent + r.unconfirmed).toBe(r.classes)
     }
     for (const g of guides) {
       for (const v of classViews(g)) {
         const at = `${v.guideId}/${v.classId}`
         expect(v.plans.length, at).toBe(g.payers.length)
         if (v.summary.kind === 'same') expect(v.plans.every((p) => p.status === 'clear'), at).toBe(true)
+        for (const p of v.plans) if (p.pick) expect(p.molecule, `${at} ${p.pick}`).toBeTruthy()
+        if (v.summary.kind === 'differ') expect(v.summary.molecules, at).toBeGreaterThan(1)
         if (v.summary.clears.length) expect(v.plans.every((p) => p.status !== 'unknown' && p.status !== 'noAgent'), at).toBe(true)
       }
     }
