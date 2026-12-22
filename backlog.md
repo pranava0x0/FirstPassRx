@@ -30,6 +30,17 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
   BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
   list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
   how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
+- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
+  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
+  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
+  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
+  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
+  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
+  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
+  state's definition of "health care service" and drop the caveat where it covers drugs.
+  (4) `land-state.mjs` and `scaffold-state-gather.mjs` have no tests. (5) Wisconsin nitrofurantoin
+  reads "coverage is not confirmed" where the old-generic convention would say covered.
+  **Impact: medium. Effort: low.**
 - **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
   were audited against extracted rows (no preferred pick disagreed). The other seven have a
   registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
