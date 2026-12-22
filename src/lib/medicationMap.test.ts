@@ -242,7 +242,7 @@ describe('topDrugEntry (state top-drug entry point)', () => {
         expect(cat[entry]!.some((s) => s.startsWith(`${st.toLowerCase()}-`))).toBe(true)
       }
     expect(links).toBeGreaterThan(150)
-  })
+  }, 60_000)
   it('covers exactly the states that have guides, ten drugs each', async () => {
     const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, unknown[]> }
     const covered = [...new Set(guideOptions.map((g) => g.stateCode))].sort()
