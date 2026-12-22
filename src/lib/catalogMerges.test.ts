@@ -18,6 +18,8 @@ describe('products the catalog keeps apart', () => {
   it('topical stays apart from oral, nasal and aerosol products', () => {
     apart('Hydrocortisone (topical)', 'Hydrocortisone (tablet)')
     apart('Mometasone topical', 'mometasone nasal')
+    apart('Mometasone', 'mometasone nasal')
+    together('Natesto', 'Natesto nasal')
     apart('Tazarotene (topical)', 'Tazarotene aerosol 0.1%')
     apart('diclofenac sodium external gel 1%', 'Diclofenac sodium tablet (Generic)')
   })
@@ -33,6 +35,8 @@ describe('products the catalog keeps apart', () => {
     apart('Ambien (zolpidem IR) tablets', 'Ambien CR (zolpidem brand)')
     apart('Quetiapine IR tablet (generic)', 'Quetiapine ER (generic)')
     apart('Tolterodine tartrate tablet', 'Tolterodine tartrate ER capsule')
+    apart('trospium IR', 'Trospium (IR and ER)')
+    apart('Carvedilol immediate-release (generic)', 'Carvedilol ER (generic); COREG (carvedilol) immediate-release')
   })
   it('a salt that names another product stays in the key', () => {
     apart('Paroxetine mesylate 7.5mg capsules (Brisdelle)', 'Pexeva (paroxetine mesylate)')
