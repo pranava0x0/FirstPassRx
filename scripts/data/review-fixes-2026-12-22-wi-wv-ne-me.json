@@ -1,0 +1,687 @@
+[
+  {
+    "guideId": "wi-dermatology",
+    "payerId": "wi-medicaid",
+    "classId": "topical-nonsteroid",
+    "op": "removeItem",
+    "drug": "Sorilux (roflumilast) 0.3% cream",
+    "collection": "paRequired",
+    "why": "Sorilux is a calcipotriene foam for psoriasis, not a roflumilast cream (PDL p. 5), so it is not part of this class"
+  },
+  {
+    "guideId": "wi-weight",
+    "payerId": "wi-medicaid",
+    "classId": "aom-glp1",
+    "op": "addPaRequired",
+    "item": {
+      "drug": "Wegovy (semaglutide, weight management)",
+      "outcome": "pa",
+      "reason": "Clinical PA (ForwardHealth Update 2026-15, pp. 46-47). The injection is approved only to reduce major adverse cardiovascular events in overweight or obese adults with established cardiovascular disease, to treat MASH in adults, or for weight loss at ages 12 to 17 with a BMI at or above the 95th percentile. The tablets are approved only for the cardiovascular use. Neither is approved for adult weight loss alone.",
+      "sourceIds": [
+        "wi-forwardhealth-update-2026-15"
+      ]
+    },
+    "why": "Wegovy is not on the weight-management PDL class but has its own clinical PA criteria (ForwardHealth Update 2026-15, pp. 46-47), so the earlier sentence that weight drugs outside the class are noncovered does not apply to Wegovy; Saxenda is named as no longer covered (p. 39)"
+  },
+  {
+    "guideId": "wi-weight",
+    "payerId": "wi-medicaid",
+    "classId": "aom-oral",
+    "op": "setField",
+    "field": "preferredRestriction",
+    "value": "Phentermine is no longer covered (ForwardHealth Update 2026-15, pp. 38-39). The weight-management drugs on the PDL are Foundayo and Zepbound, with prior authorization.",
+    "why": "Wegovy has its own clinical PA criteria (ForwardHealth Update 2026-15, p. 46), so coverage is not limited to the two drugs in the weight-management class"
+  },
+  {
+    "guideId": "wv-adhd",
+    "payerId": "wv-medicaid",
+    "classId": "adhd-nonstimulant",
+    "op": "editItem",
+    "drug": "Clonidine ER tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred generic; PA required for adults 18 and older (PDF p. 57)"
+    },
+    "why": "the class criteria require prior authorization for adults 18 and older on every agent in the class, clonidine ER included (PDF p. 57)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Olanzapine tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Olanzapine orally disintegrating tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Quetiapine extended-release tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Aripiprazole tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Lurasidone tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred generic; brand Latuda is PA (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Ziprasidone",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Clozapine tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Asenapine sublingual tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Paliperidone extended-release tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Cariprazine (Vraylar)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred with restriction: for major depressive disorder only after a 30-day trial and failure of two preferred antidepressants; other indications after a 30-day trial of one preferred antipsychotic (PDF p. 22, footnote ******); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Quetiapine 25 mg tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred with automatic PA for the 25 mg tablet only, for schizophrenia, bipolar disorder or titration (PDF p. 21, footnote ***); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-oral",
+    "op": "editItem",
+    "drug": "Risperidone orally disintegrating tablet and oral solution",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Abilify Asimtufii (aripiprazole) long-acting injectable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Aristada (aripiprazole) long-acting injectable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Aristada Initio (aripiprazole) starter injection",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Invega Sustenna (paliperidone palmitate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Invega Trinza (paliperidone palmitate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; authorized after four-month treatment with Invega Sustenna (PDF p. 21, footnote **); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Invega Hafyera (paliperidone palmitate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; authorized only after four-month Invega Sustenna or one three-month Invega Trinza cycle (PDF p. 21, footnote *); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Perseris (risperidone) long-acting injectable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 21); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Rykindo (risperidone) long-acting injectable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-antipsychotics",
+    "payerId": "wv-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "editItem",
+    "drug": "Uzedy (risperidone) long-acting injectable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred (PDF p. 22); PA required up to age 18 (PDF p. 21)"
+    },
+    "why": "every antipsychotic needs prior authorization for children up to 18 years of age (PDF p. 21)"
+  },
+  {
+    "guideId": "wv-pain",
+    "payerId": "wv-medicaid",
+    "classId": "opioid-ir",
+    "op": "editItem",
+    "drug": "Tramadol/APAP tablet",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; 240 tablets per 30 days; under 18 requires PA (PDF p. 6-7, footnote **)"
+    },
+    "why": "all tramadol and codeine products need prior authorization for children under 18 (PDF p. 6)"
+  },
+  {
+    "guideId": "ne-antibiotics",
+    "payerId": "ne-medicaid",
+    "classId": "abx-cdiff",
+    "op": "moveToPaRequired",
+    "drug": "VOWST (fecal microbiota spores)",
+    "outcome": "pa",
+    "reason": "Not preferred (p. 12); prior authorization required. Age and quantity limits apply (AL, QL).",
+    "why": "Vowst is printed in the non-preferred column, not the preferred column (p. 12)"
+  },
+  {
+    "guideId": "ne-dermatology",
+    "payerId": "ne-medicaid",
+    "classId": "topical-nonsteroid",
+    "op": "moveToPaRequired",
+    "drug": "EUCRISA (crisaborole)",
+    "outcome": "step",
+    "reason": "Preferred, with clinical criteria (CL, QL, p. 59): may be approved after a 30-day trial failure of a preferred topical corticosteroid or calcineurin inhibitor within the past 180 days; maximum 300 grams per year.",
+    "why": "Eucrisa is preferred but has its own trial requirement that the pick does not (p. 59)"
+  },
+  {
+    "guideId": "ne-antibiotics",
+    "payerId": "ne-medicaid",
+    "classId": "abx-tetracycline",
+    "op": "moveToPaRequired",
+    "drug": "Doxycycline monohydrate suspension (generic Vibramycin)",
+    "outcome": "pa",
+    "reason": "Preferred, with clinical criteria (CL, p. 97): the suspension may be approved with documented swallowing difficulty.",
+    "why": "the suspension carries its own criterion that the pick does not (CL, p. 97)"
+  },
+  {
+    "guideId": "ne-hepatitis-c",
+    "payerId": "ne-medicaid",
+    "classId": "hcv-daa",
+    "op": "moveToPaRequired",
+    "drug": "VOSEVI (sofosbuvir/velpatasvir/voxilaprevir)",
+    "outcome": "step",
+    "reason": "Preferred, with clinical PA (CL, p. 53): requires documented non-response after a previous direct-acting antiviral course, for genotype 1 to 6 without cirrhosis or with compensated cirrhosis.",
+    "why": "Vosevi is preferred but requires a prior direct-acting antiviral course (p. 53)"
+  },
+  {
+    "guideId": "ne-sleep-anxiety",
+    "payerId": "ne-medicaid",
+    "classId": "z-drug",
+    "op": "editItem",
+    "drug": "Zaleplon (generic Sonata)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class criteria apply (CL, p. 89)"
+    },
+    "why": "CL is printed on the whole Others subclass of sedative hypnotics, so it applies to eszopiclone and zaleplon too (p. 89)"
+  },
+  {
+    "guideId": "ne-sleep-anxiety",
+    "payerId": "ne-medicaid",
+    "classId": "z-drug",
+    "op": "editItem",
+    "drug": "Eszopiclone (generic Lunesta)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class criteria apply (CL) and age limit (AL) (p. 89)"
+    },
+    "why": "CL is printed on the whole Others subclass of sedative hypnotics, so it applies to eszopiclone and zaleplon too (p. 89)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Concerta (methylphenidate ER) 18, 27, 36, 54 mg",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred brand; quantity limit (QL), p. 95; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Daytrana patch (methylphenidate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred brand; class criteria and QL (CL,QL), p. 95; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Dexmethylphenidate (generic Focalin IR)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Dexmethylphenidate ER (generic Focalin XR)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Methylin solution (methylphenidate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Methylphenidate solution (generic Methylin)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Quillichew ER chewtab (methylphenidate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-mph",
+    "op": "editItem",
+    "drug": "Quillivant XR suspension (methylphenidate)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 95; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 95)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Amphetamine salt combination ER (generic Adderall XR)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 94; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "DYANAVEL XR (amphetamine)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; quantity limit (QL), p. 94; class age limit applies (AL, p. 94; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Lisdexamfetamine chewable (generic Vyvanse Chew)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; quantity limit (QL), p. 94; class age limit applies (AL, p. 94; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Lisdexamfetamine capsule (generic Vyvanse)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; quantity limit (QL), p. 94; class age limit applies (AL, p. 94; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "VYVANSE (lisdexamfetamine) capsule and chewable",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred brand; quantity limit (QL), p. 94; class age limit applies (AL, p. 94; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "adhd-nonstimulant",
+    "op": "editItem",
+    "drug": "Guanfacine ER (generic Intuniv)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; quantity limit (QL), p. 96; class age limit applies (AL, p. 96; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 96)"
+  },
+  {
+    "guideId": "ne-adhd",
+    "payerId": "ne-medicaid",
+    "classId": "adhd-nonstimulant",
+    "op": "editItem",
+    "drug": "QELBREE (viloxazine)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred brand; quantity limit (QL), p. 96; class age limit applies (AL, p. 96; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 96)"
+  },
+  {
+    "guideId": "ne-dermatology",
+    "payerId": "ne-medicaid",
+    "classId": "topical-nonsteroid",
+    "op": "editItem",
+    "drug": "pimecrolimus (generic Elidel) cream",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 59; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to pimecrolimus too (p. 59)"
+  },
+  {
+    "guideId": "ne-dermatology",
+    "payerId": "ne-medicaid",
+    "classId": "topical-nonsteroid",
+    "op": "editItem",
+    "drug": "ELIDEL (pimecrolimus) cream",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; class age limit applies (AL, p. 59; ages not printed)"
+    },
+    "why": "the age limit printed on the class heading applies to pimecrolimus too (p. 59)"
+  },
+  {
+    "guideId": "ne-antipsychotics",
+    "payerId": "ne-medicaid",
+    "classId": "antipsychotic-lai",
+    "op": "setField",
+    "field": "tier",
+    "value": "Not listed on PDL",
+    "why": "this list does not confirm coverage of a long-acting injectable, so the earlier sentence that it is covered on the state formulary does not stand"
+  },
+  {
+    "guideId": "me-weight",
+    "payerId": "me-medicaid",
+    "classId": "aom-glp1",
+    "op": "setField",
+    "field": "preferredRestriction",
+    "value": "Weight-loss drugs are not covered (p. 28). Wegovy injection and tablets are preferred only under Cardiometabolic Health Agents (p. 14), with clinical PA: to reduce major adverse cardiac events after a stroke, myocardial infarction or symptomatic peripheral arterial disease, or for MASH with stage F2 or F3 liver fibrosis and no decompensated cirrhosis, prescribed by or with a gastroenterologist, hepatologist or endocrinologist. BMI must be above 27 and the drug must not be used for weight loss only.",
+    "why": "the covered uses of Wegovy are stated as printed on p. 14"
+  },
+  {
+    "guideId": "me-adhd",
+    "payerId": "me-medicaid",
+    "classId": "adhd-nonstimulant",
+    "op": "moveToPaRequired",
+    "drug": "Qelbree (viloxazine ER)",
+    "outcome": "step",
+    "reason": "Preferred, but only after a trial and failure of atomoxetine or any 2 preferred ADHD agents (p. 28, note 7); for ages 6 and older (note 6).",
+    "why": "Qelbree is preferred only after a trial, which is step therapy (footnote 7, printed on p. 28)"
+  },
+  {
+    "guideId": "me-adhd",
+    "payerId": "me-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Amphetamine ER capsule (mixed salts)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred; no PA for ages 6 and older within dosing limits (PDL p. 27, notes 1, 3, 4, 7)"
+    },
+    "why": "the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)"
+  },
+  {
+    "guideId": "me-adhd",
+    "payerId": "me-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Adderall XR (brand, capsule)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred, MC; no PA for ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)"
+    },
+    "why": "the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)"
+  },
+  {
+    "guideId": "me-adhd",
+    "payerId": "me-medicaid",
+    "classId": "stimulant-amph",
+    "op": "editItem",
+    "drug": "Vyvanse (brand)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Preferred, MC; no PA for ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)"
+    },
+    "why": "the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)"
+  },
+  {
+    "guideId": "me-hiv",
+    "payerId": "me-medicaid",
+    "classId": "hiv-art",
+    "op": "moveToPaRequired",
+    "drug": "Genvoya (elvitegravir/cobicistat/emtricitabine/TAF)",
+    "outcome": "pa",
+    "reason": "Preferred, but needs clinical prior authorization (p. 4, note 4); limit of one per day (note 1).",
+    "why": "the Genvoya row carries footnote 4, clinical prior authorization required, which the pick does not (p. 4)"
+  },
+  {
+    "guideId": "me-oral-steroids",
+    "payerId": "me-medicaid",
+    "classId": "oral-corticosteroid",
+    "op": "moveToPaRequired",
+    "drug": "Emflaza (deflazacort)",
+    "outcome": "step",
+    "reason": "Preferred only for Duchenne muscular dystrophy at age 2 and older with a documented intolerance of an oral corticosteroid (p. 7, note 2); not a general steroid choice.",
+    "why": "footnote 2 limits Emflaza to Duchenne muscular dystrophy with a documented intolerance of an oral corticosteroid (p. 7)"
+  },
+  {
+    "guideId": "me-antibiotics",
+    "payerId": "me-medicaid",
+    "classId": "abx-macrolide",
+    "op": "editItem",
+    "drug": "Azithromycin powder for oral suspension",
+    "collection": "paRequired",
+    "patch": {
+      "drug": "Azithromycin powder"
+    },
+    "why": "the row is printed AZITHROMYCIN POW; the preferred azithromycin suspension is a separate row and needs no PA (p. 2)"
+  },
+  {
+    "guideId": "me-inhalers",
+    "payerId": "me-medicaid",
+    "classId": "icslaba",
+    "op": "editItem",
+    "drug": "AirDuo RespiClick (fluticasone-salmeterol)",
+    "collection": "alternatives",
+    "patch": {
+      "note": "Listed in the preferred column (MC), but the criteria text on the same page says it is not preferred and needs prior authorization; for ages 12 and older (PDL p. 20, note 2)"
+    },
+    "why": "the table and the criteria text on p. 20 disagree about AirDuo RespiClick"
+  }
+]

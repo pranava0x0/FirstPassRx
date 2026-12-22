@@ -315,9 +315,9 @@
           ]
         },
         {
-          "drug": "\"Ozempic tabs\" (as printed on PDL; no such product exists, likely oral semaglutide/Rybelsus or a table artifact)",
+          "drug": "Ozempic (semaglutide) tablets",
           "outcome": "pa",
-          "reason": "PA required (page 21); printed name not a real product, so do not read as an Ozempic tablet",
+          "reason": "PA required (page 21)",
           "sourceIds": [
             "dc-medicaid-newtopics-2026-10"
           ],
@@ -353,7 +353,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 21 (Incretin Mimetics, GLP-1 Receptor Agonists). Preferred pick is Ozempic injection (no PA). Scope is diabetes-labeled products only, as the brief requires: Wegovy, Zepbound and Saxenda are not on the PDL, and page 1 excludes anti-obesity drugs. The PDL lists 'Ozempic tabs' under PA; no oral Ozempic tablet is known, so this entry is flagged for verification and not used as a pick. Liraglutide's product identity is not stated. [Sonnet check 2026-10-21: relabeled the \"Ozempic tabs\" PA row as a likely table artifact or oral semaglutide (Rybelsus is separately listed PA); not presented as an Ozempic tablet.] [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Strength 2026-11-04: list names no strength (\"injection pen, standard label strength (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL page 21 (Incretin Mimetics, GLP-1 Receptor Agonists). Preferred pick is Ozempic injection (no PA). Scope is diabetes-labeled products only, as the brief requires: Wegovy, Zepbound and Saxenda are not on the PDL, and page 1 excludes anti-obesity drugs. The PDL lists 'Ozempic tabs' under PA; oral semaglutide tablets (1.5 / 4 / 9 mg) are a 2026 product. Liraglutide's product identity is not stated. [Strength 2026-11-04: list names no strength (\"injection pen, standard label strength (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-22: Ozempic tablets are a real 2026 product; the reason no longer says otherwise]",
       "sourceIds": [
         "dc-medicaid-newtopics-2026-10"
       ],
@@ -906,7 +906,35 @@
           ]
         },
         {
-          "drug": "HUMULIN N, HUMULIN R, HUMULIN R U-500, HUMULIN 70/30, HUMALOG MIX 50/50",
+          "drug": "HUMULIN N",
+          "note": "F; QL (PDF p.144-145, p.148-149)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "HUMULIN R",
+          "note": "F; QL (PDF p.144-145, p.148-149)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "HUMULIN R U-500",
+          "note": "F; QL (PDF p.144-145, p.148-149)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "HUMULIN 70/30",
+          "note": "F; QL (PDF p.144-145, p.148-149)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "HUMALOG MIX 50/50",
           "note": "F; QL (PDF p.144-145, p.148-149)",
           "sourceIds": [
             "amerihealth-caritas-dc-newtopics-2026-10"
@@ -1255,7 +1283,14 @@
           ]
         },
         {
-          "drug": "NOVOLOG (insulin aspart) vial / FlexPen / PenFill / Mix 70/30",
+          "drug": "NOVOLOG (insulin aspart) vial / FlexPen / PenFill",
+          "note": "Tier 2, brand rapid-acting insulin, no PA -- covered rapid-acting option",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "NOVOLOG (insulin aspart) Mix 70/30",
           "note": "Tier 2, brand rapid-acting insulin, no PA -- covered rapid-acting option",
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
@@ -1276,14 +1311,42 @@
           ]
         },
         {
-          "drug": "NOVOLIN 70/30, N, R (human insulin, OTC)",
+          "drug": "NOVOLIN 70/30 (human insulin, OTC)",
           "note": "Tier 2, OTC (no prescription needed), no PA; document notes 'RELION not covered' (Walmart's private-label ReliOn insulin brand is excluded even though it is the same manufacturer/formulation)",
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
           ]
         },
         {
-          "drug": "HUMULIN 70/30, N, R U-100 (human insulin, OTC)",
+          "drug": "NOVOLIN N (human insulin, OTC)",
+          "note": "Tier 2, OTC (no prescription needed), no PA; document notes 'RELION not covered' (Walmart's private-label ReliOn insulin brand is excluded even though it is the same manufacturer/formulation)",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "NOVOLIN R (human insulin, OTC)",
+          "note": "Tier 2, OTC (no prescription needed), no PA; document notes 'RELION not covered' (Walmart's private-label ReliOn insulin brand is excluded even though it is the same manufacturer/formulation)",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "HUMULIN 70/30 U-100 (human insulin, OTC)",
+          "note": "Tier 3, OTC, no PA -- higher tier than Novolin equivalents but still covered",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "HUMULIN N U-100 (human insulin, OTC)",
+          "note": "Tier 3, OTC, no PA -- higher tier than Novolin equivalents but still covered",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "HUMULIN R U-100 (human insulin, OTC)",
           "note": "Tier 3, OTC, no PA -- higher tier than Novolin equivalents but still covered",
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"

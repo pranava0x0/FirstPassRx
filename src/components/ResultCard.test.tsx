@@ -106,6 +106,15 @@ describe('ResultCard "What to do next" on a restricted pick', () => {
     expect(screen.getByRole('heading', { name: '4. Coverage not confirmed' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: '4. Preferred option' })).not.toBeInTheDocument()
   })
+  it('does not head a "Not covered" pick as the preferred option', () => {
+    render(
+      <ResultCard record={record({ tier: 'Not covered (weight-loss exclusion)' })} payer={payer} panelId="p" labelId="l" />,
+    )
+    expect(screen.getByRole('heading', { name: '4. Not covered on this plan' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '4. Preferred option' })).not.toBeInTheDocument()
+    expect(next()).toHaveTextContent(/does not cover Prolia/)
+    expect(next()).not.toHaveTextContent(/likely to cover/)
+  })
   it('calls "clinical criteria apply" plan sign-off', () => {
     render(
       <ResultCard

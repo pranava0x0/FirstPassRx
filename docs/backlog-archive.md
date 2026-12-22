@@ -2,6 +2,46 @@
 
 Finished and superseded backlog entries, moved here unchanged. Newest batch first.
 
+## Closed in the 2026-12-22 burndown
+
+- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
+  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
+  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
+  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
+  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
+  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
+  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
+  state's definition of "health care service" and drop the caveat where it covers drugs.
+  (4) DONE 2026-12-22: `scripts/tests/state-landing.test.mjs`. (5) Wisconsin nitrofurantoin
+  reads "coverage is not confirmed" where the old-generic convention would say covered.
+  **Impact: medium. Effort: low.**
+  **Closed 2026-12-22:** Idaho's HCV form and PDL show no PA for preferred Mavyret, so the record stands; definitions checked for all seven deadlines (GA, KY, LA, MO, WV cover drugs; NC and NV are silent and keep the caveat); Montana and Wyoming no-repeat rules show after a recorded trial; tests added for the state scripts; Wisconsin nitrofurantoin stays unconfirmed because no official statement says unlisted drugs are covered without PA (0b14945).
+
+- **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
+  and Nebraska are settled from official pages (WV: pharmacy is carved out of managed care, so the
+  BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
+  list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
+  how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
+  **Closed 2026-12-22:** Both settled from state documents. Delaware: AmeriHealth Caritas, Highmark Health Options and Delaware First Health follow the state PDL at minimum for every PDL class (2026 MCO agreement p.99); printed PA criteria apply to fee-for-service only (PDL p.1). Utah: the four ACOs share the state list only for the Hybrid Unified PDL classes (provider FAQ, September 2025, p.1) and antidepressants, antipsychotics, ADHD, anxiety and anticonvulsant drugs are carved out to fee-for-service (pharmacy manual p.13). UI naming: the payer stays "<State> Medicaid"; when Utah's guides land its `aka` must say the list binds the plans only for the shared classes, and cells outside them must not claim plan coverage.
+
+- **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
+  were audited against extracted rows (no preferred pick disagreed). The other seven have a
+  registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
+  Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
+  **Closed 2026-12-22:** Readers added for WI, WV, NE and ME (9046c5a, 4e8c60e); ID, MT and AK corrections (f5e09da) and WI, WV, NE and ME corrections (a05bf5c). Remaining false flags are reader gaps, listed under Medium.
+
+- **Coded PA on a preferred drug: three readings still rest on inference.** (2026-12-22)
+  Checked with official sources on 2026-12-22 (`data-gathering/overnight-2026-12-22/judgment/`).
+  Settled: Wisconsin weight-management drugs need PA even when preferred (ForwardHealth Update
+  2026-15). Still inferred: (1) Wisconsin Praluent and Repatha, where only the PDL's green-cell key
+  and a 2015 Update say PA; (2) Nebraska's CL code, which the state never says is enforced by a
+  request or by a claim edit, so it is recorded as PA only where the criteria ask for a trial or a
+  form (review Redemplo, Tryngolza, Palforzia if those classes are added); (3) Alaska's off-list
+  rule, read from a 2018 draft of 7 AAC 120.140: the adopted text and 7 AAC 120.112(7) (what the
+  prescriber must write) were blocked to scripts and need the in-app browser.
+  **Impact: medium. Effort: low.**
+  **Closed 2026-12-22:** (1) Wisconsin Praluent and Repatha need PA even when preferred (ForwardHealth Update 2024-16 p.26). (2) Nebraska's key reads "CL - Prior Authorization / Class Criteria apply" (PDL p.2); no official text says whether every CL drug needs a submitted request, so the recorded reading (PA only where criteria ask for a trial or form) stands. (3) Alaska's adopted 7 AAC 120.112(7)(B) was read on akleg.gov: it speaks of brands with a generic equivalent and does not spell out what an off-list generic needs (a05bf5c).
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
