@@ -135,6 +135,12 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Medium
 
+- **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
+  HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior
+  Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
+  administrator to say whether a diagnosis, sex or dose limit needs a submitted request.
+  **Impact: low. Effort: low.**
+
 - **Row-reader gaps behind the remaining false audit flags.** (2026-12-22) WI: the age footnote on
   "Antipsychotics (cont)" p.5 does not reach starred rows in the first panel. WV: class-level age PA
   is not carried into rows (ADHD p.57, APAP/codeine p.6). ME: PA printed only in the criteria column
