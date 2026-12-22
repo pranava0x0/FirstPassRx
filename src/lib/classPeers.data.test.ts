@@ -15,9 +15,11 @@ describe.each(['Jardiance', 'Eliquis', 'atorvastatin', 'Ozempic', 'Albuterol HFA
       const scopes = (catalog as Record<string, string[]>)[label]!
       const guides = await Promise.all(guidesToLoad(scopes, guideOptions).map(loadGuideView))
       const map = buildMedMap(label, scopes, guides)
-      const started = performance.now()
-      const peers = classPeers(label, scopes, guides, names)
-      expect(performance.now() - started, 'class peers stay quick to open').toBeLessThan(3000)
+      // One pass: each plan's record is read once per class, however many peers there are.
+      let reads = 0
+      const counted = guides.map((g) => ({ ...g, getRecord: (p: string, c: string) => (reads++, g.getRecord(p, c)) }))
+      const peers = classPeers(label, scopes, counted, names)
+      expect(reads, 'records read').toBe(map.states.reduce((n, st) => n + st.plans.reduce((m, p) => m + p.cells.length, 0), 0))
       expect(peers.length).toBeGreaterThan(0)
       // one CSV row per plan cell, after the header (no cell holds a line break)
       const cells = map.states.reduce((n, st) => n + st.plans.reduce((m, p) => m + p.cells.length, 0), 0)
