@@ -97,6 +97,25 @@ export function noteRequiresReview(note: string): boolean {
   )
 }
 
+// Formulary notes also write step therapy as the bare code "ST"; "no PA/ST" is the opposite.
+const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)\s+(?:(?:PA|ST|QL)\**(?:\s*(?:\/|,|or|and)\s*)?)+/gi, ' '))
+
+// A note that says outright that this listing needs no PA. What follows it usually describes another
+// product or a page ("no PA; the capsule requires PA", "no PA, step or QL printed", "PA criteria p. 152").
+const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior auth\w*)\b|\bPA\s+(?:is\s+)?not\s+required\b(?!\s+(?:age|ages|for|under|if|when|up to|through)\b)/i
+
+/**
+ * Whether a listed alternative's own note says it needs plan sign-off ("Tier 2, PA required, QL",
+ * "Preferred; clinical criteria apply", "ST"). Such a listing is covered, but not without a barrier:
+ * every view that counts or offers barrier-free alternatives must ask here (2026-12-22: about 1,100 of
+ * 31,519 alternatives were being counted as "covered, no PA").
+ */
+export function alternativeNeedsReview(note: string | undefined): boolean {
+  if (!note || NO_PA_STATED.test(note)) return false
+  const text = note.replace(/\bstep-therapy\b/gi, 'step therapy')
+  return noteRequiresReview(text) || stepCoded(text)
+}
+
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
   // A source title describes the policy, not the named drug's formulary status.

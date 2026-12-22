@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { preferredPaItem } from './paRequest'
+import { alternativeNeedsReview, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -9,6 +9,9 @@ export interface Finding {
   sources: string[]
   item?: PaItem
 }
+/** Finding label for a listed alternative whose own note states PA, step therapy or clinical criteria. */
+export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
+
 export function findings(record: FormularyRecord, label: string): Finding[] {
   const result: Finding[] = []
   for (const entry of medicationEntries(record)) {
@@ -23,7 +26,8 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       })
     } else if (entry.kind === 'alternative') {
       const alt = record.alternatives![entry.index]!
-      result.push({ label: 'Alternative', detail: alt.note ?? 'Listed alternative', sources: alt.sourceIds })
+      // An alternative whose own note asks for sign-off is covered, but not a first-pass option.
+      result.push({ label: alternativeNeedsReview(alt.note) ? ALTERNATIVE_WITH_REVIEW : 'Alternative', detail: alt.note ?? 'Listed alternative', sources: alt.sourceIds })
     } else {
       const item = preferredPaItem(record)
       result.push({

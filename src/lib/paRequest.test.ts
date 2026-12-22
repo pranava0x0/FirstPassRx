@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeNeedsReview, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -469,6 +469,33 @@ describe('preferredNeedsPa', () => {
   it('is false for a no-covered-option record', () => {
     expect(preferredNeedsPa(r('PA required', { noCoveredAgent: true }))).toBe(false)
   })
+})
+
+describe('alternativeNeedsReview', () => {
+  it.each([
+    'Tier 2, PA required, quantity limit -- covered alternative GLP-1',
+    'Tier 2, step therapy, quantity limit -- covered combination product',
+    'Preferred; starred (*): clinical criteria may apply (printed p. 7)',
+    'Preferred with PA: diagnosis-based criteria and quantity limit',
+    'PA only under 6 years',
+    'Tier 2 ST; QL',
+    'Marked "E" with QL -- listed in class but PA-eligible',
+    'PREFERRED (PDL p. 149); PA not required age 10 and under (key p. 1)',
+  ])('needs review: %s', (note) => expect(alternativeNeedsReview(note)).toBe(true))
+  it.each([
+    undefined,
+    '',
+    'Tier 1 generic',
+    'Tier 2, listed alternative, QL 30 per 30 days',
+    'Tier 4 on p.8, no PA, step or QL printed',
+    'Tier 1; no PA, step, or quantity-limit flag',
+    'Preferred, no PA; quantity limit (PDL p. 5; PA criteria p. 152)',
+    "No PA; '#' means the brand needs PA when the generic exists",
+    'preferred brand, no PA; generic dapagliflozin is separately PA-required',
+    'Preferred; PA not required (p.4)',
+    'Tier 3, QL; still covered, no explicit step-therapy code -- higher cost-share',
+    'Tier 1, no PA/ST',
+  ])('does not: %s', (note) => expect(alternativeNeedsReview(note)).toBe(false))
 })
 
 describe('preferredOutcome', () => {
