@@ -128,6 +128,36 @@ function ownRequirementText(note: string): string {
     // a page reference, not a requirement
     .replace(/\bPA criteria (?:on )?p(?:p|age)?\.?\s*\d+/gi, ' ')
     .replace(/\bno class criteria\b|\bexcluded from the trial\b/gi, ' ')
+    // "no step printed for these forms", "no step barrier between the two"
+    .replace(/\b(?:no|without)\s+(?:step|ST)\b[^;.,()]*/gi, ' ')
+    // an exception that changes the copay, not whether the plan pays ("$0 copay only via exception process")
+    .replace(/\$0 (?:copay|cost[- ]shar\w+)[^;.()]*\bexception\b[^;.()]*/gi, ' ')
+}
+
+// "Clinical PA applies to all drugs in this class", "every GLP-1 agent", "entire therapeutic class", "class-wide".
+const CLASS_WIDE = new RegExp(
+  [
+    String.raw`\bclass[- ]wide\b|\bentire (?:therapeutic )?class\b`,
+    // "applies to all drugs in this class", "every GLP-1/dual-agonist agent", "all antipsychotic use". Not
+    // "all denosumab products": that is one molecule's products, and the class can list another drug.
+    String.raw`\b(?:all|every)\s+(?:[\w/-]+[ -]){0,2}(?:drugs?|agents?|medications?|use|claims)\b`,
+    // "every acute gepant and ditan on this plan needs PA", "all listed gepants need PA", "every ... line carries PA"
+    String.raw`\b(?:all|every)\b[^.;:]{0,120}?\b(?:needs?|requires?|carr(?:y|ies))\s+(?:a\s+)?(?:clinical\s+)?(?:PA|prior auth\w*)\b`,
+    String.raw`\bPA required (?:on|for) every\b`,
+    // "no PA-free option in this class", "no clean-covered option exists in this class", "No agent in this class is PA-free"
+    String.raw`\bno (?:PA-free|clean(?:-covered)?) (?:option|pick)\b|\bno (?:agent|drug|product)\b[^.;]{0,40}\bis PA-free\b|\bnone is PA-free\b`,
+  ].join('|'),
+  'i',
+)
+
+/**
+ * The pick's restriction when the plan prints it for the whole class ("Duplicate Therapy clinical PA applies to
+ * all drugs in the statin class"), so it reaches every listed alternative whatever the alternative's own note says.
+ * Undefined when the pick has no barrier or the restriction is the pick's own.
+ */
+export function classWideRule(record: FormularyRecord): string | undefined {
+  const text = record.preferredRestriction
+  return text && CLASS_WIDE.test(text) && preferredPaItem(record) ? text : undefined
 }
 
 /**
