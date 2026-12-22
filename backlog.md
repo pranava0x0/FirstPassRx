@@ -46,6 +46,8 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   dapagliflozin NDCs 33342058607 / 33342058507 as both Preferred/QL and State PDL Non-Preferred/
   no QL. Reader now fails closed; needs a corrected publisher edition and reviewed pin update.
   Do not re-gather the same archive or choose a variant. See data-sources.md for the exact seam.
+  **Still blocked (2026-12-22):** version 38 (effective 2026-12-01, sha256 `51f6135f30ec…`)
+  lists the same two NDCs both ways. Only Aetna or the file's publisher can fix it.
 
 ## High
 
