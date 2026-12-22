@@ -557398,13 +557398,6 @@
               ]
             },
             {
-              "drug": "Prednisone (oral solution 5 mg/5 mL)",
-              "note": "Tier 2 with restricted access column marked (PDF p.23)",
-              "sourceIds": [
-                "bcbs-nc-4t-2026-10"
-              ]
-            },
-            {
               "drug": "Methylprednisolone (Medrol Dosepak and 4 mg tablet)",
               "note": "Medrol Dosepak tier 3; generic methylprednisolone 4, 8, 16 and 32 mg tablets and the 4 mg dose pack tier 1, no indicator (PDF p.22-23)",
               "sourceIds": [
@@ -557426,10 +557419,19 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Prednisone (oral solution 5 mg/5 mL)",
+              "outcome": "step",
+              "reason": "Tier 2 with step therapy (Restricted Access): another medicine must be tried first (PDF p.23)",
+              "sourceIds": [
+                "bcbs-nc-4t-2026-10"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Page refs are PDF page numbers (printed = PDF minus 8). Tier numbers read from the document's Drug Tier column. Indicator bullets were mapped to columns by x-position only where noted. Prednisone 1 mg, 2.5 mg, 5 mg and 10 mg tablets and therapy pack read as Tier 1 (PDF p.23). Deflazacort (Emflaza), vamorolone (Agamree), Rayos, Hemady and Orapred ODT are not listed. The document has no completeness statement (only 'not all inclusive' for weight-loss drugs), so absence is recorded as not listed, not nonformulary. Partial because the tablet row's column read was not fully resolved for the 1 mg and 2.5 mg strengths. [Sonnet check 2026-11-10: Prednisone tablet 1, 2.5, 5, 10, 20 and 50 mg is one tier 1 row with no indicator (PDF p.23); the oral solution has the restricted access bullet. Upgraded to verified.]",
+          "verificationNote": "Page refs are PDF page numbers (printed = PDF minus 8). Tier numbers read from the document's Drug Tier column. Indicator bullets were mapped to columns by x-position only where noted. Prednisone 1 mg, 2.5 mg, 5 mg and 10 mg tablets and therapy pack read as Tier 1 (PDF p.23). Deflazacort (Emflaza), vamorolone (Agamree), Rayos, Hemady and Orapred ODT are not listed. The document has no completeness statement (only 'not all inclusive' for weight-loss drugs), so absence is recorded as not listed, not nonformulary. Partial because the tablet row's column read was not fully resolved for the 1 mg and 2.5 mg strengths. [Sonnet check 2026-11-10: Prednisone tablet 1, 2.5, 5, 10, 20 and 50 mg is one tier 1 row with no indicator (PDF p.23); the oral solution has the restricted access bullet. Upgraded to verified.] [Audit 2026-12-22: the branded 5 mg/5 mL solution row carries the Restricted Access (step therapy) mark (PDF p.23; legend p.3)]",
           "sourceIds": [
             "bcbs-nc-4t-2026-10"
           ],
@@ -653879,7 +653881,7 @@
           "tier": "Covered without PA",
           "alternatives": [
             {
-              "drug": "Doxycycline hyclate (tablet 100 mg; capsule 50 mg)",
+              "drug": "Doxycycline hyclate (tablet 75, 100 and 150 mg; capsule 50 mg)",
               "note": "Covered without PA; A90 (MHDL p. 38; Table 35 p. 420)",
               "sourceIds": [
                 "masshealth-t35-common6-2026-11",
@@ -653922,7 +653924,7 @@
               ]
             },
             {
-              "drug": "Doxycycline hyclate 50 mg tablet; doxycycline monohydrate 150 mg tablet and capsule; doxycycline monohydrate 40 mg and 75 mg capsule",
+              "drug": "Doxycycline hyclate 50 mg tablet",
               "outcome": "pa",
               "reason": "PA (MHDL p. 38; Table 35 p. 429)",
               "sourceIds": [
@@ -654019,11 +654021,20 @@
                 "masshealth-mhdl-common6-2026-11"
               ],
               "note": null
+            },
+            {
+              "drug": "Doxycycline monohydrate 150 mg tablet and capsule, 40 mg and 75 mg capsule",
+              "outcome": "pa",
+              "reason": "PA (MHDL p. 38; Table 35 p. 429)",
+              "sourceIds": [
+                "masshealth-t35-common6-2026-11",
+                "masshealth-mhdl-common6-2026-11"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read in MHDL A-Z (p. 38, 59, 79) and Table 35 (p. 420, criteria p. 427-431). Doxycycline hyclate 100 mg capsule is covered without PA. Sig is label knowledge; the List prints no sig. [Sonnet check 2026-11-25: unlisted brand names kept as PA under the List's p. 2 rule, which excepts 130 CMR 406.413(B) excluded drugs for adults. Pick coverage verified against the A-Z code (no PA); strengths and sigs are label-based, the List prints none.] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.] [Audit 2026-11-28: Preserved the strength-specific Alphabetic List findings and made its conflict with Table 35 p.431 explicit; neither source supports silently treating all minocycline ER strengths alike.]",
+          "verificationNote": "Read in MHDL A-Z (p. 38, 59, 79) and Table 35 (p. 420, criteria p. 427-431). Doxycycline hyclate 100 mg capsule is covered without PA. Sig is label knowledge; the List prints no sig. [Sonnet check 2026-11-25: unlisted brand names kept as PA under the List's p. 2 rule, which excepts 130 CMR 406.413(B) excluded drugs for adults. Pick coverage verified against the A-Z code (no PA); strengths and sigs are label-based, the List prints none.] [Audit 2026-11-28: Removed the 20 mg periodontal-dose product from infection-treatment alternatives; retained any separately listed antimicrobial strengths. The 20 mg label is adjunctive periodontitis treatment, with sub-antimicrobial exposure, not this guide's infection regimen. PR 38 review and whole-dataset sweep; DailyMed setid 49f82130-6f8a-412c-b625-e75906e74675.] [Audit 2026-11-28: Preserved the strength-specific Alphabetic List findings and made its conflict with Table 35 p.431 explicit; neither source supports silently treating all minocycline ER strengths alike.] [Audit 2026-12-22: one item grouped two salts and four strengths; the list prints them on separate rows (MHDL p.38)] [Audit 2026-12-22: split from the grouped item (MHDL p.38)] [Audit 2026-12-22: 75 and 150 mg hyclate tablets also print without PA (MHDL p.38)]",
           "sourceIds": [
             "masshealth-t35-common6-2026-11",
             "masshealth-mhdl-common6-2026-11"

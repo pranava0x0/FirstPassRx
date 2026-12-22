@@ -71,24 +71,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
   spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
   nothing wrong is on screen; they must be right before the copy-sig control returns.
-- **Review NC common-six findings before further expansion** (high; 2026-11-29).
-  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
-  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
-  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
-  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
-  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
-  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
-  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
-  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
-  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
-  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
-  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
-  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
-  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
-  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
-  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
-  arguments fail before extraction/output. Reviewed removals now require an explicit collection
-  for ambiguous labels; bad batches fail without partial writes.
 - **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
   These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
   and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
@@ -126,15 +108,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   then PR via Part D PUF, and GU/VI/AS/MP as Part D-only with an explicit "no published Medicaid
   formulary" state. [Plan §2](docs/expansion-plan-2026-11.md),
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
-- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
-  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
-  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
-  keeping sibling-product statements separate; no clinical claim was changed. Review exact
-  products/policies rather than accepting all.
-  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
-  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
-  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
-  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
 - **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
   NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
   clopidogrel classes for each (one small batch per state from the documents already archived),
