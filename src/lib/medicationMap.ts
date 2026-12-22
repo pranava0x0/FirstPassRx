@@ -1,4 +1,4 @@
-import type { FormularyRecord, PayerMeta, Reference } from '../types/formulary'
+import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { productKey } from './medicationEntries.mjs'
@@ -52,6 +52,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
+  item: PaItem | null
   verification: FormularyRecord['verification'] | null
   sources: Reference[]
   /** The guide's capture date and the record's own review date. */
@@ -128,6 +130,7 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
       labels: [],
       tier: null,
       restriction: null,
+      item: null,
       verification: record?.verification ?? null,
       sources: [],
       lastReviewed: record?.lastReviewed ?? null,
@@ -142,21 +145,22 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
       labels: [],
       tier: null,
       restriction: null,
+      item: null,
       sources: guide.resolveSources(record.coverageSourceIds),
     }
   const reads = hits.map(({ f }) => {
     // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
     // preferred pick (with or without its own PA): the record's tier and restriction.
-    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
+    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
     if (f.label !== 'Plan review required' && f.item)
-      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
+      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
     // plan's preferred product, as its own card shows; only a pick the list does not confirm is
     // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
     // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
     // state earns its star on verified cells.
     const status: MedStatus = coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
-    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
+    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
   return {
@@ -228,4 +232,84 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
     })
     .sort((a, b) => a.region.localeCompare(b.region))
   return { label, states, totals, plans: planMap.size, byType }
+}
+
+/**
+ * The four answers a prescriber sorts plans by, folded from the six statuses. "Not listed in our data"
+ * and "unknown" are both unconfirmed: neither says the plan covers or excludes the drug.
+ */
+export type Outcome = 'clear' | 'pa' | 'no' | 'unconfirmed'
+
+export const OUTCOME_ORDER: readonly Outcome[] = ['clear', 'pa', 'no', 'unconfirmed']
+
+export const OUTCOME_LABEL: Record<Outcome, string> = {
+  clear: 'Covered, no barrier',
+  pa: 'Needs PA or step',
+  no: 'Not covered',
+  unconfirmed: 'Unconfirmed',
+}
+
+export function outcomeOf(status: MedStatus): Outcome {
+  if (status === 'preferred' || status === 'alternative') return 'clear'
+  if (status === 'pa') return 'pa'
+  if (status === 'nonformulary') return 'no'
+  return 'unconfirmed'
+}
+
+export type OutcomeCounts = Record<Outcome, number>
+
+export const outcomeCounts = (statuses: Iterable<MedStatus>): OutcomeCounts => {
+  const out: OutcomeCounts = { clear: 0, pa: 0, no: 0, unconfirmed: 0 }
+  for (const s of statuses) out[outcomeOf(s)]++
+  return out
+}
+
+export interface OutcomeRow {
+  type: PayerType | 'all'
+  plans: number
+  counts: OutcomeCounts
+}
+
+/** Plans by outcome for each payer type that has any, then all plans together. Counts are plans, not states. */
+export function outcomeTable(map: MedMap): OutcomeRow[] {
+  const rows: OutcomeRow[] = []
+  for (const type of Object.keys(map.byType) as PayerType[]) {
+    const { plans, counts } = map.byType[type]
+    if (plans > 0) rows.push({ type, plans, counts: outcomeCounts(STATUS_ORDER.flatMap((s) => Array<MedStatus>(counts[s]).fill(s))) })
+  }
+  rows.push({ type: 'all', plans: map.plans, counts: outcomeCounts(STATUS_ORDER.flatMap((s) => Array<MedStatus>(map.totals[s]).fill(s))) })
+  return rows
+}
+
+/** Each state's plans by outcome. */
+export const stateOutcomes = (state: MedState): OutcomeCounts => outcomeCounts(state.plans.map((p) => p.status))
+
+/** States with at least one plan in the outcome, or every state for null. */
+export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedState[] {
+  return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
+}
+
+const baseWords = (key: string) =>
+  key
+    .split(' ')
+    .filter((w) => !w.startsWith('~') && w !== 'sodium' && w !== 'potassium')
+    .join(' ')
+
+/**
+ * The catalog product a state's top-drug name ("Atorvastatin Calcium", from CMS) stands for: the entry
+ * with the same molecules that plans list most widely, when it is clearly the one (at least half again
+ * as many guides as the next form, or the only one). A name that fits two forms about equally
+ * (metformin tablets and ER) or no entry at all gives undefined: show no link rather than a guess.
+ */
+export function topDrugEntry(catalog: Record<string, readonly string[]>, drug: string, stateCode: string): string | undefined {
+  const base = baseWords(productKey(drug, aliases))
+  if (!base) return undefined
+  const prefix = `${stateCode.toLowerCase()}-`
+  // only products some plan in that state lists: the link must open a state with something to show
+  const same = Object.keys(catalog)
+    .filter((n) => baseWords(productKey(n, aliases)) === base && catalog[n]!.some((s) => s.startsWith(prefix)))
+    .sort((a, b) => catalog[b]!.length - catalog[a]!.length)
+  if (!same.length) return undefined
+  if (same.length === 1) return same[0]
+  return catalog[same[0]!]!.length >= 1.5 * catalog[same[1]!]!.length ? same[0] : undefined
 }

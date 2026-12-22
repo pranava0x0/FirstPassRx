@@ -3,7 +3,7 @@ import catalog from '../data/generated/medications.json'
 import tnHiv from '../data/generated/guides/tn-hiv.json'
 import type { Guide } from '../types/formulary'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { buildMedMap, guidesToLoad, payerType, resolveMed } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome, topDrugEntry } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -188,5 +188,65 @@ describe('a plan whose list does not carry the pick', () => {
     const generic = 'zoledronic acid · 5 mg/100 mL single-dose IV infusion bag'
     expect(names).toContain(generic)
     expect(cell(await mapFor(generic), 'MD', 'carefirst')?.status).toBe('unknown')
+  })
+})
+
+describe('outcome summary', () => {
+  it('folds six statuses into four outcomes', () => {
+    expect(['preferred', 'alternative', 'pa', 'nonformulary', 'notListed', 'unknown'].map((s) => outcomeOf(s as never))).toEqual(['clear', 'clear', 'pa', 'no', 'unconfirmed', 'unconfirmed'])
+  })
+  it('counts every plan once per payer type, and the rows add up to the map', async () => {
+    const map = await mapFor(DOVATO)
+    const rows = outcomeTable(map)
+    const all = rows.find((r) => r.type === 'all')!
+    expect(all.plans).toBe(map.plans)
+    expect(Object.values(all.counts).reduce((a, b) => a + b, 0)).toBe(map.plans)
+    const typed = rows.filter((r) => r.type !== 'all')
+    expect(typed.reduce((n, r) => n + r.plans, 0)).toBe(map.plans)
+    for (const o of OUTCOME_ORDER) expect(typed.reduce((n, r) => n + r.counts[o], 0)).toBe(all.counts[o])
+    expect(all.counts.clear).toBe(map.totals.preferred + map.totals.alternative)
+    expect(all.counts.unconfirmed).toBe(map.totals.notListed + map.totals.unknown)
+  })
+  it('filters states by outcome, and null keeps every state', async () => {
+    const map = await mapFor(DOVATO)
+    expect(statesWithOutcome(map, null)).toHaveLength(map.states.length)
+    for (const o of OUTCOME_ORDER) {
+      const shown = statesWithOutcome(map, o)
+      expect(shown.every((s) => stateOutcomes(s)[o] > 0)).toBe(true)
+      expect(map.states.filter((s) => !shown.includes(s)).every((s) => stateOutcomes(s)[o] === 0)).toBe(true)
+    }
+  })
+})
+
+describe('topDrugEntry (state top-drug entry point)', () => {
+  const cat = catalog as Record<string, string[]>
+  it('links a common generic to the product plans in that state list most widely', () => {
+    expect(topDrugEntry(cat, 'Lisinopril', 'VA')).toMatch(/^lisinopril/i)
+    expect(topDrugEntry(cat, 'Atorvastatin Calcium', 'TX')).toMatch(/^atorvastatin/i)
+  })
+  it('gives nothing for a drug that fits two forms about equally, an unknown name, or a state with no listing', () => {
+    const scopes = (n: number) => Array.from({ length: n }, (_, i) => `va-c${i}/x`)
+    expect(topDrugEntry({ 'Foo tablet': scopes(30), 'Foo ER tablet': scopes(29) }, 'Foo', 'VA')).toBeUndefined()
+    expect(topDrugEntry({ 'Foo tablet': scopes(30), 'Foo ER tablet': scopes(10) }, 'Foo', 'VA')).toBe('Foo tablet')
+    expect(topDrugEntry(cat, 'Zzzzzmab', 'VA')).toBeUndefined()
+    expect(topDrugEntry({ 'Lisinopril tablet': ['tx-hypertension/ace'] }, 'Lisinopril', 'VA')).toBeUndefined()
+  })
+  it('every shipped top-drug link opens a product some plan in that state lists', async () => {
+    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, [string, number][]> }
+    let links = 0
+    for (const [st, rows] of Object.entries(top.states))
+      for (const [drug] of rows) {
+        const entry = topDrugEntry(cat, drug, st)
+        if (!entry) continue
+        links++
+        expect(cat[entry]!.some((s) => s.startsWith(`${st.toLowerCase()}-`))).toBe(true)
+      }
+    expect(links).toBeGreaterThan(150)
+  })
+  it('covers exactly the states that have guides, ten drugs each', async () => {
+    const top = (await import('../data/generated/state-top-drugs.json')).default as unknown as { states: Record<string, unknown[]> }
+    const covered = [...new Set(guideOptions.map((g) => g.stateCode))].sort()
+    expect(Object.keys(top.states).sort()).toEqual(covered)
+    for (const rows of Object.values(top.states)) expect(rows).toHaveLength(10)
   })
 })

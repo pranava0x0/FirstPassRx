@@ -73,3 +73,62 @@ it('does not star a state whose preferred picks are only partially verified', as
   expect(screen.queryByRole('button', { name: /★/ })).toBeNull()
   expect(document.querySelector('.confetti')).toBeNull()
 })
+
+const YEZTUGO = 'Yeztugo (lenacapavir) tablet and vial'
+
+it('shows the decision deadline beside each PA barrier, and nothing beside a plan with no barrier', async () => {
+  window.history.replaceState({}, '', `/?med=${encodeURIComponent(YEZTUGO)}&state=VA`)
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  render(<MedicationMap />)
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 15000 })).closest('section')!
+  // Five Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
+  const deadlines = await within(panel).findAllByTestId('pa-decision-deadline', undefined, { timeout: 15000 })
+  expect(deadlines.length).toBeGreaterThanOrEqual(5)
+  expect(deadlines[0]).toHaveTextContent(/Decision deadline:/)
+  expect(within(deadlines[0]!).getByRole('link')).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
+  // No second, generic commercial line where no rule applies.
+  expect(within(panel).queryByText(/Commercial deadlines depend on state law/)).toBeNull()
+})
+
+it('a covered product with no barrier shows no law notes', async () => {
+  window.history.replaceState({}, '', '/?med=dovato&state=VA')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  render(<MedicationMap />)
+  const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 15000 })).closest('section')!
+  await within(panel).findByText('Aetna (commercial, Advanced Control Plan)')
+  expect(within(panel).queryByTestId('pa-decision-deadline')).toBeNull()
+  expect(within(panel).queryByTestId('pa-step-law')).toBeNull()
+})
+
+it('counts plans by outcome and payer type, and filters the state list by outcome', async () => {
+  window.history.replaceState({}, '', `/?med=${encodeURIComponent(YEZTUGO)}`)
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  const user = userEvent.setup()
+  render(<MedicationMap />)
+  const table = await screen.findByRole('table', { name: /Plans by outcome and payer type/ }, { timeout: 15000 })
+  const rows = within(table).getAllByRole('row')
+  // header + Medicaid + Commercial (+ Medicare Part D when present) + All plans
+  expect(within(rows[rows.length - 1]!).getByRole('rowheader')).toHaveTextContent(/All plans/)
+  const all = within(rows[rows.length - 1]!).getAllByRole('cell').map((c) => Number(c.textContent))
+  expect(all.reduce((a, b) => a + b, 0)).toBe(Number(/\((\d+)\)/.exec(within(rows[rows.length - 1]!).getByRole('rowheader').textContent!)![1]))
+  expect(screen.getByText(/a national list used in 10 states is 10 plans/)).toBeVisible()
+  // Filter: Virginia has PA plans for this product, so it stays under "Needs PA or step" and leaves "Not covered".
+  await user.click(screen.getByRole('button', { name: /^Needs PA or step \(/ }))
+  expect(screen.getByRole('button', { name: /^Needs PA or step \(/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(await screen.findByText(/states have at least one plan that is: needs pa or step/)).toBeVisible()
+  expect(screen.getByText(/\d+ of \d+ plans: needs pa or step/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: /^All states \(/ }))
+  expect(screen.getByRole('button', { name: /^All states \(/ })).toHaveAttribute('aria-pressed', 'true')
+})
+
+it('offers a state’s most-claimed Part D drugs as an entry point, only for drugs the catalog places on one product', async () => {
+  window.history.replaceState({}, '', '/')
+  const top = { year: 2024, source: 'test', states: { VA: [['Atorvastatin Calcium', 111], ['Zzzzzmab Not A Drug', 5]] } }
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (String(url).includes('state-top-drugs') ? top : catalog) })))
+  const user = userEvent.setup()
+  render(<MedicationMap />)
+  await user.selectOptions(await screen.findByRole('combobox', { name: /most-claimed Medicare Part D drugs/ }), 'VA')
+  expect(await screen.findByRole('button', { name: /^Atorvastatin Calcium/ })).toBeVisible()
+  // A drug with no catalog product is left out, not linked.
+  expect(screen.queryByText(/Zzzzzmab/)).toBeNull()
+})
