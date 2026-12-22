@@ -183,12 +183,18 @@ describe('paRules: review findings on PR #49', () => {
     expect(clockFor(paRules(real, 'VA', 'medicaid-mco'), { outcome: 'pa' } as PaItem)?.source).toBe('medicaid')
   })
 
-  it('a general review deadline that does not name drugs says so (Louisiana)', () => {
-    const general = ['GA', 'KY', 'LA', 'MO', 'NC', 'NV', 'NY', 'RI', 'SD', 'WV']
+  it('a general review deadline that does not name drugs says so (North Carolina)', () => {
+    const general = ['NC', 'NV', 'NY', 'RI', 'SD']
     for (const code of general) {
       expect(paRules(real, code, 'commercial-employer').clock?.condition, code).toMatch(/general prior authorization deadline; the statute does not name prescription drugs/)
     }
     expect(paRules(real, 'IL', 'commercial-employer').clock?.condition).toBeUndefined()
+    // Their statutes' definitions include drugs, so no doubt is shown; Kentucky's missed deadline grants.
+    for (const code of ['GA', 'KY', 'LA', 'MO', 'WV']) {
+      expect(paRules(real, code, 'commercial-employer').clock?.condition ?? '', code).not.toMatch(/does not name prescription drugs/)
+    }
+    expect(paRules(real, 'KY', 'commercial-employer').clock?.deemedGranted).toBe(true)
+    expect(paRules(real, 'KY', 'commercial-employer').clock?.condition).toMatch(/beyond the insurer's control/)
     // The research note and the flag agree: no verified entry admits doubt about drugs without the flag.
     for (const [code, st] of Object.entries(real.states)) {
       const p = st.paDecision as { verified?: boolean; appliesTo?: string | null; drugScope?: string | null }
@@ -201,14 +207,34 @@ describe('paRules: review findings on PR #49', () => {
   it('a law for one disease, or one that only bars repeating a step, is not shown as an exception process', () => {
     for (const code of ['ND', 'MT', 'WY']) {
       const r = paRules(real, code, 'commercial-employer')
-      expect(r.stepLaw, code).toBeUndefined()
+      expect(stepLawFor(r, { outcome: 'step' } as PaItem), code).toBeUndefined()
       expect(letterLawLines(r, { outcome: 'step' } as PaItem, false, 'request'), code).toEqual([])
+    }
+    expect(paRules(real, 'ND', 'commercial-employer').stepLaw).toBeUndefined()
+    // Montana and Wyoming only bar repeating a step: shown once the worksheet records a trial.
+    for (const code of ['MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      const law = stepLawFor(r, { outcome: 'step' } as PaItem, true)
+      expect(law, code).toMatchObject({ noRepeat: true, grounds: [], deemedApproved: false })
+      expect(law?.quote, code).toMatch(/repeat a step therapy protocol/)
+      expect(stepLawFor(r, { outcome: 'pa' } as PaItem, true), code).toBeUndefined()
     }
     for (const [code, st] of Object.entries(real.states)) {
       const law = paRules(real, code, 'commercial-employer', '2030-01-01').stepLaw
-      if (!law || law.ban) continue
+      if (!law || law.ban || law.noRepeat) continue
       expect(`${law.citation} ${law.grounds.join(' ')}`, code).not.toMatch(/metastatic cancer only|not an exception process|not a full exception/i)
       expect((st.stepTherapy as { appliesTo?: string }).appliesTo ?? '', code).not.toMatch(/not a full exception process|covers only/i)
+    }
+  })
+
+  it('cites a no-repeat rule in the letter only once a trial is recorded', () => {
+    for (const code of ['MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      for (const letter of ['request', 'appeal'] as const) {
+        const lines = letterLawLines(r, { outcome: 'step' } as PaItem, false, letter, true)
+        expect(lines, code).toHaveLength(1)
+        expect(lines[0], code).toMatch(/may not require this patient to repeat a step already tried/)
+      }
     }
   })
 

@@ -215,6 +215,10 @@ describe('buildPaRequest', () => {
     expect(cite('commercial-employer', 'NY')).toMatch(/If this plan is subject to N\.Y\. Insurance Law § 4903/)
     expect(cite('medicaid-mco', 'NY')).not.toMatch(/4903/)
     expect(cite('commercial-employer', 'AL')).not.toMatch(/subject to/)
+    // Montana only bars repeating a step: cited because a trial is recorded, dropped without one.
+    expect(cite('commercial-employer', 'MT')).toMatch(/may not require this patient to repeat a step already tried/)
+    const none = { ...input, steps: [] }
+    expect(buildPaRequest(record, item, payer('commercial-employer'), drugClass, none, {}, undefined, '[Date]', paRules(rulesFile as unknown as PaStateRulesFile, 'MT', 'commercial-employer'))).not.toMatch(/subject to/)
   })
 })
 

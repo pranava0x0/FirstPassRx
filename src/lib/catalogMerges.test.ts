@@ -38,7 +38,8 @@ describe('products the catalog keeps apart', () => {
     apart('Quetiapine IR tablet (generic)', 'Quetiapine ER (generic)')
     apart('Tolterodine tartrate tablet', 'Tolterodine tartrate ER capsule')
     apart('trospium IR', 'Trospium (IR and ER)')
-    apart('Carvedilol immediate-release (generic)', 'Carvedilol ER (generic); COREG (carvedilol) immediate-release')
+    apart('COREG (carvedilol) immediate-release', 'COREG CR (carvedilol ER)')
+    apart('Carvedilol (immediate-release)', 'Carvedilol ER (generic for COREG CR)')
   })
   it('a salt that names another product stays in the key', () => {
     apart('Paroxetine mesylate 7.5mg capsules (Brisdelle)', 'Pexeva (paroxetine mesylate)')
@@ -108,7 +109,7 @@ describe('one product stays one entry', () => {
     apart('dapagliflozin/metformin (generic Xigduo XR)', 'Xigduo XR (dapagliflozin/metformin)')
     apart('dapagliflozin free base-metformin hcl tab er 24hr (generic Xigduo XR)', 'dapagliflozin/metformin (generic Xigduo XR)')
     apart('SYNJARDY (empagliflozin-metformin combo)', 'SYNJARDY XR (empagliflozin-metformin extended release)')
-    apart('Lotensin HCT (brand benazepril/HCTZ combo)', 'benazepril, benazepril/HCTZ (Lotensin, Lotensin HCT)')
+    apart('Lotensin HCT (brand benazepril/HCTZ combo)', 'LOTENSIN (benazepril brand)')
   })
   it('no drug on the one-salt list shows a second salt in the labels', () => {
     const SALT = /^(?:sodium|potassium|calcium|magnesium|zinc|strontium|hydrobromide|hbr|hcl|hydrochloride|maleate|succinate|tartrate|bitartrate|mesylate|besylate|camsylate|tosylate|fumarate|phosphate|acetate|citrate|bromide|chloride|nitrate|sulfate|bisulfate|oxalate|benzoate|dimesylate|propanediol|formate|furoate|propionate|free|base)$/

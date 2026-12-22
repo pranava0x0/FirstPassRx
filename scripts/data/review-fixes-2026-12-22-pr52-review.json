@@ -1,0 +1,322 @@
+[
+ {
+  "guideId": "ne-adhd",
+  "payerId": "ne-medicaid",
+  "classId": "stimulant-mph",
+  "why": "the methylphenidate patches print PA criteria (CL, p. 95)",
+  "op": "moveToPaRequired",
+  "drug": "Daytrana patch (methylphenidate)",
+  "outcome": "pa",
+  "reason": "Preferred, with prior authorization (CL, p. 95): may be approved for a history of substance use disorder in the parent, caregiver or patient, or with documented difficulty swallowing. Quantity limit applies."
+ },
+ {
+  "guideId": "ne-adhd",
+  "payerId": "ne-medicaid",
+  "classId": "stimulant-mph",
+  "why": "the methylphenidate patches print PA criteria (CL, p. 95)",
+  "op": "moveToPaRequired",
+  "drug": "Methylphenidate TD24 patch (generic Daytrana)",
+  "outcome": "pa",
+  "reason": "Preferred, with prior authorization (CL, p. 95): may be approved for a history of substance use disorder in the parent, caregiver or patient, or with documented difficulty swallowing. Age limit applies."
+ },
+ {
+  "guideId": "id-lipids",
+  "payerId": "id-medicaid",
+  "classId": "pcsk9",
+  "why": "Repatha SureClick needs chart notes (PC, p. 29)",
+  "op": "moveToPaRequired",
+  "drug": "REPATHA SureClick, syringe (evolocumab)",
+  "outcome": "pa",
+  "reason": "Preferred, with criteria for a preferred agent (PC, PDL p. 29): submit chart notes documenting HeFH, HoFH or ASCVD; LDL-C goal or 50% reduction not reached after at least 12 weeks of a maximally tolerated high-intensity statin plus ezetimibe; used with other lipid-lowering agents; prescribed by or with a cardiologist, lipidologist or endocrinologist."
+ },
+ {
+  "guideId": "id-lipids",
+  "payerId": "id-medicaid",
+  "classId": "pcsk9",
+  "why": "Repatha SureClick needs chart notes (PC, p. 29)",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "PDL p. 29 (PCSK9 Inhibitors). PRALUENT is preferred with no code; the class-level 'Link to PCSK9 Inhibitors Form' is not a PA on a preferred agent. REPATHA sureclick/syringe is preferred and carries PC (criteria for a preferred agent, p. 1), so it is listed with the barriers. LEQVIO is not preferred and coded PAD (medical benefit only); REPATHA pushtronex is not preferred. Praluent's 75 mg/mL pen is the label starting dose."
+ },
+ {
+  "guideId": "ne-immunology",
+  "payerId": "ne-medicaid",
+  "classId": "tnf-inhibitor",
+  "why": "preferred TNF agents need an ICD-10 diagnosis code (p. 36)",
+  "op": "setField",
+  "field": "preferredRestriction",
+  "value": "ICD-10 diagnosis code for an FDA-approved indication required (PDL p. 36). Age limit (AL, PDL p. 35)."
+ },
+ {
+  "guideId": "ne-immunology",
+  "payerId": "ne-medicaid",
+  "classId": "tnf-inhibitor",
+  "why": "preferred TNF agents need an ICD-10 diagnosis code (p. 36)",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Read on PDL pp. 35-36 (CYTOKINE and CAM ANTAGONISTS, TNF-BLOCKERS). Pick is the unbranded adalimumab-adbm 100 mg/mL pen (preferred, AL, p. 35); the ICD-10 documentation criteria printed for preferred TNF agents (p. 36) apply to the pick. Brand Cyltezo is non-preferred while the unbranded adalimumab-adbm is preferred, so no BOGL. The PDL prints SIMLANDI (CF) twice: a preferred PEN KIT line (p. 35) and a non-preferred KIT line (p. 36); the preferred line is listed as an alternative and the non-preferred line is not listed separately. Quallent-labelled adalimumab-adbm lines are non-preferred (p. 35). Infliximab IV is not printed here. The non-preferred list has more than 15 items; 15 are listed; list capped at 15."
+ },
+ {
+  "guideId": "ne-immunology",
+  "payerId": "ne-medicaid",
+  "classId": "il17-il23",
+  "why": "ixekizumab has no generic",
+  "op": "setAgentField",
+  "field": "genericAvailable",
+  "value": false
+ },
+ {
+  "guideId": "ne-dermatology",
+  "payerId": "ne-medicaid",
+  "classId": "ad-biologic",
+  "why": "dupilumab has no generic",
+  "op": "setAgentField",
+  "field": "genericAvailable",
+  "value": false
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Amphetamine ER capsule (mixed salts)",
+  "patch": {
+   "note": "Preferred; no PA for an ADHD diagnosis at ages 6 and older within dosing limits (PDL p. 27, notes 1, 3, 4, 7)"
+  }
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Adderall XR (brand, capsule)",
+  "patch": {
+   "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)"
+  }
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Vyvanse (brand)",
+  "patch": {
+   "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)"
+  }
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Amphetamine ER capsule (mixed salts)",
+  "patch": {
+   "note": "Preferred; no PA for an ADHD diagnosis at ages 6 and older within dosing limits (PDL p. 27, notes 3, 4, 7)"
+  }
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Dextroamphetamine sulfate ER capsule",
+  "patch": {
+   "note": "Preferred; no PA for an ADHD diagnosis (PDL p. 27, note 1)"
+  }
+ },
+ {
+  "guideId": "me-adhd",
+  "payerId": "me-medicaid",
+  "classId": "stimulant-amph",
+  "why": "preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Dextroamphetamine sulfate tablet",
+  "patch": {
+   "note": "Preferred; no PA for an ADHD or narcolepsy diagnosis; notes 1-3 (PDL p. 26)"
+  }
+ },
+ {
+  "guideId": "wv-antipsychotics",
+  "payerId": "wv-medicaid",
+  "classId": "antipsychotic-oral",
+  "why": "a preferred drug with its own approval rule belongs with the barriers (pp. 21-22)",
+  "op": "moveToPaRequired",
+  "drug": "Cariprazine (Vraylar)",
+  "outcome": "step",
+  "reason": "Preferred, with step therapy: for major depressive disorder, a 30-day trial and failure of two preferred antidepressants; for other indications, a 30-day trial of one preferred antipsychotic (PDF p. 22, footnote ******). PA required up to age 18 (PDF p. 21)"
+ },
+ {
+  "guideId": "wv-antipsychotics",
+  "payerId": "wv-medicaid",
+  "classId": "antipsychotic-oral",
+  "why": "a preferred drug with its own approval rule belongs with the barriers (pp. 21-22)",
+  "op": "moveToPaRequired",
+  "drug": "Quetiapine 25 mg tablet",
+  "outcome": "pa",
+  "reason": "Preferred, with automatic PA for the 25 mg tablet only: approved for schizophrenia, bipolar disorder or alongside other strengths to reach the dose (PDF p. 21, footnote ***). PA required up to age 18 (PDF p. 21)"
+ },
+ {
+  "guideId": "wv-antipsychotics",
+  "payerId": "wv-medicaid",
+  "classId": "antipsychotic-lai",
+  "why": "a preferred drug with its own approval rule belongs with the barriers (p. 21)",
+  "op": "moveToPaRequired",
+  "drug": "Invega Trinza (paliperidone palmitate)",
+  "outcome": "step",
+  "reason": "Preferred, with step therapy: authorized after four months of Invega Sustenna (PDF p. 21, footnote **). PA required up to age 18 (PDF p. 21)"
+ },
+ {
+  "guideId": "wv-antipsychotics",
+  "payerId": "wv-medicaid",
+  "classId": "antipsychotic-lai",
+  "why": "a preferred drug with its own approval rule belongs with the barriers (p. 21)",
+  "op": "moveToPaRequired",
+  "drug": "Invega Hafyera (paliperidone palmitate)",
+  "outcome": "step",
+  "reason": "Preferred, with step therapy: authorized after four months of Invega Sustenna or one three-month cycle of Invega Trinza (PDF p. 21, footnote *). PA required up to age 18 (PDF p. 21)"
+ },
+ {
+  "guideId": "wv-doac",
+  "payerId": "wv-medicaid",
+  "classId": "doac-anticoagulant",
+  "why": "rivaroxaban 2.5 mg is approved only for the diagnosis the footnote names (p. 10)",
+  "op": "moveToPaRequired",
+  "drug": "Rivaroxaban 2.5 mg tablets (generic)",
+  "outcome": "pa",
+  "reason": "Preferred, with limited approval (PDF p. 10 footnote): may be approved for chronic coronary artery disease or peripheral artery disease when used with aspirin"
+ },
+ {
+  "guideId": "ne-doac",
+  "payerId": "ne-medicaid",
+  "classId": "doac-anticoagulant",
+  "why": "Xarelto 2.5 mg carries CL (p. 14)",
+  "op": "moveToPaRequired",
+  "drug": "Xarelto (rivaroxaban) 2.5 mg tablet",
+  "outcome": "pa",
+  "reason": "Preferred, with prior authorization or class criteria (CL) and a quantity limit (p. 14)"
+ },
+ {
+  "guideId": "ne-hepatitis-c",
+  "payerId": "ne-medicaid",
+  "classId": "hcv-daa",
+  "why": "Mavyret carries CL, the same PA form as the pick (p. 53)",
+  "op": "moveToPaRequired",
+  "drug": "MAVYRET (glecaprevir/pibrentasvir)",
+  "outcome": "pa",
+  "reason": "Preferred, with prior authorization on the Hepatitis C PA form (CL, p. 53); the pellet form also has an age limit"
+ },
+ {
+  "guideId": "wi-diabetes",
+  "payerId": "wi-medicaid",
+  "classId": "glp1",
+  "why": "Soliqua is printed P with a diagnosis restriction (p. 9)",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "PDL p. 9 (Hypoglycemics, GLP 1). Ozempic subQ printed P with DR. Strength is the pen that delivers the 0.25 mg starting dose; the PDL prints no strength. The 'DR' tag is printed on every GLP-1 row and the PDL key (p. 1) defines it as Diagnosis Restriction; the PDL does not print which diagnoses qualify. Wegovy and Zepbound are not diabetes products and are not in this class. Xultophy and Soliqua are combinations and are excluded. [Review 2026-12-22: liraglutide (Gen-Victoza) carries a '*' on p. 9: 'Product is moving to Preferred status temporarily due to shortage/access issues for Victoza'; Victoza brand and generic are both P with DR. Ozempic tablet, Rybelsus, Xultophy and generic exenatide are NP; Soliqua is P with DR (a combination, not listed here).]"
+ },
+ {
+  "guideId": "wv-immunology",
+  "payerId": "wv-medicaid",
+  "classId": "il17-il23",
+  "why": "the note had fallen behind the lists; Icotyde is printed not preferred (p. 30)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Icotyde (icotrokinra)",
+   "outcome": "pa",
+   "reason": "Not preferred (PDF p. 30); prior authorization required: 90-day trials of all preferred agents indicated for the diagnosis (PDF p. 29)",
+   "sourceIds": [
+    "wv-medicaid-pdl-2026-10"
+   ]
+  }
+ },
+ {
+  "guideId": "wv-immunology",
+  "payerId": "wv-medicaid",
+  "classId": "il17-il23",
+  "why": "the note had fallen behind the lists; Icotyde is printed not preferred (p. 30)",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Read PDF pp. 29-31 (CYTOKINE & CAM ANTAGONISTS, CL/PA; class criteria PDF p. 29; IL-17/IL-23 products PDF pp. 30-31). Pick is Starjemza (ustekinumab-hmny), preferred with no marker (PDF p. 30). Pyzchiva and Taltz are preferred with footnotes and are listed with the barriers. Pyzchiva brand is preferred while its generic ustekinumab-ttwe is printed non-preferred (PDF p. 31); the BOGL flag is not set because the pick is not Pyzchiva. Brand and generic names are listed as printed. The PA list holds the not-preferred IL-17/IL-23 items on PDF pp. 30-31 plus Pyzchiva and Taltz. [Review 2026-12-22: Pyzchiva is a ustekinumab biosimilar, so no BOGL flag.] Reviewed 2026-12-22: the class heading on PDF p. 29 reads \"CYTOKINE & CAM ANTAGONISTS CL/PA\", so the preferred drugs need clinical PA too; the record no longer says they need none. [Audit 2026-12-22: a preferred drug that still needs clinical PA belongs with the barriers, not the open alternatives]"
+ },
+ {
+  "guideId": "ne-adhd",
+  "payerId": "ne-medicaid",
+  "classId": "stimulant-amph",
+  "why": "the class heading age limit applies to the pick",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Read directly on PDL p. 94 (CNS stimulants, amphetamine type). Pick: amphetamine salt combination IR, the preferred generic with no code. Non-preferred agents need a trial of one preferred agent in the subclass (p. 94). The 14 non-preferred items printed are all listed. [Audit 2026-12-22: the age limit printed on the class heading applies to every product in the class; the list does not print the ages (p. 94)]"
+ },
+ {
+  "guideId": "ne-antipsychotics",
+  "payerId": "ne-medicaid",
+  "classId": "antipsychotic-lai",
+  "why": "coverage of a long-acting injectable is not confirmed by this list",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Searched all 99 pages of the December 2026 PDL text: no section for this class and none of the named products appears. No long-acting antipsychotic appears (Abilify Maintena, Aristada, Invega Sustenna, Risperdal Consta, Perseris, Uzedy, Zyprexa Relprevv, haloperidol or fluphenazine decanoate). Provider-administered injectables may be paid under the medical benefit rather than the pharmacy benefit; this PDL does not say. Starting dose per label. [Review 2026-12-22: Re-searched all 99 pages: no product of this class is printed outside a migraine criterion on p. 19. Neb. Rev. Stat. § 68-954 keeps antidepressant, antipsychotic and anticonvulsant drugs off the PDL, so absence is expected and no barrier is inferred. Pick changed from Risperidone (long-acting injection) to the standard Risperidone (long-acting injection) 25 mg/2 mL; partial because the state formulary was not opened.]"
+ },
+ {
+  "guideId": "wi-weight",
+  "payerId": "wi-medicaid",
+  "classId": "aom-glp1",
+  "why": "the sentence on other weight drugs was superseded",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "PDL p. 14 (Weight Management Agents): Foundayo and Zepbound are the only products printed, both P. Class note, verbatim: \"Prior Authorization is required for all drugs in this class.\" Prescribers request it through the DAPO Center (portal, fax or mail). The note does not limit coverage to an indication. Zepbound is the pick (injectable tirzepatide, once-weekly start); Foundayo (orforglipron, an oral GLP-1 approved April 2026 for chronic weight management) is filed here as an alternative because this class includes oral GLP-1 weight products. Strength and sig are from the label starting dose; the PDL prints none. Wegovy and Saxenda are not printed. [Review 2026-12-22: raised to verified; the pick is cleanly printed P with the PA requirement recorded; Foundayo moved from the PA list to alternatives because it is P.] [Review 2026-12-22: the Zepbound and Foundayo cells are green on a P row, read as PA required via the specific drug PA form (paper only), in addition to the class-wide PA note.] Reviewed 2026-12-22 against ForwardHealth Update 2026-15 (June 2026), p. 4: \"PA will be required for all weight management agents, including preferred weight management agents.\" The class was added to the PDL on July 1, 2026. [Audit 2026-12-22: Wegovy is not on the weight-management PDL class but has its own clinical PA criteria (ForwardHealth Update 2026-15, pp. 46-47), so the earlier sentence that weight drugs outside the class are noncovered does not apply to Wegovy; Saxenda is named as no longer covered (p. 39)]"
+ },
+ {
+  "guideId": "me-inhalers",
+  "payerId": "me-medicaid",
+  "classId": "icslaba",
+  "why": "the criteria text says AirDuo RespiClick is not preferred (p. 20)",
+  "op": "moveToPaRequired",
+  "drug": "AirDuo RespiClick (fluticasone-salmeterol)",
+  "outcome": "pa",
+  "reason": "Prior authorization required: the criteria text says it is not preferred, though the table lists it in the preferred column; ages 12 and older (PDL p. 20, note 2)"
+ },
+ {
+  "guideId": "id-pain",
+  "payerId": "id-medicaid",
+  "classId": "opioid-ir",
+  "why": "the plan limit is 6 tablets a day (p. 3)",
+  "op": "setAgentField",
+  "field": "sig",
+  "value": "1 to 2 tablets (5/325 mg) every 4 to 6 hours as needed for acute pain; max 6 tablets/day under this plan (the label allows 8); shortest course needed."
+ },
+ {
+  "guideId": "wv-sleep-anxiety",
+  "payerId": "wv-medicaid",
+  "classId": "dora",
+  "why": "the 15-tablet limit covers every agent but melatonin (p. 54)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Zolpidem tablet 5 mg",
+  "patch": {
+   "note": "Preferred other hypnotic, no PA; limit 15 tablets per 30 days (PDF p. 54)"
+  }
+ },
+ {
+  "guideId": "wv-sleep-anxiety",
+  "payerId": "wv-medicaid",
+  "classId": "dora",
+  "why": "the 15-tablet limit covers every agent but melatonin (p. 54)",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Ramelteon tablet",
+  "patch": {
+   "note": "Preferred other hypnotic, no PA; limit 15 tablets per 30 days (PDF p. 54)"
+  }
+ }
+]
