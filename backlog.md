@@ -58,6 +58,14 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
+- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](docs/generic-switch-audit.md):
+  (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
+  1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
+  say "a generic is fine". Needs either a note per record or a card change (the card is in the
+  component owned by the tab session). (b) 27 records list generic rivaroxaban as covered with no
+  strength; only 2.5 mg and the suspension are sold. (c) The nine rivaroxaban picks now carry a
+  plan note; re-read each list and decide whether Eliquis or brand Xarelto should be the pick.
+
 - **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
   jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
   montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
@@ -70,14 +78,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   Eight exact product names remain unpriced; no cash amounts invented.
   [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
-- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
-  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
-  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
-  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
-  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
-  and state requirements; do not treat approval as immediate substitutability or savings.
-  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
-  brands or other-molecule switches require clinician review and separate sourced criteria.
 - **All 50 states, then territories, in waves** (high). **Progress 2026-12-22:** 30 jurisdictions
   have guides; the 21 left and their state (scaffolded, scouted, blocked, not scouted) are in the
   first item of this section. Original plan: Wave A (single Medicaid PDL): MN, LA, IN, MS,
@@ -92,6 +92,8 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
 
 ## Medium
+
+- **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 
 - **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
   `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,

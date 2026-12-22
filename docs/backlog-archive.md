@@ -114,6 +114,16 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   Effort: medium.**
   **Closed 2026-12-22:** *Closed 2026-12-22:* 34 classes added (80 in all); pcab and potassium-chloride have no policy source. Many rest on one plan (mostly Ohio and Pennsylvania); sample-patient doses were not re-checked against labels.
 
+- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
+  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
+  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
+  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
+  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
+  and state requirements; do not treat approval as immediate substitutability or savings.
+  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
+  brands or other-molecule switches require clinician review and separate sourced criteria.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/generic-switch-audit.md](generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
