@@ -120,3 +120,10 @@ footnotes mean, and what it says about drugs or classes it does not list. Apply 
 every record and state it in one sentence in your report. Class-level links to request forms or
 criteria documents are not a PA on preferred agents unless the document says so; do not mark a
 record partial, or write a restriction, only because a linked document was not opened.
+
+## Weight-loss classes not printed (added 2026-12-22)
+If no product of a weight-loss class (aom-glp1, aom-oral) is printed and the document does not say
+weight-loss drugs are covered: tier "Not listed on PDL", noCoveredAgent true, partial, and say in
+preferredRestriction that coverage is not confirmed (a state Medicaid program may exclude
+weight-loss drugs). This is the one exception to "never noCoveredAgent for an absent class". If the
+document or the state rule excludes them, quote it and use tier "Excluded (weight-loss use)".
