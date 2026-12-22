@@ -3349,6 +3349,443 @@ def extract_alaska_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
     return alaska_rows(items), stats
 
 
+# WI ForwardHealth PDL quick reference (2026-11 edition): four ruled panels per page, each name |
+# DR / SCN | P or NP. The status cell's fill says which PA form applies (key on p.1); a filled "P"
+# cell is a preferred product that still goes through prior authorization.
+WI_PANELS = (18.0, 207.0, 396.0, 585.0)  # left edge of each panel; each is 186pt wide
+WI_FORMS = [((0.74, 0.84, 0.93), "PA/PDL Exemption Form (STAT-PA or paper)"),
+            ((0.34, 0.82, 0.89), "PA/DGA Form Section VI (paper only)"),
+            ((1.0, 0.22, 0.53), "Brand Before Generic (BBG) drug"),
+            ((0.70, 0.63, 0.78), "specific drug PA form (STAT-PA or paper)"),
+            ((0.76, 0.84, 0.61), "specific drug PA form (paper only)"),
+            ((0.85, 0.59, 0.58), "PA/DGA Form Section VII (paper only)")]
+WI_CHANGE = (1.0, 0.75, 0.0)  # orange: monthly change to the PDL
+WI_AGE_RE = re.compile(r"\byears? of age\b", re.I)
+
+
+def _near(a: tuple[float, ...], b: tuple[float, ...]) -> bool:
+    return all(abs(x - y) < 0.02 for x, y in zip(a, b))
+
+
+class WisconsinState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.done = False  # the "Brand Name Drugs with Generic Copay" table ends the list
+        self.items: list[dict[str, Any]] = []
+        self.footnotes: dict[str, list[str]] = {}
+
+
+def _wi_text(spans: list[tuple]) -> str:
+    lines: list[list[tuple]] = []
+    for sp in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        if lines and abs((sp[1] + sp[3]) / 2 - (lines[-1][0][1] + lines[-1][0][3]) / 2) < 3:
+            lines[-1].append(sp)
+        else:
+            lines.append([sp])
+    text = ""
+    for line in lines:
+        part = norm_space("".join(s[4] for s in sorted(line, key=lambda s: s[0])))
+        text = text + part if text.endswith(("/", "-")) else f"{text} {part}".strip()
+    return text
+
+
+def parse_wisconsin_page(spans: list[tuple], rects: list[tuple], state: WisconsinState, page: int) -> None:
+    """`rects` are filled rectangles (x0, y0, x1, y1, fill). Rows are the gaps between the thin black
+    rules that cross a panel's status column, so the page number and legend below a table are never
+    read. Class headings are white text on a black bar; "*" and "NOTE" rows are class footnotes."""
+    black = [r for r in rects if _near(r[4], (0.0, 0.0, 0.0))]
+    bars = [r for r in black if r[3] - r[1] > 5 and r[2] - r[0] > 100]
+    for left in WI_PANELS:
+        status_x = left + 161
+        rules: list[float] = []
+        # A heading bar is not always ruled off from the row under it, so its outer edges count too.
+        stack = [r for r in bars if r[0] - 1 <= left + 90 <= r[2] + 1]
+        edges = [r[1] for r in stack if not any(abs(o[3] - r[1]) < 2 for o in stack)]
+        edges += [r[3] for r in stack if not any(abs(o[1] - r[3]) < 2 for o in stack)]
+        for y in sorted(edges + [r[1] for r in black
+                                 if r[3] - r[1] < 1.2 and r[0] - 1 <= left + 173 <= r[2] + 1]):
+            if not rules or y - rules[-1] > 2:
+                rules.append(y)
+        inside = [s for s in spans if left - 1 <= s[0] < left + 186]
+        for top, bottom in zip(rules, rules[1:]):
+            if state.done:
+                return
+            cell = [s for s in inside if top < (s[1] + s[3]) / 2 < bottom]
+            if not cell:
+                continue
+            mid = (top + bottom) / 2
+            if any(r[0] - 1 <= left + 90 <= r[2] + 1 and r[1] - 1 <= mid <= r[3] + 1 for r in bars):
+                # Continuation bars are typeset with a curly apostrophe; one class, one spelling.
+                heading = norm_space(re.sub(r"\(cont\)", "", _wi_text(cell))).replace("\u2019", "'")
+                if heading.startswith("Brand Name Drugs with Generic Copay"):
+                    state.done = True
+                    return
+                # A heading that wraps spans two ruled rows of the same bar.
+                state.section = heading if heading else state.section
+                continue
+            status = norm_space("".join(s[4] for s in cell if s[0] >= status_x))
+            marks = [s for s in cell if s[0] >= left + 100 and s[0] < status_x and s[4].strip() in ("DR", "SCN")]
+            name = _wi_text([s for s in cell if s[0] < status_x and s not in marks])
+            if not state.section:
+                raise ValueError(f"Wisconsin row before any class on page {page}: {name} {status}")
+            if re.match(r"\*|NOTE\b|Note:", name):
+                state.footnotes.setdefault(state.section, []).append(name)
+                continue
+            marked = [s[4].strip() for s in marks]
+            if name.endswith(" SCN"):  # a long name's span can run into the SCN column
+                name = name[:-4]
+                marked.append("SCN")
+            if status not in ("P", "NP") or not name:
+                raise ValueError(f"Wisconsin row without a P or NP status on page {page}: {name!r} {status!r}")
+            fills = [r[4] for r in rects
+                     if status_x - 1 <= (r[0] + r[2]) / 2 <= left + 187 and top < (r[1] + r[3]) / 2 < bottom
+                     and r[3] - r[1] > 4 and r[2] - r[0] > 8 and not _near(r[4], (0.0, 0.0, 0.0))
+                     and not _near(r[4], (1.0, 1.0, 1.0))]
+            forms = []
+            for fill in fills:
+                form = [label for colour, label in WI_FORMS if _near(fill, colour)]
+                if not form and not _near(fill, WI_CHANGE):
+                    raise ValueError(f"Unknown Wisconsin status colour {fill} on page {page}: {name}")
+                forms += [f for f in form if f not in forms]
+            changed = any(_near(r[4], WI_CHANGE) and left <= r[0] < left + 186 and top < (r[1] + r[3]) / 2 < bottom
+                          for r in rects)
+            state.items.append({"name": name, "status": status, "marks": marked,
+                                "forms": forms, "changed": changed, "section": state.section, "page": page})
+
+
+def wisconsin_rows(state: WisconsinState) -> list[dict[str, Any]]:
+    rows = []
+    for item in state.items:
+        preferred = item["status"] == "P"
+        section, name = item["section"], item["name"]
+        drug = norm_space(name.replace("*", ""))
+        flags: list[str] = []
+        notes: list[str] = []
+        if item["forms"]:
+            # Filled "P" cells are the classes the list sends through a PA form (growth hormone,
+            # PCSK9, weight management).
+            if preferred:
+                flags.append("PA")
+            notes.append("status cell colour: " + " and ".join(item["forms"]))
+        if "DR" in item["marks"]:
+            notes.append("DR (diagnosis restriction)")
+        if "SCN" in item["marks"]:
+            notes.append("SCN (SeniorCare does not cover OTC or unrebated drugs)")
+        for footnote in state.footnotes.get(section, []):
+            all_drugs = re.search(r"prior authorization is required for all drugs in this class", footnote, re.I)
+            starred = "*" in name and "*" in footnote
+            if not (all_drugs or starred):
+                continue
+            if all_drugs and "PA" not in flags:
+                flags.append("PA")
+            if starred and WI_AGE_RE.search(footnote) and "AGE" not in flags:
+                flags.append("AGE")
+            # One notes segment per footnote: a comma could start a segment that reads as a PA condition.
+            notes.append("class footnote: " + re.sub(r"[;,]", "", footnote))
+        if item["changed"]:
+            notes.append("highlighted as a monthly change")
+        raw = " | ".join([section, name, *item["marks"], item["status"]])
+        rows.append(pdl_row(drug, preferred, section, notes, flags, raw, page=item["page"]))
+    return rows
+
+
+def extract_wisconsin_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "wisconsin-pdl-mupdf"
+    state = WisconsinState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            rects = [(d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1, tuple(d["fill"]))
+                     for d in page.get_drawings() if d.get("fill")]
+            before = len(state.items)
+            if not state.done:
+                parse_wisconsin_page(page_spans(page), rects, state, pn)
+            if len(state.items) == before:
+                stats["skipped_pages"].append(pn)  # p.1: the key
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return wisconsin_rows(state), stats
+
+
+# WV PDL (2026-10-01 edition): Preferred Agents | Non-Preferred Agents | PA Criteria under 12pt class
+# headings, a green class-criteria band and grey subclass bars. Products are not indented when they
+# wrap, so a line continues the one above only on a textual signal.
+WV_CONT_WORDS = {"mg", "mg,", "and", "patches", "tablets", "TABLETS", "capsules", "solution", "diacetate",
+                 "fumarate", "PAC", "800", "chloride/sodium", "chloride/magnesium", "sulfate/potassium"}
+# Lines where the source runs two products together with no bracket to split on.
+WV_RUNONS = {
+    "oxycodone capsules, solution, tablets oxycodone/APAP":
+        ["oxycodone capsules, solution, tablets", "oxycodone/APAP"],
+    "oxycodone concentrate oxycodone/ibuprofen": ["oxycodone concentrate", "oxycodone/ibuprofen"],
+    "oxycodone/ASA tramadol tablets**": ["oxycodone/ASA", "tramadol tablets**"],
+    "desoximetasone cream, gel, ointment, spray diflorasone diacetate":
+        ["desoximetasone cream, gel, ointment, spray", "diflorasone diacetate"],
+}
+# "BRAND (generic) NEXTBRAND", "BRAND (generic) nextgeneric" and "... fumarate NEXTBRAND (".
+WV_SPLIT_BRAND_RE = re.compile(r"(?<=\))(\**)\s+(?=(?!TABLETS\b|CAPSULES\b)[A-Z]{4,}\b)")
+WV_SPLIT_GENERIC_RE = re.compile(r"(?<=\))\s+(?=(?!tablets\b|capsules\b|suspension\b|solution\b)[a-z]{6,}\b)")
+WV_SPLIT_SALT_RE = re.compile(r"(?<=fumarate)\s+(?=[A-Z]{5,} \()")
+WV_AGE_PA_RE = re.compile(r"(?:\bPA\b|authorization)[^.]*?\byears? of age\b|\byears? of age\b[^.]*?\bPA\b", re.I)
+WV_COLUMNS = (289.0, 505.0)  # left of the first is preferred, left of the second non-preferred
+WV_FLAG_CODES = {"CL", "CL/PA", "AP"}
+
+
+class WestVirginiaState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.sections: list[dict[str, Any]] = []
+        self.sub: Optional[dict[str, Any]] = None
+        self.items: list[dict[str, Any]] = []
+        self.footnotes: list[dict[str, Any]] = []  # {section, sub, stars, text}
+        self.block_text: dict[tuple[int, str], str] = {}  # unstarred criteria per (class, subclass)
+        self.last: dict[int, dict[str, Any]] = {}
+        self.footnote: Optional[dict[str, Any]] = None
+        self.heading_y: Optional[float] = None
+        self.done = False
+
+
+def _wv_codes(text: str) -> tuple[str, list[str]]:
+    """Superscripts arrive in braces; return the text without them and their codes."""
+    codes = re.findall(r"\{([^}]*)\}", text)
+    for code in codes:
+        if code.split(" ")[0] not in WV_FLAG_CODES:
+            raise ValueError(f"Unknown West Virginia superscript {code!r} in {text!r}")
+    return norm_space(re.sub(r"\s*\{[^}]*\}", "", text)), codes
+
+
+def _wv_lines(spans: list[tuple]) -> list[dict[str, Any]]:
+    lines: list[list[tuple]] = []
+    for sp in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        mid = (sp[1] + sp[3]) / 2
+        if lines and abs(mid - lines[-1][0][1] - (lines[-1][0][3] - lines[-1][0][1]) / 2) < 3.5:
+            lines[-1].append(sp)
+        else:
+            lines.append([sp])
+    out = []
+    for line in lines:
+        line.sort(key=lambda s: s[0])
+        # page_spans_marked appends a space after a superscript's closing brace.
+        text = norm_space("".join(s[4] for s in line)).replace("} *", "}*")
+        if text:
+            out.append({"y": min(s[1] for s in line), "text": text, "x0": line[0][0]})
+    return out
+
+
+def parse_westvirginia_page(spans: list[tuple], greys: list[tuple], greens: list[tuple], rules: list[float],
+                            state: WestVirginiaState, page: int) -> None:
+    """`spans` are page_spans_marked tuples between the column header and the footer; `greys` and
+    `greens` are (top, bottom) of the subclass bars and class-criteria bands; `rules` are the y of the
+    horizontal table rules. A wrap never crosses a rule."""
+    def mid(s: tuple) -> float:
+        return (s[1] + s[3]) / 2
+
+    heading = [s for s in spans if s[6] >= 11.5]
+    heading_mids = [mid(s) for s in heading]
+    heading = [s for s in spans if any(abs(mid(s) - y) < 7 for y in heading_mids)]
+    rest = [s for s in spans if s not in heading]
+    events: list[tuple[float, str, Any]] = [(line["y"], "class", line["text"]) for line in _wv_lines(heading)]
+    subs = [s for s in rest if any(a - 0.5 <= mid(s) <= b + 0.5 for a, b in greys) and "Bold" in s[5]]
+    events += [(line["y"], "sub", line["text"]) for line in _wv_lines(subs)]
+    crit = [s for s in rest if any(a - 0.5 <= mid(s) <= b + 0.5 for a, b in greens)]
+    events += [(line["y"], "band", line["text"]) for line in _wv_lines(crit)]
+    body = [s for s in rest if s not in subs and s not in crit]
+    for col, (lo, hi) in enumerate([(0.0, WV_COLUMNS[0]), WV_COLUMNS, (WV_COLUMNS[1], 10000.0)]):
+        events += [(line["y"], f"col{col}", line["text"]) for line in _wv_lines([s for s in body if lo <= s[0] < hi])]
+    cuts = sorted(rules + [y for band in greys + greens for y in band])
+    state.heading_y = None
+    for y, kind, text in sorted(events, key=lambda e: (round(e[0]), e[1])):
+        if state.done:
+            return
+        if kind == "class":
+            name, codes = _wv_codes(text)
+            if name == "MISCELLANEOUS COVERED AGENTS":
+                state.done = True
+                return
+            if state.heading_y is not None and y - state.heading_y < 16:
+                current = state.sections[-1]
+                current["name"] = norm_space(f"{current['name']} {name}")
+                current["codes"] += codes
+            else:
+                state.sections.append({"name": name, "codes": codes, "criteria": ""})
+                state.sub, state.last, state.footnote = None, {}, None
+            state.heading_y = y
+            continue
+        if not state.sections:
+            raise ValueError(f"West Virginia text before any class on page {page}: {text}")
+        section = state.sections[-1]
+        if kind == "sub":
+            name, codes = _wv_codes(text)
+            state.sub = {"name": name, "codes": codes}
+            state.last, state.footnote = {}, None
+            continue
+        if kind == "band":
+            section["criteria"] = norm_space(f"{section['criteria']} {text.replace('CLASS PA CRITERIA:', '')}")
+            continue
+        key = (len(state.sections) - 1, state.sub["name"] if state.sub else "")
+        if kind == "col2":
+            stars = re.match(r"\*+", text)
+            open_note = state.footnote
+            if stars:
+                state.footnote = {"key": key, "stars": len(stars.group(0)), "text": text.lstrip("* "), "y": y,
+                                  "page": page}
+                state.footnotes.append(state.footnote)
+            elif (open_note is not None and open_note["page"] == page and y - open_note["y"] < 15
+                  or open_note is not None and open_note["page"] == page - 1 and y < 110):
+                open_note["text"] = norm_space(f"{open_note['text']} {text}")
+                open_note["y"], open_note["page"] = y, page
+            else:
+                state.footnote = None
+                state.block_text[key] = norm_space(f"{state.block_text.get(key, '')} {text}")
+            continue
+        col = int(kind[3:])
+        last = state.last.get(col)
+        if last is not None and last["page"] == page and not any(last["y"] + 2 < c < y + 4 for c in cuts):
+            prev = last["text"]
+            if (prev.count("(") > prev.count(")") or re.search(r"[,/\-]$|\b(?:and|or|generic)$", prev)
+                    or text.startswith(("(", ")")) or text.split()[0] in WV_CONT_WORDS):
+                last["text"] = prev + text if prev.endswith(("-", "/")) else f"{prev} {text}"
+                last["y"] = y
+                continue
+        item = {"text": text, "col": col, "key": key, "y": y, "page": page,
+                "sub": state.sub, "section": section}
+        state.items.append(item)
+        state.last[col] = item
+
+
+def _wv_products(text: str) -> list[str]:
+    if text in WV_RUNONS:
+        return list(WV_RUNONS[text])
+    marked = WV_SPLIT_BRAND_RE.sub(lambda m: m.group(1) + "\n", text)
+    marked = WV_SPLIT_GENERIC_RE.sub("\n", marked)
+    return [norm_space(t) for t in WV_SPLIT_SALT_RE.sub("\n", marked).split("\n") if t.strip()]
+
+
+def westvirginia_rows(state: WestVirginiaState) -> list[dict[str, Any]]:
+    rows = []
+    for item in state.items:
+        section, sub = item["section"], item["sub"] or {"name": "", "codes": []}
+        preferred = item["col"] == 0
+        for product in _wv_products(item["text"]):
+            if product.startswith("Please use individual components") or re.match(r"1\. preferred PPI", product):
+                continue  # H. pylori instructions; the numbered lines after them name the components
+            component = re.match(r"[2-9]\.\s+", product)
+            text, codes = _wv_codes(product[component.end():] if component else product)
+            stars = text.count("*")
+            drug = norm_space(text.replace("*", ""))
+            flags: list[str] = []
+            notes: list[str] = []
+            conditions: list[str] = []  # restrictions on a preferred product that are not unconditional
+            if component:
+                notes.append("H. pylori regimen: use the individual components")
+            for code in codes:
+                if code.startswith("CL"):
+                    flags.append("PA")
+                    notes.append(f"{code} (clinical PA)")
+                else:
+                    conditions.append(f"automatic PA criteria (AP){code[2:]}")
+                    notes.append(f"{code} (automatic PA criteria)")
+            for owner, scope in ((section, "class"), (sub, "subclass")):
+                if any(c.startswith("CL") for c in owner["codes"]):
+                    flags.append("PA")
+                    notes.append(f"{scope} {owner['name']} is marked CL (clinical PA for all agents)")
+                elif owner["codes"]:
+                    notes.append(f"{scope} {owner['name']} is marked AP (automatic PA criteria)")
+            if re.search(r"(?:^|: |\. )\*?Full PA criteria may be found", section["criteria"]):
+                flags.append("PA")
+                notes.append("class criteria: Full PA criteria may be found on the PA Criteria page")
+            # Criteria that name an age, printed for the class or for this subclass block.
+            for sentence in re.split(r"(?<=\.)\s+", f"{section['criteria']} {state.block_text.get(item['key'], '')}"):
+                if re.search(r"\bAll (?:[\w-]+ )*?(?:agents|products) (?:will )?require prior authorization", sentence):
+                    if "tramadol and codeine" in sentence and not re.search(r"tramadol|codeine", drug, re.I):
+                        continue
+                    if not re.search(r"years of age", sentence):
+                        flags.append("PA")
+                        notes.append("class criteria: " + re.sub(r"[;,]", "", sentence))
+                        continue
+                if WV_AGE_PA_RE.search(sentence):
+                    flags.append("AGE")
+                    notes.append("age-limited criteria: " + re.sub(r"[;,]", "", sentence))
+            if stars:
+                found = [f for f in state.footnotes if f["stars"] == stars and f["key"] == item["key"]]
+                if not found:
+                    found = [f for f in state.footnotes if f["stars"] == stars and f["key"][0] == item["key"][0]]
+                    found = found if len(found) == 1 else []
+                for footnote in found:
+                    body = re.sub(r"(?i)prior authorization required", "prior authorization is required",
+                                  re.sub(r"[;,]", "", footnote["text"]))
+                    notes.append("footnote: " + body)
+                    if re.search(r"quantity limits? (?:may )?apply", body, re.I):
+                        flags.append("QL")
+                    if re.search(r"years of age", body) and re.search(r"\bPA\b|authori[sz]|approv", body, re.I):
+                        flags.append("AGE")
+                    if re.match(r"(?:Full )?PA criteria|Full PA", body):
+                        flags.append("PA")
+                    elif re.search(r"\bPA\b|authori[sz]|approv|appeal", body):
+                        conditions.append(f"see footnote: {body}")
+            flags = list(dict.fromkeys(flags))
+            if preferred and conditions and "PA" not in flags:
+                # A segment that starts "PA ..." is read as a conditional PA by audit-row-facts.
+                flags.append("PA")
+                notes = [f"PA condition: {re.sub(r'[;,]', '', c)}" for c in conditions] + notes
+            raw = " | ".join([t for t in (section["name"], sub["name"]) if t] + [
+                product, "Preferred Agents" if preferred else "Non-Preferred Agents"])
+            extra = {"subsection": sub["name"]} if sub["name"] else {}
+            rows.append(pdl_row(drug, preferred, section["name"], list(dict.fromkeys(notes)), flags, raw,
+                                page=item["page"], **extra))
+    return rows
+
+
+def _wv_bands(filled: list[dict[str, Any]], colours: list[tuple[float, ...]],
+              max_height: float = 10000.0) -> list[tuple[float, float]]:
+    """(top, bottom) of the full-width rects of one band colour. A bar is painted as one rect or as
+    one per cell, so widths are summed by line; a single shaded cell is not a bar."""
+    lines: dict[int, dict[tuple[int, int], tuple[float, float]]] = {}
+    for d in filled:
+        rect = d["rect"]
+        if 7.5 < rect.height < max_height and any(_near(d["fill"], colour) for colour in colours):
+            lines.setdefault(round(rect.y0), {})[(round(rect.x0), round(rect.x1))] = (rect.y0, rect.y1)
+    return [(min(y[0] for y in cells.values()), max(y[1] for y in cells.values()))
+            for cells in lines.values() if sum(x1 - x0 for x0, x1 in cells) > 600]
+
+
+def extract_westvirginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "westvirginia-pdl-mupdf"
+    state = WestVirginiaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans_marked(page)
+            header = [s for s in spans if s[4].strip() == "PREFERRED AGENTS"]
+            if not header or state.done:
+                stats["skipped_pages"].append(pn)
+                continue
+            # The column header sits higher on some pages, so the cut follows it.
+            top = header[0][3] + 1
+            # The footer is where this page prints it; a ruled row can end just above.
+            footer = min([s[1] for s in spans if s[4].startswith("Bureau for Medical") and s[1] > top]
+                         + [page.rect.height])
+            body = [s for s in spans if top < s[1] < footer - 2]
+            filled = [d for d in page.get_drawings() if d.get("fill")]
+            greys = _wv_bands(filled, [(0.85, 0.85, 0.85), (0.82, 0.82, 0.82)], 12.5)
+            # Some pages paint the criteria colour under the whole table: a band has no column rule.
+            dividers = [(d["rect"].y0 + d["rect"].y1) / 2 for d in filled
+                        if d["rect"].width < 1.5 and d["rect"].height > 5 and 290 < d["rect"].x0 < 300]
+            greens = [(a, b) for a, b in _wv_bands(filled, [(0.92, 0.94, 0.87)])
+                      if not any(a + 1 < y < b - 1 for y in dividers)]
+            rules = [d["rect"].y0 for d in filled if d["rect"].height < 1.5 and d["rect"].width > 100]
+            before = len(state.items)
+            parse_westvirginia_page(body, greys, greens, rules, state, pn)
+            if len(state.items) == before:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return westvirginia_rows(state), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
@@ -3358,6 +3795,8 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Idaho Medicaid Preferred Drug List", extract_idaho_pdf),
     ("Montana Healthcare Programs Preferred Drug List", extract_montana_pdf),
     ("Alaska Medicaid Preferred Drug List (PDL)", extract_alaska_pdf),
+    ("Wisconsin Medicaid, BadgerCare Plus Standard, and SeniorCare Preferred Drug List", extract_wisconsin_pdf),
+    ("The West Virginia Bureau for Medical Services", extract_westvirginia_pdf),
 ]
 
 

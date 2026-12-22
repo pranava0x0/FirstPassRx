@@ -1703,5 +1703,106 @@ class AlaskaPdl(unittest.TestCase):
             P.alaska_page_rows([(476.7, 75.8, 482.8, 81.1, 'ON', 'Calibri', 3.96)], 1)
 
 
+BLACK, WI_BLUE, WI_PURPLE = (0.0, 0.0, 0.0), (0.74, 0.84, 0.93), (0.7, 0.63, 0.78)
+
+
+def wi_row(y: float, name: str, status: str, mark: str = '') -> list[tuple]:
+    cells = [(20, name), (130 if mark == 'DR' else 156, mark), (184, status)]
+    return [span(x, y, text, 'ArialMT', 9) for x, text in cells if text]
+
+
+class WisconsinPdl(unittest.TestCase):
+    """Fixture modelled on the first panel of pp.2, 5, 8 and 14 of the 2026-11 Wisconsin quick reference."""
+
+    def state(self) -> "P.WisconsinState":
+        bar = lambda y: (18.0, y, 204.0, y + 9, BLACK)
+        rule = lambda y: (18.0, y, 204.0, y + 0.5, BLACK)
+        rects = [bar(20), rule(39), rule(49), rule(59), rule(69), bar(70), rule(89), rule(99),
+                 (179.0, 40.5, 204.0, 48.5, WI_PURPLE), (179.0, 50.5, 204.0, 58.5, WI_BLUE),
+                 (18.0, 80.5, 179.0, 88.5, (1.0, 0.75, 0.0))]
+        spans = [span(20, 20.5, 'Growth Hormone', 'Arial-BoldMT', 8),
+                 *wi_row(29.5, 'Genotropin*', 'P'), *wi_row(39.5, 'Norditropin', 'P'),
+                 *wi_row(49.5, 'Humatrope tablets SCN', 'NP'),
+                 span(20, 59.5, '*Products are only covered for members 12 years of age or younger', 'ArialMT', 8),
+                 span(20, 70.5, 'Antiparkinson\u2019s Agents (cont)', 'Arial-BoldMT', 8),
+                 *wi_row(79.5, 'amantadine', 'P', 'DR'), *wi_row(89.5, 'rasagiline', 'NP'),
+                 span(303, 591, 'Page 2 of 14', 'ArialMT', 9)]
+        state = P.WisconsinState()
+        P.parse_wisconsin_page(spans, rects, state, 2)
+        return state
+
+    def test_status_colour_footnotes_and_classes(self) -> None:
+        rows = {r['drug']: r for r in P.wisconsin_rows(self.state())}
+        self.assertEqual(list(rows), ['Genotropin', 'Norditropin', 'Humatrope tablets', 'amantadine', 'rasagiline'])
+        self.assertEqual((rows['Genotropin']['status'], rows['Genotropin']['flags']), ('Preferred', ['AGE']))
+        self.assertEqual((rows['Norditropin']['status'], rows['Norditropin']['flags']), ('Preferred', ['PA']))
+        self.assertIn('specific drug PA form', rows['Norditropin']['notes'])
+        humatrope = rows['Humatrope tablets']
+        self.assertEqual((humatrope['status'], humatrope['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('SCN (SeniorCare', humatrope['notes'])
+        amantadine = rows['amantadine']
+        self.assertEqual((amantadine['section'], amantadine['flags']), ("Antiparkinson's Agents", []))
+        self.assertIn('DR (diagnosis restriction)', amantadine['notes'])
+        self.assertIn('monthly change', amantadine['notes'])
+
+    def test_a_row_without_a_status_or_an_unknown_colour_fails(self) -> None:
+        rects = [(18.0, 20, 204.0, 29, BLACK), (18.0, 39, 204.0, 39.5, BLACK)]
+        title = span(20, 20.5, 'Gout Agents', 'Arial-BoldMT', 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', '')], rects, P.WisconsinState(), 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', 'NP')],
+                                   rects + [(179.0, 30.5, 204.0, 38.5, (0.1, 0.2, 0.3))], P.WisconsinState(), 8)
+
+
+class WestVirginiaPdl(unittest.TestCase):
+    """Fixture modelled on pp.7, 21, 25, 30 and 44 of the 2026-10-01 West Virginia PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [span(78, 100, 'CYTOKINE & CAM ANTAGONISTS', bold, 12), span(330, 100, '{CL/PA}', bold, 8),
+                 span(78, 114, 'CLASS PA CRITERIA: Non-preferred agents require a 90-day trial.', size=10),
+                 span(350, 130, 'ANTI-TNFs', bold, 9),
+                 span(78, 142, 'HADLIMA (adalimumab-', size=10), span(303, 142, 'ABRILADA (adalimumab-afzb)', size=10),
+                 span(78, 152, 'bwwd) HUMIRA ', size=10), span(303, 152, 'adalimumab-aacf', size=10),
+                 span(78, 162, '(adalimumab) infliximab ', size=10),
+                 span(78, 200, 'BETA BLOCKERS', bold, 12),
+                 span(78, 214, 'CLASS PA CRITERIA: Non-preferred agents require trials.', size=10),
+                 span(78, 232, 'atenolol', size=10), span(303, 232, 'TENORMIN (atenolol) TOPROL XL (metoprolol)', size=10),
+                 span(528, 232, '*Hemangeol will be authorized for infantile hemangioma.', size=10),
+                 span(78, 243, 'HEMANGEOL (propranolol)*', size=10),
+                 span(78, 270, 'MISCELLANEOUS COVERED AGENTS', bold, 12), span(78, 285, 'Abecma', size=10)]
+        state = P.WestVirginiaState()
+        P.parse_westvirginia_page(spans, [(129.0, 140.0)], [(113.0, 124.0), (213.0, 224.0)],
+                                  [125.0, 196.0, 228.0, 260.0], state, 30)
+        self.assertTrue(state.done)
+        return P.westvirginia_rows(state)
+
+    def test_columns_wraps_and_run_ons(self) -> None:
+        rows = self.rows()
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Preferred'], [
+            'HADLIMA (adalimumab-bwwd)', 'HUMIRA (adalimumab)', 'infliximab', 'atenolol', 'HEMANGEOL (propranolol)'])
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Non-preferred'], [
+            'ABRILADA (adalimumab-afzb)', 'adalimumab-aacf', 'TENORMIN (atenolol)', 'TOPROL XL (metoprolol)'])
+
+    def test_class_marks_and_starred_footnotes_set_flags(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        humira = rows['HUMIRA (adalimumab)']
+        self.assertEqual((humira['section'], humira['subsection'], humira['flags']),
+                         ('CYTOKINE & CAM ANTAGONISTS', 'ANTI-TNFs', ['PA']))
+        self.assertEqual(rows['atenolol']['flags'], [])
+        self.assertEqual(rows['TOPROL XL (metoprolol)']['flags'], ['PA'])
+        hemangeol = rows['HEMANGEOL (propranolol)']
+        self.assertEqual(hemangeol['flags'], ['PA'])
+        self.assertTrue(hemangeol['notes'].startswith('Preferred; PA condition: see footnote:'), hemangeol['notes'])
+
+    def test_only_full_width_lines_are_band_colour(self) -> None:
+        grey = (0.85, 0.85, 0.85)
+        cell = lambda x0, x1, y, h: {'rect': SimpleNamespace(x0=x0, x1=x1, y0=y, y1=y + h, height=h), 'fill': grey}
+        bars = [cell(72, 297, 215, 10), cell(297, 522, 215, 10), cell(522, 730, 215, 10), cell(522, 730, 300, 10),
+                cell(72, 730, 400, 120)]
+        self.assertEqual(P._wv_bands(bars, [grey], 12.5), [(215, 225)])
+
+
 if __name__ == '__main__':
     unittest.main()
