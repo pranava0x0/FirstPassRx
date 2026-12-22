@@ -103,6 +103,17 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   doxycycline tablet picks say "capsule" in nine cells.
   **Closed 2026-12-22:** *Closed 2026-12-22:* same change: gastric ulcer 40 mg, furosemide patient text, steroid taper warning, levothyroxine spacing, vonoprazan by indication, liothyronine as sole therapy only, cation spacing for doxycycline, ciprofloxacin and levofloxacin, 'pill' instead of 'capsule' for doxycycline. 25 picks in these topics still match no row and keep the gatherer's sig.
 
+- **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
+  `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
+  DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
+  re-check the thresholds. **Impact: medium. Effort: medium.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 19 sourced; progestogen stays a class-level summary (the only policy found covers a combination product). Sample-patient doses were not re-checked against labels.
+
+- **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
+  triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
+  Effort: medium.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 34 classes added (80 in all); pcab and potassium-chloride have no policy source. Many rest on one plan (mostly Ohio and Pennsylvania); sample-patient doses were not re-checked against labels.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
