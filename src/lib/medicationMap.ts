@@ -205,6 +205,9 @@ export type PlanPick =
 
 const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
 
+// Formulary notes also write step therapy as the bare code "ST"; "no PA/ST" is the opposite.
+const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)\s+(?:(?:PA|ST|QL)\**(?:\s*(?:\/|,|or|and)\s*)?)+/gi, ' '))
+
 /**
  * What to try instead of `drug` on this record: the plan's pick and the listed alternatives that carry no
  * barrier. Null when we hold no confirmed pick to offer, or when `drug` is the pick itself.
@@ -219,7 +222,8 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     }
   const name = preferredLabel(record.preferredAgent)
   const asked = drug ? productKey(drug, aliases) : ''
-  if (asked && asked === productKey(name, aliases)) return null
+  // Also the same name with no strength: a pick listing several forms keys apart from its own brand entry.
+  if (asked && (asked === productKey(name, aliases) || drug!.toLowerCase() === name.split(' · ')[0]!.toLowerCase())) return null
   if (coverageDenied(record)) return null
   const review = preferredPaItem(record)
   const unconfirmed = coverageUnconfirmed(record)
@@ -231,6 +235,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     .filter(
       (a) =>
         !noteRequiresReview(a.note ?? '') &&
+        !stepCoded(a.note ?? '') &&
         productKey(a.drug, aliases) !== asked &&
         !productFindings(record, a.drug).some((f) => f.item),
     )
