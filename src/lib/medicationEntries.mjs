@@ -59,6 +59,17 @@ export const SAME_PRODUCT_SALTS = {
   darifenacin: ['hydrobromide'], trospium: ['chloride'], oxybutynin: ['chloride'],
   mometasone: ['furoate'], tiotropium: ['bromide'], medroxyprogesterone: ['acetate'],
 }
+// One brand is one salt even where the generic is not: Farxiga is dapagliflozin propanediol however it is written.
+// Keyed on the brand word, which a "(generic Farxiga)" label has already lost.
+const BRAND_SALTS = { farxiga: 'propanediol' }
+// Words that describe a product already named by its molecules: "SYNJARDY (empagliflozin-metformin combo)".
+// "Generic" is not one of these: it tells the generic from the brand (dropReferenceBrand).
+const DESCRIPTORS = new Set(['combo', 'combination'])
+// "benazepril, benazepril/HCTZ (Lotensin, Lotensin HCT)" repeats its molecule and so lists two products.
+const listsTwo = (label) => {
+  const ws = words(String(label).split(' · ')[0]).filter((w) => w.length > 6 && !FORM[w] && !KEEP_FORM.has(w))
+  return new Set(ws).size < ws.length
+}
 // The optional salts a product's labels carry. A salt counts only when it directly follows its molecule every
 // time it appears, so another drug's salt in a combination or a list stays ("mometasone; fluticasone furoate").
 // A label naming the molecule with and without the salt ("Risedronate sodium and risedronate DR") lists two
@@ -223,7 +234,7 @@ export function brandAliases(records, labels) {
     const real = [...forms].filter(Boolean)
     if (forms.has('') && real.length === 1 && !mixes(b, real[0])) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
   }
-  // Last, the optional salts leave each finished product, so an entry moves whole: "atorvastatin calcium ~po"
+  // Last, the optional salts and descriptor words leave each finished product, so an entry moves whole: "atorvastatin calcium ~po"
   // becomes "atorvastatin ~po". A spelling that is still without any form then joins the only form its other
   // spellings name ("Crestor (rosuvastatin calcium)"), under the same refusals; one with a kept form word stays.
   const labelsOf = new Map()
@@ -234,8 +245,13 @@ export function brandAliases(records, labels) {
   }
   const finals = new Map()
   for (const [r, ls] of labelsOf) {
-    const salts = optionalSalts(ls)
-    finals.set(r, salts.size ? resolve(r.split(' ').filter((w) => !salts.has(w)).join(' ')) : r)
+    const ws = r.split(' ')
+    const drop = new Set([...DESCRIPTORS, ...optionalSalts(ls), ...ws.map((w) => BRAND_SALTS[w]).filter(Boolean)])
+    const kept = ws.filter((w) => !drop.has(w))
+    const to = kept.length < ws.length && kept.some((w) => !isForm(w)) ? resolve(kept.join(' ')) : r
+    // "Lotensin HCT (benazepril/HCTZ combo)" never joins an entry made only of two-product labels
+    const there = ws.some((w) => DESCRIPTORS.has(w)) ? [...(labelsOf.get(to) ?? [])] : []
+    finals.set(r, there.length && there.every(listsTwo) ? r : to)
   }
   const finalForms = new Map()
   for (const f of finals.values()) {
