@@ -8,9 +8,11 @@ import {
   letterHeader,
   patientLines,
   preferredAlternatives,
+  withBlank,
   type PaRequestInput,
   type Prescriber,
 } from './paRequest'
+import { letterLawLines, type PaRules } from './paRules'
 
 const BARRIER_LABEL: Record<PaItem['outcome'], string> = {
   pa: 'prior authorization',
@@ -180,7 +182,8 @@ export function buildPrescriberAppeal(
   input: PaRequestInput,
   prescriber: Prescriber = EMPTY_PRESCRIBER,
   date = '[Date]',
-  stateCode = '',
+  /** Verified state law for this plan (paRules.ts); null while loading. */
+  rules: PaRules | null = null,
 ): string {
   const level = appealLevel(payer)
   const dx = diagnosisPhrase(input.diagnosis)
@@ -200,7 +203,8 @@ export function buildPrescriberAppeal(
     '',
     'Response to that reason, point by point:',
     '',
-    ...clinicalBody(item, payer, input, stateCode),
+    ...clinicalBody(item, payer, input),
+    ...withBlank(letterLawLines(rules, item, input.expedited, 'appeal')),
   ]
   if (input.denial.newInfo.trim()) {
     lines.push(`New since the original request: ${input.denial.newInfo.trim()}`, '')

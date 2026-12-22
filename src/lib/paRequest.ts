@@ -1,4 +1,5 @@
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
+import { letterLawLines, type PaRules } from './paRules'
 
 /**
  * Prescriber-side prior authorization REQUEST (before any denial), as opposed to
@@ -414,48 +415,6 @@ export function paWarnings(input: PaRequestInput): string[] {
   return out
 }
 
-/**
- * State step-therapy exception laws for fully insured commercial plans, read on the state's own
- * code or regulator page (2026-12-14). Only primary-verified states are listed; self-funded
- * employer (ERISA) plans are exempt everywhere. Research trail: docs/pa-drafting/letter-quality-2026-12.md.
- */
-export const STEP_THERAPY_LAW: Record<string, { cite: string; url: string; clock: string }> = {
-  KY: { cite: 'KRS 304.17A-163', url: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54758', clock: '48 hours; no answer counts as a grant' },
-  MA: { cite: 'M.G.L. c. 176O §12A', url: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter176O/Section12A', clock: '3 business days once the plan has the information it needs, 24 hours when delay risks the patient’s health; no answer counts as a grant' },
-  NY: { cite: 'N.Y. Ins. Law §4903(c-1)–(c-3)', url: 'https://www.dfs.ny.gov/apps_and_licensing/health_insurers/qa_step_therapy_legislation', clock: '72 hours, 24 hours when urgent; no answer counts as an override' },
-  OH: { cite: 'Ohio Rev. Code 3901.832', url: 'https://codes.ohio.gov/ohio-revised-code/section-3901.832', clock: '10 calendar days, 48 hours when urgent; no answer counts as a grant' },
-  VA: { cite: 'Va. Code §38.2-3407.9:05', url: 'https://law.lis.virginia.gov/vacode/title38.2/chapter34/section38.2-3407.9:05/', clock: '72 hours, 24 hours in exigent circumstances' },
-  WA: { cite: 'RCW 48.43.420', url: 'https://app.leg.wa.gov/RCW/default.aspx?cite=48.43.420', clock: '3 business days, 1 business day when urgent; no answer counts as a grant' },
-}
-
-/** Illinois banned step therapy for state-regulated plans from 2026-01-01 (P.A. 103-0650); PA is still allowed. */
-const IL_STEP_BAN = 'Illinois bars step therapy in state-regulated plans from January 1, 2026 (Public Act 103-0650); prior authorization is still allowed.'
-
-const isCommercial = (payer: PayerMeta) => payer.marketSegment === 'commercial-exchange' || payer.marketSegment === 'commercial-employer'
-
-/**
- * How long the plan has to answer, by benefit type. Only cites rules that apply to PHARMACY
- * prior authorization — CMS-0057-F's 72h/7-day timeframes exclude drugs, so they are not used.
- */
-export function responseClock(payer: PayerMeta, stateCode: string): string {
-  switch (payer.marketSegment) {
-    case 'medicaid-ffs':
-    case 'medicaid-mco':
-      return 'Medicaid must answer a drug PA within 24 hours, and the pharmacy can dispense at least a 72-hour emergency supply while it is pending (42 U.S.C. §1396r-8(d)(5)).'
-    case 'medicare-part-d':
-      return 'Part D plans must decide within 72 hours (standard) or 24 hours (expedited), counted from receipt of the prescriber’s supporting statement for exception requests (42 CFR 423.568, 423.572). If the statement never arrives, the request can be denied after 14 days.'
-    default: {
-      const law = STEP_THERAPY_LAW[stateCode]
-      const step = law ? ` Step-therapy exceptions: ${law.clock} (${law.cite}).` : stateCode === 'IL' ? ` ${IL_STEP_BAN}` : ''
-      return stateCode === 'MA'
-        ? `Massachusetts: a fully insured plan that does not answer the standard PA form within 2 business days is deemed to approve it (M.G.L. c. 176O §25).${step} Self-funded employer plans are not covered by state law.`
-        : law || stateCode === 'IL'
-          ? `Fully insured plans only; self-funded employer plans are not covered by state law.${step}`
-          : 'Commercial deadlines depend on state law and whether the plan is fully insured or self-funded. Check the plan’s PA page; ask for expedited review only when delay risks the patient’s health.'
-    }
-  }
-}
-
 /** One line naming every intake channel the plan publishes, e.g. "fax 877-208-7428 · phone …". */
 export function submissionLine(payer: PayerMeta): string {
   const sub = payer.paSubmission
@@ -514,7 +473,7 @@ const EPONYM =
   /^(?:[A-Z][a-z]+['’]s?\b|(?:Addison|Alzheimer|Behcet|Behçet|Crohn|Cushing|Graves|Hashimoto|Hodgkin|Huntington|Meniere|Paget|Parkinson|Raynaud|Sjogren|Sjögren|Still|Tourette|Wilson)\b)/
 
 /** One sentence that states the grounds the rows establish, in the exception standard's own terms. */
-export function groundsSentence(item: PaItem, payer: PayerMeta, input: PaRequestInput, stateCode = ''): string {
+export function groundsSentence(item: PaItem, payer: PayerMeta, input: PaRequestInput): string {
   const rows = argued(input.steps).filter(stepComplete)
   const by = (o: StepOutcome) => rows.filter((s) => s.outcome === o).map((s) => s.drug)
   // A legal standard is claimed only when every one of the plan's own drugs is answered with a
@@ -535,10 +494,6 @@ export function groundsSentence(item: PaItem, payer: PayerMeta, input: PaRequest
       item.outcome === 'nonformulary'
         ? ' The covered formulary alternatives would not be as effective for this patient or would have adverse effects, which is the Part D exception standard (42 CFR 423.578(b)).'
         : ' The required step drugs have been ineffective or would have adverse effects for this patient, which is the Part D exception standard (42 CFR 423.578(b)).'
-  }
-  const law = STEP_THERAPY_LAW[stateCode]
-  if (planCleared && law && isCommercial(payer) && item.outcome === 'step') {
-    sentence += ` To the extent this plan is subject to ${law.cite}, these facts meet its step-therapy exception grounds.`
   }
   return sentence
 }
@@ -615,7 +570,7 @@ function enclosures(input: PaRequestInput, extra: string[] = []): string {
  * The clinical body shared by the request and the prescriber appeal: findings, criteria,
  * history, response, rationale, grounds, urgency. Blank optional sections are left out.
  */
-export function clinicalBody(item: PaItem, payer: PayerMeta, input: PaRequestInput, stateCode = ''): string[] {
+export function clinicalBody(item: PaItem, payer: PayerMeta, input: PaRequestInput): string[] {
   const lines: string[] = []
   if (input.findings.trim()) lines.push(`Clinical findings: ${input.findings.trim()}`, '')
   lines.push(...criteriaLines(item, input), '')
@@ -633,7 +588,7 @@ export function clinicalBody(item: PaItem, payer: PayerMeta, input: PaRequestInp
   lines.push(
     `Why ${item.drug}: ${fill(input.rationale, '[Why this drug for this patient: severity, relevant history, guideline or label support.]')}`,
   )
-  const grounds = groundsSentence(item, payer, input, stateCode)
+  const grounds = groundsSentence(item, payer, input)
   if (grounds) lines.push(grounds)
   lines.push('')
   if (input.expedited) {
@@ -691,7 +646,8 @@ export function buildPaRequest(
   sourceUrls: { submission?: string[]; criteria?: string[] } = {},
   prescriber: Prescriber = EMPTY_PRESCRIBER,
   date = '[Date]',
-  stateCode = '',
+  /** Verified decision clock and state law for this plan (paRules.ts); null while loading. */
+  rules: PaRules | null = null,
 ): string {
   void record
   void drugClass
@@ -712,7 +668,8 @@ export function buildPaRequest(
     '',
     opening,
     '',
-    ...clinicalBody(item, payer, input, stateCode),
+    ...clinicalBody(item, payer, input),
+    ...withBlank(letterLawLines(rules, item, input.expedited, 'request')),
     `Please approve ${item.drug} for ${fill(input.duration, '[duration]')}. ${contactLine(prescriber)}`,
     '',
     enclosures(input),
@@ -727,6 +684,9 @@ export function buildPaRequest(
   if (refs.length) lines.push('', ...refs)
   return lines.join('\n')
 }
+
+/** Lines followed by a blank line, or nothing. */
+export const withBlank = (lines: string[]): string[] => (lines.length ? [...lines, ''] : [])
 
 /** Fax cover sheet: page 1 of the PDF when the plan publishes a fax number. */
 export function buildFaxCover(payer: PayerMeta, item: PaItem, prescriber: Prescriber, date: string, kind: RequestKind, pages = '[ ]'): string {

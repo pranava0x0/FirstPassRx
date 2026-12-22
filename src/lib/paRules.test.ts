@@ -1,0 +1,209 @@
+import { describe, it, expect } from 'vitest'
+import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
+import rulesJson from '../data/pa-state-rules.json'
+import { letterLawLines, paRules, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
+import { buildPaRequest, emptyPaRequest } from './paRequest'
+import { buildPrescriberAppeal } from './appealLetter'
+
+const real = rulesJson as unknown as PaStateRulesFile
+const SEGMENTS: PayerMeta['marketSegment'][] = ['medicaid-ffs', 'medicaid-mco', 'commercial-exchange', 'commercial-employer', 'medicare-part-d']
+
+const step = (over: Record<string, unknown> = {}) => ({
+  hasLaw: true,
+  citation: 'Test Code § 1',
+  url: 'https://law.example.gov/1',
+  appliesTo: 'Insurers and HMOs',
+  exceptionGrounds: ['required drug contraindicated', 'patient stable on current drug'],
+  standardDeadline: '72 hours',
+  urgentDeadline: '24 hours (exigent circumstances)',
+  deemedApproved: true,
+  quote: 'shall grant within 72 hours',
+  verified: true,
+  ...over,
+})
+const pa = (over: Record<string, unknown> = {}) => ({
+  standardDeadline: '2 business days',
+  urgentDeadline: '24 hours',
+  citation: 'Test Code § 2',
+  url: 'https://law.example.gov/2',
+  verified: true,
+  ...over,
+})
+const file = (stepTherapy: object, paDecision: object): PaStateRulesFile => ({
+  meta: real.meta,
+  states: { ZZ: { code: 'ZZ', name: 'Testland', stepTherapy, paDecision } as PaStateRulesFile['states'][string] },
+})
+
+describe('paRules decision clock', () => {
+  it('gives every Medicaid plan the federal 24-hour rule, whatever the state says', () => {
+    for (const seg of ['medicaid-ffs', 'medicaid-mco'] as const) {
+      const r = paRules(file(step(), pa()), 'ZZ', seg)
+      expect(r.clock?.source).toBe('medicaid')
+      expect(r.clock?.standardDeadline).toBe('24 hours')
+      expect(r.clock?.citation).toBe('42 U.S.C. § 1396r-8(d)(5)')
+      expect(r.stepLaw).toBeUndefined()
+    }
+  })
+
+  it('gives Part D the federal 72/24-hour rule and no state law', () => {
+    const r = paRules(file(step(), pa()), 'ZZ', 'medicare-part-d')
+    expect(r.clock).toMatchObject({ source: 'partD', standardDeadline: '72 hours', urgentDeadline: '24 hours' })
+    expect(r.stepLaw).toBeUndefined()
+  })
+
+  it('uses a verified state clock for exchange plans, else the Marketplace exception rule', () => {
+    expect(paRules(file(step(), pa()), 'ZZ', 'commercial-exchange').clock).toMatchObject({ source: 'state', citation: 'Test Code § 2', erisaCaveat: false })
+    expect(paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-exchange').clock).toMatchObject({ source: 'marketplace', citation: '45 CFR § 156.122(c)' })
+  })
+
+  it('uses a verified state clock for employer plans with the ERISA caveat, else nothing', () => {
+    expect(paRules(file(step(), pa()), 'ZZ', 'commercial-employer').clock).toMatchObject({ source: 'state', label: 'Testland law', erisaCaveat: true })
+    expect(paRules(file(step(), pa({ verified: false })), 'ZZ', 'commercial-employer').clock).toBeUndefined()
+    expect(paRules(file(step(), pa()), 'XX', 'commercial-employer').clock).toBeUndefined()
+  })
+
+  it('treats deadline text that records an absence as no clock', () => {
+    const none = pa({ standardDeadline: 'No drug-specific PA decision clock found in Ch. 1369' })
+    expect(paRules(file(step(), none), 'ZZ', 'commercial-employer').clock).toBeUndefined()
+    const unread = pa({ urgentDeadline: 'expedited reviews addressed in 58-50-61(e); figure not read' })
+    expect(paRules(file(step(), unread), 'ZZ', 'commercial-employer').clock?.urgentDeadline).toBeUndefined()
+    // "no later than" is a clock, not an absence.
+    expect(paRules(file(step(), pa({ standardDeadline: 'no later than two business days' })), 'ZZ', 'commercial-employer').clock?.standardDeadline).toBe('no later than two business days')
+  })
+
+  it('returns nothing for an unknown segment', () => {
+    expect(paRules(file(step(), pa()), 'ZZ', 'tricare')).toEqual({})
+  })
+})
+
+describe('paRules step-therapy law', () => {
+  it('returns a verified law for commercial plans only', () => {
+    const law = paRules(file(step(), pa()), 'ZZ', 'commercial-employer').stepLaw
+    expect(law).toMatchObject({ citation: 'Test Code § 1', ban: false, standardDeadline: '72 hours', deemedApproved: true, erisaCaveat: true })
+    expect(law?.grounds).toEqual(['required drug contraindicated', 'patient stable on current drug'])
+    expect(paRules(file(step(), pa()), 'ZZ', 'commercial-exchange').stepLaw?.erisaCaveat).toBe(false)
+  })
+
+  it('ignores an unverified entry and a state with no law', () => {
+    expect(paRules(file(step({ verified: false }), pa()), 'ZZ', 'commercial-employer').stepLaw).toBeUndefined()
+    expect(paRules(file(step({ hasLaw: false }), pa()), 'ZZ', 'commercial-employer').stepLaw).toBeUndefined()
+    expect(paRules(file(step({ hasLaw: null }), pa()), 'ZZ', 'commercial-employer').stepLaw).toBeUndefined()
+  })
+
+  it('never says deemed approved unless the entry does', () => {
+    for (const deemedApproved of [false, null, undefined]) {
+      expect(paRules(file(step({ deemedApproved }), pa()), 'ZZ', 'commercial-employer').stepLaw?.deemedApproved).toBe(false)
+    }
+  })
+
+  it('keeps a group-only law off exchange plans', () => {
+    const group = step({ appliesTo: 'Group health insurance policies and plans other than small group' })
+    expect(paRules(file(group, pa()), 'ZZ', 'commercial-exchange').stepLaw).toBeUndefined()
+    expect(paRules(file(group, pa()), 'ZZ', 'commercial-employer').stepLaw).toBeDefined()
+    const both = step({ appliesTo: 'insurers delivering individual or group policies' })
+    expect(paRules(file(both, pa()), 'ZZ', 'commercial-exchange').stepLaw).toBeDefined()
+  })
+
+  it('reads a ban as a ban: the statute quoted, no grounds or deadline', () => {
+    const ban = step({ exceptionGrounds: ['NOT AN EXCEPTION STATUTE: step therapy requirements are prohibited outright', 'other'], quote: 'No plan shall impose step therapy requirements.' })
+    const law = paRules(file(ban, pa()), 'ZZ', 'commercial-employer').stepLaw!
+    expect(law).toMatchObject({ ban: true, grounds: [], standardDeadline: undefined, deemedApproved: false })
+    expect(stepLawSentence(law, false)).toBe('If this plan is subject to Test Code § 1, it may not require step therapy ("No plan shall impose step therapy requirements"). Please review this request without a step requirement.')
+  })
+
+  it('is shown for step barriers only', () => {
+    const r = paRules(file(step(), pa()), 'ZZ', 'commercial-employer')
+    expect(stepLawFor(r, { outcome: 'step' } as PaItem)).toBeDefined()
+    expect(stepLawFor(r, { outcome: 'pa' } as PaItem)).toBeUndefined()
+    expect(stepLawFor(null, { outcome: 'step' } as PaItem)).toBeUndefined()
+  })
+})
+
+describe('letterLawLines', () => {
+  const r = (seg: PayerMeta['marketSegment'], s = step()) => paRules(file(s, pa()), 'ZZ', seg)
+  const stepItem = { outcome: 'step' } as PaItem
+  const paItem = { outcome: 'pa' } as PaItem
+
+  it('asks for a decision within the statute’s own deadline, conditional on plan type', () => {
+    expect(letterLawLines(r('commercial-employer'), stepItem, false, 'request')).toEqual([
+      'If this plan is subject to Test Code § 1, please decide this step-therapy exception within the time that law sets (72 hours).',
+    ])
+    expect(letterLawLines(r('commercial-employer'), stepItem, true, 'appeal')[0]).toMatch(/\(24 hours \(exigent circumstances\); standard: 72 hours\)/)
+    expect(letterLawLines(r('commercial-employer', step({ standardDeadline: null })), stepItem, false, 'request')[0]).not.toMatch(/within/)
+  })
+
+  it('cites the Medicaid 24-hour rule in a Medicaid request, not in an appeal', () => {
+    expect(letterLawLines(r('medicaid-mco'), stepItem, false, 'request')).toEqual([
+      'Federal Medicaid law requires a response to a prior authorization request within 24 hours (42 U.S.C. § 1396r-8(d)(5)).',
+    ])
+    expect(letterLawLines(r('medicaid-mco'), paItem, false, 'appeal')).toEqual([])
+  })
+
+  it('adds nothing when no rule applies', () => {
+    expect(letterLawLines(r('commercial-employer'), paItem, false, 'request')).toEqual([])
+    expect(letterLawLines(r('medicare-part-d'), stepItem, false, 'request')).toEqual([])
+    expect(letterLawLines(null, stepItem, false, 'request')).toEqual([])
+  })
+})
+
+describe('pa-state-rules.json, every state and segment', () => {
+  const record = {
+    payerId: 'p', classId: 'sglt2',
+    preferredAgent: { inn: 'empagliflozin', brand: 'Jardiance', genericAvailable: false },
+    alternatives: [], paRequired: [], boglActive: false, boglNote: null, verification: 'verified', verificationNote: '', sourceIds: ['x'], lastReviewed: '2026-12-22',
+  } as unknown as FormularyRecord
+  const drugClass = { id: 'sglt2', name: 'SGLT2 inhibitor' } as ClassMeta
+  const payer = (marketSegment: PayerMeta['marketSegment']): PayerMeta =>
+    ({ id: 'p', name: 'Plan', shortName: 'Plan', productName: 'Plan PDL', marketSegment, formularyId: 'PDL-1', formularyUrl: 'https://example.com', sourceIds: ['x'] }) as PayerMeta
+
+  it('shows only verified state entries, and their own deadline text', () => {
+    for (const [code, st] of Object.entries(real.states)) {
+      for (const seg of SEGMENTS) {
+        const r = paRules(real, code, seg)
+        if (r.clock?.source === 'state') {
+          expect(st.paDecision.verified, `${code} paDecision`).toBe(true)
+          expect(r.clock.citation).toBe(st.paDecision.citation)
+          expect(st.paDecision.standardDeadline).toBe(r.clock.standardDeadline)
+        }
+        if (r.stepLaw) {
+          expect(st.stepTherapy.verified, `${code} stepTherapy`).toBe(true)
+          expect(st.stepTherapy.hasLaw).toBe(true)
+          expect(r.stepLaw.citation).toBe(st.stepTherapy.citation)
+          if (r.stepLaw.standardDeadline) expect(r.stepLaw.standardDeadline).toBe(st.stepTherapy.standardDeadline)
+          if (r.stepLaw.deemedApproved) expect(st.stepTherapy.deemedApproved).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('never puts an unverified citation in a request or appeal letter', () => {
+    const item: PaItem = { drug: 'Steglatro', sourceIds: ['x'], outcome: 'step', reason: 'Step therapy required' }
+    for (const [code, st] of Object.entries(real.states)) {
+      const verified = new Set([st.stepTherapy.verified && st.stepTherapy.citation, st.paDecision.verified && st.paDecision.citation].filter(Boolean))
+      const unverified = [
+        !st.stepTherapy.verified && st.stepTherapy.citation,
+        !st.paDecision.verified && st.paDecision.citation,
+      ].filter((c): c is string => typeof c === 'string' && !verified.has(c))
+      for (const seg of SEGMENTS) {
+        const rules = paRules(real, code, seg)
+        const input = emptyPaRequest(record, item)
+        const letters = [
+          buildPaRequest(record, item, payer(seg), drugClass, input, {}, undefined, '[Date]', rules),
+          buildPrescriberAppeal(item, payer(seg), input, undefined, '[Date]', rules),
+        ]
+        for (const text of letters) for (const c of unverified) expect(text, `${code} ${seg}`).not.toContain(c)
+      }
+    }
+  })
+
+  it('cites a verified state law in a commercial step letter and nothing new where there is none', () => {
+    const item: PaItem = { drug: 'Steglatro', sourceIds: ['x'], outcome: 'step', reason: 'Step therapy required' }
+    const input = emptyPaRequest(record, item)
+    const letter = (code: string, seg: PayerMeta['marketSegment']) =>
+      buildPaRequest(record, item, payer(seg), drugClass, input, {}, undefined, '[Date]', paRules(real, code, seg))
+    expect(letter('VA', 'commercial-employer')).toMatch(/If this plan is subject to Va\. Code § 38\.2-3407\.9:05, please decide this step-therapy exception within the time that law sets \(72 hours of receipt/)
+    // Alabama has no verified step-therapy law: the letter reads as it did before this feature.
+    expect(letter('AL', 'commercial-employer')).toBe(buildPaRequest(record, item, payer('commercial-employer'), drugClass, input))
+    expect(letter('AL', 'medicaid-ffs')).toMatch(/within 24 hours \(42 U\.S\.C\. § 1396r-8\(d\)\(5\)\)/)
+  })
+})
