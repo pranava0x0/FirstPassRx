@@ -13,7 +13,7 @@ export function csvCell(value: string): string {
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
 }
 
-/** One row per plan cell of the map, CRLF line ends. */
+/** One row per plan cell of the map, CRLF line ends, behind a byte-order mark so Excel reads it as UTF-8. */
 export function medMapCsv(map: MedMap, version: string = meta.version): string {
   const rows = map.states.flatMap((state) =>
     state.plans.flatMap((plan) =>
@@ -35,7 +35,7 @@ export function medMapCsv(map: MedMap, version: string = meta.version): string {
       ]),
     ),
   )
-  return [HEADER, ...rows].map((r) => r.map(csvCell).join(',') + '\r\n').join('')
+  return '\uFEFF' + [HEADER, ...rows].map((r) => r.map(csvCell).join(',') + '\r\n').join('')
 }
 
 export function medMapCsvName(map: MedMap, version: string = meta.version): string {
