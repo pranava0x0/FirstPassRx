@@ -113,16 +113,18 @@ const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior[- ]auth\w*)\b(?!\s
 const ALT_NOT_COVERED = /^\s*(?:Tier \d\s*(?:\/\s*|\s+))?non[- ]?formulary\b/i
 
 // Requirements written without the words PA or step: "trial and failure of a preferred TNF blocker",
-// "requires a failed trial of one preferred agent", "class criteria apply" (Nebraska), "two-triptan trial requirement".
-const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b/i
+// "requires a failed trial of one preferred agent", "class criteria apply" (Nebraska), "two-triptan trial requirement",
+// "Preferred after trial of or intolerance to Lantus", "after 2 adequate trials of at least two preferred triptans".
+const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b|\bafter\b[^.;]{0,90}\b(?:trials?|treatment failure|intolerance)\b/i
 
 /** Clauses that speak of another product, a page, or a negated list, removed before looking for a requirement. */
 function ownRequirementText(note: string): string {
   return note
     .replace(/\bstep-therapy\b/gi, 'step therapy')
     .replace(/\bprior-authorization\b/gi, 'prior authorization')
-    // "alternative dosage forms require PA", "capsules are listed under Requires PA", "brand Silenor is PA"
-    .replace(/\b(?:alternative dosage forms?|other (?:forms?|strengths)|capsules?|brand \w+|generic [\w ]+?|vial form)\b[^;.()]*?\b(?:requires? (?:[\w/]+ )?PA|(?:is|are) (?:listed under )?(?:Requires )?PA)\b/gi, ' ')
+    // "capsules are listed under Requires PA", "brand Silenor is PA". Not "alternative dosage form requires PA":
+    // on the lists that print it (Montana, Idaho) the marker sits on the listed suspension, ODT or injection itself.
+    .replace(/\b(?:other (?:forms?|strengths)|capsules?|brand \w+|generic [\w ]+?|vial form)\b[^;.()]*?\b(?:requires? (?:[\w/]+ )?PA|(?:is|are) (?:listed under )?(?:Requires )?PA)\b/gi, ' ')
     // "no quantity limit, prior authorization, or step therapy shown", "no tier, PA or ST flag printed"
     .replace(/\bno [\w ]+?(?:, [\w -]+?)*,? (?:or )?(?:prior auth\w*|PA|ST|step therapy)\b[^;.()]*/gi, ' ')
     // a page reference, not a requirement
