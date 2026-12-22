@@ -1,0 +1,1067 @@
+{
+ "capturedAt": "2026-12-22",
+ "datasets": [
+  {
+   "id": "wa-oic-pa-report",
+   "title": "2025 Health plan prior authorization data report (Jan. 1, 2026)",
+   "publisher": "Washington Office of the Insurance Commissioner",
+   "url": "https://www.insurance.wa.gov/sites/default/files/2026-03/2026-prior-authorization-report_0.pdf",
+   "dataYear": 2024,
+   "scope": "WA fully insured carriers (15 sent drug data)",
+   "refresh": "annual (report each Jan. 1)",
+   "machineReadable": false,
+   "howToFetch": "curl -sL -A \"Mozilla/5.0\" -o wa.pdf <url>; drug tables on pp.23-29",
+   "fields": [
+    "drug",
+    "brands",
+    "requests",
+    "approvals",
+    "percentApproved",
+    "carrierCount",
+    "avgStandardResponseHours"
+   ],
+   "quality": "official",
+   "notes": "Top-10-per-carrier reporting, so totals are floors. raw/wa-oic-2026-pa-report.pdf sha256 87557f763934e4c0f30612d8c4486c6030e72eee4316ee913c28ab7c3f53b876 size 846342"
+  },
+  {
+   "id": "wa-oic-pa-open-data",
+   "title": "Health Plan Prior Authorization Data (data.wa.gov fysr-7kwx)",
+   "publisher": "Washington OIC via data.wa.gov",
+   "url": "https://data.wa.gov/resource/fysr-7kwx.csv?$limit=50000",
+   "dataYear": 2024,
+   "scope": "WA fully insured carriers, anonymized carrier letters, 2020-2024",
+   "refresh": "annual (last updated 2026-05-08)",
+   "machineReadable": true,
+   "howToFetch": "curl -sL \"https://data.wa.gov/resource/fysr-7kwx.csv?\\$limit=50000\"; filter code_type in (GPI10, NDC9)",
+   "fields": [
+    "carrier",
+    "year",
+    "request",
+    "code_type",
+    "code",
+    "drug_name",
+    "drug_brand_names",
+    "number_of_requests_per_code",
+    "approval_rate",
+    "initially_denied_then_approved",
+    "standard_avg_response_time"
+   ],
+   "quality": "official",
+   "notes": "9,323 rows. Drug rows exist for 2022-2024. raw/wa-oic-pa-data-fysr-7kwx.csv sha256 e71aac0952b833bd3dae4b892c549ed17726632705350646ebf012ce4f5505fe size 2621050"
+  },
+  {
+   "id": "ma-doi-pa-exam",
+   "title": "Massachusetts Health Insurance Prior Authorization Practices (examination report, Jan 2026)",
+   "publisher": "Massachusetts Division of Insurance",
+   "url": "https://www.mass.gov/doc/examination-report-massachusetts-health-insurance-prior-authorization-practices-2023-and-2024-data-years-issued-2026/download",
+   "dataYear": 2024,
+   "scope": "MA fully insured, 14 carriers",
+   "refresh": "irregular (special examination)",
+   "machineReadable": false,
+   "howToFetch": "node fetch with browser UA (curl gets interstitial)",
+   "fields": [
+    "category",
+    "requests",
+    "percentApproved"
+   ],
+   "quality": "official",
+   "notes": "Drug categories only (generic/brand/specialty/medical-benefit). raw/ma-doi-pa-exam-2026.pdf sha256 58af45973a1fd200aa7d9d1c9300ac24c687a52e6a054af2211daea2de94e5e7 size 1609771"
+  },
+  {
+   "id": "co-carrier-pa-stats",
+   "title": "Colorado carrier prior authorization statistics (DOI Regulation 4-2-101)",
+   "publisher": "Each Colorado carrier (UHC, Cigna, ...)",
+   "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/utilization/2025-CO-Prior-Auth-Stats.pdf",
+   "dataYear": 2025,
+   "scope": "CO-sitused commercial policies, per carrier",
+   "refresh": "annual",
+   "machineReadable": false,
+   "howToFetch": "curl -sL -A Mozilla/5.0 each carrier PDF",
+   "fields": [
+    "serviceCategory",
+    "requests",
+    "approved",
+    "denied",
+    "denialReason",
+    "appealsUpheld",
+    "appealsReversed"
+   ],
+   "quality": "official",
+   "notes": "Category level ('Prescription drugs'), no drug names. UHC raw/co-uhc-2025.pdf sha256 b686434a063cdf0620366b3982aa1dcae4e0fd29ab4ab27ed8cedcc7df794559 size 125192; Cigna https://www.cigna.com/static/www-cigna-com/docs/colorado-annual-prior-authorization-statistics-2025.pdf raw/co-cigna-2025.pdf sha256 bdf4bde56ee84983aa1123a3de3f42ded43d324f701725eff9969ddc3ec98ed2 size 82002"
+  },
+  {
+   "id": "mn-carrier-pa-stats",
+   "title": "Minnesota carrier prior authorization statistics CY2025 (Cigna)",
+   "publisher": "Cigna (per Minn. Stat. 62M.19)",
+   "url": "https://www.cigna.com/static/www-cigna-com/docs/minnesota-annual-prior-authorization-statistics-2025.pdf",
+   "dataYear": 2025,
+   "scope": "Cigna MN fully insured",
+   "refresh": "annual",
+   "machineReadable": false,
+   "howToFetch": "curl -sL -A Mozilla/5.0; PyMuPDF find_tables()",
+   "fields": [
+    "procedureOrDrug",
+    "diagnosis",
+    "approvals",
+    "denials",
+    "denialReason",
+    "appealsApproved",
+    "appealsDenied",
+    "approvedByIRO"
+   ],
+   "quality": "official",
+   "notes": "Drug-level rows exist but volumes tiny. Other MN carriers (BCBS MN, HealthPartners, Medica, UCare) not yet collected. raw/mn-cigna-2025.pdf sha256 8d902f6698566d0391a52b0c423ec58dc5363520c460a206ec1509535b53cf48 size 536407"
+  },
+  {
+   "id": "medicaid-dur-ffs-2023",
+   "title": "National Medicaid FFS DUR FFY 2023 Annual Report",
+   "publisher": "CMS",
+   "url": "https://www.medicaid.gov/medicaid/prescription-drugs/downloads/2023-dur-ffs-summary-report.pdf",
+   "dataYear": 2023,
+   "scope": "Medicaid FFS, 50 states + DC",
+   "refresh": "annual (FFY 2024 not yet posted)",
+   "machineReadable": false,
+   "howToFetch": "node fetch with browser UA; Table 29 p.35",
+   "fields": [
+    "topPADrugNames",
+    "topPAClasses",
+    "topDenialReasons",
+    "topPaid",
+    "topClaims"
+   ],
+   "quality": "official",
+   "notes": "Ranked names only (weighted by state enrollment), no counts. raw/medicaid-dur-ffs-2023-summary.pdf sha256 957a94258b69da317529dce52dd5270b9299cf911230b02d1ce87a1435663a2b size 4464759"
+  },
+  {
+   "id": "medicaid-dur-mcp-2023",
+   "title": "National Medicaid MCP FFY 2023 DUR Annual Report",
+   "publisher": "CMS",
+   "url": "https://www.medicaid.gov/medicaid/prescription-drugs/downloads/2023-dur-mcp-summary-report.pdf",
+   "dataYear": 2023,
+   "scope": "215 Medicaid managed care plans",
+   "refresh": "annual",
+   "machineReadable": false,
+   "howToFetch": "node fetch with browser UA; Table 28 p.33",
+   "fields": [
+    "topPADrugNames",
+    "topPAClasses",
+    "topDenialReasons",
+    "topPaid",
+    "topClaims"
+   ],
+   "quality": "official",
+   "notes": "Ranked names only. raw/medicaid-dur-mcp-2023-summary.pdf sha256 9cb8517fb6e7708baeba8309d461e42f11923df86ada7a6c4de0cf92ff08a016 size 4828846"
+  },
+  {
+   "id": "partd-ire-fact-sheets",
+   "title": "Fact Sheets: Part D Reconsideration Appeals Data (quarterly)",
+   "publisher": "CMS / Part D IRE (C2C Innovative Solutions)",
+   "url": "https://www.cms.gov/medicare/appeals-and-grievances/medprescriptdrugapplgriev/downloads/fact-sheets-part-d-reconsideration-appeals-data-.zip",
+   "dataYear": 2025,
+   "scope": "Medicare Part D (MAPD, PDP, employer), national",
+   "refresh": "quarterly (CY2017Q1-CY2026Q1)",
+   "machineReadable": false,
+   "howToFetch": "node fetch with browser UA, unzip, PyMuPDF",
+   "fields": [
+    "appealType",
+    "planDenialReason",
+    "cases",
+    "substantiveCases",
+    "reversals",
+    "percentReversed"
+   ],
+   "quality": "official",
+   "notes": "No drug names. raw/partd-ire-fact-sheets.zip sha256 81530e350b30c236b254caeac20d001af0a63d5d5236b8053e50279ae285e634 size 9539134"
+  },
+  {
+   "id": "medicaid-sdud-2025",
+   "title": "State Drug Utilization Data 2025",
+   "publisher": "CMS (data.medicaid.gov)",
+   "url": "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0",
+   "dataYear": 2025,
+   "scope": "Medicaid FFS + MCO, per state x NDC x quarter",
+   "refresh": "quarterly (updated 2026-11-24, through 2025 Q4)",
+   "machineReadable": true,
+   "howToFetch": "curl -sG https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0 --data-urlencode 'conditions[0][property]=state' --data-urlencode 'conditions[0][value]=WA' --data-urlencode 'conditions[0][operator]==' --data-urlencode 'sorts[0][property]=total_amount_reimbursed' --data-urlencode 'sorts[0][order]=desc' --data-urlencode 'limit=10'; bulk https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+   "fields": [
+    "utilization_type",
+    "state",
+    "ndc",
+    "product_name",
+    "year",
+    "quarter",
+    "units_reimbursed",
+    "number_of_prescriptions",
+    "total_amount_reimbursed",
+    "medicaid_amount_reimbursed",
+    "suppression_used"
+   ],
+   "quality": "official",
+   "notes": "5,322,430 rows; pre-rebate; small cells suppressed; product_name truncated; distribution id 2fcec2c4-b2da-50f7-afc9-c947395e618f. New dataset id each year (search data.medicaid.gov API for 'State Drug Utilization Data <year>')."
+  },
+  {
+   "id": "partd-prescribers-geo-drug-2024",
+   "title": "Medicare Part D Prescribers - by Geography and Drug (DY2024)",
+   "publisher": "CMS (data.cms.gov)",
+   "url": "https://data.cms.gov/data-api/v1/dataset/c8ea3f8e-3a09-4fea-86f2-8902fb4b0920/data",
+   "dataYear": 2024,
+   "scope": "Medicare Part D, per state and national",
+   "refresh": "annual (released 2026-05-21)",
+   "machineReadable": true,
+   "howToFetch": "curl -sG https://data.cms.gov/data-api/v1/dataset/c8ea3f8e-3a09-4fea-86f2-8902fb4b0920/data --data-urlencode 'filter[Prscrbr_Geo_Desc]=Washington' --data-urlencode 'sort=-Tot_Drug_Cst' --data-urlencode 'size=10'",
+   "fields": [
+    "Prscrbr_Geo_Lvl",
+    "Prscrbr_Geo_Desc",
+    "Brnd_Name",
+    "Gnrc_Name",
+    "Tot_Prscrbrs",
+    "Tot_Clms",
+    "Tot_30day_Fills",
+    "Tot_Drug_Cst",
+    "Tot_Benes"
+   ],
+   "quality": "official",
+   "notes": "New UUID per data year; find via https://data.cms.gov/data.json"
+  },
+  {
+   "id": "partd-spending-by-drug-2024",
+   "title": "Medicare Part D Spending by Drug (DY2024)",
+   "publisher": "CMS",
+   "url": "https://data.cms.gov/data-api/v1/dataset/7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b/data",
+   "dataYear": 2024,
+   "scope": "Medicare Part D, national",
+   "refresh": "annual; quarterly version 4ff7c618-4e40-483a-b390-c8a58c94fa15 through 2026Q2",
+   "machineReadable": true,
+   "howToFetch": "curl -sG <url> --data-urlencode 'filter[Mftr_Name]=Overall' --data-urlencode 'sort=-Tot_Spndng_2024' --data-urlencode 'size=10'",
+   "fields": [
+    "Brnd_Name",
+    "Gnrc_Name",
+    "Mftr_Name",
+    "Tot_Spndng_2024",
+    "Tot_Clms_2024"
+   ],
+   "quality": "official",
+   "notes": "Gross of rebates."
+  },
+  {
+   "id": "medicaid-spending-by-drug-2024",
+   "title": "Medicaid Spending by Drug (DY2024)",
+   "publisher": "CMS",
+   "url": "https://data.cms.gov/data-api/v1/dataset/be64fce3-e835-4589-b46b-024198e524a6/data",
+   "dataYear": 2024,
+   "scope": "Medicaid, national",
+   "refresh": "annual",
+   "machineReadable": true,
+   "howToFetch": "curl -sG <url> --data-urlencode 'filter[Mftr_Name]=Overall' --data-urlencode 'sort=-Tot_Spndng_2024' --data-urlencode 'size=10'",
+   "fields": [
+    "Brnd_Name",
+    "Gnrc_Name",
+    "Tot_Spndng_2024",
+    "Tot_Clms_2024"
+   ],
+   "quality": "official",
+   "notes": "Gross of rebates."
+  },
+  {
+   "id": "wang-jama-hf-2026",
+   "title": "Prior Authorization and Associated Delays and Denials of Branded Medication Dispensation (JAMA Health Forum 2026;7(4):e260760)",
+   "publisher": "Wang, Levy, Mattingly, Anderson (peer-reviewed; IQVIA 2024 claims)",
+   "url": "https://doi.org/10.1001/jamahealthforum.2026.0760",
+   "dataYear": 2024,
+   "scope": "US branded fills with initial PA rejection (205,896)",
+   "refresh": "one-off",
+   "machineReadable": false,
+   "howToFetch": "author copy https://yangwanghealthecon.github.io/assets/publications/2026_Prior%20Authorization%20and%20Associated%20Delays%20and%20Denials%20of%20Branded%20Medication%20Dispensation.pdf",
+   "fields": [
+    "drug",
+    "sameDayRate",
+    "approvalRate",
+    "segment"
+   ],
+   "quality": "official",
+   "notes": "Peer-reviewed but built on an industry dataset (IQVIA). raw/levy-jama-2026-pa-branded.pdf sha256 a0733d9966c70416603d8afbf7f46e92dcb292367d1f9c690fb72df453e27a1c size 813543"
+  },
+  {
+   "id": "levy-jama-2026",
+   "title": "Formulary-Related Insurance Denials of Single-Source Branded Drugs in the United States (JAMA, online July 9 2026)",
+   "publisher": "Levy, Alexander, Vabson, Ippolito (peer-reviewed; IQVIA FIA 2018-2024)",
+   "url": "https://jamanetwork.com/journals/jama/fullarticle/2851461",
+   "dataYear": 2024,
+   "scope": "US first fills of single-source brands, 1.17M people",
+   "refresh": "one-off",
+   "machineReadable": false,
+   "howToFetch": "press summary https://www.eurekalert.org/news-releases/1135682",
+   "fields": [
+    "year",
+    "class",
+    "firstFillRejectionRate"
+   ],
+   "quality": "official",
+   "notes": "Only two class rates seen (weight-loss incretins 85%, oral anticoagulants 6.7%); full class table is in the paper, not retrieved."
+  },
+  {
+   "id": "ispot-tv-ad-2025",
+   "title": "2025 pharma national TV ad spend (iSpot.tv estimates)",
+   "publisher": "iSpot.tv via Fierce Pharma / GxP News",
+   "url": "https://gxpnews.net/en/2026/01/drug-named-top-u-s-tv-ad-spender-for-2025/",
+   "dataYear": 2025,
+   "scope": "US national TV",
+   "refresh": "monthly in Fierce Pharma",
+   "machineReadable": false,
+   "howToFetch": "browser (Fierce 403s fetch)",
+   "fields": [
+    "drug",
+    "adSpendUSD"
+   ],
+   "quality": "press",
+   "notes": "Estimates by a measurement vendor."
+  }
+ ],
+ "drugRankings": [
+  {
+   "datasetId": "wa-oic-pa-report",
+   "measure": "pa_requests",
+   "scope": "WA",
+   "dataYear": 2024,
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "semaglutide (Ozempic, Rybelsus, Wegovy)",
+     "class": "GLP-1",
+     "value": 18505,
+     "unit": "requests"
+    },
+    {
+     "rank": 2,
+     "drug": "tirzepatide (Mounjaro, Zepbound)",
+     "class": "GLP-1/GIP",
+     "value": 8119,
+     "unit": "requests"
+    },
+    {
+     "rank": 3,
+     "drug": "lisdexamfetamine (Vyvanse)",
+     "class": "ADHD stimulant",
+     "value": 3266,
+     "unit": "requests"
+    },
+    {
+     "rank": 4,
+     "drug": "adalimumab (Humira, Amjevita)",
+     "class": "TNF inhibitor",
+     "value": 2370,
+     "unit": "requests"
+    },
+    {
+     "rank": 5,
+     "drug": "cyclosporine ophthalmic (Restasis, Cequa, Vevye...)",
+     "class": "ophthalmic immunomodulator",
+     "value": 1973,
+     "unit": "requests"
+    },
+    {
+     "rank": 6,
+     "drug": "dupilumab (Dupixent)",
+     "class": "IL-4R antagonist",
+     "value": 1886,
+     "unit": "requests"
+    },
+    {
+     "rank": 7,
+     "drug": "hydrocodone-acetaminophen",
+     "class": "opioid analgesic",
+     "value": 1816,
+     "unit": "requests"
+    },
+    {
+     "rank": 8,
+     "drug": "liraglutide (Victoza)",
+     "class": "GLP-1",
+     "value": 1634,
+     "unit": "requests"
+    },
+    {
+     "rank": 9,
+     "drug": "empagliflozin (Jardiance)",
+     "class": "SGLT2",
+     "value": 1451,
+     "unit": "requests"
+    },
+    {
+     "rank": 10,
+     "drug": "rimegepant (Nurtec)",
+     "class": "CGRP antagonist (migraine)",
+     "value": 1397,
+     "unit": "requests"
+    }
+   ]
+  },
+  {
+   "datasetId": "wa-oic-pa-report",
+   "measure": "denial_rate",
+   "scope": "WA",
+   "dataYear": 2024,
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "semaglutide (Ozempic, Rybelsus, Wegovy)",
+     "class": "GLP-1",
+     "value": 46.92,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 2,
+     "drug": "tirzepatide (Mounjaro, Zepbound)",
+     "class": "GLP-1/GIP",
+     "value": 35.16,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 3,
+     "drug": "lisdexamfetamine (Vyvanse)",
+     "class": "ADHD stimulant",
+     "value": 45.99,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 4,
+     "drug": "adalimumab (Humira, Amjevita)",
+     "class": "TNF inhibitor",
+     "value": 86.48,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 5,
+     "drug": "cyclosporine ophthalmic",
+     "class": "ophthalmic immunomodulator",
+     "value": 72.33,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 6,
+     "drug": "dupilumab (Dupixent)",
+     "class": "IL-4R antagonist",
+     "value": 79.52,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 7,
+     "drug": "hydrocodone-acetaminophen",
+     "class": "opioid analgesic",
+     "value": 77.53,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 8,
+     "drug": "liraglutide (Victoza)",
+     "class": "GLP-1",
+     "value": 53.12,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 9,
+     "drug": "empagliflozin (Jardiance)",
+     "class": "SGLT2",
+     "value": 84.93,
+     "unit": "percent approved"
+    },
+    {
+     "rank": 10,
+     "drug": "rimegepant (Nurtec)",
+     "class": "CGRP antagonist",
+     "value": 72.83,
+     "unit": "percent approved"
+    }
+   ],
+   "note": "Rank = position in Figure 17 (by requests), not by approval rate. Value is the printed percent approved."
+  },
+  {
+   "datasetId": "medicaid-dur-ffs-2023",
+   "measure": "pa_requests",
+   "scope": "US",
+   "dataYear": 2023,
+   "note": "Rank order only (weighted by state enrollment); no counts printed.",
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "tirzepatide",
+     "class": "GLP-1/GIP",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 2,
+     "drug": "alprazolam",
+     "class": "benzodiazepine",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 3,
+     "drug": "semaglutide",
+     "class": "GLP-1",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 4,
+     "drug": "lidocaine",
+     "class": "topical anesthetic",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 5,
+     "drug": "oxycodone",
+     "class": "opioid",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 6,
+     "drug": "ciclopirox",
+     "class": "topical antifungal",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 7,
+     "drug": "clobetasol",
+     "class": "topical corticosteroid",
+     "value": null,
+     "unit": "rank only"
+    }
+   ]
+  },
+  {
+   "datasetId": "medicaid-dur-mcp-2023",
+   "measure": "pa_requests",
+   "scope": "US",
+   "dataYear": 2023,
+   "note": "Rank order only; 215 MCP surveys; no counts printed.",
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "semaglutide",
+     "class": "GLP-1",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 2,
+     "drug": "oxycodone-acetaminophen",
+     "class": "opioid",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 3,
+     "drug": "methylphenidate",
+     "class": "ADHD stimulant",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 4,
+     "drug": "dextroamphetamine/amphetamine",
+     "class": "ADHD stimulant",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 5,
+     "drug": "lisdexamfetamine",
+     "class": "ADHD stimulant",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 6,
+     "drug": "hydrocodone-acetaminophen",
+     "class": "opioid",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 7,
+     "drug": "albuterol",
+     "class": "SABA",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 8,
+     "drug": "omeprazole",
+     "class": "PPI",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 9,
+     "drug": "dulaglutide",
+     "class": "GLP-1",
+     "value": null,
+     "unit": "rank only"
+    },
+    {
+     "rank": 10,
+     "drug": "tretinoin",
+     "class": "topical retinoid",
+     "value": null,
+     "unit": "rank only"
+    }
+   ]
+  },
+  {
+   "datasetId": "wang-jama-hf-2026",
+   "measure": "pa_denials",
+   "scope": "US",
+   "dataYear": 2024,
+   "note": "The 10 most common branded molecules with an initial PA rejection, listed alphabetically in Figure 1 (no counts printed in text). Approval highest evolocumab 66%, lowest tirzepatide 49%.",
+   "rows": [
+    {
+     "rank": null,
+     "drug": "cariprazine",
+     "class": "antipsychotic",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "dulaglutide",
+     "class": "GLP-1",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "evolocumab",
+     "class": "PCSK9",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "rifaximin",
+     "class": "antibiotic (HE/IBS-D)",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "rimegepant",
+     "class": "CGRP antagonist",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "semaglutide",
+     "class": "GLP-1",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "semaglutide (weight management)",
+     "class": "GLP-1 weight",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "tirzepatide",
+     "class": "GLP-1/GIP",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "tirzepatide (weight management)",
+     "class": "GLP-1/GIP weight",
+     "value": null,
+     "unit": "unranked list"
+    },
+    {
+     "rank": null,
+     "drug": "ubrogepant",
+     "class": "CGRP antagonist",
+     "value": null,
+     "unit": "unranked list"
+    }
+   ]
+  },
+  {
+   "datasetId": "partd-spending-by-drug-2024",
+   "measure": "spend",
+   "scope": "US",
+   "dataYear": 2024,
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "Eliquis (apixaban)",
+     "class": "DOAC",
+     "value": 20774929225,
+     "unit": "USD"
+    },
+    {
+     "rank": 2,
+     "drug": "Ozempic (semaglutide)",
+     "class": "GLP-1",
+     "value": 12970296347,
+     "unit": "USD"
+    },
+    {
+     "rank": 3,
+     "drug": "Jardiance (empagliflozin)",
+     "class": "SGLT2",
+     "value": 11435997421,
+     "unit": "USD"
+    },
+    {
+     "rank": 4,
+     "drug": "Mounjaro (tirzepatide)",
+     "class": "GLP-1/GIP",
+     "value": 6336942640.7,
+     "unit": "USD"
+    },
+    {
+     "rank": 5,
+     "drug": "Xarelto (rivaroxaban)",
+     "class": "DOAC",
+     "value": 6232231839.7,
+     "unit": "USD"
+    },
+    {
+     "rank": 6,
+     "drug": "Trulicity (dulaglutide)",
+     "class": "GLP-1",
+     "value": 5454134725.1,
+     "unit": "USD"
+    },
+    {
+     "rank": 7,
+     "drug": "Trelegy Ellipta",
+     "class": "ICS/LAMA/LABA",
+     "value": 5294401776.8,
+     "unit": "USD"
+    },
+    {
+     "rank": 8,
+     "drug": "Farxiga (dapagliflozin)",
+     "class": "SGLT2",
+     "value": 5290548963.4,
+     "unit": "USD"
+    },
+    {
+     "rank": 9,
+     "drug": "Humira (CF) Pen (adalimumab)",
+     "class": "TNF inhibitor",
+     "value": 4328698864.2,
+     "unit": "USD"
+    },
+    {
+     "rank": 10,
+     "drug": "Revlimid (lenalidomide)",
+     "class": "oncology",
+     "value": 4179511486.3,
+     "unit": "USD"
+    }
+   ]
+  },
+  {
+   "datasetId": "medicaid-spending-by-drug-2024",
+   "measure": "spend",
+   "scope": "US",
+   "dataYear": 2024,
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "Humira (CF) Pen (adalimumab)",
+     "class": "TNF inhibitor",
+     "value": 3450541206.8,
+     "unit": "USD"
+    },
+    {
+     "rank": 2,
+     "drug": "Ozempic (semaglutide)",
+     "class": "GLP-1",
+     "value": 3412235240,
+     "unit": "USD"
+    },
+    {
+     "rank": 3,
+     "drug": "Biktarvy",
+     "class": "HIV",
+     "value": 3219361290.9,
+     "unit": "USD"
+    },
+    {
+     "rank": 4,
+     "drug": "Jardiance (empagliflozin)",
+     "class": "SGLT2",
+     "value": 2241267228,
+     "unit": "USD"
+    },
+    {
+     "rank": 5,
+     "drug": "Trulicity (dulaglutide)",
+     "class": "GLP-1",
+     "value": 2169295697.5,
+     "unit": "USD"
+    },
+    {
+     "rank": 6,
+     "drug": "Invega Sustenna (paliperidone palmitate)",
+     "class": "LAI antipsychotic",
+     "value": 1758460232.2,
+     "unit": "USD"
+    },
+    {
+     "rank": 7,
+     "drug": "Dupixent Pen (dupilumab)",
+     "class": "IL-4R antagonist",
+     "value": 1641443621.4,
+     "unit": "USD"
+    },
+    {
+     "rank": 8,
+     "drug": "Stelara (ustekinumab)",
+     "class": "IL-12/23",
+     "value": 1613516258.8,
+     "unit": "USD"
+    },
+    {
+     "rank": 9,
+     "drug": "Trikafta",
+     "class": "CFTR modulator",
+     "value": 1561883078.2,
+     "unit": "USD"
+    },
+    {
+     "rank": 10,
+     "drug": "Vraylar (cariprazine)",
+     "class": "antipsychotic",
+     "value": 1469714924.2,
+     "unit": "USD"
+    }
+   ]
+  },
+  {
+   "datasetId": "partd-prescribers-geo-drug-2024",
+   "measure": "spend",
+   "scope": "WA",
+   "dataYear": 2024,
+   "note": "Top 3 from the example query only.",
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "Eliquis (apixaban)",
+     "class": "DOAC",
+     "value": 379331840.61,
+     "unit": "USD"
+    },
+    {
+     "rank": 2,
+     "drug": "Jardiance (empagliflozin)",
+     "class": "SGLT2",
+     "value": 241516453.3,
+     "unit": "USD"
+    },
+    {
+     "rank": 3,
+     "drug": "Ozempic (semaglutide)",
+     "class": "GLP-1",
+     "value": 216173147.85,
+     "unit": "USD"
+    }
+   ]
+  },
+  {
+   "datasetId": "ispot-tv-ad-2025",
+   "measure": "ad_spend",
+   "scope": "US",
+   "dataYear": 2025,
+   "rows": [
+    {
+     "rank": 1,
+     "drug": "Skyrizi",
+     "class": "IL-23",
+     "value": 439600000,
+     "unit": "USD"
+    },
+    {
+     "rank": 2,
+     "drug": "Tremfya",
+     "class": "IL-23",
+     "value": 431000000,
+     "unit": "USD"
+    },
+    {
+     "rank": 3,
+     "drug": "Rinvoq",
+     "class": "JAK inhibitor",
+     "value": 376400000,
+     "unit": "USD"
+    },
+    {
+     "rank": 4,
+     "drug": "Wegovy",
+     "class": "GLP-1 weight",
+     "value": 298100000,
+     "unit": "USD"
+    },
+    {
+     "rank": 5,
+     "drug": "Dupixent",
+     "class": "IL-4R antagonist",
+     "value": 241300000,
+     "unit": "USD"
+    }
+   ]
+  }
+ ],
+ "classFindings": [
+  {
+   "class": "Prescription drugs overall",
+   "finding": "Among reported top-requested drugs, 56.9% of PA requests were approved vs 90.4% for medical and MH/SUD services.",
+   "sourceUrl": "https://www.insurance.wa.gov/sites/default/files/2026-03/2026-prior-authorization-report_0.pdf",
+   "dataYear": 2024,
+   "kind": "fact"
+  },
+  {
+   "class": "GLP-1 for weight",
+   "finding": "Wegovy (anti-obesity GLP-1 class): 2,748 PA requests, 206 approved, WA fully insured carriers.",
+   "sourceUrl": "https://www.insurance.wa.gov/sites/default/files/2026-03/2026-prior-authorization-report_0.pdf",
+   "dataYear": 2024,
+   "kind": "fact"
+  },
+  {
+   "class": "Prescription drugs (MA fully insured)",
+   "finding": "2024: brand-drug PA requests 263,625 (80.0% approved), generic 59,678 (78.0%), specialty 53,120 (91.3%); drug requests up 56.8% from 2023.",
+   "sourceUrl": "https://www.mass.gov/doc/examination-report-massachusetts-health-insurance-prior-authorization-practices-2023-and-2024-data-years-issued-2026/download",
+   "dataYear": 2024,
+   "kind": "fact"
+  },
+  {
+   "class": "Prescription drugs (UHC CO commercial)",
+   "finding": "41,243 PA requests, 21,929 denied, 15,345 of them 'not a covered benefit'; appeals 1,754 reversed vs 1,306 upheld.",
+   "sourceUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/utilization/2025-CO-Prior-Auth-Stats.pdf",
+   "dataYear": 2025,
+   "kind": "fact"
+  },
+  {
+   "class": "Prescription drugs (Cigna CO)",
+   "finding": "22,126 requests, 6,516 denied (5,839 medical necessity, 612 experimental); appeals 373 approved vs 224 denied.",
+   "sourceUrl": "https://www.cigna.com/static/www-cigna-com/docs/colorado-annual-prior-authorization-statistics-2025.pdf",
+   "dataYear": 2025,
+   "kind": "fact"
+  },
+  {
+   "class": "Part D appeals at IRE",
+   "finding": "Q4 2025: 6.19% of decided reconsiderations reversed; 'PA rules not met' 2,129 substantive cases, 18.32% overturned (55.5% of all overturns); step therapy 13.06%; not on formulary 3.21%; not medically accepted indication 3.54%; weight-loss exclusion 0.61%.",
+   "sourceUrl": "https://www.cms.gov/medicare/appeals-and-grievances/medprescriptdrugapplgriev/downloads/fact-sheets-part-d-reconsideration-appeals-data-.zip",
+   "dataYear": 2025,
+   "kind": "fact"
+  },
+  {
+   "class": "Branded drugs after initial PA rejection",
+   "finding": "54% eventually approved; final approval Medicare 60%, commercial 56%, Medicaid 48%; refills 72% vs first fills 51%.",
+   "sourceUrl": "https://doi.org/10.1001/jamahealthforum.2026.0760",
+   "dataYear": 2024,
+   "kind": "fact"
+  },
+  {
+   "class": "GLP-1 for weight",
+   "finding": "85% first-fill rejection for weight-loss incretins vs 6.7% for oral anticoagulants; single-source brand first-fill rejection 24.3% (2018) to 40.7% (2024).",
+   "sourceUrl": "https://www.eurekalert.org/news-releases/1135682",
+   "dataYear": 2024,
+   "kind": "fact"
+  },
+  {
+   "class": "GLP-1 for weight",
+   "finding": "Symphony claims: 62.4% rejection; 42.1% of rejections formulary exclusion, 31.1% PA (AMCP 2025 poster, industry data).",
+   "sourceUrl": "https://www.hmpgloballearningnetwork.com/site/frmc/conference-coverage/glp-1-access-barriers-persist-despite-gradual-improvements-payer",
+   "dataYear": 2024,
+   "kind": "estimate"
+  },
+  {
+   "class": "Medicaid (all PA'd drugs)",
+   "finding": "FFS top PA classes FFY2023: ataractics-tranquilizers, dermatologicals, diabetic therapy, narcotic analgesics, anesthetic agents, glucocorticoids, antiarthritics. MCO: antidiabetic, opioids, ADHD agents/stimulants, narcotic analgesics, acne therapy, antimigraine, antipsychotics.",
+   "sourceUrl": "https://www.medicaid.gov/medicaid/prescription-drugs/downloads/2023-dur-mcp-summary-report.pdf",
+   "dataYear": 2023,
+   "kind": "fact"
+  },
+  {
+   "class": "All physician PA (survey)",
+   "finding": "AMA Dec 2025 survey: 32% of physicians say PA requests are often or always denied; ~40 PAs/week; 13 staff hours/week.",
+   "sourceUrl": "https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians",
+   "dataYear": 2025,
+   "kind": "estimate"
+  },
+  {
+   "class": "ADHD stimulants",
+   "finding": "Heaviest-burden class after GLP-1s across WA (lisdexamfetamine #3, 46% approved), Medicaid MCO (3 of top 5 PA drugs) and ongoing shortage forcing switches.",
+   "sourceUrl": "https://www.insurance.wa.gov/sites/default/files/2026-03/2026-prior-authorization-report_0.pdf",
+   "dataYear": 2024,
+   "kind": "judgment"
+  },
+  {
+   "class": "Topical dermatology",
+   "finding": "Under-noticed PA burden: Medicaid FFS top-7 includes ciclopirox and clobetasol, MCO includes tretinoin; WA clobetasol 818 requests / 247 approved.",
+   "sourceUrl": "https://www.medicaid.gov/medicaid/prescription-drugs/downloads/2023-dur-ffs-summary-report.pdf",
+   "dataYear": 2023,
+   "kind": "judgment"
+  }
+ ],
+ "deadEnds": [
+  {
+   "lead": "Texas TDI drug PA data",
+   "why": "None published; HB 3812 gold-card data collection starts 2027; 1369.503 Rx report has no public PA counts found."
+  },
+  {
+   "lead": "Vermont GMCB 'Act 111' PA report",
+   "why": "Not found; DVHA pharmacy report covers PDL policy only."
+  },
+  {
+   "lead": "Michigan PA 60, Oregon DFR, Illinois, Arkansas, Georgia, New Jersey, California",
+   "why": "One search each found no public drug-level PA report; not exhaustive."
+  },
+  {
+   "lead": "Massachusetts DOI drug-level PA",
+   "why": "Category level only; carrier data confidential."
+  },
+  {
+   "lead": "CMS Part D coverage determinations by plan",
+   "why": "Reported via HPMS; no public file found."
+  },
+  {
+   "lead": "Part D IRE appeals by drug",
+   "why": "Fact sheets give denial reasons only, no drug names."
+  },
+  {
+   "lead": "KFF Medicare Advantage PA analysis",
+   "why": "Excludes Part D drugs; no service breakdown."
+  },
+  {
+   "lead": "CMS Transparency in Coverage PUF / KFF Marketplace denials",
+   "why": "Post-service claims only; no PA requests, no drug breakdown; 'no PA or referral' ~9% of denials (2024)."
+  },
+  {
+   "lead": "Medicaid DUR FFY 2024 national report",
+   "why": "Not posted as of 2026-12-22; FFY 2023 newest."
+  },
+  {
+   "lead": "CoverMyMeds Medication Access Report 2025",
+   "why": "Behind a lead form; press summaries only."
+  },
+  {
+   "lead": "Fierce Pharma, publichealth.jhu.edu pages",
+   "why": "403 to WebFetch and Node fetch; use GxP News/EurekAlert or the browser tool."
+  },
+  {
+   "lead": "WA OIC appeal-overturn category",
+   "why": "Tiny counts and many 'N/A' drug names; not usable as a ranking."
+  }
+ ]
+}
