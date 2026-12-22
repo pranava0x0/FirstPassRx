@@ -16,52 +16,27 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
   tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
   scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ. Loop: `.claude/skills/formulary-data/SKILL.md`.
+  Utah: the state list binds the four ACOs only for the Hybrid Unified PDL classes (FAQ p.1:
+  diabetes drugs, inhaled asthma/COPD, HCV, HIV, atopic dermatitis, immunomodulators; the
+  bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
+  payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
-- **Row readers and audits for ID, MT, AK, WI, WV, NE, ME.** (2026-12-22) IN, MN, SC, LA and AR
-  were audited against extracted rows (no preferred pick disagreed). The other seven have a
-  registry entry but no reviewed audit: run `node scripts/audit-cells.mjs --state=XX`, read the
-  Medicaid FLAG_MISMATCH and verified-NOT_FOUND picks. **Impact: medium. Effort: medium.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
-- **(medium, 2026-12-22) "By medication" data errors the audit found but did not edit** (`node scripts/audit-medication-map.mjs`
-  lists them; `formulary.json` untouched). Label typos ("risendronate", "Relexxi"/"Relexxii", "Erythromycins"). About 995
-  prose or multi-product labels (Humalog/Novolin lists) that cannot become one product key. "Levothyroxine sodium (capsule)"
-  (30 scopes) holds the tablet picks because tablet and capsule share the `~po` bucket. A stale "Ozempic tabs ... no such
-  product exists" label (the tablet is real in 2026). Digits are dropped from keys, so Humalog Mix 50/50 and 75/25 share one
-  entry. Entry names sometimes carry a strength ("Atorvastatin 10 mg, 20 mg"). Metformin IR and ER tie, so it has no
-  state top-drug link. Immediate-release bupropion is three entries ("Bupropion HCl immediate-release tablet", "... IR
-  tablet", "Bupropion IR"; as on main): mapping "immediate" to "ir" splits other products through "IR and ER" labels.
-  Generic Victoza and generic Saxenda share one entry because `dropReferenceBrand` removes the reference brand and
-  leaves "liraglutide pen"; the weight-management wording is the only difference. "Zolpidem capsule" is the plans' own
-  wording for 11 of 15 labels. Norethindrone acetate and Mimvey have small side entries beside the main one;
-  metoprolol succinate ER and ER tablet, and "Atorvastatin" and "Atorvastatin calcium", are each two entries
-  (the top-drug link follows the one most plans list). The By-medication map reads a "Not covered" tier as not
-  covered, but the result card still shows it under "Preferred option".
-- **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
-  but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
-  form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
-  laws are narrow (metastatic cancer only; a bar on repeating a step) and are hidden
-  (`scope: "narrow"` in `scripts/data/pa-law/`): show Montana's and Wyoming's "no repeat" rule
-  with its own wording when the worksheet records a prior trial. (3) Seven state PA deadlines are
-  general review clocks whose text does not name drugs (GA, KY, LA, MO, NC, NV, WV): confirm each
-  state's definition of "health care service" and drop the caveat where it covers drugs.
-  (4) `land-state.mjs` and `scaffold-state-gather.mjs` have no tests. (5) Wisconsin nitrofurantoin
-  reads "coverage is not confirmed" where the old-generic convention would say covered.
-  **Impact: medium. Effort: low.**
-- **Confirm who each new state PDL binds: Utah and Delaware left.** (2026-12-22) West Virginia
-  and Nebraska are settled from official pages (WV: pharmacy is carved out of managed care, so the
-  BMS list covers every member; NE: the Heritage Health plans "follow the state's preferred drug
-  list"). Utah and Delaware bind plans only partly: settle each before its guides land, and decide
-  how the UI names a Medicaid payer whose list the plans do not follow. **Impact: high. Effort: low.**
-- **Coded PA on a preferred drug: three readings still rest on inference.** (2026-12-22)
-  Checked with official sources on 2026-12-22 (`data-gathering/overnight-2026-12-22/judgment/`).
-  Settled: Wisconsin weight-management drugs need PA even when preferred (ForwardHealth Update
-  2026-15). Still inferred: (1) Wisconsin Praluent and Repatha, where only the PDL's green-cell key
-  and a 2015 Update say PA; (2) Nebraska's CL code, which the state never says is enforced by a
-  request or by a claim edit, so it is recorded as PA only where the criteria ask for a trial or a
-  form (review Redemplo, Tryngolza, Palforzia if those classes are added); (3) Alaska's off-list
-  rule, read from a 2018 draft of 7 AAC 120.140: the adopted text and 7 AAC 120.112(7) (what the
-  prescriber must write) were blocked to scripts and need the in-app browser.
-  **Impact: medium. Effort: low.**
+  **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
+  20-minute session script and record sheet are ready in
+  [prescriber-test-script.md](docs/pa-design/prescriber-test-script.md).
+- **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** The data errors
+  are fixed (typos, the stale "Ozempic tabs" label, bupropion IR spellings, generic Saxenda, 436
+  multi-product labels split, three mislabelled brands; `scripts/data/drug-label-*.json`, applied by
+  `scripts/rename-drug-labels.mjs`), and a "Not covered" pick no longer reads as preferred on the
+  card. Left for `src/lib/medicationEntries.mjs`: tablet and capsule share `~po`
+  ("Levothyroxine sodium (capsule)" holds tablet picks); digits are dropped from keys (Humalog Mix
+  50/50 = 75/25); some entry names carry a strength; metformin IR/ER tie so there is no top-drug
+  link; generic Victoza and Saxenda keys differ only by the weight-management wording. Labels left
+  unsplit because the source does not say which strength or release belongs to which product:
+  fyavolv/jinteli strengths, Asmanex HFA/Twisthaler, ProAir RespiClick/Digihaler, Aristada/Initio,
+  Humulin R U-100/U-500, DETROL/DETROL LA and CARDIZEM CD/LA lists, lisinopril-HCTZ combo lists.
+
 - **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
   the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
   and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
@@ -71,8 +46,20 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   dapagliflozin NDCs 33342058607 / 33342058507 as both Preferred/QL and State PDL Non-Preferred/
   no QL. Reader now fails closed; needs a corrected publisher edition and reviewed pin update.
   Do not re-gather the same archive or choose a variant. See data-sources.md for the exact seam.
+  **Still blocked (2026-12-22):** version 38 (effective 2026-12-01, sha256 `51f6135f30ec…`)
+  lists the same two NDCs both ways. Only Aetna or the file's publisher can fix it.
 
 ## High
+
+- **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
+  (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
+  (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity
+  requirement: `ak-sleep-anxiety` and `ak-bph` (AK Medicaid dora, bph-pde5), `nc-sleep-anxiety` and
+  `tn-sleep-anxiety` (Medicaid dora), `id-immunology` Medicaid il17-il23, `pa-osteoporosis` Highmark
+  iv-bisphosphonate. (2) `pa-oab` Highmark oxybutynin pick is "Tier 3 / Non-Formulary Drug" yet shows
+  no barrier. (3) Fourteen picks name a brand their own `paRequired` restricts; check VA Medicaid
+  metformin 500 mg and VA UHC ipratropium HFA first. Check each against its source.
+  **Impact: high. Effort: medium.**
 
 - **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
   `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
@@ -157,6 +144,31 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
 
 ## Medium
+
+- **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
+  carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs
+  PA belongs in `paRequired`. Move the unconditional ones with `apply-cell-fixes` (`moveToPaRequired`).
+  **Impact: medium. Effort: medium.**
+
+- **Nebraska audit ignores the generic reference.** (2026-12-22) `source_rows.py` puts "(generic X)"
+  in `genericReference`, so 13 pairs share a name with opposite status and `audit-cells` reports
+  AMBIGUOUS. Use it as a discriminator. **Impact: low. Effort: low.**
+
+- **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
+  HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior
+  Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
+  administrator to say whether a diagnosis, sex or dose limit needs a submitted request.
+  **Impact: low. Effort: low.**
+
+- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22) WI: the age footnote on
+  "Antipsychotics (cont)" p.5 does not reach starred rows in the first panel. WV: class-level age PA
+  is not carried into rows (ADHD p.57, APAP/codeine p.6). ME: PA printed only in the criteria column
+  or as "See criteria section" is missed (antipsychotics p.26, CGRP p.33). NE: the preferred
+  adapalene gel row at the top of p.2 is missed. ID flags CC/PC codes as PA where the criteria apply
+  only to non-preferred drugs; MT misses age-conditional PA in the Limitations column. In
+  `audit-cells.mjs` matching: form and route words are ignored, "propionate", "HandiHaler" vs
+  "capsules" and "mixed amphetamine salts" miss, and "(..., biosimilar to X)" splits into a fake
+  name. **Impact: low. Effort: medium.**
 
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).

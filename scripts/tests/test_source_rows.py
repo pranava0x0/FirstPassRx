@@ -1703,5 +1703,214 @@ class AlaskaPdl(unittest.TestCase):
             P.alaska_page_rows([(476.7, 75.8, 482.8, 81.1, 'ON', 'Calibri', 3.96)], 1)
 
 
+BLACK, WI_BLUE, WI_PURPLE = (0.0, 0.0, 0.0), (0.74, 0.84, 0.93), (0.7, 0.63, 0.78)
+
+
+def wi_row(y: float, name: str, status: str, mark: str = '') -> list[tuple]:
+    cells = [(20, name), (130 if mark == 'DR' else 156, mark), (184, status)]
+    return [span(x, y, text, 'ArialMT', 9) for x, text in cells if text]
+
+
+class WisconsinPdl(unittest.TestCase):
+    """Fixture modelled on the first panel of pp.2, 5, 8 and 14 of the 2026-11 Wisconsin quick reference."""
+
+    def state(self) -> "P.WisconsinState":
+        bar = lambda y: (18.0, y, 204.0, y + 9, BLACK)
+        rule = lambda y: (18.0, y, 204.0, y + 0.5, BLACK)
+        rects = [bar(20), rule(39), rule(49), rule(59), rule(69), bar(70), rule(89), rule(99),
+                 (179.0, 40.5, 204.0, 48.5, WI_PURPLE), (179.0, 50.5, 204.0, 58.5, WI_BLUE),
+                 (18.0, 80.5, 179.0, 88.5, (1.0, 0.75, 0.0))]
+        spans = [span(20, 20.5, 'Growth Hormone', 'Arial-BoldMT', 8),
+                 *wi_row(29.5, 'Genotropin*', 'P'), *wi_row(39.5, 'Norditropin', 'P'),
+                 *wi_row(49.5, 'Humatrope tablets SCN', 'NP'),
+                 span(20, 59.5, '*Products are only covered for members 12 years of age or younger', 'ArialMT', 8),
+                 span(20, 70.5, 'Antiparkinson\u2019s Agents (cont)', 'Arial-BoldMT', 8),
+                 *wi_row(79.5, 'amantadine', 'P', 'DR'), *wi_row(89.5, 'rasagiline', 'NP'),
+                 span(303, 591, 'Page 2 of 14', 'ArialMT', 9)]
+        state = P.WisconsinState()
+        P.parse_wisconsin_page(spans, rects, state, 2)
+        return state
+
+    def test_status_colour_footnotes_and_classes(self) -> None:
+        rows = {r['drug']: r for r in P.wisconsin_rows(self.state())}
+        self.assertEqual(list(rows), ['Genotropin', 'Norditropin', 'Humatrope tablets', 'amantadine', 'rasagiline'])
+        self.assertEqual((rows['Genotropin']['status'], rows['Genotropin']['flags']), ('Preferred', ['AGE']))
+        self.assertEqual((rows['Norditropin']['status'], rows['Norditropin']['flags']), ('Preferred', ['PA']))
+        self.assertIn('specific drug PA form', rows['Norditropin']['notes'])
+        humatrope = rows['Humatrope tablets']
+        self.assertEqual((humatrope['status'], humatrope['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('SCN (SeniorCare', humatrope['notes'])
+        amantadine = rows['amantadine']
+        self.assertEqual((amantadine['section'], amantadine['flags']), ("Antiparkinson's Agents", []))
+        self.assertIn('DR (diagnosis restriction)', amantadine['notes'])
+        self.assertIn('monthly change', amantadine['notes'])
+
+    def test_a_row_without_a_status_or_an_unknown_colour_fails(self) -> None:
+        rects = [(18.0, 20, 204.0, 29, BLACK), (18.0, 39, 204.0, 39.5, BLACK)]
+        title = span(20, 20.5, 'Gout Agents', 'Arial-BoldMT', 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', '')], rects, P.WisconsinState(), 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', 'NP')],
+                                   rects + [(179.0, 30.5, 204.0, 38.5, (0.1, 0.2, 0.3))], P.WisconsinState(), 8)
+
+
+class WestVirginiaPdl(unittest.TestCase):
+    """Fixture modelled on pp.7, 21, 25, 30 and 44 of the 2026-10-01 West Virginia PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [span(78, 100, 'CYTOKINE & CAM ANTAGONISTS', bold, 12), span(330, 100, '{CL/PA}', bold, 8),
+                 span(78, 114, 'CLASS PA CRITERIA: Non-preferred agents require a 90-day trial.', size=10),
+                 span(350, 130, 'ANTI-TNFs', bold, 9),
+                 span(78, 142, 'HADLIMA (adalimumab-', size=10), span(303, 142, 'ABRILADA (adalimumab-afzb)', size=10),
+                 span(78, 152, 'bwwd) HUMIRA ', size=10), span(303, 152, 'adalimumab-aacf', size=10),
+                 span(78, 162, '(adalimumab) infliximab ', size=10),
+                 span(78, 200, 'BETA BLOCKERS', bold, 12),
+                 span(78, 214, 'CLASS PA CRITERIA: Non-preferred agents require trials.', size=10),
+                 span(78, 232, 'atenolol', size=10), span(303, 232, 'TENORMIN (atenolol) TOPROL XL (metoprolol)', size=10),
+                 span(528, 232, '*Hemangeol will be authorized for infantile hemangioma.', size=10),
+                 span(78, 243, 'HEMANGEOL (propranolol)*', size=10),
+                 span(78, 270, 'MISCELLANEOUS COVERED AGENTS', bold, 12), span(78, 285, 'Abecma', size=10)]
+        state = P.WestVirginiaState()
+        P.parse_westvirginia_page(spans, [(129.0, 140.0)], [(113.0, 124.0), (213.0, 224.0)],
+                                  [125.0, 196.0, 228.0, 260.0], state, 30)
+        self.assertTrue(state.done)
+        return P.westvirginia_rows(state)
+
+    def test_columns_wraps_and_run_ons(self) -> None:
+        rows = self.rows()
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Preferred'], [
+            'HADLIMA (adalimumab-bwwd)', 'HUMIRA (adalimumab)', 'infliximab', 'atenolol', 'HEMANGEOL (propranolol)'])
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Non-preferred'], [
+            'ABRILADA (adalimumab-afzb)', 'adalimumab-aacf', 'TENORMIN (atenolol)', 'TOPROL XL (metoprolol)'])
+
+    def test_class_marks_and_starred_footnotes_set_flags(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        humira = rows['HUMIRA (adalimumab)']
+        self.assertEqual((humira['section'], humira['subsection'], humira['flags']),
+                         ('CYTOKINE & CAM ANTAGONISTS', 'ANTI-TNFs', ['PA']))
+        self.assertEqual(rows['atenolol']['flags'], [])
+        self.assertEqual(rows['TOPROL XL (metoprolol)']['flags'], ['PA'])
+        hemangeol = rows['HEMANGEOL (propranolol)']
+        self.assertEqual(hemangeol['flags'], ['PA'])
+        self.assertTrue(hemangeol['notes'].startswith('Preferred; PA condition: see footnote:'), hemangeol['notes'])
+
+    def test_only_full_width_lines_are_band_colour(self) -> None:
+        grey = (0.85, 0.85, 0.85)
+        cell = lambda x0, x1, y, h: {'rect': SimpleNamespace(x0=x0, x1=x1, y0=y, y1=y + h, height=h), 'fill': grey}
+        bars = [cell(72, 297, 215, 10), cell(297, 522, 215, 10), cell(522, 730, 215, 10), cell(522, 730, 300, 10),
+                cell(72, 730, 400, 120)]
+        self.assertEqual(P._wv_bands(bars, [grey], 12.5), [(215, 225)])
+
+
+class NebraskaPdl(unittest.TestCase):
+    """Fixture modelled on pp.5, 16, 31 and 89 of the 2026-12 NE Medicaid PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [
+            span(36, 100, 'ZOLEPLON{CL}'),
+            span(36, 118, 'zolpidem tablet (generic AMBIEN)'), span(216, 100, 'BELSOMRA{AL, QL}'),
+            span(216, 118, 'temazepam 7.5 mg, 22.5 mg'), span(216, 136, 'EDLUAR (zolpidem'), span(216, 150, 'tartrate)'),
+            span(384, 100, '• Trial of two preferred agents'), span(384, 114, 'is required'),
+            span(36, 190, 'OTHERS{CL}', bold),
+            span(36, 215, 'eszopiclone (generic LUNESTA)'), span(216, 215, 'LUNESTA{NR}'),
+        ]
+        state = P.NebraskaState()
+        P.parse_nebraska_table(spans, (214, 382), [183, 207], 'SEDATIVE HYPNOTICS{QL}', state, 3)
+        return P.nebraska_rows(state.items)
+
+    def test_columns_legend_codes_subclass_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        self.assertEqual(list(rows), [
+            'ZOLEPLON', 'zolpidem tablet', 'eszopiclone', 'BELSOMRA', 'temazepam 7.5 mg, 22.5 mg',
+            'EDLUAR (zolpidem tartrate)', 'LUNESTA'])
+        self.assertEqual((rows['ZOLEPLON']['status'], rows['ZOLEPLON']['flags']), ('Preferred', ['PA', 'QL']))
+        self.assertEqual((rows['zolpidem tablet']['flags'], rows['zolpidem tablet']['genericReference']),
+                         (['QL'], 'AMBIEN'))
+        self.assertEqual((rows['BELSOMRA']['status'], rows['BELSOMRA']['flags']), ('Non-preferred', ['PA', 'QL', 'AL']))
+        self.assertIn('criteria: Trial of two preferred agents is required', rows['BELSOMRA']['notes'])
+        self.assertEqual(rows['eszopiclone']['flags'], ['PA', 'QL'])
+        self.assertIn('subclass codes: CL', rows['eszopiclone']['notes'])
+        self.assertEqual(rows['LUNESTA']['flags'], ['PA', 'QL'])
+        self.assertIn('codes: NR', rows['LUNESTA']['notes'])
+        self.assertEqual(rows['eszopiclone']['section'], 'SEDATIVE HYPNOTICS')
+        self.assertNotIn('OTHERS', rows)
+
+    def test_table_needs_a_class_heading_and_known_codes(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([], (214, 382), [], '', P.NebraskaState(), 3)
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([span(36, 100, 'ZOLEPLON{XX}')], (214, 382), [], 'SEDATIVE HYPNOTICS',
+                                   P.NebraskaState(), 3)
+
+
+class MainePdl(unittest.TestCase):
+    """Fixture modelled on pp.11, 19, 27 and 47 of the 2026-10 MaineCare PDL."""
+
+    def rows(self, spans: list[tuple], indicators: list[tuple], subheads: list[tuple] = ()) -> list[dict]:
+        state = P.MaineState()
+        P.parse_maine_box(spans, list(subheads), indicators, state, 11)
+        self.skipped = state.skipped
+        return P.maine_rows(state.items)
+
+    def box(self) -> tuple[list[tuple], list[tuple]]:
+        pref = lambda y, text: (125, y, 200, y + 7, text, 'ArialNarrow', 4.8)
+        nonpref = lambda y, text: (266, y, 350, y + 7, text, 'ArialNarrow', 4.8)
+        note = lambda y, text: (362, y, 450, y + 7, text, 'ArialNarrow', 4.8)
+        mark = lambda x, y, text='MC/DEL': (x, y, x + 16, y + 7, text, 'ArialNarrow', 4.8)
+        step = lambda y, n: (253, y, 256, y + 7, n, 'ArialNarrow', 4.8)
+        spans = [(18, 100, 90, 107, 'DIABETIC - DPP- 4', 'ArialNarrow', 4.8),
+                 (18, 107, 90, 114, 'ENZYME INHIBITOR', 'ArialNarrow', 4.8),
+                 pref(100, 'JANUVIA {1,2}'), pref(114, 'GLYBURIDE TABS {3}'), pref(128, 'BIVIGAM {4}'),
+                 pref(142, 'DOXYCYCLINE MONOHYDRATE'), (129, 149, 180, 156, '100mg CAPS', 'ArialNarrow', 4.8),
+                 pref(200, 'DIABETIC- LANCETS'),
+                 nonpref(100, 'BRYNOVIN'), nonpref(114, 'OZEMPIC {3}'),
+                 note(100, '1. Preferred if therapeutic doses of metformin are seen in the profile.'),
+                 note(108, '2. Dosing limits apply.'),
+                 note(116, '3. PA required for members ≥65. Greater risk,'), note(124, 'in older adults.'),
+                 note(132, '4. Clinical PA required for appropriate diagnosis.'),
+                 (457, 100, 700, 107, 'Preferred drugs must be tried first.', 'ArialNarrow', 4.8)]
+        indicators = [mark(101, 100), mark(101, 114), mark(101, 128, 'MC'), mark(101, 145),
+                      mark(220, 100), mark(220, 114), step(100, '8'), step(114, '6')]
+        return spans, indicators
+
+    def test_columns_steps_footnotes_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(*self.box())}
+        self.assertEqual(list(rows), ['JANUVIA', 'GLYBURIDE TABS', 'BIVIGAM', 'DOXYCYCLINE MONOHYDRATE 100mg CAPS',
+                                      'BRYNOVIN', 'OZEMPIC'])
+        self.assertEqual(self.skipped, ['p.11: DIABETIC- LANCETS'])
+        januvia = rows['JANUVIA']
+        self.assertEqual((januvia['status'], januvia['flags'], januvia['section']),
+                         ('Preferred', ['ST', 'QL'], 'DIABETIC - DPP- 4 ENZYME INHIBITOR'))
+        self.assertEqual(januvia['criteria'], 'Preferred drugs must be tried first.')
+        glyburide = rows['GLYBURIDE TABS']
+        self.assertEqual(glyburide['flags'], [])
+        self.assertIn('PA only when: PA required for members ≥65. Greater risk - in older adults.', glyburide['notes'])
+        self.assertEqual(rows['BIVIGAM']['flags'], ['PA'])
+        self.assertEqual((rows['BRYNOVIN']['status'], rows['BRYNOVIN']['flags']), ('Non-preferred', ['PA', 'ST']))
+        self.assertIn('step order 8', rows['BRYNOVIN']['notes'])
+        self.assertIn('step order 6', rows['OZEMPIC']['notes'])
+        self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
+
+    def test_white_text_without_a_dark_background_is_hidden(self) -> None:
+        def span(x, y, text, color):
+            return {'bbox': (x, y, x + 10, y + 7), 'text': text, 'color': color}
+        blocks = [{'lines': [{'spans': [span(253, 100, '8', 0xFFFFFF), span(253, 114, '6', 0),
+                                        span(150, 40, 'ANTIDIABETICS', 0xFFFFFF)]}]}]
+        drawings = [{'rect': (100, 38, 400, 50), 'fill': (0.2, 0.8, 0.8)}, {'rect': (240, 98, 270, 108), 'fill': (1, 1, 1)}]
+        self.assertEqual(P.maine_hidden(blocks, drawings), {(253, 100)})
+
+    def test_coloured_bars_are_subheadings_and_text_needs_a_category(self) -> None:
+        spans = [(18, 100, 90, 107, 'TOPICAL - CORTICOSTEROIDS', 'ArialNarrow', 4.8),
+                 (140, 100, 200, 107, 'LOW POTENCY', 'ArialNarrow', 4.8),
+                 (125, 114, 200, 121, 'DESONIDE', 'ArialNarrow', 4.8)]
+        rows = self.rows(spans, [(101, 114, 117, 121, 'MC', 'ArialNarrow', 4.8)], [spans[1]])
+        self.assertEqual([(r['drug'], r['subsection']) for r in rows], [('DESONIDE', 'LOW POTENCY')])
+        with self.assertRaises(ValueError):
+            self.rows(spans[2:], [])
+
+
 if __name__ == '__main__':
     unittest.main()

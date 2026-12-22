@@ -177,6 +177,41 @@ rows as "Non-preferred (requires prior authorization)" with flag PA, and each ha
   strength, the generic name is `genericReference` and the market basket is the section. Any text left
   outside a row, other than the footer, is an error. The source repeats 79 lines on the same page, so
   distinct rows are 5,546 of 5,625.
+- **`wisconsin-pdl-mupdf`** (WI ForwardHealth PDL quick reference): four ruled panels per page, each
+  name | DR / SCN | P or NP, under white-on-black class bars. NP is the list's "requires PA". The status
+  cell's colour names the PA form (key on p.1) and is kept in the notes; an unknown colour, or a ruled
+  row with no P or NP, stops the run. A coloured P cell (growth hormone, PCSK9, weight management) is
+  preferred and flagged PA: only the weight class says so in words, the other two are read from the
+  colour. DR (diagnosis restriction) is a note, not a PA flag. "*" footnotes apply to the starred
+  products of their class; one naming an age sets AGE. NOTE rows and the "Brand Name Drugs with Generic
+  Copay" table are not rows. A white P cell has no PA mark, which does not show that the class has no
+  clinical criteria.
+- **`westvirginia-pdl-mupdf`** (WV PDL): Preferred | Non-Preferred | PA Criteria under 12pt class
+  headings and grey subclass bars. PA comes from the non-preferred column, a CL or CL/PA superscript on
+  the product, class or subclass, a class that says all agents need it, or a class band pointing to
+  "Full PA criteria". Preferred products with AP or a starred condition are flagged PA with a
+  "PA condition:" note, so the audit reads them as conditional. Age rules set AGE, "Quantity Limits"
+  footnotes set QL. A class-wide AP superscript on a preferred product is a note only. Wrapped names are
+  joined on textual signals (nothing is indented), and lines where the source runs two products together
+  are split. Reading stops at "Miscellaneous Covered Agents", whose names have no preferred status.
+- **`nebraska-pdl-mupdf`** (NE Medicaid PDL): Preferred Agents | Non-Preferred Agents |
+  PA/Class Criteria, with column edges read from each navy header row. The bold heading above the
+  header is the class; a bold line between two rules heads a subclass. A table ends at the next
+  heading or the "Unless otherwise specified" footer. Legend codes: CL flags PA, QL and AL keep their
+  flags, NR ("not reviewed") is a note. A code on a class or subclass heading applies to every row
+  under it, so preferred products can carry PA. "CL" means "Prior Authorization / Class Criteria
+  apply", which does not say whether a preferred product needs a form or only has to meet criteria.
+  "(generic X)" is stored as `genericReference`.
+- **`maine-pdl-mupdf`** (MaineCare PDL): category | coverage | preferred | coverage | step order |
+  non-preferred (PA required) | footnotes | criteria, at fixed column rules that the reader checks on
+  every page. A product is anchored on its MC or MC/DEL coverage indicator; a number in the step
+  column flags ST. Numbered footnotes follow their superscript: an unconditional PA sentence flags PA,
+  a conditional one (age, quantity, concurrent drug) becomes a "PA only when:" note on a preferred
+  row, a dose or quantity limit flags QL, and a required trial before a preferred product flags ST.
+  Criteria prose goes to `criteria`, not `notes`. Lines without an indicator (the p.10 diabetic
+  supplies, the p.35 bipolar step-order chart) are not rows and are listed in
+  `stats["skipped_lines"]`. The Dosage Consolidation List (pp.54-58) and pain policy are skipped.
+  The source repeats 3 lines, so distinct rows are 3,787 of 3,790.
 
 The Vermont PDL still goes through generic `pdlcols` and is not right: about 4,500 of its 9,335 rows are
 PA-criteria prose, column captions ("(PA required)") or bullets read as drugs.
