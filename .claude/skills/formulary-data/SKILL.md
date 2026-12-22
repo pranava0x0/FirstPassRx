@@ -37,6 +37,40 @@ Rules that changed since the procedure below was written:
 - **A fact shown to a prescriber needs a check a script can re-run** (the row audit for coverage,
   the quote trace for statutes). Research with no re-runnable check stays in `docs/research/`.
 
+### New-state loop, as run on 2026-12-22 (nine states in one night)
+
+Per state: five fast-model batches (old8, new4pc, A, B, common6), two mid-model reviews (old8+new4pc;
+A+B+common6), then `node scripts/land-state.mjs --state=XX --dir=data-gathering/xx-all-<date>`.
+Keep four agents busy by overlapping two states: start the next state's first batches while the
+current state's reviews run. About 25 agent-minutes and 2M tokens per state.
+
+1. **Settle the state's PA rule before the second batch.** Ask the first gatherer to report, with
+   the page, what the document says about not-preferred drugs, each code or colour, and unlisted
+   drugs. Paste that into every later prompt. When the PDL has no sentence, the first review looks
+   for one official page or rule and quotes it (Arkansas: pharmacy policy; Montana: ARM 37.86.1102;
+   Alaska: the PDL page asks for "documentation of medical necessity", which is not a PA). No
+   sentence found means those records stay partial.
+2. **Give each review the gatherers' flagged points as a numbered list.** Reviews that got a list
+   corrected real errors in every state (a code read off a neighbouring row, a nebulizer picked for
+   adults, two drugs filed in the wrong column).
+3. **Coverage wording for things a PDL does not print** (`scripts/align-gather-picks.mjs` enforces
+   these on landing):
+   - an old generic class: "Not a PDL class; covered on the <state> Medicaid formulary", partial;
+   - a brand with no generic (vonoprazan, denosumab): "Not listed on PDL", coverage not confirmed;
+   - weight-loss classes: "Not listed on PDL", `noCoveredAgent`, partial (a state may exclude them);
+   - tadalafil printed only for pulmonary hypertension: BPH coverage not confirmed.
+4. **After the merge, before `npm test`:** `npx vitest run` and fix what it names. The repeat
+   offenders are a pick listed in its own PA list (now removed automatically), combination
+   products, H. pylori kits, doxycycline 20 mg and prasugrel/ticagrelor in single-agent classes,
+   and "a human should confirm" inside a verified note. Then re-run with `--derived-only`.
+5. **Add a row reader for the state's layout** (`scripts/source_rows.py`), re-extract with
+   `npm run sources:replay` (a reader change makes every cached document STALE_EXTRACTOR until you
+   do), and run `node scripts/audit-cells.mjs --state=XX`. Read the Medicaid payer's
+   FLAG_MISMATCH and verified-but-NOT_FOUND picks; most are name-matching artifacts, and a mid-model
+   pass over the flags file settles the rest (`apply-cell-fixes.mjs`).
+6. `node scripts/archive-sources.mjs --only=xx-medicaid-pdl`, `node scripts/source-registry.mjs
+   --build`, `npm test`, commit, `npm run check:push -- --base=origin/<branch>`, push.
+
 ## Schema: guides, not a flat file
 
 The file is `{ meta, guides[] }`. Global `meta` holds only `title`, `disclaimer`, `version`,

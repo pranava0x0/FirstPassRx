@@ -941,3 +941,29 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   looks for the recorded quote (PDFs through PyMuPDF). Only entries with a citation, URL and quote
   count as verified; the builder downgrades the rest. Legislature sites that block scripts (CA, NY:
   403; CT, IL: TLS chain) report BLOCKED, which is not a failed quote.
+- **Reusing a national payer in every new state skews anything that counts spellings (2026-12-22).**
+  Each new state copies the UnitedHealthcare and Humana picks, so "most widely listed spelling"
+  renamed the across-states entry for Dovato twice in one night and broke five tests each time.
+  `split-formulary.mjs` now counts a spelling once per plan document (the payer's formulary URL) and
+  prefers a spelling without a strength tail. Any count over records should ask whether it means
+  records or documents.
+- **A form word in one state's pick splits a brand in two.** Louisiana wrote "…tenofovir alafenamide
+  tablet [Biktarvy]"; every other state left "tablet" out, so the bare-brand alias vanished and
+  `?med=biktarvy` matched nothing. `brandAliases` now treats spellings that differ only by a missing
+  form word as one product. If a MedicationMap test times out looking for a star, check the alias
+  table before blaming load.
+- **Changing `scripts/source_rows.py` marks every cached document STALE_EXTRACTOR, and pretest
+  fails.** Run `npm run sources:replay` (about four minutes for 209 documents) after merging a
+  reader change, then `npm test`.
+- **"Not a PDL class; covered on the state formulary" is for old generics only.** A brand with no
+  generic that a PDL leaves out (vonoprazan, Prolia), weight-loss drugs, and BPH tadalafil printed
+  only as a pulmonary-hypertension product are "Not listed on PDL; coverage is not confirmed".
+  `align-gather-picks.mjs` applies this when a state lands.
+- **A gather agent that sees `git status` change will report it as its own accident.** Two agents
+  warned that tracked files had changed while the coordinator was landing another state. Tell
+  agents in the prompt that another process is merging, and check the diff touches only the
+  landing state's guides before committing (compare parsed guides against HEAD).
+- **A PDL that prints no PA rule needs one official sentence, and the sentence may not say PA.**
+  Alaska's page asks for "a prescriber's documentation of medical necessity" for an off-list drug;
+  Montana's rule is in the administrative code, not the PDL; Arkansas's is in a pharmacy policy the
+  PDL links. Quote it in the checkpoint `notes` and in the commit; without one the cells stay partial.
