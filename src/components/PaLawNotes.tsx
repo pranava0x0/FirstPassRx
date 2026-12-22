@@ -18,12 +18,15 @@ export function PaLawNotes({
   clock,
   stepLaw,
   commercial,
+  groundsHint = STEP_GROUNDS_HINT,
 }: {
   rules: PaRules | null
   /** The clock that applies to this barrier (clockFor): undefined when the plan's rule does not cover it. */
   clock?: DecisionClock
   stepLaw?: StepTherapyLaw
   commercial: boolean
+  /** The default points at the worksheet's drugs-tried rows; a view without them passes its own. */
+  groundsHint?: string
 }) {
   if (!rules) return null
   if (!clock && !commercial && !stepLaw) return null
@@ -59,7 +62,7 @@ export function PaLawNotes({
               </p>
               {stepLaw.grounds.length ? (
                 <>
-                  <p className="pa-law__hint">{STEP_GROUNDS_HINT}</p>
+                  <p className="pa-law__hint">{groundsHint}</p>
                   <ul className="pa-law__grounds">
                     {stepLaw.grounds.map((g) => (
                       <li key={g}>{g}</li>

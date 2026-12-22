@@ -241,7 +241,7 @@ function CashBlock({ labels }: { labels: string[] }) {
 
 let topDrugsPending: Promise<TopDrugs | null> | null = null
 /** Each covered state's top Medicare Part D drugs. null while loading or when the file is unavailable (nothing is shown then). */
-function useTopDrugs(): TopDrugs | null {
+export function useTopDrugs(): TopDrugs | null {
   const [top, setTop] = useState<TopDrugs | null>(null)
   useEffect(() => {
     let live = true
