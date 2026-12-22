@@ -43,6 +43,22 @@ describe('products the catalog keeps apart', () => {
   })
 })
 
+describe('a strength note about other listed forms does not name the pick', () => {
+  it('a tablet pick whose note says a suspension or an ER tablet is "also" listed is the plain tablet', () => {
+    const eliquis = 'Eliquis (apixaban) · 5 mg'
+    together('Eliquis (apixaban) · 5 mg tablet (standard twice-daily AFib/VTE treatment dose; also covered at 2.5 mg tab, and 0.5 mg/1.5 mg/2 mg oral-suspension packs)', eliquis)
+    together('Eliquis (apixaban) · 5 mg tablet (2.5 mg tablet for dose-reduced patients; ELIQUIS SPRINKLE oral-suspension packet also covered)', eliquis)
+    together('metformin hcl · oral tablet 500 mg (also 850/1000 mg immediate release; 500/750 mg extended release 24hr)', 'Metformin tablet')
+    together('Ozempic (Semaglutide) · 2 mg/3 mL, 4 mg/3 mL, 8 mg/3 mL pen (Ozempic tablets 1.5/4/9 mg also listed)', 'Ozempic (Semaglutide (Ozempic pen))')
+    apart('Eliquis (apixaban) tablet suspension', eliquis)
+    apart('Alendronate sodium solution', 'alendronate sodium · 70 mg tablet (also available as oral solution)')
+  })
+  it('a note keeps its form when nothing else in the label names one', () => {
+    expect(key('Fluticasone propionate-salmeterol · 250/50 mcg per inhalation (DPI, generic line also lists 100/50 and 500/50)')).toContain('~dpi')
+    expect(key('Budesonide · 0.5 mg (nebulizer, also listed)')).toContain('~neb')
+  })
+})
+
 describe('one product stays one entry', () => {
   it('IR spellings that differ by a form word are not split in two', () => {
     together('Morphine sulfate IR tablets (15, 30 mg)', 'Morphine IR')
