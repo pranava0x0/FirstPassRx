@@ -301,3 +301,38 @@ export function topDrugRows(rows: readonly (readonly [string, number, string | n
     return [{ drug, claims, entry, clear: map.totals.preferred + map.totals.alternative, unconfirmed: map.totals.notListed + map.totals.unknown, plans: map.plans }]
   })
 }
+
+export const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
+
+/** The state's plans that this guide does not hold, by name. */
+export const missingPlans = (guide: GuideView, rows: readonly PlanRow[]): string[] =>
+  rows.filter((r) => !guide.getPayer(r.payer.id)).map((r) => r.payer.name)
+
+/**
+ * Whether the plans agree, and which products get past all of them. `plans` is how many the guide holds; when
+ * the state has others we have not read for this condition (`complete` false), "every plan" is never said.
+ */
+export function summaryLine(s: ClassSummary, plans: number, complete: boolean): string {
+  const read = `${plans === 1 ? 'the one plan' : `all ${plans} plans`} we have read for this condition`
+  const every = complete ? 'every plan' : read
+  const Every = every.charAt(0).toUpperCase() + every.slice(1)
+  const verb = (one: string) => (complete || plans === 1 ? `${one}s` : one)
+  if (s.kind === 'same') return `Same pick on ${every}: ${s.product}.`
+  const among = complete ? '' : `Of the ${count(plans, 'plan')} we have read for this condition: `
+  const none = s.noPick ? ` ${count(s.noPick, 'plan')} ${s.noPick === 1 ? 'names' : 'name'} none.` : ''
+  const varies = s.picks > 1 ? `; the product or the wording differs (${s.picks} listings)` : ''
+  const clear = `No barrier on ${s.clearPlans} of ${plans}.`
+  const lead =
+    s.kind === 'none'
+      ? complete
+        ? 'No plan names a pick in this class.'
+        : `${among}none names a pick in this class.`
+      : s.kind === 'sameBarrier'
+        ? `${Every} ${verb('pick')} ${s.product}, with no barrier on ${s.clearPlans} of ${plans}.`
+        : s.kind === 'sameDrug'
+          ? `${Every} ${verb('pick')} ${s.molecule}${varies}. ${clear}`
+          : s.kind === 'someNone'
+            ? `${complete ? 'Every plan that names a pick' : `${among}each that names a pick`} names ${s.molecule}${varies}.${none} ${clear}`
+            : `${complete ? 'Plans differ' : `${among}picks differ`}${complete ? ':' : ','} ${s.molecules} distinct drugs.${none}`
+  return s.clears.length ? `${lead} Clears ${every} without PA: ${s.clears.join('; ')}.` : lead
+}

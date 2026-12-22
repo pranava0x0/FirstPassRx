@@ -5,7 +5,7 @@ import topFile from '../data/generated/state-top-drugs.json'
 import type { FormularyRecord, Guide, PayerMeta } from '../types/formulary'
 import { buildGuideView, findGuideId, guideOptions, loadGuideView, stateOptions, type GuideView } from './formulary'
 import { buildMedMap } from './medicationMap'
-import { classViews, pickStatus, planRows, productsClearingEveryPlan, scopesFor, topDrugRows } from './stateView'
+import { classViews, missingPlans, pickStatus, planRows, productsClearingEveryPlan, scopesFor, summaryLine, topDrugRows } from './stateView'
 
 const base = tnHiv as unknown as Guide
 const src = [base.references[0]!.id]
@@ -157,9 +157,32 @@ describe('topDrugRows', () => {
   })
 })
 
+describe('summaryLine', () => {
+  const s = { product: 'X', molecule: 'x', molecules: 1, picks: 1, noPick: 0, clearPlans: 3, clears: [] as string[] }
+  it('words each summary when the guide holds all of the state’s plans', () => {
+    expect(summaryLine({ ...s, kind: 'same' }, 3, true)).toBe('Same pick on every plan: X.')
+    expect(summaryLine({ ...s, kind: 'sameBarrier', clearPlans: 2, clears: ['Y'] }, 3, true)).toBe('Every plan picks X, with no barrier on 2 of 3. Clears every plan without PA: Y.')
+    expect(summaryLine({ ...s, kind: 'sameDrug', product: null, picks: 2 }, 3, true)).toBe('Every plan picks x; the product or the wording differs (2 listings). No barrier on 3 of 3.')
+    expect(summaryLine({ ...s, kind: 'someNone', product: null, noPick: 1, clearPlans: 2 }, 3, true)).toBe('Every plan that names a pick names x. 1 plan names none. No barrier on 2 of 3.')
+    expect(summaryLine({ ...s, kind: 'differ', product: null, molecule: null, molecules: 2, picks: 3, noPick: 1 }, 5, true)).toBe('Plans differ: 2 distinct drugs. 1 plan names none.')
+    expect(summaryLine({ ...s, kind: 'none', product: null, picks: 0 }, 3, true)).toBe('No plan names a pick in this class.')
+  })
+  it('names the plans it read, never "every plan", when the state has more', () => {
+    const line = (over: object, n = 3) => summaryLine({ ...s, kind: 'same', ...over } as Parameters<typeof summaryLine>[0], n, false)
+    expect(line({})).toBe('Same pick on all 3 plans we have read for this condition: X.')
+    expect(line({}, 1)).toBe('Same pick on the one plan we have read for this condition: X.')
+    expect(line({ kind: 'sameBarrier', clearPlans: 2 })).toBe('All 3 plans we have read for this condition pick X, with no barrier on 2 of 3.')
+    expect(line({ kind: 'sameDrug', picks: 2, clears: ['Y'] })).toBe('All 3 plans we have read for this condition pick x; the product or the wording differs (2 listings). No barrier on 3 of 3. Clears all 3 plans we have read for this condition without PA: Y.')
+    expect(line({ kind: 'someNone', noPick: 1, clearPlans: 2 })).toBe('Of the 3 plans we have read for this condition: each that names a pick names x. 1 plan names none. No barrier on 2 of 3.')
+    expect(line({ kind: 'differ', molecules: 2, picks: 2 })).toBe('Of the 3 plans we have read for this condition: picks differ, 2 distinct drugs.')
+    expect(line({ kind: 'none', picks: 0 })).toBe('Of the 3 plans we have read for this condition: none names a pick in this class.')
+  })
+})
+
 it('builds every state from the real data without an unsafe line', { timeout: 120_000 }, async () => {
   const top = topFile.states as unknown as Record<string, [string, number, string | null][]>
   expect(stateOptions.length).toBeGreaterThanOrEqual(30)
+  let subsets = 0
   for (const { code } of stateOptions) {
     const guides = await Promise.all(guideOptions.filter((g) => g.stateCode === code).map((g) => loadGuideView(g.id)))
     const rows = planRows(guides)
@@ -170,9 +193,16 @@ it('builds every state from the real data without an unsafe line', { timeout: 12
       expect(r.documents[0]?.url, `${code} ${r.payer.id}`).toMatch(/^https?:\/\//)
       expect(r.clear + r.barrier + r.noAgent + r.unconfirmed).toBe(r.classes)
     }
+    const statePlans = rows.map((r) => r.payer.id).sort()
     for (const g of guides) {
+      const complete = missingPlans(g, rows).length === 0
+      if (!complete) subsets++
+      expect(complete, g.id).toBe(JSON.stringify(g.payers.map((p) => p.id).sort()) === JSON.stringify(statePlans))
       for (const v of classViews(g)) {
         const at = `${v.guideId}/${v.classId}`
+        const line = summaryLine(v.summary, v.plans.length, complete)
+        if (/every plan/i.test(line)) expect(g.payers.map((p) => p.id).sort(), `${at}: ${line}`).toEqual(statePlans)
+        if (!complete) expect(line, at).toMatch(/we have read for this condition/)
         expect(v.plans.length, at).toBe(g.payers.length)
         if (v.summary.kind === 'same') expect(v.plans.every((p) => p.status === 'clear'), at).toBe(true)
         for (const p of v.plans) if (p.pick) expect(p.molecule, `${at} ${p.pick}`).toBeTruthy()
@@ -193,4 +223,6 @@ it('builds every state from the real data without an unsafe line', { timeout: 12
       expect([r.clear, r.plans], `${code} ${r.entry}`).toEqual([map.totals.preferred + map.totals.alternative, map.plans])
     }
   }
+  // guides that hold fewer plans than their state do exist, so the rule above was exercised
+  expect(subsets).toBeGreaterThan(0)
 })

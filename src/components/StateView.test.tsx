@@ -1,14 +1,19 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import catalog from '../data/generated/medications.json'
 import App from '../App'
 import { resetPrescriberCache } from '../lib/prescriber'
-import { StateView, summaryLine } from './StateView'
+import { StateView } from './StateView'
 
 vi.setConfig({ testTimeout: 60000 })
 const WAIT = { timeout: 30000 }
-const fixture = vi.hoisted(() => ({ fail: false }))
+const fixture = vi.hoisted(() => ({ fail: false, mixed: false, lawFails: false, hold: null as null | Promise<void> }))
+
+vi.mock('../lib/paRules', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/paRules')>()
+  return { ...actual, loadPaStateRules: () => (fixture.lawFails ? Promise.reject(new Error('offline')) : actual.loadPaStateRules()) }
+})
 
 // Three guides are enough for the component; stateView.test.ts builds every state from the real data.
 vi.mock('../lib/formulary', async (importOriginal) => {
@@ -17,7 +22,21 @@ vi.mock('../lib/formulary', async (importOriginal) => {
   return {
     ...actual,
     guideOptions: actual.guideOptions.filter((g) => keep.includes(g.id)),
-    loadGuideView: (id: string) => (fixture.fail ? Promise.reject(new Error('offline')) : actual.loadGuideView(id)),
+    loadGuideView: async (id: string) => {
+      if (fixture.fail) throw new Error('offline')
+      if (id.startsWith('va-')) await fixture.hold
+      const guide = await actual.loadGuideView(id)
+      if (!fixture.mixed || id !== 'va-lipids') return guide
+      // The first plan's lipid classes, one of each kind: PA on the pick, no agent listed, illustrative only.
+      const payerId = guide.payers[0]!.id
+      const over = [
+        { preferredRestriction: 'PA required', preferredPaRequired: true, noCoveredAgent: undefined },
+        { preferredRestriction: 'No agent is listed', noCoveredAgent: true, boglActive: false },
+        { verification: 'example' as const },
+      ]
+      let n = 0
+      return actual.buildGuideView({ ...guide, records: guide.records.map((r) => (r.payerId === payerId ? { ...r, ...over[n++ % 3] } : r)) })
+    },
   }
 })
 
@@ -27,7 +46,7 @@ beforeEach(() => {
   window.localStorage.clear()
   window.sessionStorage.clear()
   resetPrescriberCache()
-  fixture.fail = false
+  Object.assign(fixture, { fail: false, mixed: false, lawFails: false, hold: null })
   window.history.replaceState({}, '', '/')
   vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (String(url).includes('state-top-drugs') ? top : catalog) })))
 })
@@ -62,12 +81,69 @@ it('asks for a state, then shows its plans, law and picks', async () => {
 })
 
 it('counts PA, no agent listed and unconfirmed apart', async () => {
+  fixture.mixed = true
   window.history.replaceState({}, '', '/?view=state&st=VA')
   render(<StateView onOpenDrug={() => {}} />)
   const plans = (await screen.findByRole('heading', { name: /^Plans in our data/ }, WAIT)).closest('section')!
-  expect(plans).toHaveTextContent(/No barrier on the pick in \d+ of \d+ class/)
-  expect(plans).toHaveTextContent(/PA or step on the pick in \d+ of \d+/)
+  const { loadGuideView } = await import('../lib/formulary')
+  const guide = await loadGuideView('va-lipids')
+  const total = guide.activeClasses.length + (await loadGuideView('va-hiv')).activeClasses.length
+  const row = within(plans).getByText(guide.payers[0]!.name).closest('li')!
+  expect(guide.activeClasses.length).toBe(3)
+  expect(row).toHaveTextContent(new RegExp(`! PA or step on the pick in 1 of ${total}`))
+  expect(row).toHaveTextContent(/– No agent listed in 1/)
+  expect(row).toHaveTextContent(/\? Unconfirmed in 1/)
+  expect(row).toHaveTextContent(new RegExp(`No barrier on the pick in ${total - 3} of ${total} classes`))
   expect(plans).not.toHaveTextContent(/no covered agent|not covered| in 0\b/i)
+})
+
+it('says which of the state’s plans a condition leaves out, and never "every plan" there', async () => {
+  window.history.replaceState({}, '', '/?view=state&st=VA&topic=lipids')
+  const user = userEvent.setup()
+  render(<StateView onOpenDrug={() => {}} />)
+  // Virginia has nine plans in our data; the lipid guide holds eight.
+  expect(await screen.findByTestId('plans-not-read', undefined, WAIT)).toHaveTextContent(/^We have not read Aetna .* for this condition\.$/)
+  const lines = () => [...document.querySelectorAll('.state-summary')].map((p) => p.textContent)
+  expect(lines().length).toBeGreaterThan(0)
+  for (const l of lines()) {
+    expect(l).toMatch(/8 plans we have read for this condition/)
+    expect(l).not.toMatch(/every plan/i)
+  }
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Condition' }), 'hiv')
+  expect(screen.queryByTestId('plans-not-read')).toBeNull()
+  for (const l of lines()) expect(l).not.toMatch(/we have read/)
+})
+
+it('ignores a slow state’s guides after another state is chosen', async () => {
+  let release!: () => void
+  fixture.hold = new Promise<void>((r) => (release = r))
+  window.history.replaceState({}, '', '/?view=state&st=VA')
+  const user = userEvent.setup()
+  render(<StateView onOpenDrug={() => {}} />)
+  await user.selectOptions(screen.getByRole('combobox', { name: 'State' }), 'LA')
+  await screen.findByText(/These are the Louisiana plans/, undefined, WAIT)
+  await act(async () => {
+    release()
+    await fixture.hold
+    await new Promise((r) => setTimeout(r, 0))
+  })
+  expect(screen.getByText(/These are the Louisiana plans/)).toBeVisible()
+  expect(screen.queryByText(/These are the Virginia plans/)).toBeNull()
+  expect(params().get('st')).toBe('LA')
+})
+
+it('offers Retry when the law file fails, and keeps the rest of the page', async () => {
+  fixture.lawFails = true
+  window.history.replaceState({}, '', '/?view=state&st=VA')
+  const user = userEvent.setup()
+  render(<StateView onOpenDrug={() => {}} />)
+  const alert = await screen.findByRole('alert', undefined, WAIT)
+  expect(alert).toHaveTextContent('The law file could not load.')
+  expect(screen.getByRole('heading', { name: 'What each plan prefers' })).toBeVisible()
+  fixture.lawFails = false
+  await user.click(within(alert).getByRole('button', { name: 'Retry' }))
+  expect((await screen.findAllByTestId('pa-decision-deadline', undefined, WAIT)).length).toBeGreaterThan(0)
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
 it('jumps to each section, in page order, and moves focus to its heading', async () => {
@@ -118,7 +194,7 @@ it('says how many guides are loading, then offers Retry when one fails', async (
   const user = userEvent.setup()
   render(<StateView onOpenDrug={() => {}} />)
   expect(screen.getByText('Loading 2 guides…')).toBeVisible()
-  expect(await screen.findByRole('alert')).toHaveTextContent('Some Virginia guides could not load.')
+  expect(await screen.findByRole('alert', undefined, WAIT)).toHaveTextContent('Some Virginia guides could not load.')
   fixture.fail = false
   await user.click(screen.getByRole('button', { name: 'Retry' }))
   expect(await screen.findByRole('heading', { name: /^Plans in our data/ }, WAIT)).toBeVisible()
@@ -131,7 +207,7 @@ it('says so when a link names a state we do not hold', () => {
   expect(screen.getByText(/We hold no plans for “ZZ”/)).toBeVisible()
 })
 
-it('opens from the deep link in the app, and a top drug switches to Across states', async () => {
+it('opens from the deep link in the app, and a top drug switches to Across states, and Back returns', async () => {
   window.history.replaceState({}, '', '/?view=state&st=VA&topic=hiv')
   const user = userEvent.setup()
   render(<App />)
@@ -144,6 +220,14 @@ it('opens from the deep link in the app, and a top drug switches to Across state
   expect(params().get('med')).toBe('Atorvastatin')
   expect(params().get('state')).toBe('VA')
   for (const k of ['view', 'st', 'topic', 'guide']) expect(params().has(k)).toBe(false)
+  act(() => window.history.back())
+  expect(await screen.findByRole('combobox', { name: 'Condition' }, WAIT)).toHaveValue('hiv')
+  expect(screen.getByRole('button', { name: 'By state' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('combobox', { name: 'State' })).toHaveValue('VA')
+  expect(params().toString()).toBe('view=state&st=VA&topic=hiv')
+  act(() => window.history.forward())
+  expect(await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, WAIT)).toBeVisible()
+  expect(params().get('med')).toBe('Atorvastatin')
 })
 
 it('swaps the URL params with the lane', async () => {
@@ -157,12 +241,3 @@ it('swaps the URL params with the lane', async () => {
   expect(params().has('view')).toBe(false)
 })
 
-it('words each summary, and says "Same pick" only for a barrier-free one', () => {
-  const s = { product: 'X', molecule: 'x', molecules: 1, picks: 1, noPick: 0, clearPlans: 3, clears: [] as string[] }
-  expect(summaryLine({ ...s, kind: 'same' }, 3)).toBe('Same pick on every plan: X.')
-  expect(summaryLine({ ...s, kind: 'sameBarrier', clearPlans: 2, clears: ['Y'] }, 3)).toBe('Every plan picks X, with no barrier on 2 of 3. Clears every plan without PA: Y.')
-  expect(summaryLine({ ...s, kind: 'sameDrug', product: null, picks: 2 }, 3)).toBe('Every plan picks x; the product or the wording differs (2 listings). No barrier on 3 of 3.')
-  expect(summaryLine({ ...s, kind: 'someNone', product: null, noPick: 1, clearPlans: 2 }, 3)).toBe('Every plan that names a pick names x. 1 plan names none. No barrier on 2 of 3.')
-  expect(summaryLine({ ...s, kind: 'differ', product: null, molecule: null, molecules: 2, picks: 3, noPick: 1 }, 5)).toBe('Plans differ: 2 distinct drugs. 1 plan names none.')
-  expect(summaryLine({ ...s, kind: 'none', product: null, picks: 0 }, 3)).toBe('No plan names a pick in this class.')
-})
