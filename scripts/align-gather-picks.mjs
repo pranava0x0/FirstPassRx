@@ -30,6 +30,16 @@ for (const g of data.guides.filter((x) => x.id.startsWith(`${st}-`))) {
     else if (/^risperidone \(long-acting inject/i.test(a.inn) && /^25\b/.test(s)) Object.assign(a, { inn: 'Risperidone (long-acting injection)', strength: '25 mg/2 mL' });
     else if (r.classId === 'oral-corticosteroid' && /^prednisone/i.test(a.inn) && notPdl && !/^10\b/.test(s)) a.strength = '10 mg';
     else if (r.classId === 'abx-penicillin' && /^amoxicillin( tablet| capsule)?$/i.test(a.inn) && notPdl && !/^500\b/.test(s)) Object.assign(a, { inn: 'Amoxicillin capsule', strength: '500 mg' });
+    // Weight-loss drugs are a class Medicaid may exclude (42 U.S.C. 1396r-8(d)(2)), so a PDL that
+    // does not print them proves nothing about coverage: same convention as the earlier states.
+    if (/^aom-/.test(r.classId) && /^not a pdl class|coverage not stated/i.test(r.tier ?? '')) {
+      r.tier = 'Not listed on PDL';
+      r.noCoveredAgent = true;
+      r.verification = 'partial';
+      r.preferredRestriction = 'No weight-loss product in this class appears on this PDL. Federal law lets a state Medicaid program exclude weight-loss drugs (42 U.S.C. § 1396r-8(d)(2)), so coverage is not confirmed; check the state Medicaid formulary.';
+      changed.push(`${g.id}/${r.classId}: unlisted weight-loss class marked coverage not confirmed`);
+      continue;
+    }
     const after = `${a.inn} | ${a.strength ?? ''}`;
     if (after !== before) changed.push(`${g.id}/${r.classId}: ${before} -> ${after}`);
   }
