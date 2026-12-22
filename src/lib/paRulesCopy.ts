@@ -19,7 +19,7 @@ export const BAN_MARKER = /^not an exception statute\b/i
 export const NO_CLOCK = [/^\s*(?:no|not|none)\b(?!\s+(?:later|more)\b)/i, /\bnot read\b/i, /\bnot applicable\b/i]
 
 /** A deadline shown to a prescriber has to state a length of time. */
-export const HAS_DURATION = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|sixty|seventy|ninety)\b/i
+export const HAS_DURATION = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|sixty|seventy|ninety)\b|\b(?:next|same) (?:business |working |calendar )?day\b/i
 
 /** A state's general utilization-review deadline whose text does not name prescription drugs. */
 export const GENERAL_CLOCK_NOTE = 'This is the state’s general prior authorization deadline; the statute does not name prescription drugs.'
@@ -30,5 +30,3 @@ export const DEEMED_GRANTED_NOTE = 'If the plan does not answer in that time, th
 /** A rule that reaches only plans issued or renewed from a date: say so beside it. */
 export const renewalNote = (isoDate: string) => `Applies to plans issued or renewed on or after ${isoDate}.`
 
-/** appliesTo text naming group plans but not individual ones: the law does not reach exchange plans. */
-export const GROUP_ONLY = { group: /\bgroup\b/i, individual: /\bindividual\b/i }

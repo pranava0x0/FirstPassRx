@@ -100,11 +100,24 @@ describe('paRules step-therapy law', () => {
   })
 
   it('keeps a group-only law off exchange plans', () => {
-    const group = step({ appliesTo: 'Group health insurance policies and plans other than small group' })
+    const group = step({ groupOnly: true })
     expect(paRules(file(group, pa()), 'ZZ', 'commercial-exchange').stepLaw).toBeUndefined()
     expect(paRules(file(group, pa()), 'ZZ', 'commercial-employer').stepLaw).toBeDefined()
-    const both = step({ appliesTo: 'insurers delivering individual or group policies' })
+    // The word "group" in the scope text is not the flag (Louisiana's "Office of Group Benefits").
+    const both = step({ appliesTo: 'plans including the Office of Group Benefits and group plans' })
     expect(paRules(file(both, pa()), 'ZZ', 'commercial-exchange').stepLaw).toBeDefined()
+    for (const code of ['LA', 'MS']) expect(paRules(real, code, 'commercial-exchange').stepLaw, code).toBeDefined()
+    for (const code of ['AR', 'NM']) {
+      expect(paRules(real, code, 'commercial-exchange').stepLaw, code).toBeUndefined()
+      expect(paRules(real, code, 'commercial-employer').stepLaw, code).toBeDefined()
+    }
+    // A scope text that says group and never individual must carry the flag or be read again.
+    for (const [code, st] of Object.entries(real.states)) {
+      const s = st.stepTherapy as { verified?: boolean; hasLaw?: boolean; appliesTo?: string | null; groupOnly?: boolean | null }
+      if (s?.verified && s.hasLaw && /\bgroup (?:health )?(?:benefit |insurance )?(?:plans?|policies)\b/i.test(s.appliesTo ?? '') && !/individual/i.test(s.appliesTo ?? '') && !['MS'].includes(code)) {
+        expect(s.groupOnly, code).toBe(true)
+      }
+    }
   })
 
   it('reads a ban as a ban: the statute quoted, no grounds or deadline', () => {
@@ -171,7 +184,7 @@ describe('paRules: review findings on PR #49', () => {
   })
 
   it('a general review deadline that does not name drugs says so (Louisiana)', () => {
-    const general = ['GA', 'KY', 'LA', 'MO', 'NC', 'NV', 'WV']
+    const general = ['GA', 'KY', 'LA', 'MO', 'NC', 'NV', 'NY', 'RI', 'SD', 'WV']
     for (const code of general) {
       expect(paRules(real, code, 'commercial-employer').clock?.condition, code).toMatch(/general prior authorization deadline; the statute does not name prescription drugs/)
     }
@@ -179,7 +192,7 @@ describe('paRules: review findings on PR #49', () => {
     // The research note and the flag agree: no verified entry admits doubt about drugs without the flag.
     for (const [code, st] of Object.entries(real.states)) {
       const p = st.paDecision as { verified?: boolean; appliesTo?: string | null; drugScope?: string | null }
-      if (p?.verified && /does not mention drugs|not confirmed|not separately|does not single out drugs/i.test(p.appliesTo ?? '')) {
+      if (p?.verified && /does not mention drugs|not confirmed|not separately|does not single out drugs|no (?:separate )?drug-specific (?:PA )?clock (?:found|was)/i.test(p.appliesTo ?? '')) {
         expect(p.drugScope, code).toBe('general')
       }
     }
@@ -207,6 +220,8 @@ describe('paRules: review findings on PR #49', () => {
     expect(paRules(real, 'FL', 'commercial-employer').stepLaw?.standardDeadline).toBeUndefined()
     expect(paRules(real, 'ME', 'commercial-employer').clock?.urgentDeadline).toBeUndefined()
     expect(paRules(real, 'NV', 'commercial-employer').clock?.urgentDeadline).toBeUndefined()
+    expect(paRules(real, 'WI', 'commercial-employer').stepLaw?.urgentDeadline).toMatch(/end of the next business day/)
+    expect(paRules(real, 'AK', 'commercial-employer', '2027-01-01').stepLaw?.standardDeadline).toMatch(/^72 hours/)
     for (const code of Object.keys(real.states)) {
       const r = paRules(real, code, 'commercial-employer', '2030-01-01')
       for (const t of [r.clock?.standardDeadline, r.clock?.urgentDeadline, r.stepLaw?.standardDeadline, r.stepLaw?.urgentDeadline]) {

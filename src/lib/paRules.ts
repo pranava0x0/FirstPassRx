@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { PaItem, PayerMeta } from '../types/formulary'
-import { BAN_MARKER, GENERAL_CLOCK_NOTE, GROUP_ONLY, HAS_DURATION, NO_CLOCK, renewalNote } from './paRulesCopy'
+import { BAN_MARKER, GENERAL_CLOCK_NOTE, HAS_DURATION, NO_CLOCK, renewalNote } from './paRulesCopy'
 
 /**
  * Which prior-authorization decision clock and which state step-therapy law apply to one plan,
@@ -40,6 +40,8 @@ interface StateStepTherapy {
   scope?: string | null
   /** Which plans the law reaches, when narrower than the segment (e.g. not small group). */
   planNote?: string | null
+  /** The law reaches group plans only, so not individual (exchange) plans. */
+  groupOnly?: boolean | null
   verified: boolean
 }
 
@@ -178,9 +180,10 @@ function stepLaw(file: PaStateRulesFile, stateCode: string, segment: Segment, to
   if (!inForce(s.effectiveFrom, today)) return undefined
   // A law for one disease, or one that only bars repeating a step, is not this drug's exception process.
   if (s.scope === 'narrow') return undefined
-  const applies = s.appliesTo ?? ''
-  // A law written for group plans alone does not reach individual (exchange) plans.
-  if (segment === 'commercial-exchange' && GROUP_ONLY.group.test(applies) && !GROUP_ONLY.individual.test(applies)) return undefined
+  // A law written for group plans alone does not reach individual (exchange) plans. The research
+  // entry says so with a flag: the word "group" in its scope text proves nothing (Louisiana's
+  // "Office of Group Benefits").
+  if (segment === 'commercial-exchange' && s.groupOnly === true) return undefined
   const all = s.exceptionGrounds ?? []
   const ban = all.some((g) => BAN_MARKER.test(g))
   return {
