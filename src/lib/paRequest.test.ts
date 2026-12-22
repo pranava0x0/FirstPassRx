@@ -489,3 +489,71 @@ it('does not let a negative icon description swallow a later explicit PA require
   expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true)
   expect(preferredNeedsPa({ ...record, preferredRestriction: 'No criteria icon — prior authorization required.' })).toBe(true)
 })
+
+// ---- Audit 2026-12-22: a restriction or tier saying the pharmacy list does not carry the pick ----
+import { coverageUnconfirmed, statesPaRequired } from './paRequest'
+
+describe('coverageUnconfirmed: lists that say they do not carry the pick', () => {
+  const rec = (tier: string | undefined, preferredRestriction: string | undefined) => ({ ...record, tier, preferredRestriction }) as FormularyRecord
+  it.each([
+    [undefined, 'Not listed anywhere on the outpatient pharmacy PDL -- this agent is an in-office/infusion-center administered drug'],
+    [undefined, 'Not present anywhere on this pharmacy drug list, so no PA/ST/tier flag applies'],
+    [undefined, 'Billed as a physician-administered medical claim, not through the retail pharmacy benefit'],
+    [undefined, 'Covered under the medical benefit only (not the retail pharmacy benefit)'],
+    [undefined, 'Not on the retail pharmacy formulary — administered and billed under the medical benefit'],
+    ['Medical benefit (buy-and-bill) — not listed on the pharmacy PDL; covered subject to PA criteria', undefined],
+    ["Carved out to FFS (CF '#' p.50); MPPL coverage not in cached documents", undefined],
+    ['Common Formulary: carved out to fee-for-service (#)', undefined],
+    ['Not recorded in either document for BPH', undefined],
+    ['Not PDL-managed (class not listed on NYRx PDL)', undefined],
+  ])('unconfirmed: %s | %s', (tier, restriction) => expect(coverageUnconfirmed(rec(tier, restriction))).toBe(true))
+  it.each([
+    ['Not preferred; PA required (printed p. 63)', 'Not preferred: prior authorization required under Arkansas Medicaid policy'],
+    ['Not tiered on MHDL. Generic ezetimibe has no PA flag', undefined],
+    ['Not on PDL (considered Preferred per PDL p.1)', undefined],
+    ['Not stated on PDL (no tier column; PA flag only)', undefined],
+    ['Not listed in any PDP/CDRP/DUR/BLTG program section — covered without PA restriction', undefined],
+    ['Tier 1', 'Quantity limit 30 per 30 days'],
+  ])('still a plain answer: %s | %s', (tier, restriction) => expect(coverageUnconfirmed(rec(tier, restriction))).toBe(false))
+})
+
+it('no record whose tier or restriction opens with "not listed/found/carried" or "medical benefit" reads as confirmed (all 30 jurisdictions)', () => {
+  const opens = /^(?:not (?:listed|present|found|itemized|carried|billed)\b|medical benefit\b|carved out\b)/i
+  const missed: string[] = []
+  for (const g of (data as unknown as Formulary).guides)
+    for (const r of g.records) {
+      if (r.noCoveredAgent || r.verification === 'example') continue
+      const text = [r.tier, r.preferredRestriction].filter((t): t is string => !!t && opens.test(t) && !/considered preferred|covered without/i.test(t))
+      // a note that states a PA requirement (medical-benefit PA under a named policy) is a PA, not an unknown
+      if (text.length && !coverageUnconfirmed(r) && !statesPaRequired(r)) missed.push(`${g.id}/${r.payerId}/${r.classId}: ${text[0]!.slice(0, 60)}`)
+    }
+  expect(missed).toEqual([])
+})
+
+it('records that state a PA, exception or coverage fact keep their status; only a bare "not carried" note is unconfirmed (named cases)', () => {
+  const rec = (g: string, p: string, c: string) => {
+    const r = (data as unknown as Formulary).guides.find((x) => x.id === g)?.records.find((x) => x.payerId === p && x.classId === c)
+    expect(r, `${g}/${p}/${c}`).toBeTruthy()
+    return r!
+  }
+  // stated requirement: medical necessity, formulary exception, "would require PA as non-formulary", exception process
+  const stated: [string, string, string][] = [
+    ['pa-osteoporosis', 'highmark-bcbs', 'iv-bisphosphonate'],
+    ['il-osteoporosis', 'countycare', 'iv-bisphosphonate'],
+    ['il-osteoporosis', 'countycare', 'rankl-inhibitor'],
+    ['il-osteoporosis', 'countycare', 'anabolic'],
+    ['il-osteoporosis', 'countycare', 'serm'],
+    ['ca-osteoporosis', 'medi-cal-rx', 'rankl-inhibitor'],
+    ['ca-osteoporosis', 'medi-cal-rx', 'anabolic'],
+    ['ca-menopause', 'kaiser-permanente-ca', 'combo'],
+    ['il-osteoporosis', 'molina-il', 'iv-bisphosphonate'],
+    ['ny-osteoporosis', 'ny-anthem-bcbs', 'iv-bisphosphonate'],
+  ]
+  for (const [g, p, c] of stated) expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(false)
+  // stated coverage: preferred without PA, or every covered drug stays available
+  for (const [g, p, c] of [['va-osteoporosis', 'sentara-commercial', 'rankl-inhibitor'], ['ny-antidepressants', 'ny-medicaid', 'bupropion'], ['ny-hypertension', 'ny-medicaid', 'thiazide']] as const)
+    expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(false)
+  // names the benefit but states no requirement
+  for (const [g, p, c] of [['md-osteoporosis', 'carefirst', 'iv-bisphosphonate'], ['ma-osteoporosis', 'harvardpilgrim', 'iv-bisphosphonate'], ['ga-osteoporosis', 'uhc-ga', 'iv-bisphosphonate']] as const)
+    expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
+})

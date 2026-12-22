@@ -1,9 +1,9 @@
-import type { FormularyRecord, PayerMeta, Reference } from '../types/formulary'
+import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { productKey } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
-import { coverageUnconfirmed } from './paRequest'
+import { coverageDenied, coverageUnconfirmed, statesPaRequired } from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -52,6 +52,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
+  item: PaItem | null
   verification: FormularyRecord['verification'] | null
   sources: Reference[]
   /** The guide's capture date and the record's own review date. */
@@ -128,6 +130,7 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
       labels: [],
       tier: null,
       restriction: null,
+      item: null,
       verification: record?.verification ?? null,
       sources: [],
       lastReviewed: record?.lastReviewed ?? null,
@@ -142,19 +145,33 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
       labels: [],
       tier: null,
       restriction: null,
+      item: null,
       sources: guide.resolveSources(record.coverageSourceIds),
     }
   const reads = hits.map(({ f }) => {
     // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
     // preferred pick (with or without its own PA): the record's tier and restriction.
-    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null }
+    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
     if (f.label !== 'Plan review required' && f.item)
-      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
+      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
     // plan's preferred product, as its own card shows; only a pick the list does not confirm is
-    // unknown. The cell keeps its verification level, and a state earns its star on verified cells.
-    const status: MedStatus = f.item ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : 'preferred'
-    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
+    // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
+    // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
+    // state earns its star on verified cells.
+    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
+    // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
+    if (coverageDenied(record))
+      return {
+        status: 'nonformulary' as MedStatus,
+        tier: record.tier ?? null,
+        restriction: record.preferredRestriction ?? null,
+        item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
+      }
+    // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
+    // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
+    const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
+    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
   return {
@@ -226,4 +243,59 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
     })
     .sort((a, b) => a.region.localeCompare(b.region))
   return { label, states, totals, plans: planMap.size, byType }
+}
+
+/**
+ * The four answers a prescriber sorts plans by, folded from the six statuses. "Not listed in our data"
+ * and "unknown" are both unconfirmed: neither says the plan covers or excludes the drug.
+ */
+export type Outcome = 'clear' | 'pa' | 'no' | 'unconfirmed'
+
+export const OUTCOME_ORDER: readonly Outcome[] = ['clear', 'pa', 'no', 'unconfirmed']
+
+export const OUTCOME_LABEL: Record<Outcome, string> = {
+  clear: 'Covered, no barrier',
+  pa: 'Needs PA or step',
+  no: 'Not covered',
+  unconfirmed: 'Unconfirmed',
+}
+
+export function outcomeOf(status: MedStatus): Outcome {
+  if (status === 'preferred' || status === 'alternative') return 'clear'
+  if (status === 'pa') return 'pa'
+  if (status === 'nonformulary') return 'no'
+  return 'unconfirmed'
+}
+
+export type OutcomeCounts = Record<Outcome, number>
+
+export const outcomeCounts = (statuses: Iterable<MedStatus>): OutcomeCounts => {
+  const out: OutcomeCounts = { clear: 0, pa: 0, no: 0, unconfirmed: 0 }
+  for (const s of statuses) out[outcomeOf(s)]++
+  return out
+}
+
+export interface OutcomeRow {
+  type: PayerType | 'all'
+  plans: number
+  counts: OutcomeCounts
+}
+
+/** Plans by outcome for each payer type that has any, then all plans together. Counts are plans, not states. */
+export function outcomeTable(map: MedMap): OutcomeRow[] {
+  const rows: OutcomeRow[] = []
+  for (const type of Object.keys(map.byType) as PayerType[]) {
+    const { plans, counts } = map.byType[type]
+    if (plans > 0) rows.push({ type, plans, counts: outcomeCounts(STATUS_ORDER.flatMap((s) => Array<MedStatus>(counts[s]).fill(s))) })
+  }
+  rows.push({ type: 'all', plans: map.plans, counts: outcomeCounts(STATUS_ORDER.flatMap((s) => Array<MedStatus>(map.totals[s]).fill(s))) })
+  return rows
+}
+
+/** Each state's plans by outcome. */
+export const stateOutcomes = (state: MedState): OutcomeCounts => outcomeCounts(state.plans.map((p) => p.status))
+
+/** States with at least one plan in the outcome, or every state for null. */
+export function statesWithOutcome(map: MedMap, outcome: Outcome | null): MedState[] {
+  return outcome === null ? map.states : map.states.filter((s) => stateOutcomes(s)[outcome] > 0)
 }

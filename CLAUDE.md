@@ -967,3 +967,26 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   Alaska's page asks for "a prescriber's documentation of medical necessity" for an off-list drug;
   Montana's rule is in the administrative code, not the PDL; Arkansas's is in a pharmacy policy the
   PDL links. Quote it in the checkpoint `notes` and in the commit; without one the cells stay partial.
+- **Catalog audit (2026-12-22): `node scripts/audit-medication-map.mjs` lists splits, merges, prose keys and
+  odd names in "By medication"; it is a survey, so read the buckets, not an exit code.** A review of the
+  first version found it had merged topical into oral/nasal products, IR into ER (Adderall, Ambien, Seroquel,
+  Detrol), Brisdelle into paroxetine and naproxen sodium into naproxen, because the key dropped the words
+  "ir", "immediate", "topical", "external" and every salt. Rules now: those words stay in the key; only
+  HCl and sulfate are left out of a key (as on main); no other salt is, because venlafaxine besylate is not
+  venlafaxine HCl and desvenlafaxine fumarate is not the succinate product. A molecule whose salt is optional
+  everywhere is named in `SAME_PRODUCT_SALTS` (amlodipine besylate), never a rule over salts; a bare spelling joins the product's only `~` form, and that
+  is all. `scripts/check-medication-catalog.mjs` reads route and release from each label's own words (not
+  from the key, so a key rule cannot hide a merge) and fails on two routes or two releases in one entry;
+  `catalogMerges.test.ts` pins named pairs. Compare a key change against the previous catalog before
+  trusting it: old key → new keys must never split, and a new key must not join two molecules. Tablet and
+  capsule are one `~po` bucket, so an entry's name is chosen from the labels naming the majority dose form.
+  A restriction or tier opening "Not listed anywhere...", "Medical benefit...", "Carved out..." is
+  unconfirmed, not preferred; one that also says "PA required"/"requires prior authorization" stays PA
+  (`coverageUnconfirmed`, `statesPaRequired`), and a pick whose tier is "Not covered" is not covered
+  (`coverageDenied`). An entry named with a strength filters the view to that strength, so a pick's
+  "name · strength" label names its entry by the part before " · ". State top-drug links
+  (`state-top-drugs.json`) are computed by split-formulary (`topDrugEntry`, not per render): the entry the most
+  plans in that state list, only when at most 10% of the plans listing the molecule list it under another entry
+  (atorvastatin and "atorvastatin calcium" compete as one molecule) and its name has no strength; metformin
+  tablet and ER split the plans, so no link.
+

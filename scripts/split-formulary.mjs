@@ -3,7 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { brandAliases, medicationEntries, productKey } from '../src/lib/medicationEntries.mjs'
+import { brandAliases, medicationEntries, plansByKey, productKey, topDrugEntry } from '../src/lib/medicationEntries.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sourcePath = path.join(root, 'src/data/formulary.json')
@@ -58,17 +58,48 @@ for (const guide of formulary.guides) {
   }
 }
 const catalog = new Map()
-for (const { scopes, labels } of byKey.values()) {
+const nameByKey = new Map()
+for (const [key, { scopes, labels: spellings }] of byKey) {
+  // A pick's label is "name · strength". An entry named with its strength reads as a filter (the view then
+  // shows only plans listing that strength), so a pick names its entry by the part before " · " when that
+  // part is the same product key on its own.
+  const labels = new Map()
+  for (const [l, docs] of spellings) {
+    const head = l.split(' · ')[0]
+    const name = head !== l && productKey(head, aliases) === key ? head : l
+    if (!labels.has(name)) labels.set(name, new Set())
+    for (const d of docs) labels.get(name).add(d)
+  }
   // A spelling without a " · strength" tail names the product; a pick's label names one strength of
   // it. Prefer the former, or each state that reuses a national plan's pick renames the entry.
-  const bare = (l) => (l.includes(' · ') ? 1 : 0)
-  const name = [...labels].sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
+  // Then one with no digits at all: "Atorvastatin" over "Atorvastatin 10 mg, 20 mg", so the picker and
+  // the entry's link read as the product, not as one strength a single plan printed.
+  const bare = (l) => (l.includes(' · ') ? 2 : /\d/.test(l) ? 1 : 0)
+  // An entry is named for the form most plans list ("Zolpidem tablet", not the one plan's "Zolpidem capsule"):
+  // spellings that name a different dose form than the majority are used only when none else exist.
+  const formWord = (l) => l.toLowerCase().match(/\b(tablet|capsule|vial|pen|autoinjector|syringe|patch|ointment|cream|gel|solution|suspension|inhaler|kit)s?\b/)?.[1]
+  const tally = new Map()
+  for (const [l, docs] of labels) { const w = formWord(l); if (w) tally.set(w, (tally.get(w) ?? 0) + docs.size) }
+  const majority = [...tally].sort((a, b) => b[1] - a[1])[0]?.[0]
+  const pool = [...labels].filter(([l]) => !majority || !formWord(l) || formWord(l) === majority)
+  const name = (pool.length ? pool : [...labels]).sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
   catalog.set(name, scopes)
+  nameByKey.set(key, name)
 }
+const planIndex = plansByKey(formulary.guides, aliases)
 // One product per line keeps policy-data changes readable in a diff.
 const labels = [...catalog.keys()].sort()
 outputs.set(path.join(outputDir, 'medications.json'),
   '{\n' + labels.map(label => JSON.stringify(label) + ':' + JSON.stringify([...catalog.get(label)].sort())).join(',\n') + '\n}\n')
+
+// Each covered state's ten top Medicare Part D drugs by 2024 claims (CMS), for the entry point from a state
+// into "By medication". Loaded on demand by the view; the names are CMS's, resolved to catalog products there.
+const partD = JSON.parse(fs.readFileSync(path.join(root, 'scripts/data/priorities/aggregates.json'), 'utf8')).cms.states
+const coveredStates = [...new Set(formulary.guides.map((g) => g.stateCode))].sort()
+outputs.set(
+  path.join(outputDir, 'state-top-drugs.json'),
+  JSON.stringify({ year: 2024, source: 'CMS Medicare Part D Prescribers by Geography and Drug, 2024 claims', states: Object.fromEntries(coveredStates.map((st) => [st, partD[st].slice(0, 10).map((r) => [r.drug, r.claims, topDrugEntry(planIndex, aliases, r.drug, st, (k) => nameByKey.get(k)) ?? null])])) }, null, 1) + '\n',
+)
 
 const expectedPaths = new Set(outputs.keys())
 const existingGuidePaths = fs.existsSync(guidesDir)
