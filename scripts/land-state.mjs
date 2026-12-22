@@ -52,7 +52,16 @@ const topicIds = Object.keys(taxonomy.topics);
 let merged = 0;
 if (!derivedOnly) {
   // 1. Combine the gathered payer(s): any payer without a whole <payer>.json but with batch files.
-  const toCombine = roster.payers.map((p) => p.id).filter((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
+  // A whole file older than one of its batch files is stale (a batch was fixed after a failed
+  // merge): rebuild it, or the fix never reaches the merge.
+  const batchFiles = fs.readdirSync(dir);
+  const stale = (id) => {
+    const whole = path.join(dir, `${id}.json`);
+    if (!fs.existsSync(whole)) return true;
+    const built = fs.statSync(whole).mtimeMs;
+    return batchFiles.some((f) => f.startsWith(`${id}-`) && f.endsWith('.json') && fs.statSync(path.join(dir, f)).mtimeMs > built);
+  };
+  const toCombine = roster.payers.map((p) => p.id).filter(stale);
   if (toCombine.length) run(`combine ${toCombine.join(', ')}`, 'python3', [path.join(dir, 'combine.py'), ...toCombine]);
 
   // 1b. A brand-over-generic record implies a generic exists: validate() rejects boglActive without it.
