@@ -1284,5 +1284,85 @@ class MinnesotaPdl(unittest.TestCase):
         self.assertFalse([r for r in rows if re.search(r'section updated|^(?:Non)?preferred$', r['drug'], re.I)])
 
 
+def in_seg(x: float, y: float, text: str, font: str = 'Calibri', size: float = 11, open_: bool = True) -> dict:
+    return {'x0': x, 'x1': x + len(text) * 5, 'y': y, 'text': text, 'fonts': {font}, 'size': size, 'open': open_}
+
+
+class IndianaPdl(unittest.TestCase):
+    BOUNDS = (180.0, 385.0, 640.0)
+
+    def page(self) -> list[dict]:
+        bullet = lambda x, y: in_seg(x, y, '•', 'SymbolMT')
+        return [in_seg(660, 44, 'PA CRITERIA', 'Calibri-Bold', 16),
+                # row 1: ACE Inhibitors
+                in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold'),
+                bullet(184.8, 90), in_seg(202.8, 90, 'lisinopril'),
+                bullet(184.8, 101), in_seg(202.8, 101, 'enalapril oral'), in_seg(202.8, 112, 'soln'),
+                in_seg(395.6, 90, 'PA criteria must be met for the following:'),
+                bullet(394.6, 101), in_seg(412.6, 101, 'Qbrelis'),
+                in_seg(412.6, 113, 'o', 'CourierNewPSMT'), in_seg(430.6, 112, 'ST – must be 6 years of age'),
+                in_seg(430.6, 123, 'or older'),
+                bullet(394.6, 134), in_seg(412.6, 134, 'adalimumab products'),
+                in_seg(412.6, 146, 'o', 'CourierNewPSMT'), in_seg(430.6, 145, 'Humira'),
+                in_seg(412.6, 157, 'o', 'CourierNewPSMT'), in_seg(430.6, 156, 'Hyrimoz'),
+                # row 2: an SSRI list whose heading's "*" points at the PA CRITERIA column
+                in_seg(40, 210, 'Antidepressants', 'Calibri-Bold'),
+                in_seg(185.8, 210, 'SSRI', 'Calibri-BoldItalic'),
+                in_seg(185.8, 222, 'PA criteria must be met for the following*:'),
+                bullet(184.8, 234), in_seg(202.8, 234, 'sertraline tab'),
+                in_seg(648, 222, '*PA is required for'), in_seg(648, 234, 'duplicate therapy', open_=False),
+                in_seg(40, 560, 'Effective for FFS and Managed Care')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.IndianaState()
+        P.parse_indiana_segments(segments, self.BOUNDS, [80, 200], state, 13)
+        return P.indiana_rows(state.out)
+
+    def test_columns_headings_notes_and_sub_products(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['lisinopril', 'enalapril oral soln', 'Qbrelis', 'Humira', 'Hyrimoz',
+                                      'sertraline tab'])
+        self.assertEqual((rows['lisinopril']['status'], rows['lisinopril']['flags']), ('Preferred', []))
+        self.assertEqual(rows['Qbrelis']['status'], 'Non-preferred')
+        self.assertEqual(rows['Qbrelis']['flags'], ['PA', 'ST'])
+        self.assertIn('ST – must be 6 years of age or older', rows['Qbrelis']['notes'])
+        self.assertEqual(rows['Humira']['section'], 'ACE Inhibitors')
+        self.assertTrue(rows['Hyrimoz']['raw'].startswith('adalimumab products: Hyrimoz'))
+        sertraline = rows['sertraline tab']
+        self.assertEqual((sertraline['section'], sertraline['subsection'], sertraline['flags']),
+                         ('Antidepressants', 'SSRI', []))
+        self.assertIn('PA only when: PA is required for duplicate therapy', sertraline['notes'])
+
+    def test_products_need_a_class_and_a_list(self) -> None:
+        header = [in_seg(660, 44, 'PA CRITERIA', 'Calibri-Bold', 16)]
+        with self.assertRaises(ValueError):
+            self.rows(header + [in_seg(184.8, 90, '•', 'SymbolMT'), in_seg(202.8, 90, 'lisinopril')])
+        with self.assertRaises(ValueError):
+            self.rows(header + [in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold'), in_seg(250, 90, 'stray text')])
+        with self.assertRaises(ValueError):
+            self.rows([in_seg(40, 90, 'ACE Inhibitors', 'Calibri-Bold')])
+
+    def test_committed_edition_pins_known_rows(self) -> None:
+        rows = committed_rows(self, 'in-medicaid-pdl-2026-08.pdf', 'extract_indiana_pdf')
+        self.assertEqual(len({(r['page'], r['raw']) for r in rows}), len(rows))
+        self.assertGreaterEqual(len(rows), 1450)
+        expect = [('lisinopril', 13, 'Preferred', 'ACE Inhibitors', []),
+                  ('captopril', 13, 'Non-preferred', 'ACE Inhibitors', ['PA']),
+                  ('Qbrelis', 13, 'Non-preferred', 'ACE Inhibitors', ['PA', 'ST']),
+                  ('Edarbi', 13, 'Preferred', 'Angiotensin Receptor Blockers', ['QL']),
+                  ('sertraline tab', 24, 'Preferred', 'Mental Health Agents: Antidepressant Agents', []),
+                  ('Vyvanse cap', 29, 'Preferred', 'Mental Health Agents: Stimulants', ['PA']),
+                  ('Leukine', 53, 'Non-preferred', 'Leukocyte Stimulants', ['PA', 'ST']),
+                  ('adalimumab-adaz', 61, 'Preferred', 'Targeted Immunomodulators', ['PA']),
+                  ('Hyrimoz', 61, 'Non-preferred', 'Targeted Immunomodulators', ['PA'])]
+        for drug, page, status, section, flags in expect:
+            with self.subTest(drug=drug):
+                row = find_row(self, rows, drug, page)
+                self.assertEqual((row['status'], row['section'], row['flags']), (status, section, flags))
+        self.assertIn('PA only when: PA is required for duplication of SSRI/SNRI/NRI therapy',
+                      find_row(self, rows, 'sertraline tab', 24)['notes'])
+        self.assertFalse([r for r in rows if re.search(r'criteria must be met|^(?:NON-)?PREFERRED$|^(?:•|o\b)', r['drug'])])
+
+
 if __name__ == '__main__':
     unittest.main()

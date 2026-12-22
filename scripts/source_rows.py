@@ -2136,8 +2136,9 @@ def page_spans(page: Any) -> list[tuple]:
             if s["text"].strip()]
 
 
-def line_segments(spans: list[tuple], gap: float = 12.0) -> list[dict[str, Any]]:
-    """Group spans into physical lines, split where the horizontal gap marks another column.
+def line_segments(spans: list[tuple], gap: float = 12.0, cuts: tuple[float, ...] = ()) -> list[dict[str, Any]]:
+    """Group spans into physical lines, split where the horizontal gap marks another column or a
+    span starts past a known column edge (`cuts`).
 
     Returns [{x0, x1, y, text, fonts, size}] sorted by (y, x0). Spans that touch are joined without
     a space ("EPI" + "N" + "EPHRINE"), others with one.
@@ -2154,7 +2155,7 @@ def line_segments(spans: list[tuple], gap: float = 12.0) -> list[dict[str, Any]]
         row.sort(key=lambda s: s[0])
         seg: list[tuple] = []
         for s in row:
-            if seg and s[0] - seg[-1][2] > gap:
+            if seg and (s[0] - seg[-1][2] > gap or any(seg[0][0] < c <= s[0] + 1 for c in cuts)):
                 out.append(_segment(seg))
                 seg = []
             seg.append(s)
@@ -2169,8 +2170,10 @@ def _segment(spans: list[tuple]) -> dict[str, Any]:
             text += " "
         text += s[4]
     lead = next(s for s in spans if s[4].strip())
+    # `open`: the line ends in a space, as a wrapped sentence's lines do in these PDFs.
     return {"x0": lead[0], "x1": spans[-1][2], "y": min(s[1] for s in spans), "text": norm_space(text),
-            "fonts": {s[5] for s in spans if s[4].strip()}, "size": max(s[6] for s in spans)}
+            "fonts": {s[5] for s in spans if s[4].strip()}, "size": max(s[6] for s in spans),
+            "open": spans[-1][4].endswith(" ")}
 
 
 def _bold(seg: dict[str, Any]) -> bool:
@@ -2279,8 +2282,258 @@ def extract_minnesota_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, A
     return rows, stats
 
 
+IN_NOTE_RE = re.compile(r"^(?:(?:Asthma|COPD)\s+)?(?:ST|QL|AGE|PA)(?![A-Za-z])", re.I)
+IN_FLAG_RE = re.compile(r"(?<![A-Za-z])(ST|QL|AGE|PA)(?![A-Za-z])", re.I)
+
+
+def _in_join(head: str, tail: str) -> str:
+    """Join a wrapped line; a line that breaks after a hyphen ("Anti-" / "Anxiety") joins without a space."""
+    return norm_space(f"{head}{tail}" if head.rstrip().endswith("-") else f"{head} {tail}")
+
+
+def _in_cluster_xs(xs: list[float]) -> list[float]:
+    out: list[float] = []
+    for x in sorted(xs):
+        if not out or x - out[-1] > 4:
+            out.append(x)
+    return out
+
+
+class IndianaState:
+    """Carries the class, per-column criteria headings and the open item across pages."""
+
+    def __init__(self) -> None:
+        self.section = ""
+        self.sub_headings: dict[tuple[str, str], str] = {}  # (column, subclass) -> its criteria heading
+        self.box: dict[str, str] = {"name": ""}          # shared by a class's items: names wrap below the first item
+        self.previous: tuple[str, dict[tuple[str, str], str]] = ("", {})  # the class before, for "– continued"
+        self.headings: dict[str, tuple[str, str]] = {}   # column -> (subsection, criteria heading)
+        self.items: dict[str, dict[str, Any]] = {}       # column -> last item
+        self.out: list[dict[str, Any]] = []              # every item, in reading order
+
+
+def parse_indiana_segments(segments: list[dict[str, Any]], bounds: tuple[float, float, float], rules: list[float],
+                           state: IndianaState, page: int) -> None:
+    """IN SUPDL page: DRUG CLASS | PREFERRED | NON-PREFERRED | PA CRITERIA.
+
+    `bounds` are the x where the PREFERRED, NON-PREFERRED and PA CRITERIA columns start (from the
+    header's cell rules; the labels are centred, so they are not used) and `rules` the y of the
+    horizontal rules between class rows. A column holds "•" product lists, sometimes two side by
+    side. A list's bullets fix its x: a line level with the bullet is a heading ("PA criteria must be
+    met for the following:", or a bold-italic subclass), a line at the text indent continues the
+    product name, and an "o" line is a note (ST/QL/AGE/PA ...) or, in "adalimumab products"-style
+    groups, a product. Bold lines in the class column of one row are the class name.
+    """
+    pref_start, nonpref_start, pa_start = bounds
+    label = [s for s in segments if _bold(s) and s["size"] > 10 and s["text"] == "PA CRITERIA"]
+    if not label:
+        raise ValueError(f"Unrecognized Indiana table header on page {page}")
+    top = label[0]["y"] + 20
+    footer = min([s["y"] for s in segments if s["text"].startswith("Effective for FFS and Managed Care")] + [10_000])
+    body = [s for s in segments if top < s["y"] < footer and not any(f.startswith("Cambria") for f in s["fonts"])]
+    # Read each row's class name (it can wrap below the row's first products) before its products.
+    body.sort(key=lambda s: (sum(1 for r in rules if r < s["y"] + 2), s["x0"] >= pref_start, s["y"], s["x0"]))
+    bullets = [s for s in body if s["text"] == "•"]
+    markers = [s for s in body if s["text"] == "o" and any("Courier" in f for f in s["fonts"])]
+    clusters = _in_cluster_xs([b["x0"] for b in bullets])
+    # "PA criteria must be met for the following*:" limits PA to what the PA CRITERIA column's
+    # "*PA is required for ..." note says (duplicate SSRI/SNRI/NRI therapy, pp.23-24, 28).
+    footnotes: list[tuple[float, str]] = []
+    pa_lines = [s for s in body if s["x0"] >= pa_start]
+    for i, s in enumerate(pa_lines):
+        if s["text"].startswith("*"):
+            text, last = s["text"], s
+            for nxt in pa_lines[i + 1:]:
+                if not last.get("open") or abs(nxt["x0"] - s["x0"]) > 2 or nxt["y"] - last["y"] > 14:
+                    break
+                text, last = f"{text} {nxt['text']}", nxt
+            footnotes.append((s["y"], text.lstrip("* ")))
+    current: dict[float, dict[str, Any]] = {}   # bullet column -> open item on this page
+    heads: dict[float, list[str]] = {}          # bullet column -> [subsection, criteria heading]
+    last_head_y: dict[float, tuple[float, bool]] = {}
+    class_band: Optional[int] = None
+    note_band: Optional[int] = None  # a "*Note: ..." in the class column runs to the row's end
+
+    def column_of(x: float) -> str:
+        return "pref" if x < nonpref_start else "nonpref"
+
+    for s in body:
+        text = s["text"]
+        if s["text"] in {"•", "o"} and (s in bullets or s in markers):
+            continue
+        x = s["x0"]
+        if x < pref_start:
+            band = sum(1 for r in rules if r < s["y"] + 2)
+            if text.startswith("*"):
+                note_band = band
+            if _bold(s) and not any("Italic" in f for f in s["fonts"]) and band != note_band:
+                if band == class_band:
+                    state.section = _in_join(state.section, text)
+                else:
+                    state.previous = (state.box["name"], state.sub_headings)
+                    state.section, state.headings, state.items, state.sub_headings = text, {}, {}, {}
+                    state.box = {"name": text}
+                    current, heads, last_head_y, class_band = {}, {}, {}, band
+                # "<class> – continued" on a later page is the same class: same name, same subclass headings.
+                base = re.sub(r"\s*[\-–]\s*continued$", "", state.section, flags=re.I)
+                if base != state.section and base == state.previous[0]:
+                    state.sub_headings = state.previous[1]
+                    state.box["name"] = base
+                else:
+                    state.box["name"] = state.section
+            continue
+        if x >= pa_start:
+            continue
+        if not state.section:
+            raise ValueError(f"Indiana product before any drug class on page {page}: {text}")
+        col = column_of(x)
+        cands = [c for c in clusters if c <= x + 6 and column_of(c) == col]
+        if not cands:
+            if text in {"N/A", "None", "NONE"} or any("Italic" in f for f in s["fonts"]):
+                continue
+            raise ValueError(f"Indiana text outside any product list on page {page}: {text}")
+        level = [b["x0"] for b in bullets if abs(b["y"] - s["y"]) < 3 and 0 < x - b["x0"] < 25]
+        c = max(cands, key=lambda k: (bool(level) and abs(k - max(level)) < 4, k))
+        if c not in heads:
+            heads[c] = list(state.headings.get(col, ("", "")))
+        bullet = any(abs(b["y"] - s["y"]) < 3 and abs(b["x0"] - c) < 4 for b in bullets)
+        marker = next((m for m in markers if abs(m["y"] - s["y"]) < 4.5 and c + 5 < m["x0"] < x), None)
+        if bullet and IN_NOTE_RE.match(text) and state.items.get(col):
+            # A few notes hang off a deeper bullet instead of an "o" (G-CSF: "• ST – trial and ...").
+            item = state.items[col]
+            item["notes"].append(text)
+            item["_last"] = "note"
+            current[c] = item
+        elif bullet:
+            item = {"names": [text], "subs": [], "notes": [], "col": col, "section": state.box,
+                    "subsection": heads[c][0], "heading": heads[c][1], "page": page, "_last": "name"}
+            current[c] = item
+            state.items[col] = item
+            state.out.append(item)
+        elif marker is not None:
+            item = current.get(c) or state.items.get(col)
+            if item is None:
+                raise ValueError(f"Orphaned Indiana sub-line on page {page}: {text}")
+            item["_last"] = "note" if IN_NOTE_RE.match(text) else "sub"
+            item["notes" if item["_last"] == "note" else "subs"].append(text)
+        elif x < c + 10:
+            if text in {"N/A", "None", "NONE"}:
+                continue
+            italic = any("Italic" in f for f in s["fonts"])
+            wrapped = c in last_head_y and s["y"] - last_head_y[c][0] < 14 and last_head_y[c][1] == italic
+            if italic:
+                # "SSRI-continued" on the next page keeps the SSRI list's criteria heading.
+                sub = _in_join(heads[c][0], text) if wrapped else text
+                base = re.sub(r"[\s\-–]*continued$", "", sub, flags=re.I)
+                heads[c] = [sub, state.sub_headings.get((col, base), "") if base != sub else ""]
+            else:
+                heads[c][1] = _in_join(heads[c][1], text) if wrapped else text
+                if "*" in heads[c][1] and footnotes:
+                    note = min(footnotes, key=lambda f: abs(f[0] - s["y"]))[1]
+                    heads[c][1] = heads[c][1].split(" | ")[0] + f" | {note}"
+            last_head_y[c] = (s["y"], italic)
+            if not italic:
+                state.sub_headings[(col, heads[c][0])] = heads[c][1]
+            state.headings[col] = (heads[c][0], heads[c][1])
+            current.pop(c, None)
+        else:
+            item = current.get(c) or state.items.get(col)
+            if item is None:
+                raise ValueError(f"Orphaned Indiana continuation on page {page}: {text}")
+            if item["_last"] == "note":
+                item["notes"][-1] = _in_join(item["notes"][-1], text)
+            elif item["_last"] == "sub":
+                item["subs"][-1] = _in_join(item["subs"][-1], text)
+            else:
+                item["names"][-1] = _in_join(item["names"][-1], text)
+
+
+def indiana_rules(page: Any) -> tuple[tuple[float, float, float], list[float]]:
+    """Column starts from the header row's cell rules, and the y of every full-width row rule."""
+    rows: dict[int, list[tuple[float, float]]] = {}
+    for drawing in page.get_drawings():
+        rect = drawing["rect"]
+        if rect.height < 2.5 and rect.width > 30:
+            rows.setdefault(round(rect.y0), []).append((rect.x0, rect.x1))
+    full = sorted((y, sorted(set((round(a), round(b)) for a, b in cells))) for y, cells in rows.items()
+                  if len(cells) >= 4 and min(a for a, _ in cells) < 75)
+    if not full or len(full[0][1]) != 4:
+        raise ValueError("Unrecognized Indiana header rules")
+    cells = full[0][1]
+    rules: list[float] = []
+    for y, _ in full:  # a row border is drawn as two or three rules a few points apart
+        if not rules or y - rules[-1] > 5:
+            rules.append(y)
+    return (cells[1][0] - 1, cells[2][0] - 1, cells[3][0] - 1), rules
+
+
+def indiana_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        preferred = item["col"] == "pref"
+        heading = item["heading"]
+        heading, _, footnote = heading.partition(" | ")
+        notes = [f"criteria heading: {heading}"] if heading else []
+        flags: list[str] = []
+        if "*" in heading:
+            if not footnote:
+                raise ValueError(f"Indiana footnoted heading without its footnote: {heading}")
+            notes.append(f"PA only when: {footnote}")
+        # PSQC (Point of Sale Quick Check) is an automated prior authorization (SUPDL p.2).
+        elif heading and re.search(r"\b(?:PA|PSQC)\b|criteria", heading):
+            flags.append("PA")
+        elif heading and IN_NOTE_RE.match(heading):
+            flags.append(IN_FLAG_RE.search(heading).group(1).upper())
+        notes += item["notes"]
+        for note in item["notes"]:
+            m = IN_FLAG_RE.search(note.split("–")[0].split(" - ")[0])
+            if m:
+                flags.append(m.group(1).upper())
+        name = norm_space(" ".join(item["names"]))
+        products = item["subs"] or [name]
+        for product in products:
+            parts = [d.strip() for d in product.split(";") if d.strip()]
+            # "Emsam; Marplan; phenelzine" lists products; "Harvoni 45-200 mg tablet; 33.75 mg-150 mg
+            # packet" lists one product's strengths.
+            if any(not re.match(r"[A-Za-z]{3}", d) for d in parts):
+                parts = [product]
+            for drug in parts:
+                if drug in {"N/A", "None"}:
+                    continue
+                raw = " | ".join([drug, "Preferred" if preferred else "Non-preferred", *notes])
+                if item["subs"]:
+                    raw = f"{name}: {raw}"
+                row = pdl_row(drug, preferred, item["section"]["name"], notes, flags, raw, page=item["page"])
+                if item["subsection"]:
+                    row["subsection"] = item["subsection"]
+                rows.append(row)
+    return rows
+
+
+def extract_indiana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "indiana-supdl-mupdf"
+    state = IndianaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            if "NON-PREFERRED" not in page.get_text():
+                stats["skipped_pages"].append(pn)
+                continue
+            bounds, rules = indiana_rules(page)
+            spans = page_spans(page)
+            # Side-by-side sub-lists sit closer than a column gap; their bullets mark where to cut.
+            sublists = tuple(x - 1 for x in _in_cluster_xs([s[0] for s in spans if s[4].strip() == "•"]))
+            segments = line_segments(spans, gap=10, cuts=bounds + sublists)
+            parse_indiana_segments(segments, bounds, rules, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return indiana_rows(state.out), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
+    ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
 ]
 
 
