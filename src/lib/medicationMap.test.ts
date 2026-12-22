@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import catalog from '../data/generated/medications.json'
 import tnHiv from '../data/generated/guides/tn-hiv.json'
+import formulary from '../data/formulary.json'
+import aliases from '../data/generated/medication-aliases.json'
+import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
+import { plansByKey, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { buildMedMap, guidesToLoad, payerType, resolveMed } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -137,6 +141,26 @@ describe('status of one plan', () => {
       expect(uhc(g).status).toBe('unknown')
     }
   })
+  it('a pick whose own tier says "Not covered" is a not-covered cell, not a preferred one (BCBS Michigan Voquezna)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = "the pick is not covered under this plan"; r.preferredPaRequired = false })
+    expect(uhc(g).status).toBe('nonformulary')
+    expect(outcomeOf(uhc(g).status)).toBe('no')
+  })
+  it('a denied pick carries a formulary-exception item, so the state exception clock can show', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = 'the pick is not covered under this plan' })
+    expect(uhc(g).cells[0]!.item?.outcome).toBe('nonformulary')
+  })
+  it('a "not on the PDL grid" tier with step-therapy criteria stays a barrier (NY Medicaid Forteo)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not on the binary Preferred/Non-Preferred PDP grid; governed by the DUR Step Therapy program'; r.preferredRestriction = 'Class-wide step therapy: requires a documented trial of an oral bisphosphonate'; r.preferredPaRequired = undefined })
+    expect(uhc(g).status).toBe('pa')
+    expect(uhc(g).cells[0]!.item).not.toBeNull()
+  })
+  it('a medical-benefit note that also states a PA requirement is PA, not unconfirmed (Molina IL zoledronic acid)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Medical benefit'; r.preferredRestriction = 'Medical benefit drug; PA required for all indications'; r.preferredPaRequired = true })
+    expect(uhc(g).status).toBe('pa')
+    const noPa = tnWith((r) => { r.verification = 'verified'; r.tier = 'Medical benefit'; r.preferredRestriction = 'Medical benefit drug'; r.preferredPaRequired = false })
+    expect(uhc(noPa).status).toBe('unknown')
+  })
   it('partial pick verification does not erase a separate explicit alternative or barrier', () => {
     const g = tnWith((r) => {
       biktarvyPick(r)
@@ -174,4 +198,107 @@ describe('status of one plan', () => {
     expect(state.allPreferred).toBe(true)
     expect(buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [tnWith(() => {})]).states[0]!.allPreferred).toBe(false)
   })
+})
+
+describe('a plan whose list does not carry the pick', () => {
+  const cell = (map: Awaited<ReturnType<typeof mapFor>>, state: string, payer: string) =>
+    map.states.find((s) => s.stateCode === state)?.plans.find((p) => p.payer.id === payer)
+  it('reads as unknown, not preferred or PA (zoledronic acid billed under the medical benefit)', async () => {
+    // UHC Georgia: "Not listed anywhere on the outpatient pharmacy PDL -- in-office/infusion-center administered"
+    const brand = 'Reclast (brand zoledronic acid)'
+    expect(names).toContain(brand)
+    expect(cell(await mapFor(brand), 'GA', 'uhc-ga')?.status).toBe('unknown')
+    // CareFirst Maryland: "Covered under the medical benefit only (not the retail pharmacy benefit)"
+    const generic = 'Zoledronic acid infusion'
+    expect(names).toContain(generic)
+    expect(cell(await mapFor(generic), 'MD', 'carefirst')?.status).toBe('unknown')
+  })
+})
+
+describe('outcome summary', () => {
+  it('folds six statuses into four outcomes', () => {
+    expect(['preferred', 'alternative', 'pa', 'nonformulary', 'notListed', 'unknown'].map((s) => outcomeOf(s as never))).toEqual(['clear', 'clear', 'pa', 'no', 'unconfirmed', 'unconfirmed'])
+  })
+  it('counts every plan once per payer type, and the rows add up to the map', async () => {
+    const map = await mapFor(DOVATO)
+    const rows = outcomeTable(map)
+    const all = rows.find((r) => r.type === 'all')!
+    expect(all.plans).toBe(map.plans)
+    expect(Object.values(all.counts).reduce((a, b) => a + b, 0)).toBe(map.plans)
+    const typed = rows.filter((r) => r.type !== 'all')
+    expect(typed.reduce((n, r) => n + r.plans, 0)).toBe(map.plans)
+    for (const o of OUTCOME_ORDER) expect(typed.reduce((n, r) => n + r.counts[o], 0)).toBe(all.counts[o])
+    expect(all.counts.clear).toBe(map.totals.preferred + map.totals.alternative)
+    expect(all.counts.unconfirmed).toBe(map.totals.notListed + map.totals.unknown)
+  })
+  it('filters states by outcome, and null keeps every state', async () => {
+    const map = await mapFor(DOVATO)
+    expect(statesWithOutcome(map, null)).toHaveLength(map.states.length)
+    for (const o of OUTCOME_ORDER) {
+      const shown = statesWithOutcome(map, o)
+      expect(shown.every((s) => stateOutcomes(s)[o] > 0)).toBe(true)
+      expect(map.states.filter((s) => !shown.includes(s)).every((s) => stateOutcomes(s)[o] === 0)).toBe(true)
+    }
+  })
+})
+
+describe('topDrugEntry (state top-drug entry point)', () => {
+  const nameOf = (names: Record<string, string>) => (k: string) => names[k]
+  // a tiny plan index: key -> state -> payer ids
+  const plans = (spec: Record<string, string[]>) =>
+    new Map(Object.entries(spec).map(([k, payers]) => [k, new Map([['VA', new Set(payers)]])]))
+  const key = (n: string) => productKey(n, {})
+  it('links the entry most plans in the state list, when few plans list the molecule elsewhere', () => {
+    const p = plans({ [key('Foo tablet')]: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], [key('Foo ER tablet')]: ['a'] })
+    expect(topEntry(p, {}, 'Foo', 'VA', nameOf({ [key('Foo tablet')]: 'Foo tablet' }))).toBe('Foo tablet')
+  })
+  it('gives nothing when plans listing the molecule under another entry exceed 10%, or the name carries a strength', () => {
+    const wide = plans({ [key('Foo tablet')]: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], [key('Foo ER tablet')]: ['i', 'j'] })
+    expect(topEntry(wide, {}, 'Foo', 'VA', (k) => k)).toBeUndefined()
+    const strength = plans({ [key('Foo tablet')]: ['a', 'b'] })
+    expect(topEntry(strength, {}, 'Foo', 'VA', () => 'Foo 25 mg tablet')).toBeUndefined()
+    expect(topEntry(strength, {}, 'Foo', 'TX', () => 'Foo tablet')).toBeUndefined()
+    expect(topEntry(strength, {}, 'Zzzzzmab', 'VA', () => 'x')).toBeUndefined()
+  })
+  type TopFile = { states: Record<string, [string, number, string | null][]> }
+  const top = topFile as unknown as TopFile
+  const cat = catalog as Record<string, string[]>
+  const index = plansByKey((formulary as unknown as { guides: Parameters<typeof plansByKey>[0] }).guides, aliases)
+  const byName = Object.fromEntries(Object.keys(cat).map((n) => [n, productKey(n, aliases)]))
+  const MOLECULE_SALTS = new Set(['sodium', 'potassium', 'besylate', 'fumarate', 'calcium', 'hcl'])
+  const molecule = (k: string) => k.split(' ').filter((w) => !w.startsWith('~') && !MOLECULE_SALTS.has(w)).join(' ')
+  it('every shipped link is strength-free, listed in that state, and shows at most 10% "Not listed" for plans that list the molecule', () => {
+    let links = 0
+    for (const [st, rows] of Object.entries(top.states))
+      for (const [drug, , entry] of rows) {
+        if (!entry) continue
+        links++
+        expect(entry).not.toMatch(/\d+(?:\.\d+)?\s*(?:mcg|mg|ml|g|meq|%|units?)(?![a-z])/i)
+        const own = index.get(byName[entry]!)?.get(st)
+        expect(own?.size, `${st} ${drug} -> ${entry}`).toBeGreaterThan(0)
+        const base = molecule(productKey(drug, aliases))
+        const all = new Set<string>()
+        for (const [k, states] of index) if (molecule(k) === base) for (const p of states.get(st) ?? []) all.add(p)
+        const missing = [...all].filter((p) => !own!.has(p)).length
+        expect(missing / all.size, `${st} ${drug} -> ${entry}: ${missing} of ${all.size} plans list it elsewhere`).toBeLessThanOrEqual(0.1)
+      }
+    expect(links).toBeGreaterThan(150)
+  }, 60_000)
+  it('atorvastatin in Florida opens the entry the plans list, not the narrow "calcium" one', () => {
+    expect(top.states.FL!.find((r) => r[0] === 'Atorvastatin Calcium')?.[2]).toBe('Atorvastatin')
+  })
+  it('covers exactly the states that have guides, ten drugs each', () => {
+    const covered = [...new Set(guideOptions.map((g) => g.stateCode))].sort()
+    expect(Object.keys(top.states).sort()).toEqual(covered)
+    for (const rows of Object.values(top.states)) expect(rows).toHaveLength(10)
+  })
+  it('a link opens a state where plans list the product, not a wall of "Not listed" (amlodipine, losartan, lisinopril)', async () => {
+    for (const [st, drug] of [['TX', 'Amlodipine Besylate'], ['CA', 'Losartan Potassium'], ['VA', 'Lisinopril']] as const) {
+      const entry = top.states[st]!.find((r) => r[0] === drug)?.[2]
+      expect(entry, `${st} ${drug}`).toBeTruthy()
+      const state = (await mapFor(entry!)).states.find((x) => x.stateCode === st)!
+      const listed = state.plans.filter((p) => p.status !== 'notListed').length
+      expect(listed, `${st} ${entry}: ${listed} of ${state.plans.length} plans list it`).toBeGreaterThan(state.plans.length / 2)
+    }
+  }, 60_000)
 })

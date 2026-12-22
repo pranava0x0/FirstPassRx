@@ -37,9 +37,49 @@ const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not con
 // "Not stated ..." is different: the product is listed and only its tier is missing.
 const NOT_ON_LIST = /^(?:not (?:on|listed|printed)\b(?!.*\b(?:considered preferred|covered without)\b)|E \(may be excluded)/i
 
+// A restriction (or a tier) that opens by saying the plan's pharmacy list does not carry the pick: an infusion
+// or injection billed under the medical benefit, a class carved out to fee-for-service. The record's pick is
+// then not a pharmacy-list answer. "Not preferred" is a barrier, not this, and is not matched.
+const NOT_CARRIED_NOTE = /^(?!.*\b(?:considered preferred|covered without)\b)(?:not (?:listed|present|found|itemized|carried|billed|recorded|applicable within|on the (?:retail )?(?:pharmacy )?(?:formulary|PDL))\b|billed as a physician-administered|administered as a physician|covered under the medical benefit only|carved out\b|medical benefit\b|common formulary: carved out|not PDL-managed)/i
+
+// Wording that affirmatively requires a review: "PA required", "PA per CC-0019", "requires a formulary
+// exception / prior authorization request", "would require PA as non-formulary", "non-formulary exception
+// process", "medically necessary only with a documented trial and failure". Looser than nothing, stricter than
+// preferredNeedsPa: "Prior authorization ... is typically managed under a separate medical policy, which this
+// document does not itself state" names PA without requiring it, and "no PA required" is removed first.
+const PA_STATED = new RegExp(
+  [
+    String.raw`\b(?:PA|prior auth\w*)\s+(?:is\s+|are\s+)?(?:required|needed|per|applies|apply|through)\b`,
+    String.raw`\b(?:would\s+)?requires?\s+(?:a\s+|an\s+)?(?:PA\b|prior auth\w*|step therapy|trial of|(?:non-?)?formulary exception)`,
+    String.raw`\bstep therapy\s*(?:is\s+)?(?:required|applies|:)`,
+    String.raw`\bPA\s*\(`,
+    String.raw`\bexception process\b`,
+    String.raw`\bmedically necessary only\b`,
+    String.raw`\btrial and failure\b`,
+  ].join('|'),
+  'i',
+)
+// A document that says the pick is preferred without a PA, or that every covered drug stays available, is a
+// coverage statement even when the same note says the product is billed under the medical benefit.
+const COVERAGE_STATED = /\bPREFERRED,\s*no PA\b|\bremain available\b/i
+const statedText = (record: FormularyRecord): string => [record.tier, record.preferredRestriction].filter(Boolean).join(' || ')
+export function statesPaRequired(record: FormularyRecord): boolean {
+  if (record.noCoveredAgent) return false
+  if (record.preferredPaRequired !== undefined) return record.preferredPaRequired
+  return !!record.preferredCriteria?.length || PA_STATED.test(affirmativeRestriction(statedText(record)))
+}
+
+/** The record itself says the plan does not cover its pick ("Not covered", Voquezna on Michigan BCBSM). */
+export const coverageDenied = (record: FormularyRecord): boolean => !record.noCoveredAgent && /^not covered\b/i.test(record.tier ?? '')
+
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
-  return UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) || NOT_ON_LIST.test(record.tier ?? '')
+  return (
+    UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) ||
+    NOT_ON_LIST.test(record.tier ?? '') ||
+    // A medical-benefit or carved-out note that also states a PA requirement is a PA, not an unknown.
+    (!statesPaRequired(record) && !COVERAGE_STATED.test(statedText(record)) && (NOT_CARRIED_NOTE.test(record.tier ?? '') || NOT_CARRIED_NOTE.test(record.preferredRestriction ?? '')))
+  )
 }
 
 export function preferredNeedsPa(record: FormularyRecord): boolean {

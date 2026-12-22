@@ -879,6 +879,20 @@ Ideas, each with a priority (low / medium / high). Reprioritize periodically.
 
 ## Medium
 
+- **(medium, 2026-12-22) "By medication" data errors the audit found but did not edit** (`node scripts/audit-medication-map.mjs`
+  lists them; `formulary.json` untouched). Label typos ("risendronate", "Relexxi"/"Relexxii", "Erythromycins"). About 995
+  prose or multi-product labels (Humalog/Novolin lists) that cannot become one product key. "Levothyroxine sodium (capsule)"
+  (30 scopes) holds the tablet picks because tablet and capsule share the `~po` bucket. A stale "Ozempic tabs ... no such
+  product exists" label (the tablet is real in 2026). Digits are dropped from keys, so Humalog Mix 50/50 and 75/25 share one
+  entry. Entry names sometimes carry a strength ("Atorvastatin 10 mg, 20 mg"). Metformin IR and ER tie, so it has no
+  state top-drug link. Immediate-release bupropion is three entries ("Bupropion HCl immediate-release tablet", "... IR
+  tablet", "Bupropion IR"; as on main): mapping "immediate" to "ir" splits other products through "IR and ER" labels.
+  Generic Victoza and generic Saxenda share one entry because `dropReferenceBrand` removes the reference brand and
+  leaves "liraglutide pen"; the weight-management wording is the only difference. "Zolpidem capsule" is the plans' own
+  wording for 11 of 15 labels. Norethindrone acetate and Mimvey have small side entries beside the main one;
+  metoprolol succinate ER and ER tablet, and "Atorvastatin" and "Atorvastatin calcium", are each two entries
+  (the top-drug link follows the one most plans list). The By-medication map reads a "Not covered" tier as not
+  covered, but the result card still shows it under "Preferred option".
 - **Aetna Standard formulary for Virginia employer plans** (medium, 2026-11-23). `va-hiv` now has
   Aetna's Advanced Control Plan (national list, partial). Employers also pick Aetna's Standard
   Plan; add it as a second Aetna payer, and add Aetna commercial to Virginia's other topics, which
