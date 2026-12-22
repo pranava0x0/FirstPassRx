@@ -2832,11 +2832,131 @@ def extract_louisiana_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, A
     return louisiana_rows(state.items), stats
 
 
+AR_LIST_RE = re.compile(r"^(NON-PREFERRED|PREFERRED)\b\s*(.*)$")
+
+
+class ArkansasState:
+    def __init__(self) -> None:
+        self.pending: list[tuple[float, str]] = []  # bold upper-case lines since the last list
+        self.section = ""
+        self.class_notes: list[str] = []
+        self.status: Optional[str] = None          # "pref" / "nonpref" while a list is open
+        self.list_label = ""
+        self.last: Optional[dict[str, Any]] = None
+        self.items: list[dict[str, Any]] = []
+        self.done = False
+
+
+def parse_arkansas_segments(segments: list[dict[str, Any]], state: ArkansasState, page: int) -> None:
+    """AR Medicaid PDL (Prime Therapeutics): one column. A bold upper-case class heading (it can
+    wrap) sits directly above an "Updated: <date>" line; bold "PREFERRED ..." / "NON-PREFERRED ..."
+    lines open a list ("PREFERRED AGENTS", "NON-PREFERRED AGENTS WITH CRITERIA", "PREFERRED MAT
+    INJECTABLES – NO PA REQUIRED (PHARMACY)"); each product starts with a Wingdings bullet and
+    wraps at a deeper indent. "*" after a product marks clinical criteria. The revision history
+    at the end is not read.
+    """
+    for g in segments:
+        text, bullet = g["text"], SC_BULLET in g["text"]
+        if state.done:
+            return
+        if not bullet and _bold(g) and text == "REVISION HISTORY":
+            state.done = True
+            return
+        if text.startswith("Updated:") or text.startswith("Effective"):
+            # The class is the run of bold upper-case lines just above; earlier ones are categories.
+            run: list[str] = []
+            last_y = g["y"]
+            for y, line in reversed(state.pending):
+                if last_y - y > 32 or (run and last_y - y > 20):
+                    break
+                run.insert(0, line)
+                last_y = y
+            if not run:
+                raise ValueError(f"Arkansas 'Updated' line without a class heading on page {page}")
+            state.section = norm_space(" ".join(run))
+            state.pending, state.class_notes, state.status, state.last = [], [], None, None
+            continue
+        list_head = AR_LIST_RE.match(text) if not bullet and _bold(g) and text == text.upper() else None
+        if list_head and g["x0"] < 60:
+            # Bold lines between two lists of one class are its notes ("MAY BILL THROUGH PHARMACY ...").
+            state.class_notes = state.class_notes + [line for _, line in state.pending]
+            state.pending = []
+            state.status = "pref" if list_head.group(1) == "PREFERRED" else "nonpref"
+            state.list_label, state.last = text, None
+            continue
+        if not bullet and _bold(g) and text == text.upper() and g["x0"] < 60:
+            if state.last is not None and state.last["text"].endswith(("IS", "–", "-")):
+                state.last["text"] = norm_space(f"{state.last['text']} {text}")  # "... UNTIL NO MORE PRODUCT IS" / "AVAILABLE ON THE MARKET"
+                continue
+            state.pending.append((g["y"], text))
+            state.status, state.last = None, None
+            continue
+        if bullet:
+            if not state.section or state.status is None:
+                raise ValueError(f"Arkansas product outside a PREFERRED/NON-PREFERRED list on page {page}: {text}")
+            for piece in [p.strip() for p in text.split(SC_BULLET)[1:]]:
+                if piece and piece.upper() != "NONE":
+                    state.last = {"text": piece, "col": state.status, "section": state.section,
+                                  "label": state.list_label, "notes": state.class_notes, "page": page}
+                    state.items.append(state.last)
+            continue
+        if state.last is not None and g["x0"] > 60:
+            state.last["text"] = norm_space(f"{state.last['text']} {text}")
+        elif state.section and state.status is None and not _bold(g):
+            state.class_notes.append(text)  # "*See Preferred Drug List for ..."
+
+
+def arkansas_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        text = item["text"]
+        head, tail = text, ""
+        for m in re.finditer(r" – ", text):  # "SUBOXONE film (...) – BRAND ONLY", not "(interferon beta – 1b kit)"
+            if text[:m.start()].count("(") == text[:m.start()].count(")"):
+                head, tail = text[:m.start()], text[m.end():]
+                break
+        # "*" marks clinical criteria; it can sit mid-name ("temazepam 7.5 mg* and 22.5 mg capsule")
+        # or before a remark ("BUTRANS (buprenorphine)* BRAND ONLY").
+        criteria = "*" in head
+        drug = norm_space(head.replace("*", ""))
+        remark = re.match(r"^(.*\))\s*\*\s*([A-Z][A-Za-z ]+)$", head)
+        if remark and not remark.group(2).startswith("and "):
+            drug, tail = remark.group(1), "; ".join(t for t in (remark.group(2), tail) if t)
+        notes = ([tail] if tail else []) + ([f"list: {item['label']}"] if item["label"] else [])
+        if criteria:
+            notes.append("* may be subject to clinical criteria")
+        notes += [f"class note: {n}" for n in item["notes"]]
+        flags = ["PA"] if criteria or "WITH CRITERIA" in item["label"] else []
+        raw = " | ".join([item["section"], item["label"], text])
+        rows.append(pdl_row(drug, item["col"] == "pref", item["section"], notes, flags, raw, page=item["page"]))
+    return rows
+
+
+def extract_arkansas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "arkansas-pdl-mupdf"
+    state = ArkansasState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            footer = min([s[1] for s in spans if s[4].startswith("Orange Text = Important")] + [10_000])
+            segments = line_segments([s for s in spans if s[1] < footer - 1], gap=1000)
+            if state.done or (not state.section and not any(t["text"].startswith("Updated:") for t in segments)):
+                stats["skipped_pages"].append(pn)
+                continue
+            parse_arkansas_segments(segments, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return arkansas_rows(state.items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
     ("Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL)", extract_louisiana_pdf),
+    ("Arkansas Medicaid Pharmacy Program", extract_arkansas_pdf),
 ]
 
 
