@@ -990,3 +990,12 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (atorvastatin and "atorvastatin calcium" compete as one molecule) and its name has no strength; metformin
   tablet and ER split the plans, so no link.
 
+- **A label clean-up is a data edit: replay the derived files.** After any `formulary.json` change run
+  `data:split`, `build:seo`, `priorities:build`, `state-top-drugs.mjs --top=50` and
+  `validate-prices.mjs --update-gaps`, or `npm test` fails on a stale file. Relabel drugs through
+  `scripts/rename-drug-labels.mjs` and its tables in `scripts/data/`, not by hand.
+- **`audit-cells --no-extract` on a fresh checkout SKIPs uncached documents.** Run it without the
+  flag for a state you have not extracted yet, and read the SKIPPED count.
+- **A PDL code whose key says "PA / criteria apply" does not settle PA either way.** Nebraska's CL:
+  record PA where the criteria ask for a trial or form, otherwise say no separate PA is recorded,
+  quote the key, and leave the cell partial.
