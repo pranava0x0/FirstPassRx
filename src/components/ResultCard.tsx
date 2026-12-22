@@ -5,7 +5,7 @@ import { useGuide } from '../lib/formulary'
 import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
 import { BoglBanner } from './BoglBanner'
 import { AppealAction, PrescribeOptions } from './PrescribeOptions'
-import { coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
+import { coverageDenied, coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
 import { Citations } from './Citations'
 import { GlossaryTerm } from './GlossaryTerm'
 import { CashPriceBoxes } from './CashPriceBoxes'
@@ -64,7 +64,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
         {/* The answer — minimal. */}
         <div className="highlights">
           <h2 className="recommendation-label">
-            {record.noCoveredAgent ? '4. Coverage' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
+            {record.noCoveredAgent ? '4. Coverage' : coverageDenied(record) ? '4. Not covered on this plan' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
           </h2>
           {/* Verification describes coverage evidence only; it is not clinical guidance. */}
           <p className={`result__provenance is-${record.verification}`}>
@@ -183,6 +183,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                     <b>Doctor:</b> no drug in this class is covered on this plan's list: it is either
                     listed as excluded or not listed at all; the note above says which. Confirm
                     with the plan before requesting a formulary exception or using a cash price.
+                  </li>
+                ) : coverageDenied(record) ? (
+                  <li>
+                    <b>Doctor:</b> this plan does not cover <strong>{displayName}</strong>.{' '}
+                    {record.preferredRestriction ?? 'Ask the plan about a formulary exception before prescribing.'}
                   </li>
                 ) : coverageUnconfirmed(record) ? (
                   <li>
