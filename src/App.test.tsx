@@ -369,7 +369,7 @@ describe('FirstPassRx app', () => {
     expect(within(card).getByText(new RegExp(`0 of ${total}`))).toBeInTheDocument()
     await user.type(within(card).getByLabelText(/Diagnosis/), 'J45.40 moderate persistent asthma')
     expect(within(card).getByText(new RegExp(`1 of ${total}`))).toBeInTheDocument()
-    expect(within(card).getByText(/42 U\.S\.C/)).toBeInTheDocument()
+    expect(await within(card).findByTestId('pa-decision-deadline')).toHaveTextContent(/24 hours.*42 U\.S\.C\. § 1396r-8\(d\)\(5\)/)
     expect(card.querySelector('.pa-builder__letter')?.textContent).toMatch(/Diagnosis: J45\.40/)
     // Clinical answers never reach localStorage; the tab's session holds the draft.
     expect(JSON.stringify({ ...window.localStorage })).not.toMatch(/J45/)

@@ -7,6 +7,7 @@ import { useCopyToClipboard } from '../lib/clipboard'
 import { paDraftKey, usePaDraft } from '../lib/paDrafts'
 import { buildPeerToPeer, emptyPaRequest, type PaRequestInput } from '../lib/paRequest'
 import { usePrescriber } from '../lib/prescriber'
+import { usePaRules } from '../lib/paRules'
 import { LetterOutput } from './LetterOutput'
 import { SourceLink } from './SourceLink'
 import { CashPriceBoxes } from './CashPriceBoxes'
@@ -257,6 +258,7 @@ function AppealPanel({
   const draftKey = paDraftKey(guideId, record, payer, item)
   const [input, setInput] = usePaDraft(draftKey, () => emptyPaRequest(record, item))
   const [prescriber] = usePrescriber()
+  const rules = usePaRules(stateCode, payer.marketSegment)
   const [voice, setVoice] = useState<'prescriber' | 'patient'>('prescriber')
   const voiceGroup = useId()
   const p2p = useCopyToClipboard()
@@ -265,7 +267,7 @@ function AppealPanel({
   const worksheetEmpty = !input.diagnosis.trim() && !input.rationale.trim() && input.steps.every((s) => !s.outcome)
   const letter =
     voice === 'prescriber'
-      ? buildPrescriberAppeal(item, payer, input, prescriber, date, stateCode)
+      ? buildPrescriberAppeal(item, payer, input, prescriber, date, rules)
       : buildAppealLetter(record, item, payer, drugClass, input)
   const talking = buildPeerToPeer(item, payer, input)
   // Patient identifiers stay as brackets on purpose; the gaps that matter are the plan's reason and the diagnosis.
