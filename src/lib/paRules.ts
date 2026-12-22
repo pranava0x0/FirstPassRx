@@ -307,8 +307,22 @@ export interface StateProgramLaw {
   uniformForm?: UniformFormLaw
 }
 
-/** A researcher's aside about what could not be read; not part of the law. */
-const RESEARCH_ASIDE = /\s*\([^()]*\bnot (?:legible|read|opened|checked)\b[^()]*\)/gi
+/** A researcher's aside about how or whether something was read; not part of the law. */
+const RESEARCH_ASIDE = /\bnot (?:legible|read|opened|checked|fetched)\b|\bsearch results?\b|\bcould not\b|\bto me\b|\bI (?:read|did|have|found)\b/i
+
+/** The text without such asides: each "; " part of a parenthetical is kept or dropped on its own. */
+function withoutAsides(text: string | null | undefined): string | undefined {
+  return (
+    text
+      ?.replace(/\s*\(([^()]*)\)/g, (all: string, inner: string) => {
+        if (!RESEARCH_ASIDE.test(inner)) return all
+        const kept = inner.split(/;\s*/).filter((part) => !RESEARCH_ASIDE.test(part))
+        return kept.length ? ` (${kept.join('; ')})` : ''
+      })
+      .trim() || undefined
+  )
+}
+
 const EFFECTIVE = /\beff(?:ective|\.)\s+(\d{4}-\d{2}-\d{2})/i
 
 /**
@@ -318,25 +332,27 @@ const EFFECTIVE = /\beff(?:ective|\.)\s+(\d{4}-\d{2}-\d{2})/i
 export function stateProgramLaw(file: PaStateRulesFile, stateCode: string, today: string = isoToday()): StateProgramLaw {
   const { goldCard: g, uniformPaForm: f } = file.states[stateCode] ?? {}
   const out: StateProgramLaw = {}
-  if (g?.verified === true && g.citation && g.hasLaw !== null) {
-    const from = EFFECTIVE.exec(g.citation)?.[1]
+  const goldCitation = withoutAsides(g?.citation)
+  const formCitation = withoutAsides(f?.citation)
+  if (g?.verified === true && goldCitation && g.hasLaw !== null) {
+    const from = EFFECTIVE.exec(goldCitation)?.[1]
     out.goldCard = {
       hasLaw: g.hasLaw,
-      citation: g.citation,
+      citation: goldCitation,
       url: g.url ?? undefined,
-      threshold: g.threshold?.replace(RESEARCH_ASIDE, '').trim() || undefined,
+      threshold: withoutAsides(g.threshold),
       coversDrugs: g.coversDrugs ?? null,
-      appliesTo: g.appliesTo ?? undefined,
+      appliesTo: withoutAsides(g.appliesTo),
       notUntil: inForce(from, today) ? undefined : from,
     }
   }
-  if (f?.verified === true && f.citation && f.hasLaw === true)
+  if (f?.verified === true && formCitation && f.hasLaw === true)
     out.uniformForm = {
-      citation: f.citation,
+      citation: formCitation,
       url: f.url ?? undefined,
-      formName: f.formName ?? undefined,
+      formName: withoutAsides(f.formName),
       formUrl: f.formUrl ?? undefined,
-      appliesTo: f.appliesTo ?? undefined,
+      appliesTo: withoutAsides(f.appliesTo),
     }
   return out
 }

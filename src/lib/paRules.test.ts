@@ -368,6 +368,12 @@ describe('stateProgramLaw', () => {
   it('reports a cited, verified absence, and an unknown drug scope as unknown', () => {
     expect(stateProgramLaw(withPrograms(gold({ hasLaw: false, coversDrugs: undefined })), 'ZZ').goldCard).toMatchObject({ hasLaw: false, coversDrugs: null })
   })
+  it('drops only the aside from a citation, keeping the rest of its parenthetical', () => {
+    const at = (citation: string) => stateProgramLaw(withPrograms(gold({ citation })), 'ZZ', '2026-12-22').goldCard
+    expect(at('Test Code § 3 (eff. 2028-01-01; 2026 Acts ch. 1 referenced in search results)')).toMatchObject({ citation: 'Test Code § 3 (eff. 2028-01-01)', notUntil: '2028-01-01' })
+    expect(at('Test Code § 3 (page not opened)')?.citation).toBe('Test Code § 3')
+    expect(at('Test Code § 3(b) (Act 5 of 2025)')?.citation).toBe('Test Code § 3(b) (Act 5 of 2025)')
+  })
   it('flags a law that is not in force yet', () => {
     const f = withPrograms(gold({ citation: 'Test Code § 3 (eff. 2028-01-01)' }))
     expect(stateProgramLaw(f, 'ZZ', '2026-12-22').goldCard?.notUntil).toBe('2028-01-01')
@@ -378,7 +384,12 @@ describe('stateProgramLaw', () => {
     const all = Object.keys(real.states).map((c) => stateProgramLaw(real, c, '2026-12-22'))
     expect(all.filter((r) => r.goldCard).length).toBe(10)
     expect(all.filter((r) => r.uniformForm).length).toBe(6)
-    for (const r of all) expect(JSON.stringify(r)).not.toMatch(/not (legible|opened|read|checked)/i)
+    for (const r of all) {
+      const { url: _g, ...gold } = r.goldCard ?? {}
+      const { url: _f, formUrl: _u, ...form } = r.uniformForm ?? {}
+      for (const text of [...Object.values(gold), ...Object.values(form)].filter((v): v is string => typeof v === 'string'))
+        expect(text).not.toMatch(/search results|not (?:legible|opened|read|checked)|to me|\bI |could not/i)
+    }
   })
 })
 
