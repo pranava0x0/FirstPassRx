@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { medicationEntries, productKey, rawProductKey } from '../src/lib/medicationEntries.mjs'
+import { keyForm, medicationEntries, productKey, rawProductKey } from '../src/lib/medicationEntries.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const gen = (f) => JSON.parse(readFileSync(join(ROOT, 'src/data/generated', f), 'utf8'))
@@ -20,11 +20,16 @@ const problems = { emptyScope: [], dupKey: [], unknownScope: [], badName: [], mi
 const formsOf = new Map()
 for (const g of data.guides) for (const r of g.records) for (const { label } of medicationEntries(r)) {
   const k = productKey(label, aliases)
-  const f = rawProductKey(label).split(' ').filter((w) => w.startsWith('~')).join(' ')
+  const f = keyForm(rawProductKey(label))
   if (!formsOf.has(k)) formsOf.set(k, new Map())
   if (f) formsOf.get(k).set(f, label)
 }
-for (const [k, fs] of formsOf) if (fs.size > 1) problems.mixedForms.push([k, [...fs.values()].slice(0, 3)])
+// "ER" and "ER capsule" are one form named at two levels of detail; tablet and pen are two forms.
+const nested = (a, b) => a.split(' ').every((w) => b.split(' ').includes(w)) || b.split(' ').every((w) => a.split(' ').includes(w))
+for (const [k, fs] of formsOf) {
+  const forms = [...fs.keys()]
+  if (forms.some((a, i) => forms.slice(i + 1).some((b) => !nested(a, b)))) problems.mixedForms.push([k, [...fs.values()].slice(0, 3)])
+}
 let combos = 0
 let cards = 0
 

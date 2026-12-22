@@ -175,3 +175,18 @@ describe('status of one plan', () => {
     expect(buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [tnWith(() => {})]).states[0]!.allPreferred).toBe(false)
   })
 })
+
+describe('a plan whose list does not carry the pick', () => {
+  const cell = (map: Awaited<ReturnType<typeof mapFor>>, state: string, payer: string) =>
+    map.states.find((s) => s.stateCode === state)?.plans.find((p) => p.payer.id === payer)
+  it('reads as unknown, not preferred or PA (zoledronic acid billed under the medical benefit)', async () => {
+    // UHC Georgia: "Not listed anywhere on the outpatient pharmacy PDL -- in-office/infusion-center administered"
+    const brand = 'Reclast (brand zoledronic acid)'
+    expect(names).toContain(brand)
+    expect(cell(await mapFor(brand), 'GA', 'uhc-ga')?.status).toBe('unknown')
+    // CareFirst Maryland: "Covered under the medical benefit only (not the retail pharmacy benefit)"
+    const generic = 'zoledronic acid · 5 mg/100 mL single-dose IV infusion bag'
+    expect(names).toContain(generic)
+    expect(cell(await mapFor(generic), 'MD', 'carefirst')?.status).toBe('unknown')
+  })
+})

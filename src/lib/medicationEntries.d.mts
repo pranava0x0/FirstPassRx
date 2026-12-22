@@ -6,3 +6,4 @@ export function medicationEntries(record: FormularyRecord): (
 export function productKey(label: string, aliases?: Record<string, string>): string
 export function rawProductKey(label: string): string
 export function brandAliases(records: FormularyRecord[], labels?: Iterable<string>): Record<string, string>
+export function keyForm(key: string): string

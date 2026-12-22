@@ -152,8 +152,10 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
     // plan's preferred product, as its own card shows; only a pick the list does not confirm is
-    // unknown. The cell keeps its verification level, and a state earns its star on verified cells.
-    const status: MedStatus = f.item ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : 'preferred'
+    // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
+    // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
+    // state earns its star on verified cells.
+    const status: MedStatus = coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))

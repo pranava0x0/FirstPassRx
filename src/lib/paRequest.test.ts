@@ -489,3 +489,42 @@ it('does not let a negative icon description swallow a later explicit PA require
   expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true)
   expect(preferredNeedsPa({ ...record, preferredRestriction: 'No criteria icon — prior authorization required.' })).toBe(true)
 })
+
+// ---- Audit 2026-12-22: a restriction or tier saying the pharmacy list does not carry the pick ----
+import { coverageUnconfirmed } from './paRequest'
+
+describe('coverageUnconfirmed: lists that say they do not carry the pick', () => {
+  const rec = (tier: string | undefined, preferredRestriction: string | undefined) => ({ ...record, tier, preferredRestriction }) as FormularyRecord
+  it.each([
+    [undefined, 'Not listed anywhere on the outpatient pharmacy PDL -- this agent is an in-office/infusion-center administered drug'],
+    [undefined, 'Not present anywhere on this pharmacy drug list, so no PA/ST/tier flag applies'],
+    [undefined, 'Billed as a physician-administered medical claim, not through the retail pharmacy benefit'],
+    [undefined, 'Covered under the medical benefit only (not the retail pharmacy benefit)'],
+    [undefined, 'Not on the retail pharmacy formulary — administered and billed under the medical benefit'],
+    ['Medical benefit (buy-and-bill) — not listed on the pharmacy PDL; covered subject to PA criteria', undefined],
+    ["Carved out to FFS (CF '#' p.50); MPPL coverage not in cached documents", undefined],
+    ['Common Formulary: carved out to fee-for-service (#)', undefined],
+    ['Not recorded in either document for BPH', undefined],
+    ['Not PDL-managed (class not listed on NYRx PDL)', undefined],
+  ])('unconfirmed: %s | %s', (tier, restriction) => expect(coverageUnconfirmed(rec(tier, restriction))).toBe(true))
+  it.each([
+    ['Not preferred; PA required (printed p. 63)', 'Not preferred: prior authorization required under Arkansas Medicaid policy'],
+    ['Not tiered on MHDL. Generic ezetimibe has no PA flag', undefined],
+    ['Not on PDL (considered Preferred per PDL p.1)', undefined],
+    ['Not stated on PDL (no tier column; PA flag only)', undefined],
+    ['Not listed in any PDP/CDRP/DUR/BLTG program section — covered without PA restriction', undefined],
+    ['Tier 1', 'Quantity limit 30 per 30 days'],
+  ])('still a plain answer: %s | %s', (tier, restriction) => expect(coverageUnconfirmed(rec(tier, restriction))).toBe(false))
+})
+
+it('no record whose tier or restriction opens with "not listed/found/carried" or "medical benefit" reads as confirmed (all 30 jurisdictions)', () => {
+  const opens = /^(?:not (?:listed|present|found|itemized|carried|billed)\b|medical benefit\b|carved out\b)/i
+  const missed: string[] = []
+  for (const g of (data as unknown as Formulary).guides)
+    for (const r of g.records) {
+      if (r.noCoveredAgent || r.verification === 'example') continue
+      const text = [r.tier, r.preferredRestriction].filter((t): t is string => !!t && opens.test(t) && !/considered preferred|covered without/i.test(t))
+      if (text.length && !coverageUnconfirmed(r)) missed.push(`${g.id}/${r.payerId}/${r.classId}: ${text[0]!.slice(0, 60)}`)
+    }
+  expect(missed).toEqual([])
+})

@@ -22,7 +22,7 @@ export function medicationEntries(record) {
 const FORM = {
   tablet: '~po', tablets: '~po', tab: '~po', tabs: '~po', capsule: '~po', capsules: '~po', cap: '~po', caps: '~po', caplet: '~po',
   pen: '~inj', pens: '~inj', injection: '~inj', injectable: '~inj', injector: '~inj', autoinjector: '~inj', syringe: '~inj',
-  vial: '~inj', subcutaneous: '~inj', kwikpen: '~inj', flextouch: '~inj', solostar: '~inj', prefilled: '~inj',
+  vial: '~inj', syringes: '~inj', vials: '~inj', subcutaneous: '~inj', kwikpen: '~inj', flextouch: '~inj', solostar: '~inj', prefilled: '~inj',
   infusion: '~iv', intravenous: '~iv', iv: '~iv',
   patch: '~td', transdermal: '~td',
   vaginal: '~vag', insert: '~vag', ring: '~vag',
@@ -37,15 +37,24 @@ const FORM = {
 }
 // Words that are form-like but must stay as written (topical gel ≠ topical solution).
 const KEEP_FORM = new Set(['gel', 'cream', 'ointment', 'lotion', 'foam', 'shampoo', 'solution', 'suspension', 'granules', 'packet', 'packets', 'chewable', 'odt', 'film', 'spray', 'drops', 'sublingual', 'buccal', 'ophthalmic', 'otic', 'topical', 'rectal', 'suppository', 'enema', 'lozenge', 'troche'])
-const KEY_STRIP = new Set(['oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
+const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'kit', 'kits', 'immediate', 'ir', 'topical', 'external', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
   'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only'])
 const SALTS = new Set(['sodium', 'potassium'])
+// Counter-ion words a plan may print or leave out ("amlodipine besylate" / "amlodipine"). Merged only when
+// one product's spellings carry at most one of them (see brandAliases) and the spelling without it is also
+// listed; citrate and chloride are left out because they are also the molecule ("potassium chloride").
+const OPTIONAL_SALTS = new Set(['sodium', 'potassium', 'magnesium', 'phosphate', 'acetate', 'besylate', 'fumarate', 'tartrate', 'bitartrate', 'succinate', 'maleate', 'mesylate', 'hydrobromide', 'tosylate', 'calcium'])
+
+// Plural spellings of a form-like word that stays in the key ("Ezallor Sprinkles" / "Sprinkle").
+const PLURAL = { sprinkles: 'sprinkle', packets: 'packet', packs: 'pack' }
 
 function words(text) {
   return String(text)
     .toLowerCase()
     .replace(/[®™]/g, ' ')
     .replace(/\((?:ql|quantity|limit|max)[^)]*\)/g, ' ')
+    // a pack count after a brand ("Cyltezo (2 pen)") is not a form of the product
+    .replace(/\(\s*\d+\s*(?:pens?|syringes?|vials?|kits?|cartridges?|tabs?|tablets?|capsules?)\s*\)/g, ' ')
     .replace(/\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g|%|units?)?(?:\s*\/\s*\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g|%)?)*/g, ' ')
     .split(/[^a-z]+/)
     .filter(Boolean)
@@ -69,7 +78,7 @@ export function rawProductKey(label) {
   const out = new Set()
   for (const w of dropReferenceBrand(words(head))) {
     if (FORM[w]) out.add(FORM[w])
-    else if (!KEY_STRIP.has(w)) out.add(w)
+    else if (!KEY_STRIP.has(w)) out.add(PLURAL[w] ?? w)
   }
   // the strength part contributes only its form/device words, never its dosing notes
   for (const w of words(tail.join(' '))) {
@@ -82,8 +91,12 @@ export function productKey(label, aliases) {
   const key = rawProductKey(label)
   return (aliases && aliases[key]) || key
 }
-const formOf = (key) => key.split(' ').filter((w) => w.startsWith('~')).join(' ')
-const baseOf = (key) => key.split(' ').filter((w) => !w.startsWith('~')).join(' ')
+// A form is a ~token or a kept form word (gel, ointment, ...): "Adquey (difamilast)" and "Adquey (difamilast)
+// ointment" are one product when no other form of it is listed.
+const isForm = (w) => w.startsWith('~') || KEEP_FORM.has(w)
+export const keyForm = (key) => key.split(' ').filter(isForm).sort().join(' ')
+const formOf = (key) => key.split(' ').filter(isForm).sort().join(' ')
+const baseOf = (key) => key.split(' ').filter((w) => !isForm(w)).join(' ')
 
 // Merges the data can justify, built at split time from every label:
 // 1. a bare brand ("Dovato® tabs") → the product the plans name with that brand (preferredAgent brand + inn);
@@ -98,8 +111,8 @@ export function brandAliases(records, labels) {
     const a = r.preferredAgent
     if (!a?.brand || a.brand === a.inn) continue
     const bare = rawProductKey(a.brand)
-    for (const w of bare.split(' ')) if (w && !w.startsWith('~')) brandWords.add(w)
-    if (!bare || bare.includes(' ')) continue
+    for (const w of bare.split(' ')) if (w && !isForm(w)) brandWords.add(w)
+    if (!bare) continue
     const full = rawProductKey(`${a.brand} (${a.inn})`)
     if (full === bare) continue
     if (!bareToFull.has(bare)) bareToFull.set(bare, new Set())
@@ -134,6 +147,19 @@ export function brandAliases(records, labels) {
       if (without !== k) out[k] = without
     }
   }
+  // an optional counter-ion ("amlodipine besylate" beside "amlodipine"): one salt per product at most
+  const saltsOf = new Map()
+  for (const k of keys) {
+    const salt = [...new Set(k.split(' ').filter((w) => OPTIONAL_SALTS.has(w)))]
+    if (salt.length !== 1) continue
+    const without = k.split(' ').filter((w) => w !== salt[0]).join(' ')
+    if (!without || without.split(' ').every(isForm)) continue
+    if (!keys.has(without)) continue
+    if (!saltsOf.has(without)) saltsOf.set(without, new Set())
+    saltsOf.get(without).add(salt[0])
+    out[k] = without
+  }
+  for (const [without, salts] of saltsOf) if (salts.size > 1) for (const k of keys) if (out[k] === without && k !== without) delete out[k]
   const formsByBase = new Map()
   for (const k of keys) {
     const r = resolve(out[k] ?? k)
