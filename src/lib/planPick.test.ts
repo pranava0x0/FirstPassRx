@@ -45,6 +45,21 @@ describe('planPick', () => {
   it('says nothing when the looked-up product is the pick', () => {
     expect(planPick(record(), 'atorvastatin')).toBeNull()
   })
+  it('says nothing when the pick has the looked-up name, whatever its strength text adds', () => {
+    const forms = record({ preferredAgent: { ...record().preferredAgent, brand: 'Eliquis', inn: 'apixaban', strength: '5 mg tablet and oral suspension' } })
+    expect(planPick(forms, 'Eliquis (apixaban)')).toBeNull()
+  })
+  it('reads the bare code ST as step therapy, and "no PA/ST" as none', () => {
+    const coded = record({
+      alternatives: [
+        { drug: 'simvastatin', note: 'Tier 2, QL, ST -- covered', sourceIds: ['a'] },
+        { drug: 'pravastatin', note: 'Tier 1, QL only, no PA/ST', sourceIds: ['a'] },
+        { drug: 'lovastatin', note: 'Tier 2; no PA or ST printed', sourceIds: ['a'] },
+      ],
+      paRequired: [],
+    })
+    expect(planPick(coded, 'rosuvastatin')).toMatchObject({ alternatives: ['pravastatin', 'lovastatin'] })
+  })
   it.each([
     ['an illustrative record', { verification: 'example' as const }],
     ['a pick the plan does not cover', { tier: 'Not covered' }],
