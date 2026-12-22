@@ -1593,5 +1593,69 @@ class IdahoPdl(unittest.TestCase):
             self.rows([seg(35.8, 124, 'ANALGESICS, OPIOID – LONG-ACTING {CC}'), seg(39.4, 147, 'syringe')])
 
 
+def mt_seg(x: float, y: float, text: str, font: str = 'Calibri') -> dict:
+    return {'x0': x, 'x1': x + 100, 'y': y, 'text': text, 'fonts': {font}, 'size': 10}
+
+
+class MontanaPdl(unittest.TestCase):
+    """Fixture modelled on pp.1, 15 and 17 of the 2026-07-30 Montana Medicaid PDL."""
+
+    def page(self) -> list[dict]:
+        b, i = 'Calibri-Bold', 'Calibri-Italic'
+        header = lambda y: [mt_seg(37.4, y, 'Preferred Agents', b), mt_seg(217.4, y, 'Non-Preferred', b),
+                            mt_seg(343.4, y, 'Non-Preferred Cont.', b), mt_seg(469.4, y - 3, 'Limitations', b)]
+        return [mt_seg(36.0, 101.9, 'ANALGESICS', b), mt_seg(36.0, 116.6, 'ANALGESICS, OPIOID – LONG-ACTING', b),
+                *header(133.3),
+                mt_seg(469.4, 150.5, 'No more than one long', b), mt_seg(37.4, 150.6, 'Butrans Patch #'),
+                mt_seg(217.4, 150.6, 'Belbuca #', i), mt_seg(343.4, 162.6, 'morphine sulfate ER cap', i),
+                mt_seg(469.4, 161.4, 'acting opioid allowed.', b), mt_seg(347.0, 173.5, '(Kadian) #', i),
+                mt_seg(469.4, 185.4, '# Quantity limits apply', b), mt_seg(217.4, 186.5, 'Duragesic patch * #', i),
+                mt_seg(217.4, 222.5, 'hydrocodone ER tab # %', i),
+                mt_seg(36.0, 300.0, 'MOVEMENT DISORDER DRUGS', b), *header(316.0),
+                mt_seg(469.4, 333.0, 'Clinical criteria applies to', b), mt_seg(37.4, 333.0, 'Austedo'),
+                mt_seg(217.4, 333.0, 'saxagliptin-metformin ER (gen', i), mt_seg(343.4, 333.0, 'N/A', i),
+                mt_seg(469.4, 344.0, 'this class', b), mt_seg(217.4, 345.0, 'Kombiglyze)', i),
+                mt_seg(37.4, 345.0, 'Ingrezza Sprinkles @'),
+                mt_seg(36.0, 370.0, 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL', b), *header(386.0),
+                mt_seg(37.4, 400.0, 'TRANSDERMAL', b), mt_seg(469.4, 400.0, 'N/A', b),
+                mt_seg(217.4, 400.0, 'Climara', i), mt_seg(37.4, 412.0, 'estradiol patch (generic for Climara)'),
+                mt_seg(343.4, 412.0, 'piperonyl butoxide/pyrethrins kit', i), mt_seg(343.4, 424.0, 'OTC', i)]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.MontanaState()
+        P.parse_montana_segments(segments, state, 1)
+        return P.montana_rows(state.items)
+
+    def test_columns_markers_class_notes_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), [
+            'Butrans Patch', 'Belbuca', 'morphine sulfate ER cap (Kadian)', 'Duragesic patch', 'hydrocodone ER tab',
+            'Austedo', 'saxagliptin-metformin ER (gen Kombiglyze)', 'Ingrezza Sprinkles', 'Climara',
+            'estradiol patch (generic for Climara)', 'piperonyl butoxide/pyrethrins kit OTC'])
+        butrans = rows['Butrans Patch']
+        self.assertEqual((butrans['status'], butrans['flags'], butrans['section']),
+                         ('Preferred', ['QL'], 'ANALGESICS, OPIOID – LONG-ACTING'))
+        self.assertIn('class note: No more than one long acting opioid allowed.', butrans['notes'])
+        self.assertNotIn('# Quantity limits apply', butrans['notes'])
+        self.assertEqual(rows['hydrocodone ER tab']['flags'], ['PA', 'QL'])
+        self.assertIn('* generic available without PA', rows['Duragesic patch']['notes'])
+        self.assertEqual(rows['morphine sulfate ER cap (Kadian)']['status'], 'Non-preferred')
+        austedo = rows['Austedo']
+        self.assertEqual((austedo['status'], austedo['flags']), ('Preferred', ['PA']))
+        self.assertEqual(rows['Ingrezza Sprinkles']['flags'], ['PA'])
+        estradiol = rows['estradiol patch (generic for Climara)']
+        self.assertEqual((estradiol['status'], estradiol['flags'], estradiol['subsection']),
+                         ('Preferred', [], 'TRANSDERMAL'))
+        self.assertEqual(estradiol['section'], 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL')
+
+    def test_products_need_a_table(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([mt_seg(37.4, 150.6, 'Butrans Patch #')])
+        with self.assertRaises(ValueError):
+            self.rows([mt_seg(36.0, 116.6, 'ANALGESICS', 'Calibri-Bold'),
+                       mt_seg(37.4, 133.3, 'Preferred Agents', 'Calibri-Bold'), mt_seg(217.4, 133.3, 'Non-Preferred', 'Calibri-Bold'),
+                       mt_seg(343.4, 133.3, 'Non-Preferred Cont.', 'Calibri-Bold'), mt_seg(41.0, 150.0, 'nasal spray')])
+
+
 if __name__ == '__main__':
     unittest.main()
