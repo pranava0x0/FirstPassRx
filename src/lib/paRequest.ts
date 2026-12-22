@@ -46,7 +46,7 @@ const NOT_CARRIED_NOTE = /^(?!.*\b(?:considered preferred|covered without)\b)(?:
 // "requires prior authorization", "step therapy applies"). Looser than nothing, stricter than
 // preferredNeedsPa: "Prior authorization ... is typically managed under a separate medical policy, which this
 // document does not itself state" names PA without requiring it.
-const PA_STATED = /\b(?:PA|prior auth\w*)\s+(?:is\s+|are\s+)?(?:required|needed|per|applies|apply|through)\b|(?<!\b(?:would|could|may|might|if)\s)\brequires?\s+(?:a\s+|an\s+)?(?:PA|prior auth\w*|step therapy|trial of)\b|\bstep therapy\s+(?:is\s+)?(?:required|applies)\b|\bPA\s*\(/i
+const PA_STATED = /\b(?:PA|prior auth\w*)\s+(?:is\s+|are\s+)?(?:required|needed|per|applies|apply|through)\b|(?<!\b(?:would|could|may|might|if)\s)\brequires?\s+(?:a\s+|an\s+)?(?:PA|prior auth\w*|step therapy|trial of)\b|\bstep therapy\s*(?:is\s+)?(?:required|applies|:)|\bPA\s*\(/i
 export function statesPaRequired(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false
   if (record.preferredPaRequired !== undefined) return record.preferredPaRequired

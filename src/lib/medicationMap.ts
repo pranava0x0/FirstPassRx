@@ -3,7 +3,7 @@ import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { productKey, topDrugEntry as sharedTopDrugEntry } from './medicationEntries.mjs'
 import { productFindings } from './medicationLookup'
-import { coverageDenied, coverageUnconfirmed } from './paRequest'
+import { coverageDenied, coverageUnconfirmed, statesPaRequired } from './paRequest'
 
 /**
  * One medication across every state and plan we cover. Statuses, best first:
@@ -159,8 +159,18 @@ function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId:
     // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
     // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
     // state earns its star on verified cells.
-    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one.
-    const status: MedStatus = coverageDenied(record) ? 'nonformulary' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
+    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
+    // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
+    if (coverageDenied(record))
+      return {
+        status: 'nonformulary' as MedStatus,
+        tier: record.tier ?? null,
+        restriction: record.preferredRestriction ?? null,
+        item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
+      }
+    // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
+    // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
+    const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
     return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
   })
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))

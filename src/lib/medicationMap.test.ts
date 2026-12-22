@@ -142,6 +142,15 @@ describe('status of one plan', () => {
     expect(uhc(g).status).toBe('nonformulary')
     expect(outcomeOf(uhc(g).status)).toBe('no')
   })
+  it('a denied pick carries a formulary-exception item, so the state exception clock can show', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = 'the pick is not covered under this plan' })
+    expect(uhc(g).cells[0]!.item?.outcome).toBe('nonformulary')
+  })
+  it('a "not on the PDL grid" tier with step-therapy criteria stays a barrier (NY Medicaid Forteo)', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not on the binary Preferred/Non-Preferred PDP grid; governed by the DUR Step Therapy program'; r.preferredRestriction = 'Class-wide step therapy: requires a documented trial of an oral bisphosphonate'; r.preferredPaRequired = undefined })
+    expect(uhc(g).status).toBe('pa')
+    expect(uhc(g).cells[0]!.item).not.toBeNull()
+  })
   it('a medical-benefit note that also states a PA requirement is PA, not unconfirmed (Molina IL zoledronic acid)', () => {
     const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Medical benefit'; r.preferredRestriction = 'Medical benefit drug; PA required for all indications'; r.preferredPaRequired = true })
     expect(uhc(g).status).toBe('pa')
