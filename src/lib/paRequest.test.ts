@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeNeedsReview, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -511,6 +511,8 @@ describe('alternativeNeedsReview', () => {
     'Listed as Generic; no quantity limit, prior authorization, or step therapy shown',
     'Tier 2; no tier, PA or ST flag printed',
     'Preferred; quantity limit only (PDL p. 10; PA criteria p. 23)',
+    'Covered (PDF p. 7); no step printed for these forms',
+    'Tier 1 (PDF p.51); $0 copay only via exception process for primary prevention',
     'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
     'Not preferred (PDL p. 24); no PA printed. The 50 mg row is non-formulary (PDL p. 25)',
   ])('does not: %s', (note) => expect(alternativeNeedsReview(note)).toBe(false))
@@ -524,6 +526,8 @@ describe('alternativeBarrier', () => {
     expect(alternativeBarrier('Tier 3 non-formulary (not covered on closed formularies); no PA')).toBe('nonformulary')
     expect(alternativeBarrier('Tier 3 / Non-Formulary Drug; no PA flag on listing')).toBe('nonformulary')
     expect(alternativeBarrier('Tier 1 generic')).toBeUndefined()
+    // a negated step clause does not hide the PA beside it
+    expect(alternativeBarrier('Co-preferred biosimilar; same PA criteria, no step barrier between the two')).toBe('pa')
   })
 })
 
@@ -537,6 +541,26 @@ describe('"Not preferred: PA required" on a pick', () => {
     'does not: %s',
     (note) => expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(false),
   )
+})
+
+describe('classWideRule', () => {
+  const pick = (preferredRestriction: string) => ({ ...record, preferredRestriction })
+  it.each([
+    "Clinical PA 'Duplicate Therapy' applies to all drugs in the statin class (page 58), so preferred status does not waive it.",
+    'Clinical criteria apply to this entire therapeutic class (PDL note, page 19)',
+    'PA required, QL 1 pen/28 days; the same PA burden applies to every GLP-1/dual-agonist agent on this formulary',
+    'PA required (PDF page 311). Every acute gepant and ditan on this plan needs PA.',
+    'Prior authorization required; there is no PA-free option in this class',
+  ])('reaches the whole class: %s', (text) => expect(classWideRule(pick(text))).toBe(text))
+  it.each([
+    'PA required; quantity limit 2 pens every 28 days.',
+    'PA required: prior_authorization flag true on all Repatha rows in the export',
+    // one molecule's products, not the class: calcitonin sits in the same class with no barrier
+    'PA required (p. 86-87). All denosumab products carry the same restriction.',
+    'PA required for all new prescriptions in patients under the supported age for that product',
+  ])('is the pick\'s own: %s', (text) => expect(classWideRule(pick(text))).toBeUndefined())
+  it('says nothing when the pick has no barrier', () =>
+    expect(classWideRule(pick('Preferred, no PA required for all strengths'))).toBeUndefined())
 })
 
 describe('preferredOutcome', () => {

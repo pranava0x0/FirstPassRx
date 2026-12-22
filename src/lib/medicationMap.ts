@@ -2,11 +2,12 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, labelKey, productFindings } from './medicationLookup'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
   alternativeBarrier,
+  classWideRule,
   alternativeNeedsReview,
   preferredPaItem,
   statesPaRequired,
@@ -171,7 +172,8 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
     // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
     // with the note as the reason so the state's decision clock shows beside it.
     if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
-      const outcome = alternativeBarrier(f.detail) ?? 'pa'
+      // The listing's own note decides the kind; a class rule appended to it is a plan review.
+      const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
       return {
         status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
         tier: null,
@@ -251,9 +253,16 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
         !productFindings(record, a.drug).some((f) => f.item),
     )
     .map((a) => a.drug)
-  const clear = [...new Set(alternatives)]
+  // A rule printed for the whole class leaves no listed alternative clear of it.
+  const classWide = !!classWideRule(record)
+  const clear = classWide ? [] : [...new Set(alternatives)]
   if (review && needsReview)
-    return { reason: `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.`, alternatives: clear }
+    return {
+      reason:
+        `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
+        (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
+      alternatives: clear,
+    }
   return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, alternatives: clear }
 }
 

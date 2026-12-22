@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, preferredPaItem } from './paRequest'
+import { alternativeBarrier, classWideRule, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -13,6 +13,9 @@ export interface Finding {
 export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
 /** Finding label for a listing whose own note says the plan does not cover it (non-formulary, not covered). */
 export const ALTERNATIVE_NOT_COVERED = 'Listed as not covered'
+
+/** Opens the class rule in a finding's detail, after the listing's own note. */
+export const CLASS_RULE_PREFIX = 'Class rule: '
 
 export function findings(record: FormularyRecord, label: string): Finding[] {
   const result: Finding[] = []
@@ -30,9 +33,11 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       const alt = record.alternatives![entry.index]!
       // An alternative whose own note asks for sign-off is covered, but not a first-pass option.
       const barrier = alternativeBarrier(alt.note)
+      // A rule the plan prints for the whole class reaches this listing too, whatever its own note says.
+      const classRule = barrier ? undefined : classWideRule(record)
       result.push({
-        label: barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED : barrier ? ALTERNATIVE_WITH_REVIEW : 'Alternative',
-        detail: alt.note ?? 'Listed alternative',
+        label: barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED : barrier || classRule ? ALTERNATIVE_WITH_REVIEW : 'Alternative',
+        detail: classRule ? [alt.note, `${CLASS_RULE_PREFIX}${classRule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
       })
     } else {
