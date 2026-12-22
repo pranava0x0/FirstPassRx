@@ -187,9 +187,16 @@ export function brandAliases(records, labels) {
     if (!formsByBase.has(b)) formsByBase.set(b, new Set())
     formsByBase.get(b).add(tilde(r))
   }
+  // Two joins would mix products, so they are refused: an immediate-release spelling into the ER or DR entry
+  // ("Trospium IR" beside "Trospium IR and ER"), and a spelling with no form into the nasal spray when the
+  // molecule is also listed for the skin ("Mometasone" in a dermatology list).
+  const SKIN = new Set(['topical', 'external', 'cream', 'ointment', 'lotion', 'gel', 'foam', 'shampoo'])
+  const alsoOnSkin = new Set([...formsByBase].filter(([b, forms]) => b.split(' ').some((w) => SKIN.has(w)) && ![...forms].some((f) => f.includes('~nasal'))).map(([b]) => b.split(' ').filter((w) => !KEEP_FORM.has(w)).join(' ')))
+  const mixes = (b, form) =>
+    (/\b(?:ir|immediate)\b/.test(b) && /~(?:er|dr)\b/.test(form)) || (form.includes('~nasal') && alsoOnSkin.has(b))
   for (const [b, forms] of formsByBase) {
     const real = [...forms].filter(Boolean)
-    if (forms.has('') && real.length === 1) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
+    if (forms.has('') && real.length === 1 && !mixes(b, real[0])) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])
   for (const k of Object.keys(out)) if (out[k] === k) delete out[k]
