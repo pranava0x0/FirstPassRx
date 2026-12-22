@@ -1478,5 +1478,57 @@ class LouisianaPdl(unittest.TestCase):
             self.rows([seg(187.3, 75.9, 'Adapalene Gel (Generic)')])
 
 
+class ArkansasPdl(unittest.TestCase):
+    """Fixture modelled on pp.7, 9 and 11 of the 2026-10-01 Arkansas Medicaid PDL."""
+
+    def page(self) -> list[dict]:
+        b = '\uf09f '
+        return [seg(54, 42.9, 'ANALGESICS', bold=True),
+                seg(54, 68.9, 'Medications marked with an asterisk (*) may be subject to clinical criteria', bold=True),
+                seg(54, 124.4, 'NARCOTIC AGONIST ANALGESICS – LONG-ACTING OPIOIDS', bold=True),
+                seg(54, 149.1, 'Updated: 07/01/2025'),
+                seg(54, 174.2, 'PREFERRED AGENTS', bold=True),
+                seg(54, 196.1, b + 'BUTRANS (buprenorphine)* BRAND ONLY'),
+                seg(54, 213.4, b + 'morphine sulfate ER tablet (generic for MS CONTIN)*'),
+                seg(54, 251.6, 'NON-PREFERRED AGENTS', bold=True),
+                seg(54, 273.6, b + 'buprenorphine patch (generic for BUTRANS)'),
+                seg(54, 290.8, b + 'diclofenac sodium 1% topical gel (generic for VOLTAREN) – As of 03/20/2026, there are no'),
+                seg(68.4, 306.0, 'rebate eligible products.'),
+                seg(54, 323.0, b + 'NONE'),
+                seg(54, 360.0, 'MAY BILL THROUGH PHARMACY OR MEDICAL BENEFITS', bold=True),
+                seg(54, 380.0, 'PREFERRED MAT INJECTABLES – NO PA REQUIRED (PHARMACY)', bold=True),
+                seg(54, 400.0, b + 'VIVITROL IM (naltrexone)'),
+                seg(54, 500.0, 'REVISION HISTORY', bold=True),
+                seg(54, 520.0, b + 'Updated PDL classes')]
+
+    def rows(self, segments: list[dict]) -> list[dict]:
+        state = P.ArkansasState()
+        P.parse_arkansas_segments(segments, state, 7)
+        return P.arkansas_rows(state.items)
+
+    def test_lists_asterisks_and_wrapped_remarks(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        self.assertEqual(list(rows), ['BUTRANS (buprenorphine)', 'morphine sulfate ER tablet (generic for MS CONTIN)',
+                                      'buprenorphine patch (generic for BUTRANS)',
+                                      'diclofenac sodium 1% topical gel (generic for VOLTAREN)', 'VIVITROL IM (naltrexone)'])
+        for row in rows.values():
+            self.assertEqual(row['section'], 'NARCOTIC AGONIST ANALGESICS – LONG-ACTING OPIOIDS')
+        self.assertEqual((rows['BUTRANS (buprenorphine)']['status'], rows['BUTRANS (buprenorphine)']['flags']),
+                         ('Preferred', ['PA']))
+        self.assertIn('BRAND ONLY', rows['BUTRANS (buprenorphine)']['notes'])
+        self.assertEqual(rows['buprenorphine patch (generic for BUTRANS)']['status'], 'Non-preferred')
+        self.assertIn('As of 03/20/2026, there are no rebate eligible products.',
+                      rows['diclofenac sodium 1% topical gel (generic for VOLTAREN)']['notes'])
+        vivitrol = rows['VIVITROL IM (naltrexone)']
+        self.assertEqual((vivitrol['status'], vivitrol['flags']), ('Preferred', []))
+        self.assertIn('class note: MAY BILL THROUGH PHARMACY OR MEDICAL BENEFITS', vivitrol['notes'])
+
+    def test_products_need_a_class_and_a_list(self) -> None:
+        with self.assertRaises(ValueError):
+            self.rows([seg(54, 196.1, '\uf09f BUTRANS (buprenorphine)')])
+        with self.assertRaises(ValueError):
+            self.rows([seg(54, 149.1, 'Updated: 07/01/2025')])
+
+
 if __name__ == '__main__':
     unittest.main()
