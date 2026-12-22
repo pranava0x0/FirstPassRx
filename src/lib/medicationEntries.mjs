@@ -160,16 +160,34 @@ export function brandAliases(records, labels) {
     out[k] = without
   }
   for (const [without, salts] of saltsOf) if (salts.size > 1) for (const k of keys) if (out[k] === without && k !== without) delete out[k]
-  const formsByBase = new Map()
+  const molOf = (b) => b.split(' ').filter((w) => !OPTIONAL_SALTS.has(w)).join(' ')
+  const tildeMols = new Set()
   for (const k of keys) {
     const r = resolve(out[k] ?? k)
-    const b = baseOf(r)
-    if (!formsByBase.has(b)) formsByBase.set(b, new Set())
-    formsByBase.get(b).add(formOf(r))
+    if (r.split(' ').some((w) => w.startsWith('~'))) tildeMols.add(molOf(baseOf(r)))
   }
-  for (const [b, forms] of formsByBase) {
-    const real = [...forms].filter(Boolean)
-    if (forms.has('') && real.length === 1) out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
+  // A spelling with no form joins the product's only form. Two passes: first by the ~ tokens alone (tablet,
+  // pen, patch...), as before, so "Aripiprazole" stays the oral product though an oral solution is also
+  // listed; then by kept form words (gel, ointment...) for products with no ~ form ("Adquey (difamilast)").
+  for (const [formFn, baseFn] of [
+    [(k) => k.split(' ').filter((w) => w.startsWith('~')).sort().join(' '), (k) => k.split(' ').filter((w) => !w.startsWith('~')).join(' ')],
+    [formOf, baseOf],
+  ]) {
+    const formsByBase = new Map()
+    for (const k of keys) {
+      const r = resolve(out[k] ?? k)
+      const b = baseFn(r)
+      if (!formsByBase.has(b)) formsByBase.set(b, new Set())
+      formsByBase.get(b).add(formFn(r))
+    }
+    for (const [b, forms] of formsByBase) {
+      const real = [...forms].filter(Boolean)
+      if (!forms.has('') || real.length !== 1) continue
+      // a kept form word (suspension, gel) must not take a bare spelling that may mean the ~ form
+      // ("megestrol acetate" is the tablet or the suspension): only when the molecule has no ~ form listed
+      if (baseFn === baseOf && tildeMols.has(molOf(b))) continue
+      out[b] = `${b} ${real[0]}`.split(' ').sort().join(' ')
+    }
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])
   for (const k of Object.keys(out)) if (out[k] === k) delete out[k]
