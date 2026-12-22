@@ -3,6 +3,7 @@ import type { GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import { buildMedMap, cellFor, payerType, type MedStatus, type PayerType } from './medicationMap'
+import { molecule } from './molecule'
 import { coverageUnconfirmed, preferredNeedsPa } from './paRequest'
 
 /**
@@ -17,7 +18,7 @@ export const PICK_STATUS_LABEL: Record<PickStatus, string> = {
   clear: 'No barrier',
   pa: 'PA or step',
   notCovered: 'Not covered',
-  noAgent: 'No covered agent',
+  noAgent: 'No agent listed',
   unconfirmed: 'Unconfirmed',
   unknown: 'No confirmed record',
 }
@@ -27,7 +28,7 @@ export const PICK_STATUS_MARK: Record<PickStatus, MedStatus> = {
   clear: 'preferred',
   pa: 'pa',
   notCovered: 'nonformulary',
-  noAgent: 'nonformulary',
+  noAgent: 'notListed',
   unconfirmed: 'unknown',
   unknown: 'unknown',
 }
@@ -64,11 +65,15 @@ export interface PlanRow {
   documents: PlanDocument[]
   /** Newest capture date among the plan's guides. */
   capturedAt: string
-  /** Classes we hold for the plan. clear + barrier + unconfirmed = classes. */
+  /** Classes we hold for the plan. clear + barrier + noAgent + unconfirmed = classes. */
   classes: number
   clear: number
-  /** The pick needs PA or step, is not covered, or the plan covers no agent. */
+  /** The pick needs PA or step, or is not covered. */
   barrier: number
+  /** The part of `barrier` the plan does not cover. */
+  notCovered: number
+  /** The plan's list names no agent in the class. Absence is not a confirmed exclusion. */
+  noAgent: number
   unconfirmed: number
 }
 
@@ -91,6 +96,8 @@ export function planRows(guides: readonly GuideView[]): PlanRow[] {
         classes: 0,
         clear: 0,
         barrier: 0,
+        notCovered: 0,
+        noAgent: 0,
         unconfirmed: 0,
       }
       if (!row.payer.pbm && payer.pbm) row.payer = { ...row.payer, pbm: payer.pbm }
@@ -101,7 +108,9 @@ export function planRows(guides: readonly GuideView[]): PlanRow[] {
         row.classes++
         if (status === 'clear') row.clear++
         else if (status === 'unconfirmed' || status === 'unknown') row.unconfirmed++
+        else if (status === 'noAgent') row.noAgent++
         else row.barrier++
+        if (status === 'notCovered') row.notCovered++
       }
       rows.set(payer.id, row)
     }
@@ -118,6 +127,8 @@ export interface ClassPlan {
   strength: string | null
   /** The pick's product, whatever this plan calls it. */
   key: string | null
+  /** The pick's molecule(s), from its generic name alone. */
+  molecule: string | null
   tier: string | null
   restriction: string | null
 }
@@ -126,17 +137,23 @@ export interface ClassPlan {
  * Whether the plans agree on a class.
  *  - same:        every plan picks one product and it has no barrier on any of them
  *  - sameBarrier: every plan picks one product, with a barrier or no confirmed answer on some
- *  - differ:      picks differ, or some plans name none
+ *  - sameDrug:    every plan picks one molecule, under more than one product or wording
+ *  - someNone:    the plans that name a pick name one molecule; the others name none
+ *  - differ:      the plans pick different molecules
  *  - none:        no plan names a pick
  * `clears`: when it is not one barrier-free pick everywhere, the products with no barrier on every plan.
  */
 export interface ClassSummary {
-  kind: 'same' | 'sameBarrier' | 'differ' | 'none'
+  kind: 'same' | 'sameBarrier' | 'sameDrug' | 'someNone' | 'differ' | 'none'
   /** The shared pick (same, sameBarrier). */
   product: string | null
+  /** The shared molecule (every kind but differ and none). */
+  molecule: string | null
   /** Distinct picks by product. */
   picks: number
-  /** Plans that name no pick: no covered agent, or no confirmed record. */
+  /** Distinct picks by molecule. */
+  molecules: number
+  /** Plans that name no pick: no agent listed, or no confirmed record. */
   noPick: number
   /** Plans whose own pick has no barrier. */
   clearPlans: number
@@ -168,7 +185,7 @@ function noteStatesBarrier(record: FormularyRecord, note: string | undefined): b
 
 /**
  * Products (by productKey) with no barrier on every plan in the guide for this class, by display name.
- * Empty when any plan has no real record, or covers no agent.
+ * Empty when any plan has no real record, or lists no agent.
  */
 export function productsClearingEveryPlan(guide: GuideView, classId: string): string[] {
   let shared: Set<string> | null = null
@@ -201,12 +218,25 @@ function summarize(guide: GuideView, classId: string, plans: readonly ClassPlan[
   const picks = new Set(plans.flatMap((p) => (p.key ? [p.key] : []))).size
   const noPick = plans.filter((p) => !p.key).length
   const clearPlans = plans.filter((p) => p.status === 'clear').length
+  const molecules = new Set(plans.flatMap((p) => (p.molecule ? [p.molecule] : [])))
   const shared = picks === 1 && noPick === 0
-  const kind = !picks ? 'none' : !shared ? 'differ' : clearPlans === plans.length ? 'same' : 'sameBarrier'
+  const kind = !picks
+    ? 'none'
+    : shared
+      ? clearPlans === plans.length
+        ? 'same'
+        : 'sameBarrier'
+      : picks > 1 && molecules.size > 1
+        ? 'differ'
+        : noPick
+          ? 'someNone'
+          : 'sameDrug'
   return {
     kind,
     product: shared ? plans[0]!.pick : null,
+    molecule: molecules.size === 1 ? [...molecules][0]! : null,
     picks,
+    molecules: molecules.size,
     noPick,
     clearPlans,
     clears: kind === 'same' ? [] : productsClearingEveryPlan(guide, classId),
@@ -227,6 +257,7 @@ export function classViews(guide: GuideView): ClassView[] {
           pick: label ? nameOf(label) : null,
           strength: label ? record!.preferredAgent.strength : null,
           key: label ? productKey(label, aliases) || label : null,
+          molecule: label ? molecule(record!.preferredAgent.inn) || label : null,
           tier: isReal(record) ? (record.tier ?? null) : null,
           restriction: isReal(record) ? (record.preferredRestriction ?? null) : null,
         }
