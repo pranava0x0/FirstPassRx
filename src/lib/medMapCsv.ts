@@ -9,7 +9,8 @@ const HEADER = [
 
 /** RFC 4180 quoting. A cell a spreadsheet would read as a formula gets a leading apostrophe. */
 export function csvCell(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
+  // Leading spaces too: a spreadsheet trims them and then runs the formula.
+  const safe = /^\s*[=+\-@]|^[\t\r]/.test(value) ? `'${value}` : value
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
 }
 

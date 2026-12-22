@@ -168,7 +168,7 @@ it('beside a barrier, names the plan’s own pick with a link to it, and says no
     'Ventolin HFA (Albuterol sulfate HFA) · 90 mcg · Brand Preferred, PA-exempt',
   )
   expect(within(card).getByText(/Also listed with no PA or step: ProAir RespiClick/)).toBeVisible()
-  expect(within(card).getByRole('link', { name: 'Open this class in By plan' })).toHaveAttribute(
+  expect(within(card).getByRole('link', { name: /^Open this class in By plan\s*:\s*MassHealth/ })).toHaveAttribute(
     'href',
     '?guide=ma-inhalers&plan=masshealth&class=saba',
   )
@@ -203,7 +203,9 @@ it('says the cash price once, whatever the number of plan cards', async () => {
   await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
   await user.click(screen.getByRole('option', { name: drug }))
   expect((await screen.findAllByRole('article')).length).toBeGreaterThan(1)
-  const sections = screen.getAllByText('Cash price and copay card')
+  // No copay card on file for generic albuterol, so the section is named for what it holds.
+  const sections = screen.getAllByText('Cash price')
   expect(sections).toHaveLength(1)
+  expect(screen.queryByText('Cash price and copay card')).toBeNull()
   expect(sections[0]!.closest('article')).toBeNull()
 })

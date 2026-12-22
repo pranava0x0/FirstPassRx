@@ -6,7 +6,7 @@ const listed = (names: string[]) =>
   names.slice(0, SHOWN).join('; ') + (names.length > SHOWN ? ` and ${names.length - SHOWN} more` : '')
 
 /** "This plan's pick in this class", with a link to that cell in "By plan". */
-export function PlanPickLine({ pick, guideId, payerId, classId }: { pick: PlanPick | null; guideId: string; payerId: string; classId: string }) {
+export function PlanPickLine({ pick, guideId, payerId, classId, where }: { pick: PlanPick | null; guideId: string; payerId: string; classId: string; /** Plan (and class) named for screen readers, so repeated links differ. */ where?: string }) {
   if (!pick) return null
   const href = '?' + new URLSearchParams({ guide: guideId, plan: payerId, class: classId }).toString()
   return (
@@ -30,7 +30,10 @@ export function PlanPickLine({ pick, guideId, payerId, classId }: { pick: PlanPi
           )}
         </>
       )}
-      <a href={href}>Open this class in By plan</a>
+      {(!('reason' in pick) || pick.alternatives.length > 0) && <p className="med-note">A different drug, form or device needs a new prescription.</p>}
+      <a href={href}>
+        Open this class in By plan{where && <span className="sr-only">: {where}</span>}
+      </a>
     </div>
   )
 }

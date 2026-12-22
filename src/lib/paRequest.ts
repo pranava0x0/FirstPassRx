@@ -28,7 +28,9 @@ function affirmativeRestriction(note: string): string {
     .replace(/\(\s*(?:(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\s+per\b[^()]*,\s*not confirmed\b[^()]*|unconfirmed\s+(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\b[^()]*)\)/gi, ' ')
     // A description of the table's columns does not assert a restriction on this drug.
     .replace(/\b(?:PA|ST|QL)(?:\s*\/\s*(?:PA|ST|QL))*\s+columns?\b/gi, ' ')
-    .replace(/\b(no|not|without)[\s\u2010\u2011-]+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
+    // "Not preferred: PA required" (11 Medicaid picks) states the requirement: "not preferred/on/listed/printed"
+    // describes the listing, and a colon ends the negated clause.
+    .replace(/\b(no|not(?![\s\u2010\u2011-]+(?:preferred|on|listed|printed)\b)|without)[\s\u2010\u2011-]+[^;:.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;:.,()—–]*/gi, ' ')
 }
 
 const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
@@ -102,19 +104,51 @@ const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)
 
 // A note that says outright that this listing needs no PA. What follows it usually describes another
 // product or a page ("no PA; the capsule requires PA", "no PA, step or QL printed", "PA criteria p. 152").
-const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior auth\w*)\b|\bPA\s+(?:is\s+)?not\s+required\b(?!\s+(?:age|ages|for|under|if|when|up to|through)\b)/i
+// Not when an age follows: "no PA under 21" beside "PA only for members 21 and older" still means PA for adults.
+const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior[- ]auth\w*)\b(?!\s+(?:under \d|for (?:younger|members under)|printed for younger))|\bPA\s+(?:is\s+)?not\s+required\b(?!\s+(?:age|ages|for|under|if|when|up to|through)\b)/i
+
+// The note opens by saying the listing itself is off the formulary ("Tier 3 non-formulary (covered only on open
+// designs...)", "Tier 3 / Non-Formulary Drug"). A later mention usually speaks of another row, strength or program
+// ("one Xanax XR row is non-formulary", "SeniorCare not covered"), so only the opening counts.
+const ALT_NOT_COVERED = /^\s*(?:Tier \d\s*(?:\/\s*|\s+))?non[- ]?formulary\b/i
+
+// Requirements written without the words PA or step: "trial and failure of a preferred TNF blocker",
+// "requires a failed trial of one preferred agent", "class criteria apply" (Nebraska), "two-triptan trial requirement".
+const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b/i
+
+/** Clauses that speak of another product, a page, or a negated list, removed before looking for a requirement. */
+function ownRequirementText(note: string): string {
+  return note
+    .replace(/\bstep-therapy\b/gi, 'step therapy')
+    .replace(/\bprior-authorization\b/gi, 'prior authorization')
+    // "alternative dosage forms require PA", "capsules are listed under Requires PA", "brand Silenor is PA"
+    .replace(/\b(?:alternative dosage forms?|other (?:forms?|strengths)|capsules?|brand \w+|generic [\w ]+?|vial form)\b[^;.()]*?\b(?:requires? (?:[\w/]+ )?PA|(?:is|are) (?:listed under )?(?:Requires )?PA)\b/gi, ' ')
+    // "no quantity limit, prior authorization, or step therapy shown", "no tier, PA or ST flag printed"
+    .replace(/\bno [\w ]+?(?:, [\w -]+?)*,? (?:or )?(?:prior auth\w*|PA|ST|step therapy)\b[^;.()]*/gi, ' ')
+    // a page reference, not a requirement
+    .replace(/\bPA criteria (?:on )?p(?:p|age)?\.?\s*\d+/gi, ' ')
+    .replace(/\bno class criteria\b|\bexcluded from the trial\b/gi, ' ')
+}
 
 /**
- * Whether a listed alternative's own note says it needs plan sign-off ("Tier 2, PA required, QL",
- * "Preferred; clinical criteria apply", "ST"). Such a listing is covered, but not without a barrier:
- * every view that counts or offers barrier-free alternatives must ask here (2026-12-22: about 1,100 of
- * 31,519 alternatives were being counted as "covered, no PA").
+ * What a listed alternative's own note asks for before the plan pays: 'nonformulary' when the note says the
+ * plan does not cover it, 'step' or 'pa' when it asks for a trial, PA or clinical criteria ("Tier 2, PA required,
+ * QL", "Preferred; clinical criteria apply", "ST", "trial and failure of a preferred agent"), undefined when it
+ * is listed with no barrier. Every view that counts or offers barrier-free alternatives must ask here
+ * (2026-12-22: about 1,100 of 31,519 alternatives were being counted as "covered, no PA").
  */
-export function alternativeNeedsReview(note: string | undefined): boolean {
-  if (!note || NO_PA_STATED.test(note)) return false
-  const text = note.replace(/\bstep-therapy\b/gi, 'step therapy')
-  return noteRequiresReview(text) || stepCoded(text)
+export function alternativeBarrier(note: string | undefined): PaItem['outcome'] | undefined {
+  if (!note) return undefined
+  if (ALT_NOT_COVERED.test(note)) return 'nonformulary'
+  if (NO_PA_STATED.test(note)) return undefined
+  const text = ownRequirementText(note)
+  const pa = noteRequiresReview(text)
+  const step = stepCoded(text) || ALT_TRIAL.test(text)
+  if (!pa && !step) return undefined
+  return step || /\bstep\b/i.test(affirmativeRestriction(text)) ? (/\b(?:PA|prior auth\w*)\b/.test(affirmativeRestriction(text)) ? 'pa' : 'step') : 'pa'
 }
+
+export const alternativeNeedsReview = (note: string | undefined): boolean => alternativeBarrier(note) !== undefined
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {

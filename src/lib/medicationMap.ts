@@ -2,10 +2,11 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { ALTERNATIVE_WITH_REVIEW, labelKey, productFindings } from './medicationLookup'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, labelKey, productFindings } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
+  alternativeBarrier,
   alternativeNeedsReview,
   preferredPaItem,
   statesPaRequired,
@@ -169,8 +170,15 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
     if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
     // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
     // with the note as the reason so the state's decision clock shows beside it.
-    if (f.label === ALTERNATIVE_WITH_REVIEW)
-      return { status: 'pa' as MedStatus, tier: null, restriction: f.detail, item: { drug: f.matched, outcome: 'pa' as const, reason: f.detail, sourceIds: f.sources } }
+    if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
+      const outcome = alternativeBarrier(f.detail) ?? 'pa'
+      return {
+        status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
+        tier: null,
+        restriction: f.detail,
+        item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
+      }
+    }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that

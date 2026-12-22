@@ -327,7 +327,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
                 </p>
                 {cell.labels.length > 0 && <p className="med-note">Listed as: {cell.labels.join('; ')}</p>}
                 <CellLaw stateCode={state.stateCode} plan={plan} cell={cell} />
-                <PlanPickLine pick={cell.pick} guideId={cell.guideId} payerId={plan.payer.id} classId={cell.classId} />
+                <PlanPickLine pick={cell.pick} guideId={cell.guideId} payerId={plan.payer.id} classId={cell.classId} where={`${plan.payer.name}, ${state.region}`} />
                 <dl className="med-kv">
                   <dt>Tier</dt>
                   <dd>{cell.tier ?? '—'}</dd>
@@ -431,6 +431,7 @@ export function MedicationMap() {
     if (catalog) writeParams(med, stateCode)
   }, [catalog, med, stateCode])
 
+  const title = useRef<HTMLHeadingElement>(null)
   function choose(label: string, state = '') {
     setPicked(label)
     setStateCode(state)
@@ -445,7 +446,7 @@ export function MedicationMap() {
 
   return (
     <section className="med-workspace med-map" aria-label="Medication across states">
-      <h2>One medication, every state</h2>
+      <h2 ref={title} tabIndex={-1}>One medication, every state</h2>
       {catalogFailed ? (
         <p role="alert">
           Medication list could not load. <button onClick={() => setAttempt((n) => n + 1)}>Retry</button>
@@ -481,7 +482,7 @@ export function MedicationMap() {
           ) : (
             <>
               <StatStrip map={map} />
-              <ClassPeers key={med} label={med} scopes={scopes} guides={guides.views!} names={names} onPick={(name) => choose(name, stateCode)} />
+              <ClassPeers key={med} label={med} scopes={scopes} guides={guides.views!} names={names} onPick={(name) => { choose(name, stateCode); title.current?.focus() }} />
               <TileMap map={map} selected={stateCode} onSelect={pickState} />
               <ul className="med-legend" aria-label="Legend">
                 {STATUS_ORDER.map((s) => (
