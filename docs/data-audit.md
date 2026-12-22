@@ -194,6 +194,24 @@ rows as "Non-preferred (requires prior authorization)" with flag PA, and each ha
   footnotes set QL. A class-wide AP superscript on a preferred product is a note only. Wrapped names are
   joined on textual signals (nothing is indented), and lines where the source runs two products together
   are split. Reading stops at "Miscellaneous Covered Agents", whose names have no preferred status.
+- **`nebraska-pdl-mupdf`** (NE Medicaid PDL): Preferred Agents | Non-Preferred Agents |
+  PA/Class Criteria, with column edges read from each navy header row. The bold heading above the
+  header is the class; a bold line between two rules heads a subclass. A table ends at the next
+  heading or the "Unless otherwise specified" footer. Legend codes: CL flags PA, QL and AL keep their
+  flags, NR ("not reviewed") is a note. A code on a class or subclass heading applies to every row
+  under it, so preferred products can carry PA. "CL" means "Prior Authorization / Class Criteria
+  apply", which does not say whether a preferred product needs a form or only has to meet criteria.
+  "(generic X)" is stored as `genericReference`.
+- **`maine-pdl-mupdf`** (MaineCare PDL): category | coverage | preferred | coverage | step order |
+  non-preferred (PA required) | footnotes | criteria, at fixed column rules that the reader checks on
+  every page. A product is anchored on its MC or MC/DEL coverage indicator; a number in the step
+  column flags ST. Numbered footnotes follow their superscript: an unconditional PA sentence flags PA,
+  a conditional one (age, quantity, concurrent drug) becomes a "PA only when:" note on a preferred
+  row, a dose or quantity limit flags QL, and a required trial before a preferred product flags ST.
+  Criteria prose goes to `criteria`, not `notes`. Lines without an indicator (the p.10 diabetic
+  supplies, the p.35 bipolar step-order chart) are not rows and are listed in
+  `stats["skipped_lines"]`. The Dosage Consolidation List (pp.54-58) and pain policy are skipped.
+  The source repeats 3 lines, so distinct rows are 3,787 of 3,790.
 
 The Vermont PDL still goes through generic `pdlcols` and is not right: about 4,500 of its 9,335 rows are
 PA-criteria prose, column captions ("(PA required)") or bullets read as drugs.

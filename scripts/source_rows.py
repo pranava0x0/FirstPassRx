@@ -3786,6 +3786,427 @@ def extract_westvirginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str
     return westvirginia_rows(state), stats
 
 
+# NE PDL legend (every page): CL prior authorization / class criteria apply, QL quantity or duration
+# limit, AL age limit, NR not reviewed (new drug criteria apply).
+NE_CODE_RE = re.compile(r"(?<![A-Za-z0-9])(?:CL|QL|AL|NR)(?![A-Za-z0-9])")
+NE_RUN_RE = re.compile(r"(?<![A-Za-z0-9])(?:CL|QL|AL|NR)(?:\s*[,.]?\s*(?:CL|QL|AL|NR))*(?![A-Za-z0-9])")
+NE_BRACE_RE = re.compile(r"\{([^}]*)\}")
+NE_FORM_LINE_RE = re.compile(r"^(?:(?:VIALS?|KWIKPEN|PENS?|CAPS?|CAPSULES?|TABS?|TABLETS?|SUSP|SOLN|SYR|CREAM|GEL|LOTION|"
+                             r"OINT|FOAM|PATCH|POWDER|PACKETS?|SPRAY|AUTOINJ|AUTO-INJ|CARTRIDGES?|SUB-Q|OTC|DROPS|KIT|PEN-KIT|PELLETS|ENEMA)[,&/ ]*)+$")
+NE_GENERIC_RE = re.compile(r"\s*\(\s*generic\s+([^()]*(?:\([^()]*\))?[^()]*)\)", re.I)
+
+
+def _ne_split_codes(text: str) -> tuple[str, list[str]]:
+    """Take the superscript (braced) and inline legend codes out of a line."""
+    codes: list[str] = []
+    for part in [*NE_BRACE_RE.findall(text), *NE_RUN_RE.findall(NE_BRACE_RE.sub(" ", text))]:
+        letters = re.sub(r"[^A-Z]", "", part)
+        if len(letters) % 2 or any(letters[i:i + 2] not in ("CL", "QL", "AL", "NR") for i in range(0, len(letters), 2)):
+            if re.fullmatch(r"\W*(?:®|™|TM)\W*", part):
+                continue
+            raise ValueError(f"Unknown Nebraska superscript {part!r} in {text!r}")
+        codes += [c for c in (letters[i:i + 2] for i in range(0, len(letters), 2)) if c not in codes]
+    bare = NE_RUN_RE.sub(" ", NE_BRACE_RE.sub(" ", text))
+    return norm_space(re.sub(r"\s+([,)])", r"\1", bare)).strip(" ,\\"), codes
+
+
+def ne_lines(spans: list[tuple]) -> list[dict[str, Any]]:
+    """Physical lines of one column. A superscript sits about 3pt above its line, so lines are
+    grouped on a 5pt tolerance (the line pitch is over 10pt). A span's left edge includes its
+    leading spaces (Arial: 0.278em each), which would hide or fake the wrap indent."""
+    spans = [(s[0] + (len(s[4]) - len(s[4].lstrip(" "))) * 0.278 * s[6], *s[1:]) for s in spans]
+    rows: list[list[tuple]] = []
+    for s in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        mid = (s[1] + s[3]) / 2
+        if rows and mid - sum((t[1] + t[3]) / 2 for t in rows[-1]) / len(rows[-1]) < 5:
+            rows[-1].append(s)
+        else:
+            rows.append([s])
+    return [_segment(sorted(row, key=lambda s: s[0])) for row in rows]
+
+
+class NebraskaState:
+    def __init__(self) -> None:
+        self.classes: dict[str, dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+
+
+def parse_nebraska_table(spans: list[tuple], edges: tuple[float, float], rules: list[float], heading: str,
+                         state: NebraskaState, page: int) -> None:
+    """One NE Medicaid PDL table: Preferred Agents | Non-Preferred Agents | PA/Class Criteria.
+    `edges` are the left edges of the last two columns, `rules` the horizontal lines inside the
+    preferred column: a bold line between two of them heads a subclass. A product wraps with a
+    hanging indent, but some wraps start at the same edge (an open parenthesis, a trailing comma or
+    slash, or a line that is only dosage forms).
+    """
+    name, codes = _ne_split_codes(heading)
+    name = re.sub(r"\s*(?:\(\s*Continued\s*\)|,\s*continued)", "", name, flags=re.I).strip()
+    if not name:
+        raise ValueError(f"Nebraska table without a class heading on page {page}")
+    box = state.classes.setdefault(name, {"name": name, "codes": [], "criteria": []})
+    box["codes"] += [c for c in codes if c not in box["codes"]]
+    nonpref_x, crit_x = edges
+
+    criteria: list[str] = []
+    bullet = True
+    for g in ne_lines([s for s in spans if s[0] >= crit_x - 2]):
+        text = norm_space(NE_BRACE_RE.sub(r"\1", g["text"]))
+        if re.match(r"^[•▪■o](?:\s|$)", text):
+            bullet, text = True, text[1:].strip()
+        if not text:
+            continue
+        if bullet or not criteria:
+            criteria.append(text)
+        else:
+            criteria[-1] = f"{criteria[-1]} {text}"
+        bullet = False
+    block = " | ".join(criteria)
+    if block and block not in box["criteria"]:
+        box["criteria"].append(block)
+
+    body = [s for s in spans if s[0] < crit_x - 2]
+    subs: list[dict[str, Any]] = []
+    for top, bottom in zip(rules, rules[1:]):
+        inside = [s for s in body if top - 1 < (s[1] + s[3]) / 2 < bottom + 1]
+        words = [s for s in inside if not NE_BRACE_RE.fullmatch(s[4].strip())]
+        if bottom - top < 34 and words and all("Bold" in s[5] for s in words):
+            text, sub_codes = _ne_split_codes(" ".join(g["text"] for g in ne_lines(inside)))
+            subs.append({"name": text, "codes": sub_codes, "y": bottom})
+            body = [s for s in body if s not in inside]
+
+    for col, group in (("pref", [s for s in body if s[0] < nonpref_x - 2]),
+                       ("nonpref", [s for s in body if s[0] >= nonpref_x - 2])):
+        last: Optional[dict[str, Any]] = None
+        lines = ne_lines(group)
+        if lines and lines[0]["text"].startswith("All reviewed agents"):
+            # Oral contraceptives (p.31) print a paragraph where the list would be.
+            note = " ".join(g["text"] for g in lines)
+            if note not in box["criteria"]:
+                box["criteria"].append(note)
+            continue
+        for g in lines:
+            text = g["text"]
+            sub = next((s for s in reversed(subs) if s["y"] - 1 <= g["y"] + 5), None)
+            if last is not None and last["sub"] is not sub:
+                last = None
+            bare = _ne_split_codes(text)[0]
+            if bare and not re.search(r"[A-Za-z0-9]", bare):
+                continue  # a stray "`" on p.57
+            wrapped = False
+            # Products can be set apart by a blank line (vitamins, p.84); a wrap never is.
+            if last is not None and (g["y"] - last["y"] < 17 or g["x0"] > last["x0"] + 6.5):
+                prev = NE_BRACE_RE.sub("", last["text"]).rstrip()
+                opened = prev.count("(") > prev.count(")")
+                new_brand = re.match(r"[A-Z][A-Z0-9.-]+(?: [A-Z0-9.-]+)* \(", bare)
+                wrapped = bool(g["x0"] > last["x0"] + 6.5 or not bare or bare.startswith(("(", ")"))
+                               or (opened and not new_brand) or re.search(r"[-/,&]$|\b(?:and|or|generic)$", prev)
+                               or NE_FORM_LINE_RE.match(bare) or re.match(r"\d[\d.,]*\s*(?:%|mg\b|mcg\b)", bare))
+            if wrapped:
+                last["text"] = norm_space(f"{last['text']} {text}")
+                last["y"] = g["y"]
+                continue
+            if not bare:
+                raise ValueError(f"Orphaned Nebraska code on page {page}: {text}")
+            last = {"text": text, "x0": g["x0"], "y": g["y"], "col": col, "section": box, "sub": sub, "page": page}
+            state.items.append(last)
+
+
+def nebraska_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        box, sub = item["section"], item["sub"] or {"name": "", "codes": []}
+        text, codes = _ne_split_codes(item["text"])
+        references = [norm_space(m) for m in NE_GENERIC_RE.findall(text)]
+        drug = norm_space(NE_GENERIC_RE.sub(" ", text))
+        every = codes + [c for c in sub["codes"] + box["codes"] if c not in codes]
+        flags = [f for c, f in (("CL", "PA"), ("QL", "QL"), ("AL", "AL")) if c in every]
+        notes = []
+        if codes:
+            notes.append(f"codes: {', '.join(codes)}")
+        if sub["codes"]:
+            notes.append(f"subclass codes: {', '.join(sub['codes'])}")
+        if box["codes"]:
+            notes.append(f"class codes: {', '.join(box['codes'])}")
+        if box["criteria"]:
+            notes.append("criteria: " + " | ".join(box["criteria"]))
+        column = "Preferred Agents" if item["col"] == "pref" else "Non-Preferred Agents"
+        raw = " | ".join([t for t in (box["name"], sub["name"]) if t] + [NE_BRACE_RE.sub(r" \1", item["text"]), column])
+        extra: dict[str, Any] = {"subsection": sub["name"]} if sub["name"] else {}
+        if references:
+            extra["genericReference"] = "; ".join(references)
+        rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, flags, norm_space(raw),
+                            page=item["page"], **extra))
+    return rows
+
+
+def extract_nebraska_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "nebraska-pdl-mupdf"
+    state = NebraskaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            # Some legend codes are only set small (6pt in a 9pt line), not flagged as superscript.
+            spans = [(*s[:4], "{" + s[4].strip() + "} ", *s[5:]) if s[6] < 7 and NE_RUN_RE.fullmatch(s[4].strip()) else s
+                     for s in page_spans_marked(page)]
+            headers = sorted((s for s in spans if s[4].strip().startswith("Non-Preferred Agents")), key=lambda s: s[1])
+            if not headers:
+                stats["skipped_pages"].append(pn)  # p.1: general information
+                continue
+            drawings = [d for d in page.get_drawings() if d.get("fill")]
+            navy = [d["rect"] for d in drawings  # the header cells' dark blue (two shades)
+                    if d["fill"][0] < 0.2 and 0.3 < d["fill"][2] < 0.55 and d["rect"].width > 50 and d["rect"].height > 10]
+            footer = min(s[1] for s in spans if s[4].startswith("Unless otherwise specified"))
+            tables = []
+            for head in headers:
+                mid = (head[1] + head[3]) / 2
+                cells = [r for r in navy if r.y0 - 1 <= mid <= r.y1 + 1]
+                if not cells:
+                    continue  # the words in running text, not a header cell
+                lefts = sorted(dedupe_sorted([r.x0 for r in cells], 3))
+                if len(lefts) != 3:
+                    raise ValueError(f"Nebraska header without three columns on page {pn}: {lefts}")
+                top, bottom = min(r.y0 for r in cells), max(r.y1 for r in cells)
+                # The class heading is the bold line at the margin just above the header row.
+                title = [s for s in spans if "Bold" in s[5] and s[6] >= 11.5 and s[0] < 60 and 0 < top - s[1] < 32]
+                if not title:
+                    raise ValueError(f"Nebraska table without a class heading on page {pn}")
+                y = title[0][1]
+                line = [s for s in spans if s[1] < top - 2 and abs((s[1] + s[3]) / 2 - (y + title[0][3]) / 2) < 8]
+                text = " ".join(s[4].strip() for s in sorted(line, key=lambda s: s[0]))
+                tables.append({"heading": text, "lefts": lefts, "top": min(s[1] for s in line), "bottom": bottom})
+            for i, table in enumerate(tables):
+                end = tables[i + 1]["top"] - 1 if i + 1 < len(tables) else footer - 1
+                body = [s for s in spans if table["bottom"] - 1 < (s[1] + s[3]) / 2 < end]
+                left, nonpref, crit = table["lefts"]
+                rules = sorted(dedupe_sorted([d["rect"].y0 for d in drawings
+                                       if d["rect"].height < 1.5 and d["rect"].width > 80 and abs(d["rect"].x0 - left) < 4
+                                       and table["bottom"] - 4 < d["rect"].y0 < end], 3))
+                # Lower sub-tables can be drawn narrower than the header row (HIV, p.56).
+                nonpref = min([d["rect"].x0 for d in drawings
+                               if d["rect"].height < 1.5 and d["rect"].width > 80 and abs(d["rect"].x0 - nonpref) < 15
+                               and table["bottom"] - 4 < d["rect"].y0 < end] + [nonpref])
+                parse_nebraska_table(body, (nonpref, crit), rules, table["heading"], state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return nebraska_rows(state.items), stats
+
+
+# ME PDL column rules (identical on pp.2-53): category | coverage | preferred | coverage | step order |
+# non-preferred (PA required) | footnotes | criteria.
+ME_EDGES = [16, 99, 123, 218, 242, 264, 360, 455, 775]
+ME_FOOTNOTE_RE = re.compile(r"^(\d{1,2})\.(?!\d)\s*(.*)$")
+ME_PA_NOTE_RE = re.compile(r"\b(?:clinical (?:PA|prior auth)|PA (?:is |will be )?(?:required|needed)|"
+                           r"prior auth\w* (?:is |will be )?required|"
+                           r"(?:requires?|required|need) (?:a )?(?:clinical )?(?:PA\b|prior auth)|with PA\b)", re.I)
+# "No PA for this group" says everyone else needs one.
+ME_PA_EXCEPT_RE = re.compile(r"\bPA (?:is not|will not be) required\b|\bnot require (?:a )?PA\b|"
+                             r"\b(?:available|preferred|approved) without (?:a )?(?:PA|prior auth\w*)\b[^.]*\b(?:if|only)\b", re.I)
+ME_PA_CONDITION_RE = re.compile(r"\b(?:if|when|over|under|above|greater|exceed\w*|after|unless|age[ds]?|years?|yrs?|older|"
+                                r"younger|users?|combinations?|or PA)\b|[<>≥≤]", re.I)
+ME_QL_NOTE_RE = re.compile(r"\b(?:quantity limits?|QL|dos(?:e|ing) limits?|limit(?:ed)? (?:of|to)\b.*\b(?:per|day|daily|month)|"
+                           r"per (?:\d+ )?(?:days?|month))\b", re.I)
+# A footnote that puts a trial or another drug ahead of a preferred product.
+ME_STEP_NOTE_RE = re.compile(r"\bpreferred (?:only )?if\b|\bmust (?:first )?(?:fail|try|have (?:tried|failed))\b|"
+                             r"\bstep through\b|\bafter (?:a )?single step\b|\bpreferred with (?:a )?trial\b", re.I)
+
+
+def maine_footnote_step(text: str) -> bool:
+    return any(ME_STEP_NOTE_RE.search(sentence) and not re.search(r"before (?:the )?non[- ]*preferred", sentence, re.I)
+               for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", text))
+
+
+def maine_footnote_pa(text: str) -> str:
+    """"always", "conditional" or "" for what one numbered footnote says about prior authorization."""
+    found = ""
+    for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", text):
+        if ME_PA_EXCEPT_RE.search(sentence):
+            found = "conditional"
+        elif ME_PA_NOTE_RE.search(sentence):
+            if not ME_PA_CONDITION_RE.search(sentence):
+                return "always"
+            found = "conditional"
+    return found
+
+
+def maine_prose(text: str) -> str:
+    """Keep prose in one notes segment, so a clause after a comma is not read as a PA status."""
+    return re.sub(r"\s*[;,]\s*", " - ", text)
+
+
+class MaineState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.box: Optional[dict[str, Any]] = None
+        self.classes: dict[tuple[str, str], dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+        self.skipped: list[str] = []
+
+
+def parse_maine_box(spans: list[tuple], subheads: list[tuple], indicators: list[tuple], state: MaineState,
+                    page: int) -> None:
+    """One ME PDL class box (between two full-width rules). A product carries a coverage indicator
+    (MC or MC/DEL) beside it; a wrapped name has none, or is indented under the same one. Numbered
+    footnotes in the column after the lists apply to the products that carry that superscript.
+    `subheads` are the coloured bars inside the lists ("GENE", "HIGH POTENCY").
+    """
+    edges = ME_EDGES
+
+    def column(lo: int, hi: int) -> list[dict[str, Any]]:
+        return ne_lines([s for s in spans if edges[lo] - 1 <= s[0] < edges[hi] - 1])
+
+    def plain(lines: list[dict[str, Any]]) -> str:
+        return norm_space(" ".join(NE_BRACE_RE.sub(r"\1", g["text"]) for g in lines))
+
+    category = plain(column(0, 1))
+    if category:
+        state.box = state.classes.setdefault((state.section, category),
+                                             {"name": category, "notes": [], "footnotes": {}, "criteria": []})
+    box = state.box
+    criteria = plain(column(7, 8))
+    notes = column(6, 7)
+    if box is None:
+        if criteria or notes or any(edges[2] - 1 <= s[0] < edges[6] for s in spans):
+            raise ValueError(f"Maine text before any category on page {page}")
+        return
+    if criteria and criteria not in box["criteria"]:
+        box["criteria"].append(criteria)
+    number = ""
+    for g in notes:
+        text = norm_space(NE_BRACE_RE.sub(r"\1", g["text"]))
+        match = ME_FOOTNOTE_RE.match(text)
+        if match:
+            number = match.group(1)
+            box["footnotes"][number] = match.group(2)
+        elif re.match(r"(?:Use )?(?:Anti-\w+ )?PA [Ff]orm\b|Use PA\b", text):
+            continue
+        elif number:
+            box["footnotes"][number] = norm_space(f"{box['footnotes'][number]} {text}")
+        elif not box["notes"] or g["y"] - box.get("note_y", -99) > 9:
+            box["notes"].append(text)
+        else:
+            box["notes"][-1] = norm_space(f"{box['notes'][-1]} {text}")
+        box["note_y"] = g["y"]
+    box.pop("note_y", None)
+
+    for col, lo, preferred in ((0, 2, True), (1, 5, False)):
+        marks = [s for s in indicators if edges[lo - 1 if preferred else 3] - 1 <= s[0] < edges[lo if preferred else 4] - 1]
+        steps = [s for s in indicators if edges[4] - 1 <= s[0] < edges[5] - 1]
+        last: Optional[dict[str, Any]] = None
+        sub, sub_y = "", -1.0
+        for g in column(lo, lo + 1):
+            mid = g["y"] + 3
+            head = next((s for s in subheads if edges[lo] - 1 <= s[0] < edges[lo + 1] and abs((s[1] + s[3]) / 2 - mid) < 4), None)
+            if head is not None:
+                sub, last = norm_space(head[4]), None
+                continue
+            indented = g["x0"] > edges[lo] + 4
+            mark = next((s for s in marks if abs((s[1] + s[3]) / 2 - mid) < 6), None)
+            near = last is not None and g["y"] - last["y"] < 14
+            if near and (indented or mark is None or mark is last["mark"] or re.search(r"[-/]$", last["text"])):
+                last["text"] = norm_space(f"{last['text']} {g['text']}")
+                last["y"] = g["y"]
+                continue
+            if mark is None:
+                # A supply list without indicators (p.10) and the bipolar step-order chart (p.35).
+                state.skipped.append(f"p.{page}: {g['text']}")
+                continue
+            step = "" if preferred else " ".join(
+                s[4].strip() for s in steps if abs((s[1] + s[3]) / 2 - (mark[1] + mark[3]) / 2) < 3)
+            last = {"text": g["text"], "y": g["y"], "col": col, "mark": mark, "coverage": mark[4].strip(),
+                    "step": step, "section": box, "group": state.section, "sub": sub, "page": page}
+            state.items.append(last)
+
+
+def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        box, preferred = item["section"], item["col"] == 0
+        marks = [n for m in NE_BRACE_RE.findall(item["text"]) for n in re.findall(r"\d+", m)]
+        drug = norm_space(NE_BRACE_RE.sub(" ", item["text"]))
+        flags: list[str] = []
+        notes = [f"coverage: {item['coverage']}"]
+        if item["step"]:
+            flags.append("ST")
+            notes.append(f"step order {item['step']}")
+        for number in marks:
+            text = box["footnotes"].get(number)
+            if text is None:
+                continue
+            if ME_QL_NOTE_RE.search(text) and "QL" not in flags:
+                flags.append("QL")
+            if preferred and "ST" not in flags and maine_footnote_step(text):
+                flags.append("ST")
+            pa = maine_footnote_pa(text)
+            if pa == "always" and "PA" not in flags:
+                flags.append("PA")
+            elif pa == "conditional" and preferred:  # a non-preferred product needs PA whatever this says
+                notes.append(f"PA only when: {maine_prose(text)}")
+                continue
+            notes.append(f"note {number}: {maine_prose(text)}")
+        notes += [f"class note: {maine_prose(n)}" for n in box["notes"]]
+        column = "Preferred Drugs" if preferred else "Non-Preferred Drugs"
+        raw = " | ".join([t for t in (box["name"], item["sub"]) if t]
+                         + [norm_space(NE_BRACE_RE.sub(r" \1", item["text"])), column])
+        extra: dict[str, Any] = {"subsection": item["sub"]} if item["sub"] else {}
+        if box["criteria"]:
+            extra["criteria"] = " | ".join(box["criteria"])
+        rows.append(pdl_row(drug, preferred, box["name"], notes, flags, raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_maine_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "maine-pdl-mupdf"
+    state = MaineState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans_marked(page)
+            if not any(s[4].strip() == "Coverage" for s in spans):
+                stats["skipped_pages"].append(pn)  # legend, dose consolidation list, pain policy
+                continue
+            drawings = page.get_drawings()
+            vertical = [d["rect"] for d in drawings if d["rect"].width < 1.5 and d["rect"].height > 100]
+            edges = sorted(dedupe_sorted([r.x0 for r in vertical], 3))
+            if len(edges) != len(ME_EDGES) or any(abs(a - b) > 3 for a, b in zip(edges, ME_EDGES)):
+                raise ValueError(f"Maine column rules moved on page {pn}: {edges}")
+            flat = [d["rect"] for d in drawings if d["rect"].height < 1.5 and d["rect"].width > 2]
+            extents: dict[int, list[float]] = {}
+            for r in flat:
+                e = extents.setdefault(round(r.y0), [r.x0, r.x1])
+                e[0], e[1] = min(e[0], r.x0), max(e[1], r.x1)
+            bottom = max(r.y1 for r in vertical)
+            rules = sorted(y for y, (a, b) in extents.items() if a < 20 and b > 770)
+            teal = [d["rect"] for d in drawings if d.get("fill") and d["fill"][0] < 0.3 and d["fill"][1] > 0.75
+                    and d["fill"][2] > 0.75 and d["rect"].width > 100]
+            # Re-read the colour: subheadings inside the lists are the only blue text there.
+            blue = {(round(s["bbox"][0]), round(s["bbox"][1])) for b in page.get_text("dict")["blocks"]
+                    for line in b.get("lines", []) for s in line["spans"] if s["color"] in (255, 3563666)}
+            head = next(s for s in spans if s[4].strip() == "Coverage")
+            tops = [y for y in rules if y > head[3]]  # rules under the repeated column header
+            body = [s for s in spans if tops[0] - 1 < (s[1] + s[3]) / 2 < bottom]
+            bars = sorted((r for r in teal if r.y0 > tops[0] - 2), key=lambda r: r.y0)
+            cuts = sorted({*tops, round(bottom)})
+            for top, end in zip(cuts, cuts[1:]):
+                inside = [s for s in body if top < (s[1] + s[3]) / 2 < end]
+                if any(r.y0 - 2 <= (top + end) / 2 <= r.y1 + 2 for r in bars):
+                    title = norm_space(" ".join(s[4] for s in inside))
+                    if title:
+                        state.section, state.box = title, None
+                    continue
+                subheads = [s for s in inside if (round(s[0]), round(s[1])) in blue]
+                indicators = [s for s in inside if (ME_EDGES[1] - 1 <= s[0] < ME_EDGES[2] - 1
+                                                    or ME_EDGES[3] - 1 <= s[0] < ME_EDGES[5] - 1)]
+                if any(s[4].startswith("New drugs are initially") for s in inside):
+                    continue  # the closing statement under the last table
+                parse_maine_box([s for s in inside if s not in indicators], subheads, indicators, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["skipped_lines"] = state.skipped
+    return maine_rows(state.items), stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
@@ -3797,6 +4218,8 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Alaska Medicaid Preferred Drug List (PDL)", extract_alaska_pdf),
     ("Wisconsin Medicaid, BadgerCare Plus Standard, and SeniorCare Preferred Drug List", extract_wisconsin_pdf),
     ("The West Virginia Bureau for Medical Services", extract_westvirginia_pdf),
+    ("Nebraska Medicaid Preferred Drug List", extract_nebraska_pdf),
+    ("MaineCare PDL", extract_maine_pdf),
 ]
 
 
