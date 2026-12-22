@@ -70,6 +70,7 @@ describe('planPick', () => {
   it('says so when the pick itself needs PA or step', () => {
     expect(planPick(record({ preferredRestriction: 'PA required' }), 'rosuvastatin')).toEqual({
       reason: "This plan's pick in this class, atorvastatin · 10 mg, needs prior authorization.",
+      alternatives: ['simvastatin', 'lovastatin'],
     })
     expect(planPick(record({ preferredRestriction: 'Step therapy: simvastatin first' }), 'rosuvastatin')).toMatchObject({
       reason: expect.stringContaining('needs step therapy'),
@@ -78,6 +79,7 @@ describe('planPick', () => {
   it('says so when the plan lists no drug in the class', () => {
     expect(planPick(record({ noCoveredAgent: true, preferredRestriction: 'Weight-loss drugs are excluded.' }), 'x')).toEqual({
       reason: "This plan's list names no drug in this class in our data. Weight-loss drugs are excluded.",
+      alternatives: [],
     })
   })
 })

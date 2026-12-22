@@ -202,10 +202,13 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
   }
 }
 
-/** The plan's own pick in a class, or why none can be offered. */
+/**
+ * The plan's own pick in a class, or why the pick cannot be offered. `alternatives` are the listed drugs
+ * with no barrier, in either case.
+ */
 export type PlanPick =
   | { name: string; tier: string | null; restriction: string | null; alternatives: string[] }
-  | { reason: string }
+  | { reason: string; alternatives: string[] }
 
 const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
 
@@ -220,6 +223,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
       reason: ["This plan's list names no drug in this class in our data.", record.preferredRestriction]
         .filter(Boolean)
         .join(' '),
+      alternatives: [],
     }
   const name = preferredLabel(record.preferredAgent)
   const asked = drug ? productKey(drug, aliases) : ''
@@ -228,9 +232,8 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
   if (coverageDenied(record)) return null
   const review = preferredPaItem(record)
   const unconfirmed = coverageUnconfirmed(record)
-  if (review && (statesPaRequired(record) || !unconfirmed))
-    return { reason: `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` }
-  if (unconfirmed) return null
+  const needsReview = !!review && (statesPaRequired(record) || !unconfirmed)
+  if (unconfirmed && !needsReview) return null
   // An alternative's own note can say it needs PA, and the same product can also sit in paRequired.
   const alternatives = (record.alternatives ?? [])
     .filter(
@@ -240,12 +243,10 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
         !productFindings(record, a.drug).some((f) => f.item),
     )
     .map((a) => a.drug)
-  return {
-    name,
-    tier: record.tier ?? null,
-    restriction: record.preferredRestriction ?? null,
-    alternatives: [...new Set(alternatives)],
-  }
+  const clear = [...new Set(alternatives)]
+  if (review && needsReview)
+    return { reason: `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.`, alternatives: clear }
+  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, alternatives: clear }
 }
 
 const best = (statuses: MedStatus[]): MedStatus =>
