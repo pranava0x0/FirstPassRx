@@ -8,6 +8,7 @@ import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
 import catalogUrl from '../data/generated/medications.json?url'
 import { PaRequest } from './PaRequest'
+import { copayProgramFor } from '../lib/copayPrograms'
 
 type Catalog = Record<string, string[]>
 export type CompareStart = { drug: string; guideId: string; classId: string; payerId: string }
@@ -414,12 +415,13 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
                     guideId={id}
                     payerId={p.id}
                     classId={classId}
+                    where={p.name}
                   />
                 </article>
               ))}
               {/* A cash price does not depend on the plan, so it is said once for the whole lookup. */}
               <details className="med-price" key={drug}>
-                <summary>Cash price and copay card</summary>
+                <summary>{copayProgramFor(drug) ? 'Cash price and copay card' : 'Cash price'}</summary>
                 <CashBlock labels={[drug, ...shown.flatMap((p) => planListings(guide.getRecord(p.id, classId), drug))]} />
                 <CopayBlock
                   label={drug}

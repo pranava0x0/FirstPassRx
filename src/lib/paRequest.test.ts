@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeNeedsReview, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeNeedsReview, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -481,6 +481,13 @@ describe('alternativeNeedsReview', () => {
     'Tier 2 ST; QL',
     'Marked "E" with QL -- listed in class but PA-eligible',
     'PREFERRED (PDL p. 149); PA not required age 10 and under (key p. 1)',
+    'class criteria (type 2 diabetes and a metformin trial) apply',
+    'requires a failed trial of one preferred injectable CGRP',
+    'trial and failure of a preferred TNF blocker',
+    'only after a 30-day trial and failure',
+    'PA only for members 21 and older; no PA under 21',
+    'PA only for members 26 years of age and older; no PA printed for younger members',
+    'Tier 3 non-formulary (not covered on closed formularies); no PA',
   ])('needs review: %s', (note) => expect(alternativeNeedsReview(note)).toBe(true))
   it.each([
     undefined,
@@ -495,7 +502,37 @@ describe('alternativeNeedsReview', () => {
     'Preferred; PA not required (p.4)',
     'Tier 3, QL; still covered, no explicit step-therapy code -- higher cost-share',
     'Tier 1, no PA/ST',
+    'Preferred; alternative dosage forms require PA (@, p. 13)',
+    'Tablets preferred; capsules are listed under Requires PA',
+    'Listed as Generic; no quantity limit, prior authorization, or step therapy shown',
+    'Tier 2; no tier, PA or ST flag printed',
+    'Preferred; quantity limit only (PDL p. 10; PA criteria p. 23)',
+    'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
+    'Not preferred (PDL p. 24); no PA printed. The 50 mg row is non-formulary (PDL p. 25)',
   ])('does not: %s', (note) => expect(alternativeNeedsReview(note)).toBe(false))
+})
+
+describe('alternativeBarrier', () => {
+  it('names the kind of barrier', () => {
+    expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
+    expect(alternativeBarrier('Tier 2 ST; QL')).toBe('step')
+    expect(alternativeBarrier('trial and failure of a preferred TNF blocker')).toBe('step')
+    expect(alternativeBarrier('Tier 3 non-formulary (not covered on closed formularies); no PA')).toBe('nonformulary')
+    expect(alternativeBarrier('Tier 3 / Non-Formulary Drug; no PA flag on listing')).toBe('nonformulary')
+    expect(alternativeBarrier('Tier 1 generic')).toBeUndefined()
+  })
+})
+
+describe('"Not preferred: PA required" on a pick', () => {
+  it.each([
+    'Not preferred: prior authorization required (printed p. 46)',
+    'Not preferred on NYRx PDL: PA required',
+    'Not preferred on the Statewide PDL: PA required',
+  ])('needs PA: %s', (note) => expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true))
+  it.each(['Preferred, no PA required', 'Covered without prior authorization; QL 30 per 30 days', 'Not subject to PA'])(
+    'does not: %s',
+    (note) => expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(false),
+  )
 })
 
 describe('preferredOutcome', () => {

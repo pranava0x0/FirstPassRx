@@ -140,8 +140,10 @@ it('names the plan’s pick under a PA cell, linked to By plan, and nothing unde
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
   const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
-  const links = within(panel).getAllByRole('link', { name: 'Open this class in By plan' })
+  const links = within(panel).getAllByRole('link', { name: /^Open this class in By plan\s*:\s*.+, Virginia$/ })
   expect(links[0]).toHaveAttribute('href', expect.stringMatching(/^\?guide=va-hiv&plan=[\w-]+&class=[\w-]+$/))
+  // each link names its plan, so two links in one panel never read the same
+  expect(new Set(links.map((l) => l.textContent)).size).toBe(links.length)
   for (const link of links) {
     const cell = link.closest('.med-cell')!
     expect(cell.querySelector('.med-status')!.className).toMatch(/--(pa|nonformulary|notListed)$/)
