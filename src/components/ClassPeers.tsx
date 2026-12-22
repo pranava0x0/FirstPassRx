@@ -1,9 +1,22 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import type { GuideView } from '../lib/formulary'
 import { OUTCOME_LABEL, OUTCOME_ORDER, classPeers, type ClassPeer } from '../lib/medicationMap'
 import { OUTCOME_SHORT, lc } from './outcomeGlyph'
 
 const SHOWN = 12
+
+/** Lets a long combination name wrap after each slash rather than mid-word. */
+const wrappable = (name: string) =>
+  name.split('/').map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && (
+        <>
+          /<wbr />
+        </>
+      )}
+      {part}
+    </Fragment>
+  ))
 
 /** Same columns as the outcome table above it, one row per product. */
 function PeerTable({ peers, label, onPick }: { peers: ClassPeer[]; label: string; onPick: (name: string) => void }) {
@@ -28,10 +41,10 @@ function PeerTable({ peers, label, onPick }: { peers: ClassPeer[]; label: string
               <th scope="row">
                 {p.inCatalog ? (
                   <button type="button" onClick={() => onPick(p.name)}>
-                    {p.name}
+                    {wrappable(p.name)}
                   </button>
                 ) : (
-                  p.name
+                  wrappable(p.name)
                 )}
               </th>
               {OUTCOME_ORDER.map((o) => (
