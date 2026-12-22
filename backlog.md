@@ -147,6 +147,16 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Medium
 
+- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22) WI: the age footnote on
+  "Antipsychotics (cont)" p.5 does not reach starred rows in the first panel. WV: class-level age PA
+  is not carried into rows (ADHD p.57, APAP/codeine p.6). ME: PA printed only in the criteria column
+  or as "See criteria section" is missed (antipsychotics p.26, CGRP p.33). NE: the preferred
+  adapalene gel row at the top of p.2 is missed. ID flags CC/PC codes as PA where the criteria apply
+  only to non-preferred drugs; MT misses age-conditional PA in the Limitations column. In
+  `audit-cells.mjs` matching: form and route words are ignored, "propionate", "HandiHaler" vs
+  "capsules" and "mixed amphetamine salts" miss, and "(..., biosimilar to X)" splits into a fake
+  name. **Impact: low. Effort: medium.**
+
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
