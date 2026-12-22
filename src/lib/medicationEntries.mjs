@@ -73,6 +73,25 @@ function dropReferenceBrand(ws) {
   }
   return out
 }
+// A strength note that says another form is "also" on the list ("5 mg tablet (...; also covered as
+// oral-suspension packs)") describes the plan's list, not this pick: its form words leave the key. Only inside
+// parentheses, from "also" to the end when words follow it, else the clause before it ("ER 500 mg also listed"),
+// and only when the rest of the label still names a form.
+const ALSO_LISTED = /^(?:covered|listed|available|on the list)?\s*$/
+function dropAlsoListed(head, tail) {
+  const kept = tail.replace(/\(([^()]*\balso\b[^()]*)\)/gi, (_, note) => {
+    const out = []
+    for (const clause of note.split(';')) {
+      const at = clause.search(/\balso\b/i)
+      if (at < 0) { out.push(clause); continue }
+      if (ALSO_LISTED.test(clause.slice(at + 4).trim().toLowerCase())) continue
+      out.push(clause.slice(0, at))
+      break
+    }
+    return ` (${out.join(';')}) `
+  })
+  return kept !== tail && words(`${head} ${kept}`).some((w) => FORM[w] || KEEP_FORM.has(w)) ? kept : tail
+}
 export function rawProductKey(label) {
   const [head, ...tail] = String(label).split(' · ')
   const out = new Set()
@@ -81,7 +100,7 @@ export function rawProductKey(label) {
     else if (!KEY_STRIP.has(w)) out.add(PLURAL[w] ?? w)
   }
   // the strength part contributes only its form/device words, never its dosing notes
-  for (const w of words(tail.join(' '))) {
+  for (const w of words(dropAlsoListed(head, tail.join(' ')))) {
     if (FORM[w]) out.add(FORM[w])
     else if (KEEP_FORM.has(w)) out.add(w)
   }
