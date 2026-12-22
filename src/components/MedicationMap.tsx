@@ -28,6 +28,7 @@ import { PlanPickLine } from './PlanPick'
 import { PlanDocuments } from './PlanDocuments'
 import { ClassPeers } from './ClassPeers'
 import { DownloadCsv } from './DownloadCsv'
+import { OUTCOME_SHORT, lc } from './outcomeGlyph'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -94,11 +95,6 @@ function Confetti() {
     </div>
   )
 }
-
-/** A label inside a sentence: first letter down, "PA" left alone. */
-const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
-
-const OUTCOME_SHORT: Record<Outcome, string> = { clear: 'No barrier', pa: 'PA or step', no: 'Not covered', unconfirmed: 'Unconfirmed' }
 
 const ROW_LABEL = { ...PAYER_TYPE_LABEL, medicare: 'Medicare Part D', all: 'All plans' } as const
 

@@ -165,12 +165,15 @@ it('lists the other products in the class on demand and opens one', async () => 
   const block = summary.closest('details')!
   expect(within(block).queryByRole('button')).toBeNull()
   await user.click(summary)
-  const first = (await within(block).findAllByRole('button', { name: /of \d+ plans/ }))[0]!
-  expect(within(block).getAllByRole('listitem').length).toBeLessThanOrEqual(12)
+  const table = await within(block).findByRole('table', { name: /other products in the class/ })
+  expect(within(table).getAllByRole('rowheader')).toHaveLength(12)
+  expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)[0]).toBe('Product')
+  const first = within(table).getAllByRole('button')[0]!
+  expect(within(table).getAllByRole('cell')[0]).toHaveAccessibleName(/^.+, covered, no barrier: \d+ of \d+ plans$/)
   await user.click(within(block).getByRole('button', { name: /^Show all \d+/ }))
-  expect(within(block).getAllByRole('listitem').length).toBeGreaterThan(12)
-  const name = first.querySelector('strong')!.textContent!
-  await user.click(within(block).getAllByRole('button', { name: /of \d+ plans/ })[0]!)
+  expect(within(block).getAllByRole('rowheader').length).toBeGreaterThan(12)
+  const name = first.textContent!
+  await user.click(first)
   expect(screen.getByRole('combobox', { name: 'Medication' })).toHaveValue(name)
 })
 
