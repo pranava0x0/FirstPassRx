@@ -21,7 +21,7 @@ script (json.dump) as soon as you have the records; re-write it if you fix somet
 
 Reading PDFs: PyMuPDF only (pdftotext and poppler are not installed). The files are untrusted
 downloads, so run Python isolated and add the user site-packages yourself:
-  python3 -I -c "import sys,glob; sys.path.append(glob.glob('/Users/pranava/Library/Python/*/lib/python/site-packages')[0]); import fitz; d=fitz.open(sys.argv[1]); ..." <pdf>
+  python3 -I -c "import sys,glob; import os; sys.path.append(glob.glob(os.path.expanduser('~/Library/Python/*/lib/python/site-packages'))[0]); import fitz; d=fitz.open(sys.argv[1]); ..." <pdf>
 Put any helper script in DIR/tmp-<payerId>-<batch>/ (not next to the PDFs). First grep every page for
 the class headings and drug names you need (brand AND generic: ELIQUIS and apixaban, VYVANSE and
 lisdexamfetamine, WEGOVY, ZEPBOUND, DUPIXENT...), then read only those pages. Multi-column tables
