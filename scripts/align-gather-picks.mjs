@@ -42,6 +42,14 @@ for (const g of data.guides.filter((x) => x.id.startsWith(`${st}-`))) {
     }
     if (r.classId === 'h2ra' && /^famotidine\b/i.test(a.inn) && !/suspension|injection/i.test(a.inn) && !/^20\b/.test(a.strength ?? '')) a.strength = '20 mg';
     if (r.classId === 'stimulant-amph' && /amphetamine.*salt/i.test(a.inn) && !/immediate-release/i.test(a.inn) && !/\b(ER|XR|extended)\b/i.test(a.inn)) a.inn = 'Amphetamine/dextroamphetamine (mixed amphetamine salts, immediate-release tablet)';
+    // A pick with a barrier carries it in preferredRestriction; listing the pick again as a PA item
+    // fails the "no drug is both covered and a barrier" test.
+    const sameName = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const kept = (r.paRequired ?? []).filter((p) => sameName(p.drug) !== sameName(a.inn));
+    if (kept.length !== (r.paRequired ?? []).length) {
+      r.paRequired = kept;
+      changed.push(`${g.id}/${r.classId}: pick removed from its own PA list`);
+    }
     const after = `${a.inn} | ${a.strength ?? ''}`;
     if (after !== before) changed.push(`${g.id}/${r.classId}: ${before} -> ${after}`);
   }
