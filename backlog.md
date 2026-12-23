@@ -69,16 +69,14 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   reader/matcher faults. Aetna Better Health of Illinois's legend does not say a not-preferred drug
   needs PA: its PA items rest on the list's column and say no PA code is printed; cite an HFS or plan
   rule if one exists. **Impact: medium. Effort: medium.**
-- **Cash leftovers from the PR 57 review.** (2026-12-22) `CashBlock` asks for a price with no
-  strength, so 37 names show the captured strength's price under other strengths (pass the label as
-  the strength). 63 alternative names with no rule get guessed GoodRx links
-  (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
-  Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
-  to check in a browser: with dose params allopurinol 100/200/300 mg, febuxostat 40/80, zafirlukast
-  10/20, spironolactone 25/50/100, eplerenone 25/50, donepezil 5/10/23, galantamine tablet 4/8/12,
-  rivastigmine capsule 1.5 to 6; bare slug montelukast (chewable, granules), zileuton (ER),
-  latanoprost, bimatoprost (0.01% vs 0.03%), travoprost, tafluprost, spironolactone-hctz, the
-  spironolactone suspension, donepezil ODT, galantamine ER and solution, rivastigmine patch. **Impact: medium. Effort: low.**
+- **Cash leftovers from the PR 57 review.** (2026-12-23) What remains is browser work on GoodRx.
+  Open the `kerendia` and `exelon` slugs (link-only rules; `lumigan`, `vyzulta`, `travatan-z` and
+  `bimatoprost` turned up in a GoodRx search). Check, with dose params, allopurinol 100/200/300 mg,
+  febuxostat 40/80, zafirlukast 10/20, spironolactone 25/50/100, eplerenone 25/50, donepezil
+  5/10/23, galantamine tablet 4/8/12, rivastigmine capsule 1.5 to 6; and the bare slug for
+  montelukast (chewable, granules), zileuton (ER), latanoprost, bimatoprost (0.01% vs 0.03%),
+  travoprost, tafluprost, spironolactone-hctz, the spironolactone suspension, donepezil ODT,
+  galantamine ER and solution, rivastigmine patch. **Impact: medium. Effort: low.**
 - **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
   Virginia 432, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
   the brand row, a matcher fault. **Impact: medium. Effort: medium.**

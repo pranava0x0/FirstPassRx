@@ -192,6 +192,11 @@ describe('cash price coverage across the live formulary', () => {
     const KNOWN_PRICE_UNAVAILABLE = [
       // Brand Singulair: link only, so it never shows the generic price.
       /singulair/i,
+      // 2026-12-23: link-only glaucoma, finerenone and Exelon rules. Bimatoprost with no
+      // concentration named has no single price.
+      /^\s*(lumigan|vyzulta|travatan|exelon)\b/i,
+      /latanoprostene|kerendia|finerenone/i,
+      /^(?!.*0\.0[13] ?%).*\bbimatoprost\b/i,
       /climara/i,
       // 2026-12-14: Airsupra (albuterol/budesonide) is brand-only; no cash price captured yet.
       /airsupra/i,
@@ -817,5 +822,69 @@ describe('brand Singulair', () => {
     for (const name of ['Singulair tablet', 'SINGULAIR oral tablet', 'Singulair (montelukast, brand)'])
       expect(costPlusPrice(name), name).toBeNull()
     expect(costPlusPrice('Montelukast sodium tablet 10 mg')).toEqual(expect.objectContaining({ quantity: '30 tablets, 10mg' }))
+  })
+})
+
+describe('variants and exclusions in the 2026-12-22 rules', () => {
+  const rule = (path: string) => CASH_LINK_RULES.find((r) => r.costPlusPath === path)!
+
+  it('prices spironolactone-HCTZ as the combination, which the plain rule excludes', () => {
+    for (const name of ['Spironolactone-HCTZ tablet', 'Spironolactone/hydrochlorothiazide tablet']) {
+      expect(costPlusPrice(name, '25/25 mg')?.quantity, name).toBe('30 tablets, 25mg/25mg')
+      expect(goodRxUrl(name), name).toBe('https://www.goodrx.com/spironolactone-hctz')
+      expect(rule('spironolactone-25mg-tablet').matches.test(name), name).toBe(false)
+    }
+    expect(costPlusPrice('Spironolactone/hydrochlorothiazide tablet', '50/50 mg')).toBeNull()
+  })
+
+  it.each([
+    ['Eplerenone tablet', '25 mg', '30 tablets, 25mg'],
+    ['Eplerenone tablet', '50 mg', '30 tablets, 50mg'],
+    ['Febuxostat tablet', '40 mg', '30 tablets, 40mg'],
+    ['Febuxostat tablet', '80 mg', '30 tablets, 80mg'],
+    ['Zafirlukast tablet', '10 mg', '60 tablets, 10mg'],
+    ['Zafirlukast tablet', '20 mg', '60 tablets, 20mg'],
+    ['Zileuton ER tablet', '600 mg', '120 tablets, 600mg ER'],
+    ['Travoprost ophthalmic solution', '0.004%', '2.5 mL, 0.004% eye drops (BAK free)'],
+    ['Tafluprost ophthalmic solution', '0.0015%', '30 doses, 0.0015% single-use containers'],
+    ['Donepezil tablet', '23 mg', '30 tablets, 23mg'],
+    ['Bimatoprost 0.01% ophthalmic solution', '0.01%', '2.5 mL, 0.01% eye drops'],
+    ['Bimatoprost 0.03% ophthalmic solution', '0.03%', '2.5 mL, 0.03% eye drops'],
+  ])('prices %s %s', (name, strength, quantity) => {
+    expect(costPlusPrice(name, strength)?.quantity).toBe(quantity)
+    expect(costPlusUrl(name, strength)).not.toBeNull()
+  })
+
+  it('does not price immediate-release zileuton as the ER tablet', () => {
+    expect(costPlusPrice('Zileuton tablet', '600 mg')).toBeNull()
+    expect(rule('zileuton-er-600mg-tablet-extended-release-zyflo-cr').matches.test('Zileuton tablet 600 mg')).toBe(false)
+  })
+
+  it.each([
+    'Allopurinol/lesinurad tablet',
+    'Netarsudil and latanoprost ophthalmic solution',
+    'Bimatoprost/timolol ophthalmic solution 0.01%',
+    'Travoprost/timolol ophthalmic solution',
+    'Tafluprost/timolol ophthalmic solution',
+    'Donepezil/memantine capsule',
+  ])('%s gets no single-agent price', (name) => {
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+  })
+})
+
+describe('link-only glaucoma, finerenone and Exelon rules', () => {
+  it.each([
+    ['LUMIGAN (bimatoprost 0.01%) ophthalmic', 'lumigan'],
+    ['Bimatoprost ophthalmic', 'bimatoprost'],
+    ['Vyzulta (latanoprostene bunod) ophthalmic solution', 'vyzulta'],
+    ['Travatan Z (travoprost)', 'travatan-z'],
+    ['finerenone (Kerendia)', 'kerendia'],
+    ['Exelon patch (rivastigmine)', 'exelon'],
+  ])('%s links to /%s with no price', (name, slug) => {
+    expect(goodRxUrl(name, name)).toBe(`https://www.goodrx.com/${slug}`)
+    expect(costPlusUrl(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+    expect(costPlusPrice(name, name)).toBeNull()
   })
 })
