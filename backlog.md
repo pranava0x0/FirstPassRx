@@ -191,9 +191,7 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 - **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
   `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,
   about 13,800px at 375px): try one compact row per plan per class with details on demand. (2) "By medication" and
-  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (3) Age-only and
-  interaction-only PA notes on alternatives ("PA only under 6 years", "PA if used with clopidogrel"; about 150
-  listings) read as "PA or step": show them as "PA for some patients" instead. (4) The plan's-pick line offers class
+  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (4) The plan's-pick line offers class
   alternatives that are often another route or device (inhaler to nebulizer): filter to the looked-up product's form
   when the labels say it. (5) `planDocuments` groups a plan by the first URL it loaded; 18 of 120 plans cite more than
   one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (7) No test checks that
