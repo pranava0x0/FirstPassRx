@@ -23,8 +23,15 @@ function connecticutNames(drug) {
   return /\(INTRAVEN/.test(drug) ? [...names, `${name} IV`] : names
 }
 
-export function auditRowNames(row) {
-  if (row.layout === 'connecticut-pdl-mupdf') return connecticutNames(row.drug ?? '')
+// Virginia's abbreviations. A lowercase "cr" is cream; capital CR is controlled release.
+const VA_WORDS = [[/\bcr\b/g, 'cream'], [/\bconc\b/g, 'concentrate'], [/\bchew\b/g, 'chewable'], [/\bpk\b/gi, 'pack'], [/\blot\b/g, 'lotion'],
+  [/\bamphetamine salts combo\b/g, 'amphetamine-dextroamphetamine']]
+
+export function auditRowNames(listed) {
+  if (listed.layout === 'connecticut-pdl-mupdf') return connecticutNames(listed.drug ?? '')
+  const row = listed.layout === 'virginia-pdl-criteria-mupdf'
+    ? { ...listed, drug: VA_WORDS.reduce((text, [re, full]) => text.replace(re, full), listed.drug ?? '') }
+    : listed
 
   // Ohio glossary p.3: BvG is brand preferred over generic. Ingredient text identifies the
   // brand; it cannot establish the generic's coverage. Strip the legend markers, which are
@@ -40,6 +47,10 @@ export function auditRowNames(row) {
     // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
     (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
+    // Virginia: "(gen Brand)" or "(Concerta)" beside a generic is the reference brand, and a brand's
+    // "(ingredient)" says nothing about an ingredient that has its own line.
+    (row.layout === 'virginia-pdl-criteria-mupdf' &&
+      (/^[a-z]/.test(row.drug ?? '') || row.ownIngredientRow === true || /\((?:gen|generic)\b/i.test(row.drug ?? ''))) ||
     ['texas-pdl-mupdf', 'maryland-pdl-mupdf', 'tenncare-pdl-mupdf', 'molina-illinois-mupdf'].includes(row.layout)
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
@@ -50,7 +61,8 @@ export function auditRowNames(row) {
     if (name === row.drug && /\s+-\s+/.test(name)) names.push(name.split(/\s+-\s+/)[0])
     if (!brandPa && !referenceOnly) for (const match of String(name).matchAll(/\(([^)]*)\)/g)) names.push(match[1])
     const bare = String(name).replace(/\([^)]*\)/g, ' ')
-    if (bare !== name) names.push(bare)
+    // "(authorized generic only)" limits the listing to that version.
+    if (bare !== name && !/\(authorized generic only\)/i.test(name)) names.push(bare)
   }
   return names
 }

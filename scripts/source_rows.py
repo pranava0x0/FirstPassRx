@@ -2129,6 +2129,253 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
     return rows, stats
 
 
+# Virginia Medicaid PDL with SA criteria: Preferred | Non-Preferred | SA Criteria, one product per line,
+# names wrapped inside a column, headings in filled bars. The column, not the font, gives the status
+# (the menopause page prints preferred products in italics).
+VAPDL_BARS = {(0.33, 0.55, 0.83): "category", (0.55, 0.7, 0.89): "class", (0.58, 0.7, 0.84): "class",
+              (0.72, 0.8, 0.89): "class", (0.21, 0.37, 0.57): "sub", (0.0, 0.12, 0.38): "sub",
+              (0.76, 0.84, 0.61): "schedule", (0.09, 0.21, 0.37): "sub"}
+VAPDL_BLUE = (0.0, 1.0, 1.0)  # highlight: "brand is preferred over generic" (p.1)
+VAPDL_PLAIN = {(1.0, 1.0, 1.0), (1.0, 1.0, 0.0), (0.84, 0.89, 0.74), VAPDL_BLUE}
+VAPDL_CRITERIA_X = 369.0
+# First words that only ever continue the product above (checked over the April and October 2026 editions).
+VAPDL_CONT_WORDS = {
+    "acetate", "acetonide", "and", "cap/susp/tab", "cartridge/vial/pen", "cleanser", "cr", "cream", "generic",
+    "inj", "kwikpen", "mcg", "mg", "oint", "ophthalmic", "otc", "pack", "packet", "patch(ql)", "peroxide",
+    "powder", "protamine", "rectal", "rx/otc", "sl", "soln", "solution", "spray", "sprinkle", "sulfate",
+    "sulfates(authorized", "supp", "supp(age)", "susp", "syringe", "tab", "tabs", "thasone", "transdermal",
+    "units/ml", "vial/mdv", "w/codeine", "xr",
+}
+# "cr/oint/soln", "tab/susp", "U/ml": a run of dosage forms
+VAPDL_FORMS_RE = re.compile(r"^(?:cr|tab|oint|susp|pen|u)/")
+VAPDL_OPEN_END_RE = re.compile(r"(?:[\-/&]|\b(?:and|or|for|of|with))$", re.I)
+VAPDL_NOT_PRODUCTS = {"Generic only class", "All Brands require a SA"}
+# A sentence putting every agent of a class behind a clinical SA; conditions are judged separately.
+VAPDL_ALL_RE = re.compile(r"\bAll\b(?!\s+non)[^.]{0,120}?\brequire[sd]?\b[^.]*", re.I)
+VAPDL_CONDITION_RE = re.compile(r"\bif\b|\bfor children\b|\bover\b|\bunder\b|\bwhen\b|\byears of age\b|\bbrand\b", re.I)
+# "Routine PDL edits plus ..." is followed by criteria that may bind preferred agents too.
+VAPDL_PLUS_RE = re.compile(r"Routine PDL edits? plus(?!\W+(?:\w+\W+){0,3}?Non[- ]Preferred)", re.I)
+VAPDL_PREFERRED_RE = re.compile(r"(?<!non-)(?<!non )\bpreferred (?:\w+ )?(?:agents?|drugs?|products?)\b"
+                                r"[^.]{0,80}\b(?:require|must)\b[^.]*", re.I)
+
+
+def _vapdl_clean(text: str) -> str:
+    text = re.sub(r"[\u00ae\u2122\u2666\ue000-\uf8ff]", " ", text)
+    text = re.sub(r"(?:(?<=[a-z])|(?<=ER)|(?<=XR)|(?<=DT)|(?<![A-Za-z]))TM(?![A-Za-z])", " ", text)
+    return re.sub(r"(?<=\() | (?=[),/])", "", norm_space(text))
+
+
+class VaPdlState:
+    def __init__(self) -> None:
+        self.scope: Optional[dict[str, Any]] = None
+        self.scopes: list[dict[str, Any]] = []
+        self.category = ""
+        self.cls: Optional[dict[str, Any]] = None
+        self.items: list[dict[str, Any]] = []
+        self.open: list[Optional[dict[str, Any]]] = [None, None]  # last product per column
+
+    def head(self, level: str, text: str) -> None:
+        self.open = [None, None]
+        if level == "category":
+            self.category, self.cls, self.scope = text, None, None
+            return
+        scope = self.scope
+        if scope is not None and scope["level"] == level and not scope["items"]:
+            # a heading printed over two lines or two bars, before any product
+            scope["name"] = f"{scope['name']} {text}" if level == "class" else f"{scope['name']} > {text}"
+            return
+        scope = {"level": level, "name": text, "category": self.category,
+                 "cls": self.cls if level == "sub" else None, "criteria": [], "items": 0}
+        if level == "class":
+            self.cls = scope
+        self.scope = scope
+        self.scopes.append(scope)
+
+
+def parse_virginia_pdl_page(words: list[tuple], fills: list[tuple], state: VaPdlState, page: int) -> None:
+    """One page: `words` are PyMuPDF words, `fills` are ((x0, y0, x1, y1), rgb) for every filled shape."""
+    header = [w for w in words if 110 < w[1] < 125 and w[4] == "Non-Preferred"]
+    footer = [w[1] for w in words if w[1] > 500 and w[4] == "|"]
+    if len(header) != 1 or not footer:
+        raise ValueError(f"Unrecognised Virginia PDL header or footer on page {page}")
+    split = header[0][0] - 4.0
+    top, bottom = header[0][3], min(footer)
+    bars: list[tuple[tuple[float, ...], str]] = []
+    highlights: list[tuple[float, ...]] = []
+    for rect, colour in fills:
+        if rect[1] < top or rect[3] > bottom + 2:
+            continue
+        rgb = tuple(round(c, 2) for c in colour)
+        if rgb == VAPDL_BLUE:
+            highlights.append(rect)
+        elif rgb in VAPDL_BARS:
+            if rect[2] - rect[0] > 100:
+                bars.append((rect, VAPDL_BARS[rgb]))
+        elif rgb not in VAPDL_PLAIN and rect[2] - rect[0] > 100 and rect[3] - rect[1] > 6:
+            raise ValueError(f"Unknown fill colour {rgb} on Virginia PDL page {page}")
+
+    cells: dict[tuple[str, int], list[tuple]] = {}
+    for w in words:
+        if not (w[1] > top and w[3] <= bottom + 1):
+            continue
+        middle = (w[1] + w[3]) / 2
+        bar = next((b for b in bars if b[0][1] - 1 <= middle <= b[0][3] + 1
+                    and b[0][0] - 30 <= w[0] < b[0][2]), None)
+        if bar:
+            key = (f"head:{bar[1]}", 0)
+        elif w[0] >= VAPDL_CRITERIA_X - 1:
+            key = ("criteria", 0)
+        else:
+            key = ("product", 0 if w[0] < split else 1)
+        cells.setdefault(key, []).append(w)
+
+    events: list[tuple[float, int, str, int, list[tuple]]] = []
+    for (kind, column), found in cells.items():
+        lines: list[list[tuple]] = []
+        for w in sorted(found, key=lambda w: (w[1] + w[3]) / 2):
+            if lines and (w[1] + w[3]) / 2 - (lines[-1][0][1] + lines[-1][0][3]) / 2 < 5:
+                lines[-1].append(w)
+            else:
+                lines.append([w])
+        for line in lines:
+            line.sort(key=lambda w: w[0])
+            y = (line[0][1] + line[0][3]) / 2
+            # a bar sorts ahead of the criteria printed beside it
+            events.append((y - 5 if kind.startswith("head:") else y, column, kind, column, line))
+
+    last_y = [-100.0, -100.0]
+    for y, _order, kind, column, line in sorted(events, key=lambda e: (e[0], e[1])):
+        text = norm_space(" ".join(w[4] for w in line))
+        if kind.startswith("head:"):
+            level = kind[5:]
+            if level == "category" or line[0][0] < 80 and level != "schedule":
+                state.head("category", _vapdl_clean(text))
+            elif level != "schedule":  # "Preferred (Sch III-VI)" repeats the column header
+                state.head(level, text)
+            continue
+        if state.scope is None:
+            raise ValueError(f"Virginia PDL text above any class heading on page {page}: {text}")
+        if kind == "criteria":
+            state.scope["criteria"].append(text)
+            continue
+        if column == 0 and max(w[2] for w in line) > split + 8:
+            raise ValueError(f"Unrecognised heading or prose on Virginia PDL page {page}: {text}")
+        blue = any(r[0] - 1 <= (w[0] + w[2]) / 2 <= r[2] + 1 and r[1] - 1 <= (w[1] + w[3]) / 2 <= r[3] + 1
+                   for w in line for r in highlights)
+        item = state.open[column]
+        first = line[0][4].lower().lstrip("*")
+        # a gap over one line pitch is a new paragraph; a page break always leaves room to continue
+        near = item is not None and (item["page"] != page or y - last_y[column] < 14)
+        if near and (item["text"].count("(") > item["text"].count(")")
+                     or VAPDL_OPEN_END_RE.search(item["text"])
+                     or (item["text"].endswith(",") and not (len(line) == 1 and re.search("[\u00ae\u2122]$", text)))
+                     or text.startswith(("(", ")", "&")) or first[:1].isdigit()
+                     or first in VAPDL_CONT_WORDS or VAPDL_FORMS_RE.match(first)):
+            item["text"] = f"{item['text']}{'' if item['text'].endswith(('-', '/')) else ' '}{text}"
+            item["blue"] = item["blue"] or blue
+        else:
+            item = {"text": text, "preferred": column == 0, "page": page, "scope": state.scope, "blue": blue}
+            state.items.append(item)
+            state.open[column] = item
+            state.scope["items"] += 1
+        last_y[column] = y
+
+
+def _vapdl_covers(sentence: str, heading: str) -> bool:
+    """"All Antisense Oligonucleotides require ..." under Duchenne Muscular Dystrophy is not the class."""
+    subject = re.split(r"\brequire", sentence, maxsplit=1)[0].split("(")[0].replace("-", " ").lower()
+    heading = heading.replace("-", " ").lower()
+    general = {"all", "agents", "drugs"}
+    return all(word.rstrip("s") in heading for word in subject.split() if word not in general)
+
+
+def virginia_pdl_rows(state: VaPdlState) -> list[dict[str, Any]]:
+    """Rows, once every page has been read: criteria can follow the products they govern."""
+    carried: list[tuple[Optional[dict[str, Any]], str]] = []
+    facts: dict[int, tuple[str, list[str], bool]] = {}
+    for scope in state.scopes:
+        text = norm_space(" ".join(scope["criteria"]))
+        parent = scope["cls"]
+        unconditional, notes = "", []
+        for match in VAPDL_ALL_RE.finditer(text):
+            sentence = match.group(0)
+            if not re.search(r"\bSA\b|service authorization", sentence, re.I):
+                continue
+            if VAPDL_CONDITION_RE.search(sentence):
+                notes.append(f"Clinical SA only when: {sentence}")
+            elif not _vapdl_covers(sentence, f"{parent['name'] if parent else ''} {scope['name']}"):
+                notes.append(f"Clinical SA for a subgroup: {sentence}")
+            else:
+                unconditional = sentence
+                # "All CGRPs ..." names a drug family that the class's later sub-blocks also hold
+                if parent is not None and re.match(r"All [A-Z0-9]{3,}s?\b", sentence, re.I) \
+                        and re.match(r"(?i:all) [A-Z]{3,}", sentence):
+                    carried.append((parent, sentence))
+        for match in VAPDL_PREFERRED_RE.finditer(text):
+            if "do not require" not in match.group(0):
+                notes.append(match.group(0))
+        if not unconditional:
+            unconditional = next((s for p, s in carried if p is not None and p is parent), "")
+        marked = any(mark in (scope["name"] + (parent["name"] if parent else "")) for mark in "*\u2666") \
+            or bool(VAPDL_PLUS_RE.search(text))
+        facts[id(scope)] = (unconditional, list(dict.fromkeys(notes)), marked)
+
+    lines = [_vapdl_clean(i["text"].replace("*", " ")) for i in state.items]
+    # ingredients some line lists under their own name
+    listed = " | ".join(re.sub(r"\([^)]*\)", " ", line) for line in lines if line[:1].islower())
+    rows: list[dict[str, Any]] = []
+    for item in state.items:
+        scope = item["scope"]
+        parent = scope["cls"]
+        unconditional, notes, marked = facts[id(scope)]
+        names = [scope["category"], parent["name"] if parent else "", scope["name"]]
+        heading = " ".join(names[1:])
+        section = _vapdl_clean(" > ".join(n.replace("*", " ") for n in names if n))
+        for part in re.split(r"\s+&\s+(?=\*)", item["text"]):
+            drug = _vapdl_clean(part.replace("*", " ")).rstrip(", ")
+            if not drug or drug in VAPDL_NOT_PRODUCTS:
+                continue
+            preferred = item["preferred"]
+            flags = [code for code in ("QL", "ST", "AGE")
+                     if re.search(rf"\([^)]*\b{code}\b[^)]*\)", f"{heading} {drug}")]
+            row_notes = list(notes) if preferred else []
+            if "CLOSED CLASS" in heading:
+                row_notes.append("closed class")
+            if preferred and unconditional:
+                flags.insert(0, "PA")
+                row_notes.insert(0, f"every agent needs a clinical SA: {unconditional}")
+            extra: dict[str, Any] = {"page": item["page"], "generic": drug[0].islower()}
+            if preferred and (marked or "*" in part or notes):
+                extra["classCriteria"] = True
+                row_notes.append("clinical criteria are printed for this class or product")
+            if preferred and item["blue"]:
+                extra["genericNonPreferred"] = True
+                row_notes.append("highlighted: brand preferred over generic")
+            # "Vyvanse (lisdexamfetamine)": the ingredient is no alias when it has a line of its own
+            inner = re.search(r"\(([a-z]{5,}(?:[ /-][a-z]+)*)\)", drug)
+            if inner and drug[0].isupper() and re.search(rf"\b{re.escape(inner.group(1))}\b", listed):
+                extra["ownIngredientRow"] = True
+            status = "Preferred" if preferred else "Non-preferred"
+            rows.append(pdl_row(drug, preferred, section, row_notes, flags,
+                                f"{status} | {section} | {norm_space(part)}", **extra))
+    return rows
+
+
+def extract_virginia_pdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "virginia-pdl-criteria-mupdf"
+    state = VaPdlState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        for number in range(1, len(document)):  # p.1 is the general rules and legend
+            page = document[number]
+            fills = [(tuple(d["rect"]), d["fill"]) for d in page.get_drawings() if d.get("fill") is not None]
+            parse_virginia_pdl_page(page.get_text("words"), fills, state, number + 1)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return virginia_pdl_rows(state), stats
+
+
 # ---------------------------------------------------------------- state Medicaid PDLs (column layouts)
 #
 # The 2026-12-22 state PDLs print each class as side-by-side status columns (preferred | non-preferred,
@@ -5288,6 +5535,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("ACUTE - LONG TERM CARE DRUG LIST", extract_ahcccs_pdf),
     ("New Mexico Health Care Authority Preferred Drug List (PDL), effective", extract_newmexico_pdf),
     ("The Connecticut Medicaid Preferred Drug List (PDL) is a", extract_connecticut_pdf),
+    ("Virginia’s Medicaid Pharmacy Benefits Management System", extract_virginia_pdl_pdf),
 ]
 
 
