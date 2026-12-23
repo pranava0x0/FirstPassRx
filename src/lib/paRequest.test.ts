@@ -541,6 +541,11 @@ describe('alternativeNeedsReview', () => {
 })
 
 describe('alternativeBarrier', () => {
+  it('keeps the condition a "no PA" note puts in parentheses (Arizona age and hypnotic limits)', () => {
+    expect(alternativeBarrier('Preferred; no PA at age 6 and older from a psychiatric prescriber (PA under age 6) (PDL p. 15)')).toBe('pa')
+    expect(alternativeBarrier('Preferred; no PA for a single hypnotic (PA for more than one hypnotic, or under age 6) (PDL p. 29)')).toBe('pa')
+    expect(alternativeBarrier('Preferred, no PA (PDL p. 15)')).toBeUndefined()
+  })
   it('reads a required failure written as a criterion (Colorado Medicaid Rexulti, AD biologics)', () => {
     expect(alternativeBarrier('Preferred; criteria apply: may be approved after failure of one preferred agent (p. 38-39, *)')).toBe('step')
     expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
