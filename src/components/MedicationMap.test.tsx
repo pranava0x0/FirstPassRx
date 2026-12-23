@@ -47,6 +47,15 @@ it('deep-links ?med=dovato and opens Virginia with Aetna, cash price and copay c
   expect(document.querySelector('.confetti')).toBeNull()
 })
 
+it('says which form a bare-name link opened and offers the others', async () => {
+  window.history.replaceState({}, '', '/?med=levothyroxine')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
+  render(<MedicationMap />)
+  const line = (await screen.findByText(/Also listed:/, {}, { timeout: 30000 })).closest('p')!
+  expect(line).toHaveTextContent(/Showing Levothyroxine/)
+  expect(within(line).getByRole('button', { name: /solution/i })).toBeVisible()
+})
+
 it('says so when a link names no single product', async () => {
   window.history.replaceState({}, '', '/?med=zzzz-not-a-drug')
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
