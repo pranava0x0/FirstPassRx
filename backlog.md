@@ -75,6 +75,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
+- **(2026-12-23) Illinois Aetna Better Health's other "Non-Preferred, no PA printed" rows (ADHD, statin, ezetimibe and triptan alternatives; suvorexant and testosterone picks) still read as no barrier, unlike its `paRequired` and PCSK9 rows; reword them from PDL p.2.**
 - **Virginia Medicaid leftovers from the PR 61 record review.** (2026-12-23) Hydroxyzine PA missing on three benzodiazepine records; off-PDL fee-for-service rows lack a status; re-check the DOAC "confirm" note and the Zestril brand name on the lisinopril pick. **Impact: medium. Effort: low.** *Full text: archive.*
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
