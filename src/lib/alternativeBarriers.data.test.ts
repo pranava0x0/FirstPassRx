@@ -138,3 +138,44 @@ describe('no record blocks the same product twice under one rule', () => {
     expect(record.paRequired.filter((i) => drug.test(i.drug)).map((i) => i.criteria?.length)).toEqual([criteria])
   })
 })
+
+// A drug name says which product. The plan's status for it goes in the reason or planPreferred: words left in the
+// name read as status on screen and split the product's catalog entry. QL suffixes are not covered here.
+describe('no PA item name states the plan status', () => {
+  const STATUS = /\b(?:(?:non-?)?preferred|with (?:a )?PA|PA (?:required|printed|also|for|applies)|medically necessary|prior auth\w*|step therapy|T\/F|Tier:? (?:\d|E\b)|marked E|is (?:listed|covered)|are listed|not listed|covered|auto-approval|footnote|E and PA)\b/i
+  // Read by hand: the words say which products the card holds, or are all that keeps it apart from a covered row.
+  const KEPT = [
+    'liraglutide (Victoza) and other non-preferred GLP-1 injectables',
+    'Jubbonti (denosumab-bbdz biosimilar) and any other non-preferred FDA-approved denosumab product',
+    'Metformin Hydrochloride tablets (unspecified/other strengths outside the named 500/750/850/1000mg preferred set)',
+    'Tofacitinib tablet and ER 11 mg from labelers not listed as preferred',
+    'benzoyl peroxide (excluding preferred products)',
+    'clindamycin (excluding preferred products)',
+    'Clindamycin gel (generic for Clindagel), a separate product from the preferred clindamycin gel',
+    'ProAir HFA/Ventolin HFA generics (albuterol HFA other than the preferred generic Proventil HFA)',
+    'STEQEYMA (ustekinumab-stba) vial, non-preferred line',
+    // the same plan's covered vial or tablet has the name these would otherwise take
+    'Testosterone cypionate injection (listed as Tier E)',
+    'Diazepam (PA for over 65)',
+    'Chlordiazepoxide (PA for over 65)',
+  ]
+  const names = (data as unknown as Formulary).guides.flatMap((g) => g.records.flatMap((r) => r.paRequired.map((i) => i.drug)))
+  const found = names.filter((n) => STATUS.test(n))
+
+  it('reads the dataset', () => {
+    expect(names.length).toBeGreaterThan(30000)
+  })
+
+  it('has no status words outside the names read and kept', () => {
+    expect(found.filter((n) => !KEPT.includes(n))).toEqual([])
+  })
+
+  it('still needs every kept name', () => {
+    expect(KEPT.filter((n) => !found.includes(n))).toEqual([])
+  })
+
+  it('tells a status from a product name', () => {
+    expect(STATUS.test('Testosterone 1.62% gel pump (preferred agent with PA)')).toBe(true)
+    expect(STATUS.test('Testosterone 1.62% gel pump (generic)')).toBe(false)
+  })
+})

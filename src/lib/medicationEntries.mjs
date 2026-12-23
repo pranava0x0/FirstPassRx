@@ -224,6 +224,9 @@ const NAMED_ALIASES = {
   'spiriva tiotropium with ~dpi ~po': 'spiriva ~dpi',
   'device spiriva tiotropium ~dpi ~po': 'spiriva ~dpi',
   'monohydrate spiriva tiotropium ~dpi ~po': 'spiriva ~dpi',
+  // Tufts and Harvard Pilgrim write "(osm) ... (generic Fortamet)": the osm generic is Fortamet's, and the plain
+  // "(osm)" spellings are the same product. "(osm) (generic Glumetza)" stays apart.
+  'generic:fortamet metformin osm ~er': 'metformin osm ~er ~po',
 }
 
 // Merges the data can justify, built at split time from every label:
