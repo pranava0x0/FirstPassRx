@@ -187,6 +187,26 @@ it('changes condition, keeps it in the URL, and links each plan to its cell', as
   expect(href.get('class')).toBeTruthy()
 })
 
+it('shows one compact row per plan, with tier and link behind it', async () => {
+  window.history.replaceState({}, '', '/?view=state&st=VA&topic=lipids')
+  const user = userEvent.setup()
+  render(<StateView onOpenDrug={() => {}} />)
+  await screen.findByRole('combobox', { name: 'Condition' }, WAIT)
+  const rows = [...document.querySelectorAll<HTMLDetailsElement>('details.state-row')]
+  expect(rows.length).toBeGreaterThan(8)
+  const row = rows[0]!
+  expect(row.open).toBe(false)
+  // the summary carries plan, pick and status; tier and the link wait behind it
+  const summary = row.querySelector('summary')!
+  expect(summary).toHaveTextContent(/No barrier|PA or step|Not covered|No agent|Unconfirmed|No confirmed record/)
+  expect(summary).not.toHaveTextContent(/Tier:|Open in By plan/)
+  expect(within(row).getByText(/Tier:/)).not.toBeVisible()
+  await user.click(summary)
+  expect(row.open).toBe(true)
+  expect(within(row).getByText(/Tier:/)).toBeVisible()
+  expect(within(row).getByRole('link', { name: /^Open in By plan/ })).toBeVisible()
+})
+
 it('says how many guides are loading, then offers Retry when one fails', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   fixture.fail = true
