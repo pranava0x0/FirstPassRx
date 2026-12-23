@@ -9,6 +9,21 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Now
 
+- **Run the suite on pull requests in CI.** (2026-12-23, high) A GitHub Actions job running `npm test`,
+  actions pinned to a commit SHA, minimal permissions, so it runs once per head.
+- **`test:changed` under 30 s for a one-state data edit.** (2026-12-23, high) Skip `tsc` when no
+  TypeScript changed and run only that state's dataset tests. Measure before and after on a loaded
+  machine.
+- **Commit the session usage scripts.** (2026-12-23, high) Merge `usage/analyze.py` and `cuts.py`
+  from the `prior-auth-states-medications-b5e14e` worktree (`data-gathering/overnight-2026-12-22/`)
+  into `scripts/session-usage.py`, transcript directory as an argument, no home paths. Add a dated
+  row to `docs/agent-runs.md`: 16.7 h session, 31% waiting on agents, 22% own test runs (94
+  `npm test` + 73 `check:push`), 12% waiting on reviews, 1.2 h sleeping; agents ran 64
+  `test:changed` (median 1.9 min) and 99 sleeps; about 88K tokens of fixed context per agent.
+  Rules: record agents run only the state validator; no sleep-polling; agents return fix lists.
+- **Fresh session per batch.** (2026-12-23, high) One line in `docs/daily-burndown.md`: start each
+  batch in a new session from `backlog.md` (context averaged over 260K tokens a call).
+
 - **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
   ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
   Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
