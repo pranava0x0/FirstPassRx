@@ -1912,5 +1912,95 @@ class MainePdl(unittest.TestCase):
             self.rows(spans[2:], [])
 
 
+def text_line(x: float, y: float, text: str, mark: bool = False) -> tuple:
+    return (x, y, x + len(text) * 4, y + 10, text, mark)
+
+
+class RuledPlanLists(unittest.TestCase):
+    header = ['Drug Name', 'Drug\nTier', 'Requirements/\nLimits']
+
+    def rows(self, cells: list, profile: object, section: str = '') -> tuple:
+        rows: list = []
+        heading = P.parse_ruled_list_table([self.header] + cells, profile, section, rows, 7)
+        return rows, heading
+
+    def test_status_sets_pa_and_the_alternative_named_in_use_is_not_the_product(self) -> None:
+        rows, heading = self.rows([
+            ['Anticoagulants', None, None],
+            ['XARELTO TABS PO 10 MG (Use\nrivaroxaban)', 'NP', 'QL(1 EA daily)'],
+            ['rivaroxaban TB24', 'P', ''],
+            ['FOCALIN (Use dexmethylphenidate hcl (bulk))', 'NF', '']], P.MERIDIAN_PROFILE)
+        self.assertEqual(heading, 'Anticoagulants')
+        self.assertEqual([r['drug'] for r in rows], ['XARELTO tablet oral 10 MG', 'rivaroxaban tablet er', 'FOCALIN'])
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertIn('requires prior authorization', rows[0]['status'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(rows[2]['formularyStatus'], 'nonformulary')
+        self.assertEqual(P.drop_glosses('timolol ophthalmic (eye) drops'), 'timolol ophthalmic drops')
+        self.assertIn('Use rivaroxaban', rows[0]['raw'])
+
+    def test_blank_tier_is_a_split_row_or_a_heading_and_unknown_tiers_stop(self) -> None:
+        rows, _ = self.rows([['estradiol tab 1 mg (base', 'P', ''], ['equivalent), 2 mg', '', '']], P.BCBS_IL_PROFILE)
+        self.assertEqual([r['drug'] for r in rows], ['estradiol tab 1 mg, 2 mg'])
+        with self.assertRaises(ValueError):
+            self.rows([['lisinopril tablet 10 mg', '', '']], P.BCBSM_PROFILE)
+        with self.assertRaises(ValueError):
+            self.rows([['lisinopril', 'Tier X', '']], P.BCBSM_PROFILE)
+
+    def test_brand_ingredient_answers_only_when_no_generic_row_has_that_form(self) -> None:
+        rows, _ = self.rows([
+            ['EXFORGE TABLET 5-160 MG (amlodipine-valsartan)', 'NF', ''],
+            ['amlodipine-valsartan oral tablet 5-160 mg', 'PG', ''],
+            ['EDARBYCLOR TABLET 40-25 MG (azilsartan-chlorthalidone)', 'NF', '']], P.AETNA_ACP_PROFILE)
+        P.drop_ingredient_aliases(rows)
+        self.assertNotIn('amlodipine', rows[0]['drug'])
+        self.assertEqual(rows[0]['ingredient'], 'amlodipine-valsartan')
+        self.assertIn('azilsartan', rows[2]['drug'])
+
+    def test_unprinted_pa_on_a_non_preferred_row_stays_conditional(self) -> None:
+        rows, _ = self.rows([['methylin', 'Non – Preferred', 'QL (30 ML per 1 day)']], P.ABHIL_PROFILE)
+        self.assertNotIn('PA', rows[0]['flags'])
+        self.assertIn('PA (implied by non-preferred status, no PA code printed)', rows[0]['notes'])
+        self.assertEqual(rows[0]['status'], 'Non-preferred')
+
+    def test_bcbst_reads_one_product_per_ruled_band(self) -> None:
+        lines = [text_line(84, 70, 'AMPHETAMINES', True), text_line(99, 90, 'methylphenidate hcl  cp24 10mg;'),
+                 text_line(99, 101, 'cpcr 20mg'), text_line(372, 96, '2'), text_line(410, 90, 'PA, QL (60 caps every 30'),
+                 text_line(410, 101, 'days)')]
+        rows, section = P.parse_bcbst_lines(lines, [85.0, 115.0], '', 12)
+        self.assertEqual(rows[0]['drug'], 'methylphenidate hcl capsule er 10mg; capsule er 20mg')
+        self.assertEqual((rows[0]['tier'], rows[0]['flags'], section), ('2', ['PA', 'QL'], 'AMPHETAMINES'))
+        with self.assertRaises(ValueError):
+            P.parse_bcbst_lines(lines + [text_line(99, 130, 'below the last rule')], [85.0, 115.0], '', 12)
+
+    def test_kaiser_wa_reads_half_pages_and_tolerates_the_unnamed_row(self) -> None:
+        lines = [text_line(311, 105, 'vitamin k1 injection'), text_line(461, 105, '1'), text_line(461, 141, '1'),
+                 text_line(311, 160, 'yl folic acid'), text_line(515, 160, '++'),
+                 text_line(311, 180, 'Gastrointestinal Agents', True), text_line(311, 214, 'cimetidine oral'),
+                 text_line(461, 214, '1')]
+        rows, section = P.parse_kaiser_wa_half(lines, [103, 122, 140, 158, 177, 210, 228], (309, 441, 486, 557), 56, '', 33)
+        self.assertEqual([(r['drug'], r['tier']) for r in rows],
+                         [('vitamin k1 injection', '1'), ('yl folic acid', None), ('cimetidine oral', '1')])
+        self.assertEqual((rows[2]['section'], section), ('Gastrointestinal Agents', 'Gastrointestinal Agents'))
+
+    def test_aetna_guide_keeps_exceptions_out_and_skips_partial_removals(self) -> None:
+        listed, _ = P.parse_aetna_category_lines([
+            text_line(23, 180, 'NSAIDS', True) + (False,), text_line(23, 200, 'naproxen (except naproxen') + (False,),
+            text_line(33, 212, 'CR or naproxen suspension)') + (False,), text_line(23, 224, 'ibuprofen') + (False,)],
+            '', 3)
+        self.assertEqual([r['drug'] for r in listed], ['naproxen', 'ibuprofen'])
+        self.assertIn('naproxen CR', listed[0]['exceptions'])
+        self.assertEqual([r['formularyStatus'] for r in listed], ['formulary-with-exceptions', 'formulary'])
+        header = [(29, 34, 90, 44, 'DRUG NAME(S)'), (167, 34, 260, 44, 'PREFERRED OPTION(S)')]
+        removals = P.parse_aetna_removal_lines(header + [
+            (29, 56, 150, 65, 'ACTOS, ACTOPLUS MET'), (167, 56, 250, 65, 'pioglitazone'),
+            (29, 90, 150, 99, 'chlorzoxazone 250 mg'), (167, 90, 250, 99, 'cyclobenzaprine'),
+            (29, 120, 150, 129, 'metformin ext-rel (generics'), (29, 131, 150, 140, 'for FORTAMET only)'),
+            (167, 120, 250, 129, 'metformin'),
+            (29, 160, 150, 169, 'isotretinoin capsule 25 mg, 35 mg'), (167, 160, 250, 169, 'isotretinoin')], 12)
+        self.assertEqual([r['drug'] for r in removals], ['ACTOS', 'ACTOPLUS MET'])
+        self.assertEqual({r['formularyStatus'] for r in removals}, {'nonformulary'})
+
+
 if __name__ == '__main__':
     unittest.main()

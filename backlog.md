@@ -60,10 +60,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
   MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
   every note before and after. **Impact: medium. Effort: low.**
-- **Two "no PA for adults" notes with nothing said about children.** (2026-12-22) Sentara Community
-  SGLT2 (Virginia) and Priority Partners insulin read as no barrier. Check whether the list asks
-  for approval under 18. Medi-Cal "Code I" labeler conditions (Symbicort, Jardiance, Lantus) also
-  read as no barrier. **Impact: low. Effort: low.**
 - **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
   `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
