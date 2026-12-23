@@ -78,7 +78,7 @@ payer's own source document for every claim.
 
 ## Data and provenance
 
-- [State · plan · PBM · formulary map](${REPO_URL}/blob/main/docs/formulary-map.md): every plan's published formulary source.
+- [State · plan · PBM · formulary map](${REPO_URL}/blob/main/docs/generated/formulary-map.md): every plan's published formulary source.
 - [Formulary data, one file per state](${REPO_URL}/tree/main/src/data/formulary): one record per plan × class, each with sources and a verification state.
 - [Data sources and verification states](${REPO_URL}/blob/main/data-sources.md)
 - [Source code](${REPO_URL})

@@ -2,7 +2,7 @@
 
 A scheduled session runs this file every day at 17:00 local time in the **main checkout**
 (not a worktree). Read it top to bottom, do one unit from the queue, and
-append a line to `docs/daily-burndown-ledger.md` before stopping. Created 2026-10-21.
+append a line to `docs/logs/daily-burndown-ledger.md` before stopping. Created 2026-10-21.
 
 Start a fresh session per batch from `backlog.md`, not one session through many compactions (context averaged over 260K tokens a call).
 
@@ -134,7 +134,7 @@ column descriptions and unconfirmed conventions, and the mobile preferred-headin
 The 18-case budget matrix passes unchanged. Full suite: 5,850 application tests, 59 JavaScript
 script fixtures and 82 Python tests. Production builds are byte-identical; offline prices,
 45,218 own-listing strength checks and inventory validation pass. Detailed state findings
-are committed in `docs/data-audit.md`; no new states, clinical data edits or audit acceptances
+are committed in `docs/runbooks/data-audit.md`; no new states, clinical data edits or audit acceptances
 were added during this Dec 1 run. No subagents ran.
 
 First next unit: close a bounded remaining source reader (e.g. Excellus commercial/Medicare)
@@ -142,12 +142,12 @@ or curate exact HFS form/policy facts. Do not retry Aetna VA’s contradictory p
 WA’s mixed-benefit workbook or the four missing-archive seams without new evidence. Then
 review exact-source mismatches/ambiguities and the remaining UI cases (combination-dose
 tuples, gated alternatives, staff UAT); prioritize these before further breadth. Ranked topic
-gaps remain in `docs/priority-lists.md`; do not re-gather common-six coverage.
+gaps remain in `docs/generated/priority-lists.md`; do not re-gather common-six coverage.
 
 Each item fits roughly one 20-minute run. Done items stay listed (struck) so the next run knows.
 Every data item ends with label/sig application when relevant, then
 `node scripts/audit-cells.mjs --state=XX`, exact-source review of flagged checks, reviewed
-fixes and tests (see docs/data-audit.md). Acceptances require the exact claim/source-fact
+fixes and tests (see docs/runbooks/data-audit.md). Acceptances require the exact claim/source-fact
 fingerprint and a justified review; do not blanket-accept remaining findings.
 
 0. **Six common-drug topics, one state per run** (acid reflux, thyroid, oral steroids, antibiotics,
@@ -185,7 +185,7 @@ fingerprint and a justified review; do not blanket-accept remaining findings.
    adjudicate (multi-indication drugs need one path per indication) → `apply-pa-criteria.mjs`.
 3. **Run the deterministic audit on every other state's existing 12 topics, one state per run.**
    MA is clean (1,727 OK, 252 reviewed, 0 open, 35 skipped). Expect new PDF layouts to need a
-   tweak in `scripts/source_rows.py` (see docs/data-audit.md "adding a layout").
+   tweak in `scripts/source_rows.py` (see docs/runbooks/data-audit.md "adding a layout").
 4. **PA approval criteria for the original topics' remaining Medicaid payers:** MI, GA, WA (Apple
    Health PA policy numbers are in the PDL sheet), TN done; NC public criteria are a 2024 DRAFT.
    Then commercial plans' policies.
@@ -203,7 +203,7 @@ fingerprint and a justified review; do not blanket-accept remaining findings.
    accepted list re-flags checks when a source row changes — re-run it after any reissue.
 8. **Partial → verified upgrades:** `il-osteoporosis` (13 partial), `ny-osteoporosis` (6),
    `ny-menopause` (5 example).
-9. **New states** (18 of 51 covered). Plan, waves and per-state cost: `docs/expansion-plan-2026-11.md`
+9. **New states** (18 of 51 covered). Plan, waves and per-state cost: `docs/archive/expansion-plan-2026-11.md`
    §1-2 (build the QHP and Part D PUF fetchers first; then wave A: MN, LA, IN, MS, SC, ND, AR, WY, AK,
    VT, KS, MO, ID, MT; IA after 2026-12-01). Earlier note: ~~KY~~ done 2026-11-03 (all 23 topics, one gather dir:
    taxonomy-{old8,new4,A,B}.json + BRIEF/CHECK/combine.py in `data-gathering/ky-all-2026-11-03/`, a
@@ -214,4 +214,4 @@ fingerprint and a justified review; do not blanket-accept remaining findings.
 
 ## Ledger
 
-Append one line per run to `docs/daily-burndown-ledger.md`. Read its last five lines at the start of a run (`tail -5`), not the whole file.
+Append one line per run to `docs/logs/daily-burndown-ledger.md`. Read its last five lines at the start of a run (`tail -5`), not the whole file.

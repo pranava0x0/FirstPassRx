@@ -74,7 +74,7 @@ classes off one fetch, chunked ≤2). Merge into `formulary.json` only when the 
 user for review before scaling to the other 30 guides.**
 
 ### Step 4 — Scale (only after user approves the proof guide)
-Remaining guides, one (state × all-topics) gather at a time (not one per topic — `docs/agent-runs.md`
+Remaining guides, one (state × all-topics) gather at a time (not one per topic — `docs/logs/agent-runs.md`
 lever #7). Commit + `data:split` + `archive-sources` after each state merges. Update the Progress
 ledger below after every chunk.
 
@@ -1297,7 +1297,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   wait for the user's answer or do a fresh web-search sweep for a topic/state not yet logged.
 - 2026-08-26 (scheduled run) — **Gate still active, correctly did not scale.** Confirmed working
   tree clean, `main` up to date with `origin/main` (note: a same-day-prior interactive session had
-  merged `docs/pa-drafting/` PR #17, a separate PA-request-drafting feature outside this ledger's
+  merged `docs/research/pa-drafting/` PR #17, a separate PA-request-drafting feature outside this ledger's
   scope — not touched this run). `npm test` (580/580), `npm run validate-coverage` unchanged at
   57/408 (8/51 jurisdictions) since the 2026-08-21 `al-doac` merge — no drift, no user approval had
   landed for `al-doac` or the 43-state prioritization axis (non-interactive run, nothing to approve
@@ -1548,7 +1548,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   confirmed `npm test` green (596/596) before starting, deleted the now-fully-merged
   `jam/backlog-heart-meds-fae8a2` branch (local + remote).
   **Shipped `pa-doac` — Pennsylvania's DOAC guide, 2nd state past the `al-doac` proof guide**,
-  per `docs/doac-expansion-playbook.md`'s recipe (built last session, worked exactly as written).
+  per `docs/archive/doac-expansion-playbook.md`'s recipe (built last session, worked exactly as written).
   Reused PA's existing 3-payer roster (`pa-medicaid`, `ibx-commercial`, `highmark-bcbs`, already
   built for `pa-ace`/etc.) and the `doac-anticoagulant` class from `al-doac`. Gathered via 3
   individual `Agent` calls chunked to the 2-concurrent cap (2 then 1), all 3 fully verified —
@@ -1577,7 +1577,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   scheduled run had no browser access); relied on the full automated suite (schema validation
   included) as the verification signal, consistent with prior headless-run practice. Committed in
   3 chunks (guide merge + test-id list, cash-gap bump, source archive) and pushed to `main`. Updated
-  `docs/doac-expansion-playbook.md`'s remaining-states table (PA row removed, CA marked next-up).
+  `docs/archive/doac-expansion-playbook.md`'s remaining-states table (PA row removed, CA marked next-up).
   **Continued to a 2nd state in the same session: shipped `ca-doac`** (3 payers: medi-cal-rx,
   kaiser-permanente-ca, anthem-bcbs-ca, reusing `ca-ace`'s roster). Genuinely three different
   preferred agents across the three payers, not a copy-paste result: Medi-Cal Rx's CDL is a flat
@@ -1595,7 +1595,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   (612/612), `typecheck`, `trace` (0 broken sources), `validate-coverage` (61/408, still 9/51
   jurisdictions — CA already counted) all green; `npm run archive-sources` archived all 3 new CA
   DOAC sources clean. Committed in 3 chunks (guide merge + test-id list, cash-gap bump, source
-  archive) and pushed to `main`. Updated `docs/doac-expansion-playbook.md`'s table again (CA row
+  archive) and pushed to `main`. Updated `docs/archive/doac-expansion-playbook.md`'s table again (CA row
   removed, MA marked next-up).
   **Stopping here after 2 states (PA, CA) in this one session** — consistent with the spirit of
   the user's 2026-09-07 "state by state, to save tokens" pacing instruction, even though this was
@@ -1661,7 +1661,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   Confirmed working tree clean, `main` up to date with `origin/main` (`429a6bc`, the 2026-09-10
   `ca-doac` playbook update) before starting.
   **Shipped `ma-doac` — Massachusetts's DOAC guide, 4th state past the `al-doac` proof guide**, per
-  `docs/doac-expansion-playbook.md`'s recipe. Reused MA's existing 5-payer roster
+  `docs/archive/doac-expansion-playbook.md`'s recipe. Reused MA's existing 5-payer roster
   (masshealth/bcbsma/tufts/harvardpilgrim/mgb, already built for `ma-ace`/etc.) and the
   `doac-anticoagulant` class from `al-doac`. Gathered via individual `Agent` calls chunked to the
   2-concurrent cap (2, 2, 1 — masshealth+bcbsma, then tufts+harvardpilgrim, then mgb), zero agent
@@ -1705,7 +1705,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   dev-server browser this session (no dev-server preview access in this scheduled run); relied on
   the full automated suite (schema validation included) as the verification signal, consistent with
   prior headless-run practice. Committed in 3 chunks (guide merge + test-id list, cash-gap bump,
-  source archive) and pushed to `main`. Updated `docs/doac-expansion-playbook.md`'s table (MA row
+  source archive) and pushed to `main`. Updated `docs/archive/doac-expansion-playbook.md`'s table (MA row
   removed, MD marked next-up, 8-payer roster).
   **Stopping here after 1 state (MA) this session** — consistent with the user's 2026-09-07 "state
   by state, to save tokens" pacing instruction (the 2026-09-10 session's 2-state pace was framed as
@@ -1743,7 +1743,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   every prior archive-sources commit in this project's history. Could not verify live in the
   dev-server browser this session (no preview access); relied on the full automated suite as the
   verification signal. Committed in 3 chunks (guide merge + test-id list + regenerated SEO files,
-  cash-gap bump, source archive). Updated `docs/doac-expansion-playbook.md`'s table (MD row
+  cash-gap bump, source archive). Updated `docs/archive/doac-expansion-playbook.md`'s table (MD row
   removed, VA marked next-up).
   **Same session also shipped the site's discoverability files** (`robots.txt`, `sitemap.xml`,
   and a self-regenerating `llms.txt` — see `scripts/build-seo.mjs`, wired into `predev`/`prebuild`

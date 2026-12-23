@@ -49,7 +49,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
 - **A `formulary-gather.js` invocation can hit the session usage limit before any agent starts** (not
   a per-agent rate-limit) — the whole chunk fails instantly with `You've hit your session limit ·
   resets <time> (America/New_York)`, zero checkpoint files written. Same lever as the rate-limit
-  case (docs/agent-runs.md #10): check current time against the stated reset before retrying: if
+  case (docs/logs/agent-runs.md #10): check current time against the stated reset before retrying: if
   the reset has already passed, an immediate retry with byte-identical `args` succeeds (confirmed
   2026-07-21, `ma-osteoporosis` — failed at a "resets 4:30am" message when the actual time was
   already 7:31am, retried immediately and got all 5 payers clean).
@@ -78,7 +78,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
 - **Priority lists replay from pinned inputs.** `npm run priorities:fetch` is an explicit network
   refresh; ordinary checks are offline. Use `extract --check` for a raw-source replay and review
   source reissues before updating pins. Cash gaps are exact names in `scripts/data/cash-gaps.json`,
-  not a numeric ceiling to raise when adding guides. See `docs/test-maintenance.md` for update rules.
+  not a numeric ceiling to raise when adding guides. See `docs/runbooks/test-maintenance.md` for update rules.
 - **`npm run check:push` is the gate before a push; `npm run hooks:install` wires it to
   `git push` for every worktree.** It refuses a branch behind its remote, a dirty tree, tool
   attribution in commit messages, credentials or `/Users/...` paths in added lines, a reader or

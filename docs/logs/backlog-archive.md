@@ -32,8 +32,8 @@ Relative links are written from the repository root.
   (10 cells, seven verified, three partial). Alabama also added across three payers (six cells, four verified, two partial); its Medicaid
   potassium coverage is explicitly unconfirmed. DC also added across all four payers (eight cells, three verified, five partial); DC Medicaid potassium remains unconfirmed. Kentucky adds eight cells across four payers (three verified, five partial), with its Medicaid potassium gap explicit. Florida adds eight cells (six verified, two partial); all eight source checks match. Texas adds six cells (four verified, two partial); its Medicaid potassium gap stays explicit. Ohio adds eight cells (three verified, five partial), retaining its explicit Medicaid potassium gap. Georgia adds ten cells across all five payers (four verified, six partial), with exact forms/strengths left partial where omitted. Both ingredient gaps now remain in 10 jurisdictions.
   Eight exact product names remain unpriced; no cash amounts invented.
-  [Scope and source review](docs/expansion-potassium-clopidogrel.md).
-  [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
+  [Scope and source review](../archive/expansion-potassium-clopidogrel.md).
+  [Generated state-by-state gaps](../generated/priority-lists.md#existing-state-top-50-ingredient-gaps).
   *Done, checked 2026-12-23:* Potassium and antiplatelet guides exist in all 34 jurisdictions, and glipizide is present in CA and IL. Hydralazine (DC, GA) stays open in backlog.md.
 - **UHC Kentucky brand Plavix** (medium; 2026-11-29). The cell lists generic clopidogrel at
   Tier 1 (UHC PDL p.17) and no PA item. The review saw brand Plavix marked "E" on that list but
@@ -47,7 +47,7 @@ Relative links are written from the repository root.
   **DONE 2026-11-28:** removed the handwritten guide-order inventory; added Git-revision loss
   checks, generated-index parity, explicit missing-fixture failures and a conservative
   `test:changed` runner with tested associations. Review follow-up: inventory defaults to the merge base with origin/main; committed-removal CLI regression and archive/priority-output associations added. Fixed daily SEO drift. Full audit and retained
-  regression rationale: [test-maintenance.md](docs/test-maintenance.md). **Cash-gap ledger DONE:**
+  regression rationale: [test-maintenance.md](../runbooks/test-maintenance.md). **Cash-gap ledger DONE:**
   replaced the count ceiling with exact-name additions/resolutions, shared by tests and the
   offline price validator. Future work: migrate behavior-only live-data fixtures selectively.
   *Done, checked 2026-12-23:* Marked done in its own text (2026-11-28); only optional fixture migration was left.
@@ -55,16 +55,16 @@ Relative links are written from the repository root.
   clopidogrel (top-50 gap in 18/18 covered states), allopurinol (17), montelukast (16), latanoprost
   (16), spironolactone (13) and donepezil (7) outside every guide: antiplatelets, gout, oral asthma
   controllers, glaucoma, heart failure/MRA, dementia. Add a Medicaid ranking from SDUD for pediatric
-  and younger-adult drugs (contraception, MOUD). [Plan §3](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  and younger-adult drugs (contraception, MOUD). [Plan §3](../archive/expansion-plan-2026-11.md). Added 2026-11-22.
   *Done, checked 2026-12-23:* Antiplatelet, gout, leukotriene, glaucoma, MRA and dementia topics exist, and the priority lists include SDUD Medicaid rankings. Contraception and MOUD topics are noted in backlog.md.
-- **Daily 5 PM burndown runs the data queue in [docs/daily-burndown.md](docs/daily-burndown.md).**
+- **Daily 5 PM burndown runs the data queue in [docs/daily-burndown.md](../daily-burndown.md).**
   (2026-10-21) State-first, payer-major, local `sources/` cache first. Next: TX 1 → 8 topics, then
   ADHD stimulants and statins/PCSK9 state by state. Keep that file's queue as the single ordered
   list for data work; this backlog holds product/design items.
   *Done, checked 2026-12-23:* The queue it names (TX topics, ADHD, statins/PCSK9) has landed; backlog.md's header still points at daily-burndown.md.
 - **High-volume lookup pilots: latanoprost for glaucoma, then allopurinol for gout maintenance.**
   About 10.3M and 14.9M US prescriptions, respectively (2024 estimates); PA burden unknown.
-  Check glaucoma while the ocular sources are open. [Scope and demand sources](docs/pa-design/medications.md).
+  Check glaucoma while the ocular sources are open. [Scope and demand sources](../research/pa-design/medications.md).
   Proposed 2026-11-11.
   *Done, checked 2026-12-23:* Glaucoma and gout guides exist.
 - **Fix `trace-sources.mjs` false-positive dead/drift detection on 3 known-good hosts.**
@@ -117,8 +117,8 @@ Relative links are written from the repository root.
   SC, ND, AR, WY, AK, VT, KS, MO, ID, MT; IA after its 2026-12-01 move to one Optum PDL. Then hybrid
   (AZ, CO, NE, NJ, NM, UT, NH, DE, CT, ME, WI), per-MCO (HI, OK, OR, NV, RI, SD; WV not researched),
   then PR via Part D PUF, and GU/VI/AS/MP as Part D-only with an explicit "no published Medicaid
-  formulary" state. [Plan §2](docs/expansion-plan-2026-11.md),
-  [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
+  formulary" state. [Plan §2](../archive/expansion-plan-2026-11.md),
+  [roster](../research/states-roster-2026-11-22.json). Added 2026-11-22.
   *Duplicate:* Same work as "New states: finish the scaffolded five, then the scouted four" in Now, which now carries the territories step.
 
 ### Low priority, parked (not a user request and not blocking; not checked as done)
@@ -168,7 +168,7 @@ Relative links are written from the repository root.
 - **Medication map in the dark theme** (low, 2026-11-23). The map uses only `:root` tokens
   (`--st-*`), so it follows whenever the app-wide dark theme (Low list) lands; give the five
   `--st-*` fills dark values then and check AA on the tile codes.
-- **`docs/agent-runs.md`'s "Running total across all sessions" hasn't been reconciled since the
+- **`docs/logs/agent-runs.md`'s "Running total across all sessions" hasn't been reconciled since the
   2026-07-06 narrative, despite ~15+ more dated Workflow rows added since.** Noticed 2026-08-05
   while appending that session's own rows. Not a data-loss problem (every individual row is a real,
   dated record) — just a rollup that needs a full pass over every row since 07-06 to recompute
@@ -193,7 +193,7 @@ Relative links are written from the repository root.
   much larger. Flagged in code review.
 - ESLint + Prettier (kept out of MVP to minimize dependency surface; tsc strict covers types). When
   added, wire the design ban-list regex (no `bg-(indigo|violet|purple)`, `rounded-2xl`, `shadow-lg`,
-  gradients) into CI per docs/design.md.
+  gradients) into CI per docs/runbooks/design.md.
 - GitHub Actions Pages deploy (SHA-pinned `actions/*`) as an alternative to the `gh-pages` branch.
 - Dark theme — invert to a warm near-black canvas, darken the three status hues one stop to hold AA.
 - **Compact Clinic Grid Layout** (Expert/UX): Add a toggle for a compact side-by-side comparison matrix of
@@ -325,10 +325,10 @@ Relative links are written from the repository root.
   Medicaid's PA rule is inferred from page 1 exemptions; generic bimatoprost 0.03% is printed on
   some lists and was left out of the glaucoma picks.
   **Impact: low to medium. Effort: low each.**
-- **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
+- **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](../research/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in
-  [prescriber-test-script.md](docs/pa-design/prescriber-test-script.md).
+  [prescriber-test-script.md](../research/pa-design/prescriber-test-script.md).
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** The data errors
   are fixed (typos, the stale "Ozempic tabs" label, bupropion IR spellings, generic Saxenda, 436
   multi-product labels split, three mislabelled brands; `scripts/data/drug-label-*.json`, applied by
@@ -359,7 +359,7 @@ Relative links are written from the repository root.
   not cover are `partial` with no status of their own. Re-read the fee-for-service DOAC note that is
   `verified` with "confirm" wording. The fee-for-service lisinopril pick carries the Zestril brand
   name, which the PDL does not prefer. **Impact: medium. Effort: low.**
-- **(low, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
+- **(low, 2026-12-22) Tab build-out leftovers** (`docs/research/pharmacy-questions.md`; review reports were in
   `data-gathering/overnight-2026-12-22/review-tabs/`). Done 2026-12-23: compact By state plan rows, "By medication"
   and "Across states" load on demand (main chunk 902 to 707 kB), plan's-pick alternatives kept to the looked-up
   form, `planDocuments` reads every document per plan, gold-card `appliesTo`, a test for (11); (6) was already
@@ -379,7 +379,7 @@ Relative links are written from the repository root.
   coverage checkpoint; pause new-state additions until the product-matching findings below
   are fixed and rechecked. All six existing tasks worked at mobile/tablet/desktop sizes;
   medication lookup, comparison, map detail and worksheet preview/reset were also exercised.
-  [Reproduction and remaining acceptance matrix](uat.md#2026-11-29-acceptance-audit).
+  [Reproduction and remaining acceptance matrix](../../uat.md#2026-11-29-acceptance-audit).
   - **Release-specific cash prices — DONE 2026-11-29:** NYRx diabetes metformin ER (generic Glucophage XR)
     displayed the immediate-release capture. ER/XR/SR now suppress the IR amount and pinned
     product link, including when release is in the separate strength field. IR and separately
@@ -414,7 +414,7 @@ Relative links are written from the repository root.
   - **All-state source-audit baseline — refreshed 2026-12-01:** every current guide in 18
     jurisdictions scanned with no extraction/acceptances. 1,086 mismatches, 8,460 ambiguous,
     1,667 missing and 10,720 skipped checks remain review inputs, not confirmed clinical errors.
-    NY/FL/KY/OH lead mismatch counts. Durable state totals: docs/data-audit.md; reproduce
+    NY/FL/KY/OH lead mismatch counts. Durable state totals: docs/runbooks/data-audit.md; reproduce
     exact findings with the state auditor before editing any record.
   - **Unnamed source form — DONE 2026-11-30:** entirely unnamed source forms cannot
     validate or contradict an explicitly formulated product. Bare levothyroxine vs solution
@@ -443,7 +443,7 @@ Relative links are written from the repository root.
   1,973 ophthalmic cyclosporine requests (plan year 2024); no ophthalmic guide exists. Then add
   product- and indication-specific criteria to the existing WA semaglutide/tirzepatide and
   lisdexamfetamine entries. Extend the existing dupilumab asthma item only with a respiratory policy.
-  One payer product per pilot. [Ranked evidence and completion criteria](docs/pa-design/medications.md).
+  One payer product per pilot. [Ranked evidence and completion criteria](../research/pa-design/medications.md).
   Proposed 2026-11-11; not yet in the scheduled burndown.
 - **PA request builder, phase 2: plan-specific criteria per drug.** (2026-10-21) **Schema + UI
   shipped** (`PaItem.criteria`/`criteriaMode`/`criteriaSourceIds`, `PayerMeta.paSubmission`, ICD-10
@@ -457,10 +457,10 @@ Relative links are written from the repository root.
   crosswalk table. Research: reviewers score against criteria, and "lack of information" is a top
   denial reason (BCBS TN PA report; AmeriHealth Caritas LA documentation guidance). **Impact:
   high. Effort: medium per topic** (criteria live in the same PDL/PA docs we already cache).
-- **PA-drafting MVP — MassHealth inhalers (Phase 1 of `docs/pa-drafting/README.md`).** The
+- **PA-drafting MVP — MassHealth inhalers (Phase 1 of `docs/research/pa-drafting/README.md`).** The
   2026-08-24 research run proved the whole chain for one vertical (MA × fluticasone propionate
   HFA): every MA payer's intake is a public fillable AcroForm, the blank forms + sha256 manifest
-  + a position-verified field map are committed under `docs/pa-drafting/`, and two filled sample
+  + a position-verified field map are committed under `docs/research/pa-drafting/`, and two filled sample
   drafts demonstrate the output. Phase 1 = a "Draft the PA form" button on `paRequired` cells for
   the `ma-inhalers` guide: pdf-lib (already advisory-swept 2026-07-01) fills the MassHealth
   Inhaled Respiratory Agents form client-side, practice profile in localStorage, patient fields
@@ -474,7 +474,7 @@ Relative links are written from the repository root.
   which could quietly void the step-therapy edits our verified `ma-inhalers` cells record for
   Tufts/Harvard Pilgrim/MGB (their own 2026 formulary PDFs, re-read in July, still list the
   edits; lag vs. renewal-date vs. out-of-scope is unresolved — see
-  `docs/pa-drafting/notes/payer-regulatory-landscape.md` §4.2, flagged UNVERIFIED). One
+  `docs/research/pa-drafting/notes/payer-regulatory-landscape.md` §4.2, flagged UNVERIFIED). One
   per-carrier check (formulary reissue or carrier bulletin) settles whether (a) existing MA
   commercial cells need re-verification and (b) the PA-drafting Phase 2 (MA standard form for
   commercial) still has demand. MassHealth is untouched by the regs either way.
@@ -504,7 +504,7 @@ Relative links are written from the repository root.
 - **Design ideas from the 2026-10-21 competitor scan** (Epocrates/MMIT coverage search,
   Surescripts real-time benefit, CoverMyMeds, GoodRx provider mode, Latent Health):
   1. *Coverage verdict chip at the top of each result:* "No PA" / "PA or step" / "Not covered" /
-     "Not in our data", glyph + word, never color alone (DESIGN.md). Surescripts and Epocrates
+     "Not in our data", glyph + word, never color alone (docs/runbooks/design.md). Surescripts and Epocrates
      both lead with this.
   2. *"Try first" ladder for step-therapy cells:* each rung a drug with its own status, preferred
      on top, instead of separate alternatives and barriers lists.
@@ -595,7 +595,7 @@ Relative links are written from the repository root.
   filling a payer's *official* appeal-form PDF (some plans require their form, not a letter).
   Needs a per-payer PDF form template — jspdf can't fill AcroForms, so that phase wants pdf-lib
   instead (advisory-swept clean 2026-07-01 alongside jspdf). **2026-08-24 update: the AcroForm
-  fill approach is now proven end-to-end by the PA-drafting research** (`docs/pa-drafting/` —
+  fill approach is now proven end-to-end by the PA-drafting research** (`docs/research/pa-drafting/` —
   captured forms, field maps, two filled drafts); whatever ships first between this and the
   PA-request drafter should establish the shared `pa-forms-registry.json` + pdf-lib plumbing
   the other reuses.
@@ -606,7 +606,7 @@ Relative links are written from the repository root.
   change which form or criteria apply (44/110/220 mcg share one checkbox), so the dropdown only
   rewrites Section D text — but verify that assumption per class before generalizing: it breaks
   where strength changes the criteria (e.g. GLP-1 titration steps, insulin concentrations).
-  Registry shape already anticipates this (`docs/pa-drafting/README.md` §8 data model).
+  Registry shape already anticipates this (`docs/research/pa-drafting/README.md` §8 data model).
 - **(medium) New candidate — perioperative/pre-post-surgery heart & lung medication management,
   starting with New York — asked by the user 2026-09-07, not yet scoped.** Distinct from every
   existing candidate on the cardiothoracic-expansion scorecard above (DOAC anticoagulants, PCSK9
@@ -633,7 +633,7 @@ Relative links are written from the repository root.
 
 ## Closed in the 2026-12-22 burndown
 
-- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](docs/generic-switch-audit.md):
+- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](../research/generic-switch-audit.md):
   (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
   1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
   say "a generic is fine". Needs either a note per record or a card change (the card is in the
@@ -724,7 +724,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
   adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
   role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
-  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
+  still need review. [Edits and evidence](../archive/review-corrections-2026-11-28.md).
   **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
   brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
   so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
@@ -746,7 +746,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
   strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
   The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
-  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
+  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](../runbooks/data-audit.md).
   **Closed 2026-12-22:** *Closed 2026-12-22:* MassHealth doxycycline rows split as the list prints them; Tirosint-SOL is no longer flagged. Re-run: MA 24 not found and 1 mismatch, AL 16 and 0, DC 13 and 0. The five CareFirst misses are printed in the list and already recorded correctly; the Alabama ones are non-PDL picks or the PDL's 'Voquenza' spelling; the Massachusetts ones are unlisted brands covered by the List's page 2 rule. Ambiguous matches were read by row text only, not each against its page.
 
 - **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
@@ -782,12 +782,12 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
 - **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
   Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
   Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
-  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
+  [the generated shortlist](../generated/priority-lists.md#top-10-fda-generic-approval-research-candidates).
   Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
   and state requirements; do not treat approval as immediate substitutability or savings.
   Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
   brands or other-molecule switches require clinician review and separate sourced criteria.
-  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/generic-switch-audit.md](generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/research/generic-switch-audit.md](../research/generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
 
 - **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
   NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
@@ -806,7 +806,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
 - **PA letters rewrite — DONE 2026-12-14.** Reviewer-order letter with request kinds
   (new start / already on it / renewal), dated trial rows, prescriber appeal, peer-to-peer
   points, fax cover, per-class guidance and verified state step-therapy citations. Research and
-  decisions: docs/pa-drafting/letter-quality-2026-12.md. Follow-ups below.
+  decisions: docs/research/pa-drafting/letter-quality-2026-12.md. Follow-ups below.
 - **PA checklist navigation — DONE 2026-12-01.** Missing reviewer items focus their
   incomplete field, criterion, step outcome or unresolved policy/intake notice. Five new
   regressions cover ALL/ANY evidence, prescription fields, request isolation and explicit gaps.
@@ -864,20 +864,20 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   ambiguities, 35 skips and zero acceptances. These are review findings, not all clinical errors.
 - **BCBS Alabama common-six archives — DONE 2026-11-29.** Both cited URLs resolve through the
   registry to intact `state-al-*` archives, with passing hashes and reviewed row floors. Old
-  reference names were mistaken for missing bytes. See docs/source-registry.md; no re-fetch needed.
+  reference names were mistaken for missing bytes. See docs/generated/source-registry.md; no re-fetch needed.
 - **Route/indication errors from PR #38 — DONE 2026-11-28.** Removed topical erythromycin
   from AL oral antibiotics, Medpura cream from DC oral steroids, and ED-strength tadalafil
   from MA BPH. A dataset-wide sweep also removed a PAH-only Adcirca alternative from NC BPH.
   Retained valid oral products and plan barriers. Added semantic regression guards across all
   guides rather than inventory snapshots. Follow-up: two bumetanide oral-solution claims and
   periodontal-dose doxycycline in 32 infection alternatives are also corrected across 17
-  jurisdictions, with valid doses/products retained. [Reviewed evidence and edits](docs/review-corrections-2026-11-28.md).
+  jurisdictions, with valid doses/products retained. [Reviewed evidence and edits](../archive/review-corrections-2026-11-28.md).
 - **Reviewed antibiotic source conflicts — DONE 2026-11-28.** Generic vancomycin solution
   is printed in both DC PDL columns; removed it from actionable alternative/PA lists and kept
   the conflict visible for exact-product confirmation. Preserved named brand barriers.
   MassHealth minocycline remains strength-specific; flagged the conflicting p.431 criteria.
   Split BCBSMA nitrofurantoin suspension from macrocrystal capsules. No source conflict was
-  accepted as verified. [Evidence](docs/review-corrections-2026-11-28.md).
+  accepted as verified. [Evidence](../archive/review-corrections-2026-11-28.md).
 - **Sub-antimicrobial doxycycline 20 mg in the tetracycline class — DONE 2026-11-28.**
   Whole-dataset sweep found 32 alternatives across 17 jurisdictions. Removed the periodontal
   dose while retaining separately listed infection-treatment doses; added an all-guide semantic
@@ -903,8 +903,8 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   prioritize existing and new work. Add pinned-source fetch, offline regeneration and validation
   scripts. **DONE 2026-11-28:** pinned AHRQ MEPS/CMS/FDA inputs, weighted condition–prescription
   linkage, all-age top 10, 55 state/territory Part D lists, FDA A-code candidate pairs, offline
-  checks and fixture tests. [Actual ranked lists](docs/priority-lists.md),
-  [specification and rerun commands](docs/prescribing-priorities.md). No payer claims inferred.
+  checks and fixture tests. [Actual ranked lists](../generated/priority-lists.md),
+  [specification and rerun commands](../research/prescribing-priorities.md). No payer claims inferred.
   Matching uses all 1,968 CMS generic names, excludes standalone counterions/diluents, and
   recognizes “with” combinations; sparse source class names remain explicitly uncertain.
 - **Remove non-product alternatives — DONE 2026-11-28** (medium). The new cash-gap ledger exposes
@@ -920,7 +920,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   checks and optional live reissue detection. Recovered 7 missing archive editions (503/508
   now present); fixed colliding guide-local source IDs and truncated URL selectors. The full
   gate exposes 263 documents needing extraction/review; source-side failures stay open rather
-  than being accepted. [Commands and exact gaps](docs/source-registry.md).
+  than being accepted. [Commands and exact gaps](../generated/source-registry.md).
   **MA continuation:** repaired the full MHDL alphabetic reader (5,325 rows, 69 pages);
   all five sources used by the new guides pass. Alabama PDL and Blue Advantage readers plus rotated Source+Rx extraction are also repaired.
   **Next by affected skipped checks (2026-11-30):** Virginia English PDL (1,447), Maryland
@@ -929,7 +929,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   counts may overlap cited sources. Registry IDs and scope are recorded in data-sources.md.
   DC PDL and AmeriHealth readers now yield 1,963 / 5,264 rows; DC common-six has zero skipped checks. Kaiser MAS review now recovers all 1,841 rows, including those beside shaded headings. Shared UHC commercial reader repaired (2,637 rows, floor 2,000, ten states). Current full gate: 444/510 pass, 66 need work. All 198 reviewed sources (184 multirow plus 14 legitimate singleton pages) have explicit floors and routine cached regression checks. 79 one-row floors remain, including those 14 reviewed singletons; 65 row sources still lack a reviewed floor. CountyCare January/July now recover 1,887 / 1,871 rows (floors 1,510 / 1,497) with independent physical tier/flag counts. Highmark now reads all 127 result pages (2,788 rows); opaque notes and nonformulary coverage claims remain unresolved. Humana Premier Rx, five Anthem Select editions, Florida AHCA/Blue, Texas Performance and the Texas Medicaid main table now have physical-row readers and independently counted floors. NC Prime now recovers 2,444 rows, including all 124 conditional-ACA letter-tier rows, with a 1,956-row floor and independently matching indicator counts. Prime IL now recovers all 3,768 main-table rows with independently matching tiers/indicators (floor 3,015). Anthem CA now recovers all 2,195 rows (floor 1,756); MD Medicaid/Aetna reader gaps remain open (see data-sources.md). MD PDP has 1,912 clean rows, with appendices excluded.
   Two new archived label references explain the denominator change.
-  [Plan §8](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  [Plan §8](../archive/expansion-plan-2026-11.md). Added 2026-11-22.
 - **CareFirst PDF extraction fallback — DONE 2026-11-28** (high; existing MD/DC audit blocker in
   issues.md). When pypdf parses no rows or its font/layout reader fails, use the already
   installed PyMuPDF reader for the explicit CareFirst Drug Name / Drug Tier / Requirements
@@ -937,7 +937,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   wrapped names and notes, never use index page numbers as tiers. Verify with coordinate
   fixtures and a live CLI extraction: 3,968 rows on 175 table pages. DC common-six CareFirst:
   87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS, no mismatches or skips. Review the remaining 7 checks;
-  keep the other DC payers' unaudited sources visible. [Reproduction](docs/data-audit.md).
+  keep the other DC payers' unaudited sources visible. [Reproduction](../runbooks/data-audit.md).
 - **Six common-drug topics in every state** (high; Impact high, Effort high, Cost agent tokens).
   Medicare Part D 2024 (CMS Prescribers by Geography and Drug) puts 10 of the 20 most-used drugs
   in classes we didn't cover: PPIs, levothyroxine, oral steroids, antibiotics, tamsulosin, furosemide.
@@ -961,10 +961,10 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   `thyroid-t3-ndt` cells at each refresh. Fidaxomicin now has an AB-rated generic (BOGL check).
 - **PA request: practice profile — DONE 2026-12-14.** Prescriber name, NPI, phone, fax and
   peer-to-peer hours save on the device and fill every letter. See
-  docs/pa-drafting/letter-quality-2026-12.md. Original note: (2026-10-21; submission channel shipped for MA inhalers) Optional prescriber
+  docs/research/pa-drafting/letter-quality-2026-12.md. Original note: (2026-10-21; submission channel shipped for MA inhalers) Optional prescriber
   name/NPI/phone/fax saved in localStorage (never patient data), and per payer the PA intake
   (fax, portal, CoverMyMeds/Surescripts) so the output ends with "send to: …". MassHealth's
-  routing table is already in `docs/pa-drafting/`. **Impact: medium-high. Effort: medium.**
+  routing table is already in `docs/research/pa-drafting/`. **Impact: medium-high. Effort: medium.**
 - **Remaining osteoporosis cash-price gap (`KNOWN_UNPRICED_GAP` = 15, as of 2026-08-11) — down to
   pure structural dead ends.** **2026-08-11 update: closed 5 more items, GoodRx was fully
   accessible for most of this session (no bot-check).** Insulin Regular, Human/Novolin R got a
@@ -1011,7 +1011,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   this basis — or a specific state list) and hasn't answered yet. Don't pick unilaterally next
   session; this is a genuinely large scope call (43 × 7 possible guides) that deserves the same
   "ask before scaling" treatment already applied to every state/topic gate in
-  `docs/RESUME-EXPANSION.md`.
+  `docs/logs/RESUME-EXPANSION.md`.
 - **Every prescription type should have data for every state selected — DONE for the 5 originally
   listed states (user priority, 2026-07-05; scoped 2026-07-06; completed 2026-07-07).** The
   state/therapeutic-area picker (shipped 2026-07-05) makes the full grid visible; **MA, MD, NY, VA,
@@ -1027,14 +1027,14 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   Molina) + BCBS Illinois commercial + Wellcare Value Script (Medicare Part D).
 
   **Reusable assets built along the way, still live for any future expansion:**
-  [.claude/workflows/formulary-gather.js](.claude/workflows/formulary-gather.js) — a reusable,
+  [.claude/workflows/formulary-gather.js](../../.claude/workflows/formulary-gather.js) — a reusable,
   checkpointed gather script (one agent per *payer*, covering all its assigned classes off a
   single fetch), chunked to the hard ≤2-concurrent cap, callable via
   `Workflow({scriptPath: ..., args: {stamp, state, today, payerTasks}})` for any future (state,
-  topic) combo. [scripts/validate-coverage.mjs](scripts/validate-coverage.mjs)
+  topic) combo. [scripts/validate-coverage.mjs](../../scripts/validate-coverage.mjs)
   (`npm run validate-coverage`) reports the full national grid plus a payer-roster cross-check
   against `state-index.json`. **Gather per state across every remaining topic in one pass, not one
-  gather per topic** (`docs/agent-runs.md` lever #7) — proven across NY/MD/VA/MA/IL to cut token
+  gather per topic** (`docs/logs/agent-runs.md` lever #7) — proven across NY/MD/VA/MA/IL to cut token
   cost roughly in half to a third vs. one gather per topic, since the per-payer fetch cost is flat
   regardless of how many classes you pull from it. A guide still can't be committed with partial
   payer coverage (see `validate()`'s count floor), so merge only once a state's full class list
@@ -1095,7 +1095,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
     dosage* (see the two items below). Capture cash rules and dose provenance as each new guide
     ships, not as a later backfill, so the debt doesn't keep growing per the pattern in `cash.ts`.
   - **PROOF GUIDE SHIPPED 2026-07-18 (scheduled run): `ny-ssris`.** SSRI single-class taxonomy
-    decided (`docs/RESUME-EXPANSION.md`), gathered via `formulary-gather.js` across NY's existing
+    decided (`docs/logs/RESUME-EXPANSION.md`), gathered via `formulary-gather.js` across NY's existing
     5-payer roster (2-concurrent chunked), merged, all validation green (`npm test`/`trace`/
     `validate-coverage`/`archive-sources`), verified rendering in the browser. Sertraline preferred
     across all 5 payers (4 verified, 1 partial — Excellus Medicare's PDL doesn't itself rank the 4
@@ -1122,7 +1122,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
     payer (`bcbs-illinois-commercial`) had already correctly modeled its real tiered items as
     `alternatives`. `KNOWN_UNPRICED_GAP` 327→339. All of `npm test`/`typecheck`/`trace`/
     `validate-coverage`/`archive-sources` green, verified live in browser. National grid moved
-    34/357 → 35/357. See `docs/RESUME-EXPANSION.md`'s ledger for full detail.
+    34/357 → 35/357. See `docs/logs/RESUME-EXPANSION.md`'s ledger for full detail.
   - **Step 2 (PA/AL/CA payer discovery) partially started 2026-07-22 — new-state PDL identities
     confirmed via live search, full payer rosters NOT yet built.** Findings, none yet committed to
     `state-index.json`:
@@ -1161,7 +1161,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
       `state-index.json`, per-payer formulary URL verification via live fetch, or any actual
       drug-class data gather. This is still a substantial next-session task before a single
       guide can be built for PA, AL, or CA.
-  - **UPDATE 2026-07-23 through 2026-07-26 — superseded, see `docs/RESUME-EXPANSION.md`'s ledger
+  - **UPDATE 2026-07-23 through 2026-07-26 — superseded, see `docs/logs/RESUME-EXPANSION.md`'s ledger
     for full detail:** PA/AL/CA payer rosters are now all in `state-index.json`. **AL is complete
     across all 7 topics** (`al-ssris`, `al-inhalers`, `al-menopause`, `al-ace`, `al-diabetes`,
     `al-nsaids`, `al-osteoporosis` — 3-payer roster, `KNOWN_UNPRICED_GAP` reached 361). **PA has
@@ -1353,7 +1353,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
     or Cost Plus's catalog changes again (the teriparatide precedent from 2026-08-04 is the only
     time that's happened). No `formulary.json`/`cash.ts` changes.
 - **Candidate topics for a future expansion round, beyond SSRIs/osteoporosis (already scoped in
-  `docs/RESUME-EXPANSION.md`) — surfaced by a 2026-07-19 scheduled-run web-search sweep (research
+  `docs/logs/RESUME-EXPANSION.md`) — surfaced by a 2026-07-19 scheduled-run web-search sweep (research
   only, no data gathered, no agents spawned).** Ranked by how much real-world PA friction they carry
   (source: web search, not gathered/cited formulary data — treat as a shortlist to scope, not a
   claim about any specific payer):
@@ -1427,7 +1427,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   - **DOAC anticoagulants (apixaban/Eliquis, rivaroxaban/Xarelto, + warfarin as the old-line
     comparator).** High-volume, chronic, PDL-driven — same shape as ACE inhibitors, likely a quick
     single-class guide reusing the `ny-ace`/`va-ace` taxonomy pattern. **Update 2026-08-21: user
-    picked this one — `al-doac` shipped as the proof guide (see `docs/RESUME-EXPANSION.md`), gated
+    picked this one — `al-doac` shipped as the proof guide (see `docs/logs/RESUME-EXPANSION.md`), gated
     pending review before scaling to the remaining 7 states. OB/GYN and ortho below remain
     unscoped, not rejected.**
   - **OB/GYN hormonal contraceptives — investigated 2026-08-23 (scheduled run), PA-friction story
@@ -1513,7 +1513,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
     it likely overstates the gap now. GoodRx cash-price feasibility still unconfirmed (blocked again
     this session too, 7th consecutive scheduled run).
   - Not pursued further this run per the standing gate: the SSRI proof guide (`ny-ssris`) is still
-    awaiting the user's review before *any* further scaling, per `docs/RESUME-EXPANSION.md`'s
+    awaiting the user's review before *any* further scaling, per `docs/logs/RESUME-EXPANSION.md`'s
     explicit stop-and-report instruction — these are ideas to scope next, not started.
   - **Atypical antipsychotics — added 2026-08-12 (scheduled run), strong well-documented PA-friction
     story, real piggyback angle onto states already in this dataset.** AJMC-published research: more
@@ -1675,7 +1675,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
     iv-bisphosphonate 6, rankl-inhibitor 4, anabolic 2), `va-osteoporosis` (12: iv-bisphosphonate 5,
     anabolic 4, rankl-inhibitor 2, oral-bisphosphonate 1), `ny-osteoporosis` (6: iv-bisphosphonate 4,
     rankl-inhibitor 1, serm 1), `ma-osteoporosis` (5: rankl-inhibitor 3, iv-bisphosphonate 2). The
-    per-guide ledger entries in `docs/RESUME-EXPANSION.md` already named the root cause in passing
+    per-guide ledger entries in `docs/logs/RESUME-EXPANSION.md` already named the root cause in passing
     ("IV-bisphosphonate medical-benefit absence again the majority partial cause") but never rolled
     it up here — **iv-bisphosphonate (zoledronic acid) alone accounts for 22/48**, consistent with
     every state's IV/injectable classes structurally sitting outside a retail-pharmacy PDL (same

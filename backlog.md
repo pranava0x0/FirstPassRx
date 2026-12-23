@@ -1,7 +1,7 @@
 # Backlog
 
 Open work only, ranked. Done, duplicate and parked Low entries, and the full text of entries marked
-*Full text: archive*, are in [docs/backlog-archive.md](docs/backlog-archive.md) under the same title.
+*Full text: archive*, are in [docs/logs/backlog-archive.md](docs/logs/backlog-archive.md) under the same title.
 The data queue itself runs from [docs/daily-burndown.md](docs/daily-burndown.md).
 
 Now: do these next, in this order. High and Medium: by impact on a prescriber.
@@ -16,7 +16,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
   step rules in its criteria documents were not compared.
-- **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) 34 jurisdictions have guides (NM and CT landed 2026-12-23, without the dementia, glaucoma, gout, leukotriene and MRA topics). Left: VT (needs its own row reader); scouted UT, NH, ND, DE; blocked OK, SD, KS (in-app browser); not scouted NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D). Utah and Delaware MCO binding rules are in the full text. [Plan §2](docs/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a state.** *Full text: archive.*
+- **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) 34 jurisdictions have guides (NM and CT landed 2026-12-23, without the dementia, glaucoma, gout, leukotriene and MRA topics). Left: VT (needs its own row reader); scouted UT, NH, ND, DE; blocked OK, SD, KS (in-app browser); not scouted NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D). Utah and Delaware MCO binding rules are in the full text. [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a state.** *Full text: archive.*
 - **Arizona open questions.** (2026-12-22) The Drug List has no legend for a blank status cell
   (read as covered without PA); antipsychotic PA for adults seen by non-psychiatrists is not stated;
   pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
@@ -49,7 +49,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   them and set `preferredPaRequired` or `preferredPaConditional` where the step binds the pick.
   **Impact: medium. Effort: medium.**
 - **Gap-topic review leftovers.** (2026-12-22) Source checks left for Kentucky latanoprost, Cigna's 2027 list, BCBSMA's guide, Anthem California donepezil, Highmark, Montana and Illinois PA rules, generic bimatoprost 0.03%. **Impact: low to medium.** *Full text: archive.*
-- **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/pa-design/prescriber-test-script.md); acceptance gates: [docs/pa-design](docs/pa-design/README.md). *Full text: archive.*
+- **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/research/pa-design/prescriber-test-script.md); acceptance gates: [docs/research/pa-design](docs/research/pa-design/README.md). *Full text: archive.*
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** Data errors are fixed. Left in `medicationEntries.mjs`: tablet/capsule share `~po`, digits dropped from keys, strengths in some names, metformin IR/ER tie, three wrong joins (Ditropan, Adderall, Depo-Provera), Synjardy/XR; some combined labels stay unsplit. *Full text: archive.*
 - **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
   the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
@@ -65,7 +65,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
   happening, run it by hand. **Impact: high. Effort: low.**
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
-  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
+  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/research/generic-switch-audit.md).
 - **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
   `statin` entries cite a document that does not support them; the Washington bone-density link is
   dead (404). Not verified: the CGRP neurologist claim, the GLP-1 A1c 7.0-7.5 claim, the weight-loss
@@ -107,8 +107,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
   108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn
   commercial and Medicare cells into deterministic reads, and the first run doubles as an audit of the
-  agent-gathered UHC/Humana/Anthem cells. [Plan §1](docs/expansion-plan-2026-11.md). Added 2026-11-22.
-- **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
+  agent-gathered UHC/Humana/Anthem cells. [Plan §1](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
+- **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/research/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
 - **Drug-aware ICD-10 for every class** (medium). `icd10For(classId, drug)` with DRUG_ICD10 now
   covers JAK, IL-17/23, TNF and antipsychotics (test-enforced for the biologic classes); extend
   the test to any class whose agents have different labeled indications. Added 2026-10-22.
@@ -123,8 +123,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **UAT harness → CI.** (2026-10-21) `scripts/uat-interactions.js` runs in-page by hand. Wire a
   headless run (Playwright, after the advisory sweep the dependency rule requires) that fails on
   a budget in `uat/interaction_budgets.json`. **Impact: medium. Effort: low-medium.**
-- **PA-drafting MVP — MassHealth inhalers (Phase 1 of `docs/pa-drafting/README.md`).** A "Draft the PA form" button for `ma-inhalers` that fills the MassHealth AcroForm client-side with pdf-lib ([spec](docs/pa-drafting/README.md)). **Impact: high. Effort: medium.** *Full text: archive.*
-- **Verify 211 CMR 52.00 (eff. 2026-06-05) against the MA commercial cells before trusting or extending them.** The amended DOI rules may remove PA for asthma at fully insured carriers, which would affect MA commercial cells and PA-drafting Phase 2. One per-carrier check settles it ([notes §4.2](docs/pa-drafting/notes/payer-regulatory-landscape.md)). *Full text: archive.*
+- **PA-drafting MVP — MassHealth inhalers (Phase 1 of `docs/research/pa-drafting/README.md`).** A "Draft the PA form" button for `ma-inhalers` that fills the MassHealth AcroForm client-side with pdf-lib ([spec](docs/research/pa-drafting/README.md)). **Impact: high. Effort: medium.** *Full text: archive.*
+- **Verify 211 CMR 52.00 (eff. 2026-06-05) against the MA commercial cells before trusting or extending them.** The amended DOI rules may remove PA for asthma at fully insured carriers, which would affect MA commercial cells and PA-drafting Phase 2. One per-carrier check settles it ([notes §4.2](docs/research/pa-drafting/notes/payer-regulatory-landscape.md)). *Full text: archive.*
 - **Dosing-caveat field for clinically sharp renal/hepatic/age cutoffs.** A short sourced flag (e.g. "Avoid if eGFR <30") on `PreferredAgent`, from FDA labels, starting with osteoporosis. Not a dose calculator. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Add the remaining MD HealthChoice MCOs.** Johns Hopkins Priority Partners is now sourced
   (`verified`); the MD Medicaid FFS cells stay `partial` because the FFS PDL structurally doesn't
@@ -148,20 +148,20 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Costs beyond the prescription** (medium): OTC equivalents at NADAC, dispensing fees, supplies
   (spacers, pen needles, strips), the Part D out-of-pocket and insulin caps, copay-card links with the
   federal-program exclusion, Part B ASP for clinic-given drugs, required monitoring labs.
-  [Plan §4](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  [Plan §4](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
 - **PA improvements** (medium): criteria-coverage metric per state, per-state step-therapy override
   law in the PA letter (fully insured only), decision clocks per payer type on the worksheet, CMS-0057-F
   public PA metrics per payer (medical items only), ePA channel per payer, gold-card rules, watch
-  CMS-0062-P (drug PA via NCPDP from 2027-10-01 if finalised). [Plan §5](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  CMS-0062-P (drug PA via NCPDP from 2027-10-01 if finalised). [Plan §5](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
 - **Manufacturer facts lane** (medium): labeler and parent (openFDA NDC, Orange Book, EDGAR), recalls,
   warning letters, shortages, Open Payments, patent/exclusivity; company-level ad spend from 10-K only.
-  Facts, no trust score. [Plan §6](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  Facts, no trust score. [Plan §6](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
 - **Evidence lane per class** (medium): 3-5 cited bullets from AHRQ, DERP, state P&T packets, VA/DoD,
   ICER, Cochrane and specialty guidelines, Sonnet-written and Sonnet-fact-checked.
-  [Plan §7](docs/expansion-plan-2026-11.md). Added 2026-11-22.
+  [Plan §7](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
 - **MCP servers** (medium): our own read-only `firstpassrx` MCP first, then QHP formulary, Part D PUF
   and a reference MCP (RxNorm, openFDA, DailyMed, NADAC, Open Payments). None exists for payer tiers or
-  PA today. [Plan §9](docs/expansion-plan-2026-11.md), [source map](docs/data-sources-map.html). Added 2026-11-22.
+  PA today. [Plan §9](docs/archive/expansion-plan-2026-11.md), [source map](docs/generated/data-sources-map.html). Added 2026-11-22.
 - **Human confirmations left by the common-drug run (2026-11-08 to 11-21, PR #33)** (medium) Source or plan-call checks for OH, GA, NC, TN, MI, IL, NY and TX cells (mostly BPH tadalafil, PPIs, famotidine, vancomycin); the cells say partial where it matters. *Full text: archive.*
 - **Design ideas from the 2026-10-21 competitor scan** Verdict chip on each result, "try first" step ladder, pinned plans, one plan-or-drug search box, tier chip with words, price with "as of" date. No dashboards, accounts or PA tracking. *Full text: archive.*
 - **Grouped plan picker once a state passes ~8 plans.** (2026-10-21) `<optgroup>` by market
@@ -187,7 +187,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Recommended-dosage data is unsourced standard-of-care, not cited (flagged in the 2026-07-09 validation run).** Doses are standard-of-care, not read from payer sources. Give the dose its own provenance, capture titration/renal limits and add a "confirm against labeling" note. Medium. *Full text: archive.*
 - **Wire `trace` + `build:map` into CI / a pre-commit.** `npm run trace` (static provenance) should
   gate commits so a line item without a resolvable source fails loud; `build:map` should regenerate
-  and assert `docs/formulary-map.md` matches the data (generated output must commit with its source).
+  and assert `docs/generated/formulary-map.md` matches the data (generated output must commit with its source).
   `trace:live` is too network-flaky for CI — run it on a schedule instead.
 - **Freshness badge** that turns amber when a cell's `lastReviewed` is > 90 days old (formularies
   change quarterly).
@@ -196,17 +196,17 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Surface the strength/dose in the open answer** (Expert): the patient-first refactor moved the
   strength (e.g. "90 mcg") and clinical sig behind the "Prescription text for clinician" `<details>`.
   That is the one load-bearing number a prescriber needs every time — show it as a quiet line in the
-  open answer (DESIGN.md "one surface, two audiences"), without bringing back the rest of the jargon.
+  open answer (docs/runbooks/design.md "one surface serves patients and prescribers"), without bringing back the rest of the jargon.
 - **Inhaler Spacer & Technique instructions** (Patient/Newbie): Show simple device-specific instructions
   (MDI vs. DPI technique) based on the preferred agent's delivery type (e.g. HFA inhalers benefit from
   spacers and slow deep breathing, while dry-powder inhalers need a fast, forceful breath).
 - **Insurance Card Helper (Payer finder)** (Newbie): Add a mini-guide explaining how patients can locate
   their plan, PBM, RxBIN, and RxGroup on their physical insurance card to select the correct plan.
-- **PA appeal as a payer's own pre-filled PDF form.** Some plans require their own appeal form; needs per-payer templates and pdf-lib, sharing plumbing with the PA-drafting item ([docs/pa-drafting](docs/pa-drafting/)). *Full text: archive.*
+- **PA appeal as a payer's own pre-filled PDF form.** Some plans require their own appeal form; needs per-payer templates and pdf-lib, sharing plumbing with the PA-drafting item ([docs/research/pa-drafting](docs/research/pa-drafting/)). *Full text: archive.*
 - **Dynamic per-medication PA generation — stacked per drug, dosage-aware.** (User ask, 2026-08-24.) A draft generator per `paRequired` drug, parameterized by the chosen strength and quantity; check per class whether strength changes the form or criteria. *Full text: archive.*
 - **(medium) New candidate — perioperative/pre-post-surgery heart & lung medication management, starting with New York — asked by the user 2026-09-07, not yet scoped.** Asked by the user 2026-09-07, not scoped: perioperative beta-blockers, statins, anticoagulant bridging, pulmonary optimization. First check there is a real coverage/PA story here. *Full text: archive.*
 - **[Medium] Freshness re-check due for NY guides + oldest guides (surfaced 2026-09-24 web pass).** Diff the NY Medicaid cells against the current NYRx PDL revision; `md-menopause` and `va-diabetes` passed the 90-day mark on 2026-09-25. *Full text: archive.*
 
 ## Low
 
-Parked Low entries are in [the archive](docs/backlog-archive.md). Add new ones here.
+Parked Low entries are in [the archive](docs/logs/backlog-archive.md). Add new ones here.

@@ -9,6 +9,8 @@ rows file too unless the code that produced it changed (see reader_signatures) o
 --signatures prints the current signature of every reader.
 Layouts are documented in docs/data-audit.md ("Adding a document layout").
 """
+# That file is now docs/runbooks/data-audit.md. The docstring keeps the old path because editing it
+# would mark every cached document STALE_EXTRACTOR.
 from __future__ import annotations
 
 import argparse

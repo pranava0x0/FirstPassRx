@@ -53,7 +53,7 @@ npm run priorities:build && npm run priorities:check
 
 Signal sources (Medicaid State Drug Utilization, CMS spending, Washington OIC prior-authorization
 report, CDC BRFSS, FDA NDC) are pinned in `scripts/data/priorities/signal-sources.json`; a new
-year means a new URL there, then `--refresh`. `docs/prescribing-priorities.md` has the method.
+year means a new URL there, then `--refresh`. `docs/research/prescribing-priorities.md` has the method.
 
 ### A new state
 

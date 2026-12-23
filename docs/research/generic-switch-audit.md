@@ -1,6 +1,6 @@
 # Generic-switch audit: ten top brands
 
-As of 2026-12-22. Scope: the ten brands in the [FDA generic shortlist](priority-lists.md#top-10-fda-generic-approval-research-candidates), same molecule, form and strength only. No other-molecule or other-brand switches. No savings claims.
+As of 2026-12-22. Scope: the ten brands in the [FDA generic shortlist](../generated/priority-lists.md#top-10-fda-generic-approval-research-candidates), same molecule, form and strength only. No other-molecule or other-brand switches. No savings claims.
 
 ## What counts as "sold"
 
