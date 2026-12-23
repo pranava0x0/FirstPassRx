@@ -65,6 +65,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## High
 
+- **De-duplicate `sources/`.** (2026-12-23) 2.3 GB on disk, about 1.9 GB of it byte-identical copies under different names (114 groups by sha256). Keep one file per hash, point every manifest id at it, have the archiver register a known hash against the existing file, update every manifest reader, and add a test that fails on two files with one hash. Its own PR, after PA-noted alternatives. **Impact: high. Effort: medium.**
 - **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
