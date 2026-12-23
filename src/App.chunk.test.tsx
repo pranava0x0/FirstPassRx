@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
-// A lane whose chunk cannot load says so and offers a reload. This also fails if the lane stops being lazy:
+// A lane whose chunk cannot load says so and offers a retry or a reload. This also fails if the lane stops being lazy:
 // a static import of the failing module would break the whole app.
 vi.mock('./components/MedicationMap', () => {
   throw new Error('chunk gone')

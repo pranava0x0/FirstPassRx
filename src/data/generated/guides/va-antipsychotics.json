@@ -710,8 +710,8 @@
         },
         {
           "drug": "Zyprexa (brand olanzapine) tablet",
-          "outcome": "nonformulary",
-          "reason": "Brand Zyprexa is not printed on Sentara's list (10/26/2026); generic olanzapine is listed.",
+          "outcome": "pa",
+          "reason": "Brand Zyprexa is not listed (generic olanzapine is); a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-antipsychotics-sentara-community-formulary-2026-11"
           ]
@@ -1321,9 +1321,10 @@
         },
         {
           "drug": "Risperdal Consta (risperidone)",
-          "note": "Listed, age limit; service authorization required under age 18 only (Virginia PDL p.31).",
+          "note": "Listed, age limit and quantity limit; service authorization required under age 18 only (Virginia PDL p.31).",
           "sourceIds": [
-            "va-antipsychotics-va-pdl-criteria-2026-10-01"
+            "va-antipsychotics-va-pdl-criteria-2026-10-01",
+            "va-antipsychotics-aetna-better-health-export-2026-11"
           ]
         },
         {
@@ -1335,9 +1336,10 @@
         },
         {
           "drug": "Uzedy (risperidone subcutaneous)",
-          "note": "Listed, age limit; quantity limit on 150 mg/0.42 mL; service authorization required under age 18 only (Virginia PDL p.31).",
+          "note": "Listed, age limit; service authorization required under age 18 only (Virginia PDL p.31).",
           "sourceIds": [
-            "va-antipsychotics-va-pdl-criteria-2026-10-01"
+            "va-antipsychotics-va-pdl-criteria-2026-10-01",
+            "va-antipsychotics-aetna-better-health-export-2026-11"
           ]
         },
         {
@@ -1372,7 +1374,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics for ages 0-17, preferred and non-preferred, require a clinical SA] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
+      "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics for ages 0-17, preferred and non-preferred, require a clinical SA] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: Aetna's export prints a quantity limit on Risperdal Consta and none on Uzedy]",
       "sourceIds": [
         "va-antipsychotics-aetna-better-health-export-2026-11",
         "va-antipsychotics-va-pdl-criteria-2026-10-01"
@@ -2050,7 +2052,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-next11-2026-10",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
