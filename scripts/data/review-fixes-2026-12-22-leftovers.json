@@ -1,0 +1,875 @@
+[
+ {
+  "guideId": "ny-inhalers",
+  "payerId": "ny-uhc-commercial",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "The brand products SPIRIVA HANDIHALER and SPIRIVA RESPIMAT are both Tier 2 with no PA/exclusion flag, while the generic 'tiotropium bromide monohydrate' is marked 'E' (may be excluded from coverage or subject to Prior Authorization in CT, NJ and NY) -- the reverse of typical generic preference, so brand SPIRIVA is the practical preferred pick for NY members on this plan. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "md-inhalers",
+  "payerId": "uhc-md",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "il-inhalers",
+  "payerId": "molina-il",
+  "classId": "lama",
+  "why": "the list prefers both the generic capsule and the brand, so it is not brand over generic",
+  "op": "setField",
+  "field": "boglActive",
+  "value": false
+ },
+ {
+  "guideId": "il-inhalers",
+  "payerId": "molina-il",
+  "classId": "lama",
+  "why": "the list prefers both the generic capsule and the brand, so it is not brand over generic",
+  "op": "setField",
+  "field": "boglNote",
+  "value": null
+ },
+ {
+  "guideId": "ny-doac",
+  "payerId": "ny-uhc-commercial",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban",
+  "patch": {
+   "note": "Tier 2, QL - clean covered generic, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ny-doac",
+  "payerId": "ny-anthem-bcbs",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban oral tablet (generic)",
+  "patch": {
+   "note": "Tier 2, QL, no PA/step -- AB-rated generic for Xarelto, same tier as Eliquis. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "pa-doac",
+  "payerId": "ibx-commercial",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban (generic Xarelto)",
+  "patch": {
+   "note": "Generic (G) tier, no PA listed. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "md-doac",
+  "payerId": "uhc-md",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "md-doac",
+  "payerId": "medicare-partd",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban (Oral Tablet, generic Xarelto)",
+  "patch": {
+   "note": "Tier 3 - Preferred Brand tier (this plan lists some higher-cost generics at Tier 3), quantity limit applies (max 1-2 tablets/day depending on strength), no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "fl-inhalers",
+  "payerId": "uhc-fl",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "fl-doac",
+  "payerId": "uhc-fl",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "oh-inhalers",
+  "payerId": "uhc-oh",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "oh-doac",
+  "payerId": "uhc-oh",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "nc-inhalers",
+  "payerId": "uhc-nc",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "nc-doac",
+  "payerId": "uhc-nc",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "mi-inhalers",
+  "payerId": "uhc-mi",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "mi-doac",
+  "payerId": "uhc-mi",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ga-inhalers",
+  "payerId": "uhc-ga",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "ga-doac",
+  "payerId": "caresource-ga",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "Rivaroxaban (generic)",
+  "patch": {
+   "note": "Tier 1, no restriction (PDF p.12); strength not printed, and brand Xarelto 10/15/20 mg is listed separately, so the generic may cover only some strengths. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ga-doac",
+  "payerId": "uhc-ga",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "wa-inhalers",
+  "payerId": "uhc-wa",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "wa-doac",
+  "payerId": "uhc-wa",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "tn-inhalers",
+  "payerId": "uhc-tn",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "tn-doac",
+  "payerId": "uhc-tn",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ky-inhalers",
+  "payerId": "uhc-ky",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "ky-doac",
+  "payerId": "uhc-ky",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ky-antiplatelets",
+  "payerId": "uhc-ky",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "fl-antiplatelets",
+  "payerId": "uhc-fl",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "oh-antiplatelets",
+  "payerId": "uhc-oh",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "ga-antiplatelets",
+  "payerId": "uhc-ga",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "in-inhalers",
+  "payerId": "uhc-in",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "in-doac",
+  "payerId": "uhc-in",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "in-antiplatelets",
+  "payerId": "uhc-in",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "mn-inhalers",
+  "payerId": "uhc-mn",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "mn-doac",
+  "payerId": "uhc-mn",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "mn-antiplatelets",
+  "payerId": "uhc-mn",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "sc-inhalers",
+  "payerId": "uhc-sc",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "sc-doac",
+  "payerId": "uhc-sc",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "sc-antiplatelets",
+  "payerId": "uhc-sc",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "la-inhalers",
+  "payerId": "uhc-la",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "la-doac",
+  "payerId": "uhc-la",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "la-antiplatelets",
+  "payerId": "uhc-la",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "ar-inhalers",
+  "payerId": "uhc-ar",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "ar-doac",
+  "payerId": "uhc-ar",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ar-antiplatelets",
+  "payerId": "uhc-ar",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "id-inhalers",
+  "payerId": "uhc-id",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "id-doac",
+  "payerId": "uhc-id",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "id-antiplatelets",
+  "payerId": "uhc-id",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "mt-inhalers",
+  "payerId": "uhc-mt",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "mt-doac",
+  "payerId": "uhc-mt",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "mt-antiplatelets",
+  "payerId": "uhc-mt",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "ak-inhalers",
+  "payerId": "uhc-ak",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "ak-doac",
+  "payerId": "uhc-ak",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ak-antiplatelets",
+  "payerId": "uhc-ak",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "wi-inhalers",
+  "payerId": "uhc-wi",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "wi-doac",
+  "payerId": "uhc-wi",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "wi-antiplatelets",
+  "payerId": "uhc-wi",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "wv-inhalers",
+  "payerId": "uhc-wv",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "wv-doac",
+  "payerId": "uhc-wv",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "wv-antiplatelets",
+  "payerId": "uhc-wv",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "ne-inhalers",
+  "payerId": "uhc-ne",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "ne-doac",
+  "payerId": "uhc-ne",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "ne-antiplatelets",
+  "payerId": "uhc-ne",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "me-inhalers",
+  "payerId": "uhc-me",
+  "classId": "lama",
+  "why": "the generic is the HandiHaler capsule, not Respimat",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic."
+ },
+ {
+  "guideId": "me-doac",
+  "payerId": "uhc-me",
+  "classId": "doac-anticoagulant",
+  "why": "only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics",
+  "op": "editItem",
+  "collection": "alternatives",
+  "drug": "rivaroxaban tablet (generic Xarelto)",
+  "patch": {
+   "note": "Tier 2, quantity limit applies, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension."
+  }
+ },
+ {
+  "guideId": "me-antiplatelets",
+  "payerId": "uhc-me",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "md-antiplatelets",
+  "payerId": "uhc-md",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "ny-antiplatelets",
+  "payerId": "ny-uhc-commercial",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "nc-antiplatelets",
+  "payerId": "uhc-nc",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "mi-antiplatelets",
+  "payerId": "uhc-mi",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "wa-antiplatelets",
+  "payerId": "uhc-wa",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "tn-antiplatelets",
+  "payerId": "uhc-tn",
+  "classId": "clopidogrel",
+  "why": "the list prints brand Plavix as tier E (p. 17)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Plavix (clopidogrel) 75 mg",
+   "outcome": "nonformulary",
+   "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+   "sourceIds": [
+    "uhc-commercial-pdl-2026"
+   ]
+  }
+ },
+ {
+  "guideId": "va-potassium",
+  "payerId": "uhc-community",
+  "classId": "potassium-chloride",
+  "why": "Pokonza is listed with PA and a quantity limit (p. 140)",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "Pokonza (potassium chloride)",
+   "outcome": "pa",
+   "reason": "Prior authorization and a quantity limit (PDL p. 140)",
+   "sourceIds": [
+    "uhc-community-pdl-2026"
+   ]
+  }
+ }
+]

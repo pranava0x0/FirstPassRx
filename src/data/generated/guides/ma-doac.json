@@ -238,7 +238,7 @@
         },
         {
           "drug": "rivaroxaban 10/15/20 mg tablet / starter pack (Xarelto)",
-          "note": "no PA, brand preferred (BP), allowable 90-day supply (A90)",
+          "note": "no PA, brand preferred (BP) over the generic",
           "sourceIds": [
             "masshealth-doac-source-202609"
           ]
@@ -256,7 +256,7 @@
         {
           "drug": "dabigatran oral pellet (Pradaxa)",
           "outcome": "pa",
-          "reason": "PA requires documented inadequate response, adverse drug reaction, or contraindication to one of: rivaroxaban oral suspension or Xarelto tablets",
+          "reason": "For ages 3 months to under 12 years, after at least 5 days of injectable anticoagulation, with a failed trial of or reason against rivaroxaban suspension or Xarelto tablets. From age 8, also a failed trial of dabigatran capsules or a swallowing problem.",
           "sourceIds": [
             "masshealth-doac-source-202609"
           ]
@@ -315,7 +315,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug (PD); Brand Preferred over generic (BP) -- no PA required for the preferred brand",
       "verification": "verified",
-      "verificationNote": "Read directly from MassHealth Drug List (MHDL, Conduent-administered) Table 58 'Anticoagulants and Antiplatelet Agents,' the oral anticoagulant section, at https://mhdl.pharmacy.services.conduent.com/MHDL/pubtheradetail.do?id=110, showing 'Last Revised Date: 05/2026' (page last updated 09/08/26). Confirmed the correct table id by first fetching the previously-cited id=23 (confirmed to be 'Table 23: Respiratory Agents - Inhaled,' not anticoagulants, per this session's known-gotcha note) then locating id=110 via web search results explicitly describing Eliquis/dabigatran/Xarelto/rivaroxaban PA criteria. Confirmed verbatim off the table and its legend: apixaban/Eliquis carries 'PD' and 'BP' codes (no PA); dabigatran capsule is coded '#' (brand requires PA, generic does not) plus 'M90'; dabigatran oral pellet and edoxaban/Savaysa require PA with quoted step-therapy-style criteria naming specific comparator agents; rivaroxaban/Xarelto's standard 10/15/20mg tablets and starter pack are BP/no-PA, while its 2.5mg tablet (PA if >2 units/day) and oral suspension (PA if age >=18) require PA. Inferred (marked partial in spirit, not verbatim on the page): the representative 5mg BID strength/sig for apixaban is standard FDA-labeled AFib/VTE-treatment dosing, not itself printed as a sig string in the table (MHDL therapeutic-class tables show PA/tier codes, not prescribing directions). Warfarin appears in the same source table but was excluded from this record since it is not a direct oral anticoagulant (DOAC), which is the scope of the doac-anticoagulant class. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)]",
+      "verificationNote": "Read directly from MassHealth Drug List (MHDL, Conduent-administered) Table 58 'Anticoagulants and Antiplatelet Agents,' the oral anticoagulant section, at https://mhdl.pharmacy.services.conduent.com/MHDL/pubtheradetail.do?id=110, showing 'Last Revised Date: 05/2026' (page last updated 09/08/26). Confirmed the correct table id by first fetching the previously-cited id=23 (confirmed to be 'Table 23: Respiratory Agents - Inhaled,' not anticoagulants, per this session's known-gotcha note) then locating id=110 via web search results explicitly describing Eliquis/dabigatran/Xarelto/rivaroxaban PA criteria. Confirmed verbatim off the table and its legend: apixaban/Eliquis carries 'PD' and 'BP' codes (no PA); dabigatran capsule is coded '#' (brand requires PA, generic does not) plus 'M90'; dabigatran oral pellet and edoxaban/Savaysa require PA with quoted step-therapy-style criteria naming specific comparator agents; rivaroxaban/Xarelto's standard 10/15/20mg tablets and starter pack are BP/no-PA, while its 2.5mg tablet (PA if >2 units/day) and oral suspension (PA if age >=18) require PA. Inferred (marked partial in spirit, not verbatim on the page): the representative 5mg BID strength/sig for apixaban is standard FDA-labeled AFib/VTE-treatment dosing, not itself printed as a sig string in the table (MHDL therapeutic-class tables show PA/tier codes, not prescribing directions). Warfarin appears in the same source table but was excluded from this record since it is not a direct oral anticoagulant (DOAC), which is the scope of the doac-anticoagulant class. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: Table 58 marks the 10, 15 and 20 mg tablets brand preferred only, with no 90-day code] [Audit 2026-12-23: The Table 58 criteria also limit the pellets by age, which was left out]",
       "sourceIds": [
         "masshealth-doac-source-202609"
       ],

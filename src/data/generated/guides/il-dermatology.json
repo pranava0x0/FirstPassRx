@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -1785,7 +1785,7 @@
         "inn": "Triamcinolone acetonide ointment",
         "brand": null,
         "genericAvailable": true,
-        "strength": "0.1% (PDL line 'OINT 0.1%' shows strength)",
+        "strength": "0.1% ointment (PDL p. 74)",
         "sig": "Apply a thin film to affected skin 2 to 3 times daily; avoid long use on the face or skin folds (label).",
         "sigShort": "Thin film BID-TID",
         "plainSig": "Rub a thin layer on the rash two or three times a day."
@@ -1793,80 +1793,81 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P (Preferred)",
+      "tier": "Preferred (PDL p. 74)",
       "alternatives": [
         {
           "drug": "Hydrocortisone valerate cream",
-          "note": "Preferred, QL 1.5 GM daily, page 73",
+          "note": "Preferred; QL 1.5 g per day (PDL p. 73)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Mometasone furoate cream/ointment/solution",
-          "note": "Preferred, page 73",
+          "note": "Preferred (PDL p. 73)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Betamethasone valerate cream",
-          "note": "Preferred, page 71",
+          "note": "Preferred (PDL p. 72)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Clobetasol propionate 0.05% cream",
-          "note": "Preferred, page 72",
+          "note": "Preferred (PDL p. 72)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Halobetasol propionate cream/ointment/foam",
-          "note": "Preferred, page 72",
+          "note": "Cream and ointment preferred (PDL p. 73); the foam and 0.05% lotion are listed NP",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fluocinonide cream/ointment/solution",
-          "note": "Preferred, page 72",
+          "note": "Preferred (PDL p. 73)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Desonide cream",
-          "note": "Preferred, page 72",
+          "note": "Preferred (PDL p. 72)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Hydrocortisone 2.5% (RX/OTC)",
-          "note": "Preferred, RX/OTC, page 73",
+          "note": "Preferred; 1% strength is also RX/OTC (PDL p. 73)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. Topical steroid table read on PDF pp. 71-74 (layout extraction). Triamcinolone ointment rows are P on p. 74. Triamcinolone cream row was not cleanly isolated, so the strength shown is the ointment row. Many higher-potency rows (desoximetasone, hydrocortisone butyrate, Ultravate, Topicort) are NP or NF and are not listed as alternatives.",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 72-74). Triamcinolone 0.1% cream and ointment rows are both preferred (p. 74).",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "topical-nonsteroid",
@@ -1874,63 +1875,57 @@
         "inn": "Tacrolimus (topical) ointment",
         "brand": null,
         "genericAvailable": true,
-        "strength": "0.03% (PDL line 'PROTOPIC OINT 0.03%')",
+        "strength": "0.03% (PDL row for tacrolimus ointment prints no strength)",
         "sig": "Apply a thin layer to affected skin twice daily; stop when the eczema clears (label).",
         "sigShort": "Thin layer BID",
         "plainSig": "Rub a thin layer on the eczema twice a day."
       },
-      "preferredRestriction": "PA required (page 74)",
+      "preferredRestriction": "PA required (PDL p. 75)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P with PA",
-      "alternatives": [
+      "tier": "Preferred with PA (PDL p. 75)",
+      "alternatives": [],
+      "paRequired": [
         {
-          "drug": "Protopic ointment 0.1% (tacrolimus)",
-          "note": "Not preferred (NP) on PDL, no PA printed, page 74",
+          "drug": "Zoryve 0.3% (roflumilast) cream/foam",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 76)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
-          "drug": "Zoryve 0.3% (roflumilast) cream/foam",
-          "note": "Not preferred (NP), page 70/71",
-          "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        }
-      ],
-      "paRequired": [
-        {
           "drug": "Pimecrolimus cream (Elidel)",
           "outcome": "pa",
-          "reason": "PA required (page 74)",
+          "reason": "PA required (PDL p. 75); Elidel brand is non-formulary",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Eucrisa (crisaborole) ointment",
           "outcome": "pa",
-          "reason": "PA required (page 75)",
+          "reason": "PA required (PDL p. 76)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. Read PDF p. 74 (Immunosuppressive Agents - Topical) and p. 75 (Eucrisa). Tacrolimus 0.03% ointment is P with PA. Opzelura (ruxolitinib cream) is NP on p. 74 and Vtama NP on p. 70. [Sonnet check 2026-10-31: barrier rule applied to both Meridian files. PDL legend: 'NP Non-Preferred: Drug is not preferred'; 'PA Prior Authorization: required before prescription can be filled'; 'NF Non-formulary: Drug is not included on the formulary'. So NP without a PA/ST flag goes in alternatives; paRequired holds only rows printing PA/ST or NF (quoted).]",
+      "verification": "partial",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 74-76). No agent in the class is free of PA, so the pick stays tacrolimus ointment with PA; Protopic brand is not printed.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "topical-acne",
@@ -1946,66 +1941,71 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P (Preferred)",
+      "tier": "Preferred (PDL p. 66)",
       "alternatives": [
         {
           "drug": "Benzoyl peroxide 10% gel",
-          "note": "Preferred line on PDF p. 66 (strength 10% not clearly isolated)",
+          "note": "Preferred (PDL p. 66)",
           "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Adapalene 0.3% gel",
-          "note": "Not preferred (NP), age limit at least 10 years old, page 66",
-          "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Clindamycin phosphate gel (Clindagel)",
-          "note": "Not preferred (NP), age limit at least 10 years old, page 66",
+          "note": "Generic gel preferred; age 10 and older; Clindagel brand is non-formulary (PDL p. 67)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tretinoin (Retin-A) cream/gel",
-          "note": "Not preferred (NP), age limit at least 10 years old, page 67",
+          "note": "Generic cream and gel preferred; age 10 and older; Retin-A brand is non-formulary (PDL pp. 67-68)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Adapalene 0.3% gel",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 66); age 10 and older",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Azelaic acid gel",
-          "note": "Not preferred (NP), page 75",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 76)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tazarotene cream/gel",
-          "note": "Not preferred (NP), page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. Acne rows read from layout extraction on PDF pp. 66-68 and 75. Benzoyl peroxide 5% gel is the only preferred topical acne product clearly isolated on the page. Clindamycin/benzoyl peroxide and adapalene/benzoyl peroxide combinations are NP or age-limited. Winlevi (clascoterone) NP on p. 68. Dapsone topical NP on p. 67 and Aczone NF.",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 66-76). Generic clindamycin gel and tretinoin are preferred with an age limit of 10 and up; their brands are non-formulary.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "ad-biologic",
@@ -2018,50 +2018,52 @@
         "sigShort": "600 mg once, then 300 mg q2wk",
         "plainSig": "Two shots to start, then one shot every 2 weeks."
       },
-      "preferredRestriction": "PA required (page 74); specialty pharmacy (SP) and maintenance product (MP)",
+      "preferredRestriction": "PA required (PDL p. 74); specialty pharmacy (SP) and maintenance product (MP)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P with PA (SP; MP; PA)",
-      "alternatives": [
+      "tier": "Preferred with PA (PDL p. 74); specialty pharmacy",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Adbry (tralokinumab) prefilled syringe",
-          "note": "Not preferred (NP), SP; MP, no PA printed, page 74",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 74); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Cibinqo (abrocitinib) tablets",
-          "note": "Not preferred (NP), SP, no PA printed, page 74",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 74); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Dupixent autoinjector pen",
           "outcome": "pa",
-          "reason": "PA required (SP; MP; PA) (page 74)",
+          "reason": "PA required (PDL p. 74); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. Dupixent rows on PDF p. 74 and p. 220. The prefilled syringe and pen are listed P with PA; a second Dupixent row is NP. Strength is not printed on the PDL. Adbry and Cibinqo are NP. Rinvoq (upadacitinib) is NP on p. 7 for RA; not repeated here. [Sonnet check 2026-10-31: barrier rule applied to both Meridian files. PDL legend: 'NP Non-Preferred: Drug is not preferred'; 'PA Prior Authorization: required before prescription can be filled'; 'NF Non-formulary: Drug is not included on the formulary'. So NP without a PA/ST flag goes in alternatives; paRequired holds only rows printing PA/ST or NF (quoted).]",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 74). Every listed agent needs PA; the Dupixent 200 mg and 300 mg syringes are preferred with PA.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "topical-steroid",
@@ -3122,15 +3124,6 @@
       "accessed": "2026-10-31"
     },
     {
-      "id": "meridian-next11-2026-10",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-next11-2026-10",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -3165,6 +3158,14 @@
       "url": "https://www.aetnabetterhealth.com/content/dam/aetna/medicaid/pdfs/formulary/guidelines/Cibinqo-Aetna-IL-Medicaid-Policy-ua.pdf",
       "accessed": "2026-11-04",
       "effectiveDate": "2026-06-01"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

@@ -77,12 +77,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian PDL",
       "sourceIds": [
-        "meridian-ssris-source-2026-07"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -178,15 +178,6 @@
       "accessed": "2026-07-21"
     },
     {
-      "id": "meridian-ssris-source-2026-07",
-      "label": "Meridian Preferred Drug List (PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-21"
-    },
-    {
       "id": "molina-il-ssris-source-2026-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), July 2026 - September 2026",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -220,6 +211,14 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [
@@ -826,155 +825,159 @@
         "sigShort": "50 mg QD",
         "plainSig": "One pill a day; it takes a few weeks to work."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Preferred; QL 4 per day for sertraline tablets (PDL p. 29)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "Citalopram (tablet 10/20/40 mg, oral solution)",
-          "note": "Preferred (P) generic on the Meridian PDL, no PA; same tier as sertraline, quantity-limited by strength.",
+          "note": "Preferred; tablet QL 1 to 4 per day by strength (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Escitalopram (tablet 5/10/20 mg, oral solution)",
-          "note": "Preferred (P) generic on the Meridian PDL, no PA; same tier as sertraline, quantity-limited by strength.",
+          "note": "Preferred; tablet QL 1 to 1.5 per day by strength (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fluoxetine (capsule 10/20/40 mg, tablet 10/20/60 mg, oral solution)",
-          "note": "Preferred (P) generic on the Meridian PDL, no PA; same tier as sertraline, quantity-limited by strength.",
+          "note": "Preferred; quantity limit by strength (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fluvoxamine (immediate-release tablet 25/50/100 mg)",
-          "note": "Preferred (P) generic on the Meridian PDL, no PA; the once-daily extended-release capsule (CP24) form of fluvoxamine is Non-Preferred instead.",
+          "note": "Preferred; QL 2 to 3 per day (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Paroxetine (immediate-release tablet 10/20/30/40 mg, oral suspension)",
-          "note": "Preferred (P) generic on the Meridian PDL, no PA; the controlled-release (TB24) tablet form of paroxetine is Non-Preferred instead.",
+          "note": "Preferred; tablet QL 2 to 6 per day by strength (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Celexa (brand)",
-          "note": "Non-Preferred (NP) tier on the Meridian PDL. Each brand NDC still carries its own quantity limit and maintenance-product flag (not blocked outright, no PA stated) — the PDL simply directs the pharmacist to dispense the equivalent generic, which is Preferred.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Lexapro (brand)",
-          "note": "Non-Preferred (NP) tier on the Meridian PDL. Each brand NDC still carries its own quantity limit and maintenance-product flag (not blocked outright, no PA stated) — the PDL simply directs the pharmacist to dispense the equivalent generic, which is Preferred.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Paxil/Paxil CR (brand)",
-          "note": "Non-Preferred (NP) tier on the Meridian PDL. Each brand NDC still carries its own quantity limit and maintenance-product flag (not blocked outright, no PA stated) — the PDL simply directs the pharmacist to dispense the equivalent generic, which is Preferred.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Pexeva (brand)",
-          "note": "Non-Preferred (NP) tier on the Meridian PDL. Each brand NDC still carries its own quantity limit and maintenance-product flag (not blocked outright, no PA stated) — the PDL simply directs the pharmacist to dispense the equivalent generic, which is Preferred.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Prozac (brand)",
-          "note": "Non-Preferred (NP) tier on the Meridian PDL. Each brand NDC still carries its own quantity limit and maintenance-product flag (not blocked outright, no PA stated) — the PDL simply directs the pharmacist to dispense the equivalent generic, which is Preferred.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "citalopram capsule (generic)",
-          "note": "Non-Preferred (NP) tier, no PA stated; the immediate-release tablet/solution/concentrate form of each same molecule is the Preferred form instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "fluoxetine delayed-release weekly capsule (generic)",
-          "note": "Non-Preferred (NP) tier, no PA stated; the immediate-release tablet/solution/concentrate form of each same molecule is the Preferred form instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "fluvoxamine ER capsule (generic)",
-          "note": "Non-Preferred (NP) tier, no PA stated; the immediate-release tablet/solution/concentrate form of each same molecule is the Preferred form instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "paroxetine CR tablet (generic)",
-          "note": "Non-Preferred (NP) tier, no PA stated; the immediate-release tablet/solution/concentrate form of each same molecule is the Preferred form instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "sertraline capsule (generic)",
-          "note": "Non-Preferred (NP) tier, no PA stated; the immediate-release tablet/solution/concentrate form of each same molecule is the Preferred form instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Zoloft (sertraline brand, standard tablet strength and one oral-concentrate NDC)",
-          "note": "Non-Preferred (NP) tier, not excluded; generic sertraline is Preferred instead.",
-          "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Zoloft oral concentrate (specific higher-strength NDC)",
-          "outcome": "nonformulary",
-          "reason": "Marked NF (Non-Formulary) on the Meridian PDL, distinct from the plain Restricted Zoloft concentrate NDC — excluded from the formulary entirely; accessing it requires a benefit-exception prior-authorization request with documented trial and failure of formulary SSRI agents.",
+          "drug": "Celexa (brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Lexapro (brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Paxil/Paxil CR (brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28); Paxil suspension is Non-formulary",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Prozac (brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28-29)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "citalopram capsule (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "fluoxetine delayed-release weekly capsule (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "fluvoxamine ER capsule (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "paroxetine CR tablet (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 28)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "sertraline capsule (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 29)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Zoloft (sertraline brand, standard tablet strength and one oral-concentrate NDC)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 29)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Zoloft oral concentrate (specific higher-strength NDC)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 29); no separate Non-formulary concentrate row is printed",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Zoloft tablets 25 mg and 100 mg (brand)",
           "outcome": "nonformulary",
-          "reason": "Marked NF (Non-Formulary) on the Meridian PDL — excluded from the formulary entirely; requires a benefit-exception prior-authorization request with documented trial and failure of formulary SSRI agents (generic sertraline tablets are Preferred and unrestricted).",
+          "reason": "Non-formulary: benefit exception required (PDL p. 29); this is the 25 mg row, other Zoloft tablets are Not preferred (PA required)",
           "sourceIds": [
-            "meridian-ssris-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred Drug (P) — no prior authorization; quantity-limited per FDA-recommended dosing",
+      "tier": "Preferred generic (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian (Illinois Medicaid) Preferred Drug List PDF, 'IL MHP Medicaid Updated December 1, 2024' footer visible on every page. Pages 3-4 give the legend (P=Preferred, NP=Non-Preferred, PA=Prior Authorization, QL=Quantity Limit, SP=Specialty, ST=Step Therapy, MP=Maintenance Product/90-day supply, NF=Non-Formulary) and confirm PA is a distinct flag from NP -- none of the oral-SSRI rows on pages 27-28 (the 'Selective Serotonin Reuptake Inhibitors (SSRIs)' section, immediately following MAOIs and NMDA antagonists, immediately before 'Serotonin Modulators') carry a PA or ST flag. Confirmed verbatim: citalopram, escitalopram, fluoxetine, fluvoxamine (immediate-release tablets only), paroxetine (immediate-release tablet/suspension only), and sertraline (concentrate + tablet, not capsule) are all tier P with only QL/MP annotations -- a fully generic-preferred class with no PA barrier on any first-line oral SSRI. Also confirmed verbatim: two specific Zoloft brand NDCs (an oral-concentrate strength and the 25 mg/100 mg tablet strengths) carry NF (true non-formulary exclusion) with no QL/MP, versus all other brand entries (Celexa, Lexapro, Paxil, Pexeva, Prozac, most Zoloft NDCs) which carry NP plus their own QL/MP -- read as still-dispensable non-preferred tier, not a coverage barrier, consistent with this document's own distinction between NP and NF. Inferred, not read verbatim: sertraline was chosen as the single 'preferredAgent' representative (matching this app's convention for this class) since the PDL itself treats all six SSRI generics as equally preferred with no single top pick distinguished within the class; the representative strength (50 mg) and sig are a standard clinical convention, not printed on the PDL row (the sertraline TABS PO line carries no strength column, implying all marketed strengths are covered at the P tier).",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 28-29). Brand and non-preferred forms now sit under PA per the legend; Pexeva is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-ssris-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-ssris-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-ssris-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "molina-il",
