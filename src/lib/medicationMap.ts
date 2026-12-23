@@ -7,6 +7,7 @@ import {
   coverageDenied,
   coverageUnconfirmed,
   alternativeBarrier,
+  classWideConditionalRule,
   classWideRule,
   alternativeNeedsReview,
   preferredPaItem,
@@ -257,7 +258,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     )
     .map((a) => a.drug)
   // A rule printed for the whole class leaves no listed alternative clear of it.
-  const classWide = !!classWideRule(record)
+  const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
   const clear = classWide ? [] : [...new Set(alternatives)]
   if (review && needsReview)
     return {

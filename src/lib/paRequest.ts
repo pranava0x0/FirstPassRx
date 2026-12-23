@@ -115,7 +115,7 @@ const ALT_NOT_COVERED = /^\s*(?:Tier \d\s*(?:\/\s*|\s+))?non[- ]?formulary\b/i
 // Requirements written without the words PA or step: "trial and failure of a preferred TNF blocker",
 // "requires a failed trial of one preferred agent", "class criteria apply" (Nebraska), "two-triptan trial requirement",
 // "Preferred after trial of or intolerance to Lantus", "after 2 adequate trials of at least two preferred triptans".
-const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b|\bafter\b[^.;]{0,90}\b(?:trials?|treatment failure|intolerance)\b/i
+const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b|\bafter\b[^.;]{0,90}\b(?:trials?|treatment failure|intolerance)\b|\bafter (?:the )?failure of\b|\bafter a failed\b|\bcriteria apply\b[^;]{0,120}\btrial of\b/i
 
 /** Clauses that speak of another product, a page, or a negated list, removed before looking for a requirement. */
 function ownRequirementText(note: string): string {
@@ -143,6 +143,8 @@ const CLASS_WIDE = new RegExp(
     // "applies to all drugs in this class", "every GLP-1/dual-agonist agent", "all antipsychotic use". Not
     // "all denosumab products": that is one molecule's products, and the class can list another drug.
     String.raw`\b(?:all|every)\s+(?:[\w/-]+[ -]){0,2}(?:drugs?|agents?|medications?|use|claims)\b`,
+    // "Age limits apply to all products, preferred included"
+    String.raw`\bapply to all products, preferred included\b`,
     // "every acute gepant and ditan on this plan needs PA", "all listed gepants need PA", "every ... line carries PA"
     String.raw`\b(?:all|every)\b[^.;:]{0,120}?\b(?:needs?|requires?|carr(?:y|ies))\s+(?:a\s+)?(?:clinical\s+)?(?:PA|prior auth\w*)\b`,
     String.raw`\bPA required (?:on|for) every\b`,
@@ -160,6 +162,12 @@ const CLASS_WIDE = new RegExp(
 export function classWideRule(record: FormularyRecord): string | undefined {
   const text = record.preferredRestriction
   return text && CLASS_WIDE.test(text) && preferredPaItem(record) ? text : undefined
+}
+
+/** The same, for a rule that binds only some patients ("PA for members under 18 (all agents)"). */
+export function classWideConditionalRule(record: FormularyRecord): string | undefined {
+  const text = record.preferredRestriction
+  return text && CLASS_WIDE.test(text) && conditionalPaItem(record) && !preferredPaItem(record) ? text : undefined
 }
 
 // A requirement tied to an age, a diagnosis or another drug: the clause names PA or step and a condition.
