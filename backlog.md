@@ -80,23 +80,24 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
-- **Illinois Aetna `paRequired` rows still cite the "HFS convention".** (2026-12-23) Suvorexant and testosterone among them; cite the plan PDL page instead. Their page numbers follow October's PDL and `sources/` now holds November's. **Impact: low. Effort: low.**
-- **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
+- **Some Aetna Illinois references are still labelled July 2026.** (2026-12-23) Menopause, NSAIDs,
+  inhalers, ACE, diabetes, SSRI and constipation guides cite the file `sources/` now holds as the
+  November edition. Check their page numbers against November, then relabel. **Impact: low. Effort: low.**
 - **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
 - **Unsettled barrier notes left as alternatives** (2026-12-23, low). 289 listings whose wording says
   "may apply", "contingent", depends on plan design or is otherwise open; reasons are grouped in
   `src/lib/alternativeBarriers.reviewed.txt`. Settle the Arkansas "may apply" and Washington
   "contingent" keys first. **Impact: low. Effort: medium.**
-- **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
-  HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior
-  Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
-  administrator to say whether a diagnosis, sex or dose limit needs a submitted request.
-  **Impact: low. Effort: low.**
-- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22; most fixed 2026-12-23)
-  A brand row that states no route (ONZETRA XSAIL, a nasal powder) still answers a tablet claim,
-  and an ID preferred row with its own superscript PC reads as PA even where the criteria may ask
-  only for a diagnosis code (tadalafil). **Impact: low. Effort: medium.**
+- **Four Nebraska CL picks left partial.** (2026-12-22; three settled 2026-12-23) Testim and both
+  HIV picks carry a diagnosis requirement and the vancomycin capsule prints no criteria at all. Read:
+  the December PDL, the claim limitations file (12/1/2026), the PA process and PDL guideline sheets,
+  the claims submission manual and 471 NAC 16. None says whether the diagnosis goes on the claim or
+  in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
+- **Idaho picks that need only a diagnosis code still read as a review.** (2026-12-23) Ozempic,
+  lubiprostone and others say "Clinical criteria", which the app counts as a barrier, while the PDL
+  (p.1) asks for an ICD-10 code on record or on the claim. Decide the wording and status. **Impact:
+  medium. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
