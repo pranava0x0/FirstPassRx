@@ -211,6 +211,14 @@ describe('ResultCard plan note on the hero', () => {
     expect(hero(idaho)?.textContent).toContain('Plan note: Diagnosis code required')
   })
 
+  it('adds no line when coverage is not confirmed, where the card has its own wording', () => {
+    const kaiser = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+      .find((g) => g.id === 'md-osteoporosis')!
+      .records.find((r) => r.payerId === 'kpmidatlantic' && r.classId === 'rankl-inhibitor')!
+    expect(kaiser.preferredRestriction).toBeTruthy()
+    expect(hero(kaiser)?.textContent ?? '').not.toContain('Plan note:')
+  })
+
   it('adds no line when the pick has no restriction', () => {
     expect(hero(record())?.textContent).not.toContain('Plan note:')
   })

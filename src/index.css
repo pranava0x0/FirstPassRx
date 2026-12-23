@@ -706,6 +706,14 @@ button {
 .pa-summary b {
   font-weight: 600;
 }
+/* A long plan note keeps the card short; the full text is under "Coverage detail & full sources". */
+.pa-summary--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
 #rx-options {
   scroll-margin-top: 12px;
 }
