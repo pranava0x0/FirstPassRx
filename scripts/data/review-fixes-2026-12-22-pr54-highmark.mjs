@@ -16,7 +16,7 @@ const audit = (r, why) => { if (!r.verificationNote?.includes(why)) r.verificati
 const clop = 'highmark-bcbs-clopidogrel-2026-12'
 const c = cite('pa-antiplatelets', 'highmark-bcbs-newtopics-2026-10', clop,
   'hematological+agents%7cplatelet+aggregation+inhibitors+-+thienopyridine+agents', 'Highmark drug search: thienopyridine platelet inhibitors')
-Object.assign(c, { tier: 'Tier 1 / Formulary Generic Drug', verification: 'verified', sourceIds: [clop], lastReviewed: '2026-12-22' })
+Object.assign(c, { tier: 'Tier 1 / Formulary Generic Drug', verification: 'verified', sourceIds: [clop], coverageSourceIds: [clop], restrictionSourceIds: [clop], lastReviewed: '2026-12-22' })
 c.paRequired = [{ drug: 'Plavix (clopidogrel) 75 mg', outcome: 'nonformulary', reason: nonformulary, sourceIds: [clop] }]
 audit(c, 'the Highmark drug search lists clopidogrel 75 mg as Tier 1')
 
@@ -24,7 +24,7 @@ const k = 'highmark-bcbs-potassium-2026-12'
 const p = cite('pa-potassium', 'highmark-bcbs-newtopics-2026-10-update', k,
   'electrolyte+balance-nutritional+products%7cminerals+and+electrolytes+-+potassium%2c+oral', 'Highmark drug search: oral potassium')
 p.preferredAgent.inn = 'Potassium chloride crystalline extended-release tablet (generic Klor-Con M20)'
-Object.assign(p, { tier: 'Tier 1 / Formulary Generic Drug', verification: 'verified', sourceIds: [k], lastReviewed: '2026-12-22' })
+Object.assign(p, { tier: 'Tier 1 / Formulary Generic Drug', verification: 'verified', sourceIds: [k], coverageSourceIds: [k], restrictionSourceIds: [k], lastReviewed: '2026-12-22' })
 p.alternatives = [
   { drug: 'Potassium chloride ER capsule 8 mEq and 10 mEq', note: 'Tier 1 / Formulary Generic Drug; no restriction note', sourceIds: [k] },
   { drug: 'Potassium chloride ER tablet 8 mEq and 10 mEq', note: 'Tier 1 / Formulary Generic Drug; no restriction note', sourceIds: [k] },
