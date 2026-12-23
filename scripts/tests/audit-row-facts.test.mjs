@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from '../audit-row-facts.mjs'
 
 test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
   for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
@@ -51,4 +51,11 @@ test('a literal AGE flag remains an age restriction even without a PA flag', () 
   const facts = rowFacts({ flags: ['AGE'], notes: 'AGE (Min 6, Max 18)' })
   assert.equal(facts.ageLimit, true)
   assert.equal(facts.hasPa, false)
+})
+
+test('a daily-count PA is the only claim, or it is not', () => {
+  assert.equal(claimsOnlyDoseLimitPa('Preferred, no PA printed (p. 1); PA only above 1/day of 2.5, 5 or 10 mg (Optimal Dose List)'), true)
+  assert.equal(claimsOnlyDoseLimitPa('On the state Optimal Dose List: PA only above 1/day may apply.'), true)
+  assert.equal(claimsOnlyDoseLimitPa('PA required. PA only above 1/day of 10 mg'), false)
+  assert.equal(claimsOnlyDoseLimitPa('Preferred, no PA'), false)
 })

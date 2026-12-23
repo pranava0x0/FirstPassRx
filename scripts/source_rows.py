@@ -4341,6 +4341,147 @@ def extract_newmexico_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, A
     return rows, stats
 
 
+# ---------------------------------------------------------------- Connecticut Medicaid PDL
+# Four independent ruled columns per page, read down each column. Every product printed is preferred;
+# non-preferred products are not printed at all. A grey cell is a class heading, orange and centred
+# green cells are class notes, green or blue product cells mark step-therapy and clinical PA classes
+# (whose preferred products are exempt). A bold product is a preferred brand with a non-preferred
+# generic. Page 1's first column is the legend, not a product list.
+
+CT_GREY, CT_ORANGE, CT_GREEN, CT_BLUE = (0.75, 0.75, 0.75), (1.0, 0.8, 0.6), (0.84, 0.91, 0.79), (0.82, 0.89, 0.95)
+CT_QUALIFIER_RE = re.compile(r"\s*\(\s*(?:DX CODE REQ|not\b|\d{4,5}-\d{3,4}-\d)[^()]*\)", re.I)
+
+
+class ConnecticutState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.class_notes: list[str] = []
+        self.heading_open = False
+        self.rows: list[dict[str, Any]] = []
+        self.empty_classes: list[str] = []
+
+
+def parse_connecticut_cells(cells: list[tuple], state: ConnecticutState, page: int) -> None:
+    """One column, top to bottom: (text, bold, fill) for every non-blank cell."""
+    for text, bold, fill in cells:
+        if fill is not None and fill not in (CT_GREY, CT_ORANGE, CT_GREEN, CT_BLUE):
+            raise ValueError(f"Connecticut PDL p.{page}: unknown cell colour {fill} on {text!r}")
+        if fill == CT_GREY:
+            if state.heading_open:
+                state.section = f"{state.section} {text}"
+            else:
+                state.section, state.class_notes, state.heading_open = text, [], True
+            continue
+        if fill == CT_ORANGE or text == "(STEP THERAPY CATEGORY)":
+            state.class_notes.append(text.strip("()") if text.endswith(")") and text.startswith("(") else text)
+            continue
+        if not state.section:
+            raise ValueError(f"Connecticut PDL p.{page}: {text!r} has no class heading above it")
+        if text.startswith("***"):  # a notice, or a sub-label and form links, which are not kept
+            if "OPIOIDS MAY REQUIRE" in text or "REPATHA REQUIRES" in text:
+                state.class_notes.append(text.strip("* "))
+            continue
+        if text.startswith("All agents require"):
+            state.empty_classes.append(f"{state.section}: {text}")
+            state.heading_open = False
+            continue
+        state.heading_open = False
+        drug = text.rstrip("* ")
+        qualifiers = [q.strip()[1:-1].strip() for q in CT_QUALIFIER_RE.findall(drug)]
+        drug = norm_space(CT_QUALIFIER_RE.sub("", drug))
+        cut = drug.rfind("(")  # a long name is cut off at the cell's edge, mid-bracket
+        truncated = cut > drug.rfind(")")
+        if truncated:
+            drug = drug[:cut].rstrip()
+        notes = ["Preferred"]
+        if truncated:
+            notes.append("name cut off in the source")
+        if bold:
+            notes.append("Preferred brand whose generic is non-preferred (bold)")
+        notes.extend(qualifiers)
+        flags: list[str] = []
+        for note in state.class_notes:
+            if "OPIOIDS MAY REQUIRE" in note:
+                # Starts with "PA" so the auditor reads it as a conditional PA, which it is.
+                notes.append("PA may be required above a cumulative morphine milligram equivalent threshold")
+            elif note.startswith("REPATHA REQUIRES"):
+                if drug.startswith("REPATHA"):
+                    flags.append("PA")
+                    notes.append(note)
+            else:
+                notes.append(note)
+        state.rows.append({"drug": drug, "tier": None, "status": "Preferred", "notes": "; ".join(notes),
+                           "flags": flags, "section": state.section, "raw": text, "page": page,
+                           **({"genericNonPreferred": True} if bold else {})})
+
+
+def connecticut_spans(page: Any) -> list[tuple]:
+    """page_spans() from the text-drawing runs: `get_text` merges a clipped name with the cell to its
+    right into one span."""
+    out = []
+    for run in page.get_texttrace():
+        text = "".join(chr(char[0]) for char in run["chars"])
+        if text.strip():
+            x0, y0, x1, y1 = run["bbox"]
+            out.append((x0, y0, x1, y1, text, run["font"], run["size"]))
+    return out
+
+
+def connecticut_columns(table_cells: list[list[Optional[tuple]]], spans: list[tuple],
+                        fills: list[tuple]) -> tuple[list[list[tuple]], int]:
+    """(columns of (text, bold, fill), spans placed). A span belongs to the cell it starts in: long
+    names run past the right rule into the next column."""
+    columns: dict[int, list[tuple]] = {}
+    placed = 0
+    for row in table_cells:
+        for index, box in enumerate(row):
+            if box is None:
+                continue
+            x0, y0, x1, y1 = box
+            inside = sorted((s for s in spans if x0 - 1 <= s[0] < x1 - 1 and y0 <= (s[1] + s[3]) / 2 < y1),
+                            key=lambda s: (round(s[1]), s[0]))
+            placed += len(inside)
+            if not inside:
+                continue
+            colour = None
+            for fx0, fy0, fx1, fy1, rgb in fills:
+                if fx0 <= (x0 + x1) / 2 <= fx1 and fy0 <= (y0 + y1) / 2 <= fy1:
+                    colour = None if rgb in ((1.0, 1.0, 1.0), (0.0, 0.0, 0.0)) else rgb
+            columns.setdefault(index, []).append((_segment(inside)["text"], "Bold" in inside[0][5], colour))
+    return [columns[i] for i in sorted(columns)], placed
+
+
+def extract_connecticut_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "connecticut-pdl-mupdf"
+    state = ConnecticutState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            tables = page.find_tables().tables
+            if len(tables) != 1 or tables[0].col_count != 4:
+                raise ValueError(f"Connecticut PDL p.{pn}: expected one four-column table")
+            table = tables[0]
+            spans = connecticut_spans(page)
+            fills = [(*d["rect"], tuple(round(c, 2) for c in d["fill"])) for d in page.get_drawings()
+                     if d.get("fill") and d["rect"].height > 4]
+            columns, placed = connecticut_columns([row.cells for row in table.rows], spans, fills)
+            # Only the date and page number print outside the table.
+            below = sum(s[1] >= table.bbox[3] for s in spans)
+            if placed + below != len(spans):
+                raise ValueError(f"Connecticut PDL p.{pn}: {len(spans) - placed - below} text spans outside every cell")
+            if pn == 1:
+                if not columns or not columns[0][0][0].startswith("CONNECTICUT MEDICAID"):
+                    raise ValueError("Connecticut PDL p.1: the legend column is not where it was")
+                columns = columns[1:]
+            for cells in columns:
+                parse_connecticut_cells(cells, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["classes_without_products"] = state.empty_classes
+    return state.rows, stats
+
+
 # ---------------------------------------------------------------- ruled three-column plan lists
 # Drug name | tier or status | restrictions, one ruled row per product (PyMuPDF find_tables).
 
@@ -4905,6 +5046,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("MaineCare PDL", extract_maine_pdf),
     ("ACUTE - LONG TERM CARE DRUG LIST", extract_ahcccs_pdf),
     ("New Mexico Health Care Authority Preferred Drug List (PDL), effective", extract_newmexico_pdf),
+    ("The Connecticut Medicaid Preferred Drug List (PDL) is a", extract_connecticut_pdf),
 ]
 
 
