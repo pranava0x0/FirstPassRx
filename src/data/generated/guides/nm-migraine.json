@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "A pill (or spray/shot) taken when a migraine starts.",
       "indication": "Acute migraine",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "plainDescription": "A newer migraine pill (or nasal spray) for when triptans don't work or aren't safe.",
       "indication": "Acute migraine",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -89,7 +89,7 @@
       "plainDescription": "A monthly shot (or daily pill) that prevents migraines.",
       "indication": "Migraine prevention",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -97,10 +97,10 @@
     {
       "classId": "triptan",
       "preferredAgent": {
-        "inn": "Sumatriptan tablet",
+        "inn": "Sumatriptan",
         "brand": null,
         "genericAvailable": true,
-        "strength": "50 mg",
+        "strength": "50 mg tablet",
         "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
         "sigShort": "50 mg at onset; may repeat in 2 h",
         "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
@@ -108,28 +108,200 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
+      "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Rizatriptan (Maxalt type)",
-          "note": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
+          "drug": "Eletriptan tablet (20, 40 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Frovatriptan tablet (2.5 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Naratriptan tablet (1, 2.5 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Rizatriptan ODT (5, 10 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Rizatriptan tablet (5, 10 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Sumatriptan nasal spray (5, 20 mg), generic and AG",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Sumatriptan SC autoinjector and vial (6 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan tablet (2.5, 5 mg)",
+          "note": "Preferred, no PA (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Imitrex tablet (sumatriptan, brand; 25, 50, 100 mg)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Relpax (eletriptan, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Maxalt tablet (rizatriptan, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Maxalt MLT (rizatriptan ODT, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Almotriptan tablet (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Sumatriptan/naproxen tablet (85/500 mg)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Symbravo (meloxicam/rizatriptan tablet)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zomig tablet (zolmitriptan, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan ODT (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Imitrex SC kit (cartridge or pen)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Tosymra (sumatriptan nasal, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zembrace SymTouch (sumatriptan 3 mg SC)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan nasal spray (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zomig nasal spray (zolmitriptan, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Sumatriptan SC kit (Sun)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 38)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "PDL p. 1 says the list 'only includes select drug classes'; this class has no section on the PDL (table of contents pp. 3-5 and a text search of all 74 pages). No PA is inferred from absence. No triptan is printed. Pick is generic sumatriptan 50 mg (standard generic, no PDL status). Triptan coverage on the formulary not confirmed by this document. [Review 2026-12-23: searched all 74 pages: no triptan is printed.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 38 (last reviewed 4/13/2026); no Notes text. Generic sumatriptan tablet is preferred and Imitrex tablet is non-preferred, so no BOGL. Non-preferred list has 16 rows; capped at 15 by dropping zolmitriptan nasal spray (AG). Sumatriptan 50 mg is the label starting dose (25-100 mg range). CSV (12/17/2026) agrees with the 2027 PDL for every printed line in this class; no status change.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -137,31 +309,65 @@
     {
       "classId": "gepant-acute",
       "preferredAgent": {
-        "inn": "Rimegepant ODT (Nurtec type, acute)",
-        "brand": "Nurtec ODT",
+        "inn": "Ubrogepant (Ubrelvy)",
+        "brand": "Ubrelvy",
         "genericAvailable": false,
-        "strength": "75 mg orally disintegrating tablet",
-        "sig": "Acute: 75 mg orally disintegrating tablet once at migraine onset, max 75 mg in 24 hours. Prevention: 75 mg every other day (label).",
-        "sigShort": "75 mg ODT at onset",
-        "plainSig": "Let one tablet melt on or under your tongue when a migraine starts."
+        "strength": "50 mg tablet",
+        "sig": "50 or 100 mg by mouth at migraine onset; may repeat once after 2 hours; max 200 mg in 24 hours (label).",
+        "sigShort": "50-100 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
       },
-      "preferredRestriction": "Coverage not confirmed: no gepant is printed on the PDL (PDL p. 1 says it covers select classes only). Brand-only; no generic.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL; coverage is not confirmed",
-      "alternatives": [],
-      "paRequired": [],
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Rimegepant ODT (Nurtec ODT, 75 mg)",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Ubrelvy 100 mg tablet (same drug, higher strength)",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Reyvow (lasmiditan, brand; 50, 100 mg)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zavzpret (zavegepant nasal spray, 10 mg)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "PDL p. 1 says the list 'only includes select drug classes'; this class has no section on the PDL (table of contents pp. 3-5 and a text search of all 74 pages). No PA is inferred from absence. No gepant or ditan line is printed (text search for rimegepant, Nurtec, ubrogepant, Ubrelvy, zavegepant, lasmiditan, Reyvow, CGRP). Brand-only class, so tier is 'Not listed on PDL; coverage is not confirmed'. [Review 2026-12-23: searched all 74 pages; no other product of this class is printed, so unlisted brands are no longer shown as alternatives.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 37 (last reviewed 4/13/2026): Nurtec ODT and Ubrelvy 50/100 mg both preferred with no Notes text. Ubrelvy picked as the acute-only, once-as-needed product; Nurtec is also preferred and also preventive, so the choice is a judgment. Ubrogepant has no generic, so no BOGL. CSV (12/17/2026) agrees with the 2027 PDL for every printed line in this class; no status change.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -169,7 +375,7 @@
     {
       "classId": "cgrp-preventive",
       "preferredAgent": {
-        "inn": "Erenumab-aooe (Aimovig type, CGRP preventive)",
+        "inn": "Erenumab (Aimovig)",
         "brand": "Aimovig",
         "genericAvailable": false,
         "strength": "70 mg/mL autoinjector",
@@ -177,23 +383,78 @@
         "sigShort": "70 mg SC qmo",
         "plainSig": "One shot under the skin once a month."
       },
-      "preferredRestriction": "Coverage not confirmed: no CGRP preventive is printed on the PDL (PDL p. 1 says it covers select classes only). Brand-only class.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL; coverage is not confirmed",
-      "alternatives": [],
-      "paRequired": [],
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Atogepant (Qulipta) tablet, 10/30/60 mg",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Fremanezumab (Ajovy) 225 mg syringe or autoinjector",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Galcanezumab (Emgality) 120 mg/mL pen",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Galcanezumab (Emgality) 120 mg/mL syringe",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Erenumab (Aimovig) 140 mg/mL autoinjector",
+          "note": "Preferred, no PA (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Emgality syringe 100 mg (300 mg/3 mL, non-120 mg dose)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Vyepti (eptinezumab, IV)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 37)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "PDL p. 1 says the list 'only includes select drug classes'; this class has no section on the PDL (table of contents pp. 3-5 and a text search of all 74 pages). No PA is inferred from absence. No CGRP monoclonal antibody or atogepant is printed (text search for Aimovig, erenumab, Ajovy, Emgality, Vyepti, Qulipta, atogepant). Brand-only class, so tier is 'Not listed on PDL; coverage is not confirmed'. [Review 2026-12-23: searched all 74 pages; no other product of this class is printed, so unlisted brands are no longer shown as alternatives.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 37 (last reviewed 4/13/2026): Aimovig, Ajovy, Emgality pen/120 mg syringe and Qulipta preferred; Emgality 100 mg/300 mg syringe and Vyepti non-preferred. Aimovig 70 mg picked as the first preferred CGRP preventive; the pick is a judgment, not printed. Erenumab has no generic. CSV (12/17/2026) agrees with the 2027 PDL for every printed line in this class; no status change.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -642,13 +903,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "ny-uhc-commercial-newtopics-2026-10",

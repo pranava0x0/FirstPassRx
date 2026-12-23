@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "Short courses of steroid pills that calm inflammation fast, for flares of asthma, COPD, arthritis, allergies and more.",
       "indication": "Inflammatory flares, asthma/COPD exacerbations, autoimmune disease, adrenal insufficiency",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -89,15 +89,16 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "The PDL has no systemic oral corticosteroid section. Steroid sections on pp. 67-70 (Steroids Low/Medium/High/Very High Potency) list topical products only. Prednisone, methylprednisolone, dexamethasone and hydrocortisone tablets are not printed there. Per the rule for classes with no PDL section, the standard generic prednisone 10 mg tablet is the pick. No barrier is inferred from absence. A search of every page found prednisolone and dexamethasone only in eye and ear products. [Review 2026-12-23: searched all pages for systemic steroids.]",
+      "verificationNote": "The 2027 PDL has no systemic oral corticosteroid section: TOC (pp. 3-4) lists topical, ophthalmic, otic and inhaled steroids only. Prednisone and dexamethasone appear only in ophthalmic and combination products (pp. 108, 114, 120). The NDC list has no oral prednisone, methylprednisolone or dexamethasone rows. Coverage rests on PDL p. 1: drugs not on the PDL are subject to generic substitution, not PA. Prednisone 10 mg tablet picked per brief.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -367,13 +368,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "uhc-commercial-pdl-2026",

@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "A weekly or monthly pill that slows bone loss.",
       "indication": "Osteoporosis (first-line)",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "plainDescription": "A once-a-year IV infusion that slows bone loss.",
       "indication": "Osteoporosis (oral-intolerant or higher-risk)",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -89,7 +89,7 @@
       "plainDescription": "A shot every six months that slows bone loss.",
       "indication": "Osteoporosis (bisphosphonate alternative)",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -101,7 +101,7 @@
       "plainDescription": "An injection that builds new bone rather than just slowing loss.",
       "indication": "Severe osteoporosis / bisphosphonate failure",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -113,7 +113,7 @@
       "plainDescription": "A daily pill that helps bones and also lowers breast-cancer risk.",
       "indication": "Postmenopausal osteoporosis (estrogen/bisphosphonate alternative)",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -121,10 +121,10 @@
     {
       "classId": "oral-bisphosphonate",
       "preferredAgent": {
-        "inn": "Alendronate tablet",
+        "inn": "Alendronate sodium tablet",
         "brand": null,
         "genericAvailable": true,
-        "strength": "70 mg",
+        "strength": "70 mg tablet",
         "sig": "70 mg by mouth once weekly, first thing in the morning with 6-8 oz of plain water, at least 30 minutes before food, drink or other medicines; stay upright for 30 minutes (label).",
         "sigShort": "70 mg PO qwk",
         "plainSig": "One pill once a week, first thing in the morning with a full glass of water; stay upright for 30 minutes."
@@ -132,20 +132,85 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
-      "alternatives": [],
-      "paRequired": [],
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Alendronate tablet 10 mg, 35 mg",
+          "note": "Preferred, no PA (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Ibandronate tablet 150 mg (monthly)",
+          "note": "Preferred, no PA (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Actonel (risedronate), brand 35, 150 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Risedronate (Actonel) tablet 5, 30, 35, 150 mg, and authorized generic",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Atelvia (risedronate delayed-release) 35 mg, and authorized generic",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Binosto (alendronate effervescent) 70 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Alendronate solution 70 mg/75 mL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Fosamax Plus D (alendronate with vitamin D3)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "No section for this class in the PDL table of contents (pp. 3-5) or on any page read by keyword search; the PDL lists select classes only (p. 1). Pick is the standard product; the New Mexico Medicaid formulary was not read, so coverage terms and any PA are unconfirmed. No bisphosphonate, denosumab, teriparatide or SERM is printed; the osteoporosis sections are absent from pp. 3-5. 70 mg weekly is the labeled osteoporosis dose. [Review 2026-12-23: searched all 74 pages by brand and generic name; no product of this class is printed.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 52 (Bone Resorption Suppression and Related Agents). Alendronate 70 mg tablet preferred, no PA; NDC list agrees (PDL). Notes column blank. [Review 2026-12-23: added Fosamax Plus D, which needs PA (p. 52).]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -153,10 +218,10 @@
     {
       "classId": "iv-bisphosphonate",
       "preferredAgent": {
-        "inn": "Zoledronic acid 5 mg/100 mL injection (Reclast)",
-        "brand": "Reclast",
+        "inn": "Zoledronic acid infusion",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "5 mg/100 mL",
+        "strength": "5 mg/100 mL infusion",
         "sig": "5 mg by intravenous infusion over at least 15 minutes once a year; drink fluids first (label).",
         "sigShort": "5 mg IV q12mo",
         "plainSig": "One IV drip once a year."
@@ -164,20 +229,23 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
+      "tier": "Not listed on PDL; likely billed under the medical benefit",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "No section for this class in the PDL table of contents (pp. 3-5) or on any page read by keyword search; the PDL lists select classes only (p. 1). Pick is the standard product; the New Mexico Medicaid formulary was not read, so coverage terms and any PA are unconfirmed. Provider-administered: may fall under the medical benefit rather than pharmacy coverage. Not confirmed from the PDL. 5 mg yearly is the labeled dose. [Review 2026-12-23: searched all 74 pages by brand and generic name; no product of this class is printed.]",
+      "verificationNote": "Zoledronic acid (Reclast or generic) is not printed in the 2027 PDL (Bone Resorption section pp. 52-53) or in the 12/17/2026 NDC list. The PDL p. 1 rule says unlisted drugs are subject only to mandatory generic substitution, not PA, so no PA is recorded. Strength is the marketed 5 mg/100 mL osteoporosis product from the label; the PDL names no strength. Provider-administered; may sit under the medical benefit. Partial because the coverage status is read from the PDL's general rule, not from a printed line. [Review 2026-12-23: tier reworded; absence from both documents re-confirmed.]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -185,31 +253,73 @@
     {
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "Denosumab (Prolia) 60 mg/mL prefilled syringe",
-        "brand": "Prolia",
+        "inn": "Denosumab 60 mg/mL prefilled syringe (Enoby)",
+        "brand": "Enoby",
         "genericAvailable": false,
-        "strength": "60 mg/mL",
+        "strength": "60 mg/mL syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL",
+      "tier": "Preferred",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Prolia (denosumab) 60 mg/mL syringe, brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Bildyos (denosumab) 60 mg/mL syringe",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Conexxence (denosumab) 60 mg/mL syringe",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Jubbonti (denosumab) 60 mg/mL syringe",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Stoboclo (denosumab) 60 mg/mL syringe",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 53)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "No section for this class in the PDL table of contents (pp. 3-5) or on any page read by keyword search; the PDL lists select classes only (p. 1). The New Mexico Medicaid formulary was not read, so coverage and any PA are unconfirmed. Clinic-administered: may fall under the medical benefit. Denosumab biosimilars exist and were not checked against the state formulary. [Review 2026-12-23: no product of this class is printed on any of the 74 pages; the pick is a brand with no generic recorded, so it is shown as not listed rather than covered.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL pp. 52-53 (Bone Resorption). Enoby 60 mg/mL syringe preferred, no PA; NDC list lists Enoby PDL too. Prolia and the other 60 mg/mL denosumab biosimilars are non-preferred (PA). The PDL does not name the molecule for Enoby; the 60 mg/mL strength matches the osteoporosis dose. Notes column blank. [Review 2026-12-23: removed Xtrenbo 120 mg, which is not an osteoporosis product.]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -217,33 +327,84 @@
     {
       "classId": "anabolic",
       "preferredAgent": {
-        "inn": "Teriparatide injection pen",
+        "inn": "Teriparatide pen injector (20 mcg/dose)",
         "brand": null,
         "genericAvailable": true,
-        "strength": "620 mcg/2.48 mL pen (20 mcg per dose)",
+        "strength": "20 mcg/dose pen",
         "sig": "20 mcg subcutaneously once daily into the thigh or abdomen (label).",
         "sigShort": "20 mcg SC QD",
         "plainSig": "One shot under the skin each day."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Every anabolic agent on the 2027 PDL needs prior authorization (Not preferred: PDL pp. 52-53). Teriparatide is the generic pen printed first; it is named as the pick, not as a no-PA product.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
+      "tier": "Not preferred: PA required (PDL pp. 52-53)",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Forteo (teriparatide), brand pen",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Teriparatide (brand) pen 20 mcg/dose",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 53)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Teriparatide (Forteo) pen 20 mcg/dose",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 53)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Tymlos (abaloparatide) 80 mcg/dose pen",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 53)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Evenity (romosozumab) 105 mg/1.17 mL and 210 mg syringes",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Bonsity (teriparatide) 20 mcg/dose pen",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "No section for this class in the PDL table of contents (pp. 3-5) or on any page read by keyword search; the PDL lists select classes only (p. 1). Pick is the standard product; the New Mexico Medicaid formulary was not read, so coverage terms and any PA are unconfirmed. No anabolic agent is printed. 20 mcg daily is the labeled dose for the pen. [Review 2026-12-23: searched all 74 pages by brand and generic name; no product of this class is printed.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL pp. 52-53 (Bone Resorption). No anabolic agent (teriparatide, abaloparatide, romosozumab) is preferred. Pick is the generic teriparatide pen. Autoimmune/cancer/rare-disease exemption on PDL p. 1 does not apply to osteoporosis. NDC list agrees (all NPD). Notes column blank. [Review 2026-12-23: added Bonsity, which needs PA (p. 52).]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true,
       "payerId": "nm-medicaid"
     },
     {
@@ -252,7 +413,7 @@
         "inn": "Raloxifene tablet",
         "brand": null,
         "genericAvailable": true,
-        "strength": "60 mg",
+        "strength": "60 mg tablet",
         "sig": "60 mg by mouth once daily (label).",
         "sigShort": "60 mg QD",
         "plainSig": "One pill a day."
@@ -260,20 +421,30 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not a PDL class; covered on the New Mexico Medicaid formulary (no PDL status)",
+      "tier": "Preferred",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Evista (raloxifene) 60 mg, brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 52)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "No section for this class in the PDL table of contents (pp. 3-5) or on any page read by keyword search; the PDL lists select classes only (p. 1). Pick is the standard product; the New Mexico Medicaid formulary was not read, so coverage terms and any PA are unconfirmed. No raloxifene is printed. 60 mg daily is the labeled dose. [Review 2026-12-23: searched all 74 pages by brand and generic name; no product of this class is printed.]",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 52 (Bone Resorption). Raloxifene 60 mg tablet preferred, no PA; NDC list agrees. Evista is non-preferred (PA). Notes column blank.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -768,13 +939,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "uhc-md-osteoporosis-source-2026-07",

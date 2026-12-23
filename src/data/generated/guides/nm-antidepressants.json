@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "A daily antidepressant that also helps some nerve pain.",
       "indication": "Major depression, anxiety, neuropathic pain",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "plainDescription": "A daily antidepressant that does not usually cause weight gain or sexual side effects.",
       "indication": "Major depression, seasonal affective disorder",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     },
     {
@@ -89,7 +89,7 @@
       "plainDescription": "Other daily antidepressants, including ones often used at night for sleep.",
       "indication": "Major depression",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -97,10 +97,10 @@
     {
       "classId": "snri",
       "preferredAgent": {
-        "inn": "Venlafaxine (extended-release capsule)",
+        "inn": "Venlafaxine ER capsule",
         "brand": null,
         "genericAvailable": true,
-        "strength": "75 mg",
+        "strength": "37.5 mg",
         "sig": "Start 75 mg once daily with food (or 37.5 mg for 4-7 days), then increase by up to 75 mg/day every 4 or more days; max 225 mg/day (label).",
         "sigShort": "75 mg QD with food, titrate",
         "plainSig": "One capsule a day with food; your prescriber may raise the dose."
@@ -111,71 +111,87 @@
       "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Venlafaxine (immediate-release)",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Venlafaxine IR tablet",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Venlafaxine ER tablets",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Venlafaxine ER tablet",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Fetzima (levomilnacipran)",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Desvenlafaxine succinate ER tablet (generic of Pristiq) 25, 50, 100 mg",
+          "note": "Preferred, no PA (PDL p. 24); brand Pristiq needs PA",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Desvenlafaxine ER (generic of Pristiq)",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Fetzima (levomilnacipran) capsule",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Effexor XR (venlafaxine ER)",
+          "drug": "Effexor XR (venlafaxine ER) capsule",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Pristiq (desvenlafaxine ER)",
+          "drug": "Venlafaxine besylate ER 112.5 mg tablet",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Venlafaxine besylate ER",
+          "drug": "Venlafaxine ER capsule 100 mg",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Pristiq (desvenlafaxine) brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Desvenlafaxine ER (no brand) 50 mg and 100 mg tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 24)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read by column on PDL p. 17 (rendered). 'desvenlafaxine er (Pristiq)', the generic of Pristiq, is printed as preferred; brand 'Pristiq' is in the other column and needs PA. A separate 'desvenlafaxine er' row in that column names no reference product and is not listed. Duloxetine is absent from the PDL; absence is not read as an exclusion (no completeness statement quoted). Venlafaxine ER capsule 75 mg is the label starting dose for MDD. [Review 2026-12-23: the two desvenlafaxine rows read as generic of Pristiq (preferred) and brand Pristiq (PA); not a status conflict for one product.]",
+      "verificationNote": "Read PDL pp. 24-25 (Antidepressants, Other). Pick: venlafaxine ER 37.5 mg capsule (preferred, p. 24). 'desvenlafaxine ER (Pristiq)' is the generic succinate (preferred, p. 24), 'Pristiq' is the brand (p. 25) and 'desvenlafaxine ER (no brand)' is a separate base product (p. 24). Duloxetine (Cymbalta, Drizalma) is not printed on the PDL, so no PA status is recorded for it. No status differs on the 12/17/2026 NDC list. [Review 2026-12-23: Pick changed from the ER tablet to the ER capsule, the usual prescription; the desvenlafaxine entries are three different products, not a conflict.]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -197,73 +213,56 @@
       "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Bupropion (immediate-release)",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Bupropion SR tablet (100, 150, 200 mg)",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Bupropion SR",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Bupropion IR tablet (75, 100 mg)",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Bupropion XL 300 mg tablet",
+          "note": "Preferred, no PA (PDL p. 24)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Aplenzin (bupropion hydrobromide)",
+          "drug": "Wellbutrin SR (bupropion SR) brand",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Wellbutrin XL",
+          "drug": "Forfivo XL (bupropion XL) 450 mg (AG)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
-          ]
-        },
-        {
-          "drug": "Wellbutrin SR",
-          "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
-          "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
-          ]
-        },
-        {
-          "drug": "Forfivo XL",
-          "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
-          "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
-          ]
-        },
-        {
-          "drug": "Bupropion XL (Forfivo XL) authorized generic",
-          "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
-          "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on PDL p. 17 (rendered). Generic bupropion XL is preferred with no PA; the brand and authorized generic are Non-Preferred (PA). Zyban and Contrave are not printed on this list; no exclusion is inferred. 150 mg once daily morning is the label starting dose.",
+      "verificationNote": "Read PDL pp. 24-25. Pick: bupropion XL 150 mg (preferred, p. 24). Wellbutrin SR brand is PA while generic bupropion SR is preferred (no brand-over-generic preference, so no BOGL). Auvelity is listed under the Other antidepressants class. NDC list: no status differs from 2027 for these rows.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -285,38 +284,46 @@
       "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Mirtazapine ODT",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Mirtazapine ODT 15 mg",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Trazodone",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Trazodone tablet 50 mg",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Nefazodone tablet",
+          "note": "Preferred, no PA (PDL p. 24)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
           "drug": "Trintellix (vortioxetine)",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Vilazodone",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Vilazodone tablet (generic)",
+          "note": "Preferred, no PA (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Nefazodone",
-          "note": "Preferred, no PA (PDL p. 17)",
+          "drug": "Spravato (esketamine) nasal spray",
+          "note": "Preferred from 1/1/2027 (PDL p. 24); needs PA until 12/31/2026 (NDC list of 12/17/2026)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01",
+            "nm-medicaid-ndc-2026-12"
           ]
         }
       ],
@@ -324,47 +331,114 @@
         {
           "drug": "Auvelity (dextromethorphan/bupropion)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 24)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Remeron ODT (mirtazapine)",
+          "drug": "Remeron (mirtazapine) tablet",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Remeron tablet (mirtazapine)",
+          "drug": "Remeron SolTab (mirtazapine ODT)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Viibryd (vilazodone)",
+          "drug": "Viibryd (vilazodone) brand",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 17)",
+          "reason": "Not preferred: PA required (PDL p. 25)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Emsam (selegiline) patch",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Exxua (gepirone)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Marplan (isocarboxazid)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Nardil (phenelzine) brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Phenelzine tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Tranylcypromine tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Raldesy solution",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Zurzuvae (zuranolone)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on PDL p. 17 (rendered). Mirtazapine tablet preferred, no PA; 15 mg at bedtime is the label starting dose. MAOIs (Marplan, Nardil, phenelzine, tranylcypromine, Emsam), Exxua, Raldesy, Spravato are in the printed section but outside the class description and not listed.",
+      "verificationNote": "Read PDL pp. 24-25 (Antidepressants, Other). Pick: mirtazapine 15 mg tablet (preferred, p. 24). Spravato is preferred from 1/1/2027 but non-preferred (PA) on the 12/17/2026 NDC list through 12/31/2026, the only status difference in this class. PA list has 12 items, under the cap of 15. [Review 2026-12-23: Reworded the Spravato dated status.]",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -917,13 +991,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "uhc-oh-next11-2026-10",
