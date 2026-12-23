@@ -521,13 +521,13 @@
         "sigShort": "10 mg QAM",
         "plainSig": "One pill each morning."
       },
-      "preferredRestriction": "cc,ql",
+      "preferredRestriction": "Clinical criteria apply, plus a quantity limit",
       "boglActive": true,
       "boglNote": "Brand-name Farxiga is preferred over its own generic dapagliflozin -- pharmacies must submit DAW code 6 to have the brand priced correctly. Confirmed on the companion 'Preferred Drug List: Generic vs. Brand Status' document (daw6-7-1-2026.pdf, effective 7/1/2026): 'Hypoglycemic, SGLT2 Inhibitors -- Farxiga [preferred brand] vs. dapagliflozin tablet [non-preferred generic]'.",
       "alternatives": [
         {
           "drug": "Jardiance (empagliflozin)",
-          "note": "preferred, no PA beyond cc,ql (clinical criteria + quantity limit)",
+          "note": "preferred; clinical criteria apply, plus a quantity limit",
           "sourceIds": [
             "mdmedicaid-diabetes-source-2026-07-07"
           ]
@@ -618,7 +618,7 @@
       "stepTherapy": "Step therapy required before several non-preferred SGLT2/metformin combination products (Synjardy, Synjardy XR, Invokamet, Invokamet XR, Segluromet, Steglatro) -- patient must try a preferred agent (Farxiga or Jardiance) first.",
       "tier": "Preferred brand (BOGL, DAW-6), clinical criteria + quantity limit apply; standard Medicaid FFS pharmacy benefit",
       "verification": "verified",
-      "verificationNote": "Read directly from the Maryland Medicaid Pharmacy Program Preferred Drug List, Effective Date 7/1/2026, page 20 of 33, section 'ENDOCRINE' > 'Hypoglycemics, SGLT2 Inhibitors'. Preferred column explicitly annotates 'Farxiga (Brand only) cc,ql' and 'Jardiance cc,ql'. Non-Preferred / Requires Prior Authorization column explicitly lists 'dapagliflozin (generic only) cc,ql', and several combination products explicitly tagged '(Step Therapy) cc,ql': Synjardy, Synjardy XR, dapagliflozin/metformin (Xigduo XR), Invokamet, Invokamet XR, Segluromet, Steglatro; plus PA-only (no step tag) items Invokana and Inpefa. Cross-verified the BOGL flag against the companion 'Preferred Drug List: Generic vs. Brand Status' document (daw6-7-1-2026.pdf, effective 7/1/2026), which explicitly lists 'Hypoglycemic, SGLT2 Inhibitors: Farxiga [brand, preferred] vs. dapagliflozin tablet [generic, non-preferred]'. Farxiga (dapagliflozin) chosen as representative preferred agent since it is the class's explicit BOGL brand and listed first among the two clean preferred agents.",
+      "verificationNote": "Read directly from the Maryland Medicaid Pharmacy Program Preferred Drug List, Effective Date 7/1/2026, page 20 of 33, section 'ENDOCRINE' > 'Hypoglycemics, SGLT2 Inhibitors'. Preferred column explicitly annotates 'Farxiga (Brand only) cc,ql' and 'Jardiance cc,ql'. Non-Preferred / Requires Prior Authorization column explicitly lists 'dapagliflozin (generic only) cc,ql', and several combination products explicitly tagged '(Step Therapy) cc,ql': Synjardy, Synjardy XR, dapagliflozin/metformin (Xigduo XR), Invokamet, Invokamet XR, Segluromet, Steglatro; plus PA-only (no step tag) items Invokana and Inpefa. Cross-verified the BOGL flag against the companion 'Preferred Drug List: Generic vs. Brand Status' document (daw6-7-1-2026.pdf, effective 7/1/2026), which explicitly lists 'Hypoglycemic, SGLT2 Inhibitors: Farxiga [brand, preferred] vs. dapagliflozin tablet [generic, non-preferred]'. Farxiga (dapagliflozin) chosen as representative preferred agent since it is the class's explicit BOGL brand and listed first among the two clean preferred agents. [Audit 2026-12-22: the PDL clinical criteria are a conditional requirement] [Audit 2026-12-22: clinical criteria are a requirement]",
       "sourceIds": [
         "mdmedicaid-diabetes-source-2026-07-07"
       ],
@@ -628,7 +628,9 @@
       "restrictionSourceIds": [
         "mdmedicaid-diabetes-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-07-07",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "payerId": "mdmedicaid",
