@@ -793,5 +793,5 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 - **(low, 2026-12-23) No reviewed row floor for the Wisconsin, West Virginia and Maine PDLs (`minRows` 1); add them to `scripts/data/source-row-floors.json` after counting distinct rows.**
 - **(low, 2026-12-23) `productKey` still reads "aerosol powder" as both ~mdi and ~dpi, and reads no route from "nebulization solution", so those spellings split catalog entries (route offers in `statedRoutes` are fixed).**
 - **(low, 2026-12-23) Cash: Arizona's "Brand only, Preferred" alternative notes (Farxiga step) are not read as brand-over-generic by `alternativeRequiredBrand`; check the source key first.**
-- **(low, 2026-12-23) Matcher: Connecticut's "Not a PDL class; covered on the state formulary" and "HIV drugs exempt from PA" read as unconfirmed; decide whether either should read as covered.**
-- **(low, 2026-12-23) Illinois Aetna Better Health's PCSK9 "Non-Preferred" row reads as no barrier; the document does not state PA, so confirm the rule before changing the record.**
+- **(low, 2026-12-23) Illinois Aetna Better Health's other "Non-Preferred, no PA printed" rows (ADHD, statin, ezetimibe and triptan alternatives; suvorexant and testosterone picks) still read as no barrier, unlike its `paRequired` and PCSK9 rows; reword them from PDL p.2.**
+- **(low, 2026-12-23) Bare "Not a PDL class" tiers (and "(state formulary)") read as unconfirmed though the record's note often quotes the PDL saying unlisted classes stay covered; state the coverage in the tier.**
