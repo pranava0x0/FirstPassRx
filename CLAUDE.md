@@ -1055,3 +1055,11 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   last two it cannot resolve, and a script that only reads imports `fresh-formulary.mjs` first.
 - **`land-state.mjs --dry-run` does not combine the batch files (2026-12-23),** so it reports every
   cell missing. Run `combine.py <payer>` first, or skip the dry run.
+- **A second PA mention in a note undoes a condition (2026-12-23).** `alternativeConditional` needs every
+  PA-bearing clause to carry the condition, so "PA required unless X. Listed as needing PA (p. 62)." read
+  as plain PA. A trailing "(Optimal Dose PA)" after "PA only above 1/day" read as a barrier the same way.
+  Word the source note without "PA" and test the exact string. "IR"/"immediate" now leaves the product
+  key when a tablet or capsule is named and no ER/DR is beside it (this narrows the catalog-audit entry
+  above).
+- **"until <date>" in a reader field goes wrong overnight.** `node scripts/expire-dated-notes.mjs --write`
+  runs daily in the burndown; write such clauses as their own "; ..." segment so it can drop them.
