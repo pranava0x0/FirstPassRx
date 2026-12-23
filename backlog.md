@@ -85,10 +85,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
 - **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
-- **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
-  carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs
-  PA belongs in `paRequired`. Move the unconditional ones with `apply-cell-fixes` (`moveToPaRequired`).
-  **Impact: medium. Effort: medium.**
+- **Unsettled barrier notes left as alternatives** (2026-12-23, low). 213 listings whose wording says
+  "may apply", "contingent", names another strength or is otherwise open; reasons are grouped in
+  `src/lib/alternativeBarriers.reviewed.txt`. Settle the Arkansas "may apply" and Washington
+  "contingent" keys first. **Impact: low. Effort: medium.**
 - **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
   HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior
   Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
