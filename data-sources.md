@@ -597,3 +597,10 @@ across pages. Unknown statuses, missing products or headers, and mismatched phys
 fail closed. Age limits, opioid/benzodiazepine/muscle-relaxant and weight-loss class policies,
 and opaque requirements retain review status (1,396 rows). Repeat outputs agree; no source
 reissue, capture-date change, clinical edit or acceptance.
+
+### Source rows for four Medicaid lists — 2026-12-23
+
+NYRx PDL (1,530 rows), Aetna Better Health VA export (13,828 product groups), Sentara Community Plan
+(3,412) and Priority Partners (3,915) now read into rows; floors are 80% of the distinct counts.
+This replaces the 2026-11-29 "rejects this archive" note: the export's two contradictory
+dapagliflozin NDCs are marked for review instead of blocking the file.

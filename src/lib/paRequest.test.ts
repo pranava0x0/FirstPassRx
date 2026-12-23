@@ -547,8 +547,12 @@ describe('alternativeBarrier', () => {
       'Listed; no PA for the first two short-acting opioids in 30 days (PA for more than two) (PDL p. 3)',
       'Preferred; no PA unless previously treated with a direct-acting antiviral (PDL p. 19)',
       'Covered brand; QL, PA only if age <18',
+      'Preferred, AR (age restriction; PA for specified ages) (PDL p.1)',
+      'Preferred brand; PA for high-use members under PDL item E (p. 1, p. 15)',
+      'P; PA for patients under 10 years; QLL (page 35). The PA*** dose footnote is printed on the 25/50 mg row',
+      'Preferred, MC/DEL; DDI: PA if used with Plavix (PDL p. 25)',
     ]) expect(alternativeConditional(note), note).toBe(true)
-    for (const note of ['Tier 2, PA required, QL', 'Preferred; clinical criteria apply: age 3 months+, trial of one preferred agent', 'Preferred; the same atypical indication PA applies, plus PA for members under 5 years'])
+    for (const note of ['Preferred brand; brand-preferred PA for high-use members under item E (p. 1); RA notes 1, 2, 7 (p. 32)', 'Tier 2, PA required, QL', 'Preferred; clinical criteria apply: age 3 months+, trial of one preferred agent', 'Preferred; the same atypical indication PA applies, plus PA for members under 5 years'])
       expect(alternativeConditional(note), note).toBe(false)
     expect(alternativeBarrier('PA only above 80 mg/day')).toBeUndefined()
     expect(alternativeBarrier('Same TNF-blocker trial criteria as Pyzchiva')).toBe('step')

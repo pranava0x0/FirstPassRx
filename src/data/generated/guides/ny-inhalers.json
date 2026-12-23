@@ -248,6 +248,15 @@
       "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_3_Tier_NY_ABS_IND.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "ny-medicaid-pdl-2026-10-22",
+      "label": "NYRx Preferred Drug List (revised 2026-10-22)",
+      "publisher": "NYRx, the Medicaid Pharmacy Program (Prime Therapeutics for NY State DOH)",
+      "type": "gov",
+      "url": "https://newyork.fhsc.com/downloads/providers/NYRx_PDP_PDL.pdf",
+      "accessed": "2026-11-03",
+      "effectiveDate": "2026-10-22"
     }
   ],
   "glossary": [
@@ -381,29 +390,15 @@
           ]
         },
         {
-          "drug": "Asmanex Twisthaler / Asmanex HFA (mometasone)",
-          "note": "preferred, no PA",
+          "drug": "Asmanex Twisthaler (mometasone)",
+          "note": "Preferred, no PA (p.59, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
         },
         {
           "drug": "Arnuity Ellipta (fluticasone furoate)",
           "note": "preferred under BLTG, no PA",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "beclomethasone HFA (generic Qvar)",
-          "note": "preferred, no PA",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "fluticasone DISKUS",
-          "note": "preferred, no PA - dry powder inhaler alternative",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -421,33 +416,57 @@
         {
           "drug": "QVAR RediHaler",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand beclomethasone device; generic beclomethasone HFA is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
+        },
+        {
+          "drug": "beclomethasone HFA (generic Qvar)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "fluticasone DISKUS",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "Asmanex HFA (mometasone)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)"
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (Tier 1) - no PA required when prescribed per FDA labeling",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section XV. Respiratory, 'Corticosteroids – Inhaled' subsection, page 57 of 85, revision date June 4, 2026 (preferred/non-preferred status dated 2/19/2026). Preferred column verbatim: 'Alvesco, Arnuity Ellipta BLTG, Asmanex Twisthaler, fluticasone HFA, Asmanex HFA, beclomethasone HFA (gen Qvar), fluticasone DISKUS'; non-preferred: 'fluticasone ellipta (gen Arnuity Ellipta), QVAR RediHaler'. Generic fluticasone HFA (the classic ICS workhorse) is confirmed preferred with no PA footnote. No class-wide clinical criteria or F/Q/D restriction appears attached to this subsection heading in the source (unlike the LABA and ICS/LABA subsections which carry CC/F-Q-D flags).",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, p.59 (Corticosteroids, Inhaled). Preferred: Alvesco, Arnuity Ellipta (BLTG), Asmanex Twisthaler, fluticasone HFA. Not preferred (PA): Asmanex HFA, beclomethasone HFA (generic Qvar), fluticasone Diskus, fluticasone ellipta, QVAR RediHaler. [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "ny-medicaid",
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide/formoterol",
-        "brand": null,
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160/4.5 mcg per actuation",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
@@ -455,8 +474,8 @@
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
       "preferredRestriction": "PA required for all new prescriptions in patients under the FDA/compendia-supported age for that specific product/strength (e.g., budesonide-formoterol 80/4.5 mcg requires age >= 4 years, 160/4.5 mcg requires age >= 12 years)",
-      "boglActive": false,
-      "boglNote": null,
+      "boglActive": true,
+      "boglNote": "NYRx lists brand Symbicort as preferred under its Brand Less Than Generic (BLTG) program; generic budesonide/formoterol needs PA (p.60).",
       "alternatives": [
         {
           "drug": "Advair Diskus (fluticasone/salmeterol)",
@@ -474,13 +493,6 @@
         },
         {
           "drug": "Dulera (mometasone/formoterol)",
-          "note": "preferred, no PA (age restriction per CC applies)",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Breo Ellipta (fluticasone furoate/vilanterol)",
           "note": "preferred, no PA (age restriction per CC applies)",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
@@ -545,7 +557,25 @@
         {
           "drug": "fluticasone-vilanterol (generic Breo Ellipta)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Breo Ellipta is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.60, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "criteria": [
+            "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
+            "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",
+            "Breo Ellipta 50/25 mcg: age 5 or older. Advair Diskus 250/50 or 500/50, Advair HFA, Dulera 100 or 200 mcg, Symbicort 160/4.5, Breo 100/25: age 12 or older.",
+            "Breo Ellipta 200/25 mcg: age 18 years or older."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
+          ]
+        },
+        {
+          "drug": "Breo Ellipta (fluticasone furoate/vilanterol)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.60, revised 2026-10-22)",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -559,22 +589,40 @@
           "criteriaSourceIds": [
             "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
           ]
+        },
+        {
+          "drug": "budesonide/formoterol (generic Symbicort)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required; brand Symbicort is preferred under BLTG (p.60, revised 2026-10-22)",
+          "criteria": [
+            "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
+            "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",
+            "Breo Ellipta 50/25 mcg: age 5 or older. Advair Diskus 250/50 or 500/50, Advair HFA, Dulera 100 or 200 mcg, Symbicort 160/4.5, Breo 100/25: age 12 or older.",
+            "Breo Ellipta 200/25 mcg: age 18 years or older."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred (Tier 1) - no PA required if within FDA/compendia-supported age for the product, per CC",
+      "tier": "Preferred brand (BLTG) - no PA if within FDA/compendia-supported age for the product, per CC (p.60)",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section XV. Respiratory, 'Corticosteroid/Beta2 Adrenergic Agent (Long-Acting) Combinations – Inhaled' subsection (marked CC, F/Q/D), page 58 of 85, revision date June 4, 2026. Preferred column verbatim: 'Advair Diskus BLTG, Advair HFA BLTG, Dulera, Symbicort BLTG, Breo Ellipta, budesonide/formoterol (gen Symbicort)'; non-preferred: 'fluticasone-salmeterol (gen AirDuo RespiClick, gen Advair Diskus, gen Advair HFA), fluticasone-vilanterol (gen Breo Ellipta)'. The Clinical Criteria table gives exact FDA/compendia-supported ages per product/strength and F/Q/D caps (e.g., budesonide/formoterol up to 8 inhalers every 180 days), read verbatim from the same page.",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, p.60. Preferred: Advair Diskus, Advair HFA and Symbicort (all BLTG) and Dulera. Not preferred (PA): Breo Ellipta, budesonide/formoterol (generic Symbicort), the fluticasone-salmeterol generics and fluticasone-vilanterol. The class heading adds PA for new long-acting beta agonist prescriptions below the supported age. [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06",
+      "lastReviewed": "2026-12-23",
       "preferredCriteria": [
         "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
         "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",

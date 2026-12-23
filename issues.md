@@ -223,6 +223,10 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   contract and exact-product grouping with retained NDCs. Anthem VA: 40,265 groups / 169,059
   NDCs, independently matching totals and weighted flags; reviewed floor 32,212. Wrong profiles,
   malformed flags and conflicting NDC coverage fail before writing. Code bug; no clinical edits.
+- **2026-12-23 · Aetna VA service authorizations · Fixed.** Alternatives the export files as State PDL
+  Non-Preferred read "no PA flag" and showed as unrestricted; the Virginia PDL p.1 requires a service
+  authorization for non-preferred drugs. Notes corrected; Farxiga, insulin lispro, Pulmicort
+  suspension and progesterone left as the statewide list files them preferred. Data bug.
 - **2026-11-29 · Aetna VA JSON contradictions · Open, source-side.** Pinned v37 gives the
   same dapagliflozin NDCs 33342058607 / 33342058507 incompatible preferred and QL statuses.
   The new reader refuses these bytes rather than deleting a variant. Keep unreviewed until a

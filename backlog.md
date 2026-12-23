@@ -141,6 +141,14 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
+- **Full Virginia Medicaid re-read against the October 2026 PDL, per plan** (high; 2026-12-23). A review read
+  251 of 1,444 barrier-free listings by hand; most errors came from records that repeat the statewide
+  11/1/2026 list instead of the plan's own list, or cite the April 2026 PDL. Read every Medicaid record for
+  all five plans against the 10/1/2026 v2 PDL (closed classes match the state; open classes may add preferred
+  products), then the plan's own export. Also open: the criteria PDF has no reader, so audit-cells skips it;
+  the 11/1/2026 list flags several PDL-preferred products (metformin 500 mg and ER, clonidine ER, acarbose).
+  **Impact: high. Effort: medium.**
+
 - **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
@@ -191,14 +199,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 - **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
   `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,
   about 13,800px at 375px): try one compact row per plan per class with details on demand. (2) "By medication" and
-  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (3) Age-only and
-  interaction-only PA notes on alternatives ("PA only under 6 years", "PA if used with clopidogrel"; about 150
-  listings) read as "PA or step": show them as "PA for some patients" instead. (4) The plan's-pick line offers class
+  "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (4) The plan's-pick line offers class
   alternatives that are often another route or device (inhaler to nebulizer): filter to the looked-up product's form
   when the labels say it. (5) `planDocuments` groups a plan by the first URL it loaded; 18 of 120 plans cite more than
-  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (7) No test checks that
-  every `formularyUrl`, reference and law link is http(s). (8) Back and forward restore only the By state lane.
-  (9) California's standard PA form link returned 403 to a script: open it in a browser and confirm. (10) Gold-card
+  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (9) California's standard PA form link returned 403 to a script: open it in a browser and confirm. (10) Gold-card
   entries have no `appliesTo` text, so the page gives a general line about self-funded and Medicare plans.
   (11) `statesPaRequired`: a tier "Not on PDL" with restriction "PA required" would read as unconfirmed (no record
   today). **Impact: medium. Effort: medium.**

@@ -6,7 +6,26 @@ export function auditDrugText(text) {
   return /\bpotassiumchloride\b/.test(normalized) ? normalized.replace(/\bpack\b/g, 'packet') : normalized
 }
 
+// Connecticut prints the route in brackets, abbreviated, beside reference brands and OTC marks. The
+// route must stay on the name (an eye drop is not an oral solution); a preferred brand has its own row.
+const CT_ROUTES = [[/^ORAL$/, 'oral'], [/^TOPICAL$/, 'topical'], [/^OPHTHALMIC$/, 'ophthalmic'], [/^NASAL$/, 'nasal'],
+  [/^INHALATION$/, 'inhalation'], [/^VAGINAL$/, 'vaginal'], [/^(?:SUBCUT|INTRAMUSC|INTRAVEN|INJECTION)/, 'injection']]
+// Its spellings of words a record writes out in full.
+const CT_SPELLINGS = [[/\bAPAP\b/g, 'ACETAMINOPHEN'], [/\bHYDROCODONE\b/g, 'HYDROCODONE BITARTRATE'], [/\bSUCC\b/g, 'SUCCINATE'],
+  [/\bSOD PH\b/g, 'SODIUM PHOSPHATE'], [/\bNEB\b/g, 'NEBULIZER'], [/\bFLUTICASONE (?=HFA|DISKUS)/g, 'FLUTICASONE PROPIONATE ']]
+
+function connecticutNames(drug) {
+  // A pack count tells two listings apart, so it stays with the route.
+  const name = drug.replace(/\(([^)]*)\)/g, (_, inner) => ` ${/\bcount\b/i.test(inner) ? inner : CT_ROUTES.find(([re]) => re.test(inner))?.[1] ?? ''} `)
+  const spelled = CT_SPELLINGS.reduce((text, [re, full]) => text.replace(re, full), name)
+  const names = spelled === name ? [name] : [name, spelled]
+  // Records name an infusion vial "IV vial".
+  return /\(INTRAVEN/.test(drug) ? [...names, `${name} IV`] : names
+}
+
 export function auditRowNames(row) {
+  if (row.layout === 'connecticut-pdl-mupdf') return connecticutNames(row.drug ?? '')
+
   // Ohio glossary p.3: BvG is brand preferred over generic. Ingredient text identifies the
   // brand; it cannot establish the generic's coverage. Strip the legend markers, which are
   // separate flags, so e.g. ST does not stop a U-100 row matching its brand. Forms still inherit.
@@ -16,7 +35,7 @@ export function auditRowNames(row) {
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
+  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf', 'nyrx-pdl-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'countycare-mupdf' && row.generic === true) ||
     // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
     (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
