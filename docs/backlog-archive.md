@@ -4,6 +4,42 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
 
 ## Closed in the 2026-12-22 burndown
 
+- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](docs/generic-switch-audit.md):
+  (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
+  1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
+  say "a generic is fine". Needs either a note per record or a card change (the card is in the
+  component owned by the tab session). (b) 27 records list generic rivaroxaban as covered with no
+  strength; only 2.5 mg and the suspension are sold. (c) The two Kaiser rivaroxaban picks stay
+  partial: the list prints one "rivaroxaban 1, 2" line with no strength or brand.
+
+- **PR 54 review leftovers** (medium; 2026-12-22). Not fixed in that PR:
+  (a) 10 Meridian records outside the review say non-preferred needs PA (and il-doac says the
+  PDL legend says so; the legend does not). Meridian marks PA separately and no HFS page found
+  states the rule. Either source it or reword them as the other 223 Meridian lines read.
+  (b) NY, IL and PA Medicaid potassium cells stay "coverage not confirmed": no page says unlisted
+  classes are covered (Maryland's does). Pennsylvania's p.1 only says MCOs set PA for non-PDL drugs.
+  (c) Picks named "Spiriva (HandiHaler / Respimat)" carry `boglActive`; only the HandiHaler has a
+  generic. Split the device or drop the flag (also check il-inhalers aetna-better-health-il lama).
+  (d) va-potassium/uhc-community omits Pokonza (PA; QL, p.140); va-potassium/va-medicaid-ffs notes
+  cite p.111 for rows on p.112; UHC commercial antiplatelet cells omit Plavix (E, p.17).
+  (e) No cash rule matches potassium chloride, so no price shows.
+  (f) Sigs: tiotropium asthma dose does not name the 1.25 mcg inhaler; oxybutynin IR omits the
+  frail-elderly 2.5 mg start; omeprazole plain text says 4 to 8 weeks for heartburn (label: 4);
+  potassium ER says "swallow whole" though some labels allow splitting, and omits the
+  potassium-sparing diuretic contraindication; ciprofloxacin lacks the renal and tizanidine lines;
+  liothyronine 5 mcg covers only older or cardiac adults. About 130 distinct "standard label
+  dosing" sigs remain elsewhere.
+  (g) Prolia is `genericAvailable` on 38 picks; the products are biosimilars.
+  (h) The review did not reach ma-menopause/masshealth, ma-doac/masshealth, il-diabetes/molina-il
+  or ca-acid-reflux/kaiser-permanente-ca.
+  (i) PA guidance: aom-oral, ezetimibe, gepant-acute, serm, statin and stimulant-mph still say
+  "Commonly" on one source; a few entries still say "some plans" for one plan's rule; the
+  potassium-chloride sample asks for a packet other plans restrict; the liothyronine label gives no
+  combination dosing for the thyroid-t3-ndt sample; nizatidine supply is unchecked.
+
+Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.md` as separate entries. The va-potassium p.111/112 remark was checked and the citations were already right. The 27 rivaroxaban lines and 28 sold-generic records are done; see `scripts/data/review-fixes-2026-12-22-*.json`.
+
+
 - **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
   (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
   (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity

@@ -77,12 +77,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Plan Preferred Drug List (IL MHP Medicaid), updated December 1, 2024",
       "sourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -1376,129 +1376,131 @@
         "sigShort": "50 mg at onset; may repeat in 2 h",
         "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Preferred; QL 0.3 per day, 1 fill per 23 days (PDL p. 167)",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "Rizatriptan benzoate tablet and ODT (generic)",
-          "note": "Preferred, no PA printed (PDF p.161)",
+          "note": "Preferred; no PA or quantity limit printed (PDL p. 167)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Sumatriptan succinate injection (autoinjector, prefilled syringe) and 6 mg/0.5 mL solution",
-          "note": "Preferred, no PA printed; solution QL 0.067 mL per day (PDF p.161)",
+          "note": "Preferred; solution QL 0.067 mL per day (PDL p. 167)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Imitrex (sumatriptan, brand)",
-          "note": "Non-Preferred, QL 0.3 per day, 1 fill per 23 days (PDF p.160)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Naratriptan tablet (generic)",
-          "note": "Non-Preferred, QL 0.3 per day, no PA printed (PDF p.161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Almotriptan",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "eletriptan (Relpax)",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "frovatriptan",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "zolmitriptan",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Tosymra",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Zembrace SymTouch",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "sumatriptan-naproxen",
-          "note": "Non-Preferred, covered, no PA printed (PDF pp.160-161)",
-          "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Maxalt (rizatriptan, brand) 10 mg tablet and MLT",
-          "outcome": "nonformulary",
-          "reason": "Non-Formulary at listed brand rows (PDF p.160)",
+          "drug": "Imitrex (sumatriptan, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 166)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
-          "drug": "Zomig (zolmitriptan, brand) 2.5 mg and 5 mg tablet",
-          "outcome": "nonformulary",
-          "reason": "Non-Formulary (PDF p.161)",
+          "drug": "Naratriptan tablet (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Almotriptan",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 166)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "eletriptan (Relpax)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 166-167); the Relpax 40 mg row is Non-formulary",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "frovatriptan",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 166)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "zolmitriptan",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Tosymra",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Zembrace SymTouch",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "sumatriptan-naproxen",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 166)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Maxalt (rizatriptan, brand) 10 mg tablet and MLT",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Relpax (eletriptan, brand) 40 mg",
           "outcome": "nonformulary",
-          "reason": "Non-Formulary (PDF p.161)",
+          "reason": "Non-formulary: benefit exception required (PDL p. 167)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDF pp.160-161 (serotonin agonists and migraine table). Generic sumatriptan tablet is Preferred with no PA, the cheapest no-PA Preferred triptan. Brand Imitrex is Non-Preferred, so there is no brand-over-generic pattern. Strength and sig not printed; standard label dosing used. PDL is dated December 1, 2024. [Strength 2026-11-04: list names no strength (\"Tablet (strength per prescriber; not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 166-167). Zomig tablets are not printed in the July 2026 PDL; Maxalt 10 mg is now not preferred rather than Non-formulary.",
       "sourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "gepant-acute",
@@ -1511,50 +1513,52 @@
         "sigShort": "50-100 mg at onset; may repeat in 2 h",
         "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
       },
-      "preferredRestriction": "PA required (PDF p.160). Both Preferred gepants (Ubrelvy, Nurtec) need PA; Reyvow (lasmiditan) is covered with no PA printed but is Non-Preferred (PDF p.161).",
+      "preferredRestriction": "PA required; Ubrelvy 50 mg QL 32 per 30 days (PDL p. 166). Every Preferred gepant (Ubrelvy, Nurtec, Zavzpret) needs PA.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PA required)",
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Reyvow (lasmiditan)",
-          "note": "Non-Preferred, QL 0.134 per day, no PA printed (PDF p.161)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 167)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Zavzpret (zavegepant nasal)",
-          "note": "Non-Preferred, no PA printed (PDF p.160)",
+          "outcome": "pa",
+          "reason": "Prior authorization required (PDL p. 166); Preferred",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Nurtec ODT (rimegepant), Preferred",
           "outcome": "pa",
-          "reason": "PA required; QL 0.27 per day (PDF p.160)",
+          "reason": "Prior authorization required; QL 0.54 per day (PDL p. 166)",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDF pp.160-161. Both Preferred gepants (Ubrelvy, Nurtec) require PA. Reyvow and Zavzpret are Non-Preferred with no PA printed. Ubrelvy is used as the Preferred-tier pick, which is a judgment call: Reyvow is the only no-PA gepant but is Non-Preferred. Strength and sig not printed; standard label dosing used. PDL is dated December 1, 2024. [Sonnet check 2026-10-21: restriction now names the no-PA Non-Preferred alternative (Reyvow); kept Ubrelvy as the plan-Preferred pick. Verified p.160-161 rows. List is dated Dec 1 2024 (stale vs 2026-10-21)] [Strength 2026-11-04: list names no strength (\"Per label (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 166-167). Zavzpret is now Preferred with PA and Reyvow is not preferred, so PA required.",
       "sourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "cgrp-preventive",
@@ -1567,59 +1571,60 @@
         "sigShort": "10-60 mg QD",
         "plainSig": "One pill a day to prevent migraines."
       },
-      "preferredRestriction": "PA required (PDF p.160). Vyepti (IV, specialty) is covered with no PA printed but is Non-Preferred.",
+      "preferredRestriction": "PA required (PDL p. 166). Every CGRP preventive on the PDL is Preferred with PA.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PA required)",
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Vyepti (eptinezumab, IV)",
-          "note": "Non-Preferred, specialty pharmacy (SP), maintenance (MP), no PA printed (PDF p.160)",
+          "outcome": "pa",
+          "reason": "Prior authorization required (PDL p. 166); Preferred, specialty pharmacy",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Aimovig (erenumab)",
           "outcome": "pa",
-          "reason": "PA required; specialty pharmacy, maintenance (PDF p.160)",
+          "reason": "Prior authorization required (PDL p. 166); specialty pharmacy",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Ajovy (fremanezumab) pen and syringe",
           "outcome": "pa",
-          "reason": "PA required; specialty pharmacy, maintenance (PDF p.160)",
+          "reason": "Prior authorization required (PDL p. 166); specialty pharmacy",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Emgality (galcanezumab) pen, syringe and 300 mg dose",
           "outcome": "pa",
-          "reason": "PA required; specialty pharmacy (PDF p.160)",
+          "reason": "Prior authorization required (PDL p. 166); specialty pharmacy",
           "sourceIds": [
-            "meridian-newtopics-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDF p.160 CGRP receptor antagonist rows. Every Preferred CGRP preventive (Aimovig, Ajovy, Emgality, Qulipta) requires PA; Vyepti is Non-Preferred with no PA printed (IV, specialty). Qulipta is used as the Preferred oral pick, a judgment call. Strength and dosing not printed; standard label dosing used. PDL is dated December 1, 2024. [Sonnet check 2026-10-21: restriction now names the no-PA Non-Preferred option (Vyepti); verified p.160 (Aimovig/Ajovy/Emgality/Qulipta P with PA)] [Strength 2026-11-04: list names no strength (\"Per label (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 166). Vyepti is now Preferred with PA.",
       "sourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-newtopics-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "triptan",
@@ -2309,15 +2314,6 @@
       "accessed": "2026-10-21"
     },
     {
-      "id": "meridian-newtopics-2026-10",
-      "label": "Meridian Medicaid Plan Preferred Drug List (IL MHP Medicaid), updated December 1, 2024",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-10-21"
-    },
-    {
       "id": "molina-il-newtopics-2026-10",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), effective 07/01/2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -2359,6 +2355,14 @@
       "url": "https://uofi.box.com/s/kx0yxdmy7krvv152i4mrnl4wqjvd450m",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-04-03"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

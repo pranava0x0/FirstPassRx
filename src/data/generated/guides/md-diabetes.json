@@ -3245,13 +3245,13 @@
       "preferredAgent": {
         "inn": "dapagliflozin propanediol",
         "brand": "Farxiga (generic-labeled as Dapagliflozin Propanediol)",
-        "genericAvailable": false,
+        "genericAvailable": true,
         "strength": "10 mg oral tablet (representative)",
         "sig": "Type 2 diabetes: 5 or 10 mg by mouth once daily in the morning. Heart failure or chronic kidney disease: 10 mg once daily (label).",
         "sigShort": "10 mg QAM",
         "plainSig": "One pill each morning."
       },
-      "preferredRestriction": "QL",
+      "preferredRestriction": "QL. This list prints it under the generic name Dapagliflozin Propanediol.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
@@ -3283,7 +3283,7 @@
       "stepTherapy": null,
       "tier": "Tier 3 (all SGLT2 inhibitors equally tiered)",
       "verification": "partial",
-      "verificationNote": "Fetched the AARP Medicare Rx Preferred from UHC (PDP) Complete Drug List (Formulary) 2026 PDF via curl (plain WebFetch 403'd; server-side curl with browser User-Agent succeeded, HTTP 200, application/pdf), extracted full text locally with PyMuPDF. Cover page confirms Formulary ID 00026000, Last updated October 1, 2025. Read verbatim from the 'Sodium-Glucose Co-Transporter 2 Inhibitors (SGLT2i)' subsection under 'Cardiovascular Agents' (PDF page 66, extracted lines 8353-8365): 'Dapagliflozin Propanediol (Oral Tablet)' B Tier 3 QL; 'Farxiga (Oral Tablet)' B Tier 3 QL; 'Jardiance (Oral Tablet)' B Tier 3 QL. All three entries are labeled Brand (B) in this document's Brand/Generic column -- 'Dapagliflozin Propanediol' appears to be an authorized-generic/alternate-labeler listing of Farxiga rather than a true ANDA generic (no true generic dapagliflozin or empagliflozin exists in this formulary; all three carry identical Tier 3/QL treatment), so genericAvailable is marked false and the selection of a single 'preferred' agent among the three identically-treated entries is an inference. Confirmed via full-document case-insensitive text search that 'Invokana' and 'Canagliflozin' do not appear anywhere in the 130-page document -- canagliflozin is not covered on this formulary at all.",
+      "verificationNote": "Fetched the AARP Medicare Rx Preferred from UHC (PDP) Complete Drug List (Formulary) 2026 PDF via curl (plain WebFetch 403'd; server-side curl with browser User-Agent succeeded, HTTP 200, application/pdf), extracted full text locally with PyMuPDF. Cover page confirms Formulary ID 00026000, Last updated October 1, 2025. Read verbatim from the 'Sodium-Glucose Co-Transporter 2 Inhibitors (SGLT2i)' subsection under 'Cardiovascular Agents' (PDF page 66, extracted lines 8353-8365): 'Dapagliflozin Propanediol (Oral Tablet)' B Tier 3 QL; 'Farxiga (Oral Tablet)' B Tier 3 QL; 'Jardiance (Oral Tablet)' B Tier 3 QL. All three entries are labeled Brand (B) in this document's Brand/Generic column -- 'Dapagliflozin Propanediol' appears to be an authorized-generic/alternate-labeler listing of Farxiga rather than a true ANDA generic (no true generic dapagliflozin or empagliflozin exists in this formulary; all three carry identical Tier 3/QL treatment), so genericAvailable is marked false and the selection of a single 'preferred' agent among the three identically-treated entries is an inference. Confirmed via full-document case-insensitive text search that 'Invokana' and 'Canagliflozin' do not appear anywhere in the 130-page document -- canagliflozin is not covered on this formulary at all. [Audit 2026-12-23: a generic is sold; the note says what the list prints]",
       "sourceIds": [
         "medicare-partd-diabetes-source-2026-07-07"
       ],

@@ -77,9 +77,9 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "sourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
@@ -227,15 +227,6 @@
       "accessed": "2026-07-07"
     },
     {
-      "id": "meridian-inhalers-source-2026-07-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-inhalers-source-2026-07-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -269,6 +260,14 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [
@@ -623,7 +622,7 @@
         "brand": "Spiriva Respimat",
         "genericAvailable": false,
         "strength": "2.5 mcg/actuation soft-mist inhaler",
-        "sig": "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations (1.25 mcg each) once daily (label).",
+        "sig": "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations once daily from the 1.25 mcg inhaler (label).",
         "sigShort": "2 inh QD",
         "plainSig": "Two puffs once a day."
       },
@@ -1864,80 +1863,67 @@
         "sigShort": "2 puffs INH q4-6h PRN SOB/wheeze",
         "plainSig": "Take 2 puffs by inhaler every 4 to 6 hours as needed when you feel short of breath or wheezy."
       },
-      "preferredRestriction": "Quantity limit (e.g., 0.57 GM/day or 1.2 GM/day depending on canister size; max 1 fill per 15 days retail for some NDCs)",
+      "preferredRestriction": "Preferred; quantity limits on some albuterol inhaler rows (0.57 or 1.2 g per day, 1 fill per 15 days retail) and 0.083% nebulizer solution (13 mL per day) (PDL pp. 19-20)",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "PROAIR HFA (albuterol sulfate)",
-          "note": "Preferred, routed to generic albuterol sulfate; QL 0.57 GM/day, max 1 fill per 15 days retail",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "PROVENTIL HFA (albuterol sulfate)",
-          "note": "Preferred, routed to generic; QL 0.45 GM/day, max 1 fill per 15 days retail",
+          "outcome": "nonformulary",
+          "reason": "Non-formulary: benefit exception required (PDL p. 20); generic albuterol HFA is Preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "levalbuterol hcl / levalbuterol tartrate",
-          "note": "Covered at a higher cost-sharing tier; no PA or step restriction confirmed in the source.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        }
-      ],
-      "paRequired": [
-        {
-          "drug": "VENTOLIN HFA",
-          "outcome": "nonformulary",
-          "reason": "(NP), routed to generic albuterol sulfate; not the preferred brand; PA required.",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
-          "drug": "PROAIR DIGIHALER",
-          "outcome": "nonformulary",
-          "reason": "With no generic route noted; PA required.",
+          "drug": "VENTOLIN HFA",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 21)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "PROAIR RESPICLICK",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "XOPENEX HFA (levalbuterol tartrate)",
-          "outcome": "nonformulary",
-          "reason": "Routed to generic levalbuterol tartrate which is also restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 21)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois Preferred Drug List (Medicaid), 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' section, 'Bronchodilators' subsection under Sympathomimetics, pages 19-20 of the PDF (internal page labels 15-16), effective/updated December 1, 2024 (footer states 'IL MHP Medicaid Updated December 1, 2024' on every page). Confirmed albuterol sulfate (aerosol and nebulizer forms) marked 'P' (Preferred) with quantity limits and Maintenance Product flag; ProAir HFA and Proventil HFA are listed as brand names that route to the generic and are also marked P; Ventolin HFA, levalbuterol products, ProAir Digihaler, and ProAir Respiclick are marked NP (Non-Preferred). No PA requirement is stated for albuterol sulfate itself in this document.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 19-21). PROAIR HFA and PROAIR DIGIHALER are not printed in the July 2026 PDL; Proventil HFA is now Non-formulary and levalbuterol now needs PA.",
       "sourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -1951,96 +1937,95 @@
         "sigShort": "2 puffs INH BID",
         "plainSig": "Take 2 puffs from the inhaler twice a day, morning and evening, every day even if you feel fine."
       },
-      "preferredRestriction": "Quantity limit (0.36 GM/day for 44mcg strength; 0.4 GM/day for 110/220mcg strength)",
+      "preferredRestriction": "Preferred; QL 0.36 g per day (44 mcg) or 0.4 g per day (110 and 220 mcg) (PDL p. 19)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "FLOVENT HFA / FLOVENT DISKUS (fluticasone propionate)",
-          "note": "Preferred, routed to generic fluticasone propionate; QL applies",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "ASMANEX (120/14/30/60 metered dose AEPB, mometasone)",
-          "note": "Preferred, Maintenance Product; ASMANEX HFA AERO 50 mcg/act is Non-Preferred while 100/200 mcg/act versions are Preferred",
+          "note": "Preferred powder inhaler (PDL p. 19); the Asmanex HFA rows are listed as not preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "budesonide (inhalation) suspension",
-          "note": "Preferred for pediatric nebulized use; QL 4mL/day, age limit up to 7 years old",
+          "note": "Preferred; QL 4 mL per day, age up to 7 years (PDL p. 19)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
+          "note": "Preferred; QL 1 per day (PDL p. 19)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "fluticasone propionate (inhalation) AEPB (Diskus generic)",
+          "note": "Preferred; QL 2 per day (PDL p. 19)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "PULMICORT FLEXHALER / PULMICORT SUSP (budesonide)",
+          "note": "Flexhaler is Preferred; QL 0.034 per day (PDL p. 19). The brand suspension is listed separately below",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
+          "drug": "FLOVENT HFA / FLOVENT DISKUS (fluticasone propionate)",
+          "outcome": "nonformulary",
+          "reason": "Non-formulary: benefit exception required (PDL p. 19); only Flovent HFA 44 mcg is printed, Flovent Diskus is not; generic fluticasone propionate HFA and powder are Preferred",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
           "drug": "ALVESCO (ciclesonide)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 19)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "ARMONAIR DIGIHALER",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "fluticasone propionate (inhalation) AEPB (Diskus generic)",
-          "outcome": "nonformulary",
-          "reason": "The HFA formulation of fluticasone propionate is the preferred generic, not the Diskus powder generic; PA required.",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "PULMICORT FLEXHALER / PULMICORT SUSP (budesonide)",
-          "outcome": "nonformulary",
-          "reason": "Routed to generic budesonide which is itself restricted for Flexhaler form (only the nebulized suspension for pediatric use is Preferred); PA required.",
-          "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "QVAR REDIHALER (beclomethasone)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 19); generic beclomethasone dipropionate 40 and 80 mcg is printed as Preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "PULMICORT SUSP (budesonide)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 19); generic budesonide suspension is Preferred to age 7",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' section, 'Steroid Inhalants' subsection, page 19 of the PDF (internal page label 15), effective/updated December 1, 2024. Confirmed fluticasone propionate HFA (44/110/220 mcg/act) and Asmanex (120/14/30/60 metered dose count AEPB) marked 'P' (Preferred); Flovent HFA and Flovent Diskus are brand names routed to generic fluticasone propionate and also marked P; budesonide inhalation suspension marked P for pediatric nebulizer use only (age limit up to 7 years). Alvesco, Arnuity Ellipta, Pulmicort Flexhaler/Suspension, and Qvar Redihaler are marked NP (Non-Preferred). No PA stated for the preferred agent itself.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 19). Arnuity Ellipta, fluticasone powder and Pulmicort Flexhaler are now Preferred, so the Pulmicort item was split and its brand suspension added as its own PA row. ARMONAIR DIGIHALER is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2054,191 +2039,193 @@
         "sigShort": "1 puff INH BID",
         "plainSig": "Take 1 puff from the inhaler twice a day, morning and evening, every day even if you feel fine."
       },
-      "preferredRestriction": "Quantity limit (2 EA/day for Diskus; 0.4 GM/day for HFA)",
-      "boglActive": false,
-      "boglNote": null,
+      "preferredRestriction": "Brand Advair Diskus (QL 2 per day) and Advair HFA (QL 0.4 g per day) are Preferred; generic fluticasone-salmeterol is listed as not preferred (PDL pp. 19-20)",
+      "boglActive": true,
+      "boglNote": "Prescribe brand Advair Diskus or Advair HFA: the July 2026 PDL lists the brands as Preferred and the generic fluticasone-salmeterol as not preferred (PDL pp. 19-20).",
       "alternatives": [
         {
           "drug": "AIRDUO RESPICLICK / AIRDUO DIGIHALER (fluticasone-salmeterol)",
-          "note": "Preferred, routed to generic fluticasone-salmeterol; QL 0.034 EA/day",
+          "note": "AirDuo Respiclick 113/14 and 232/14 are Preferred, QL 0.034 per day (PDL p. 19); the 55/14 strength is off formulary and AirDuo Digihaler is not printed",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "DULERA (mometasone-formoterol)",
-          "note": "Preferred; QL 0.44 GM/day",
+          "note": "Preferred; QL 0.44 g per day (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "SYMBICORT (budesonide-formoterol)",
-          "note": "Preferred brand (routes to generic budesonide-formoterol fumarate dihydrate, which itself is Non-Preferred); QL varies by strength (18-31 GM per fill retail)",
+          "note": "Preferred brand; quantity limit per fill by strength (PDL pp. 20-21); the generic is listed as not preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "SEREVENT DISKUS (salmeterol, LABA only)",
-          "note": "Preferred; QL 2 EA/day -- not a combo product but listed adjacent as covered",
+          "note": "Preferred; QL 2 per day (PDL p. 20); long-acting beta agonist only, not a combination",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "budesonide-formoterol fumarate dihydrate (generic)",
-          "outcome": "nonformulary",
-          "reason": "Despite Symbicort brand being Preferred -- an unusual brand-preferred-over-generic pattern in this PDL; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20); brand Symbicort is Preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "fluticasone-salmeterol AERO (generic HFA form)",
-          "outcome": "nonformulary",
-          "reason": "QL 0.4 GM/day; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20); brand Advair HFA is Preferred",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BREO ELLIPTA (fluticasone furoate-vilanterol)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BEVESPI AEROSPHERE",
-          "outcome": "nonformulary",
-          "reason": "(this is a LAMA/LABA, not ICS/LABA, but appears in the same section); PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BREZTRI AEROSPHERE (budesonide-glycopyrrolate-formoterol, triple therapy)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol, triple therapy)",
-          "outcome": "nonformulary",
-          "reason": "QL 2 EA/day; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 21)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred brand/generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred brand (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' section, 'Sympathomimetics' subsection, pages 19-20 of the PDF (internal page labels 15-16), effective/updated December 1, 2024. Confirmed Advair Diskus and Advair HFA (routed to generic fluticasone-salmeterol) marked 'P' (Preferred), as are Airduo Respiclick/Digihaler, Dulera, and Symbicort (brand). Notably the generic budesonide-formoterol fumarate dihydrate itself is marked NP (Non-Preferred) while the Symbicort brand name is marked P -- a brand-over-generic pattern captured as an alternative note rather than BOGL flag since it is the PDL's own routing, not a plan-wide brand preference policy statement. Breo Ellipta, Bevespi Aerosphere, Breztri Aerosphere, and Trelegy Ellipta are marked NP.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 19-21). Generic fluticasone-salmeterol is now not preferred while brand Advair is Preferred, so brand-over-generic was switched on; one Advair Diskus row is also printed as Non-formulary.",
       "sourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
       "classId": "lama",
       "preferredAgent": {
         "inn": "tiotropium bromide monohydrate",
-        "brand": "SPIRIVA HANDIHALER / SPIRIVA RESPIMAT",
+        "brand": "SPIRIVA HANDIHALER",
         "genericAvailable": true,
-        "strength": "18 mcg capsule for inhalation (Handihaler); 2.5 mcg/act spray (Respimat)",
+        "strength": "18 mcg capsule for inhalation (HandiHaler)",
         "sig": "Inhale the contents of 1 capsule (18 mcg) once daily, using 2 inhalations from the HandiHaler per capsule; do not swallow the capsules (label).",
         "sigShort": "1 cap inh QD",
         "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
       },
-      "preferredRestriction": "Quantity limit (1 EA/day for Handihaler capsules; 0.134 GM/day for Respimat)",
+      "preferredRestriction": "Preferred; HandiHaler and tiotropium 18 mcg capsule QL 1 per day, Respimat QL 0.134 g per day. The Spiriva Respimat 2.5 mcg/act row is listed as not preferred; a second Respimat row with no strength is Preferred (PDL p. 18)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "INCRUSE ELLIPTA (umeclidinium)",
-          "note": "Preferred, Maintenance Product, no PA noted",
+          "note": "Preferred; maintenance product (PDL p. 18)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ANORO ELLIPTA (umeclidinium-vilanterol, LAMA/LABA combo)",
-          "note": "Preferred; QL 2 EA/day -- covered combo option for COPD",
+          "note": "Preferred; QL 2 per day (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "TUDORZA PRESSAIR (aclidinium)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 18)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "YUPELRI (revefenacin)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 18)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "DUAKLIR PRESSAIR (aclidinium-formoterol)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "STRIVERDI RESPIMAT (olodaterol, LABA only)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 20)",
           "sourceIds": [
-            "meridian-inhalers-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' section, 'Bronchodilators - Anticholinergics' subsection, page 18 of the PDF (internal page label 14), effective/updated December 1, 2024. Confirmed tiotropium bromide monohydrate marked 'P' (Preferred) with quantity limit and Maintenance Product flag; Spiriva Handihaler and Spiriva Respimat brand names route to the generic and are also marked P; Incruse Ellipta (umeclidinium) marked P; Anoro Ellipta (LAMA/LABA) marked P in the adjacent Sympathomimetics list. Tudorza Pressair, Yupelri, Duaklir Pressair, Stiolto Respimat, and Striverdi Respimat are marked NP (Non-Preferred). No PA stated for the preferred agent itself. Note: this class is FDA-indicated for COPD maintenance, per the class definition; the PDL does not carve out an asthma-specific restriction.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 18-20). The pick is the 18 mcg HandiHaler capsule; the Respimat 2.5 mcg/act strength is listed as not preferred.",
       "sourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-inhalers-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "molina-il",
@@ -2596,8 +2583,8 @@
         "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
       },
       "preferredRestriction": null,
-      "boglActive": true,
-      "boglNote": "Both generic tiotropium bromide monohydrate capsule AND brand SPIRIVA HANDIHALER/RESPIMAT are listed Preferred with no PA - unusual dual coverage where the brand is not restricted despite a generic existing.",
+      "boglActive": false,
+      "boglNote": null,
       "alternatives": [
         {
           "drug": "ipratropium bromide HFA inhalation aerosol 17 mcg/act",
@@ -2657,7 +2644,7 @@
       "stepTherapy": null,
       "tier": "Preferred brand/generic - standard Medicaid formulary tier, no PA",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIASTHMATIC AND BRONCHODILATOR AGENTS section, 'BRONCHODILATORS - ANTICHOLINERGICS' subclass, PDF page 47 (printed page 39) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed tiotropium bromide monohydrate generic capsule, SPIRIVA HANDIHALER brand, and SPIRIVA RESPIMAT brand all listed Preferred with no PA restriction noted for the preferred agent itself. Also confirmed ipratropium (generic and Atrovent HFA brand) and INCRUSE ELLIPTA (umeclidinium brand) Preferred. Confirmed generic umeclidinium ellipta, TUDORZA PRESSAIR, and YUPELRI Non-Preferred requiring PA. All read verbatim. Note: this class is FDA-indicated for COPD maintenance per the class definition provided; the formulary does not separately flag an asthma-vs-COPD restriction on tiotropium.",
+      "verificationNote": "Read directly from the ANTIASTHMATIC AND BRONCHODILATOR AGENTS section, 'BRONCHODILATORS - ANTICHOLINERGICS' subclass, PDF page 47 (printed page 39) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed tiotropium bromide monohydrate generic capsule, SPIRIVA HANDIHALER brand, and SPIRIVA RESPIMAT brand all listed Preferred with no PA restriction noted for the preferred agent itself. Also confirmed ipratropium (generic and Atrovent HFA brand) and INCRUSE ELLIPTA (umeclidinium brand) Preferred. Confirmed generic umeclidinium ellipta, TUDORZA PRESSAIR, and YUPELRI Non-Preferred requiring PA. All read verbatim. Note: this class is FDA-indicated for COPD maintenance per the class definition provided; the formulary does not separately flag an asthma-vs-COPD restriction on tiotropium. [Audit 2026-12-23: the list prefers both the generic capsule and the brand, so it is not brand over generic]",
       "sourceIds": [
         "molina-il-inhalers-source-2026-07-07"
       ],

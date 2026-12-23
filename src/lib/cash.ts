@@ -2640,6 +2640,14 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   // Cost Plus price-list API only (no GoodRx read this run): the GoodRx link is the bare slug.
   // Clopidogrel has no fixed-dose combination on the US market.
   {
+    // Extended-release tablets only: capsules, packets and liquids are other products at other prices.
+    matches: /\bpotassium chloride\b(?!.*\b(solution|packet|capsule|liquid|effervescent)\b).*\btablet\b/i,
+    goodRxSlug: 'potassium-chloride',
+    costPlusPath: 'potassiumchlorideextendedreleaseer-20meq-tablet',
+    costPlusPrice: { price: 7.76, quantity: '30 tablets, 20mEq' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
     matches: /\bclopidogrel\b|\bplavix\b/i,
     goodRxSlug: 'clopidogrel',
     costPlusPath: 'clopidogrel-75mg-tablet',
@@ -3070,6 +3078,14 @@ export function strengthMismatch(point: PricePoint, strength: string | undefined
   if (wantPercent.length && havePercent.length === 1) {
     if (wantPercent.includes(havePercent[0]!)) return null
     return wantPercent.length === 1 ? wantPercent[0]! : true
+  }
+  // Potassium is dosed in mEq: a 10 mEq product must not borrow the 20 mEq capture.
+  const mEq = (text: string | undefined) => [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*mEq\b/gi)].map(m => `${Number(m[1])}mEq`)
+  const haveMEq = mEq(quantityWithoutPriceNotes(point.quantity))
+  const wantMEq = mEq(strength)
+  if (haveMEq.length === 1 && wantMEq.length) {
+    if (wantMEq.includes(haveMEq[0]!)) return null
+    return wantMEq.length === 1 ? wantMEq[0]! : true
   }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
