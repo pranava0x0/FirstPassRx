@@ -189,7 +189,7 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 - **Virginia Medicaid follow-ups.** (2026-12-23) Archive the July and October 2026 state PDL editions;
   cards don't say that adults need authorization for stimulants (PDL p.36); some preferred products
   (Vyvanse) still read as needing authorization; the newer plan list prints NovoLog and some PPIs
-  flagged for fee-for-service. The criteria PDF (49 skipped checks) needs its own reader.
+  flagged for fee-for-service. The criteria PDF (72 skipped checks) needs its own reader.
   **Impact: medium. Effort: medium.**
 
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
