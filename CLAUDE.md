@@ -1044,3 +1044,12 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   "`src/data/formulary.json` remains canonical" above: that file is now assembled and gitignored. After
   `git pull` or a branch switch run `npm run formulary:assemble`; after a hand edit run
   `npm run formulary:save`. See `docs/formulary-files.md`.
+- **A scoped change no longer needs the whole loop (2026-12-22).** `npm run test:changed` scopes a
+  state-file edit to that state; editing one reader in `source_rows.py` now replays only its own
+  documents (this replaces the older "marks every cached document" note; shared helpers, dispatch or a
+  PyMuPDF upgrade still stale everything); `check:push` reuses a pass on the same clean tree for 30
+  minutes. `npm test` and the push gate are as strict as before.
+- **Splitting a generated file from its parts needs a three-way check.** "Save" from a stale copy
+  reverted pulled state files with exit 0, and an untracked new state file passed every local check.
+  `formularyState()` now returns current / stale / edited / conflict; anything that writes refuses the
+  last two it cannot resolve, and a script that only reads imports `fresh-formulary.mjs` first.
