@@ -9,9 +9,15 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Now
 
-- **"Nonformulary" rows whose reason says PA is required, outside Virginia.** (2026-12-23, medium)
-  About 73 rows (DC 56, IL 10, NY 5, MD 1, PA 1) read as not covered and, for Medicaid, offer no PA
-  request. Virginia's were set to `pa` in PR 61; check each reason before changing the rest.
+- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
+  ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
+  Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
+  followed); Sentara and Anthem need PA for Vraylar though the state PDL prefers it.
+- **Outcome-row leftovers.** (2026-12-23, low) Virginia's "unlisted means not preferred" rule is
+  quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
+  CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
+  step rules in its criteria documents were not compared.
+
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
   landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME), and Colorado the same
   and Arizona the same
@@ -144,14 +150,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
-- **Virginia Medicaid: what the 2026-12-23 re-read left.** (high) Flagged listings were read per plan;
-  unflagged ones were not. Open: (1) the FormularyNavigator FBO/4 "11/1/2026" PDF is cited as the
-  fee-for-service list but FBO/4 also serves Anthem's export; confirm whose it is. It prints PA on rows
-  the DMAS PDL prefers (Ventolin HFA, Spiriva HandiHaler, zaleplon, eszopiclone, Mavyret), and those
-  records follow the PDL. (2) Anthem hepatitis C says PA from its own list while the closed class is
-  preferred statewide. (3) UnitedHealthcare tadalafil reads unconfirmed; the PDL sets a step. (4) The
-  estradiol cream pick at UnitedHealthcare needs PA; choose another. **Impact: medium. Effort: low.**
-
 - **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
@@ -231,11 +229,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   `audit-cells.mjs` matching: form and route words are ignored, "propionate", "HandiHaler" vs
   "capsules" and "mixed amphetamine salts" miss, and "(..., biosimilar to X)" splits into a fake
   name. **Impact: low. Effort: medium.**
-
-- **Maine Medicaid long-acting antipsychotic notes leave out PA.** (2026-12-23) The criteria column
-  requires PA for every preferred atypical (PDL p. 26). Eight `me-antipsychotics` LAI alternatives
-  say "atypical indication check" or only a tolerability rule, and Vraylar's note states only the
-  step, so none reads as PA. **Impact: medium. Effort: low.**
 
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
@@ -791,9 +784,7 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   ("patch/gel/spray", "cream or tablet", methylphenidate IR vs ER, testosterone 1% vs 1.62% gel). Re-read
   each source row; add a form-specific row to scripts/data/label-strengths.json when one is settled. One
   `ics` cell picks fluticasone nasal suspension, which isn't an asthma inhaler; fix the pick itself.
-- **(low, 2026-12-23) A failed lane chunk offers Reload only; no retry, and the drug or comparison in progress is lost.**
 - **(low, 2026-12-23) Compact state rows put strength, tier, restriction, payer type and link behind details; check with a prescriber whether tier or restriction should stay visible.**
-- **(low, 2026-12-23) No reviewed row floor for the Wisconsin, West Virginia and Maine PDLs (`minRows` 1); add them to `scripts/data/source-row-floors.json` after counting distinct rows.**
 - **(low, 2026-12-23) `productKey` still reads "aerosol powder" as both ~mdi and ~dpi, and reads no route from "nebulization solution", so those spellings split catalog entries (route offers in `statedRoutes` are fixed).**
 - **(low, 2026-12-23) Cash: Arizona's "Brand only, Preferred" alternative notes (Farxiga step) are not read as brand-over-generic by `alternativeRequiredBrand`; check the source key first.**
 - **(low, 2026-12-23) Illinois Aetna Better Health's other "Non-Preferred, no PA printed" rows (ADHD, statin, ezetimibe and triptan alternatives; suvorexant and testosterone picks) still read as no barrier, unlike its `paRequired` and PCSK9 rows; reword them from PDL p.2.**
