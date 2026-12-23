@@ -171,3 +171,79 @@ describe('a generic picked under several spellings is one entry', () => {
     apart('Sofosbuvir-velpatasvir', 'Epclusa (sofosbuvir-velpatasvir)')
   })
 })
+
+// Review of 2026-12-23: joins that showed a plan as covering a product it puts behind PA.
+describe('a second product stays out of the entry plans cover freely', () => {
+  it('a 360 mg verapamil capsule (extended release) is not the immediate-release tablet', () => {
+    apart('Verapamil ER 360 mg capsule (generic)', 'Verapamil IR tablet (generic)')
+    apart('verapamil ER 360 capsule', 'verapamil HCl IR tablet')
+  })
+  it('diltiazem LA is not the diltiazem ER capsule', () => {
+    apart('diltiazem LA', 'diltiazem ER capsule')
+    apart('Diltiazem 24-hour extended-release capsule (LA, generic)', 'Diltiazem 12-hour and 24-hour extended-release (generic)')
+    together('diltiazem LA', 'Diltiazem LA 120-420 mg tablet')
+  })
+  it('a generic keeps its reference brand where the molecule has two', () => {
+    const duac = 'Clindamycin phosphate/benzoyl peroxide gel 1.2%-5% (gen Duac)'
+    apart(duac, 'Clindamycin/benzoyl peroxide gel 1%-5% (gen BenzaClin)')
+    apart(duac, 'Clindamycin/benzoyl peroxide gel pump (gen Onexton)')
+    apart(duac, 'Clindamycin/benzoyl peroxide gel pump 1.2%-2.5% (gen Acanya)')
+    apart('Amphetamine salt combination ER (generic Adderall XR)', 'Amphetamine salt combination ER (generic Mydayis) capsule')
+    apart('Metformin ER (Gen-Glucophage)', 'Metformin ER (Gen-Glumetza ER)')
+    apart('Testosterone pump (Gen-Axiron and Fortesta)', 'Testosterone gel pump (Gen-Androgel)')
+    together(duac, 'Clindamycin / benzoyl peroxide gel (generic Duac) · 1.2%/5%')
+  })
+  it('generic AirDuo is another device from generic Advair, and Advair HFA from Diskus', () => {
+    const diskus = 'fluticasone-salmeterol · 250 mcg-50 mcg/dose diskus'
+    apart(diskus, 'Fluticasone/salmeterol (Gen-Airduo Respiclick)')
+    apart(diskus, 'fluticasone/salmeterol (generic for AIRDUO RESPICLICK)')
+    apart('Fluticasone propionate / salmeterol · 100 mcg / 50 mcg per inhalation (dry powder inhaler)', 'Fluticasone propionate / salmeterol 55/14 mcg dry powder (generic AirDuo RespiClick)')
+    apart(diskus, 'Fluticasone-salmeterol HFA (generic)')
+  })
+  it('a generic line is not the brand it names', () => {
+    apart('Advair Diskus (fluticasone/salmeterol)', 'Fluticasone/salmeterol (generic Advair Diskus)')
+    apart('Advair HFA (fluticasone propionate/salmeterol, brand)', 'Fluticasone/salmeterol HFA (generic Advair HFA)')
+    apart('Breo Ellipta (fluticasone furoate/vilanterol)', 'Fluticasone/vilanterol (generic Breo)')
+  })
+  it('the Brisdelle generic is not the paroxetine tablet', () => {
+    apart('paroxetine mesylate 7.5 mg capsules (generic Brisdelle)', 'Paroxetine IR tablets')
+  })
+  it('the generic of one albuterol brand is not the albuterol pick', () => {
+    apart('Albuterol HFA (Gen-Proventil & Ventolin)', 'Albuterol HFA inhaler · 90 mcg/actuation')
+    apart('Albuterol HFA (Gen-Proventil & Ventolin)', 'Ventolin HFA (brand albuterol)')
+  })
+  it('zolpidem and oxycodone capsules are not the tablets', () => {
+    apart('Zolpidem capsules', 'Zolpidem tartrate (immediate-release tablet) · 5 mg')
+    apart('oxycodone capsule (generic for OXYIR)', 'Oxycodone (immediate-release tablet) · 5 mg')
+  })
+})
+
+describe('New Mexico Medicaid rows are found under the name a prescriber asks for', () => {
+  const names = Object.keys(catalog)
+  const nm = (query: string) => {
+    const entry = key(resolveMed(names, query) ?? '')
+    const guides = formulary.guides as unknown as { stateCode: string; records: FormularyRecord[] }[]
+    return guides.filter((g) => g.stateCode === 'NM').flatMap((g) => g.records)
+      .filter((r) => r.payerId === 'nm-medicaid').flatMap((r) => medicationEntries(r).map((e) => e.label))
+      .filter((l) => key(l) === entry)
+  }
+  for (const [query, label] of [
+    ['dapagliflozin', 'Dapagliflozin tablet 5, 10 mg, generic and authorized generic'],
+    ['fluticasone/salmeterol', 'Fluticasone/salmeterol (Advair) authorized generic 100/50, 250/50, 500/50 mcg'],
+    ['SPIRIVA HANDIHALER', 'Spiriva HandiHaler (Tiotropium bromide (HandiHaler capsule, 18 mcg)) · 18 mcg capsule'],
+    ['Dificid (tablet)', 'Dificid tablet (fidaxomicin, brand) 200 mg'],
+  ] as const)
+    it(query, () => expect(nm(query)).toContain(label))
+})
+
+describe('a bare brand still opens its entry after the named aliases', () => {
+  for (const [query, entry] of [['Spiriva', 'spiriva ~dpi'], ['Dificid', 'dificid ~po']] as const)
+    it(query, () => expect(key(resolveMed(Object.keys(catalog), query) ?? '')).toBe(entry))
+})
+
+describe('a bare name opens the plain tablet when the drug has no other route', () => {
+  it('metformin has no entry of its own for listings without a form', () => {
+    expect(key(resolveMed(Object.keys(catalog), 'Metformin') ?? '')).toBe('metformin ~po')
+    expect(catalogKeys.has('metformin')).toBe(false)
+  })
+})

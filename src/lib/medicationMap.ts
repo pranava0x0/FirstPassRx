@@ -2,7 +2,7 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW } from './medicationLookup'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
@@ -173,6 +173,49 @@ export function cellFor(guide: GuideView, record: FormularyRecord | undefined, c
   return { ...cell, pick: record && barred ? planPick(record, label) : null }
 }
 
+/** What one finding (one row of a record) says on its own. */
+export function readFinding(record: FormularyRecord, f: Finding & { matched: string }) {
+  // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
+  // preferred pick (with or without its own PA): the record's tier and restriction.
+  if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
+  // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
+  // with the note as the reason so the state's decision clock shows beside it.
+  if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
+    // The listing's own note decides the kind; a class rule appended to it is a plan review.
+    const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
+    return {
+      status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
+      tier: null,
+      restriction: f.detail,
+      item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
+    }
+  }
+  if (f.label === CONDITIONAL_REVIEW)
+    return f.listed
+      ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
+      : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
+  if (f.label !== 'Plan review required' && f.item)
+    return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
+  // A partly verified pick the plan lists (strength or form not printed, say) is still that
+  // plan's preferred product, as its own card shows; only a pick the list does not confirm is
+  // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
+  // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
+  // state earns its star on verified cells.
+  // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
+  // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
+  if (coverageDenied(record))
+    return {
+      status: 'nonformulary' as MedStatus,
+      tier: record.tier ?? null,
+      restriction: record.preferredRestriction ?? null,
+      item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
+    }
+  // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
+  // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
+  const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
+  return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
+}
+
 /** The one status rule: what this record says about the product. */
 function statusCell(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): Omit<MedCell, 'pick'> {
   const base = { guideId: guide.id, classId, capturedAt: guide.capturedAt }
@@ -201,47 +244,7 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
       item: null,
       sources: guide.resolveSources(record.coverageSourceIds),
     }
-  const reads = hits.map(({ f }) => {
-    // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
-    // preferred pick (with or without its own PA): the record's tier and restriction.
-    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
-    // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
-    // with the note as the reason so the state's decision clock shows beside it.
-    if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
-      // The listing's own note decides the kind; a class rule appended to it is a plan review.
-      const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
-      return {
-        status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
-        tier: null,
-        restriction: f.detail,
-        item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
-      }
-    }
-    if (f.label === CONDITIONAL_REVIEW)
-      return f.listed
-        ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
-        : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
-    if (f.label !== 'Plan review required' && f.item)
-      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
-    // A partly verified pick the plan lists (strength or form not printed, say) is still that
-    // plan's preferred product, as its own card shows; only a pick the list does not confirm is
-    // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
-    // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
-    // state earns its star on verified cells.
-    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
-    // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
-    if (coverageDenied(record))
-      return {
-        status: 'nonformulary' as MedStatus,
-        tier: record.tier ?? null,
-        restriction: record.preferredRestriction ?? null,
-        item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
-      }
-    // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
-    // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
-    const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
-    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
-  })
+  const reads = hits.map(({ f }) => readFinding(record, f))
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
   return {
     ...base,
