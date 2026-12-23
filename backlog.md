@@ -8,6 +8,9 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
+- **Constipation has no GoodRx price in any of its 390 cells.** (2026-12-23, high) The ten GoodRx slugs are link-only and unopened; 52 cells (49 PEG 3350, 3 linaclotide) show no cash price at all. Read them in the Chrome session (`docs/lessons/cash-prices.md`). **Impact: high. Effort: low.**
+- **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
+- **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
 - **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
   antipsychotic audit rows and some Idaho claims moved to ambiguous; records unchanged.
 - **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
@@ -79,7 +82,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 - **Illinois Aetna `paRequired` rows still cite the "HFS convention".** (2026-12-23) Suvorexant and testosterone among them; cite the plan PDL page instead. Their page numbers follow October's PDL and `sources/` now holds November's. **Impact: low. Effort: low.**
 - **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
-- **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes; capture GoodRx prices and open its link-only slugs; archive the five DailyMed labels the sigs name.
+- **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
 - **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
   carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs
