@@ -186,10 +186,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
 ## Medium
 
-- **Bare drug names open thin across-states entries.** (2026-12-23) `?med=Metformin` opens
-  "Metformin hydrochloride" (124 of 129 plans not listed), and Adderall, Seroquel and Ambien open the
-  brand or ER entry. Unchanged by the tofacitinib fix. **Impact: medium. Effort: medium.**
-
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 
 - **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
