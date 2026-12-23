@@ -943,3 +943,12 @@ describe('a brand-over-generic pick never shows its generic price', () => {
     expect(wrong).toEqual([])
   })
 })
+
+// A cash price is looked up by name, so a packet pick has to say "packet" to show the packet price.
+describe('polyethylene glycol packets', () => {
+  it('shows the packet price for a packet pick and the bottle price for powder', () => {
+    const pick = (inn: string) => pickCash({ boglActive: false, preferredAgent: { inn, strength: '17 g' } }).goodRx?.quantity
+    expect(pick('Polyethylene glycol 3350 powder packet')).toBe('14 packets, 17g')
+    expect(pick('Polyethylene glycol 3350 powder')).toBe('1 bottle, 255g powder')
+  })
+})

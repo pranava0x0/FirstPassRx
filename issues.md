@@ -223,7 +223,8 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   Non-Preferred read "no PA flag" and showed as unrestricted; the Virginia PDL p.1 requires a service
   authorization for non-preferred drugs. Notes corrected; Farxiga, insulin lispro, Pulmicort
   suspension and progesterone left as the statewide list files them preferred. Data bug.
-- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side.** Pinned v37 gives the
+- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side (checked 2026-12-23, v38).** Since commit 231bedc4 the
+  reader keeps both readings and marks the rows holding either NDC for review. As first filed: pinned v37 gives the
   same dapagliflozin NDCs 33342058607 / 33342058507 incompatible preferred and QL statuses.
   The new reader refuses these bytes rather than deleting a variant. Keep unreviewed until a
   corrected publisher edition is obtained and pins deliberately updated. Evidence/stop rule:

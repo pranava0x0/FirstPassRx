@@ -227,6 +227,8 @@ const NAMED_ALIASES = {
   // Tufts and Harvard Pilgrim write "(osm) ... (generic Fortamet)": the osm generic is Fortamet's, and the plain
   // "(osm)" spellings are the same product. "(osm) (generic Glumetza)" stays apart.
   'generic:fortamet metformin osm ~er': 'metformin osm ~er ~po',
+  // The MassHealth pick names its packets so it reads the packet price; it is the same product as the powder.
+  'glycol packet polyethylene ~dpi': 'glycol polyethylene ~dpi',
 }
 
 // Merges the data can justify, built at split time from every label:
