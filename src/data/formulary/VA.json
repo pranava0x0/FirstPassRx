@@ -32060,99 +32060,96 @@
             "sigShort": "0.25-0.5 mg TID",
             "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
           },
-          "preferredRestriction": "Quantity limit (amount not printed); no PA (PDL p.16).",
+          "preferredRestriction": "The Virginia PDL prints no rule for alprazolam; the list says classes it leaves out still pay (10/1/2026 PDL, p.1).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+          "tier": "Not a Virginia PDL class",
           "alternatives": [
             {
               "drug": "Alprazolam orally disintegrating/dispersible tablet",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Lorazepam tablet (Ativan)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Diazepam tablet (Valium)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Clonazepam tablet (KlonoPIN)",
-              "note": "Listed, no flags (PDL p.21)",
+              "note": "Preferred on the Virginia PDL under anticonvulsants (10/1/2026 PDL, p.26); no PA (p.1).",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Chlordiazepoxide HCl capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Oxazepam capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral syrup",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
-              "drug": "Buspirone hydrochloride tablet",
-              "note": "Not a benzodiazepine. Listed, no PA (PDL p.16).",
-              "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
-              ]
-            }
-          ],
-          "paRequired": [
-            {
               "drug": "Hydroxyzine HCl oral tablet",
-              "outcome": "pa",
-              "reason": "PA required (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Hydroxyzine pamoate oral capsule",
-              "outcome": "pa",
-              "reason": "PA required (PDL p.16)",
+              "note": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
+              ]
+            },
+            {
+              "drug": "Buspirone hydrochloride tablet",
+              "note": "Not a benzodiazepine. Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); the PDL prints no status for it.",
+              "sourceIds": [
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             }
           ],
+          "paRequired": [],
           "stepTherapy": null,
-          "verification": "verified",
-          "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Alprazolam tablet is picked: a benzodiazepine listed with a quantity limit and no PA (PDL p.16; the 11/1/2026 edition prints the same). Buspirone is not a benzodiazepine and is kept as an alternative. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, listed with no PA]",
+          "verification": "partial",
+          "verificationNote": "Searched the 10/1/2026 v2 Virginia PDL: no alprazolam, lorazepam, diazepam tablet, chlordiazepoxide, oxazepam, hydroxyzine or buspirone, and no anxiety class. It covers select classes only and says other classes pay, with mandatory generic substitution (p.1). Its one benzodiazepine listing is under anticonvulsants (p.26), which prints clonazepam tablet as preferred. Alprazolam tablet is the pick: a benzodiazepine. Buspirone is not a benzodiazepine and is an alternative. Benzodiazepines are controlled substances. The earlier rows came from Anthem's own list. [Strength 2026-11-04: list names no strength; set to the label starting dose (scripts/data/label-strengths.json)]",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
           ],
           "coverageSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
           ],
           "restrictionSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "va-medicaid-ffs"
         },
         {
@@ -32247,63 +32244,63 @@
             "sigShort": "0.25-0.5 mg TID",
             "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
           },
-          "preferredRestriction": "Quantity limit (amount not printed); no PA (PDL p.16).",
+          "preferredRestriction": "Quantity limit (amount not printed); no PA (Anthem list p.16).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+          "tier": "Preferred on Anthem's list, no PA (Anthem list states no tiers)",
           "alternatives": [
             {
               "drug": "Alprazolam orally disintegrating/dispersible tablet",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Lorazepam tablet (Ativan)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Diazepam tablet (Valium)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Clonazepam tablet (KlonoPIN)",
-              "note": "Listed, no flags (PDL p.21)",
+              "note": "Anthem list p.21: listed with no PA or quantity limit.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Chlordiazepoxide HCl capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Oxazepam capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral syrup",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Anthem list p.16: quantity limit; no PA.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
             },
             {
               "drug": "Buspirone hydrochloride tablet",
-              "note": "Not a benzodiazepine. Listed, no PA (PDL p.16).",
+              "note": "Not a benzodiazepine. Anthem list p.16: listed with no PA or quantity limit.",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
@@ -32313,7 +32310,7 @@
             {
               "drug": "Hydroxyzine HCl oral tablet",
               "outcome": "pa",
-              "reason": "PA required (PDL p.16)",
+              "reason": "PA required (Anthem list p.16).",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
@@ -32321,7 +32318,7 @@
             {
               "drug": "Hydroxyzine pamoate oral capsule",
               "outcome": "pa",
-              "reason": "PA required (PDL p.16)",
+              "reason": "PA required (Anthem list p.16).",
               "sourceIds": [
                 "va-medicaid-ffs-next11-2026-10"
               ]
@@ -32329,7 +32326,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Alprazolam tablet is picked: a benzodiazepine listed with a quantity limit and no PA (PDL p.16; the 11/1/2026 edition prints the same). Anthem's archived drug export also shows it preferred with no PA. Buspirone is not a benzodiazepine and is kept as an alternative. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, listed with no PA]",
+          "verificationNote": "Read Anthem's list p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam); no quantity amounts are printed. Alprazolam tablet is the pick: a benzodiazepine. Buspirone is not a benzodiazepine and is an alternative. Benzodiazepines are controlled substances. Clorazepate and alprazolam ER are not on the list. [Strength 2026-11-04: list names no strength; set to the label starting dose (scripts/data/label-strengths.json)]",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ],
@@ -32339,7 +32336,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "anthem-healthkeepers-plus"
         },
         {
@@ -32440,96 +32437,89 @@
             "sigShort": "0.25-0.5 mg TID",
             "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
           },
-          "preferredRestriction": "Quantity limit (amount not printed); no PA (PDL p.16).",
+          "preferredRestriction": "No PA or quantity limit listed (Sentara list 10/26/2026, PDF p.33).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+          "tier": "Generic on the Sentara list, no PA",
           "alternatives": [
             {
-              "drug": "Alprazolam orally disintegrating/dispersible tablet",
-              "note": "Listed, QL; no PA (PDL p.16)",
-              "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
-              ]
-            },
-            {
               "drug": "Lorazepam tablet (Ativan)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Sentara list PDF p.37: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Diazepam tablet (Valium)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Sentara list PDF p.35: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Clonazepam tablet (KlonoPIN)",
-              "note": "Listed, no flags (PDL p.21)",
+              "note": "Sentara list PDF p.24: 0.5, 1 and 2 mg listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Chlordiazepoxide HCl capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Sentara list PDF p.34: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Oxazepam capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Sentara list PDF p.38: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral syrup",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Sentara list PDF p.108: oral solution 10 mg/5 mL listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral tablet",
-              "note": "Listed on Sentara's 10/26/2026 list with no requirements (p.108).",
+              "note": "Sentara list PDF p.108: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine pamoate oral capsule",
-              "note": "Listed on Sentara's 10/26/2026 list with no requirements (p.108).",
+              "note": "Sentara list PDF p.108: listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             },
             {
               "drug": "Buspirone hydrochloride tablet",
-              "note": "Not a benzodiazepine. Listed, no PA (PDL p.16).",
+              "note": "Not a benzodiazepine. Sentara list PDF p.34: 5, 7.5, 10, 15 and 30 mg listed with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-sentara-community-formulary-2026-11"
               ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Alprazolam tablet is picked: a benzodiazepine listed with a quantity limit and no PA (PDL p.16; the 11/1/2026 edition prints the same). Sentara's 10/26/2026 list prints alprazolam as generic with no requirement (p.33). Buspirone is not a benzodiazepine and is kept as an alternative. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.108 lists hydroxyzine hcl oral tablet with no requirement; not a class on Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.108 lists hydroxyzine pamoate with no requirement; not a class on Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, listed with no PA]",
+          "verificationNote": "Read Sentara's list updated 10/26/2026: alprazolam p.33, clonazepam p.24, buspirone and chlordiazepoxide p.34, diazepam p.35, lorazepam p.37, oxazepam p.38, hydroxyzine p.108 (PDF pages); none of these rows prints a requirement. Alprazolam tablet is the pick: a benzodiazepine. Buspirone is not a benzodiazepine and is an alternative. Benzodiazepines are controlled substances. The list has no dispersible alprazolam row, so that item was removed; buspirone 2.5 mg and 12.5 mg are not listed. [Strength 2026-11-04: list names no strength; set to the label starting dose (scripts/data/label-strengths.json)]",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-sentara-community-formulary-2026-11"
           ],
           "coverageSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-sentara-community-formulary-2026-11"
           ],
           "restrictionSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-sentara-community-formulary-2026-11"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "sentara-community"
         },
         {
@@ -32628,72 +32618,72 @@
             "sigShort": "0.25-0.5 mg TID",
             "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
           },
-          "preferredRestriction": "Quantity limit (amount not printed); no PA (PDL p.16).",
+          "preferredRestriction": "Quantity limit (amount not printed); no PA (UHC list 10/1/2026, PDF p.83).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+          "tier": "Tier 1, preferred (UHC list)",
           "alternatives": [
             {
               "drug": "Lorazepam tablet (Ativan)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "UHC list PDF p.83: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Diazepam tablet (Valium)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "UHC list PDF p.83: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Clonazepam tablet (KlonoPIN)",
-              "note": "Listed, no flags (PDL p.21)",
+              "note": "UHC list PDF p.83: preferred with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Chlordiazepoxide HCl capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "UHC list PDF p.83: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Oxazepam capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "UHC list PDF p.83: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral syrup",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "UHC list PDF p.79: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral tablet",
-              "note": "Preferred; quantity limit (UHC list 10/1/2026, PDF p.79).",
+              "note": "UHC list PDF p.79: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Hydroxyzine pamoate oral capsule",
-              "note": "Preferred; quantity limit (UHC list 10/1/2026, PDF p.52).",
+              "note": "UHC list PDF p.52: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             },
             {
               "drug": "Buspirone hydrochloride tablet",
-              "note": "Not a benzodiazepine. Listed, no PA (PDL p.16).",
+              "note": "Not a benzodiazepine. UHC list PDF p.79: 5, 7.5, 10, 15 and 30 mg preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             }
           ],
@@ -32703,23 +32693,31 @@
               "outcome": "pa",
               "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.83).",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
+              ]
+            },
+            {
+              "drug": "Buspirone hydrochloride tablet 2.5 mg, 12.5 mg",
+              "outcome": "pa",
+              "reason": "PA required, with quantity and age limits (UHC list 10/1/2026, PDF p.79).",
+              "sourceIds": [
+                "va-sleep-anxiety-uhc-community-pdl-2026-10"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Alprazolam tablet is picked: a benzodiazepine listed with a quantity limit and no PA (PDL p.16; the 11/1/2026 edition prints the same). UnitedHealthcare's 10/1/2026 list shows it Tier 1 with a quantity limit (p.83). Buspirone is not a benzodiazepine and is kept as an alternative. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.83: alprazolam dispersible tablet is not preferred with PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.79: preferred with a quantity limit and no PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.52: preferred with a quantity limit and no PA] [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, listed with no PA]",
+          "verificationNote": "Read UnitedHealthcare's 10/1/2026 Virginia list: benzodiazepines PDF p.83, hydroxyzine tablet and syrup and buspirone PDF p.79, hydroxyzine pamoate PDF p.52. Alprazolam tablet is the pick: a benzodiazepine. Buspirone is not a benzodiazepine and is an alternative. Benzodiazepines are controlled substances. Buspirone 2.5 mg and 12.5 mg are non-preferred with PA, quantity and age limits (p.79). [Strength 2026-11-04: list names no strength; set to the label starting dose (scripts/data/label-strengths.json)]",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-uhc-community-pdl-2026-10"
           ],
           "coverageSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-uhc-community-pdl-2026-10"
           ],
           "restrictionSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-uhc-community-pdl-2026-10"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "uhc-community"
         },
         {
@@ -32824,79 +32822,72 @@
             "sigShort": "0.25-0.5 mg TID",
             "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
           },
-          "preferredRestriction": "Quantity limit (amount not printed); no PA (PDL p.16).",
+          "preferredRestriction": "Quantity limit (amount not printed); no PA (Aetna export 11/1/2026).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+          "tier": "Preferred on the Aetna export, no PA",
           "alternatives": [
             {
-              "drug": "Alprazolam orally disintegrating/dispersible tablet",
-              "note": "Listed, QL; no PA (PDL p.16)",
-              "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
-              ]
-            },
-            {
               "drug": "Lorazepam tablet (Ativan)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Diazepam tablet (Valium)",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Clonazepam tablet (generic)",
-              "note": "Listed, no flags (PDL p.21)",
+              "note": "Aetna export: preferred with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Chlordiazepoxide HCl capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Oxazepam capsule",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral syrup",
-              "note": "Listed, QL; no PA (PDL p.16)",
+              "note": "Aetna export: preferred with no PA or quantity limit.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine HCl oral tablet",
-              "note": "Preferred on Aetna's own list (11/1/2026); quantity limit.",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Hydroxyzine pamoate oral capsule",
-              "note": "Preferred on Aetna's own list (11/1/2026); quantity limit.",
+              "note": "Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             },
             {
               "drug": "Buspirone hydrochloride tablet",
-              "note": "Not a benzodiazepine. Listed, no PA (PDL p.16).",
+              "note": "Not a benzodiazepine. Aetna export: preferred, quantity limit; no PA.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11"
               ]
             }
           ],
@@ -32904,33 +32895,35 @@
             {
               "drug": "Klonopin (brand clonazepam) tablet",
               "outcome": "pa",
-              "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+              "reason": "Service authorization required (Virginia PDL 10/1/2026, pp.1 and 26; Aetna export 11/1/2026 does not list it as preferred).",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11",
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             },
             {
               "drug": "Clonazepam orally disintegrating tablet",
               "outcome": "pa",
-              "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+              "reason": "Service authorization required (Virginia PDL 10/1/2026, pp.1 and 26; Aetna export 11/1/2026 does not list it as preferred).",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-sleep-anxiety-aetna-better-health-export-2026-11",
+                "va-sleep-anxiety-va-pdl-criteria-2026-10-01"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Alprazolam tablet is picked: a benzodiazepine listed with a quantity limit and no PA (PDL p.16; the 11/1/2026 edition prints the same). Aetna's archived drug export also shows it preferred with no PA. Buspirone is not a benzodiazepine and is kept as an alternative. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): hydroxyzine HCl tablets and pamoate capsules Preferred QL, no PA] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Klonopin brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): clonazepam dispersible tablets State PDL Non-Preferred] [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, listed with no PA]",
+          "verificationNote": "Read Aetna Better Health of Virginia's export (ABH VA V2 v37, effective 11/1/2026), NDC rows for each item. Alprazolam tablet is the pick: a benzodiazepine. Buspirone is not a benzodiazepine and is an alternative. Benzodiazepines are controlled substances. The export has no dispersible alprazolam row, so that item was removed. Klonopin and dispersible clonazepam rows are State PDL Non-Preferred with the export's PA flag off; the authorization requirement comes from the Virginia PDL (pp.1, 26). [Strength 2026-11-04: list names no strength; set to the label starting dose (scripts/data/label-strengths.json)]",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-aetna-better-health-export-2026-11"
           ],
           "coverageSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-aetna-better-health-export-2026-11"
           ],
           "restrictionSourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-sleep-anxiety-aetna-better-health-export-2026-11"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "aetna-better-health"
         },
         {
@@ -33526,9 +33519,9 @@
       "references": [
         {
           "id": "va-medicaid-ffs-next11-2026-10",
-          "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
-          "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
-          "type": "gov",
+          "label": "Anthem HealthKeepers Plus list: Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+          "publisher": "Anthem HealthKeepers Plus (FormularyNavigator)",
+          "type": "payer",
           "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
           "effectiveDate": "2026-08-01",
           "accessed": "2026-11-02"
