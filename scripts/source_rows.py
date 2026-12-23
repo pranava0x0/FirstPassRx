@@ -4266,6 +4266,81 @@ def extract_ahcccs_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
     return rows, stats
 
 
+# ---------------------------------------------------------------- New Mexico Medicaid PDL
+# Ruled tables per class: "Preferred product" or "Non-preferred product" | strengths and forms |
+# Notes (2027-01-01 edition). The 13pt heading above a table is the class; it carries across pages.
+
+NM_STRENGTHS_HEADER = "Strengths and dosage forms covered"
+
+
+def newmexico_rows(table: list[list[Optional[str]]], section: str, page: int) -> list[dict[str, Any]]:
+    """Rows of one product table (PyMuPDF `extract()`, header first). A preferred product needs PA only
+    when its Notes cell says so; a non-preferred one always does."""
+    header = [join_cell(c) for c in table[0] if c]
+    if header[1:] != [NM_STRENGTHS_HEADER, "Notes"] or header[0] not in ("Preferred product", "Non-preferred product"):
+        raise ValueError(f"New Mexico PDL p.{page}: unexpected table header {header}")
+    preferred = header[0] == "Preferred product"
+    if not section:
+        raise ValueError(f"New Mexico PDL p.{page}: product table with no class heading above it")
+    rows: list[dict[str, Any]] = []
+    for line in table[1:]:
+        # Merged grid columns come back as None; a sliver under the last rule is entirely blank.
+        cells = [join_cell(c) for c in line if c is not None]
+        if not any(cells):
+            continue
+        if len(cells) != 3 or not cells[0] or not cells[1]:
+            raise ValueError(f"New Mexico PDL p.{page}: incomplete product row {cells}")
+        drug, strengths, note = cells
+        flags: list[str] = []
+        notes: list[str] = []
+        if note:
+            conditional = re.match(r"PA\b", note)
+            if not (conditional or re.search(r"\bCC\b|clinical criteria", note, re.I)):
+                raise ValueError(f"New Mexico PDL p.{page}: unread note {note!r} on {drug}")
+            flags.append("PA")
+            # A segment starting "PA" reads as a conditional PA, which a non-preferred product's is not.
+            notes.append(note if preferred else f"Note: {note}")
+        rows.append(pdl_row(drug, preferred, section, notes, flags,
+                            " | ".join(t for t in cells if t), strengths=strengths, page=page))
+    return rows
+
+
+def extract_newmexico_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "newmexico-pdl-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    skipped: list[str] = []
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            headers = sum(s[4].strip() == NM_STRENGTHS_HEADER for s in spans)
+            if not headers:  # cover, abbreviation key, table of contents
+                if rows and any(s[4].strip().endswith("product") for s in spans):
+                    raise ValueError(f"New Mexico PDL p.{pn}: product table without the expected header")
+                stats["skipped_pages"].append(pn)
+                continue
+            tables = [(t.bbox, t.extract()) for t in page.find_tables().tables]
+            tables = [(box, data) for box, data in tables
+                      if any(join_cell(c or "") == NM_STRENGTHS_HEADER for c in data[0])]
+            if len(tables) != headers:
+                raise ValueError(f"New Mexico PDL p.{pn}: {headers} table headers, {len(tables)} tables read")
+            headings = sorted((s[1], norm_space(s[4])) for s in spans
+                              if s[6] >= 12.5 and not any(box[1] <= s[1] < box[3] for box, _ in tables))
+            for box, data in sorted(tables, key=lambda t: t[0][1]):
+                while headings and headings[0][0] < box[1]:
+                    section = headings.pop(0)[1]
+                rows.extend(newmexico_rows(data, section, pn))
+            if headings:
+                raise ValueError(f"New Mexico PDL p.{pn}: class heading below the last table: {headings}")
+            skipped.extend(s[4] for s in spans if s[4].startswith("No non-preferred"))
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["skipped_lines"] = skipped
+    return rows, stats
+
+
 # ---------------------------------------------------------------- ruled three-column plan lists
 # Drug name | tier or status | restrictions, one ruled row per product (PyMuPDF find_tables).
 
@@ -4829,6 +4904,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Nebraska Medicaid Preferred Drug List", extract_nebraska_pdf),
     ("MaineCare PDL", extract_maine_pdf),
     ("ACUTE - LONG TERM CARE DRUG LIST", extract_ahcccs_pdf),
+    ("New Mexico Health Care Authority Preferred Drug List (PDL), effective", extract_newmexico_pdf),
 ]
 
 

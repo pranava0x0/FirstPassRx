@@ -18,6 +18,8 @@ export function auditRowNames(row) {
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
   const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'countycare-mupdf' && row.generic === true) ||
+    // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
+    (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
     ['texas-pdl-mupdf', 'maryland-pdl-mupdf', 'tenncare-pdl-mupdf', 'molina-illinois-mupdf'].includes(row.layout)
   const names = []

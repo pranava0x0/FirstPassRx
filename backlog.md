@@ -28,10 +28,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
   of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
   **Impact: low to medium. Effort: low.**
-- **`formulary.json` is past GitHub's 50 MB warning.** (2026-12-22) 50.8 MB after batch 4; pushes
-  are refused at 100 MB, about 20 more states. Split the canonical file by state (the app already
-  loads chunks) or move it to a compact serialization, keeping one source of truth.
-  **Impact: high before the next several states. Effort: medium.**
 - **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Colorado's 15 "not a PDL class;
   covered" tiers read as unconfirmed in the app while `co-mra` says "coverage not confirmed": use
   one wording. Opioid restrictions omit the dental limits and the opioid plus benzodiazepine PA
@@ -41,11 +37,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   Flomax, Proscar and Cytomel picks; `az-testosterone` says "all ages" where the list says "PA
   REQUIRED". By state folds "PA for some patients" into "PA or step".
   **Impact: low. Effort: low each.**
-- **Cash rules for the five newest topics.** (2026-12-22, PR 56 review) Allopurinol, latanoprost,
-  spironolactone, donepezil, galantamine and the other new picks have no cash rule: 504 records show
-  no price though Cost Plus sells each at that strength. Their GoodRx links use guessed slugs
-  (`/allopurinol-tablet`) that may be dead; check them with the cash tooling.
-  **Impact: medium. Effort: medium.**
 - **Audit gaps in the five newest topics.** (2026-12-22) Ten payers were skipped for lack of a
   reader: Aetna VA and MD, Kaiser WA, Sentara commercial, BCBSM, BCBST, Highmark, Aetna Better
   Health IL, BCBS Community IL, Meridian. **Impact: medium. Effort: medium.**
@@ -69,15 +60,31 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   reader/matcher faults. Aetna Better Health of Illinois's legend does not say a not-preferred drug
   needs PA: its PA items rest on the list's column and say no PA code is printed; cite an HFS or plan
   rule if one exists. **Impact: medium. Effort: medium.**
-- **Cash leftovers from the PR 57 review.** (2026-12-22) `CashBlock` asks for a price with no
-  strength, so 37 names show the captured strength's price under other strengths (pass the label as
-  the strength). 63 alternative names with no rule get guessed GoodRx links
-  (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
-  Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
-  to check in a browser are listed in the review. **Impact: medium. Effort: low.**
-- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: Virginia 834, Washington
-  896, Michigan 656. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
+- **Cash leftovers from the PR 57 review.** (2026-12-23) What remains is browser work on GoodRx.
+  Open the `kerendia` and `exelon` slugs (link-only rules; `lumigan`, `vyzulta`, `travatan-z` and
+  `bimatoprost` turned up in a GoodRx search). Check, with dose params, allopurinol 100/200/300 mg,
+  febuxostat 40/80, zafirlukast 10/20, spironolactone 25/50/100, eplerenone 25/50, donepezil
+  5/10/23, galantamine tablet 4/8/12, rivastigmine capsule 1.5 to 6; and the bare slug for
+  montelukast (chewable, granules), zileuton (ER), latanoprost, bimatoprost (0.01% vs 0.03%),
+  travoprost, tafluprost, spironolactone-hctz, the spironolactone suspension, donepezil ODT,
+  galantamine ER and solution, rivastigmine patch. **Impact: medium. Effort: low.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
+  Virginia 432, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
   the brand row, a matcher fault. **Impact: medium. Effort: medium.**
+- **Age limits printed without a range.** (2026-12-23) `barrierWordings.reviewed.txt` allows "Age limit
+  (AL) printed; the age range is not stated. No PA." as no barrier. Find each such plan's age-limit
+  range and mark the pick conditional where the range leaves out adults or children. **Impact: medium.
+  Effort: medium.**
+- **New Mexico PDL 1.1.27 edition.** (2026-12-23) Posted, in force 2027-01-01: re-gather New Mexico
+  Medicaid against it. **Impact: high from January. Effort: low.**
+- **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100
+  classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header only and
+  the linked PA bulletin was not opened. Neither state has a row reader, so audit-cells skips both.
+  Agent-written sigs that matched no old label row were fixed; re-check the rest of the new picks.
+  **Impact: medium. Effort: medium.**
+- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
+  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
+  as a current PA claim. **Impact: low. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

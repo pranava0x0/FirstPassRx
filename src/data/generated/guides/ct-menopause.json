@@ -1,0 +1,312 @@
+{
+  "id": "ct-menopause",
+  "label": "CT · Menopause HT",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "menopause-ht",
+  "topic": "Menopause HT",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "est-td",
+      "name": "Estrogen — transdermal",
+      "shortName": "Estrogen (patch)",
+      "plainName": "Estrogen patch/gel",
+      "description": "Transdermal 17β-estradiol (patch, gel, or spray); skips first-pass hepatic metabolism, lower VTE risk than oral.",
+      "plainDescription": "An estrogen patch or gel absorbed through the skin — gentler on clot risk than pills.",
+      "indication": "Menopause vasomotor symptoms",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "est-oral",
+      "name": "Estrogen — oral",
+      "shortName": "Estrogen (oral)",
+      "plainName": "Estrogen pill",
+      "description": "Oral estradiol or conjugated estrogens; effective, but first-pass hepatic metabolism raises VTE/clot and stroke risk vs transdermal.",
+      "plainDescription": "An estrogen pill taken by mouth. Works well, but carries a higher clot risk than the patch.",
+      "indication": "Menopause vasomotor symptoms",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "progestogen",
+      "name": "Progestogen",
+      "shortName": "Progestogen",
+      "plainName": "Uterus-protecting hormone",
+      "description": "Progestogen added to systemic estrogen for endometrial protection in patients with an intact uterus; micronized progesterone preferred.",
+      "plainDescription": "Added to estrogen if you still have a uterus, to protect the uterine lining.",
+      "indication": "Endometrial protection",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "vaginal",
+      "name": "Vaginal (local) estrogen",
+      "shortName": "Vaginal estrogen",
+      "plainName": "Local vaginal estrogen",
+      "description": "Low-dose vaginal estradiol (cream, tablet, insert, or ring) for genitourinary syndrome of menopause; minimal systemic absorption.",
+      "plainDescription": "Low-dose estrogen placed vaginally for dryness and urinary symptoms (GSM).",
+      "indication": "GSM (local)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "combo",
+      "name": "Estrogen–progestin (oral combo)",
+      "shortName": "Combo (oral)",
+      "plainName": "Combination pill",
+      "description": "A single oral tablet with both an estrogen and a progestin, for a person with an intact uterus; generic estradiol/norethindrone acetate is the usual first-pass.",
+      "plainDescription": "One pill that combines estrogen and the uterus-protecting hormone.",
+      "indication": "Menopause (intact uterus)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "est-td",
+      "preferredAgent": {
+        "inn": "Estradiol transdermal system",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.05 mg/24 hours",
+        "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
+        "sigShort": "1 patch per product schedule",
+        "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The CT Medicaid PDL prints no estrogen product outside the contraceptive lists (search of all 8 pages for estradiol, estrogen and brand names). Per the state rule for classes with no PDL section, this is covered on the Connecticut Medicaid formulary with no PDL status. Strength is the standard marketed patch; the PDL prints none. [Review 2026-12-23: all 8 pages searched by brand and generic; no estrogen product outside the contraceptive lists, so this is not a PDL class.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "est-oral",
+      "preferredAgent": {
+        "inn": "Estradiol tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "1 mg",
+        "sig": "Usual start 1 or 2 mg by mouth once daily, adjusted to the lowest dose that controls symptoms; add a progestogen if the uterus is intact (label).",
+        "sigShort": "1-2 mg QD",
+        "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The CT Medicaid PDL prints no oral estrogen product apart from contraceptives (search of all 8 pages). Covered on the Connecticut Medicaid formulary with no PDL status; the standard generic is named. Strength is the marketed starting strength; the PDL prints none. [Review 2026-12-23: all 8 pages searched by brand and generic; no estrogen product outside the contraceptive lists, so this is not a PDL class.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "progestogen",
+      "preferredAgent": {
+        "inn": "Progesterone capsule",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "100 mg",
+        "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
+        "sigShort": "200 mg QHS x12d/cycle",
+        "plainSig": "Take at bedtime for 12 days each month along with your estrogen."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Medroxyprogesterone acetate tablet",
+          "note": "Preferred, no PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Gallifrey (norethindrone acetate) tablet",
+          "note": "Preferred, no PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Norethindrone acetate tablet",
+          "note": "Preferred, no PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 7 'PROGESTATIONAL AGENTS' lists progesterone capsule (oral), medroxyprogesterone tablet, Gallifrey tablet and progesterone vial (intramuscular); none carries a PA or step marking. The PDL does not say 'micronized'; the capsule is the oral progesterone product and the pick is the progesterone capsule as printed. The PDL prints no strength; 100 mg is the marketed capsule strength. [Audit 2026-12-23: removed the claim that 100 mg is the label endometrial-protection dose (the label dose is 200 mg for 12 days per 28-day cycle, as the sig says). Generic norethindrone acetate is also preferred.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "vaginal",
+      "preferredAgent": {
+        "inn": "Estradiol vaginal inserts",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mcg",
+        "sig": "1 vaginal insert (10 mcg) daily for 2 weeks, then 1 insert twice a week (label).",
+        "sigShort": "10 mcg PV QD x2wk, then 2x/wk",
+        "plainSig": "One vaginal insert each day for 2 weeks, then twice a week."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The PDL's vaginal section (p. 1, 'ANTIBIOTICS, VAGINAL') lists clindamycin, metronidazole and Nuvessa and Xaciato, which are antibiotics; no vaginal estrogen is printed. Covered on the Connecticut Medicaid formulary with no PDL status. The strength and regimen are the label's marketed low-dose insert; the PDL prints none. [Review 2026-12-23: all 8 pages searched by brand and generic; no estrogen product outside the contraceptive lists, so this is not a PDL class.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "combo",
+      "preferredAgent": {
+        "inn": "Estradiol/norethindrone acetate tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "1 mg/0.5 mg",
+        "sig": "1 tablet by mouth once daily, continuously (label).",
+        "sigShort": "1 tab QD",
+        "plainSig": "One pill a day, every day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The PDL prints no estradiol/norethindrone combination; the contraceptive combination lists are a separate product class. Covered on the Connecticut Medicaid formulary with no PDL status; the generic 1 mg/0.5 mg strength is the marketed starting strength. [Review 2026-12-23: all 8 pages searched by brand and generic; no estrogen product outside the contraceptive lists, so this is not a PDL class.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

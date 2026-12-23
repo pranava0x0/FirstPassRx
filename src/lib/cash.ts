@@ -3150,6 +3150,38 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     costPlusPrice: { price: 9.75, quantity: '60 capsules, 1.5mg' },
     pricesCapturedAt: '2026-12-22',
   },
+  {
+    // Link only, from here down: no price captured. These stop the fallback slug guesser building
+    // pages such as /bimatoprost-ophthalmic. Keep them after the priced rules above.
+    matches: /^\s*lumigan\b(?!.*(timolol|zolymbus))/i,
+    goodRxSlug: 'lumigan',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!\s*latisse)(?!.*(latisse|eyelash|implant|durysta|timolol|zolymbus|\bgel\b)).*\bbimatoprost\b/i,
+    goodRxSlug: 'bimatoprost',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!.*timolol).*(\bvyzulta\b|\blatanoprostene\b)/i,
+    goodRxSlug: 'vyzulta',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^\s*travatan\b/i,
+    goodRxSlug: 'travatan-z',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^.*\b(kerendia|finerenone)\b/i,
+    goodRxSlug: 'kerendia',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^\s*exelon\b/i,
+    goodRxSlug: 'exelon',
+    pricesCapturedAt: '2026-12-23',
+  },
 ]
 // Rivaroxaban (generic) was deliberately NOT priced this session (al-doac gather, 2026-08-21):
 // its generic is stocked on both GoodRx and Cost Plus only at the LOW 2.5mg antiplatelet dose,

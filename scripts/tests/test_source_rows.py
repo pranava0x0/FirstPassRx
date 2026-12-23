@@ -2098,5 +2098,43 @@ class ReaderSignatures(unittest.TestCase):
                             P.process(url, root, False, index)
 
 
+class NewMexicoPdl(unittest.TestCase):
+    """Tables as PyMuPDF extracts the 2027-01-01 New Mexico Medicaid PDL (merged cells are None)."""
+
+    @staticmethod
+    def table(kind, *rows):
+        head = ['', kind + ' product', '', '', 'Strengths and dosage forms covered', '', '', 'Notes', '']
+        return [head, *[[drug, None, None, strengths, None, None, note, None, None] for drug, strengths, note in rows]]
+
+    def test_preferred_and_non_preferred_pa(self) -> None:
+        rows = P.newmexico_rows(self.table(
+            'Preferred', ('tretinoin cream (topical)', '0.025% cream; 0.05% cream', 'PA if age\n\u2265 18'),
+            ('adapalene cream (topical)', '0.1% cream', ''), ('hydrocodone / APAP (oral)', '7.5-300 mg tablet; 10 mg-\n300 mg tablet', '')),
+            'Acne Agents, Topical', 6)
+        rows += P.newmexico_rows(self.table('Non-preferred', ('Aklief (topical)', '0.005% cream', ''),
+                                            ('tretinoin gel (topical)', '0.05% gel', 'PA if age \u2265 18')), 'Acne Agents, Topical', 6)
+        by = {r['drug']: r for r in rows}
+        self.assertEqual(by['tretinoin cream (topical)']['flags'], ['PA'])
+        self.assertEqual(by['tretinoin cream (topical)']['notes'], 'Preferred; PA if age \u2265 18')
+        self.assertEqual(by['adapalene cream (topical)']['flags'], [])
+        self.assertEqual(by['adapalene cream (topical)']['status'], 'Preferred')
+        self.assertEqual(by['hydrocodone / APAP (oral)']['strengths'], '7.5-300 mg tablet; 10 mg-300 mg tablet')
+        self.assertEqual((by['Aklief (topical)']['status'], by['Aklief (topical)']['flags']), ('Non-preferred', ['PA']))
+        # An age note on a non-preferred product must not turn its unconditional PA into a conditional one.
+        self.assertIn('Note: PA if age', by['tretinoin gel (topical)']['notes'])
+        self.assertEqual((by['Aklief (topical)']['page'], by['Aklief (topical)']['section']), (6, 'Acne Agents, Topical'))
+
+    def test_blank_sliver_is_skipped_and_damaged_input_stops(self) -> None:
+        table = self.table('Preferred', ('citalopram tablet (oral)', '10 mg tablet', ''))
+        self.assertEqual(len(P.newmexico_rows(table + [[''] + [None] * 8], 'SSRI', 26)), 1)
+        for bad, section in [(self.table('Preferred', ('citalopram (oral)', '', '')), 'SSRI'),
+                             (self.table('Preferred', ('', '10 mg tablet', '')), 'SSRI'),
+                             (self.table('Preferred', ('citalopram (oral)', '10 mg', 'Step through two')), 'SSRI'),
+                             (self.table('Covered', ('citalopram (oral)', '10 mg', '')), 'SSRI'),
+                             (table, '')]:
+            with self.assertRaises(ValueError):
+                P.newmexico_rows(bad, section, 26)
+
+
 if __name__ == '__main__':
     unittest.main()

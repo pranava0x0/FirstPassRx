@@ -1053,3 +1053,5 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   reverted pulled state files with exit 0, and an untracked new state file passed every local check.
   `formularyState()` now returns current / stale / edited / conflict; anything that writes refuses the
   last two it cannot resolve, and a script that only reads imports `fresh-formulary.mjs` first.
+- **`land-state.mjs --dry-run` does not combine the batch files (2026-12-23),** so it reports every
+  cell missing. Run `combine.py <payer>` first, or skip the dry run.
