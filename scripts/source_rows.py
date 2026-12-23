@@ -4908,98 +4908,125 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
 ]
 
 
-def detect_state_pdl(path: Path) -> Optional[Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]:
-    """Pick a state PDL reader from the document's own first-page text, so a path or a reissued URL works."""
+def document_head(path: Path) -> str:
+    """The document's own first two pages, which pick a state PDL reader whatever the URL or edition."""
     try:
         import fitz  # type: ignore
     except ImportError:
-        return None
+        return ""
     try:
         with fitz.open(str(path)) as document:
-            head = norm_space(" ".join(document[i].get_text() for i in range(min(2, len(document)))))
+            return norm_space(" ".join(document[i].get_text() for i in range(min(2, len(document)))))
     except Exception as exc:  # not a PDF PyMuPDF can open: the generic reader reports it
         LOG.debug("state PDL detection skipped for %s: %s", path, exc)
-        return None
-    return next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
+        return ""
 
 
-def pdf_reader(path: Path, source_url: str = "") -> tuple[Callable[..., Any], dict[str, Any]]:
-    """The reader for this document and its extra arguments."""
-    state_reader = detect_state_pdl(path)
+def content_kind(data: bytes) -> str:
+    if data[:5] == b"%PDF-":
+        return "pdf"
+    if b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
+        return "html"
+    return "other"
+
+
+def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]], dict[str, Any]]:
+    """Which reader reads this document, and with what arguments. Add a new list here.
+
+    This function and the tables only it reads are left out of the reader signatures: each cached
+    document records the answer it got, and goes stale when the answer changes. So it must stay a
+    pure lookup on its three arguments; anything else in its body makes it shared code again.
+    """
+    if url in FORMULARYNAV_JSON:
+        return extract_formulary_json, {"expected_name": FORMULARYNAV_JSON[url]}
+    if kind == "html":
+        location = urlsplit(url)
+        query = parse_qs(location.query)
+        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
+            return extract_highmark_html, {}
+        return extract_mhdl_html, {}
+    if kind != "pdf":
+        return None, {}
+    state_reader = next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
     if state_reader is not None:
         return state_reader, {}
-    if source_url in RULED_LIST_PROFILES:
-        return extract_ruled_list_pdf, {"profile": RULED_LIST_PROFILES[source_url]}
-    if source_url == BCBST_URL:
+    if url in RULED_LIST_PROFILES:
+        return extract_ruled_list_pdf, {"profile": RULED_LIST_PROFILES[url]}
+    if url == BCBST_URL:
         return extract_bcbst_pdf, {}
-    if source_url == KAISER_WA_URL:
+    if url == KAISER_WA_URL:
         return extract_kaiser_wa_pdf, {}
-    if source_url == AETNA_STANDARD_URL:
+    if url == AETNA_STANDARD_URL:
         return extract_aetna_guide_pdf, {}
-    if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
+    if url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
         return extract_molina_illinois_pdf, {}
-    if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+    if url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
         return extract_illinois_pdf, {}
-    if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
+    if url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
         return extract_ibx_pdf, {}
-    if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
+    if url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
         return extract_wellcare_pdf, {}
-    if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
+    if url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
         return extract_tenncare_pdf, {}
-    if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
+    if url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
         return extract_maryland_pdf, {}
-    if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
+    if url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
         return extract_virginia_pdf, {}
-    if source_url in {
+    if url in {
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
     }:
         return extract_countycare_pdf, {}
-    if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
+    if url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
         return extract_prime_pdf, {"north_carolina": True}
-    if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
+    if url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
         return extract_georgia_pdf, {}
-    if source_url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
+    if url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
         return extract_ohio_pdf, {}
-    if source_url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
+    if url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
         return extract_ruled_plan_pdf, {"humana": False, "caresource": True}
-    if source_url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
+    if url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
         return extract_texas_pdf, {}
-    if source_url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
+    if url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
         return extract_florida_pdf, {}
-    if source_url in {
+    if url in {
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf",
         "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
     }:
         return extract_prime_pdf, {}
-    if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
+    if url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
         return extract_ruled_plan_pdf, {"humana": True}
-    if source_url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
+    if url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
         return extract_ruled_plan_pdf, {"humana": False, "california": True}
-    if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
+    if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", url):
         return extract_ruled_plan_pdf, {"humana": False}
-    if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
+    if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", url):
         return extract_mhdl_pdf, {}
-    if "dc.fhsc.com/" in source_url and "DCRx_PDL_listing.pdf" in source_url:
+    if "dc.fhsc.com/" in url and "DCRx_PDL_listing.pdf" in url:
         return extract_dc_pdf, {"medicaid": True}
-    if "amerihealthcaritasdc.com/" in source_url and "drug-formulary.pdf" in source_url:
+    if "amerihealthcaritasdc.com/" in url and "drug-formulary.pdf" in url:
         return extract_dc_pdf, {"medicaid": False}
-    if "myprime.com/" in source_url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in source_url:
+    if "myprime.com/" in url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in url:
         return extract_sourcerx_pdf, {}
-    if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:
+    if "medicaid.alabama.gov/" in url and "PDL_Reference_Tool" in url:
         return extract_alabama_pdf, {"medicaid": True}
-    if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
+    if "bcbsalmedicare.com/" in url and "h0104_chf26_c" in url:
         return extract_alabama_pdf, {"medicaid": False}
-    if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
+    if "healthy.kaiserpermanente.org/" in url and "/mas/marketplace-formulary-mas-en.pdf" in url:
         return extract_kaiser_pdf, {}
-    if source_url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
+    if url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
         return extract_kaiser_pdf, {"california": True}
-    if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
+    if "www.uhcprovider.com/" in url and "/commercial-pdl-jan-2026.pdf" in url:
         return extract_uhc_pdf, {}
-    if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
+    if url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
         return extract_uhc_pdf, {"part_d": True}
     return extract_generic_pdf, {}
+
+
+def pdf_reader(path: Path, source_url: str = "") -> tuple[Callable[..., Any], dict[str, Any]]:
+    """The reader for this PDF and its extra arguments."""
+    return route(source_url, "pdf", document_head(path))
 
 
 def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -5399,11 +5426,31 @@ def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, An
 # ---------------------------------------------------------------- signatures
 
 # A reader is a top-level function named extract_<list>_pdf, _html or _json. What only one reader
-# reaches is that reader's; everything else (dispatch and its tables, anything two readers reach,
-# imports, loose statements) is shared and stales every cached rows file. Derived from the code.
+# reaches is that reader's. route() and the data only it reads are nobody's: a document records
+# which reader and arguments route() gave it, and is stale once route() answers differently.
+# Everything else (anything two readers reach, functions, imports, loose statements) is shared and
+# stales every cached rows file. All of it is derived from the code.
 READER_NAME_RE = re.compile(r"extract_\w+_(?:pdf|html|json)")
 DYNAMIC_NAMES = {"globals", "locals", "vars", "eval", "exec"}  # lookups no static read can follow
+ROUTE_FUNCTION = "route"
+ROUTE_CALLS = {"urlsplit", "parse_qs", "next", "get", "match", "fullmatch", "search", "startswith", "endswith", "lower"}
 _SIGNATURES: Optional[dict[str, str]] = None
+
+
+def is_pure_lookup(node: ast.AST) -> bool:
+    """Whether a function only reads: nothing it could do besides return an answer."""
+    for child in ast.walk(node):
+        if isinstance(child, (ast.Global, ast.Nonlocal, ast.Delete, ast.AugAssign, ast.Import, ast.ImportFrom)):
+            return False
+        if isinstance(child, (ast.Attribute, ast.Subscript)) and isinstance(child.ctx, (ast.Store, ast.Del)):
+            return False
+        if isinstance(child, ast.Expr) and not isinstance(child.value, ast.Constant):
+            return False
+        if isinstance(child, ast.Call):
+            called = child.func.attr if isinstance(child.func, ast.Attribute) else getattr(child.func, "id", None)
+            if called not in ROUTE_CALLS:
+                return False
+    return True
 
 
 def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
@@ -5413,6 +5460,8 @@ def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
     refs: list[set[str]] = []
     defined: dict[str, set[int]] = {}
     readers: dict[str, int] = {}
+    data_units: set[int] = set()
+    routers: set[int] = set()
     for i, node in enumerate(ast.parse(source).body):
         first = min([node.lineno, *(d.lineno for d in getattr(node, "decorator_list", []))])
         texts.append("\n".join(lines[first - 1:node.end_lineno]))
@@ -5422,9 +5471,13 @@ def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
             names = {node.name}
             if READER_NAME_RE.fullmatch(node.name):
                 readers[node.name] = i
+            elif node.name == ROUTE_FUNCTION and is_pure_lookup(node):
+                routers.add(i)
         elif isinstance(node, (ast.Assign, ast.AnnAssign)):
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
             names = {n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+            if names:
+                data_units.add(i)
         elif isinstance(node, (ast.Import, ast.ImportFrom)):
             names = {(a.asname or a.name).split(".")[0] for a in node.names}
         for name in names:
@@ -5442,7 +5495,9 @@ def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
     reach = {name: closure({i}, set()) for name, i in readers.items()}
     reached = [j for units in reach.values() for j in units]
     every = set(range(len(texts)))
-    shared = closure(every - set(reached), set(readers.values())) | {j for j in every if reached.count(j) > 1}
+    stop = set(readers.values()) | routers
+    routed = routers | (closure(routers, stop) & data_units)
+    shared = closure(every - set(reached) - routed, stop) | {j for j in every if reached.count(j) > 1}
     if any(r & DYNAMIC_NAMES for r in refs):
         shared = every
 
@@ -5450,6 +5505,54 @@ def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
         return sha256_bytes("\n".join([libraries, *(texts[j] for j in sorted(units))]).encode("utf-8"))[:12]
 
     return {"none": digest(shared), **{name: digest(shared | units) for name, units in reach.items()}}
+
+
+def canonical(value: Any) -> str:
+    """A spelling of a reader argument that is the same in every process and changes with the value."""
+    if value is None or isinstance(value, (bool, int, float, str, bytes)):
+        return repr(value)
+    if isinstance(value, dict):
+        return "{" + ",".join(f"{canonical(k)}:{canonical(v)}" for k, v in value.items()) + "}"
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(canonical(v) for v in value) + "]"
+    if isinstance(value, (set, frozenset)):
+        return "(" + ",".join(sorted(canonical(v) for v in value)) + ")"
+    if isinstance(value, re.Pattern):
+        return f"re({value.pattern!r},{value.flags})"
+    if type(value).__module__ == __name__ and hasattr(value, "__dict__"):
+        return type(value).__name__ + canonical(value.__dict__)
+    raise TypeError(f"route() passes a reader argument with no stable spelling: {type(value).__name__}")
+
+
+def route_stamp(url: str, kind: str, head: str) -> dict[str, str]:
+    reader, kwargs = route(url, kind, head)
+    return {"reader": reader.__name__ if reader else "none", "args": sha256_bytes(canonical(kwargs).encode("utf-8"))[:12]}
+
+
+def route_file(out_dir: Path, sha: str) -> Path:
+    """Beside <sha>.json: what route() was asked and answered when those rows were written."""
+    return out_dir / f"{sha}.route.json"
+
+
+def is_routed_as_recorded(out_dir: Path, sha: str, urls: set[str]) -> bool:
+    try:
+        record = json.loads(route_file(out_dir, sha).read_text())
+        return all(route_stamp(url, record["kind"], record["head"]) == record["route"]
+                   for url in urls | {record["url"]})
+    except (OSError, ValueError, KeyError, TypeError) as exc:  # unrecorded or unreadable: stale
+        LOG.debug("no usable route record for %s: %s", sha, exc)
+        return False
+
+
+def rerouted(out_dir: Path) -> list[str]:
+    """Cached documents (by sha256) that route() would no longer read the way their rows were read."""
+    index_path = out_dir / "index.json"
+    index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    urls: dict[str, set[str]] = {}
+    for url, entry in index.items():
+        urls.setdefault(entry.get("sha256"), set()).add(url)
+    cached = (p.stem for p in out_dir.glob("*.json") if re.fullmatch(r"[0-9a-f]{64}", p.stem))
+    return sorted(sha for sha in cached if not is_routed_as_recorded(out_dir, sha, urls.get(sha, set())))
 
 
 def library_versions() -> str:
@@ -5522,35 +5625,32 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
     if rows_file.exists() and not refresh:
         prev = json.loads(rows_file.read_text())
         reader_name = prev.get("reader")
-        if reader_name in signatures() and prev.get("script_signature") == signatures()[reader_name]:
+        if (reader_name in signatures() and prev.get("script_signature") == signatures()[reader_name]
+                and is_routed_as_recorded(out_dir, sha, {url})):
             LOG.info("cache hit rows %s (%d rows)", url, len(prev["rows"]))
             index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"],
                           "reader": reader_name, "script_signature": prev["script_signature"]}
             return
     data = path.read_bytes()
-    reader: Optional[Callable[..., Any]] = None
-    if url in FORMULARYNAV_JSON:
-        reader = extract_formulary_json
-        rows, stats = reader(data, FORMULARYNAV_JSON[url])
-    elif data[:5] == b"%PDF-":
-        reader, kwargs = pdf_reader(path, source_url=url)
-        rows, stats = reader(path, **kwargs)
-    elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
-        location = urlsplit(url)
-        query = parse_qs(location.query)
-        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
-            reader = extract_highmark_html
-            rows, stats = reader(data.decode('utf-8'))
-        else:
-            reader = extract_mhdl_html
-            rows, stats = reader(path)
-    else:
+    kind = content_kind(data)
+    head = document_head(path) if kind == "pdf" else ""
+    reader, kwargs = route(url, kind, head)
+    if reader is None:
         rows, stats = [], {"layouts": {}, "note": "unsupported content type"}
+    elif reader is extract_formulary_json:
+        rows, stats = reader(data, **kwargs)
+    elif reader is extract_highmark_html:
+        rows, stats = reader(data.decode('utf-8'))
+    else:
+        rows, stats = reader(path, **kwargs)
     layout = ",".join(sorted(stats.get("layouts", {}))) or "none"
     reader_name = reader.__name__ if reader else "none"
     stamp = {"reader": reader_name, "script_signature": signatures()[reader_name]}
     out = {"url": url, "sha256": sha, "fetched_at": fetched_at, **stamp, "layout": layout, "stats": stats, "rows": rows}
+    record = {"url": url, "kind": kind, "head": head, "route": route_stamp(url, kind, head)}
+    route_file(out_dir, sha).unlink(missing_ok=True)  # a half-written pair must read as stale
     rows_file.write_text(json.dumps(out, indent=0, ensure_ascii=False))
+    route_file(out_dir, sha).write_text(json.dumps(record, ensure_ascii=False))
     index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(rows), "layout": layout, **stamp}
     LOG.info("extracted %s: %d rows, layout=%s", url, len(rows), layout)
 
@@ -5558,14 +5658,15 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", nargs="*")
-    ap.add_argument("--signatures", action="store_true", help="print each reader's current signature as JSON")
+    ap.add_argument("--signatures", action="store_true",
+                    help="print each reader's current signature, and the rerouted documents in --out-dir, as JSON")
     ap.add_argument("--out-dir", default=DEFAULT_OUT)
     ap.add_argument("--refresh", action="store_true", help="re-extract (and re-read bytes)")
     ap.add_argument("--live", action="store_true", help="fetch the current edition instead of the archived copy")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
     if args.signatures:
-        print(json.dumps(signatures(), sort_keys=True))
+        print(json.dumps({**signatures(), "rerouted": rerouted(Path(args.out_dir))}, sort_keys=True))
         return 0
     if not args.sources:
         ap.error("at least one source is required")

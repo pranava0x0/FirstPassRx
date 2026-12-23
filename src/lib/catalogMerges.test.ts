@@ -4,6 +4,7 @@ import catalog from '../data/generated/medications.json'
 import formulary from '../data/formulary.json'
 import type { FormularyRecord } from '../types/formulary'
 import { SAME_PRODUCT_SALTS, medicationEntries, productKey } from './medicationEntries.mjs'
+import { resolveMed } from './medicationMap'
 
 // Real labels from the shipped plans, run through the shipped alias table: a key rule that joins two
 // products fails here by name, not only in the dataset-wide check (scripts/check-medication-catalog.mjs).
@@ -125,5 +126,124 @@ describe('one product stays one entry', () => {
       })
     }
     expect([...second]).toEqual([])
+  })
+})
+
+// 2026-12-23: generic tofacitinib sat under five entries, so "?med=Tofacitinib" reached one plan of 128 and
+// Wisconsin and New Mexico Medicaid read "Not listed" though their pick is the 5 mg tablet.
+describe('a generic picked under several spellings is one entry', () => {
+  const names = Object.keys(catalog)
+  const resolved = (query: string) => key(resolveMed(names, query) ?? '')
+
+  it('tofacitinib tablets: citrate, "immediate-release" and a strength in the name change nothing', () => {
+    for (const label of [
+      'Tofacitinib citrate · 5 mg tablet',
+      'Tofacitinib (citrate) · 5 mg tablet',
+      'Tofacitinib 5 mg tablet · 5 mg',
+      'Tofacitinib immediate-release (generic for Xeljanz) · 5 mg tablet (standard RA dose; not printed on PDL)',
+    ])
+      together(label, 'Tofacitinib · 5 mg tablet')
+  })
+  it('brand Xeljanz, the XR tablet and the oral solution stay their own products', () => {
+    apart('Tofacitinib · 5 mg tablet', 'Xeljanz (Tofacitinib) · 5 mg tablet')
+    apart('Tofacitinib · 5 mg tablet', 'Tofacitinib ER (generic Xeljanz XR)')
+    apart('Tofacitinib · 5 mg tablet', 'Tofacitinib Oral Solution')
+    together('Xeljanz (Tofacitinib citrate) · 5 mg tablet', 'Xeljanz (Tofacitinib) · 5 mg tablet')
+  })
+  it('a bare name opens the plain tablet, the brand name the brand tablet', () => {
+    expect(resolved('Tofacitinib')).toBe('tofacitinib ~po')
+    expect(resolved('Xeljanz')).toBe('tofacitinib xeljanz ~po')
+  })
+  it('the other New Mexico and Connecticut Medicaid picks that were split', () => {
+    together('Metformin HCl tablet, immediate-release · 500 mg tablet', 'Metformin tablet')
+    together('Sumatriptan succinate tablet', 'Sumatriptan tablet · 50 mg')
+    together('Advair Diskus (Fluticasone propionate/salmeterol Diskus (Advair Diskus)) · 100/50 mcg per inhalation', 'ADVAIR DISKUS (fluticasone-salmeterol)')
+    together('Progesterone capsule · 100 mg', 'Progesterone (micronized) capsule · 100 mg capsule')
+    together('Cyclobenzaprine tablet · 5 mg', 'Cyclobenzaprine (immediate-release)')
+    together('Liothyronine (T3) tablet · 25 mcg', 'Liothyronine sodium tablet · 25 mcg')
+    together('Estradiol transdermal system · 0.05 mg/24 hours', 'Estradiol transdermal patch · 0.05 mg/24 hours patch')
+    together('Bupropion HCl XL · 150 mg', 'Bupropion HCl XL (extended-release) tablet · 150 mg')
+    together('Tiotropium (Gen-Spiriva)', 'tiotropium')
+  })
+  it('dropping "immediate" never reaches the extended-release tablet, and "authorized" keeps a brand apart', () => {
+    apart('Metformin HCl tablet, immediate-release · 500 mg tablet', 'Metformin ER tablet (generic for Fortamet)')
+    apart('Ventolin HFA (brand albuterol)', 'Albuterol sulfate HFA inhaler')
+    apart('Sofosbuvir-velpatasvir', 'Epclusa (sofosbuvir-velpatasvir)')
+  })
+})
+
+// Review of 2026-12-23: joins that showed a plan as covering a product it puts behind PA.
+describe('a second product stays out of the entry plans cover freely', () => {
+  it('a 360 mg verapamil capsule (extended release) is not the immediate-release tablet', () => {
+    apart('Verapamil ER 360 mg capsule (generic)', 'Verapamil IR tablet (generic)')
+    apart('verapamil ER 360 capsule', 'verapamil HCl IR tablet')
+  })
+  it('diltiazem LA is not the diltiazem ER capsule', () => {
+    apart('diltiazem LA', 'diltiazem ER capsule')
+    apart('Diltiazem 24-hour extended-release capsule (LA, generic)', 'Diltiazem 12-hour and 24-hour extended-release (generic)')
+    together('diltiazem LA', 'Diltiazem LA 120-420 mg tablet')
+  })
+  it('a generic keeps its reference brand where the molecule has two', () => {
+    const duac = 'Clindamycin phosphate/benzoyl peroxide gel 1.2%-5% (gen Duac)'
+    apart(duac, 'Clindamycin/benzoyl peroxide gel 1%-5% (gen BenzaClin)')
+    apart(duac, 'Clindamycin/benzoyl peroxide gel pump (gen Onexton)')
+    apart(duac, 'Clindamycin/benzoyl peroxide gel pump 1.2%-2.5% (gen Acanya)')
+    apart('Amphetamine salt combination ER (generic Adderall XR)', 'Amphetamine salt combination ER (generic Mydayis) capsule')
+    apart('Metformin ER (Gen-Glucophage)', 'Metformin ER (Gen-Glumetza ER)')
+    apart('Testosterone pump (Gen-Axiron and Fortesta)', 'Testosterone gel pump (Gen-Androgel)')
+    together(duac, 'Clindamycin / benzoyl peroxide gel (generic Duac) · 1.2%/5%')
+  })
+  it('generic AirDuo is another device from generic Advair, and Advair HFA from Diskus', () => {
+    const diskus = 'fluticasone-salmeterol · 250 mcg-50 mcg/dose diskus'
+    apart(diskus, 'Fluticasone/salmeterol (Gen-Airduo Respiclick)')
+    apart(diskus, 'fluticasone/salmeterol (generic for AIRDUO RESPICLICK)')
+    apart('Fluticasone propionate / salmeterol · 100 mcg / 50 mcg per inhalation (dry powder inhaler)', 'Fluticasone propionate / salmeterol 55/14 mcg dry powder (generic AirDuo RespiClick)')
+    apart(diskus, 'Fluticasone-salmeterol HFA (generic)')
+  })
+  it('a generic line is not the brand it names', () => {
+    apart('Advair Diskus (fluticasone/salmeterol)', 'Fluticasone/salmeterol (generic Advair Diskus)')
+    apart('Advair HFA (fluticasone propionate/salmeterol, brand)', 'Fluticasone/salmeterol HFA (generic Advair HFA)')
+    apart('Breo Ellipta (fluticasone furoate/vilanterol)', 'Fluticasone/vilanterol (generic Breo)')
+  })
+  it('the Brisdelle generic is not the paroxetine tablet', () => {
+    apart('paroxetine mesylate 7.5 mg capsules (generic Brisdelle)', 'Paroxetine IR tablets')
+  })
+  it('the generic of one albuterol brand is not the albuterol pick', () => {
+    apart('Albuterol HFA (Gen-Proventil & Ventolin)', 'Albuterol HFA inhaler · 90 mcg/actuation')
+    apart('Albuterol HFA (Gen-Proventil & Ventolin)', 'Ventolin HFA (brand albuterol)')
+  })
+  it('zolpidem and oxycodone capsules are not the tablets', () => {
+    apart('Zolpidem capsules', 'Zolpidem tartrate (immediate-release tablet) · 5 mg')
+    apart('oxycodone capsule (generic for OXYIR)', 'Oxycodone (immediate-release tablet) · 5 mg')
+  })
+})
+
+describe('New Mexico Medicaid rows are found under the name a prescriber asks for', () => {
+  const names = Object.keys(catalog)
+  const nm = (query: string) => {
+    const entry = key(resolveMed(names, query) ?? '')
+    const guides = formulary.guides as unknown as { stateCode: string; records: FormularyRecord[] }[]
+    return guides.filter((g) => g.stateCode === 'NM').flatMap((g) => g.records)
+      .filter((r) => r.payerId === 'nm-medicaid').flatMap((r) => medicationEntries(r).map((e) => e.label))
+      .filter((l) => key(l) === entry)
+  }
+  for (const [query, label] of [
+    ['dapagliflozin', 'Dapagliflozin tablet 5, 10 mg, generic and authorized generic'],
+    ['fluticasone/salmeterol', 'Fluticasone/salmeterol (Advair) authorized generic 100/50, 250/50, 500/50 mcg'],
+    ['SPIRIVA HANDIHALER', 'Spiriva HandiHaler (Tiotropium bromide (HandiHaler capsule, 18 mcg)) · 18 mcg capsule'],
+    ['Dificid (tablet)', 'Dificid tablet (fidaxomicin, brand) 200 mg'],
+  ] as const)
+    it(query, () => expect(nm(query)).toContain(label))
+})
+
+describe('a bare brand still opens its entry after the named aliases', () => {
+  for (const [query, entry] of [['Spiriva', 'spiriva ~dpi'], ['Dificid', 'dificid ~po']] as const)
+    it(query, () => expect(key(resolveMed(Object.keys(catalog), query) ?? '')).toBe(entry))
+})
+
+describe('a bare name opens the plain tablet when the drug has no other route', () => {
+  it('metformin has no entry of its own for listings without a form', () => {
+    expect(key(resolveMed(Object.keys(catalog), 'Metformin') ?? '')).toBe('metformin ~po')
+    expect(catalogKeys.has('metformin')).toBe(false)
   })
 })
