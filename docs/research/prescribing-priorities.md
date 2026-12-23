@@ -180,4 +180,4 @@ failure and dementia. The substitution queue also surfaces a missing constipatio
 (Linzess); a generic approval alone does not establish that a product can be dispensed today.
 
 The full ranked lists, source counts and per-state gaps are generated in
-[priority-lists.md](priority-lists.md) and [priority-lists.json](priority-lists.json).
+[priority-lists.md](../generated/priority-lists.md) and [priority-lists.json](../generated/priority-lists.json).

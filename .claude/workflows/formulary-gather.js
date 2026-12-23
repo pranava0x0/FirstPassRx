@@ -30,11 +30,11 @@ export const meta = {
 //
 // One agent per payer, covering EVERY class assigned to it off a SINGLE fetch of that payer's
 // formulary -- not one agent per (payer, class) cell. A prior run of this script (2026-07-06,
-// see docs/agent-runs.md) used a flat per-cell shape and had every payer's PDF independently
+// see docs/logs/agent-runs.md) used a flat per-cell shape and had every payer's PDF independently
 // fetched twice (once per class); this shape exists specifically to stop that from recurring
-// (see docs/agent-runs.md's cost lever #1: "gather per entity, not per cell").
+// (see docs/logs/agent-runs.md's cost lever #1: "gather per entity, not per cell").
 //
-// FirstPassRx hard rule (see CLAUDE.md): never run more than 2 concurrent agents. This script
+// FirstPassRx hard rule (see docs/lessons/gathering.md): never run more than 2 concurrent agents. This script
 // enforces that itself by chunking, rather than trusting parallel()'s default concurrency cap.
 
 // Defensive: this harness has been observed to hand `args` through as a JSON-encoded string

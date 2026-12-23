@@ -479,7 +479,7 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List — preferred generic, no PA required",
           "verification": "partial",
-          "verificationNote": "Re-read the full HFS PDL PDF (effective July 1, 2026, 150 pages) directly from illinois.gov, pages 4-5, 'Analgesics - Anti-Inflammatory: Nonsteroidal Anti-Inflammatory Agents (NSAIDs)' table, line by line, after a PR review (codex bot) correctly flagged that an earlier pass had misclassified Etodolac, Flurbiprofen tablet, and Ketoprofen capsule as PA-required when the PDL lists all three PREFERRED. This pass transcribed every PREFERRED/NON_PREFERRED line item verbatim rather than grouping by drug family, which is what caused the original error. Marked partial, not verified: the PDL does not state a class-specific PA sentence for NSAIDs (unlike ADHD/PPI/antipsychotic classes, which have explicit footnotes) — 'non-preferred requires PA' reflects standard HFS PDL convention rather than a quoted sentence for this specific class, so the PA determination itself is inferred, not read directly. Illinois FFS Medicaid pharmacy is administered directly by HFS (no contracted PBM). Sig for ibuprofen 400mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself lists coverage status only, not dosing.",
+          "verificationNote": "Re-read the full HFS PDL PDF (effective July 1, 2026, 150 pages) directly from illinois.gov, pages 4-5, 'Analgesics - Anti-Inflammatory: Nonsteroidal Anti-Inflammatory Agents (NSAIDs)' table, line by line, after a PR review (codex bot) correctly flagged that an earlier pass had misclassified Etodolac, Flurbiprofen tablet, and Ketoprofen capsule as PA-required when the PDL lists all three PREFERRED. This pass transcribed every PREFERRED/non-preferred line item verbatim rather than grouping by drug family, which is what caused the original error. Marked partial, not verified: the PDL does not state a class-specific PA sentence for NSAIDs (unlike ADHD/PPI/antipsychotic classes, which have explicit footnotes) — 'non-preferred requires PA' reflects standard HFS PDL convention rather than a quoted sentence for this specific class, so the PA determination itself is inferred, not read directly. Illinois FFS Medicaid pharmacy is administered directly by HFS (no contracted PBM). Sig for ibuprofen 400mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself lists coverage status only, not dosing.",
           "sourceIds": [
             "il-hfs-pdl-2026-07",
             "dailymed-ibuprofen-tablet"
@@ -2156,6 +2156,22 @@
           "type": "payer",
           "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "il-hfs-pharmacy-handbook-p200",
+          "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "il-hfs-pa-resumption-2025-04",
+          "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -2199,48 +2215,58 @@
             {
               "drug": "ProAir RespiClick (albuterol, breath-actuated)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL; generic Albuterol Sulfate HFA is the preferred rescue inhaler",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL; generic Albuterol Sulfate HFA is the preferred rescue inhaler",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Ventolin HFA",
               "outcome": "pa",
-              "reason": "brand-name albuterol HFA listed NON_PREFERRED; generic Albuterol Sulfate HFA is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand-name albuterol HFA listed as not preferred; generic Albuterol Sulfate HFA is preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Albuterol Sulfate syrup",
               "outcome": "pa",
-              "reason": "oral syrup form listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): oral syrup form listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Albuterol Sulfate tablets",
               "outcome": "pa",
-              "reason": "oral tablet form listed NON_PREFERRED; inhaled route is standard for rescue use",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): oral tablet form listed as not preferred; inhaled route is standard for rescue use",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Levalbuterol (all forms: nebulizer, HCl nebulizer, tartrate HFA, Xopenex HFA)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED across every form on the PDL; single-isomer albuterol offers no proven clinical advantage over racemic albuterol for this payer's coverage purposes",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred across every form on the PDL; single-isomer albuterol offers no proven clinical advantage over racemic albuterol for this payer's coverage purposes",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS Preferred Drug List effective July 1, 2026 (fetched PDF, 150 pages). The 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: BETA ADRENERGICS' section spans PDF pages 10-11: 'ALBUTEROL SULFATE HFA AERS PREFERRED', 'VENTOLIN HFA AERS NON_PREFERRED', 'ALBUTEROL SULFATE NEBU PREFERRED', 'ALBUTEROL SULFATE SYRP NON_PREFERRED', 'ALBUTEROL SULFATE TABS NON_PREFERRED', 'PROAIR RESPICLICK AEPB NON_PREFERRED' (start of page 11), plus all Levalbuterol entries (nebu, HCl nebu, tartrate HFA, Xopenex HFA) marked NON_PREFERRED. Preferred/non-preferred status is confirmed verbatim from the PDL. The representative strength (90 mcg/actuation), sig, and plain-language directions are standard FDA-labeled albuterol HFA dosing, not stated in the PDL itself (the PDL lists only drug name/form/PDL status, no dosing detail) -- so those specific fields are inferred from standard prescribing information, while the preferred/non-preferred determination itself is verified.",
+          "verificationNote": "Read directly from the Illinois HFS Preferred Drug List effective July 1, 2026 (fetched PDF, 150 pages). The 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: BETA ADRENERGICS' section spans PDF pages 10-11: 'ALBUTEROL SULFATE HFA AERS PREFERRED', 'VENTOLIN HFA AERS non-preferred', 'ALBUTEROL SULFATE NEBU PREFERRED', 'ALBUTEROL SULFATE SYRP non-preferred', 'ALBUTEROL SULFATE TABS non-preferred', 'PROAIR RESPICLICK AEPB non-preferred' (start of page 11), plus all Levalbuterol entries (nebu, HCl nebu, tartrate HFA, Xopenex HFA) marked non-preferred. Preferred/non-preferred status is confirmed verbatim from the PDL. The representative strength (90 mcg/actuation), sig, and plain-language directions are standard FDA-labeled albuterol HFA dosing, not stated in the PDL itself (the PDL lists only drug name/form/PDL status, no dosing detail) -- so those specific fields are inferred from standard prescribing information, while the preferred/non-preferred determination itself is verified.",
           "sourceIds": [
             "il-medicaid-inhalers-source-2026-07-07"
           ],
@@ -2315,40 +2341,48 @@
             {
               "drug": "QVAR RediHaler",
               "outcome": "pa",
-              "reason": "brand beclomethasone HFA listed NON_PREFERRED; generic Beclomethasone Dipropionate HFA is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand beclomethasone HFA listed as not preferred; generic Beclomethasone Dipropionate HFA is preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Pulmicort suspension (brand budesonide nebulizer)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Budesonide suspension is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Budesonide suspension is preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Alvesco (ciclesonide)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Asmanex HFA aerosol",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; Asmanex Twisthaler (dry powder) is the preferred mometasone formulation",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Asmanex Twisthaler (dry powder) is the preferred mometasone formulation",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (brand, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: STEROID INHALANTS' section (PDF pages 12-13, labeled at end of page 12): 'PULMICORT FLEXHALER AEPB PREFERRED', 'BUDESONIDE SUSP PREFERRED', 'PULMICORT SUSP NON_PREFERRED', 'ALVESCO AERS NON_PREFERRED', 'ARNUITY ELLIPTA AEPB PREFERRED', 'FLUTICASONE FUROATE ELLIPTA AEPB PREFERRED', 'FLUTICASONE PROPIONATE DISKUS AEPB PREFERRED', 'FLUTICASONE PROPIONATE HFA AERO PREFERRED', 'ASMANEX TWISTHALER [120/14/30/60 METERED DOSES] AEPB PREFERRED', 'ASMANEX HFA AERO NON_PREFERRED', and on page 10 'BECLOMETHASONE DIPROPIONATE HFA AERS PREFERRED' / 'QVAR REDIHALER AERB NON_PREFERRED'. All preferred/non-preferred determinations are verbatim from the PDL. Representative strength/sig/plain-language directions are standard FDA-labeled Pulmicort Flexhaler dosing, inferred since the PDL itself lists only drug/form/status, not dosing.",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: STEROID INHALANTS' section (PDF pages 12-13, labeled at end of page 12): 'PULMICORT FLEXHALER AEPB PREFERRED', 'BUDESONIDE SUSP PREFERRED', 'PULMICORT SUSP non-preferred', 'ALVESCO AERS non-preferred', 'ARNUITY ELLIPTA AEPB PREFERRED', 'FLUTICASONE FUROATE ELLIPTA AEPB PREFERRED', 'FLUTICASONE PROPIONATE DISKUS AEPB PREFERRED', 'FLUTICASONE PROPIONATE HFA AERO PREFERRED', 'ASMANEX TWISTHALER [120/14/30/60 METERED DOSES] AEPB PREFERRED', 'ASMANEX HFA AERO non-preferred', and on page 10 'BECLOMETHASONE DIPROPIONATE HFA AERS PREFERRED' / 'QVAR REDIHALER AERB non-preferred'. All preferred/non-preferred determinations are verbatim from the PDL. Representative strength/sig/plain-language directions are standard FDA-labeled Pulmicort Flexhaler dosing, inferred since the PDL itself lists only drug/form/status, not dosing.",
           "sourceIds": [
             "il-medicaid-inhalers-source-2026-07-07"
           ],
@@ -2374,7 +2408,7 @@
           },
           "preferredRestriction": null,
           "boglActive": true,
-          "boglNote": "Symbicort (brand) is PREFERRED while the generic Budesonide/Formoterol Fumarate Dihydrate aerosol is listed NON_PREFERRED -- an inverted BOGL pattern for this specific combination. Similarly Advair Diskus and Advair HFA (brand fluticasone/salmeterol) are PREFERRED while generic Fluticasone Propionate/Salmeterol (both Diskus and HFA forms) and authorized-generic Wixela Inhub are NON_PREFERRED.",
+          "boglNote": "Symbicort (brand) is preferred while the generic Budesonide/Formoterol Fumarate Dihydrate aerosol is listed non-preferred -- an inverted BOGL pattern for this specific combination. Similarly Advair Diskus and Advair HFA (brand fluticasone/salmeterol) are preferred while generic Fluticasone Propionate/Salmeterol (both Diskus and HFA forms) and authorized-generic Wixela Inhub are non-preferred.",
           "alternatives": [
             {
               "drug": "AirDuo RespiClick 55/14, 113/14, 232/14 (fluticasone/salmeterol)",
@@ -2416,73 +2450,91 @@
             {
               "drug": "Fluticasone Propionate/Salmeterol (generic Diskus and HFA)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; brand Advair is the preferred agent under this payer's inverted BOGL for this molecule",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Advair is the preferred agent under this payer's inverted BOGL for this molecule",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Wixela Inhub (fluticasone/salmeterol authorized generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Breo Ellipta / Fluticasone Furoate-Vilanterol Ellipta",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Stiolto Respimat (tiotropium/olodaterol, LAMA/LABA)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Breztri Aerosphere (budesonide/glycopyrrolate/formoterol triple therapy)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol triple therapy)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Bevespi Aerosphere",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Duaklir Pressair",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Breyna (budesonide/formoterol generic aerosol)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
@@ -2497,7 +2549,7 @@
           "stepTherapy": null,
           "tier": "PDL-preferred (brand, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ADRENERGIC COMBINATIONS' section (PDF page 10): 'BUDESONIDE/FORMOTEROL FUMARATE DIHYDRATE AERO NON_PREFERRED', 'SYMBICORT AERO PREFERRED', 'BEVESPI AEROSPHERE AERO NON_PREFERRED', 'ADVAIR DISKUS AEPB PREFERRED', 'AIRDUO RESPICLICK 113/14, 232/14, 55/14 AEPB PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL AEPB NON_PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL DISKUS AEPB NON_PREFERRED', 'WIXELA INHUB AEPB NON_PREFERRED', 'ADVAIR HFA AERO PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL HFA AERO NON_PREFERRED', 'BREO ELLIPTA AEPB NON_PREFERRED', 'FLUTICASONE FUROATE/VILANTEROL ELLIPTA AEPB NON_PREFERRED', 'AIRSUPRA AERO PREFERRED', 'DULERA AERO PREFERRED', 'STIOLTO RESPIMAT AERS NON_PREFERRED', 'ANORO ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM/VILANTEROL ELLIPTA AEPB PREFERRED', 'BREZTRI AEROSPHERE AERO NON_PREFERRED', 'TRELEGY ELLIPTA AEPB NON_PREFERRED', and (page 10-11 boundary) 'DUAKLIR PRESSAIR AEPB NON_PREFERRED', 'BREYNA AERO NON_PREFERRED'. All preferred/non-preferred statuses read verbatim. The inverted brand-preferred pattern (Symbicort, Advair brand over their own generics) is unusual but explicitly what the PDL states -- confirmed twice by re-reading the raw text. Strength/sig/plain-language directions for Symbicort 160/4.5 are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: PDL p.10 lists budesonide/formoterol aerosol NON_PREFERRED and Symbicort PREFERRED]",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ADRENERGIC COMBINATIONS' section (PDF page 10): 'BUDESONIDE/FORMOTEROL FUMARATE DIHYDRATE AERO non-preferred', 'SYMBICORT AERO PREFERRED', 'BEVESPI AEROSPHERE AERO non-preferred', 'ADVAIR DISKUS AEPB PREFERRED', 'AIRDUO RESPICLICK 113/14, 232/14, 55/14 AEPB PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL AEPB non-preferred', 'FLUTICASONE PROPIONATE/SALMETEROL DISKUS AEPB non-preferred', 'WIXELA INHUB AEPB non-preferred', 'ADVAIR HFA AERO PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL HFA AERO non-preferred', 'BREO ELLIPTA AEPB non-preferred', 'FLUTICASONE FUROATE/VILANTEROL ELLIPTA AEPB non-preferred', 'AIRSUPRA AERO PREFERRED', 'DULERA AERO PREFERRED', 'STIOLTO RESPIMAT AERS non-preferred', 'ANORO ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM/VILANTEROL ELLIPTA AEPB PREFERRED', 'BREZTRI AEROSPHERE AERO non-preferred', 'TRELEGY ELLIPTA AEPB non-preferred', and (page 10-11 boundary) 'DUAKLIR PRESSAIR AEPB non-preferred', 'BREYNA AERO non-preferred'. All preferred/non-preferred statuses read verbatim. The inverted brand-preferred pattern (Symbicort, Advair brand over their own generics) is unusual but explicitly what the PDL states -- confirmed twice by re-reading the raw text. Strength/sig/plain-language directions for Symbicort 160/4.5 are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: PDL p.10 lists budesonide/formoterol aerosol non-preferred and Symbicort PREFERRED]",
           "sourceIds": [
             "il-medicaid-inhalers-source-2026-07-07"
           ],
@@ -2551,64 +2603,78 @@
             {
               "drug": "Umeclidinium Ellipta (generic monotherapy form)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; brand Incruse Ellipta is the preferred umeclidinium monotherapy product",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Incruse Ellipta is the preferred umeclidinium monotherapy product",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Yupelri (revefenacin nebulizer solution)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Tudorza Pressair (aclidinium)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Duaklir Pressair (aclidinium/formoterol)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Stiolto Respimat (tiotropium/olodaterol)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Breztri Aerosphere",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Trelegy Ellipta",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-inhalers-source-2026-07-07"
+                "il-medicaid-inhalers-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (brand or generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ANTICHOLINERGICS' section (PDF page 10): 'TUDORZA PRESSAIR AEPB NON_PREFERRED', 'IPRATROPIUM BROMIDE SOLN PREFERRED', 'ATROVENT HFA AERS PREFERRED', 'IPRATROPIUM BROMIDE HFA AERS PREFERRED' (these last three are short-acting, not LAMA), 'YUPELRI NEBU NON_PREFERRED', 'SPIRIVA RESPIMAT AERS PREFERRED', 'SPIRIVA HANDIHALER CAPS PREFERRED', 'TIOTROPIUM BROMIDE CAPS PREFERRED', 'INCRUSE ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM ELLIPTA AEPB NON_PREFERRED', plus Anoro Ellipta/Umeclidinium-Vilanterol PREFERRED and Duaklir/Stiolto/Breztri/Trelegy NON_PREFERRED from the adjacent combinations section (page 10). All statuses read verbatim off the PDL. This class is FDA-indicated for COPD maintenance (per the class definition provided), not asthma monotherapy -- the PDL does not separately flag indication-based restrictions for LAMA agents, so no class-wide step therapy beyond the preferred/non-preferred split is noted. Strength/sig/plain-language directions for Spiriva Respimat 2.5mcg are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: the generic tiotropium is the HandiHaler capsule, which cannot be swapped for Respimat]",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ANTICHOLINERGICS' section (PDF page 10): 'TUDORZA PRESSAIR AEPB non-preferred', 'IPRATROPIUM BROMIDE SOLN PREFERRED', 'ATROVENT HFA AERS PREFERRED', 'IPRATROPIUM BROMIDE HFA AERS PREFERRED' (these last three are short-acting, not LAMA), 'YUPELRI NEBU non-preferred', 'SPIRIVA RESPIMAT AERS PREFERRED', 'SPIRIVA HANDIHALER CAPS PREFERRED', 'TIOTROPIUM BROMIDE CAPS PREFERRED', 'INCRUSE ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM ELLIPTA AEPB non-preferred', plus Anoro Ellipta/Umeclidinium-Vilanterol PREFERRED and Duaklir/Stiolto/Breztri/Trelegy non-preferred from the adjacent combinations section (page 10). All statuses read verbatim off the PDL. This class is FDA-indicated for COPD maintenance (per the class definition provided), not asthma monotherapy -- the PDL does not separately flag indication-based restrictions for LAMA agents, so no class-wide step therapy beyond the preferred/non-preferred split is noted. Strength/sig/plain-language directions for Spiriva Respimat 2.5mcg are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: the generic tiotropium is the HandiHaler capsule, which cannot be swapped for Respimat]",
           "sourceIds": [
             "il-medicaid-inhalers-source-2026-07-07"
           ],
@@ -5379,6 +5445,22 @@
           "type": "payer",
           "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "il-hfs-pharmacy-handbook-p200",
+          "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "il-hfs-pa-resumption-2025-04",
+          "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -5471,56 +5553,68 @@
             {
               "drug": "Zestril (brand lisinopril)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Lisinopril tablets are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Lisinopril tablets are preferred",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Qbrelis (lisinopril oral solution)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Lotensin (brand benazepril)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Benazepril Hydrochloride is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Benazepril Hydrochloride is preferred",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Epaned (enalapril oral solution)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Enalapril Maleate oral solution (generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED -- only the tablet form of enalapril is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred -- only the tablet form of enalapril is preferred",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Perindopril Erbumine tablets",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-ace-inhibitors-source-2026-07-07"
+                "il-medicaid-ace-inhibitors-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS NON_PREFERRED', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN NON_PREFERRED' (end of page 44), then page 45: 'EPANED SOLN NON_PREFERRED', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN NON_PREFERRED', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS NON_PREFERRED', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS NON_PREFERRED', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS non-preferred', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN non-preferred' (end of page 44), then page 45: 'EPANED SOLN non-preferred', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN non-preferred', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS non-preferred', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS non-preferred', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-ace-inhibitors-source-2026-07-07"
           ],
@@ -6704,6 +6798,22 @@
           "type": "payer",
           "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "il-hfs-pharmacy-handbook-p200",
+          "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "il-hfs-pa-resumption-2025-04",
+          "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -6747,40 +6857,48 @@
             {
               "drug": "Metformin Hydrochloride oral solution",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; immediate-release tablet form is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; immediate-release tablet form is preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Metformin Hydrochloride tablets (unspecified/other strengths outside the named 500/750/850/1000mg preferred set)",
               "outcome": "pa",
-              "reason": "PDL lists a separate 'METFORMIN HYDROCHLORIDE TABS' entry as NON_PREFERRED distinct from the specifically named 500MG/750MG/850MG/1000MG preferred listing -- likely a strength or NDC-level distinction",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): PDL lists a separate 'METFORMIN HYDROCHLORIDE TABS' entry as not preferred distinct from the specifically named 500MG/750MG/850MG/1000MG preferred listing -- likely a strength or NDC-level distinction",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Metformin Hydrochloride ER Modified Release tablets",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; the specifically named ER 500mg/750mg preferred product uses a different (osmotic-alternative) release technology",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; the specifically named ER 500mg/750mg preferred product uses a different (osmotic-alternative) release technology",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Metformin Hydrochloride ER Osmotic tablets",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: MISC' section (PDF page 27): 'METFORMIN HYDROCHLORIDE SOLN NON_PREFERRED', 'METFORMIN HYDROCHLORIDE TABS NON_PREFERRED', 'METFORMIN HYDROCHLORIDE 500MG, 750MG, 850MG, 1000MG TABS PREFERRED', 'METFORMIN HYDROCHLORIDE ER MODIFIED RELEASE TB24 NON_PREFERRED', 'METFORMIN HYDROCHLORIDE ER OSMOTIC TB24 NON_PREFERRED', 'METFORMIN HYDROCHLORIDE ER 500MG, 750MG TB24 PREFERRED'. All statuses read verbatim. The PDL's own list format has two separate 'METFORMIN HYDROCHLORIDE TABS' line items with different PDL status -- one generic non_preferred entry and one specifically-dosed (500/750/850/1000mg) preferred entry -- suggesting the distinction is by strength or manufacturer NDC rather than by brand/generic; this nuance is flagged as an open question rather than resolved, since the PDL format doesn't provide enough detail to say definitively which specific NDCs fall in the non-preferred bucket. Representative sig/plain-language directions for standard metformin dosing are standard FDA label guidance, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: MISC' section (PDF page 27): 'METFORMIN HYDROCHLORIDE SOLN non-preferred', 'METFORMIN HYDROCHLORIDE TABS non-preferred', 'METFORMIN HYDROCHLORIDE 500MG, 750MG, 850MG, 1000MG TABS PREFERRED', 'METFORMIN HYDROCHLORIDE ER MODIFIED RELEASE TB24 non-preferred', 'METFORMIN HYDROCHLORIDE ER OSMOTIC TB24 non-preferred', 'METFORMIN HYDROCHLORIDE ER 500MG, 750MG TB24 PREFERRED'. All statuses read verbatim. The PDL's own list format has two separate 'METFORMIN HYDROCHLORIDE TABS' line items with different PDL status -- one generic non_preferred entry and one specifically-dosed (500/750/850/1000mg) preferred entry -- suggesting the distinction is by strength or manufacturer NDC rather than by brand/generic; this nuance is flagged as an open question rather than resolved, since the PDL format doesn't provide enough detail to say definitively which specific NDCs fall in the non-preferred bucket. Representative sig/plain-language directions for standard metformin dosing are standard FDA label guidance, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-diabetes-source-2026-07-07"
           ],
@@ -6827,7 +6945,7 @@
             {
               "drug": "Rybelsus (oral semaglutide)",
               "outcome": "pa",
-              "reason": "listed PREFERRED_WITH_PA on the PDL -- covered as an oral option but requires prior authorization even though it is the preferred oral agent",
+              "reason": "Requires prior authorization even though it is the preferred oral agent on the PDL; covered as an oral option",
               "sourceIds": [
                 "il-medicaid-diabetes-source-2026-07-07"
               ],
@@ -6845,40 +6963,48 @@
             {
               "drug": "Ozempic (semaglutide injectable solution)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; Trulicity/Liraglutide are the preferred injectables",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Trulicity/Liraglutide are the preferred injectables",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Mounjaro (tirzepatide)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Byetta (exenatide, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Exenatide (generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (brand, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)' section (PDF page 24): 'TRULICITY SOAJ PREFERRED', 'BYETTA SOPN NON_PREFERRED', 'EXENATIDE SOPN NON_PREFERRED', 'LIRAGLUTIDE SOPN PREFERRED', 'VICTOZA SOPN PREFERRED', 'OZEMPIC SOPN NON_PREFERRED', 'OZEMPIC TABS PREFERRED_WITH_PA', 'RYBELSUS TABS PREFERRED_WITH_PA', 'MOUNJARO SOAJ NON_PREFERRED'. All statuses read verbatim from the raw PDF text extraction. IMPORTANT CAVEAT: the line 'OZEMPIC TABS PREFERRED_WITH_PA' is almost certainly a text-extraction artifact -- Ozempic (semaglutide) is FDA-approved only as an injectable solution/pen, not a tablet; this is very likely the extractor concatenating adjacent list rows rather than a real distinct PDL line item, with the genuine oral semaglutide entry being 'RYBELSUS TABS PREFERRED_WITH_PA' immediately following it. Both are reported here as-extracted rather than silently corrected, since a direct re-read of the raw text confirms the string appears exactly this way in the source; treat the 'OZEMPIC TABS' line with caution and prefer the Rybelsus entry as authoritative for oral semaglutide. No weight-management-labeled GLP-1s (Wegovy, Zepbound) appear anywhere in the 150-page document -- confirmed by a full-document search for both terms returning zero matches, consistent with a Medicaid FFS PDL scoped to diabetes indications. Representative strength/sig/plain-language directions for Trulicity are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)' section (PDF page 24): 'TRULICITY SOAJ PREFERRED', 'BYETTA SOPN non-preferred', 'EXENATIDE SOPN non-preferred', 'LIRAGLUTIDE SOPN PREFERRED', 'VICTOZA SOPN PREFERRED', 'OZEMPIC SOPN non-preferred', 'OZEMPIC TABS preferred with PA', 'RYBELSUS TABS preferred with PA', 'MOUNJARO SOAJ non-preferred'. All statuses read verbatim from the raw PDF text extraction. IMPORTANT CAVEAT: the line 'OZEMPIC TABS preferred with PA' is almost certainly a text-extraction artifact -- Ozempic (semaglutide) is FDA-approved only as an injectable solution/pen, not a tablet; this is very likely the extractor concatenating adjacent list rows rather than a real distinct PDL line item, with the genuine oral semaglutide entry being 'RYBELSUS TABS preferred with PA' immediately following it. Both are reported here as-extracted rather than silently corrected, since a direct re-read of the raw text confirms the string appears exactly this way in the source; treat the 'OZEMPIC TABS' line with caution and prefer the Rybelsus entry as authoritative for oral semaglutide. No weight-management-labeled GLP-1s (Wegovy, Zepbound) appear anywhere in the 150-page document -- confirmed by a full-document search for both terms returning zero matches, consistent with a Medicaid FFS PDL scoped to diabetes indications. Representative strength/sig/plain-language directions for Trulicity are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
           "sourceIds": [
             "il-medicaid-diabetes-source-2026-07-07"
           ],
@@ -6925,24 +7051,28 @@
             {
               "drug": "Dapagliflozin (generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; brand Farxiga is the preferred dapagliflozin product",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Farxiga is the preferred dapagliflozin product",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Steglatro (ertugliflozin)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED on the PDL",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (brand, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' section (PDF pages 27-28): 'INVOKANA TABS PREFERRED', 'DAPAGLIFLOZIN TABS NON_PREFERRED' (end of page 27), then page 28: 'FARXIGA TABS PREFERRED', 'JARDIANCE TABS PREFERRED', 'STEGLATRO TABS NON_PREFERRED'. All statuses read verbatim -- all three major brand SGLT2 inhibitors (Jardiance, Farxiga, Invokana) are clean-preferred while the generic dapagliflozin and Steglatro are non-preferred. Jardiance (empagliflozin) was selected as the representative preferred pick since it has the broadest cardiorenal-outcomes labeling among the three preferred agents per the class definition's cardiorenal-benefit framing; Illinois HFS itself does not single out one of the three as 'the' top pick -- all three brands are equally preferred. Representative strength/sig/plain-language directions for Jardiance 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' section (PDF pages 27-28): 'INVOKANA TABS PREFERRED', 'DAPAGLIFLOZIN TABS non-preferred' (end of page 27), then page 28: 'FARXIGA TABS PREFERRED', 'JARDIANCE TABS PREFERRED', 'STEGLATRO TABS non-preferred'. All statuses read verbatim -- all three major brand SGLT2 inhibitors (Jardiance, Farxiga, Invokana) are clean-preferred while the generic dapagliflozin and Steglatro are non-preferred. Jardiance (empagliflozin) was selected as the representative preferred pick since it has the broadest cardiorenal-outcomes labeling among the three preferred agents per the class definition's cardiorenal-benefit framing; Illinois HFS itself does not single out one of the three as 'the' top pick -- all three brands are equally preferred. Representative strength/sig/plain-language directions for Jardiance 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-diabetes-source-2026-07-07"
           ],
@@ -6968,7 +7098,7 @@
           },
           "preferredRestriction": null,
           "boglActive": true,
-          "boglNote": "For basal insulin, brand Lantus (vial and Solostar pen) is PREFERRED while its own biosimilar/follow-on competitors (Basaglar, Semglee, Rezvoglar, Toujeo) are NON_PREFERRED -- an inverted BOGL favoring the original brand over biosimilars. For rapid-acting, Humalog (brand) and generic Insulin Lispro/Insulin Aspart are PREFERRED while Novolog (brand) and several of its own follow-on products (Admelog, Fiasp, Lyumjev, Merilog, Kirsty) are NON_PREFERRED.",
+          "boglNote": "For basal insulin, brand Lantus (vial and Solostar pen) is preferred while its own biosimilar/follow-on competitors (Basaglar, Semglee, Rezvoglar, Toujeo) are non-preferred -- an inverted BOGL favoring the original brand over biosimilars. For rapid-acting, Humalog (brand) and generic Insulin Lispro/Insulin Aspart are preferred while Novolog (brand) and several of its own follow-on products (Admelog, Fiasp, Lyumjev, Merilog, Kirsty) are non-preferred.",
           "alternatives": [
             {
               "drug": "Insulin Degludec (generic and FlexTouch brand-name device)",
@@ -7045,136 +7175,168 @@
             {
               "drug": "Basaglar (insulin glargine biosimilar, KwikPen/Tempo Pen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; brand Lantus is the preferred glargine product",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Lantus is the preferred glargine product",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Semglee / Insulin Glargine-yfgn (biosimilar, Soln and pen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Rezvoglar (insulin glargine biosimilar KwikPen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Toujeo / Toujeo Max Solostar (insulin glargine U-300)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Tresiba (brand insulin degludec, Soln and FlexTouch)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Insulin Degludec is preferred instead",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Insulin Degludec is preferred instead",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Novolog (brand insulin aspart, Soln/FlexPen/PenFill, incl. Relion versions)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Insulin Aspart is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Insulin Aspart is preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Merilog (insulin aspart biosimilar/follow-on, Soln and pen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Kirsty (insulin aspart biosimilar/follow-on, Soln and pen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Fiasp (faster-acting insulin aspart, PenFill/PumpCart/Soln/FlexTouch)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Admelog (insulin lispro follow-on, Soln and Solostar)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; brand Humalog/generic Insulin Lispro are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Humalog/generic Insulin Lispro are preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Lyumjev (faster-acting insulin lispro, Soln/KwikPen/Tempo Pen)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Apidra (insulin glulisine, Soln and Solostar)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Novolin R / Novolin N / Novolin 70/30 (brand and ReliOn versions)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; Humulin equivalents are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Humulin equivalents are preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Novolog Mix 70/30 (premixed, brand and ReliOn)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Afrezza (inhaled insulin powder)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Humalog Tempo Pen",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED despite Humalog KwikPen/Soln being preferred -- device-specific restriction",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred despite Humalog KwikPen/Soln being preferred -- device-specific restriction",
               "sourceIds": [
-                "il-medicaid-diabetes-source-2026-07-07"
+                "il-medicaid-diabetes-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (brand, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INSULIN' section (PDF pages 24-26, spanning the tail of page 24 through page 26): basal glargine block -- 'LANTUS SOLN PREFERRED', 'BASAGLAR KWIKPEN SOPN NON_PREFERRED', 'BASAGLAR TEMPO PEN SOPN NON_PREFERRED', 'INSULIN GLARGINE MAX SOLOSTAR SOPN NON_PREFERRED', 'INSULIN GLARGINE SOLOSTAR SOPN NON_PREFERRED', 'LANTUS SOLOSTAR SOPN PREFERRED', 'TOUJEO MAX SOLOSTAR SOPN NON_PREFERRED', 'TOUJEO SOLOSTAR SOPN NON_PREFERRED', 'REZVOGLAR KWIKPEN SOPN NON_PREFERRED', 'INSULIN GLARGINE-YFGN SOLN NON_PREFERRED', 'SEMGLEE SOLN NON_PREFERRED', 'INSULIN GLARGINE-YFGN SOPN NON_PREFERRED', 'SEMGLEE SOPN NON_PREFERRED'; degludec block -- 'INSULIN DEGLUDEC SOLN PREFERRED', 'TRESIBA SOLN NON_PREFERRED', 'INSULIN DEGLUDEC FLEXTOUCH SOPN PREFERRED', 'TRESIBA FLEXTOUCH SOPN NON_PREFERRED'; detemir -- 'LEVEMIR SOLN PREFERRED', 'LEVEMIR FLEXPEN SOPN PREFERRED'; rapid-acting aspart -- 'INSULIN ASPART SOLN PREFERRED', 'NOVOLOG SOLN NON_PREFERRED', 'INSULIN ASPART FLEXPEN SOPN PREFERRED', 'NOVOLOG FLEXPEN SOPN NON_PREFERRED', 'MERILOG SOLN NON_PREFERRED', 'KIRSTY SOLN/SOPN NON_PREFERRED', 'FIASP [all forms] NON_PREFERRED'; rapid-acting lispro -- 'HUMALOG SOCT PREFERRED', 'ADMELOG SOLN NON_PREFERRED', 'HUMALOG SOLN PREFERRED', 'INSULIN LISPRO SOLN PREFERRED', 'HUMALOG JUNIOR KWIKPEN SOPN PREFERRED', 'HUMALOG KWIKPEN [100u and 200u] SOPN PREFERRED', 'HUMALOG TEMPO PEN SOPN NON_PREFERRED', 'INSULIN LISPRO JUNIOR/KWIKPEN SOPN PREFERRED', 'LYUMJEV [all forms] NON_PREFERRED'; glulisine -- 'APIDRA SOLN/SOLOSTAR NON_PREFERRED' (no preferred glulisine alternative found); short-acting human -- 'HUMULIN R SOLN PREFERRED', 'HUMULIN R U-500 (CONCENTRATED) SOLN PREFERRED', 'NOVOLIN R [Soln, ReliOn] NON_PREFERRED', 'HUMULIN R U-500 KWIKPEN SOPN PREFERRED', 'NOVOLIN R FLEXPEN [and ReliOn] SOPN NON_PREFERRED'; NPH/intermediate -- 'HUMULIN N KWIKPEN SUPN PREFERRED', 'NOVOLIN N [FlexPen, ReliOn] SUPN NON_PREFERRED', 'HUMULIN N SUSP PREFERRED', 'NOVOLIN N [Susp, ReliOn] NON_PREFERRED'; premixed -- 'HUMALOG MIX 50/50 KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 KWIKPEN SUPN PREFERRED', 'INSULIN LISPRO PROTAMINE/INSULIN LISPRO KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 SUSP PREFERRED', 'HUMULIN 70/30 KWIKPEN SUPN PREFERRED', 'HUMULIN 70/30 SUSP PREFERRED', 'NOVOLIN 70/30 [FlexPen, Susp, ReliOn] NON_PREFERRED', 'INSULIN ASPART PROTAMINE/INSULIN ASPART [FlexPen, Susp] NON_PREFERRED', 'NOVOLOG MIX 70/30 [FlexPen, Susp, ReliOn] NON_PREFERRED'; and inhaled -- 'AFREZZA POWD NON_PREFERRED'. All statuses read verbatim off the PDL across this multi-page insulin section. Lantus was selected as the representative preferred basal agent since it is the most commonly cited long-acting basal insulin and is unambiguously the top brand-preferred pick with its own biosimilars restricted; Illinois HFS covers multiple additional preferred basal/rapid families (Degludec, Levemir, Humalog/Lispro, Humulin) as clean alternatives. Representative strength/sig/plain-language directions for Lantus Solostar are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INSULIN' section (PDF pages 24-26, spanning the tail of page 24 through page 26): basal glargine block -- 'LANTUS SOLN PREFERRED', 'BASAGLAR KWIKPEN SOPN non-preferred', 'BASAGLAR TEMPO PEN SOPN non-preferred', 'INSULIN GLARGINE MAX SOLOSTAR SOPN non-preferred', 'INSULIN GLARGINE SOLOSTAR SOPN non-preferred', 'LANTUS SOLOSTAR SOPN PREFERRED', 'TOUJEO MAX SOLOSTAR SOPN non-preferred', 'TOUJEO SOLOSTAR SOPN non-preferred', 'REZVOGLAR KWIKPEN SOPN non-preferred', 'INSULIN GLARGINE-YFGN SOLN non-preferred', 'SEMGLEE SOLN non-preferred', 'INSULIN GLARGINE-YFGN SOPN non-preferred', 'SEMGLEE SOPN non-preferred'; degludec block -- 'INSULIN DEGLUDEC SOLN PREFERRED', 'TRESIBA SOLN non-preferred', 'INSULIN DEGLUDEC FLEXTOUCH SOPN PREFERRED', 'TRESIBA FLEXTOUCH SOPN non-preferred'; detemir -- 'LEVEMIR SOLN PREFERRED', 'LEVEMIR FLEXPEN SOPN PREFERRED'; rapid-acting aspart -- 'INSULIN ASPART SOLN PREFERRED', 'NOVOLOG SOLN non-preferred', 'INSULIN ASPART FLEXPEN SOPN PREFERRED', 'NOVOLOG FLEXPEN SOPN non-preferred', 'MERILOG SOLN non-preferred', 'KIRSTY SOLN/SOPN non-preferred', 'FIASP [all forms] non-preferred'; rapid-acting lispro -- 'HUMALOG SOCT PREFERRED', 'ADMELOG SOLN non-preferred', 'HUMALOG SOLN PREFERRED', 'INSULIN LISPRO SOLN PREFERRED', 'HUMALOG JUNIOR KWIKPEN SOPN PREFERRED', 'HUMALOG KWIKPEN [100u and 200u] SOPN PREFERRED', 'HUMALOG TEMPO PEN SOPN non-preferred', 'INSULIN LISPRO JUNIOR/KWIKPEN SOPN PREFERRED', 'LYUMJEV [all forms] non-preferred'; glulisine -- 'APIDRA SOLN/SOLOSTAR non-preferred' (no preferred glulisine alternative found); short-acting human -- 'HUMULIN R SOLN PREFERRED', 'HUMULIN R U-500 (CONCENTRATED) SOLN PREFERRED', 'NOVOLIN R [Soln, ReliOn] non-preferred', 'HUMULIN R U-500 KWIKPEN SOPN PREFERRED', 'NOVOLIN R FLEXPEN [and ReliOn] SOPN non-preferred'; NPH/intermediate -- 'HUMULIN N KWIKPEN SUPN PREFERRED', 'NOVOLIN N [FlexPen, ReliOn] SUPN non-preferred', 'HUMULIN N SUSP PREFERRED', 'NOVOLIN N [Susp, ReliOn] non-preferred'; premixed -- 'HUMALOG MIX 50/50 KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 KWIKPEN SUPN PREFERRED', 'INSULIN LISPRO PROTAMINE/INSULIN LISPRO KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 SUSP PREFERRED', 'HUMULIN 70/30 KWIKPEN SUPN PREFERRED', 'HUMULIN 70/30 SUSP PREFERRED', 'NOVOLIN 70/30 [FlexPen, Susp, ReliOn] non-preferred', 'INSULIN ASPART PROTAMINE/INSULIN ASPART [FlexPen, Susp] non-preferred', 'NOVOLOG MIX 70/30 [FlexPen, Susp, ReliOn] non-preferred'; and inhaled -- 'AFREZZA POWD non-preferred'. All statuses read verbatim off the PDL across this multi-page insulin section. Lantus was selected as the representative preferred basal agent since it is the most commonly cited long-acting basal insulin and is unambiguously the top brand-preferred pick with its own biosimilars restricted; Illinois HFS covers multiple additional preferred basal/rapid families (Degludec, Levemir, Humalog/Lispro, Humulin) as clean alternatives. Representative strength/sig/plain-language directions for Lantus Solostar are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-diabetes-source-2026-07-07"
           ],
@@ -10138,6 +10300,22 @@
           "type": "payer",
           "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "il-hfs-pharmacy-handbook-p200",
+          "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "il-hfs-pa-resumption-2025-04",
+          "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -10188,72 +10366,88 @@
             {
               "drug": "Minivelle",
               "outcome": "pa",
-              "reason": "brand twice-weekly estradiol patch listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand twice-weekly estradiol patch listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Vivelle-Dot",
               "outcome": "pa",
-              "reason": "brand twice-weekly estradiol patch listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand twice-weekly estradiol patch listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Climara (once-weekly patch, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Estradiol twice-weekly patch is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Estradiol twice-weekly patch is preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Menostar (low-dose once-weekly patch)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Divigel (estradiol gel)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Elestrin (estradiol gel)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Estradiol gel (generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; transdermal patch forms are preferred over gel for this payer",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; transdermal patch forms are preferred over gel for this payer",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Evamist (estradiol topical spray)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'DIVIGEL GEL NON_PREFERRED', 'ELESTRIN GEL NON_PREFERRED', 'ESTRADIOL GEL NON_PREFERRED', 'DOTTI PTTW PREFERRED', 'ESTRADIOL PTTW PREFERRED', 'LYLLANA PTTW PREFERRED', 'MINIVELLE PTTW NON_PREFERRED', 'VIVELLE-DOT PTTW NON_PREFERRED', 'CLIMARA PTWK NON_PREFERRED', 'ESTRADIOL PTWK PREFERRED', 'MENOSTAR PTWK NON_PREFERRED', 'EVAMIST SOLN NON_PREFERRED'. PTTW/PTWK denote twice-weekly/once-weekly patch forms respectively; all statuses read verbatim -- generic Estradiol patch (both dosing frequencies) is clean-preferred while every named brand patch (Climara, Minivelle, Vivelle-Dot, Menostar) is non-preferred, and Dotti/Lyllana (also branded, but apparently authorized-generic-priced) remain preferred. Gel and spray forms are all non-preferred regardless of brand/generic. Representative strength/sig/plain-language directions for the 0.05mg twice-weekly patch are standard FDA label dosing, inferred (the PDL itself lists only drug/form/status, not dosing). [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: patch schedules corrected: Climara is once weekly; Dotti, Lyllana, Minivelle and Vivelle-Dot are twice weekly]",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'DIVIGEL GEL non-preferred', 'ELESTRIN GEL non-preferred', 'ESTRADIOL GEL non-preferred', 'DOTTI PTTW PREFERRED', 'ESTRADIOL PTTW PREFERRED', 'LYLLANA PTTW PREFERRED', 'MINIVELLE PTTW non-preferred', 'VIVELLE-DOT PTTW non-preferred', 'CLIMARA PTWK non-preferred', 'ESTRADIOL PTWK PREFERRED', 'MENOSTAR PTWK non-preferred', 'EVAMIST SOLN non-preferred'. PTTW/PTWK denote twice-weekly/once-weekly patch forms respectively; all statuses read verbatim -- generic Estradiol patch (both dosing frequencies) is clean-preferred while every named brand patch (Climara, Minivelle, Vivelle-Dot, Menostar) is non-preferred, and Dotti/Lyllana (also branded, but apparently authorized-generic-priced) remain preferred. Gel and spray forms are all non-preferred regardless of brand/generic. Representative strength/sig/plain-language directions for the 0.05mg twice-weekly patch are standard FDA label dosing, inferred (the PDL itself lists only drug/form/status, not dosing). [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: patch schedules corrected: Climara is once weekly; Dotti, Lyllana, Minivelle and Vivelle-Dot are twice weekly]",
           "sourceIds": [
             "il-medicaid-menopause-ht-source-2026-07-07"
           ],
@@ -10300,7 +10494,7 @@
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'CONJUGATED ESTROGENS TABS PREFERRED', 'PREMARIN TABS PREFERRED', and separately 'ESTRADIOL TABS PREFERRED' (appearing later in the same section, just before the oral combination products). No non-preferred or PA-restricted oral estrogen monotherapy tablet was found in this section -- all three named oral products (generic conjugated estrogens, brand Premarin, generic estradiol) are clean-preferred. This is a genuinely empty paRequired list, not a coverage gap: the full ESTROGENS section (page 74) was read in its entirety and no oral tablet form was tagged NON_PREFERRED. Representative strength/sig/plain-language directions for estradiol 1mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'CONJUGATED ESTROGENS TABS PREFERRED', 'PREMARIN TABS PREFERRED', and separately 'ESTRADIOL TABS PREFERRED' (appearing later in the same section, just before the oral combination products). No non-preferred or PA-restricted oral estrogen monotherapy tablet was found in this section -- all three named oral products (generic conjugated estrogens, brand Premarin, generic estradiol) are clean-preferred. This is a genuinely empty paRequired list, not a coverage gap: the full ESTROGENS section (page 74) was read in its entirety and no oral tablet form was tagged non-preferred. Representative strength/sig/plain-language directions for estradiol 1mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-menopause-ht-source-2026-07-07"
           ],
@@ -10347,40 +10541,48 @@
             {
               "drug": "Prometrium (brand micronized progesterone capsules)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Progesterone capsules are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Progesterone capsules are preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Provera (brand medroxyprogesterone tablets)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Medroxyprogesterone Acetate tablets are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Medroxyprogesterone Acetate tablets are preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Megestrol Acetate suspension",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Norethindrone Acetate tablets (standalone progestin)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'PROGESTINS' section (PDF page 139): 'MEDROXYPROGESTERONE ACETATE TABS PREFERRED', 'PROVERA TABS NON_PREFERRED', 'MEGESTROL ACETATE SUSP NON_PREFERRED', 'GALLIFREY TABS NON_PREFERRED', 'NORETHINDRONE ACETATE TABS NON_PREFERRED', 'PROGESTERONE CAPS PREFERRED', 'PROMETRIUM CAPS NON_PREFERRED', 'PROGESTERONE OIL PREFERRED'. All statuses read verbatim -- generic micronized progesterone capsules and generic medroxyprogesterone tablets are both clean-preferred; every named brand (Provera, Prometrium) and standalone norethindrone/megestrol product is non-preferred. Micronized progesterone (generic Progesterone caps) was designated the preferred pick per the class definition's stated clinical preference ('micronized progesterone preferred'), consistent with it being clean-preferred on this PDL. Representative strength/sig/plain-language directions for 200mg oral micronized progesterone are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'PROGESTINS' section (PDF page 139): 'MEDROXYPROGESTERONE ACETATE TABS PREFERRED', 'PROVERA TABS non-preferred', 'MEGESTROL ACETATE SUSP non-preferred', 'GALLIFREY TABS non-preferred', 'NORETHINDRONE ACETATE TABS non-preferred', 'PROGESTERONE CAPS PREFERRED', 'PROMETRIUM CAPS non-preferred', 'PROGESTERONE OIL PREFERRED'. All statuses read verbatim -- generic micronized progesterone capsules and generic medroxyprogesterone tablets are both clean-preferred; every named brand (Provera, Prometrium) and standalone norethindrone/megestrol product is non-preferred. Micronized progesterone (generic Progesterone caps) was designated the preferred pick per the class definition's stated clinical preference ('micronized progesterone preferred'), consistent with it being clean-preferred on this PDL. Representative strength/sig/plain-language directions for 200mg oral micronized progesterone are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-menopause-ht-source-2026-07-07"
           ],
@@ -10434,80 +10636,98 @@
             {
               "drug": "Estrace vaginal cream (brand estradiol)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; generic Estradiol cream is preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Estradiol cream is preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Estring (estradiol vaginal ring)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Estradiol vaginal tablets (generic)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Vagifem (brand estradiol vaginal tablet)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Yuvafem (estradiol vaginal tablet)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Femring (estradiol acetate vaginal ring, systemic-dose)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Imvexxy (estradiol vaginal insert, starter and maintenance packs)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Crinone (progesterone vaginal gel)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED; Endometrin insert or generic progesterone insert are preferred",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Endometrin insert or generic progesterone insert are preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Intrarosa (prasterone vaginal insert)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'VAGINAL PRODUCTS' section (PDF page 150): 'ESTRACE CREA NON_PREFERRED', 'ESTRADIOL CREA PREFERRED', 'IMVEXXY MAINTENANCE PACK INST NON_PREFERRED', 'IMVEXXY STARTER PACK INST NON_PREFERRED', 'ESTRING RING NON_PREFERRED', 'ESTRADIOL TABS NON_PREFERRED', 'VAGIFEM TABS NON_PREFERRED', 'YUVAFEM TABS NON_PREFERRED', 'FEMRING RING NON_PREFERRED', 'PREMARIN CREA PREFERRED', 'CRINONE GEL NON_PREFERRED', 'ENDOMETRIN INST PREFERRED', 'PROGESTERONE INST PREFERRED', 'INTRAROSA INST NON_PREFERRED', 'TRIMO-SAN GEL NON_PREFERRED'. All statuses read verbatim. Note the estradiol vaginal tablet form itself is NON_PREFERRED (unlike the oral/patch estradiol forms, which are preferred) -- generic estradiol vaginal CREAM is the only preferred low-dose vaginal estrogen form on this PDL. Representative strength/sig/plain-language directions for 0.01% estradiol cream are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'VAGINAL PRODUCTS' section (PDF page 150): 'ESTRACE CREA non-preferred', 'ESTRADIOL CREA PREFERRED', 'IMVEXXY MAINTENANCE PACK INST non-preferred', 'IMVEXXY STARTER PACK INST non-preferred', 'ESTRING RING non-preferred', 'ESTRADIOL TABS non-preferred', 'VAGIFEM TABS non-preferred', 'YUVAFEM TABS non-preferred', 'FEMRING RING non-preferred', 'PREMARIN CREA PREFERRED', 'CRINONE GEL non-preferred', 'ENDOMETRIN INST PREFERRED', 'PROGESTERONE INST PREFERRED', 'INTRAROSA INST non-preferred', 'TRIMO-SAN GEL non-preferred'. All statuses read verbatim. Note the estradiol vaginal tablet form itself is non-preferred (unlike the oral/patch estradiol forms, which are preferred) -- generic estradiol vaginal CREAM is the only preferred low-dose vaginal estrogen form on this PDL. Representative strength/sig/plain-language directions for 0.01% estradiol cream are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-menopause-ht-source-2026-07-07"
           ],
@@ -10575,33 +10795,41 @@
             {
               "drug": "Activella (estradiol/norethindrone acetate, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED despite being the same molecule combination as the preferred generic",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred despite being the same molecule combination as the preferred generic",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Bijuva (estradiol/progesterone capsule, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Fyavolv (estradiol/norethindrone acetate, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Jinteli (estradiol/norethindrone acetate, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
@@ -10615,32 +10843,38 @@
             {
               "drug": "Angeliq (drospirenone/estradiol, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Climara Pro (estradiol/levonorgestrel transdermal patch, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             },
             {
               "drug": "Duavee (conjugated estrogens/bazedoxifene, brand)",
               "outcome": "pa",
-              "reason": "listed NON_PREFERRED",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
               "sourceIds": [
-                "il-medicaid-menopause-ht-source-2026-07-07"
+                "il-medicaid-menopause-ht-source-2026-07-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred (generic, no PA)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'PREMPHASE TABS PREFERRED', 'PREMPRO TABS PREFERRED', 'COMBIPATCH PTTW PREFERRED', 'ABIGALE TABS PREFERRED', 'ABIGALE LO TABS PREFERRED', 'ACTIVELLA TABS NON_PREFERRED', 'ESTRADIOL/NORETHINDRONE ACETATE TABS PREFERRED', 'MIMVEY TABS PREFERRED', 'BIJUVA CAPS NON_PREFERRED', 'FYAVOLV TABS NON_PREFERRED', 'JINTELI TABS NON_PREFERRED', 'NORETHINDRONE ACETATE/ETHINYL ESTRADIOL TABS NON_PREFERRED', 'ANGELIQ TABS NON_PREFERRED', 'CLIMARA PRO PTWK NON_PREFERRED', 'ORIAHNN CPPK PREFERRED_WITH_PA' (a GnRH antagonist combo, out of scope for menopausal HRT), 'MYFEMBREE TABS PREFERRED_WITH_PA' (same, out of scope), 'DUAVEE TABS NON_PREFERRED'. All statuses read verbatim -- the payer's coverage of this molecule family is genuinely mixed (some estradiol/norethindrone brands preferred, others not), which is confirmed by re-reading the raw extracted text twice given how unusual the split is. Representative strength/sig/plain-language directions for generic estradiol/norethindrone acetate 1mg/0.5mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ESTROGENS' section (PDF page 74): 'PREMPHASE TABS PREFERRED', 'PREMPRO TABS PREFERRED', 'COMBIPATCH PTTW PREFERRED', 'ABIGALE TABS PREFERRED', 'ABIGALE LO TABS PREFERRED', 'ACTIVELLA TABS non-preferred', 'ESTRADIOL/NORETHINDRONE ACETATE TABS PREFERRED', 'MIMVEY TABS PREFERRED', 'BIJUVA CAPS non-preferred', 'FYAVOLV TABS non-preferred', 'JINTELI TABS non-preferred', 'NORETHINDRONE ACETATE/ETHINYL ESTRADIOL TABS non-preferred', 'ANGELIQ TABS non-preferred', 'CLIMARA PRO PTWK non-preferred', 'ORIAHNN CPPK preferred with PA' (a GnRH antagonist combo, out of scope for menopausal HRT), 'MYFEMBREE TABS preferred with PA' (same, out of scope), 'DUAVEE TABS non-preferred'. All statuses read verbatim -- the payer's coverage of this molecule family is genuinely mixed (some estradiol/norethindrone brands preferred, others not), which is confirmed by re-reading the raw extracted text twice given how unusual the split is. Representative strength/sig/plain-language directions for generic estradiol/norethindrone acetate 1mg/0.5mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
           "sourceIds": [
             "il-medicaid-menopause-ht-source-2026-07-07"
           ],
@@ -13755,7 +13989,7 @@
           "stepTherapy": null,
           "tier": "Preferred",
           "verification": "verified",
-          "verificationNote": "Fetched the cited PDF directly (a plain WebFetch call returned only a low-confidence summary saying the text wasn't legible for this class -- consistent with the repo's existing large-government-PDL scar tissue -- so the dedicated PDF tool was used instead to download and read it locally). Page 1 confirms the document is the 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (Illinois Dept. of Healthcare and Family Services). The SSRI section is explicitly headed 'ANTIDEPRESSANTS : SELECTIVE SEROTONIN REUPTAKE INHIBITOR (SSRIs)' (this exact heading string appears in the extracted text at the bottom of page 22, labeling the drug list immediately above it, which is this PDF's consistent per-page layout convention); the six SSRI molecules (citalopram, escitalopram, fluoxetine, fluvoxamine, paroxetine, sertraline) and every named dosage form's PREFERRED/NON_PREFERRED status were read directly and verbatim from pages 22-23 (sertraline's entries appear at the very top of page 23, immediately before the SNRI section heading), with no PA/PreferredWithPA flags on any SSRI line. The PDL's column headers (page 2) confirm only three statuses exist: Preferred, Preferred With PA, Non-Preferred -- no SSRI item in this class carries a Preferred-With-PA flag. Choosing sertraline as THE single 'preferred agent' for this app's schema (vs. the five equally-Preferred class-mates) is an editorial choice matching this repo's established convention for the ssri-oral class in every other state gathered so far (NY, MA, MD, VA), not something the IL PDL itself singles out -- all six molecules carry a Preferred generic tablet/solution form on this document. Whether Non-Preferred triggers PA (vs. plain non-formulary) is inferred from this repo's confirmed convention that IL HFS's Preferred/Non-Preferred PDL structure is the 'reword' case (non-preferred IS the PA trigger), not stated as an explicit blanket rule in the SSRI section itself -- the document's page-1 legend states specific PA carve-outs for other classes (ADHD, anticonvulsants, antipsychotics, PPIs) implying the general Preferred/Non-Preferred mechanism defaults to PA for non-preferred elsewhere, including here.",
+          "verificationNote": "Fetched the cited PDF directly (a plain WebFetch call returned only a low-confidence summary saying the text wasn't legible for this class -- consistent with the repo's existing large-government-PDL scar tissue -- so the dedicated PDF tool was used instead to download and read it locally). Page 1 confirms the document is the 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (Illinois Dept. of Healthcare and Family Services). The SSRI section is explicitly headed 'ANTIDEPRESSANTS : SELECTIVE SEROTONIN REUPTAKE INHIBITOR (SSRIs)' (this exact heading string appears in the extracted text at the bottom of page 22, labeling the drug list immediately above it, which is this PDF's consistent per-page layout convention); the six SSRI molecules (citalopram, escitalopram, fluoxetine, fluvoxamine, paroxetine, sertraline) and every named dosage form's PREFERRED/non-preferred status were read directly and verbatim from pages 22-23 (sertraline's entries appear at the very top of page 23, immediately before the SNRI section heading), with no PA/PreferredWithPA flags on any SSRI line. The PDL's column headers (page 2) confirm only three statuses exist: Preferred, Preferred With PA, Non-Preferred -- no SSRI item in this class carries a Preferred-With-PA flag. Choosing sertraline as THE single 'preferred agent' for this app's schema (vs. the five equally-Preferred class-mates) is an editorial choice matching this repo's established convention for the ssri-oral class in every other state gathered so far (NY, MA, MD, VA), not something the IL PDL itself singles out -- all six molecules carry a Preferred generic tablet/solution form on this document. Whether Non-Preferred triggers PA (vs. plain non-formulary) is inferred from this repo's confirmed convention that IL HFS's Preferred/Non-Preferred PDL structure is the 'reword' case (non-preferred IS the PA trigger), not stated as an explicit blanket rule in the SSRI section itself -- the document's page-1 legend states specific PA carve-outs for other classes (ADHD, anticonvulsants, antipsychotics, PPIs) implying the general Preferred/Non-Preferred mechanism defaults to PA for non-preferred elsewhere, including here.",
           "sourceIds": [
             "il-medicaid-ssris-source-2026-07"
           ],
@@ -15142,6 +15376,22 @@
           "type": "payer",
           "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "il-hfs-pharmacy-handbook-p200",
+          "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "il-hfs-pa-resumption-2025-04",
+          "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+          "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+          "type": "gov",
+          "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -15239,15 +15489,17 @@
             {
               "drug": "Boniva (ibandronate, brand)",
               "outcome": "nonformulary",
-              "reason": "Brand Boniva is not printed on the July 2026 PDL, which lists only generic ibandronate tablets (NON_PREFERRED); coverage of the brand is not confirmed",
+              "reason": "Prior approval required (HFS pharmacy handbook P-204.2): Brand Boniva is not printed on the July 2026 PDL, which lists only generic ibandronate tablets (not preferred); coverage of the brand is not confirmed",
               "sourceIds": [
-                "il-medicaid-osteoporosis-source-2026-07"
+                "il-medicaid-osteoporosis-source-2026-07",
+                "il-hfs-pharmacy-handbook-p200",
+                "il-hfs-pa-resumption-2025-04"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026' (stated on page 1 and in the page footer of every page). The Bone Density Regulators drug-class table on page 70 of 150 lists 'ALENDRONATE SODIUM' in both SOLN and TABS dosage forms with status PREFERRED — the only Preferred entries in the entire osteoporosis-drug portion of this class. All other oral bisphosphonate entries on the same page (Fosamax, Binosto, Fosamax Plus D, generic ibandronate sodium, Actonel, generic risedronate sodium, Atelvia, risedronate sodium DR) are explicitly labeled NON_PREFERRED in the same table. Per Illinois HFS policy (confirmed via web search of HFS/regulations.justia material, since this PDL document itself carries no narrative PA-criteria text for this class beyond the page-1 legend, which does not call out bone density regulators specifically), Non-Preferred PDL status is enforced through the prior-approval process — i.e., Non-Preferred = PA required — so the pa/nonformulary tags above are a confident, standard-convention inference from the PREFERRED/NON_PREFERRED status codes actually printed in the document, not verbatim PA-criteria text (no class specifically calls out oral bisphosphonates in the page-1 legend bullets). No brand-name ibandronate (Boniva) entry appears anywhere in the 150-page document at all — flagged as nonformulary rather than omitted.",
+          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026' (stated on page 1 and in the page footer of every page). The Bone Density Regulators drug-class table on page 70 of 150 lists 'ALENDRONATE SODIUM' in both SOLN and TABS dosage forms with status PREFERRED — the only Preferred entries in the entire osteoporosis-drug portion of this class. All other oral bisphosphonate entries on the same page (Fosamax, Binosto, Fosamax Plus D, generic ibandronate sodium, Actonel, generic risedronate sodium, Atelvia, risedronate sodium DR) are explicitly labeled non-preferred in the same table. Per Illinois HFS policy (confirmed via web search of HFS/regulations.justia material, since this PDL document itself carries no narrative PA-criteria text for this class beyond the page-1 legend, which does not call out bone density regulators specifically), Non-Preferred PDL status is enforced through the prior-approval process — i.e., Non-Preferred = PA required — so the pa/nonformulary tags above are a confident, standard-convention inference from the PREFERRED/non-preferred status codes actually printed in the document, not verbatim PA-criteria text (no class specifically calls out oral bisphosphonates in the page-1 legend bullets). No brand-name ibandronate (Boniva) entry appears anywhere in the 150-page document at all — flagged as nonformulary rather than omitted.",
           "sourceIds": [
             "il-medicaid-osteoporosis-source-2026-07"
           ],
@@ -15427,7 +15679,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status non-preferred; none is PREFERRED or preferred with PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
           "sourceIds": [
             "il-medicaid-osteoporosis-source-2026-07"
           ],
@@ -15438,7 +15690,7 @@
             "il-medicaid-osteoporosis-source-2026-07"
           ],
           "lastReviewed": "2026-07-22",
-          "preferredRestriction": "Prolia itself is listed NON_PREFERRED on the IL Medicaid PDL — no denosumab product, brand or biosimilar, has Preferred or Preferred-with-PA status in this class, so prior authorization is required to obtain Prolia (or any biosimilar) at all.",
+          "preferredRestriction": "Prolia itself is listed as non-preferred on the IL Medicaid PDL — no denosumab product, brand or biosimilar, has Preferred or Preferred-with-PA status in this class, so prior authorization is required to obtain Prolia (or any biosimilar) at all.",
           "tier": "Non-Preferred — prior authorization required for every denosumab product (no denosumab agent, brand or biosimilar, is Preferred in this class)"
         },
         {
@@ -15491,7 +15743,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). All five anabolic-class entries printed in the table — TYMLOS (SOPN, abaloparatide), BONSITY (SOPN, teriparatide follow-on), FORTEO (SOPN, brand teriparatide), TERIPARATIDE (SOPN, generic), and EVENITY (SOSY, romosozumab) — carry status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. Like the RANKL-inhibitor class, this is a genuine, verbatim-confirmed finding of a class with no clean-covered agent at all. Generic teriparatide is used as the nominal 'preferredAgent' record (the most established, off-patent anabolic per the class definition) with its PA restriction captured explicitly in preferredRestriction, consistent with the task's convention for a class where the top-line agent itself carries a restriction. Specific clinical PA criteria (e.g., documented bisphosphonate failure, T-score threshold, or duration limits, which commonly apply to anabolic bone agents) are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no class-wide step-therapy criterion is asserted here; confirming exact PA criteria would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
+          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). All five anabolic-class entries printed in the table — TYMLOS (SOPN, abaloparatide), BONSITY (SOPN, teriparatide follow-on), FORTEO (SOPN, brand teriparatide), TERIPARATIDE (SOPN, generic), and EVENITY (SOSY, romosozumab) — carry status non-preferred; none is PREFERRED or preferred with PA. Like the RANKL-inhibitor class, this is a genuine, verbatim-confirmed finding of a class with no clean-covered agent at all. Generic teriparatide is used as the nominal 'preferredAgent' record (the most established, off-patent anabolic per the class definition) with its PA restriction captured explicitly in preferredRestriction, consistent with the task's convention for a class where the top-line agent itself carries a restriction. Specific clinical PA criteria (e.g., documented bisphosphonate failure, T-score threshold, or duration limits, which commonly apply to anabolic bone agents) are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no class-wide step-therapy criterion is asserted here; confirming exact PA criteria would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
           "sourceIds": [
             "il-medicaid-osteoporosis-source-2026-07"
           ],
@@ -15502,7 +15754,7 @@
             "il-medicaid-osteoporosis-source-2026-07"
           ],
           "lastReviewed": "2026-07-22",
-          "preferredRestriction": "Generic teriparatide is itself listed NON_PREFERRED on the IL Medicaid PDL — no anabolic agent (teriparatide generic or brand, abaloparatide, or romosozumab) has Preferred or Preferred-with-PA status in this class, so prior authorization is required for any agent.",
+          "preferredRestriction": "Generic teriparatide is itself listed as non-preferred on the IL Medicaid PDL — no anabolic agent (teriparatide generic or brand, abaloparatide, or romosozumab) has Preferred or Preferred-with-PA status in this class, so prior authorization is required for any agent.",
           "tier": "Non-Preferred — prior authorization required for every anabolic agent (none is Preferred in this class)"
         },
         {
@@ -15531,7 +15783,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', page 71 of 150 (Endocrine and Metabolic Agents: Misc, immediately following the Bone Density Regulators section). Both raloxifene entries printed in the table — EVISTA (TABS, brand) and RALOXIFENE HYDROCHLORIDE (TABS, generic) — carry status NON_PREFERRED; neither is PREFERRED or PREFERRED_WITH_PA, so this class also has no clean-covered agent on this PDL. (Note: Osphena/ospemifene appears immediately adjacent in the same table but is excluded here — it is a SERM indicated for dyspareunia, not osteoporosis, and outside this class's scope per the task definition.) Generic raloxifene is used as the nominal 'preferredAgent' record with its PA restriction captured in preferredRestriction. Specific PA criteria are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no step-therapy criterion is asserted.",
+          "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', page 71 of 150 (Endocrine and Metabolic Agents: Misc, immediately following the Bone Density Regulators section). Both raloxifene entries printed in the table — EVISTA (TABS, brand) and RALOXIFENE HYDROCHLORIDE (TABS, generic) — carry status non-preferred; neither is PREFERRED or preferred with PA, so this class also has no clean-covered agent on this PDL. (Note: Osphena/ospemifene appears immediately adjacent in the same table but is excluded here — it is a SERM indicated for dyspareunia, not osteoporosis, and outside this class's scope per the task definition.) Generic raloxifene is used as the nominal 'preferredAgent' record with its PA restriction captured in preferredRestriction. Specific PA criteria are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no step-therapy criterion is asserted.",
           "sourceIds": [
             "il-medicaid-osteoporosis-source-2026-07"
           ],
@@ -15542,7 +15794,7 @@
             "il-medicaid-osteoporosis-source-2026-07"
           ],
           "lastReviewed": "2026-07-22",
-          "preferredRestriction": "Generic raloxifene is itself listed NON_PREFERRED on the IL Medicaid PDL — no SERM (brand Evista or generic raloxifene) has Preferred or Preferred-with-PA status, so prior authorization is required regardless of brand/generic choice.",
+          "preferredRestriction": "Generic raloxifene is itself listed as non-preferred on the IL Medicaid PDL — no SERM (brand Evista or generic raloxifene) has Preferred or Preferred-with-PA status, so prior authorization is required regardless of brand/generic choice.",
           "tier": "Non-Preferred — prior authorization required for both brand and generic raloxifene"
         },
         {
@@ -17569,7 +17821,7 @@
           "stepTherapy": null,
           "tier": "Illinois HFS uses a three-status PDL (Preferred / Preferred With PA / Non-Preferred), not cost-sharing tiers; Eliquis and Xarelto are 'Preferred With PA' and warfarin is 'Preferred'.",
           "verification": "verified",
-          "verificationNote": "Read directly off the Illinois Medicaid Preferred Drug List PDF (150 pages, downloaded via curl with a browser UA, sha256 95523c7f7e17...9adb, saved to raw/il-medicaid/pdl07012026.pdf), whose page 1 caption reads 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (publisher: HFS, Illinois). Class rows are on pages 16-17 (ANTICOAGULANTS : COUMARIN on p16; ANTICOAGULANTS : DIRECT FACTOR XA INHIBITORS & MISC on p17); page 17 was also rendered and inspected visually to confirm which column (Preferred / Preferred With PA / Non-Preferred) each row sits in, not just the text extraction. Confirmed: ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = PREFERRED_WITH_PA; XARELTO TABS, SUSR, STARTER PACK = PREFERRED_WITH_PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = NON_PREFERRED; p16: DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = NON_PREFERRED; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row exists, consistent with no US generic on the market (launch delayed to 2028 per the task brief; not independently re-checked). Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent, so preferredRestriction is set. Eliquis and Xarelto are co-preferred (both Preferred With PA); apixaban chosen as headline as the guideline-first-line agent for AF stroke prevention, Xarelto recorded in paRequired since it also needs PA. The PDL lists product/dosage form only, not strengths, so 5 mg is the standard AF-dose convention, and the sig/sigShort/plainSig are standard dosing convention, not sourced from the PDL. NOT read: the actual HFS PA clinical criteria for DOACs (they live on the JS-rendered ilpriorauth.com formal-criteria pages, which did not yield text via curl), so any step or diagnosis requirements are unknown and stepTherapy is null (unstated, not confirmed absent). A WebSearch showed the July 1, 2026 PDL as the newest full PDL (an earlier Jan 27, 2026 version also exists); no later version was found.",
+          "verificationNote": "Read directly off the Illinois Medicaid Preferred Drug List PDF (150 pages, downloaded via curl with a browser UA, sha256 95523c7f7e17...9adb, saved to raw/il-medicaid/pdl07012026.pdf), whose page 1 caption reads 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (publisher: HFS, Illinois). Class rows are on pages 16-17 (ANTICOAGULANTS : COUMARIN on p16; ANTICOAGULANTS : DIRECT FACTOR XA INHIBITORS & MISC on p17); page 17 was also rendered and inspected visually to confirm which column (Preferred / Preferred With PA / Non-Preferred) each row sits in, not just the text extraction. Confirmed: ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = preferred with PA; XARELTO TABS, SUSR, STARTER PACK = preferred with PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = non-preferred; p16: DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = non-preferred; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row exists, consistent with no US generic on the market (launch delayed to 2028 per the task brief; not independently re-checked). Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent, so preferredRestriction is set. Eliquis and Xarelto are co-preferred (both Preferred With PA); apixaban chosen as headline as the guideline-first-line agent for AF stroke prevention, Xarelto recorded in paRequired since it also needs PA. The PDL lists product/dosage form only, not strengths, so 5 mg is the standard AF-dose convention, and the sig/sigShort/plainSig are standard dosing convention, not sourced from the PDL. NOT read: the actual HFS PA clinical criteria for DOACs (they live on the JS-rendered ilpriorauth.com formal-criteria pages, which did not yield text via curl), so any step or diagnosis requirements are unknown and stepTherapy is null (unstated, not confirmed absent). A WebSearch showed the July 1, 2026 PDL as the newest full PDL (an earlier Jan 27, 2026 version also exists); no later version was found.",
           "sourceIds": [
             "il-medicaid-doac-source-202609"
           ],
@@ -27790,16 +28042,16 @@
             "sigShort": "400 mg IM q4wk + oral x14d",
             "plainSig": "A shot at the clinic once a month. Keep taking the pills for the first 2 weeks."
           },
-          "preferredRestriction": "PA required (PREFERRED_WITH_PA, PDL p. 40); also class-wide PA for under-8 and long-term care residents (p. 1).",
+          "preferredRestriction": "PA required (PDL p. 40); also class-wide PA for under-8 and long-term care residents (p. 1).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "PREFERRED_WITH_PA (PDL p. 40)",
+          "tier": "Preferred, PA required (PDL p. 40)",
           "alternatives": [],
           "paRequired": [
             {
               "drug": "Abilify Asimtufii (aripiprazole, every 2 months)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 40)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 40)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27818,7 +28070,7 @@
             {
               "drug": "Aristada (aripiprazole lauroxil)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 40)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 40)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27836,7 +28088,7 @@
             {
               "drug": "Aristada Initio (aripiprazole lauroxil starter)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 40)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 40)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27854,7 +28106,7 @@
             {
               "drug": "Invega Sustenna (paliperidone palmitate)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 38)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 38)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27872,7 +28124,7 @@
             {
               "drug": "Invega Hafyera (paliperidone palmitate, 6 month)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 38)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 38)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27889,7 +28141,7 @@
             {
               "drug": "Invega Trinza (paliperidone palmitate, 3 month)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 39)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 39)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27906,7 +28158,7 @@
             {
               "drug": "Erzofri (paliperidone palmitate)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 38)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 38)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ]
@@ -27914,7 +28166,7 @@
             {
               "drug": "Perseris (risperidone extended-release)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 39)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 39)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -27934,7 +28186,7 @@
             {
               "drug": "Uzedy (risperidone extended-release)",
               "outcome": "pa",
-              "reason": "PREFERRED_WITH_PA on PDL (p. 39)",
+              "reason": "Preferred on the PDL, prior authorization required (p. 39)",
               "sourceIds": [
                 "il-medicaid-next11-2026-10"
               ],
@@ -28019,7 +28271,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "PDL pp. 38-40 read by text extraction. Pick: Abilify Maintena, the plan-preferred monthly LAI with an explicit PA (PREFERRED_WITH_PA). Judgment call: Risperdal Consta and Rykindo are listed NON_PREFERRED with no PA printed, so they may be the lower-barrier choice; confirm with HFS before a prescriber relies on the pick. Haloperidol decanoate and fluphenazine decanoate are in the class description but are not on this PDL (only oral haloperidol and fluphenazine appear, pp. 39-40); likely medical benefit, not verified. Strength and sig are standard label dosing. Aripiprazole LAI has no generic. [Sonnet check 2026-10-30: moved 3 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: Risperdal Consta, Rykindo and Zyprexa Relprevv are not preferred, so PA applies (not lower barrier than the pick). Haloperidol/fluphenazine decanoate absent from the PDL: likely clinic-administered medical benefit, not noncovered; partial.]",
+          "verificationNote": "PDL pp. 38-40 read by text extraction. Pick: Abilify Maintena, the plan-preferred monthly LAI with an explicit PA (preferred with PA). Judgment call: Risperdal Consta and Rykindo are listed non-preferred with no PA printed, so they may be the lower-barrier choice; confirm with HFS before a prescriber relies on the pick. Haloperidol decanoate and fluphenazine decanoate are in the class description but are not on this PDL (only oral haloperidol and fluphenazine appear, pp. 39-40); likely medical benefit, not verified. Strength and sig are standard label dosing. Aripiprazole LAI has no generic. [Sonnet check 2026-10-30: moved 3 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: Risperdal Consta, Rykindo and Zyprexa Relprevv are not preferred, so PA applies (not lower barrier than the pick). Haloperidol/fluphenazine decanoate absent from the PDL: likely clinic-administered medical benefit, not noncovered; partial.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -33025,7 +33277,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 63-65 (Dermatologicals: Corticosteroids, Topical). Triamcinolone acetonide cream is PREFERRED with no strength printed; 0.1% is the usual prescribing strength. Combination products (nystatin, clotrimazole, calcipotriene + betamethasone) are excluded from alternatives. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: name carries the form.]",
+          "verificationNote": "Read PDL pp. 63-65 (Dermatologicals: Corticosteroids, Topical). Triamcinolone acetonide cream is PREFERRED with no strength printed; 0.1% is the usual prescribing strength. Combination products (nystatin, clotrimazole, calcipotriene + betamethasone) are excluded from alternatives. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: name carries the form.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -33098,7 +33350,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 12, 62, 66-68. Every non-steroid eczema topical on the PDL is PA-gated or non-preferred; tacrolimus ointment is the common generic and carries the same PA as pimecrolimus, so it is the pick. Oral tacrolimus (transplant capsules, p. 128) is a different product and is not used. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 12, 62, 66-68. Every non-steroid eczema topical on the PDL is PA-gated or non-preferred; tacrolimus ointment is the common generic and carries the same PA as pimecrolimus, so it is the pick. Oral tacrolimus (transplant capsules, p. 128) is a different product and is not used. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -33211,7 +33463,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 58-59, 62, 65. Tretinoin cream and gel are PREFERRED. Trifarotene (Aklief) is not on the PDL and is not inferred nonformulary. Erythromycin/benzoyl peroxide and clindamycin/tretinoin are combinations outside the class description and are excluded. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 58-59, 62, 65. Tretinoin cream and gel are PREFERRED. Trifarotene (Aklief) is not on the PDL and is not inferred nonformulary. Erythromycin/benzoyl peroxide and clindamycin/tretinoin are combinations outside the class description and are excluded. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -33292,7 +33544,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 12, 68, 147. Dupixent is the only AD biologic that is PREFERRED WITH PA; Adbry, Ebglyss and Cibinqo are non-preferred and Rinvoq is PA-gated. Brand only; no generic. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 12, 68, 147. Dupixent is the only AD biologic that is PREFERRED WITH PA; Adbry, Ebglyss and Cibinqo are non-preferred and Rinvoq is PA-gated. Brand only; no generic. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -36198,7 +36450,7 @@
           "preferredRestriction": "Not preferred on the HFS PDL (p. 127); prior authorization required. PDL prints no criteria.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "NON_PREFERRED (PDL p. 127)",
+          "tier": "Non-preferred (PDL p. 127)",
           "alternatives": [],
           "paRequired": [
             {
@@ -36220,7 +36472,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "All three DORAs in the class description are listed NON_PREFERRED on p. 127; none is PREFERRED. The PDL prints no PA criteria for them, so coverage terms are unconfirmed. Pick: suvorexant, the first-listed DORA; the others are equal options. Strength and sig are standard label dosing. [Sonnet check 2026-10-30: moved 2 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: pick is itself not preferred, so PA applies to the pick; every product in the class is not preferred.]",
+          "verificationNote": "All three DORAs in the class description are listed non-preferred on p. 127; none is PREFERRED. The PDL prints no PA criteria for them, so coverage terms are unconfirmed. Pick: suvorexant, the first-listed DORA; the others are equal options. Strength and sig are standard label dosing. [Sonnet check 2026-10-30: moved 2 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: pick is itself not preferred, so PA applies to the pick; every product in the class is not preferred.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -37322,7 +37574,7 @@
           "preferredRestriction": "Not preferred: PA required (PDL p. 95). No orexin antagonist is preferred. Controlled substance (C-IV).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "NON_PREFERRED, PA required (PDL p. 95)",
+          "tier": "Non-preferred, PA required (PDL p. 95)",
           "alternatives": [],
           "paRequired": [
             {
@@ -38584,7 +38836,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 145-147. Unbranded adalimumab-adbm (Cyltezo) is PREFERRED WITH PA, same status as Simlandi, Enbrel and Cimzia; it is the adalimumab product with the same PA tier as the other PA-gated TNFs and the lowest-cost named option, so it is the pick. Infliximab (Remicade) is non-preferred on the pharmacy PDL and is infusion/medical-benefit, so it is excluded from this class. Erelzi and Eticovo are not on the PDL and are not inferred nonformulary. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: verified on PDL p. 146: adalimumab-adbm unbranded pen/syringe kits are preferred with PA; Cyltezo brand and Humira not preferred.]",
+          "verificationNote": "Read PDL pp. 145-147. Unbranded adalimumab-adbm (Cyltezo) is PREFERRED WITH PA, same status as Simlandi, Enbrel and Cimzia; it is the adalimumab product with the same PA tier as the other PA-gated TNFs and the lowest-cost named option, so it is the pick. Infliximab (Remicade) is non-preferred on the pharmacy PDL and is infusion/medical-benefit, so it is excluded from this class. Erelzi and Eticovo are not on the PDL and are not inferred nonformulary. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: verified on PDL p. 146: adalimumab-adbm unbranded pen/syringe kits are preferred with PA; Cyltezo brand and Humira not preferred.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -38713,7 +38965,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 62-63 and 144-145. Secukinumab (Cosentyx) is the only IL-17 or IL-23 product that is PREFERRED WITH PA. Brodalumab (Siliq) is not on the PDL and is not inferred nonformulary. Cosentyx dosing is the standard psoriasis maintenance schedule. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 62-63 and 144-145. Secukinumab (Cosentyx) is the only IL-17 or IL-23 product that is PREFERRED WITH PA. Brodalumab (Siliq) is not on the PDL and is not inferred nonformulary. Cosentyx dosing is the standard psoriasis maintenance schedule. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -38826,7 +39078,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL pp. 62, 147. Xeljanz tablets are PREFERRED WITH PA; the generic tofacitinib citrate tablets are listed NON_PREFERRED, so the plan favors the brand. The PDL does not print AB-rating, so the BOGL flag is a judgment from the status pattern and needs Sonnet/HFS confirmation. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: BOGL kept: generic is the same tablet form as the preferred brand; genericAvailable corrected to true (generic tablets appear on the PDL). Stays partial until AB-rating is confirmed.]",
+          "verificationNote": "Read PDL pp. 62, 147. Xeljanz tablets are PREFERRED WITH PA; the generic tofacitinib citrate tablets are listed non-preferred, so the plan favors the brand. The PDL does not print AB-rating, so the BOGL flag is a judgment from the status pattern and needs Sonnet/HFS confirmation. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: BOGL kept: generic is the same tablet form as the preferred brand; genericAvailable corrected to true (generic tablets appear on the PDL). Stays partial until AB-rating is confirmed.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -41598,7 +41850,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Statuses read from PDL pp. 6-8. Pick: hydrocodone/acetaminophen tablets, PREFERRED, the most commonly written short-acting opioid in this class; judgment call. Controlled substance (C-II): the PDL prints no quantity or day-supply limit, so none is recorded and a QL alone is not treated as PA. Strength and sig are standard label dosing. ER opioids (OxyContin, morphine ER, which is PREFERRED_WITH_PA on p. 7) are outside this IR class and were left out. [Sonnet check 2026-10-30: moved 7 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).]",
+          "verificationNote": "Statuses read from PDL pp. 6-8. Pick: hydrocodone/acetaminophen tablets, PREFERRED, the most commonly written short-acting opioid in this class; judgment call. Controlled substance (C-II): the PDL prints no quantity or day-supply limit, so none is recorded and a QL alone is not treated as PA. Strength and sig are standard label dosing. ER opioids (OxyContin, morphine ER, which is preferred with PA on p. 7) are outside this IR class and were left out. [Sonnet check 2026-10-30: moved 7 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -44646,7 +44898,7 @@
           "preferredRestriction": "Not preferred on the HFS PDL (p. 8); prior authorization required. PDL prints no criteria.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "NON_PREFERRED (PDL p. 8)",
+          "tier": "Non-preferred (PDL p. 8)",
           "alternatives": [],
           "paRequired": [
             {
@@ -44881,7 +45133,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Every testosterone product on the PDL is listed NON_PREFERRED (p. 8); none is PREFERRED or PREFERRED_WITH_PA, and the PDL prints no PA criteria for testosterone. Pick: testosterone cypionate injection, the standard product, rather than oral methyltestosterone. Strength and sig are standard label dosing. Androderm, Fortesta, Kyzatrex, Vogelxo and Testopel pellets do not appear on this PDL. Coverage terms unconfirmed. [Sonnet check 2026-10-30: moved 14 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: pick is itself not preferred, so PA applies to the pick; every product in the class is not preferred.] [Sonnet check 2026-10-30: standard injectable kept over oral methyltestosterone; name carries the form. Aveed/Testopel absent or non-preferred: may be medical benefit.]",
+          "verificationNote": "Every testosterone product on the PDL is listed non-preferred (p. 8); none is PREFERRED or preferred with PA, and the PDL prints no PA criteria for testosterone. Pick: testosterone cypionate injection, the standard product, rather than oral methyltestosterone. Strength and sig are standard label dosing. Androderm, Fortesta, Kyzatrex, Vogelxo and Testopel pellets do not appear on this PDL. Coverage terms unconfirmed. [Sonnet check 2026-10-30: moved 14 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).] [Sonnet check 2026-10-30: pick is itself not preferred, so PA applies to the pick; every product in the class is not preferred.] [Sonnet check 2026-10-30: standard injectable kept over oral methyltestosterone; name carries the form. Aveed/Testopel absent or non-preferred: may be medical benefit.]",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -45860,7 +46112,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 149-150 (Urinary antispasmodics). Oxybutynin IR tablets are the cheapest PREFERRED agent in the class and are the pick; the oxybutynin patch (Oxytrol) is non-preferred and not on the preferred list. Oxybutynin gel is not on the PDL and is not inferred nonformulary. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 149-150 (Urinary antispasmodics). Oxybutynin IR tablets are the cheapest PREFERRED agent in the class and are the pick; the oxybutynin patch (Oxytrol) is non-preferred and not on the preferred list. Oxybutynin gel is not on the PDL and is not inferred nonformulary. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -47239,7 +47491,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 45-46. Losartan tablets are PREFERRED with no PA; Cozaar brand is non-preferred, so no BOGL. Single-agent ARBs only; HCTZ and amlodipine combinations are excluded. Sacubitril/valsartan is heart failure and out of scope. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 45-46. Losartan tablets are PREFERRED with no PA; Cozaar brand is non-preferred, so no BOGL. Single-agent ARBs only; HCTZ and amlodipine combinations are excluded. Sacubitril/valsartan is heart failure and out of scope. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -47333,7 +47585,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 47-48. Amlodipine tablets are PREFERRED with no PA; the brand Norvasc is non-preferred, so BOGL is off. Amlodipine/atorvastatin and amlodipine/ACE or ARB combinations are excluded. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 47-48. Amlodipine tablets are PREFERRED with no PA; the brand Norvasc is non-preferred, so BOGL is off. Amlodipine/atorvastatin and amlodipine/ACE or ARB combinations are excluded. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -47472,7 +47724,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp. 46-47. Metoprolol tartrate and generic beta blockers are PREFERRED with no PA; brand Toprol XL, Lopressor and Bystolic are non-preferred, so BOGL is off. Nebivolol is non-preferred as a generic too, so it is in paRequired. Beta-blocker/diuretic combinations are excluded. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL pp. 46-47. Metoprolol tartrate and generic beta blockers are PREFERRED with no PA; brand Toprol XL, Lopressor and Bystolic are non-preferred, so BOGL is off. Nebivolol is non-preferred as a generic too, so it is in paRequired. Beta-blocker/diuretic combinations are excluded. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -47535,7 +47787,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 50. HCTZ and generic chlorthalidone, indapamide and metolazone are all PREFERRED with no PA. Thalitone brand is non-preferred. Triamterene, amiloride and spironolactone combinations are excluded. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL p. 50. HCTZ and generic chlorthalidone, indapamide and metolazone are all PREFERRED with no PA. Thalitone brand is non-preferred. Triamterene, amiloride and spironolactone combinations are excluded. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -51910,7 +52162,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 43 (Antivirals: Hepatitis C agents). The generic sofosbuvir/velpatasvir is PREFERRED, and brand Epclusa is non-preferred, so the plan favors the generic over the brand and BOGL is off. Mavyret is also PREFERRED. Sofosbuvir alone (Sovaldi) is not in the class description. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+          "verificationNote": "Read PDL p. 43 (Antivirals: Hepatitis C agents). The generic sofosbuvir/velpatasvir is PREFERRED, and brand Epclusa is non-preferred, so the plan favors the generic over the brand and BOGL is off. Mavyret is also PREFERRED. Sofosbuvir alone (Sovaldi) is not in the class description. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
           "sourceIds": [
             "il-medicaid-next11-2026-10"
           ],
@@ -52817,7 +53069,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Voquezna tablets and both Paks read from PDL p. 149, all NON_PREFERRED. The PDL has no preferred P-CAB; Voquezna is the reference pick and carries the barrier. Strength 20 mg is the label EE starting dose (not printed on PDL). Restriction stated as PA per the Non-Preferred convention. No other P-CAB or vonoprazan product is listed as PREFERRED on the PDL.",
+          "verificationNote": "Voquezna tablets and both Paks read from PDL p. 149, all non-preferred. The PDL has no preferred P-CAB; Voquezna is the reference pick and carries the barrier. Strength 20 mg is the label EE starting dose (not printed on PDL). Restriction stated as PA per the Non-Preferred convention. No other P-CAB or vonoprazan product is listed as PREFERRED on the PDL.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -53726,7 +53978,7 @@
           "preferredRestriction": "Not preferred: PA required (PDL p. 226). No P-CAB is preferred on this list.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "NON_PREFERRED, PA required (PDL p. 226)",
+          "tier": "Non-preferred, PA required (PDL p. 226)",
           "alternatives": [],
           "paRequired": [],
           "stepTherapy": null,
@@ -54775,7 +55027,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Levothyroxine rows read from PDL p. 144. Generic tablet, Levo-T, Levoxyl and Unithroid PREFERRED; Synthroid NON_PREFERRED. Synthroid is not marked BOGL because the document gives no statement that the brand is preferred over a generic. Tirosint, Tirosint-SOL, Euthyrox and Thyquidity and Ermeza are NON_PREFERRED on p. 144 and are in paRequired; Tirosint, Tirosint-SOL and Euthyrox are not on the PDL and are not recorded.",
+          "verificationNote": "Levothyroxine rows read from PDL p. 144. Generic tablet, Levo-T, Levoxyl and Unithroid PREFERRED; Synthroid non-preferred. Synthroid is not marked BOGL because the document gives no statement that the brand is preferred over a generic. Tirosint, Tirosint-SOL, Euthyrox and Thyquidity and Ermeza are non-preferred on p. 144 and are in paRequired; Tirosint, Tirosint-SOL and Euthyrox are not on the PDL and are not recorded.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -57764,7 +58016,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Cephalosporin rows read from PDL p. 14-15. Cephalexin capsule PREFERRED; strength not printed, 500 mg is the sig pick. Cefixime suspension and cefprozil tablet NON_PREFERRED. Cefixime listed in description; Suprax brand not on PDL.",
+          "verificationNote": "Cephalosporin rows read from PDL p. 14-15. Cephalexin capsule PREFERRED; strength not printed, 500 mg is the sig pick. Cefixime suspension and cefprozil tablet non-preferred. Cefixime listed in description; Suprax brand not on PDL.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -57841,7 +58093,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Macrolide rows read from PDL p. 15. Generic azithromycin tablet PREFERRED with no PA; Zithromax brand and Z-Pak/Tri-Pak NON_PREFERRED. Strength and dosing per label, PDL prints none.",
+          "verificationNote": "Macrolide rows read from PDL p. 15. Generic azithromycin tablet PREFERRED with no PA; Zithromax brand and Z-Pak/Tri-Pak non-preferred. Strength and dosing per label, PDL prints none.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -57950,7 +58202,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Tetracycline rows read from PDL p. 16 (and p. 65 for doxycycline DR). Generic doxycycline hyclate tablet PREFERRED. Doryx, Doryx MPC, minocycline ER and Nuzyra NON_PREFERRED. Seysara, Lymepak, Targadox, Minolira and Ximino not on PDL; not recorded.",
+          "verificationNote": "Tetracycline rows read from PDL p. 16 (and p. 65 for doxycycline DR). Generic doxycycline hyclate tablet PREFERRED. Doryx, Doryx MPC, minocycline ER and Nuzyra non-preferred. Seysara, Lymepak, Targadox, Minolira and Ximino not on PDL; not recorded.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -58022,7 +58274,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Fluoroquinolone rows read from PDL p. 12-13. Generic ciprofloxacin tablet PREFERRED; Cipro brand NON_PREFERRED. Ciprofloxacin oral suspension (generic) is marked NON_PREFERRED on p. 12 and is listed as an alternative with that status, not as preferred. Delafloxacin (Baxdela) NON_PREFERRED.",
+          "verificationNote": "Fluoroquinolone rows read from PDL p. 12-13. Generic ciprofloxacin tablet PREFERRED; Cipro brand non-preferred. Ciprofloxacin oral suspension (generic) is marked non-preferred on p. 12 and is listed as an alternative with that status, not as preferred. Delafloxacin (Baxdela) non-preferred.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -58124,7 +58376,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "UTI rows read from PDL p. 13-14 and p. 16 (Pivya). Nitrofurantoin monohydrate/macrocrystals capsule PREFERRED; Macrobid brand NON_PREFERRED. Pivya, Orlynvah and Blujepa are all NON_PREFERRED and recorded with that status. Dose is the label uncomplicated-UTI regimen; PDL prints none.",
+          "verificationNote": "UTI rows read from PDL p. 13-14 and p. 16 (Pivya). Nitrofurantoin monohydrate/macrocrystals capsule PREFERRED; Macrobid brand non-preferred. Pivya, Orlynvah and Blujepa are all non-preferred and recorded with that status. Dose is the label uncomplicated-UTI regimen; PDL prints none.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -58210,7 +58462,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "C. difficile rows read from PDL p. 13, 15, 16. Vancomycin oral capsule (generic) PREFERRED; Vancocin and Firvanq NON_PREFERRED. Fidaxomicin generic and Dificid both PREFERRED (no BOGL, both listed preferred). Vowst (fecal microbiota spores) is not on this PDL and is not recorded.",
+          "verificationNote": "C. difficile rows read from PDL p. 13, 15, 16. Vancomycin oral capsule (generic) PREFERRED; Vancocin and Firvanq non-preferred. Fidaxomicin generic and Dificid both PREFERRED (no BOGL, both listed preferred). Vowst (fecal microbiota spores) is not on this PDL and is not recorded.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -62896,7 +63148,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Alpha-1 rows read from PDL p. 46 and p. 77. Tamsulosin capsule PREFERRED; alfuzosin ER PREFERRED; doxazosin and terazosin PREFERRED. Silodosin and Cardura/Cardura XL NON_PREFERRED. Flomax, Uroxatral and Rapaflo brands not on PDL.",
+          "verificationNote": "Alpha-1 rows read from PDL p. 46 and p. 77. Tamsulosin capsule PREFERRED; alfuzosin ER PREFERRED; doxazosin and terazosin PREFERRED. Silodosin and Cardura/Cardura XL non-preferred. Flomax, Uroxatral and Rapaflo brands not on PDL.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -62953,7 +63205,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "5-ARI rows read from PDL p. 77. Generic finasteride 5 mg PREFERRED; Proscar NON_PREFERRED. Dutasteride capsule and Jalyn NON_PREFERRED. Entadfi (finasteride/tadalafil) is not on PDL p. 77 and is not recorded.",
+          "verificationNote": "5-ARI rows read from PDL p. 77. Generic finasteride 5 mg PREFERRED; Proscar non-preferred. Dutasteride capsule and Jalyn non-preferred. Entadfi (finasteride/tadalafil) is not on PDL p. 77 and is not recorded.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -62977,7 +63229,7 @@
             "sigShort": "5 mg QD",
             "plainSig": "One pill a day at about the same time."
           },
-          "preferredRestriction": "Not a PDL class for BPH. The PDL lists tadalafil tablets (Cialis brand and generic) NON_PREFERRED under cardiovascular misc (p. 50) with no BPH indication printed, so the BPH barrier cannot be confirmed from this document.",
+          "preferredRestriction": "Not a PDL class for BPH. The PDL lists tadalafil tablets (Cialis brand and generic) as non-preferred under cardiovascular misc (p. 50) with no BPH indication printed, so the BPH barrier cannot be confirmed from this document.",
           "boglActive": false,
           "boglNote": null,
           "tier": "Not a PDL class (BPH); Non-Preferred row on p. 50 under cardiovascular misc",
@@ -63010,7 +63262,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "PDL has no BPH PDE5 class. Tadalafil appears on p. 50 (cardiovascular misc, NON_PREFERRED, no indication) and on p. 51 as PREFERRED_WITH_PA for pulmonary hypertension only. Recorded as partial; the BPH cell cannot be confirmed as covered or excluded from this document. Sildenafil is not labeled for BPH. [Audit 2026-12-22: not a BPH listing]",
+          "verificationNote": "PDL has no BPH PDE5 class. Tadalafil appears on p. 50 (cardiovascular misc, non-preferred, no indication) and on p. 51 as preferred with PA for pulmonary hypertension only. Recorded as partial; the BPH cell cannot be confirmed as covered or excluded from this document. Sildenafil is not labeled for BPH. [Audit 2026-12-22: not a BPH listing]",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -64636,7 +64888,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Loop diuretic rows read from PDL p. 50. Generic furosemide tablet and solution, torsemide, bumetanide and ethacrynic acid PREFERRED. Lasix, Bumex, Furoscix and Lasix ONYU NON_PREFERRED. Soaanz and Edecrin brand not on PDL; not recorded. Strength and sig from label; PDL prints none.",
+          "verificationNote": "Loop diuretic rows read from PDL p. 50. Generic furosemide tablet and solution, torsemide, bumetanide and ethacrynic acid PREFERRED. Lasix, Bumex, Furoscix and Lasix ONYU non-preferred. Soaanz and Edecrin brand not on PDL; not recorded. Strength and sig from label; PDL prints none.",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ],
@@ -66730,7 +66982,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 123 (GOUT AGENTS): 'ALLOPURINOL TABS PREFERRED'; 'FEBUXOSTAT TABS NON_PREFERRED'; 'ULORIC TABS NON_PREFERRED'. The PDL is a name / dosage form / status table; each row was read as one triple. The row prints no strength, so the brief's 100 mg is kept. Probenecid (preferred) and colchicine (non-preferred) are outside this class. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
+          "verificationNote": "Read PDL p. 123 (GOUT AGENTS): 'ALLOPURINOL TABS PREFERRED'; 'FEBUXOSTAT TABS non-preferred'; 'ULORIC TABS non-preferred'. The PDL is a name / dosage form / status table; each row was read as one triple. The row prints no strength, so the brief's 100 mg is kept. Probenecid (preferred) and colchicine (non-preferred) are outside this class. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
           "sourceIds": [
             "il-hfs-pdl-2026-07"
           ],
@@ -67371,7 +67623,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 11 (ANTIASTHMATIC AND BRONCHODILATOR AGENTS: LEUKOTRIENE MODULATORS): 'MONTELUKAST SODIUM TABS PREFERRED' (pick, 10 mg kept from the brief; no strength printed), montelukast chewable and packet PREFERRED, zafirlukast tabs PREFERRED. Zileuton ER, ZYFLO and SINGULAIR brand rows are NON_PREFERRED. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
+          "verificationNote": "Read PDL p. 11 (ANTIASTHMATIC AND BRONCHODILATOR AGENTS: LEUKOTRIENE MODULATORS): 'MONTELUKAST SODIUM TABS PREFERRED' (pick, 10 mg kept from the brief; no strength printed), montelukast chewable and packet PREFERRED, zafirlukast tabs PREFERRED. Zileuton ER, ZYFLO and SINGULAIR brand rows are non-preferred. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
           "sourceIds": [
             "il-hfs-pdl-2026-07"
           ],
@@ -68186,7 +68438,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 135 (OPHTHALMIC AGENTS: BETA-BLOCKERS and prostaglandin rows): 'LATANOPROST SOLN PREFERRED' (pick, 0.005% kept from the brief; no strength printed). Bimatoprost, Lumigan, Iyuzeh, Xalatan, Vyzulta, tafluprost, Zioptan, Travatan Z and generic travoprost are all NON_PREFERRED. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
+          "verificationNote": "Read PDL p. 135 (OPHTHALMIC AGENTS: BETA-BLOCKERS and prostaglandin rows): 'LATANOPROST SOLN PREFERRED' (pick, 0.005% kept from the brief; no strength printed). Bimatoprost, Lumigan, Iyuzeh, Xalatan, Vyzulta, tafluprost, Zioptan, Travatan Z and generic travoprost are all non-preferred. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
           "sourceIds": [
             "il-hfs-pdl-2026-07"
           ],
@@ -69057,7 +69309,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 50: 'SPIRONOLACTONE TABS PREFERRED' (pick, 25 mg kept from the brief; no strength printed). Aldactone, CaroSpir and spironolactone suspension are NON_PREFERRED. Read PDL p. 48: eplerenone tablets and INSPRA are NON_PREFERRED. Read PDL p. 72: KERENDIA has two tablet rows, one NON_PREFERRED and one PREFERRED_WITH_PA; the strengths are not printed, so both rows are noted and the PA row is recorded. Spironolactone-HCTZ is a combination and is outside the class. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
+          "verificationNote": "Read PDL p. 50: 'SPIRONOLACTONE TABS PREFERRED' (pick, 25 mg kept from the brief; no strength printed). Aldactone, CaroSpir and spironolactone suspension are non-preferred. Read PDL p. 48: eplerenone tablets and INSPRA are non-preferred. Read PDL p. 72: KERENDIA has two tablet rows, one non-preferred and one preferred with PA; the strengths are not printed, so both rows are noted and the PA row is recorded. Spironolactone-HCTZ is a combination and is outside the class. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
           "sourceIds": [
             "il-hfs-pdl-2026-07"
           ],
@@ -69865,7 +70117,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p. 139 (NEUROLOGICAL AGENTS: ANTIDEMENTIA AGENTS): 'DONEPEZIL HCL TABS PREFERRED' (pick, 5 mg kept from the brief; no strength printed). A second 'DONEPEZIL HYDROCHLORIDE TABS PREFERRED' row and two ODT rows are PREFERRED. Aricept, galantamine (ER capsule, solution, tablets), Exelon patch, rivastigmine transdermal and capsules, and Zunveyl are NON_PREFERRED. Memantine is a different class; Namzaric is a combination and is not listed here. No Adlarity row is printed. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
+          "verificationNote": "Read PDL p. 139 (NEUROLOGICAL AGENTS: ANTIDEMENTIA AGENTS): 'DONEPEZIL HCL TABS PREFERRED' (pick, 5 mg kept from the brief; no strength printed). A second 'DONEPEZIL HYDROCHLORIDE TABS PREFERRED' row and two ODT rows are PREFERRED. Aricept, galantamine (ER capsule, solution, tablets), Exelon patch, rivastigmine transdermal and capsules, and Zunveyl are non-preferred. Memantine is a different class; Namzaric is a combination and is not listed here. No Adlarity row is printed. Non-preferred rows carry no mark of their own. PA is recorded because PDL p. 1 exempts certain non-preferred drugs from prior authorization, which implies the others need it.",
           "sourceIds": [
             "il-hfs-pdl-2026-07"
           ],

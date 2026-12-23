@@ -230,7 +230,7 @@ rejects typed signatures).
 ## File inventory
 
 ```
-docs/pa-drafting/
+docs/research/pa-drafting/
 ├── README.md                                  ← this report
 ├── masshealth-pa-form-registry-2026-08-24.json  (77 forms: class → ids + effective dates)
 ├── forms/            9 captured PDFs + manifest.json (sha256, URLs, validation evidence)

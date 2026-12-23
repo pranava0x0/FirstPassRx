@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inventoryLosses } from '../inventory-lib.mjs'
-import { testPlan, testsImporting } from '../test-plan.mjs'
+import { DATA_CONFIG, planCommands, testPlan, testsImporting } from '../test-plan.mjs'
 
 test('cash behavior selects consumers; unknown code and canonical data choose the full suite', () => {
   const cash = testPlan(['src/lib/cash.ts'])
@@ -14,7 +14,7 @@ test('cash behavior selects consumers; unknown code and canonical data choose th
   assert.deepEqual(coverage.tests, ['src/lib/cash.test.ts'])
   assert.deepEqual(coverage.checks, ['test:scripts'])
   for (const path of ['src/components/NewThing.tsx', 'src/data/formulary.json', 'src/data/formulary/meta.json', 'src/data/formulary/ZZ.json', 'src/types/formulary.ts', 'scripts/new-mutator.mjs', 'package-lock.json']) assert.equal(testPlan([path]).full, true, path)
-  assert.equal(testPlan(['docs/priority-lists.md']).tests.length, 0)
+  assert.equal(testPlan(['docs/generated/priority-lists.md']).tests.length, 0)
   assert.deepEqual(testPlan(['scripts/source-registry.mjs']).checks, ['sources:check-cached', 'sources:check-registry', 'test:scripts'])
 })
 
@@ -43,9 +43,9 @@ test('pure audit normalization selects semantic fixtures while the audit CLI kee
 test('archives, generated priority outputs and inventory code select their validation', () => {
   assert.deepEqual(testPlan(['sources/fixture.pdf']).tests, ['src/lib/redactSecrets.test.ts'])
   assert.deepEqual(testPlan(['sources/manifest.json']).tests, ['src/lib/redactSecrets.test.ts'])
-  assert.deepEqual(testPlan(['docs/priority-lists.md']).checks, ['priorities:check'])
-  assert.deepEqual(testPlan(['docs/priority-lists.json']).checks, ['priorities:check'])
-  assert.deepEqual(testPlan(['docs/state-top-drugs.md']).checks, ['priorities:check', 'top-drugs:check'])
+  assert.deepEqual(testPlan(['docs/generated/priority-lists.md']).checks, ['priorities:check'])
+  assert.deepEqual(testPlan(['docs/generated/priority-lists.json']).checks, ['priorities:check'])
+  assert.deepEqual(testPlan(['docs/generated/state-top-drugs.md']).checks, ['priorities:check', 'top-drugs:check'])
   assert.deepEqual(testPlan(['scripts/check-inventory.mjs']).checks, ['check:inventory', 'test:scripts'])
   assert.deepEqual(testPlan(['docs/ordinary-notes.md']).checks, [])
 })
@@ -99,4 +99,23 @@ test('a label table or recorded fix runs the script tests only', () => {
   const plan = testPlan(['scripts/data/label-sigs.json', 'scripts/data/review-fixes-2026-12-22-age-notes.json'])
   assert.deepEqual([plan.full, plan.checks, plan.tests], [false, ['test:scripts'], []])
   assert.deepEqual(testPlan(['scripts/data/cash-gaps.json']).tests, ['src/lib/cash.test.ts'])
+})
+
+test('a one-state data edit runs no typecheck, and its tests load the dataset through the data config', () => {
+  const paths = ['node_modules', 'src/data/formulary/CO.json', 'src/data/generated/guides/co-inhalers.json']
+  const plan = testPlan(paths)
+  assert.equal(plan.full, false, 'a linked node_modules must not force the full suite')
+  const { checks, runs } = planCommands(plan)
+  // runs first and alone: the rest read the file it assembles
+  assert.deepEqual(checks[0], ['npm', 'run', 'formulary:assemble'])
+  assert.ok(checks.some((c) => c.join(' ') === 'node scripts/split-formulary.mjs --check'))
+  assert.deepEqual(runs, [['npx', '--no-install', 'vitest', 'run', '--config', DATA_CONFIG, ...plan.tests]])
+})
+
+test('code still typechecks, and a full plan is npm test unchanged', () => {
+  const { runs } = planCommands(testPlan(['src/lib/cash.ts']))
+  assert.deepEqual(runs.map((c) => c.slice(0, 3)), [['npm', 'run', 'typecheck'], ['npx', '--no-install', 'vitest']])
+  assert.deepEqual(planCommands(testPlan(['package.json', 'src/data/formulary/CO.json'])), { checks: [], runs: [['npm', 'test']] })
+  assert.deepEqual(planCommands(testPlan([DATA_CONFIG])).runs, [['npm', 'test']])
+  assert.deepEqual(planCommands(testPlan(['docs/ordinary-notes.md'])), { checks: [], runs: [] })
 })

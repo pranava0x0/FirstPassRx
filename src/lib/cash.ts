@@ -250,7 +250,7 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  * mentioning iv/injection/injectable/syringe/vial -- several covered names explicitly describe IV
  * ibandronate (a real, distinct, unpriced product Cost Plus does not carry), and pricing those as
  * the cheap oral tablet would have been a route-of-administration mispricing bug, same category as
- * the Reclast/Zometa and Respimat/HandiHaler traps already documented in CLAUDE.md. Remaining gap,
+ * the Reclast/Zometa and Respimat/HandiHaler traps already documented in docs/lessons/cash-prices.md. Remaining gap,
  * all confirmed not-Cost-Plus-carried this session, GoodRx-blocked: zoledronic acid/Reclast,
  * pamidronate (IV only), abaloparatide/Tymlos, romosozumab/Evenity, etidronate disodium, VoSpire
  * ER, Apidra/Admelog (rapid-acting insulin brands), and IV-route ibandronate mentions (intentional
@@ -401,7 +401,7 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  */
 
 /** A snapshot cash price. Not live — see pricesCapturedAt. Deep-link (goodRxUrl/costPlusUrl) stays
- * the primary, current source; this is "as of" context only (CLAUDE.md: capture dates, don't bake
+ * the primary, current source; this is "as of" context only (docs/lessons/cash-prices.md: capture dates, don't bake
  * volatile numbers as fact). */
 export interface PricePoint {
   price: number
@@ -2051,7 +2051,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   },
   {
     // Cost Plus slug carries the salt + brand suffix (dapagliflozin-propanediol-...-farxiga), not
-    // the plain generic-name pattern -- see CLAUDE.md's Cost Plus slug scar tissue.
+    // the plain generic-name pattern -- see docs/lessons/cash-prices.md's Cost Plus slug scar tissue.
     matches: /dapagliflozin|farxiga/i,
     goodRxSlug: 'dapagliflozin',
     goodRxParams: 'label_override=dapagliflozin&form=tablet&dosage=10mg&quantity=30',
@@ -2507,7 +2507,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // cheap oral tablet would misrepresent a different, unpriced product. Excludes any name
     // mentioning iv/injection/injectable/syringe/vial; those fall through to the unpriced gap
     // instead. Same route-mismatch caution as the Reclast/Zometa and Respimat/HandiHaler traps
-    // documented in CLAUDE.md.
+    // documented in docs/lessons/cash-prices.md.
     matches: /^(?!.*\b(?:iv|injection|injectable|syringe|vial)\b).*(?:\bibandronate\b|\bboniva\b)/i,
     goodRxSlug: 'ibandronate',
     costPlusPath: 'ibandronate-sodium-150mg-tablet-dose-pack-3-boniva',
@@ -2583,7 +2583,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   // own price list). Each is a preferred pick with no prior rule; GoodRx prices were read the same
   // day in a real Chrome session at the pinned dosage (the clindamycin gel and tretinoin cream
   // pages were not checked, so those keep a link without a GoodRx price). Each regex is narrowed to the listed product's
-  // form and excludes the combos/forms a priced molecule shares (CLAUDE.md, combo-drug trap). ----
+  // form and excludes the combos/forms a priced molecule shares (docs/lessons/cash-prices.md, combo-drug trap). ----
   {
     matches: /^(?!.*(\bER\b|\bXL\b|extended|ditropan xl|\bgel\b|gelnique|patch|oxytrol|syrup|solution)).*oxybutynin/i,
     goodRxSlug: 'oxybutynin',

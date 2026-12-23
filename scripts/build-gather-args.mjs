@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Assembles the payerTasks[] gather-agent arguments for a new (state, class) cell by reusing an
 // EXISTING guide's already-vetted payer roster (name/pbm/formularyUrl/marketSegment) instead of
-// re-discovering it from state-index.json or the web -- see CLAUDE.md's "check for existing
-// pre-vetted data before spawning a discovery phase" rule and docs/agent-runs.md cost lever #9.
+// re-discovering it from state-index.json or the web -- see docs/lessons/gathering.md's "check for existing
+// pre-vetted data before spawning a discovery phase" rule and docs/logs/agent-runs.md cost lever #9.
 //
 // Usage:
 //   node scripts/build-gather-args.mjs \
@@ -123,6 +123,6 @@ for (const p of payerTasks) {
 
 console.log(
   `\nReminder: fm.formularynavigator.com and uhcprovider.com 403 WebFetch's safe-browsing check ` +
-    `but a plain curl with a browser User-Agent works (see CLAUDE.md scar tissue). Never launch ` +
+    `but a plain curl with a browser User-Agent works (see docs/lessons/sources-and-readers.md scar tissue). Never launch ` +
     `more than 2 of these agents concurrently.`,
 )

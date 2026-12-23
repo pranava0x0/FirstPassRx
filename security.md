@@ -1,8 +1,14 @@
 # Security advisory log
 
-Last updated: 2026-07-01
+Last updated: 2026-12-23
 
 ## Advisory sweeps
+
+### 2026-12-23 — test workflow on pull requests
+Swept the advisory index before adding `actions/setup-python` (v5.6.0) and reusing
+`actions/checkout` (v4.2.2) and `actions/setup-node` (v4.2.0), all pinned to commit SHAs: none of
+them is listed. The job has `contents: read`, no secrets and does not persist credentials.
+`PyMuPDF==1.26.4` and `pypdf==5.1.0` are the versions already used locally.
 
 ### 2026-07-01 — jsPDF for client-side appeal-letter PDF download
 

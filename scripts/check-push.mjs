@@ -7,7 +7,7 @@
 // `node scripts/check-push.mjs --test [vitest args]` is what `npm test` runs after pretest. A full
 // pass is recorded and reused for 30 minutes on the same clean tree (see "Reusing a pass" below).
 //
-// Each check exists because its absence let something through once; docs/test-maintenance.md
+// Each check exists because its absence let something through once; docs/runbooks/test-maintenance.md
 // has the list. A check that could not run says NOT CHECKED and fails: silence is not a pass.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'

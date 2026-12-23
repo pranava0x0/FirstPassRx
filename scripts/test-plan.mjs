@@ -54,6 +54,8 @@ export function testPlan(paths, { root = ROOT } = {}) {
     found.forEach(select)
   }
   for (const path of paths) {
+    // A worktree's linked node_modules is untracked: `node_modules/` in .gitignore matches only a directory.
+    if (path === 'node_modules') continue
     const state = /^src\/data\/formulary\/([A-Z]{2})\.json$/.exec(path)?.[1]
     if (state) {
       // A removed state file is an inventory change, not a scoped edit.
@@ -71,9 +73,9 @@ export function testPlan(paths, { root = ROOT } = {}) {
     // Read by test:scripts (label-sigs) or by nothing until someone applies it (a reviewed-fixes record).
     if (/^scripts\/data\/(?:label-sigs|review-fixes-[\w-]+)\.json$/.test(path)) { checks.add('test:scripts'); continue }
     if (path.startsWith('sources/')) { tests.add('src/lib/redactSecrets.test.ts'); continue }
-    if (/^docs\/(?:priority-lists\.(?:json|md)|state-top-drugs\.md)$/.test(path)) {
+    if (/^docs\/generated\/(?:priority-lists\.(?:json|md)|state-top-drugs\.md)$/.test(path)) {
       checks.add('priorities:check')
-      if (path === 'docs/state-top-drugs.md') checks.add('top-drugs:check')
+      if (path === 'docs/generated/state-top-drugs.md') checks.add('top-drugs:check')
       continue
     }
     if (/^uat\/.*\.json$/.test(path)) { checks.add('test:scripts'); continue }
@@ -126,4 +128,24 @@ export function testPlan(paths, { root = ROOT } = {}) {
   // formulary.json is rebuilt first: every later check and test reads it.
   const ordered = [...checks].sort((a, b) => (b === 'formulary:assemble') - (a === 'formulary:assemble') || a.localeCompare(b))
   return { full, typecheck, tests: [...tests].sort(), checks: ordered, nodeChecks: [...nodeChecks], states: everyState ? [] : [...states].sort() }
+}
+
+export const DATA_CONFIG = 'scripts/vitest-data.config.mjs'
+
+/**
+ * What a plan runs. `checks` only read the repository, so after the first (which assembles
+ * formulary.json) they run together; `runs` follow in order. A full plan is `npm test`, unchanged.
+ */
+export function planCommands(plan) {
+  if (plan.full) return { checks: [], runs: [['npm', 'test']] }
+  return {
+    checks: [
+      ...plan.checks.map((name) => ['npm', 'run', name]),
+      ...plan.nodeChecks.map((line) => ['node', ...line.split(' ')]),
+    ],
+    runs: [
+      ...(plan.typecheck ? [['npm', 'run', 'typecheck']] : []),
+      ...(plan.tests.length ? [['npx', '--no-install', 'vitest', 'run', '--config', DATA_CONFIG, ...plan.tests]] : []),
+    ],
+  }
 }

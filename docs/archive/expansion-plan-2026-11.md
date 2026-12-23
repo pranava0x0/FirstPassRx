@@ -5,15 +5,15 @@ topics in 15 of them (MA, AL and DC still need those). This plan covers what com
 ends in a `backlog.md` entry, and the daily run (`docs/daily-burndown.md`) takes them in queue order.
 
 Companion files:
-- [data-sources-map.html](data-sources-map.html): where the data lives, its format and access, and
+- [data-sources-map.html](../generated/data-sources-map.html): where the data lives, its format and access, and
   the laws that make it public (built by `node scripts/build-sources-map.mjs`).
-- [research/data-access-and-law-2026-11-22.md](research/data-access-and-law-2026-11-22.md): cited
+- [research/data-access-and-law-2026-11-22.md](../research/data-access-and-law-2026-11-22.md): cited
   research behind the map. Items it could not confirm are marked "unconfirmed".
-- [research/states-roster-2026-11-22.json](research/states-roster-2026-11-22.json): Medicaid PDL
+- [research/states-roster-2026-11-22.json](../research/states-roster-2026-11-22.json): Medicaid PDL
   shape, MCOs and top carriers for the 32 remaining states and 5 territories. Many MCO rosters are
   single-source and marked unconfirmed, so re-check each one when its state comes up (CLAUDE.md:
   rosters churn).
-- [state-top-drugs.md](state-top-drugs.md): each state's top Part D generics against our guides
+- [state-top-drugs.md](../generated/state-top-drugs.md): each state's top Part D generics against our guides
   (`node scripts/state-top-drugs.mjs --top=50`).
 
 ## 1. Change the cost curve before adding states

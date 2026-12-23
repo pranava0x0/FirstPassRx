@@ -7,7 +7,7 @@ Writes <out-dir>/<sha256>.json (rows) and <out-dir>/index.json ({url: {sha256, f
 Raw bytes are cached under <out-dir>/raw/<sha256>.<ext>; a re-run reuses them (no download) and reuses the
 rows file too unless the code that produced it changed (see reader_signatures) or --refresh is given.
 --signatures prints the current signature of every reader.
-Layouts are documented in docs/data-audit.md ("Adding a document layout").
+Layouts are documented in docs/runbooks/data-audit.md ("Adding a document layout").
 """
 from __future__ import annotations
 
@@ -362,7 +362,7 @@ def parse_bcbs_page(ps: PageScan, header_y: float) -> list[dict[str, Any]]:
 # (character columns preserved) and cover the two shapes almost every other source takes:
 #   pdlcols  Medicaid PDL with status columns: "PREFERRED | (PREFERRED WITH PA) | NON-PREFERRED".
 #            The column a drug sits in is its status; non-preferred / with-PA columns carry PA
-#            (on a binary Medicaid PDL being non-preferred is the PA trigger, see CLAUDE.md).
+#            (on a binary Medicaid PDL being non-preferred is the PA trigger, see docs/lessons/sources-and-readers.md).
 #   tiered   Commercial / Part D list: "Drug Name | Tier | Requirements" (often two side-by-side
 #            halves). A wrapped drug name is closed by the line that carries its tier.
 # Rows carry generic=True; audit-cells.mjs never lets a generic row alone produce FLAG_MISMATCH on
@@ -565,7 +565,7 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
                 last = None
                 continue
             flags = extract_flags(notes)
-            # a commercial "non-preferred" tier is a cost tier, not a PA (CLAUDE.md, BCBS IL note): no flag added
+            # a commercial "non-preferred" tier is a cost tier, not a PA (docs/lessons/gathering.md, BCBS IL note): no flag added
             last = {"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
                     "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")}
             rows.append(last)

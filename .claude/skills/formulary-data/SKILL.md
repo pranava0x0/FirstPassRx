@@ -18,10 +18,10 @@ state, and the cheap path is scripted. Pick the row that matches the job:
 |---|---|
 | **A new state, every topic** | Add the state to `scripts/data/gather/state-sources.json` (Medicaid payer metadata, the downloaded document, reader notes), then `node scripts/scaffold-state-gather.mjs --state=XX --src=<dir with the PDF>`. It writes the gather directory (brief, check brief, the 80 classes in five batches, payer roster) and exports the national UnitedHealthcare and Humana PDP records. Run one fast agent per batch (5), two reviewers (old8+new4pc, A+B+common6), then `node scripts/land-state.mjs --state=XX --dir=<dir>`, `npm test`, `npm run archive-sources -- --only=<xx>-medicaid`, commit. |
 | **A new topic in covered states** | Copy the newest `data-gathering/<st>-common6-*` folder pattern: one agent per payer document, every class of the topic in one read, one reviewer per payer, `merge-gather.mjs --payers-from=<existing guide>`. Read from `sources/` before the network. |
-| **Checking existing cells** | `node scripts/audit-cells.mjs --state=XX`, review only the flagged checks, `apply-cell-fixes.mjs` (docs/data-audit.md). |
+| **Checking existing cells** | `node scripts/audit-cells.mjs --state=XX`, review only the flagged checks, `apply-cell-fixes.mjs` (docs/runbooks/data-audit.md). |
 | **PA approval criteria** | `build-pa-targets.mjs --summary` → extract → adjudicate → `apply-pa-criteria.mjs` (docs/daily-burndown.md item 2). |
 | **State PA law (deadlines, step-therapy exceptions)** | Edit `scripts/data/pa-law/*.json`, `npm run pa-rules:build`, `npm run pa-rules:live` (re-opens every cited page and looks for the recorded quote). |
-| **What to cover next** | `npm run priorities:build` and docs/priority-lists.md (per-state demand signals and gaps). |
+| **What to cover next** | `npm run priorities:build` and docs/generated/priority-lists.md (per-state demand signals and gaps). |
 
 Rules that changed since the procedure below was written:
 
