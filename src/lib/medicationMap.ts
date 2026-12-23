@@ -85,6 +85,8 @@ export interface MedPlan {
   /** Best status across this plan's cells (a drug can sit in more than one class). */
   status: MedStatus
   cells: MedCell[]
+  /** The documents those cells were read from (a plan can publish one per drug class), each at its best status. */
+  documents: { url: string; name: string; status: MedStatus }[]
 }
 
 export interface MedState {
@@ -385,9 +387,17 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
     regions.set(guide.stateCode, guide.region)
     for (const payer of guide.payers) {
       const key = `${guide.stateCode}|${payer.id}`
-      const plan = planMap.get(key) ?? { stateCode: guide.stateCode, payer, type: payerType(payer.marketSegment), status: 'unknown' as MedStatus, cells: [] }
-      for (const classId of classIds) plan.cells.push(cellFor(guide, guide.getRecord(payer.id, classId), classId, label))
+      const plan = planMap.get(key) ?? { stateCode: guide.stateCode, payer, type: payerType(payer.marketSegment), status: 'unknown' as MedStatus, cells: [], documents: [] }
+      const cells = classIds.map((classId) => cellFor(guide, guide.getRecord(payer.id, classId), classId, label))
+      plan.cells.push(...cells)
       plan.status = best(plan.cells.map((c) => c.status))
+      const url = payer.formularyUrl
+      if (url) {
+        const status = best(cells.map((c) => c.status))
+        const doc = plan.documents.find((d) => d.url === url)
+        if (doc) doc.status = best([doc.status, status])
+        else plan.documents.push({ url, name: payer.productName || payer.name, status })
+      }
       planMap.set(key, plan)
     }
   }
@@ -490,22 +500,19 @@ export interface PlanDocument {
 
 /**
  * Plans grouped by the list they are read from, so one national list reads once. Only documents used in
- * two or more states, most states first. Counts are plans, as everywhere else.
+ * two or more states, most states first. Counts are plans, as everywhere else; a plan read from two
+ * documents is counted under each, at what that document says.
  */
 export function planDocuments(map: MedMap): PlanDocument[] {
-  const groups = new Map<string, MedPlan[]>()
+  const groups = new Map<string, { stateCode: string; name: string; status: MedStatus }[]>()
   for (const state of map.states)
-    for (const plan of state.plans) {
-      const url = plan.payer.formularyUrl
-      if (url) groups.set(url, [...(groups.get(url) ?? []), plan])
-    }
+    for (const plan of state.plans)
+      for (const { url, name, status } of plan.documents)
+        groups.set(url, [...(groups.get(url) ?? []), { stateCode: plan.stateCode, name, status }])
   return [...groups]
     .map(([url, plans]) => {
       const names = new Map<string, number>()
-      for (const p of plans) {
-        const name = p.payer.productName || p.payer.name
-        names.set(name, (names.get(name) ?? 0) + 1)
-      }
+      for (const p of plans) names.set(p.name, (names.get(p.name) ?? 0) + 1)
       return {
         url,
         // the wording most plans use; states sometimes print the same list under slightly different names
