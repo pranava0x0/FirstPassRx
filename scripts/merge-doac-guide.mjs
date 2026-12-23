@@ -27,6 +27,7 @@
 // checkpoint file, or if the target guide id already exists -- run `npm run data:split && npm
 // test` after this succeeds.
 
+import { assemble, saveFormulary } from './formulary-files.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -55,6 +56,7 @@ for (const req of ['checkpointDir', 'guideId', 'label', 'stateCode', 'region', '
 const today = args.today || new Date().toISOString().slice(0, 10)
 const CLASS_ID = 'doac-anticoagulant'
 
+assemble(root)
 const formulary = JSON.parse(fs.readFileSync(formularyPath, 'utf8'))
 
 if (formulary.guides.some((g) => g.id === args.guideId)) {
@@ -203,7 +205,7 @@ const newGuide = {
 }
 
 formulary.guides.push(newGuide)
-fs.writeFileSync(formularyPath, `${JSON.stringify(formulary, null, 2)}\n`)
+saveFormulary(formulary, root)
 
 console.log(
   `Merged guide "${args.guideId}" (${newPayers.length} payers, ${newRecords.length} records) into formulary.json.`,
