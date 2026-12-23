@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
+import { alternativeBarrier, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -38,10 +38,18 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       const barrier = alternativeBarrier(alt.note)
       // A rule the plan prints for the whole class reaches this listing too, whatever its own note says.
       const classRule = barrier ? undefined : classWideRule(record)
+      const someRule = barrier || classRule ? undefined : classWideConditionalRule(record)
+      const rule = classRule ?? someRule
       result.push({
-        label: barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED : barrier || classRule ? ALTERNATIVE_WITH_REVIEW : 'Alternative',
-        detail: classRule ? [alt.note, `${CLASS_RULE_PREFIX}${classRule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
+        label:
+          barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
+          : barrier || classRule ? ALTERNATIVE_WITH_REVIEW
+          : someRule ? CONDITIONAL_REVIEW
+          : 'Alternative',
+        detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
+        // The worksheet is for this listing, under the class's rule.
+        ...(someRule ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: someRule, sourceIds: record.restrictionSourceIds } } : {}),
       })
     } else {
       const item = preferredPaItem(record)

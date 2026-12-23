@@ -541,6 +541,11 @@ describe('alternativeNeedsReview', () => {
 })
 
 describe('alternativeBarrier', () => {
+  it('reads a required failure written as a criterion (Colorado Medicaid Rexulti, AD biologics)', () => {
+    expect(alternativeBarrier('Preferred; criteria apply: may be approved after failure of one preferred agent (p. 38-39, *)')).toBe('step')
+    expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
+    expect(alternativeBarrier('Preferred; AutoPA diagnosis criteria apply (p. 56)')).toBeUndefined()
+  })
   it('names the kind of barrier', () => {
     expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
     expect(alternativeBarrier('Tier 2 ST; QL')).toBe('step')
