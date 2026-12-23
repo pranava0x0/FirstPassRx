@@ -9,6 +9,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Now
 
+- **Illinois HFS: find the official prior-authorization sentence.** (2026-12-23, medium) The PDL
+  prints no blanket sentence, so its 86 request-route rows rest on an inference from page 1. Quote
+  the provider handbook or rule. Some Illinois reasons also still show a raw `NON_PREFERRED` code.
+
 - **Run the suite on pull requests in CI.** (2026-12-23, high) A GitHub Actions job running `npm test`,
   actions pinned to a commit SHA, minimal permissions, so it runs once per head.
 - **`test:changed` under 30 s for a one-state data edit.** (2026-12-23, high) Skip `tsc` when no
