@@ -141,6 +141,14 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
+- **Full Virginia Medicaid re-read against the October 2026 PDL, per plan** (high; 2026-12-23). A review read
+  251 of 1,444 barrier-free listings by hand; most errors came from records that repeat the statewide
+  11/1/2026 list instead of the plan's own list, or cite the April 2026 PDL. Read every Medicaid record for
+  all five plans against the 10/1/2026 v2 PDL (closed classes match the state; open classes may add preferred
+  products), then the plan's own export. Also open: the criteria PDF has no reader, so audit-cells skips it;
+  the 11/1/2026 list flags several PDL-preferred products (metformin 500 mg and ER, clonidine ER, acarbose).
+  **Impact: high. Effort: medium.**
+
 - **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
@@ -185,12 +193,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   formulary" state. [Plan §2](docs/expansion-plan-2026-11.md),
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
 ## Medium
-
-- **Virginia Medicaid follow-ups.** (2026-12-23) Archive the July and October 2026 state PDL editions;
-  cards don't say that adults need authorization for stimulants (PDL p.36); some preferred products
-  (Vyvanse) still read as needing authorization; the newer plan list prints NovoLog and some PPIs
-  flagged for fee-for-service. The criteria PDF (72 skipped checks) needs its own reader.
-  **Impact: medium. Effort: medium.**
 
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 
