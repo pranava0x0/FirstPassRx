@@ -64,7 +64,8 @@ export function PrescribeOptions({
 
   const alternates: Row[] = (record.alternatives ?? []).map((alt) => ({
     drug: alt.drug,
-    role: roleOf(`${alt.drug} ${alt.note ?? ''}`),
+    // A note saying the plan takes the brand names the generic too; the badge follows the brand.
+    role: alternativeRequiredBrand(alt.drug, alt.note) ? 'Brand' : roleOf(`${alt.drug} ${alt.note ?? ''}`),
     cost: alt.note ?? 'covered',
     cashName: alt.drug,
     type: 'alternative',

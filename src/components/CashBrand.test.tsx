@@ -51,6 +51,20 @@ it('prices a brand-over-generic alternative as the brand, never by its ingredien
   const payer = view.payers.find((p) => p.id === 'mdmedicaid')!
   const { rerender, container } = render(<PrescribeOptions record={alternative('Covered without PA')} payer={payer} />)
   expect(container.textContent).toContain(price)
+  expect(container.querySelector('.rx-tag')!.textContent).not.toBe('Brand')
   rerender(<PrescribeOptions record={alternative('Covered without PA; the Divigel brand is preferred over its generic (BP)')} payer={payer} />)
   expect(container.textContent).not.toContain(price)
+  expect(container.querySelector('.rx-tag')!.textContent).toBe('Brand')
+})
+
+// The two MassHealth listings the badge contradicted: the note prefers the brand, the badge said Generic.
+it('badges the MassHealth estradiol brand alternatives as brand', () => {
+  const view = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'ma-menopause')!)
+  const record = view.getRecord('masshealth', 'est-td')!
+  const payer = view.payers.find((p) => p.id === 'masshealth')!
+  const { container } = render(<PrescribeOptions record={record} payer={payer} />)
+  for (const brand of [/Divigel/, /Minivelle/]) {
+    const card = [...container.querySelectorAll('.rx-option-card')].find((c) => brand.test(c.querySelector('h5')!.textContent!))!
+    expect(card.querySelector('.rx-tag')!.textContent).toBe('Brand')
+  }
 })
