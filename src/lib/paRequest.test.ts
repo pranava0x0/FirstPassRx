@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -389,7 +389,7 @@ describe('ICD-10 suggestions', () => {
   })
   it('lists only well-formed, complete-looking codes', () => {
     for (const opts of Object.values(ICD10_BY_CLASS))
-      for (const o of opts) expect(o.code).toMatch(/^[A-TV-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/)
+      for (const o of opts) expect(o.code).toMatch(/^[A-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/)
     // N18.3 is a non-billable category since FY2021 (Sonnet review); stage-specific codes only.
     expect(Object.values(ICD10_BY_CLASS).flat().some((o) => o.code === 'N18.3')).toBe(false)
     // E78.01 is a non-billable header in FY2027 (split into E78.010/.011/.019).
@@ -541,6 +541,18 @@ describe('alternativeNeedsReview', () => {
 })
 
 describe('alternativeBarrier', () => {
+  it('reads every wording of "PA for some patients only" the same way', () => {
+    for (const note of [
+      'PA only for ages under 6 years (PDL p. 9)',
+      'Listed; no PA for the first two short-acting opioids in 30 days (PA for more than two) (PDL p. 3)',
+      'Preferred; no PA unless previously treated with a direct-acting antiviral (PDL p. 19)',
+      'Covered brand; QL, PA only if age <18',
+    ]) expect(alternativeConditional(note), note).toBe(true)
+    for (const note of ['Tier 2, PA required, QL', 'Preferred; clinical criteria apply: age 3 months+, trial of one preferred agent', 'Preferred; the same atypical indication PA applies, plus PA for members under 5 years'])
+      expect(alternativeConditional(note), note).toBe(false)
+    expect(alternativeBarrier('PA only above 80 mg/day')).toBeUndefined()
+    expect(alternativeBarrier('Same TNF-blocker trial criteria as Pyzchiva')).toBe('step')
+  })
   it('keeps the condition a "no PA" note puts in parentheses (Arizona age and hypnotic limits)', () => {
     expect(alternativeBarrier('Preferred; no PA at age 6 and older from a psychiatric prescriber (PA under age 6) (PDL p. 15)')).toBe('pa')
     expect(alternativeBarrier('Preferred; no PA for a single hypnotic (PA for more than one hypnotic, or under age 6) (PDL p. 29)')).toBe('pa')

@@ -479,7 +479,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-10-22',
   },
   {
-    matches: /^(?!\s*risperdal)(?!.*\bbrand\b)(?!.*(consta|microsphere|perseris|uzedy|rykindo|inject|solution|odt|disintegrat|extended|seroquel|zyprexa|abilify)).*(risperidone)/i,
+    matches: /^(?!\s*risperdal)(?!.*\bbrand\b)(?!.*(consta|microsphere|perseris|uzedy|rykindo|inject|intramuscular|subcutaneous|vial|long-acting|solution|odt|disintegrat|extended|seroquel|zyprexa|abilify)).*(risperidone)/i,
     goodRxSlug: 'risperidone',
     goodRxParams: 'label_override=risperidone&form=tablet&dosage=1mg&quantity=60',
     goodRxPrice: { price: 29.9, quantity: '60 tablets, 1mg' },

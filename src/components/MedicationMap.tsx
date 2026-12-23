@@ -73,7 +73,9 @@ const reducedMotion = () =>
 export function stateLine(s: MedState): string {
   const n = s.plans.length
   const clean = s.counts.preferred + s.counts.alternative
-  const pick = s.counts.preferred === n ? 'preferred pick on every plan' : s.counts.preferred ? `preferred pick on ${s.counts.preferred}` : 'not the preferred pick'
+  const picks = s.counts.preferred + s.conditionalPicks
+  const some = s.conditionalPicks ? ` (PA for some patients on ${s.conditionalPicks})` : ''
+  const pick = picks === n ? `preferred pick on every plan${some}` : picks ? `preferred pick on ${picks}${some}` : 'not the preferred pick'
   return `Covered, no PA on ${clean} of ${n} · ${pick}`
 }
 
@@ -145,7 +147,7 @@ function StatStrip({ map }: { map: MedMap }) {
         <strong>
           {map.label}: covered without PA on {map.totals.preferred + map.totals.alternative} of {n} plans
         </strong>{' '}
-        in {map.states.length} states · preferred pick on {map.totals.preferred}
+        in {map.states.length} states · preferred pick on {map.totals.preferred + map.conditionalPicks}
         {parts.map((s) => (
           <span key={s}>
             {' '}
