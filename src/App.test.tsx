@@ -577,7 +577,8 @@ describe('FirstPassRx app', () => {
     render(<App />)
     const heading = await screen.findByRole('heading', { name: /^raloxifene$/ })
     const hero = heading.closest('.doc') as HTMLElement
-    await user.click(within(hero).getByRole('button', { name: /request pa/i }))
+    // The pick's button comes first; brand Evista below it has its own.
+    await user.click(within(hero).getAllByRole('button', { name: /request pa/i })[0]!)
     expect(within(hero).getByText(/^Prior authorization request: raloxifene/)).toBeVisible()
   })
 
