@@ -3235,6 +3235,7 @@ def extract_arkansas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 ID_FLAGS = {"CC", "QTY", "AGE", "DS", "PC", "PAD", "NR"}
 ID_FLAG_RE = re.compile(r"\{([A-Z, ]+)\}")
 ID_WRAP_START_RE = re.compile(r"(?:fumarate|disoproxil|alafenamide|solution|suspension|injection|pack)\b")
+ID_DIAGNOSIS_ONLY_RE = re.compile(r"ICD-10 diagnosis of [^.]*\bsubmitted with pharmacy claim")
 
 
 def page_spans_marked(page: Any) -> list[tuple]:
@@ -3311,7 +3312,11 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
                 state.last, state.sub = {}, None
             state.heading_y = g["y"]
             continue
-        if text.startswith("Non-Preferred Agents") or text.startswith("Additional Criteria"):
+        if text.startswith("Non-Preferred Agents"):
+            # "Non-Preferred Agents CC" (pp.3-4): that class code is about this column only.
+            state.box.setdefault("nonpref_only", set()).update(_id_split_flags(text)[1])
+            continue
+        if text.startswith("Additional Criteria"):
             continue
         if not state.box["name"]:
             raise ValueError(f"Idaho product before any class on page {page}: {text}")
@@ -3346,6 +3351,23 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
         state.last[col] = item
 
 
+def _id_criteria_spare_preferred(criteria: list[str]) -> bool:
+    """True when the class's criteria ask nothing of a preferred product beyond a diagnosis code on the
+    claim (p.1: "Some preferred agents require an ICD-10 diagnosis code") and say so: every block is for
+    non-preferred agents, a diagnosis code, a form link, or an age, quantity or medical-benefit limit.
+    """
+    spared = False
+    for block in criteria:
+        head, *asks = [part.strip() for part in block.split("\uf076")]
+        if head.startswith("Criteria for Non-Preferred Agent") or (
+                head.startswith(("Clinical Criteria", "Criteria for Preferred Agent"))
+                and asks and all(ID_DIAGNOSIS_ONLY_RE.fullmatch(ask) for ask in asks)):
+            spared = True
+        elif not head.startswith(("Link to", "Age Limit", "Quantity Limit", "PAD Criteria")):
+            return False
+    return spared
+
+
 def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     mapping = {"QTY": "QL", "AGE": "AGE"}
@@ -3355,7 +3377,13 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         flags += [f for f in sub["flags"] if f not in flags]
         # CC (class/clinical criteria), DS (drug-specific) and PC (criteria for a preferred agent)
         # are prior-authorization criteria; QTY and AGE are quantity and age limits (PDL p.1 legend).
-        codes = flags + [f for f in box["flags"] if f not in flags]
+        class_codes = [f for f in box["flags"] if f not in flags]
+        dropped: list[str] = []
+        if item["col"] == "pref":
+            spared = {"CC", "DS", "PC"} if _id_criteria_spare_preferred(box["criteria"]) else box.get("nonpref_only", set())
+            dropped = [f for f in class_codes if f in spared]
+            class_codes = [f for f in class_codes if f not in spared]
+        codes = flags + class_codes
         out = []
         for code in codes:
             flag = "PA" if code in {"CC", "DS", "PC"} else mapping.get(code)
@@ -3371,6 +3399,8 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         raw = " | ".join([t for t in (box["name"], sub["name"]) if t] + [
             item["text"], "Preferred Agents" if item["col"] == "pref" else "Non-Preferred Agents"])
         extra = {"subsection": sub["name"]} if sub["name"] else {}
+        if dropped and "PA" not in out:
+            extra["classCriteria"] = True  # the audit reads a PA claim here as unsettled, not as wrong
         rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, out, raw, page=item["page"], **extra))
     return rows
 
@@ -3423,6 +3453,9 @@ def extract_idaho_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
 MT_MARK_RE = re.compile(r"(?<![\d.])([%#@*]+)(1?)(?=\s|$|[)/])")
 MT_CLASS_PA_RE = re.compile(r"clinical criteria appl(?:y|ies) to (?:this |the )?class", re.I)
 MT_CLASS_QL_RE = re.compile(r"quantity limits? appl(?:y|ies) to (?:this |the )?class", re.I)
+# "Requires clinical PA if > 26 years old." / "PA for class required for members eight and under"
+MT_AGE_NOTE_RE = re.compile(r"(?=.*\b(?:requires?\b.*\bPA|PA\b.*\brequired)\b).*\b(?:years? old|years of age|and under|and younger|and older)\b", re.I)
+MT_AGE_NAME_RE = re.compile(r"\([<>]=?\s*\d+\s*y\.?o\.?\)", re.I)
 
 
 def _mt_split_marks(text: str) -> tuple[str, list[str], list[str]]:
@@ -3529,6 +3562,14 @@ def montana_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 flags.append("QL")
         notes += [f"class note: {n}" for n in class_notes]
         preferred = item["col"] == 0
+        # Only where age is the sole reason for PA: a segment starting "PA" reads as a conditional PA.
+        if preferred and "PA" not in flags:
+            ages = [n for n in class_notes if MT_AGE_NOTE_RE.search(n)]
+            if MT_AGE_NAME_RE.search(drug):
+                ages.append("preferred only for the age in its name")
+            if ages:
+                flags.append("PA")
+                notes += [f"PA age condition: {n}" for n in ages]
         raw = " | ".join([t for t in (box["name"], item["sub"]) if t] + [
             item["text"], ["Preferred Agents", "Non-Preferred", "Non-Preferred Cont."][item["col"]]])
         extra = {"subsection": item["sub"]} if item["sub"] else {}

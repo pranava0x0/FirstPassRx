@@ -1663,13 +1663,47 @@ class IdahoPdl(unittest.TestCase):
         self.assertEqual((fentanyl['status'], fentanyl['flags']), ('Non-preferred', ['PA']))
         self.assertIn('codes: CC', fentanyl['notes'])
         oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
-        self.assertEqual((oxy['section'], oxy['flags']), ('ANALGESICS, OPIOID – SHORT-ACTING', ['PA', 'QL']))
+        self.assertEqual(oxy['section'], 'ANALGESICS, OPIOID – SHORT-ACTING')
         biktarvy = rows['BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)']
         self.assertEqual((biktarvy['status'], biktarvy['flags'], biktarvy['subsection']),
                          ('Preferred', [], 'Combination Products – Multiple Classes'))
         self.assertEqual(rows['efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)']['status'], 'Non-preferred')
         repatha = rows['REPATHA sureclick, syringe (evolocumab)']
         self.assertEqual((repatha['status'], repatha['flags']), ('Preferred', ['PA']))
+
+    def test_a_class_code_marked_on_the_non_preferred_column_leaves_preferred_products_without_pa(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
+        self.assertEqual(oxy['flags'], ['QL'])
+        self.assertIn('class codes: CC, QTY', oxy['notes'])
+
+    def criteria_page(self, *criteria: str) -> list[dict]:
+        return [seg(35.8, 124, 'STIMULANTS AND RELATED DRUGS {CC}'),
+                seg(90.4, 136, 'Preferred Agents'), seg(260.6, 136, 'Non-Preferred Agents'),
+                seg(35.8, 147, 'dexmethylphenidate IR'), seg(216.0, 147, 'ZENZEDI (dextroamphetamine)'),
+                seg(35.8, 159, 'modafinil {PC}'),
+                *(seg(396.0, 171 + 12 * i, text) for i, text in enumerate(criteria))]
+
+    def test_diagnosis_code_and_non_preferred_criteria_are_not_pa_for_preferred_products(self) -> None:
+        state = P.IdahoState()
+        claim = 'member’s record or submitted with pharmacy claim'
+        P.parse_idaho_segments(self.criteria_page(
+            '■ Clinical Criteria', f'\uf076 ICD-10 diagnosis of ADHD in {claim}',
+            '■ Criteria for Non-Preferred Agent', '\uf076 Adequate trial and failure of a preferred agent',
+            '■ Link to PA Form for Oxybate Salts'),
+            lambda g: g['text'].startswith('STIMULANTS'), self.COLS, state, 40)
+        rows = {r['drug']: r['flags'] for r in P.idaho_rows(state.items)}
+        self.assertEqual(rows, {'dexmethylphenidate IR': [], 'ZENZEDI (dextroamphetamine)': ['PA'], 'modafinil': ['PA']})
+        self.assertTrue(P.idaho_rows(state.items)[0]['classCriteria'])
+
+    def test_a_pa_form_or_chart_notes_still_apply_to_preferred_products(self) -> None:
+        for criteria in (('■ Link to PA Form for Growth Hormone',),
+                         ('■ Criteria for Preferred Agent', '\uf076 Submission of chart notes documenting diagnosis',
+                          '■ Criteria for Non-Preferred Agent', '\uf076 Trial of a preferred agent')):
+            state = P.IdahoState()
+            P.parse_idaho_segments(self.criteria_page(*criteria), lambda g: g['text'].startswith('STIMULANTS'),
+                                   self.COLS, state, 40)
+            self.assertEqual(P.idaho_rows(state.items)[0]['flags'], ['PA'], criteria)
 
     def test_products_need_a_class(self) -> None:
         with self.assertRaises(ValueError):
@@ -1732,6 +1766,24 @@ class MontanaPdl(unittest.TestCase):
         self.assertEqual((estradiol['status'], estradiol['flags'], estradiol['subsection']),
                          ('Preferred', [], 'TRANSDERMAL'))
         self.assertEqual(estradiol['section'], 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL')
+
+    def test_age_conditions_in_limitations_and_names_are_pa(self) -> None:
+        b, i = 'Calibri-Bold', 'Calibri-Italic'
+        table = lambda y, name, note, preferred, other: [
+            mt_seg(36.0, y, name, b), mt_seg(37.4, y + 16, 'Preferred Agents', b), mt_seg(217.4, y + 16, 'Non-Preferred', b),
+            mt_seg(343.4, y + 16, 'Non-Preferred Cont.', b), mt_seg(469.4, y + 16, 'Limitations', b),
+            mt_seg(37.4, y + 32, preferred), mt_seg(217.4, y + 32, other, i), mt_seg(469.4, y + 32, note, b)]
+        rows = {r['drug']: r for r in self.rows([
+            *table(100, 'TOPICAL RETINOIDS', 'Requires clinical PA if > 26 years old.', 'adapalene gel 0.3% Rx', 'Aklief'),
+            *table(200, 'ATYPICAL ANTIPSYCHOTICS', 'PA for class required for members eight and under', 'risperidone tablet', 'Caplyta'),
+            *table(300, 'CORTICOSTEROIDS INHALED', 'N/A', 'fluticasone HFA 44mcg (<=5y.o.)', 'fluticasone HFA 44mcg (>=6y.o.)')])}
+        self.assertEqual(rows['adapalene gel 0.3% Rx']['flags'], ['PA'])
+        self.assertIn('; PA age condition: Requires clinical PA if > 26 years old.', rows['adapalene gel 0.3% Rx']['notes'])
+        self.assertIn('; PA age condition: PA for class required for members eight and under', rows['risperidone tablet']['notes'])
+        self.assertIn('; PA age condition: preferred only for the age in its name', rows['fluticasone HFA 44mcg (<=5y.o.)']['notes'])
+        # a non-preferred product needs PA at every age
+        self.assertNotIn('PA age condition', rows['Aklief']['notes'])
+        self.assertNotIn('PA age condition', rows['fluticasone HFA 44mcg (>=6y.o.)']['notes'])
 
     def test_products_need_a_table(self) -> None:
         with self.assertRaises(ValueError):
