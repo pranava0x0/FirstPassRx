@@ -37304,6 +37304,576 @@
           "definition": "Must fail a preferred drug first before the plan covers this one."
         }
       ]
+    },
+    {
+      "id": "pa-constipation",
+      "label": "PA · Constipation and IBS-C",
+      "stateCode": "PA",
+      "region": "Pennsylvania",
+      "topicId": "constipation",
+      "topic": "Constipation and IBS-C",
+      "classNoun": "Prescription type",
+      "unitNoun": "medication",
+      "tagline": "",
+      "dataStatus": "mixed",
+      "lastUpdated": "2026-12-23",
+      "capturedAt": "2026-12-23",
+      "payers": [
+        {
+          "id": "pa-medicaid",
+          "aka": "Statewide PDL binds fee-for-service and every Pennsylvania Medicaid managed care plan statewide (Physical HealthChoices + Community HealthChoices): same preferred/non-preferred status and PA criteria; each MCO runs its own PA intake (DHS MA Bulletin 2022-12-09)",
+          "name": "PA Medical Assistance Statewide Preferred Drug List (Fee-for-Service)",
+          "shortName": "PA Medicaid FFS",
+          "pbm": "OptumRx, Inc. (negotiates supplemental rebates / P&T support for DHS)",
+          "productName": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026 v11",
+          "marketSegment": "medicaid-ffs",
+          "formularyId": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+          "formularyUrl": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "id": "ibx-commercial",
+          "name": "Independence Blue Cross (Commercial)",
+          "shortName": "Independence Blue Cross",
+          "pbm": "FutureScripts (IBX's PBM subsidiary)",
+          "productName": "Select Drug Program® Formulary",
+          "marketSegment": "commercial-employer",
+          "formularyId": "Select Drug Program® Formulary",
+          "formularyUrl": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "id": "highmark-bcbs",
+          "name": "Highmark Blue Cross Blue Shield (Commercial)",
+          "shortName": "Highmark BCBS",
+          "pbm": "Prime Therapeutics (Highmark is a Prime owner-member Blue plan)",
+          "productName": "Highmark Comprehensive Formulary (Drug Search)",
+          "marketSegment": "commercial-employer",
+          "formularyId": "Highmark Comprehensive Formulary - Drug Search (therapeutic-class pages; formulary effective 10/16/2026)",
+          "formularyUrl": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "id": "constipation-laxative",
+          "name": "Osmotic laxatives",
+          "shortName": "Osmotic laxative",
+          "plainName": "Laxative powder or liquid",
+          "description": "Osmotic laxatives used long term: polyethylene glycol 3350 powder and lactulose solution. Not bowel preparations with electrolytes, stimulant laxatives or stool softeners.",
+          "plainDescription": "A powder or liquid that draws water into the bowel so stool is softer and easier to pass.",
+          "indication": "Chronic constipation",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "id": "constipation-secretagogue",
+          "name": "Secretagogues for CIC and IBS-C",
+          "shortName": "Secretagogue",
+          "plainName": "Prescription constipation pill",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
+          "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10",
+            "dailymed-ibsrela"
+          ]
+        },
+        {
+          "id": "constipation-prokinetic",
+          "name": "Prokinetic (prucalopride)",
+          "shortName": "Prucalopride",
+          "plainName": "Pill that helps the bowel push",
+          "description": "Prucalopride (Motegrity), a serotonin 5-HT4 agonist approved for chronic idiopathic constipation in adults. Not approved for IBS-C.",
+          "plainDescription": "A once-a-day pill that makes the bowel muscles move stool along.",
+          "indication": "Chronic idiopathic constipation",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "classId": "constipation-laxative",
+          "preferredAgent": {
+            "inn": "Polyethylene glycol 3350 powder",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "17 g",
+            "sig": "17 g (one capful) dissolved in 4 to 8 oz of a beverage by mouth once daily. The over-the-counter label covers age 17 and older and says not to use it longer than 1 week without a doctor; longer use is the prescriber's decision. Not for people with kidney disease unless a doctor advises it.",
+            "sigShort": "17 g in 4-8 oz once daily",
+            "plainSig": "Stir one capful into a drink once a day. It can take 1 to 3 days to work."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not a PDL class; coverage not confirmed",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "The Pennsylvania PDL has no osmotic laxative class. Dosing from the MiraLAX OTC label (DailyMed set 0a5b2121-928f-8f49-e063-6394a90a8aaf).",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10",
+            "dailymed-miralax-otc"
+          ],
+          "coverageSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "pa-medicaid"
+        },
+        {
+          "classId": "constipation-secretagogue",
+          "preferredAgent": {
+            "inn": "Lubiprostone capsule",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "24 mcg",
+            "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+            "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+            "plainSig": "One capsule twice a day with food and water."
+          },
+          "preferredRestriction": "Prior authorization and quantity limit required (PDF p.25)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Preferred",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Linzess (linaclotide)",
+              "outcome": "pa",
+              "reason": "Preferred, with PA and quantity limit (PDF p.25)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Ibsrela (tenapanor)",
+              "outcome": "pa",
+              "reason": "Not preferred; requires prior authorization (PDF p.25)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Amitiza (brand lubiprostone)",
+              "outcome": "pa",
+              "reason": "Not preferred; requires prior authorization (PDF p.25)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.25: Linzess and lubiprostone are preferred with PA and QL. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10",
+            "dailymed-amitiza"
+          ],
+          "coverageSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "pa-medicaid"
+        },
+        {
+          "classId": "constipation-prokinetic",
+          "preferredAgent": {
+            "inn": "Prucalopride tablet",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "2 mg",
+            "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+            "sigShort": "2 mg daily (1 mg if CrCl <30)",
+            "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+          },
+          "preferredRestriction": "Prior authorization and quantity limit required (PDF p.25)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Preferred",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Motegrity (brand prucalopride)",
+              "outcome": "pa",
+              "reason": "Not preferred; requires prior authorization (PDF p.25)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.25: prucalopride is preferred with PA and QL. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10",
+            "dailymed-motegrity"
+          ],
+          "coverageSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "pa-medicaid"
+        },
+        {
+          "classId": "constipation-laxative",
+          "preferredAgent": {
+            "inn": "Lactulose solution",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "10 g/15 mL",
+            "sig": "15 to 30 mL (10 to 20 g) by mouth once daily; may increase to 60 mL daily. It can take 24 to 48 hours to work. Contraindicated in patients who need a low-galactose diet.",
+            "sigShort": "15-30 mL once daily (max 60 mL)",
+            "plainSig": "Take the liquid once a day. It can take a day or two to work."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "G (generic)",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Lactulose packets",
+              "outcome": "pa",
+              "reason": "PA on the list, NPD tier (PDF p.59)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.59: lactulose solution is a generic-tier drug; lactulose packets are NPD with PA. PEG 3350 oral powder is listed only as a $0 preventive bowel preparation before colonoscopy, ages 45 to 75 (PDF p.4). Dosing from the lactulose solution label (DailyMed set 0f19e4ed-c90a-4330-a7fa-bf911aa98f09).",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07",
+            "dailymed-lactulose-solution"
+          ],
+          "coverageSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ibx-commercial"
+        },
+        {
+          "classId": "constipation-secretagogue",
+          "preferredAgent": {
+            "inn": "Lubiprostone capsule",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "24 mcg",
+            "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+            "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+            "plainSig": "One capsule twice a day with food and water."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "G (generic)",
+          "alternatives": [
+            {
+              "drug": "Linzess (linaclotide)",
+              "note": "Preferred brand (PDF p.59)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "paRequired": [
+            {
+              "drug": "Trulance (plecanatide)",
+              "outcome": "pa",
+              "reason": "PA on the list, NPD tier (PDF p.60)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Ibsrela (tenapanor)",
+              "outcome": "pa",
+              "reason": "PA on the list, NPD tier (PDF p.59)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Amitiza (brand lubiprostone)",
+              "outcome": "pa",
+              "reason": "PA on the list, NPD tier (PDF p.58)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.58-60: lubiprostone generic; Linzess preferred brand; Amitiza, Ibsrela and Trulance NPD with PA. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07",
+            "dailymed-amitiza"
+          ],
+          "coverageSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ibx-commercial"
+        },
+        {
+          "classId": "constipation-prokinetic",
+          "preferredAgent": {
+            "inn": "Prucalopride tablet",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "2 mg",
+            "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+            "sigShort": "2 mg daily (1 mg if CrCl <30)",
+            "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "G (generic)",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Motegrity (brand prucalopride)",
+              "outcome": "pa",
+              "reason": "PA on the list, NPD tier (PDF p.59)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.59-60: prucalopride is generic with no restriction; Motegrity is NPD with PA. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07",
+            "dailymed-motegrity"
+          ],
+          "coverageSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ibx-commercial"
+        },
+        {
+          "classId": "constipation-laxative",
+          "preferredAgent": {
+            "inn": "Polyethylene glycol 3350 powder",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "17 g",
+            "sig": "17 g (one capful) dissolved in 4 to 8 oz of a beverage by mouth once daily. The over-the-counter label covers age 17 and older and says not to use it longer than 1 week without a doctor; longer use is the prescriber's decision. Not for people with kidney disease unless a doctor advises it.",
+            "sigShort": "17 g in 4-8 oz once daily",
+            "plainSig": "Stir one capful into a drink once a day. It can take 1 to 3 days to work."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not read from this plan's list; coverage not confirmed",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "The archived Highmark drug-search pages do not include the constipation drug classes, so nothing about this drug's coverage, tier or PA was read. Dosing from the MiraLAX OTC label (DailyMed set 0a5b2121-928f-8f49-e063-6394a90a8aaf).",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10",
+            "dailymed-miralax-otc"
+          ],
+          "coverageSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "highmark-bcbs"
+        },
+        {
+          "classId": "constipation-secretagogue",
+          "preferredAgent": {
+            "inn": "Lubiprostone capsule",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "24 mcg",
+            "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+            "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+            "plainSig": "One capsule twice a day with food and water."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not read from this plan's list; coverage not confirmed",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "The archived Highmark drug-search pages do not include the constipation drug classes, so nothing about this drug's coverage, tier or PA was read. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10",
+            "dailymed-amitiza"
+          ],
+          "coverageSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "highmark-bcbs"
+        },
+        {
+          "classId": "constipation-prokinetic",
+          "preferredAgent": {
+            "inn": "Prucalopride tablet",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "2 mg",
+            "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+            "sigShort": "2 mg daily (1 mg if CrCl <30)",
+            "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+          },
+          "preferredRestriction": null,
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not read from this plan's list; coverage not confirmed",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "The archived Highmark drug-search pages do not include the constipation drug classes, so nothing about this drug's coverage, tier or PA was read. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10",
+            "dailymed-motegrity"
+          ],
+          "coverageSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "highmark-bcbs-newtopics-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "highmark-bcbs"
+        }
+      ],
+      "references": [
+        {
+          "id": "pa-medicaid-next11-2026-10",
+          "label": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+          "publisher": "Pennsylvania Department of Human Services",
+          "type": "gov",
+          "url": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+          "effectiveDate": "2026-01-20",
+          "accessed": "2026-10-28"
+        },
+        {
+          "id": "ibx-commercial-ssris-source-2026-07",
+          "label": "Select Drug Program® Formulary",
+          "publisher": "Independence Blue Cross",
+          "type": "payer",
+          "url": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-07-25"
+        },
+        {
+          "id": "highmark-bcbs-newtopics-2026-10",
+          "label": "Highmark Comprehensive Formulary - Drug Search (therapeutic-class pages; formulary effective 10/16/2026)",
+          "publisher": "Highmark Blue Cross Blue Shield",
+          "type": "payer",
+          "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260",
+          "effectiveDate": "2026-10-16",
+          "accessed": "2026-10-21"
+        },
+        {
+          "id": "dailymed-ibsrela",
+          "label": "DailyMed: Ibsrela (tenapanor) FDA label",
+          "publisher": "NIH / NLM DailyMed (FDA label)",
+          "type": "gov",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2102da5f-a1a0-4ac7-a1f6-38698cf7273a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-miralax-otc",
+          "label": "DailyMed: MiraLAX (polyethylene glycol 3350) over-the-counter FDA label",
+          "publisher": "NIH / NLM DailyMed (FDA label)",
+          "type": "gov",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a5b2121-928f-8f49-e063-6394a90a8aaf",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-amitiza",
+          "label": "DailyMed: Amitiza (lubiprostone) FDA label",
+          "publisher": "NIH / NLM DailyMed (FDA label)",
+          "type": "gov",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=164a2b47-0a52-4bb4-9e71-5342c2e951f4",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-motegrity",
+          "label": "DailyMed: Motegrity (prucalopride) FDA label",
+          "publisher": "NIH / NLM DailyMed (FDA label)",
+          "type": "gov",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bca1e4c6-4b2b-4876-8ab3-654629c4ff1b",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-lactulose-solution",
+          "label": "DailyMed: lactulose oral solution FDA label",
+          "publisher": "NIH / NLM DailyMed (FDA label)",
+          "type": "gov",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f19e4ed-c90a-4330-a7fa-bf911aa98f09",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Prior authorization (PA)",
+          "short": "Insurer sign-off first",
+          "definition": "Insurer sign-off needed before the drug is covered."
+        },
+        {
+          "term": "Step therapy",
+          "short": "Try a preferred drug first",
+          "definition": "Must fail a preferred drug first before the plan covers this one."
+        },
+        {
+          "term": "Chronic idiopathic constipation (CIC)",
+          "short": "Long-term constipation with no found cause",
+          "definition": "Constipation that keeps going and is not explained by another illness or a medicine."
+        },
+        {
+          "term": "IBS-C",
+          "short": "Irritable bowel syndrome with constipation",
+          "definition": "Belly pain that comes with hard or infrequent stools."
+        }
+      ]
     }
   ]
 }
