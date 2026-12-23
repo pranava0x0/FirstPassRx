@@ -82,6 +82,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   the linked PA bulletin was not opened. Neither state has a row reader, so audit-cells skips both.
   Agent-written sigs that matched no old label row were fixed; re-check the rest of the new picks.
   **Impact: medium. Effort: medium.**
+- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
+  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
+  as a current PA claim. **Impact: low. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
