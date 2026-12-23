@@ -568,6 +568,14 @@ describe('PA criteria and submission validation', () => {
     expect(() => buildGuideView(g)).toThrow(/criteria have no criteriaSourceIds/)
   })
 
+  // Codex review, PR 54: a re-cited record kept its old coverage link, so the card pointed at
+  // documents that did not show the row.
+  it('rejects a coverage source the record was not read from', () => {
+    const g = base()
+    g.records[0]!.coverageSourceIds = [g.references.find((x) => !g.records[0]!.sourceIds.includes(x.id))!.id]
+    expect(() => buildGuideView(g)).toThrow(/is not in sourceIds/)
+  })
+
   // Codex review, PR 21: a missing/misspelled mode silently became "any".
   it('rejects plan criteria without an exact criteriaMode', () => {
     for (const mode of [undefined, 'ANY', 'some']) {
