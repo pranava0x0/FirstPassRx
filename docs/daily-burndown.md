@@ -78,6 +78,27 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
    days; older ones merge at the start of the next run (step 2). Disclose models in the PR body per `~/Projects/CLAUDE.md` (no AI
    co-author trailers).
 
+## One commit per kind of change
+
+Reviewers go commit by commit and send each kind to the check that can judge it (user, 2026-12-22:
+reduce test and review time). Put the kind first in the subject and do not mix kinds in one commit.
+
+| Subject starts | What it holds | Review |
+|---|---|---|
+| `state:` | a state landing | `node scripts/audit-cells.mjs --state=XX` plus one reviewer |
+| `topic:` | a new topic across states | audit-cells per state plus one reviewer |
+| `records:` | corrections to existing records | the reviewer checks the flips in the digest against sources |
+| `sigs:` | label-sig rows and their replay | a label fact-check of the changed rows only |
+| `cash:` | price rules and snapshots | one reviewer over the rule hits that changed |
+| `code:` | app and script behaviour | one reviewer that runs the functions over the dataset |
+| `reader:` | `source_rows.py` and row floors | row counts and a few pages by eye |
+| `docs:` | docs and backlog only | none |
+
+Before review: `node scripts/review-digest.mjs --base=origin/main` goes in the PR body under
+"What changed in the data" ([how](review-digest.md)), with the audit-cells summary line of each
+touched state. No clinical reviewer when no record changed. During work, `npm run test:changed` runs
+the tests a scoped change needs; it is not the ship gate, `npm test` and `check:push` are.
+
 ## Queue (top = next)
 
 State pass, 2026-12-22: 30 jurisdictions and 910 guides; the twelve new states have all 31 topics. Next in order: (1) gather the
