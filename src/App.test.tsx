@@ -594,12 +594,12 @@ describe('FirstPassRx app', () => {
   it.each([
     ['il-sleep-anxiety', 'dora', 'Belsomra'],
     ['il-testosterone', 'testosterone', 'Testosterone cypionate injection'],
-  ])('does not offer an unconfirmed preferred-agent PA for %s', async (guide, drugClass, name) => {
+  ])('offers the PA request for a non-preferred Aetna Illinois pick (PDL p.2): %s', async (guide, drugClass, name) => {
     window.history.replaceState({}, '', `/?guide=${guide}&plan=aetna-better-health-il&class=${drugClass}`)
     render(<App />)
     const heading = await screen.findByRole('heading', { name })
     const hero = heading.closest('.recommendation-hero') as HTMLElement
-    expect(within(hero).queryByRole('button', { name: /request pa/i })).not.toBeInTheDocument()
+    expect(within(hero).getByRole('button', { name: /request pa/i })).toBeInTheDocument()
   })
 
   it('shows the source-confirmed Tier 4 Provera as an alternative without a PA request', async () => {

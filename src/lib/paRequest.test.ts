@@ -450,6 +450,14 @@ describe('preferredNeedsPa', () => {
     ['No PA flag printed (unconfirmed PA convention); prior authorization required under a separately cited policy.', true],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
+  it('dataset: Aetna Illinois non-preferred picks need a request (PDL p.2)', () => {
+    const find = (g: string, c: string) =>
+      (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+        .find((x) => x.id === g)!.records.find((x) => x.payerId === 'aetna-better-health-il' && x.classId === c)!
+    expect(preferredNeedsPa(find('il-sleep-anxiety', 'dora'))).toBe(true)
+    expect(preferredNeedsPa(find('il-testosterone', 'testosterone'))).toBe(true)
+  })
+
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
     const { default: raw } = await import('../data/formulary.json')
     const find = (g: string, p: string, c: string) =>
@@ -461,8 +469,6 @@ describe('preferredNeedsPa', () => {
     expect(preferredNeedsPa(find('ma-osteoporosis', 'masshealth', 'serm'))).toBe(false)
     expect(preferredNeedsPa(find('md-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
     expect(preferredNeedsPa(find('dc-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
-    expect(preferredNeedsPa(find('il-sleep-anxiety', 'aetna-better-health-il', 'dora'))).toBe(false)
-    expect(preferredNeedsPa(find('il-testosterone', 'aetna-better-health-il', 'testosterone'))).toBe(false)
   })
   it('follows an explicit preferredPaRequired over the restriction text', () => {
     const brandOnly = 'The brand-name product carries "#" (brand requires PA); the generic tablet is covered without PA.'
