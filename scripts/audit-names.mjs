@@ -137,6 +137,9 @@ export function auditRowNames(listed) {
   // would otherwise read as part of the name.
   if (row.layout === 'nebraska-pdl-mupdf' && /,\s*GEL[- ]PUMP\b/.test(row.drug ?? ''))
     names.push(row.drug.replace(/\([^)]*\)/g, ' ').replace(/,\s*GEL[- ]PUMP\b/, ''))
+  // West Virginia lists a product's forms after its name ("sumatriptan injection pens, ..., vials").
+  if (row.layout === 'westvirginia-pdl-mupdf' && /,\s*vials\b/i.test(row.drug ?? ''))
+    names.push(row.drug.replace(/,\s*vials\b/i, ''))
   return names
 }
 
@@ -218,7 +221,14 @@ export function formlessRowAnswers(claimedForms, row, claim = '') {
 }
 
 // The route a row's own wording or Virginia's heading gives, for a row that names no form.
+// Brands a list may print with no route or form, each sold one way only.
+const BRAND_FORMS = [[/\b(?:onzetra|tosymra)\b/i, 'nasal'], [/\bzembrace\b/i, 'inject']]
+
 export function headingForm(row) {
+  const brandForm = BRAND_FORMS.find(([brand]) => brand.test(row.drug ?? ''))
+  if (brandForm) return brandForm[1]
+  // Idaho states the form in the shaded subclass row ("Injectable (Maintenance Treatment)").
+  if (row.layout === 'idaho-pdl-mupdf' && /^Injectable\b/.test(row.subsection ?? '')) return 'inject'
   // "methylphenidate transdermal" names no form word, and is not a tablet.
   if (/\btransdermal\b/i.test(row.drug ?? '')) return 'patch'
   if (row.layout !== 'virginia-pdl-criteria-mupdf') return undefined

@@ -88,4 +88,6 @@ test('the registry records which reader produced an edition and keeps it without
   const [built] = buildRegistry({ guides: [guide] }, manifest, index, {})
   assert.deepEqual([built.reader, built.readerSignature], ['extract_generic_pdf', 'sig'])
   assert.deepEqual(buildRegistry({ guides: [guide] }, manifest, {}, {}, [built]), [built])
+  const unstamped = { [url]: { sha256: 'abc', layout: 'tiered' } }
+  assert.deepEqual(buildRegistry({ guides: [guide] }, manifest, unstamped, {}, [built]), [built])
 })

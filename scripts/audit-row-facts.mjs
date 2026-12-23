@@ -49,6 +49,8 @@ export function rowFacts(row) {
     requiresPolicyReview: row.requiresPolicyReview === true,
     // Criteria printed for the whole class, which the product's own row does not repeat.
     classCriteria: row.classCriteria === true,
+    // Only set when true: facts are part of each reviewed check's fingerprint.
+    ...(row.diagnosisCodeOnly === true && { diagnosisCodeOnly: true }),
     // A preferred brand whose own generic the list treats as non-preferred (Connecticut's bold rows).
     genericNonPreferred: row.genericNonPreferred === true,
     tier: numericTier,
