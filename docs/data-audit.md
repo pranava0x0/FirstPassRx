@@ -101,7 +101,9 @@ through the guide's `references`. A drug string is split into targets (and/or/`;
 strengths are stripped, ER/XR/XL/CR/SR/LA fold to one modifier, and rows match by exact name+modifier
 first, then same-name-different-form, then partial. Parenthetical names are fallback aliases only (so
 `(generic Crestor)` never swaps a generic claim for the brand row). Strength numbers narrow
-multi-row matches. Brand and generic names on a row both count.
+multi-row matches. Brand and generic names on a row both count. A claim written "(generic X)" keeps
+only the rows the list marks as the generic of X (`genericReference`: Nebraska, Virginia), when any
+does; "Xopenex" and "Xopenex HFA" are different references.
 
 | status | meaning |
 |---|---|

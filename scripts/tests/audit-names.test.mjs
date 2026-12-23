@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from '../audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference } from '../audit-names.mjs'
 
 test('electrolytes survive salt removal without changing losartan potassium into potassium replacement', () => {
   assert.equal(auditDrugText('potassium chloride oral er tablet'), 'potassiumchloride oral er tablet')
@@ -143,4 +143,15 @@ test('Virginia criteria rows do not turn a reference brand or a separately liste
   assert.ok(auditRowNames({ drug: 'amphetamine salts combo XR', layout })[0].startsWith('amphetamine-dextroamphetamine'))
   const onlyAg = auditRowNames({ drug: 'quetiapine ER (authorized generic only)', layout })
   assert.deepEqual(onlyAg, ['quetiapine ER (authorized generic only)'])
+})
+
+test('the "(generic X)" brand tells apart rows that share a molecule', () => {
+  assert.deepEqual(claimedReferences('tretinoin (generic Avita, Retin- A) cream'), ['avita', 'retin-a'])
+  assert.deepEqual(claimedReferences('Albuterol HFA 90 mcg'), [])
+  const row = (genericReference) => ({ row: { genericReference } })
+  const match = { exact: [row('Proventil HFA'), row('ProAir HFA and Ventolin HFA'), row(undefined)], form: [], partial: [] }
+  assert.deepEqual(narrowByReference(match, claimedReferences('albuterol HFA (generic Proventil HFA)')).exact, [match.exact[0]])
+  assert.deepEqual(narrowByReference(match, claimedReferences('albuterol HFA (generic of Ventolin HFA)')).exact, [match.exact[1]])
+  // "Ventolin" is not the listed "Ventolin HFA", so nothing is dropped.
+  assert.deepEqual(narrowByReference(match, ['ventolin']), match)
 })
