@@ -91,7 +91,7 @@ If the user then wants the gaps *filled*, hand off to the `formulary-data` skill
   in a real logged-in Chrome session — plain `fetch()` gets timed out/blocked on the first two, and
   the third renders its results table client-side via JS so a plain fetch only ever sees an empty
   shell. Same "looks dead but isn't" pattern as GoodRx/Cost Plus/`fm.formularynavigator.com`/
-  `uhcprovider.com` (see CLAUDE.md). Until `trace-sources.mjs` gets a host allowlist for these (see
+  `uhcprovider.com` (see `docs/lessons/sources-and-readers.md`). Until `trace-sources.mjs` gets a host allowlist for these (see
   backlog.md), treat any DEAD/DRIFT hit on these 3 hosts as needing a real-browser spot-check before
   logging it as a real gap — see issues.md's 2026-08-03 entry for the full verification.
 - **2026-08-05: `validate-links` flagged `hfs.illinois.gov/.../preferreddruglistprocess.html` as a

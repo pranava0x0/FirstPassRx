@@ -105,6 +105,6 @@ and declares a coverage `verification` state.
 The UI renders the citations and the state on each result; `npm test` enforces that every cell
 cites a resolvable source and that the verified MassHealth Ventolin BOGL finding stays intact.
 
-See [CLAUDE.md](CLAUDE.md) for engineering principles, [docs/design.md](docs/design.md) for the visual
+See [AGENTS.md](AGENTS.md) for engineering rules and [docs/lessons/](docs/lessons/) for project lessons, [docs/design.md](docs/design.md) for the visual
 identity, and [backlog.md](backlog.md) for what's next (omni-search, real sourced data, the
 "Automate PA Appeal" and biologics features that ship disabled today).
