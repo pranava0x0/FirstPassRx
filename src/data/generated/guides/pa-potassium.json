@@ -1,0 +1,250 @@
+{
+  "id": "pa-potassium",
+  "label": "PA · Potassium replacement",
+  "stateCode": "PA",
+  "region": "Pennsylvania",
+  "topicId": "potassium",
+  "topic": "Potassium replacement",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-22",
+  "capturedAt": "2026-12-22",
+  "payers": [
+    {
+      "id": "pa-medicaid",
+      "aka": "Statewide PDL binds fee-for-service and every Pennsylvania Medicaid managed care plan statewide (Physical HealthChoices + Community HealthChoices): same preferred/non-preferred status and PA criteria; each MCO runs its own PA intake (DHS MA Bulletin 2022-12-09)",
+      "name": "PA Medical Assistance Statewide Preferred Drug List (Fee-for-Service)",
+      "shortName": "PA Medicaid FFS",
+      "pbm": "OptumRx, Inc. (negotiates supplemental rebates / P&T support for DHS)",
+      "productName": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026 v11",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+      "formularyUrl": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ]
+    },
+    {
+      "id": "ibx-commercial",
+      "name": "Independence Blue Cross (Commercial)",
+      "shortName": "Independence Blue Cross",
+      "pbm": "FutureScripts (IBX's PBM subsidiary)",
+      "productName": "Select Drug Program® Formulary",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Select Drug Program® Formulary",
+      "formularyUrl": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+      "sourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ]
+    },
+    {
+      "id": "highmark-bcbs",
+      "name": "Highmark Blue Cross Blue Shield (Commercial)",
+      "shortName": "Highmark BCBS",
+      "pbm": "Prime Therapeutics (Highmark is a Prime owner-member Blue plan)",
+      "productName": "Highmark Comprehensive Formulary (Drug Search)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Highmark Drug Formulary Update - April 2026 (published June 2026); Commercial prior authorization policy changes",
+      "formularyUrl": "https://providers.highmark.com/content/dam/highmark/en/providerresourcecenter/pdfs/all/documents/pdfs/policies-and-programs/formulary-updates/2026/drug-formulary-update-april-2026.pdf",
+      "sourceIds": [
+        "highmark-bcbs-newtopics-2026-10-update"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "potassium-chloride",
+      "name": "Oral potassium chloride",
+      "shortName": "Potassium chloride",
+      "plainName": "Potassium replacement (oral)",
+      "description": "Oral potassium chloride only. Extended-release tablets, capsules, packets and liquids have product-specific administration instructions; do not automatically interchange them. Excludes potassium citrate, bicarbonate and IV products.",
+      "plainDescription": "Replaces potassium when food changes or a lower water-pill dose are not enough. Your dose depends on blood tests.",
+      "indication": "Treatment and prevention of hypokalemia",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride extended-release tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; coverage not confirmed",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Pennsylvania Statewide PDL v16 (Jan 2026) prints no potassium chloride line. Potassium hits on pp. 36, 38 are diclofenac potassium; p. 46 is the potassium-removing class (Lokelma, Veltassa), out of scope. FFS and MCO rules for drugs off the PDL are on separate pages not in the cited file. No barrier inferred. Pick is the label ER tablet from the brief; strength not printed, 20 mEq is the label prevention dose.",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "pa-medicaid"
+    },
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride extended-release tablet",
+        "brand": "Klor-Con",
+        "genericAvailable": true,
+        "strength": "20 mEq",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Generic",
+      "alternatives": [
+        {
+          "drug": "K-Tab (potassium chloride extended-release tablet)",
+          "note": "NPD tier, no PA printed",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Potassium chloride (generic, form not printed)",
+          "note": "G tier, no PA printed",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Pokonza (potassium chloride powder for solution)",
+          "outcome": "pa",
+          "reason": "Tier NPD; PA required (formulary p. 73)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Formulary printed p. 73 (PDF p. 74): 'klor-Con' and 'potassium chloride' are generic tier (G) with no requirements; K-Tab is NPD with no PA; Pokonza powder for solution is NPD with PA. The generic line prints no form or strength; the pick follows the Klor-Con ER tablet and the 20 mEq label dose. Potassium citrate, bicarbonate, K-Phos and Lokelma are out of scope. Edition effective October 1, 2026.",
+      "sourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "coverageSourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ibx-commercial"
+    },
+    {
+      "classId": "potassium-chloride",
+      "preferredAgent": {
+        "inn": "Potassium chloride extended-release tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mEq",
+        "sig": "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+        "sigShort": "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
+        "plainSig": "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Named as a preferred alternative (April 2026 update); tier not printed",
+      "alternatives": [
+        {
+          "drug": "Potassium chloride ER capsule",
+          "note": "Printed as a preferred alternative to Pokonza in the April 2026 update; tier not printed",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10-update"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Pokonza (potassium chloride oral solution)",
+          "outcome": "nonformulary",
+          "reason": "Not added to the formulary (April 2026 update, PDF pp. 4, 6, 8, 9)",
+          "sourceIds": [
+            "highmark-bcbs-newtopics-2026-10-update"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "April 2026 Highmark update (PDF pp. 4, 6, 8, 9): Pokonza (potassium chloride oral solution) was not added, and potassium chloride 20 mEq ER tablets and ER capsules are printed as its preferred alternatives. The update prints no tier for the generics and the full drug list was not read, so the record is partial.",
+      "sourceIds": [
+        "highmark-bcbs-newtopics-2026-10-update"
+      ],
+      "coverageSourceIds": [
+        "highmark-bcbs-newtopics-2026-10-update"
+      ],
+      "restrictionSourceIds": [
+        "highmark-bcbs-newtopics-2026-10-update"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "highmark-bcbs"
+    }
+  ],
+  "references": [
+    {
+      "id": "pa-medicaid-next11-2026-10",
+      "label": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+      "publisher": "Pennsylvania Department of Human Services",
+      "type": "gov",
+      "url": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+      "effectiveDate": "2026-01-20",
+      "accessed": "2026-10-28"
+    },
+    {
+      "id": "ibx-commercial-ssris-source-2026-07",
+      "label": "Select Drug Program® Formulary",
+      "publisher": "Independence Blue Cross",
+      "type": "payer",
+      "url": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-07-25"
+    },
+    {
+      "id": "highmark-bcbs-newtopics-2026-10-update",
+      "label": "Highmark Drug Formulary Update - April 2026 (published June 2026); Commercial prior authorization policy changes",
+      "publisher": "Highmark Blue Cross Blue Shield",
+      "type": "payer",
+      "url": "https://providers.highmark.com/content/dam/highmark/en/providerresourcecenter/pdfs/all/documents/pdfs/policies-and-programs/formulary-updates/2026/drug-formulary-update-april-2026.pdf",
+      "effectiveDate": null,
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
