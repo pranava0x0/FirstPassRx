@@ -8,6 +8,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
+- **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
+  antipsychotic audit rows and some Idaho claims moved to ambiguous; records unchanged.
 - **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
   ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
   Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
