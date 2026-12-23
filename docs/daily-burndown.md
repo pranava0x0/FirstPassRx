@@ -36,8 +36,8 @@ So:
 1. **Work state-major, payer-major.** One agent per payer document, extracting *every* topic
    still missing for that state in one read. Never one agent per (payer, class) cell. This is
    the shape `.claude/workflows/formulary-gather.js` already takes.
-2. **Use the local source cache before the network.** `sources/` (committed, deduped by git blob; ~1.1 GB on disk, 426
-   documents as of 2026-10-21) holds raw bytes for every cited URL; `sources/manifest.json`
+2. **Use the local source cache before the network.** `sources/` (committed, one file per sha256; ~0.5 GB on disk, 635
+   files as of 2026-12-23) holds raw bytes for every cited URL; `sources/manifest.json`
    maps URL → file + sha256. A new topic for a state whose payers are already archived is
    `pypdf` text extraction + a grep on local files (`pdftotext` isn't installed on this machine;
    search brand names too, e.g. ELIQUIS, not just apixaban). No fetch, often no agent at all.
