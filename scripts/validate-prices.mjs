@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Cash-price coverage + link validator for src/lib/cash.ts.
 //
-// Every GoodRx/Cost Plus price shown in the app is a snapshot (CLAUDE.md: capture dates, don't
+// Every GoodRx/Cost Plus price shown in the app is a snapshot (docs/lessons/cash-prices.md: capture dates, don't
 // bake volatile numbers as live fact) tied to an explicit CASH_LINK_RULE. This script checks that
 // two ways:
 //

@@ -19,6 +19,9 @@ const node = (name, ...args) => ({ name, commands: [['node', ...args]] })
 export const checks = () => [
   { name: 'syntax', commands: readdirSync(resolve(root, 'scripts')).filter((f) => f.endsWith('.mjs')).map((f) => ['node', '--check', `scripts/${f}`]) },
   node('inventory', 'scripts/check-inventory.mjs'),
+  // CLAUDE.md and AGENTS.md are loaded into every request and subagent: 20 KB at most. Offline;
+  // `.cbp/seed.sh --check` also compares with upstream, which a test run must not depend on.
+  { name: 'instruction budget', commands: [['python3', '.cbp/tools/instruction_budget.py', '.']] },
   node('split chunks', 'scripts/split-formulary.mjs', '--check'),
   node('SEO files', 'scripts/build-seo.mjs', '--check'),
   node('medication catalog', 'scripts/check-medication-catalog.mjs'),
