@@ -69,6 +69,16 @@ describe('preferredAlternatives behind PA', () => {
     expect(names).not.toContain('After a trial')
     expect(names).not.toContain('Off list')
   })
+
+  it('takes planPreferred over the wording, and never infers it from a mentioned prerequisite', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Marked', outcome: 'pa', reason: 'PA required; daily injection', planPreferred: true, sourceIds: ['x'] },
+      { drug: 'Mentions one', outcome: 'step', reason: 'SP; AL; tried and failed one preferred TNF inhibitor first', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Marked')
+    expect(names).not.toContain('Mentions one')
+  })
 })
 
 describe('preferredAlternatives on a no-covered-option record', () => {

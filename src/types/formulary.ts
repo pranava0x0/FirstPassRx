@@ -123,6 +123,9 @@ export interface PaItem {
   criteriaSourceIds?: string[]
   /** A true coverage barrier; covered higher-tier/non-preferred choices belong in alternatives. */
   outcome: 'pa' | 'step' | 'nonformulary'
+  /** The plan's list prints this drug as preferred, but the reason does not open by saying so.
+   *  preferredAlternatives() lists it with the plan's preferred agents. Omit otherwise. */
+  planPreferred?: true
   /** Short human-readable reason, e.g. "PA required" or "Non-formulary". */
   reason: string
 }

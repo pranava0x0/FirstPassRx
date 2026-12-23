@@ -110,3 +110,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   so plans read covered for products needing PA. The catalog key change that passed its own audit still
   held 8 wrong joins: after any key change, compute with the status functions which entries give one
   plan both a covered row and a PA row from different old keys, and read every line.
+- **Preferred status is a recorded fact, `planPreferred` on a PA item (2026-12-23).** Moving a drug from
+  `alternatives` to `paRequired` drops it from `preferredAlternatives` unless its reason opens "Preferred".
+  The word alone misleads: SAYS_NOT_PREFERRED misses "not a preferred product" and "off the preferred
+  list", and "same restriction as the preferred pick" speaks of another drug. Read the note before flagging.
