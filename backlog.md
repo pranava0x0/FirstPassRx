@@ -10,12 +10,22 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 - **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
-- **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
-  antipsychotic audit rows and some Idaho claims moved to ambiguous; records unchanged.
-- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
-  ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
-  Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
-  followed); Sentara and Anthem need PA for Vraylar though the state PDL prefers it.
+- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) After the matcher
+  fixes: 720 ambiguous, 277 not found, 25 age-qualified, 24 flag mismatches, 11 skipped. Ambiguous:
+  372 weak name, form or strength match (242 where the row agrees), 207 matched rows disagree (117
+  within one document), 69 combined claims with one product unfound, 56 class criteria the row does
+  not print, 15 Wellcare policy notes, 1 non-formulary. Not found: Medicaid fee-for-service 76,
+  Wellcare 45, Sentara commercial 44, Anthem commercial 38, Sentara Community 24, HealthKeepers 22,
+  UnitedHealthcare 16, Aetna Better Health 11, Aetna commercial 1. Mismatches: 8 unlisted brands or
+  strengths matched to another row, 6 matched to another form or product, 7 rules stated outside the
+  row, 3 where the state PDL and a plan list differ. Age-qualified: 23 records say nothing about a
+  printed age limit, 2 rows limit PA by age.
+- **Virginia closed classes against plan lists.** (2026-12-23, medium) The DMAS Pharmacy Manual
+  Chapter IV (p.9) says managed-care plans must cover closed PDL classes exactly as posted. The
+  state PDL (p.31) lists Vraylar as preferred, while Anthem HealthKeepers (p.37) and Sentara
+  Community (p.40) print PA; records keep the plan's PA. UnitedHealthcare fluticasone HFA records
+  follow the state. Decide which wins in closed classes, then check the other closed-class records.
+  **Impact: medium. Effort: medium.**
 - **Outcome-row leftovers.** (2026-12-23, low) Virginia's "unlisted means not preferred" rule is
   quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
@@ -94,10 +104,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   the December PDL, the claim limitations file (12/1/2026), the PA process and PDL guideline sheets,
   the claims submission manual and 471 NAC 16. None says whether the diagnosis goes on the claim or
   in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
-- **Idaho picks that need only a diagnosis code still read as a review.** (2026-12-23) Ozempic,
-  lubiprostone and others say "Clinical criteria", which the app counts as a barrier, while the PDL
-  (p.1) asks for an ICD-10 code on record or on the claim. Decide the wording and status. **Impact:
-  medium. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
 - **UI acceptance gate before further states** (high; 2026-11-29) Most findings are fixed. Open: source review of gated-looking alternatives, other BOGL and quantity-only `pa` items, the all-state audit queues, grouped-label matching and more deterministic UAT ([uat.md](uat.md#2026-11-29-acceptance-audit)). New states were added after this was written. *Full text: archive.*
