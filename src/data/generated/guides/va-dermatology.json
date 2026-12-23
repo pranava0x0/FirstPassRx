@@ -245,27 +245,10 @@
           ]
         }
       ],
-      "paRequired": [
-        {
-          "drug": "Triamcinolone in Absorbase ointment",
-          "outcome": "pa",
-          "reason": "Fee-for-service status is not confirmed: not separately listed on the Virginia PDL (10/1/2026, p.46). Anthem's Cardinal Care list requires PA.",
-          "sourceIds": [
-            "va-dermatology-va-pdl-criteria-2026-10-01"
-          ]
-        },
-        {
-          "drug": "Hydrocortisone acetate 2.5% cream",
-          "outcome": "pa",
-          "reason": "Fee-for-service status is not confirmed: the Virginia PDL (10/1/2026, p.45) does not print hydrocortisone acetate. Anthem's Cardinal Care list requires PA.",
-          "sourceIds": [
-            "va-dermatology-va-pdl-criteria-2026-10-01"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 66-68 (corticosteroids, topical) in the cached copy. The triamcinolone 0.1% ointment row (p68) has no PA/ST/QL flag, and the 0.05% strength on the next row does. Potent agents (fluocinonide, fluocinolone, desoximetasone) are not on the PDL text and are not listed. Regimen is standard label dosing; not printed on the PDL. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Read PDL pp. 66-68 (corticosteroids, topical) in the cached copy. The triamcinolone 0.1% ointment row (p68) has no PA/ST/QL flag, and the 0.05% strength on the next row does. Potent agents (fluocinonide, fluocinolone, desoximetasone) are not on the PDL text and are not listed. Regimen is standard label dosing; not printed on the PDL. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: fee-for-service PA claim rested only on Anthem's list; the state PDL prints no status for this product]",
       "sourceIds": [
         "va-dermatology-va-pdl-criteria-2026-10-01"
       ],
@@ -844,16 +827,16 @@
       "paRequired": [
         {
           "drug": "Triamcinolone in Absorbase ointment",
-          "outcome": "nonformulary",
-          "reason": "Not printed separately on Sentara's list (10/26/2026).",
+          "outcome": "pa",
+          "reason": "Not listed separately; a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-dermatology-sentara-community-formulary-2026-11"
           ]
         },
         {
           "drug": "Hydrocortisone acetate 2.5% cream",
-          "outcome": "nonformulary",
-          "reason": "Sentara's list (10/26/2026, p.55) prints hydrocortisone 2.5% cream, not hydrocortisone acetate 2.5%.",
+          "outcome": "pa",
+          "reason": "Hydrocortisone acetate 2.5% cream is not listed (hydrocortisone 2.5% cream is, p.55); a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-dermatology-sentara-community-formulary-2026-11"
           ]
@@ -1444,8 +1427,8 @@
       "paRequired": [
         {
           "drug": "Hydrocortisone acetate 2.5% cream",
-          "outcome": "nonformulary",
-          "reason": "Aetna's list (11/1/2026) prints hydrocortisone 2.5% cream and hydrocortisone acetate 1% cream, not acetate 2.5%.",
+          "outcome": "pa",
+          "reason": "Not printed on Aetna's list; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
           "sourceIds": [
             "va-dermatology-aetna-better-health-export-2026-11"
           ]
@@ -2613,7 +2596,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-next11-2026-10",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
