@@ -333,6 +333,36 @@ describe('FirstPassRx app', () => {
     expect(screen.queryByText(/Not covered yet/)).not.toBeInTheDocument()
   })
 
+  it('Back and Forward put back the guide, plan and class on By plan', async () => {
+    // A full link, so the first history entry is one nothing has rewritten.
+    const first = '?guide=ma-inhalers&plan=mgb&class=ics'
+    window.history.replaceState(null, '', '/' + first)
+    const user = userEvent.setup()
+    render(<App />)
+    const plan = () => screen.getByLabelText(/select insurance plan/i) as HTMLSelectElement
+    // One change of State, so one new history entry.
+    await user.selectOptions(screen.getByLabelText(/^State$/), 'MD')
+    await waitFor(() => expect(window.location.search).toContain('guide=md-inhalers'), { timeout: 30000 })
+    const other = plan().options[1]!.value
+    fireEvent.change(plan(), { target: { value: other } })
+    await waitFor(() => expect(window.location.search).toContain(`plan=${other}`))
+    const second = window.location.search
+    const entries = window.history.length
+
+    act(() => window.history.back())
+    await waitFor(() => expect(plan().value).toBe('mgb'), { timeout: 30000 })
+    expect(selectedText(/^State$/)).toMatch(/Massachusetts/)
+    expect(selectedText(/^Condition$/)).toMatch(/Inhalers/)
+    expect(screen.getByRole('tab', { selected: true })).toHaveAttribute('id', 'tab-ics')
+    expect(window.location.search).toBe(first)
+
+    act(() => window.history.forward())
+    await waitFor(() => expect(plan().value).toBe(other), { timeout: 30000 })
+    expect(selectedText(/^State$/)).toMatch(/Maryland/)
+    expect(window.location.search).toBe(second)
+    expect(window.history.length).toBe(entries)
+  }, 60000)
+
   it('keeps the plan and class in the URL and restores them from a shared link', async () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
@@ -547,7 +577,8 @@ describe('FirstPassRx app', () => {
     render(<App />)
     const heading = await screen.findByRole('heading', { name: /^raloxifene$/ })
     const hero = heading.closest('.doc') as HTMLElement
-    await user.click(within(hero).getByRole('button', { name: /request pa/i }))
+    // The pick's button comes first; brand Evista below it has its own.
+    await user.click(within(hero).getAllByRole('button', { name: /request pa/i })[0]!)
     expect(within(hero).getByText(/^Prior authorization request: raloxifene/)).toBeVisible()
   })
 
@@ -563,12 +594,12 @@ describe('FirstPassRx app', () => {
   it.each([
     ['il-sleep-anxiety', 'dora', 'Belsomra'],
     ['il-testosterone', 'testosterone', 'Testosterone cypionate injection'],
-  ])('does not offer an unconfirmed preferred-agent PA for %s', async (guide, drugClass, name) => {
+  ])('offers the PA request for a non-preferred Aetna Illinois pick (PDL p.2): %s', async (guide, drugClass, name) => {
     window.history.replaceState({}, '', `/?guide=${guide}&plan=aetna-better-health-il&class=${drugClass}`)
     render(<App />)
     const heading = await screen.findByRole('heading', { name })
     const hero = heading.closest('.recommendation-hero') as HTMLElement
-    expect(within(hero).queryByRole('button', { name: /request pa/i })).not.toBeInTheDocument()
+    expect(within(hero).getByRole('button', { name: /request pa/i })).toBeInTheDocument()
   })
 
   it('shows the source-confirmed Tier 4 Provera as an alternative without a PA request', async () => {
@@ -695,5 +726,20 @@ describe('FirstPassRx app', () => {
     const hero = (await screen.findByRole('heading', { level: 3, name: 'Repatha' })).closest('.recommendation-hero') as HTMLElement
     await user.click(within(hero).getByRole('button', { name: /request pa/i }))
     expect(hero.querySelector('.pa-builder__letter')?.textContent).toMatch(/I am requesting prior authorization for Repatha/)
+  })
+})
+
+describe('lazy lanes', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.history.replaceState({}, '', '/')
+  })
+  it('loads By medication and Across states when they are opened', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'By medication' }))
+    expect(await screen.findByRole('heading', { name: 'Find a medication' }, { timeout: 30000 })).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Across states' }))
+    expect(await screen.findByRole('heading', { name: 'One medication, every state' }, { timeout: 30000 })).toBeVisible()
   })
 })

@@ -18,12 +18,15 @@ export function PaLawNotes({
   clock,
   stepLaw,
   commercial,
+  groundsHint = STEP_GROUNDS_HINT,
 }: {
   rules: PaRules | null
   /** The clock that applies to this barrier (clockFor): undefined when the plan's rule does not cover it. */
   clock?: DecisionClock
   stepLaw?: StepTherapyLaw
   commercial: boolean
+  /** The default points at the worksheet's drugs-tried rows; a view without them passes its own. */
+  groundsHint?: string
 }) {
   if (!rules) return null
   if (!clock && !commercial && !stepLaw) return null
@@ -44,7 +47,15 @@ export function PaLawNotes({
       ) : null}
       {stepLaw ? (
         <div className="pa-builder__clock" data-testid="pa-step-law">
-          {stepLaw.ban ? (
+          {stepLaw.noRepeat ? (
+            <p>
+              <b>Step already tried:</b> <Cite citation={stepLaw.citation} url={stepLaw.url} />: “{stepLaw.quote}” It
+              reaches the required drug, or another in the same pharmacologic class with a similar efficacy and side-effect
+              profile or the same mechanism of action, used under this or an earlier plan and stopped for lack of effect,
+              an adverse event or a contraindication; document that trial.
+              {stepLaw.condition ? ` ${stepLaw.condition}` : ''}
+            </p>
+          ) : stepLaw.ban ? (
             <p>
               <b>Step-therapy law:</b> <Cite citation={stepLaw.citation} url={stepLaw.url} />: “{stepLaw.quote}”
             </p>
@@ -59,7 +70,7 @@ export function PaLawNotes({
               </p>
               {stepLaw.grounds.length ? (
                 <>
-                  <p className="pa-law__hint">{STEP_GROUNDS_HINT}</p>
+                  <p className="pa-law__hint">{groundsHint}</p>
                   <ul className="pa-law__grounds">
                     {stepLaw.grounds.map((g) => (
                       <li key={g}>{g}</li>

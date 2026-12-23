@@ -369,23 +369,15 @@
         "brand": "Repatha",
         "genericAvailable": false,
         "strength": "140 mg/mL (standard label dosing)",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PDL; no tier stated)",
-      "alternatives": [
-        {
-          "drug": "Alirocumab (Praluent)",
-          "note": "Preferred, clinical criteria flag cc and quantity limit (page 12)",
-          "sourceIds": [
-            "mdmedicaid-newtopics-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Inclisiran (Leqvio)",
@@ -405,11 +397,20 @@
           "criteriaSourceIds": [
             "mdmedicaid-pa-criteria-inclisiran-2026-10"
           ]
+        },
+        {
+          "drug": "Alirocumab (Praluent)",
+          "outcome": "pa",
+          "reason": "Preferred, clinical criteria flag cc and quantity limit (page 12)",
+          "sourceIds": [
+            "mdmedicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p.12. Repatha (evolocumab) and Praluent (alirocumab) are both preferred with cc and ql flags; Repatha is listed first. No generic PCSK9 product, so boglActive is false. Dosing is standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: record fields were shifted by one column (tier, alternatives, paRequired, verification, verificationNote, preferredRestriction); realigned. Facts re-read against PDL pp.3, 12, 18 and match; no weight-loss category on the PDL (searched).]",
+      "verificationNote": "PDL p.12. Repatha (evolocumab) and Praluent (alirocumab) are both preferred with cc and ql flags; Repatha is listed first. No generic PCSK9 product, so boglActive is false. Dosing is standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: record fields were shifted by one column (tier, alternatives, paRequired, verification, verificationNote, preferredRestriction); realigned. Facts re-read against PDL pp.3, 12, 18 and match; no weight-loss category on the PDL (searched).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-newtopics-2026-10"
       ],
@@ -572,14 +573,14 @@
       "classId": "pcsk9",
       "preferredAgent": {
         "inn": "Evolocumab",
-        "brand": "Repatha Push",
+        "brand": "Repatha SureClick",
         "genericAvailable": false,
-        "strength": "420 mg/3.5 mL autoinjector",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "strength": "140 mg/mL autoinjector",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA required; QL 3 pens/28 days (PDF p.52). The list also shows the Repatha Push 420 mg device without that rule, but Amgen discontinued it on June 30, 2024.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 2 (preferred brand per legend)",
@@ -592,19 +593,11 @@
           "sourceIds": [
             "carefirst-newtopics-2026-10"
           ]
-        },
-        {
-          "drug": "Repatha Sure 140 mg/mL pen",
-          "outcome": "pa",
-          "reason": "PA required; QL 3 pens/28 days (PDF p.52)",
-          "sourceIds": [
-            "carefirst-newtopics-2026-10"
-          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Antilipemics, PCSK9 inhibitors, PDF p.52: Repatha Push 420 mg/3.5 mL is Tier 2 with QL (1 injection/28 days) and no PA. Repatha 140 mg/mL syringe and Repatha Sure pen are Tier 2 with PA and QL. Praluent (alirocumab) and Leqvio (inclisiran) are not listed by name; not recorded as nonformulary because the document does not say it is a complete list. Judgment: Repatha Push picked as the only PCSK9 product on the list with no PA, per the lowest-barrier rule. Sig is standard label dosing, not printed.",
+      "verificationNote": "Antilipemics, PCSK9 inhibitors, PDF p.52: Repatha Push 420 mg/3.5 mL is Tier 2 with QL (1 injection/28 days) and no PA. Repatha 140 mg/mL syringe and Repatha Sure pen are Tier 2 with PA and QL. Praluent (alirocumab) and Leqvio (inclisiran) are not listed by name; not recorded as nonformulary because the document does not say it is a complete list. Judgment: Repatha Push picked as the only PCSK9 product on the list with no PA, per the lowest-barrier rule. Sig is standard label dosing, not printed. [Reviewed 2026-12-23: Amgen discontinued the Pushtronex 420 mg device on June 30, 2024 (repatha.com/pushtronexsystemupdate), so the pick is now the SureClick pen, which needs PA.]",
       "sourceIds": [
         "carefirst-newtopics-2026-10"
       ],
@@ -614,7 +607,7 @@
       "restrictionSourceIds": [
         "carefirst-newtopics-2026-10"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "payerId": "carefirst"
     },
     {
@@ -763,10 +756,10 @@
         "inn": "Evolocumab (Repatha)",
         "brand": "Repatha",
         "genericAvailable": false,
-        "strength": "standard label dosing",
-        "sig": "Per prescriber; standard label dosing (dose not printed in plan document)",
-        "sigShort": "per label",
-        "plainSig": "A shot every 2 weeks that strongly lowers LDL cholesterol."
+        "strength": "140 mg/mL (strength not printed in the plan document)",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": "No PCSK9 inhibitor or inclisiran (Repatha, Praluent, Leqvio) appears on this plan's list, and p.2 says any product not found on the list is considered non-formulary; coverage excluded (confirm with plan)",
       "boglActive": false,
@@ -988,23 +981,15 @@
         "brand": "Repatha",
         "genericAvailable": false,
         "strength": "140 mg/mL (standard label dosing)",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PDL; no tier stated)",
-      "alternatives": [
-        {
-          "drug": "Alirocumab (Praluent)",
-          "note": "Preferred, clinical criteria flag cc and quantity limit (page 12)",
-          "sourceIds": [
-            "mdmedicaid-newtopics-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Inclisiran (Leqvio)",
@@ -1013,11 +998,20 @@
           "sourceIds": [
             "mdmedicaid-newtopics-2026-10"
           ]
+        },
+        {
+          "drug": "Alirocumab (Praluent)",
+          "outcome": "pa",
+          "reason": "Preferred, clinical criteria flag cc and quantity limit (page 12)",
+          "sourceIds": [
+            "mdmedicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p.12. Repatha (evolocumab) and Praluent (alirocumab) are both preferred with cc and ql flags; Repatha is listed first. No generic PCSK9 product, so boglActive is false. Dosing is standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: record fields were shifted by one column (tier, alternatives, paRequired, verification, verificationNote, preferredRestriction); realigned. Facts re-read against PDL pp.3, 12, 18 and match; no weight-loss category on the PDL (searched).] [Reused 2026-10-21 for priority-partners: Maryland HealthChoice MCOs follow the statewide Medicaid PDL, the same document; the existing md-* guides cite it for this payer too.]",
+      "verificationNote": "PDL p.12. Repatha (evolocumab) and Praluent (alirocumab) are both preferred with cc and ql flags; Repatha is listed first. No generic PCSK9 product, so boglActive is false. Dosing is standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: record fields were shifted by one column (tier, alternatives, paRequired, verification, verificationNote, preferredRestriction); realigned. Facts re-read against PDL pp.3, 12, 18 and match; no weight-loss category on the PDL (searched).] [Reused 2026-10-21 for priority-partners: Maryland HealthChoice MCOs follow the statewide Medicaid PDL, the same document; the existing md-* guides cite it for this payer too.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-newtopics-2026-10"
       ],
@@ -1237,9 +1231,9 @@
         "brand": "Repatha",
         "genericAvailable": false,
         "strength": "140 mg/mL",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1479,10 +1473,10 @@
         "inn": "Evolocumab",
         "brand": "REPATHA",
         "genericAvailable": false,
-        "strength": "Standard label strength (not in document)",
-        "sig": "Standard label dosing (not in document)",
-        "sigShort": "Per label",
-        "plainSig": "A shot given under the skin, as your doctor directs."
+        "strength": "140 mg/mL (strength not printed in the plan document)",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": "No PCSK9 product appears in this document; coverage not established from this guide (confirm with plan)",
       "boglActive": false,
@@ -1647,9 +1641,9 @@
         "brand": "Repatha",
         "genericAvailable": false,
         "strength": "140 mg/mL prefilled syringe (standard label dosing)",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": "PA required; QL (p. 65)",
       "boglActive": false,

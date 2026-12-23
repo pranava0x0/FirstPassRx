@@ -1,16 +1,36 @@
 [
+  ["^fluticasone propionate(?!.*salmeterol).*(hfa|inhalation aerosol)", "2 puffs (88 mcg) by mouth twice daily if not already on an inhaled steroid (ages 4-11: 88 mcg twice daily); adults may step up to 880 mcg twice daily; rinse mouth after use (label).", "2 puffs BID", "Two puffs twice a day; rinse your mouth after.", "^44"],
+  ["^beclomethasone dipropionate$", "Inhale 1 puff (40 or 80 mcg) by mouth twice daily; rinse mouth after use. Adults not already on an inhaled steroid start at 40-80 mcg twice daily; max 320 mcg twice daily (label).", "1 puff BID", "One puff twice a day, every day, to control asthma. Rinse your mouth after. Not for sudden symptoms.", "40.*80"],
+  ["^dulaglutide", "0.75 mg subcutaneously once weekly; may increase to 1.5 mg, then to 3 mg and 4.5 mg in steps at least 4 weeks apart if more glucose lowering is needed (label).", "0.75 mg SC weekly", "One shot once a week. Your prescriber may raise the dose.", "^0\\.75"],
+  ["^abaloparatide", "80 mcg subcutaneously once daily into the lower abdomen, avoiding the 2 inches around the navel (label).", "80 mcg SC daily", "One shot in the belly once a day."],
+  ["^clindamycin phosphate \\(topical (solution|gel)\\)", "Apply a thin film to affected areas twice daily (label).", "Thin film BID", "A thin layer on the acne twice a day."],
+  ["^pantoprazole", "40 mg by mouth once daily, with or without food, swallowed whole: up to 8 weeks for erosive esophagitis, with a further 8 weeks if not healed (label).", "40 mg daily", "One tablet once a day. Swallow it whole.", "40 ?mg"],
+  [
+   "^ustekinumab-ttwe$",
+   "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg; use Selarsdi or Steqeyma vials, the Pyzchiva IV vial is not preferred), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
+   "45 mg SC wk 0, 4, q12wk (PsO); IV then 90 mg q8wk (IBD)",
+   "For psoriasis, two starting shots a month apart, then one every 3 months. For Crohn's or colitis, one IV infusion, then a shot every 8 weeks.",
+   "\\(Pyzchiva\\)"
+  ],
+  [
+   "^clindamycin.*benzoyl.*generic duac",
+   "Apply a thin layer to the affected skin once daily in the evening (label).",
+   "Thin layer QPM",
+   "A thin layer on the acne once a day in the evening."
+  ],
+  ["^testosterone 1\\.62% gel", "Apply 40.5 mg once each morning to clean, dry skin of the shoulders and upper arms; adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "40.5 mg QAM, dose per labs", "Rub the gel on your shoulders or upper arms each morning, let it dry, cover it and wash your hands."],
  [
   "^clopidogrel.*tablet",
-  "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+  "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
   "75 mg QD (recent MI/stroke or PAD)",
-  "One pill each day. The starting regimen for an acute heart problem is different.",
+  "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole.",
   "^75\\b"
  ],
  [
   "^potassium chloride.*(?:\\bER\\b|extended.release).*tablet",
-  "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole. Adjust to serum potassium and kidney function.",
+  "Prevention: 20 mEq by mouth daily. Treatment: 40 to 100 mEq daily in divided doses, no more than 20 mEq per dose (this ER-tablet label). Take with food and a glass of water; swallow whole unless this product's label allows splitting. Contraindicated with triamterene or amiloride (label). Adjust to serum potassium and kidney function.",
   "Prevention 20 mEq QD; treatment divided, max 20 mEq/dose",
-  "Take with a meal and a full glass of water. Swallow whole. Your prescriber sets the dose from your blood tests.",
+  "Take with a meal and a full glass of water. Swallow whole unless your pharmacist says your tablet can be split. Tell your prescriber if you take triamterene or amiloride. Your prescriber sets the dose from your blood tests.",
   "^20\\b"
  ],
  [
@@ -178,7 +198,7 @@
  ],
  [
   "^(?!.*(patch|gel|transdermal|oxytrol|gelnique)).*oxybutynin",
-  "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily (label).",
+  "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg (half a 5 mg tablet) two to three times daily (label).",
   "5 mg BID-TID",
   "One pill two or three times a day."
  ],
@@ -479,9 +499,9 @@
  ],
  [
   "^evolocumab",
-  "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-  "140 mg SC q2wk or 420 mg qmo",
-  "One shot under the skin every 2 weeks (or a larger dose once a month)."
+  "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+  "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+  "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
  ],
  [
   "^alirocumab",
@@ -539,7 +559,7 @@
  ],
  [
   "^tiotropium(?!.*olodaterol)",
-  "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations (1.25 mcg each) once daily (label).",
+  "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations once daily from the 1.25 mcg inhaler (label).",
   "2 inh QD",
   "Two puffs once a day.",
   "(respimat|(?<![\\d.])2\\.5\\s*mcg|(?<![\\d.])1\\.25\\s*mcg)"
@@ -584,9 +604,9 @@
  ],
  [
   "^semaglutide(?=.*weight)(?!.*(tablet|oral|pill))",
-  "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-  "0.25 mg SC qwk, titrate to 2.4 mg",
-  "One shot under the skin once a week; the dose goes up each month.",
+  "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+  "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+  "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose.",
   "^(?!.*(tablet|oral|pill)).*"
  ],
  [
@@ -827,16 +847,23 @@
  ],
  [
   "^(?!.*(sodium bicarbonate|zegerid|konvomep|pak|amoxicillin|rifabutin|clarithro|talicia|naproxen|vimovo))(?<![a-z])omeprazole",
-  "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+  "20 mg (two 10 mg capsules) by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
+  "20 mg QD AC (two 10 mg)",
+  "Two 10 mg capsules once a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems).",
+  "^10 mg capsule \\(two for 20 mg\\)"
+ ],
+ [
+  "^(?!.*(sodium bicarbonate|zegerid|konvomep|pak|amoxicillin|rifabutin|clarithro|talicia|naproxen|vimovo))(?<![a-z])omeprazole",
+  "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
   "20 mg QD AC",
-  "One capsule a day before a meal, usually for 4 to 8 weeks.",
+  "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems).",
   "^20\\b"
  ],
  [
   "^(?!.*(pak|amoxicillin)).*(vonoprazan|voquezna)",
-  "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-  "20 mg QD x8 wk",
-  "One pill a day for 8 weeks."
+  "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+  "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+  "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
  ],
  [
   "^(?!.*(ibuprofen|duexis|calcium|magnesium)).*famotidine",
@@ -847,30 +874,30 @@
  ],
  [
   "^(?!.*(tirosint|solution|capsule)).*levothyroxine",
-  "Healthy adults: full replacement about 1.6 mcg/kg once daily. Older adults or heart disease: start 12.5 to 25 mcg daily and raise by 12.5 to 25 mcg every 6 to 8 weeks. Adjust to TSH. Take on an empty stomach 30 to 60 minutes before breakfast (label).",
+  "Healthy adults: full replacement about 1.6 mcg/kg once daily. Older adults or heart disease: start lower (often 12.5 to 25 mcg daily) and raise by 12.5 to 25 mcg every 6 to 8 weeks. Adjust to TSH. Take on an empty stomach 30 to 60 minutes before breakfast, and at least 4 hours before or after calcium, iron or antacids (label).",
   "Start per weight/age, titrate to TSH",
-  "One pill every morning on an empty stomach, 30 to 60 minutes before breakfast. Your dose is adjusted by blood tests.",
+  "One pill every morning on an empty stomach, 30 to 60 minutes before breakfast. Take calcium, iron or antacids at least 4 hours before or after it. Your dose is adjusted by blood tests.",
   "^50\\b"
  ],
  [
   "^liothyronine",
-  "Start 25 mcg by mouth once daily; increase by 25 mcg every 1 to 2 weeks to the usual 25 to 75 mcg daily. Start 5 mcg daily in older adults or with heart disease (label).",
-  "25 mcg QD, titrate",
-  "One pill a day; your dose is adjusted by symptoms and blood tests.",
+  "Levothyroxine is the preferred treatment for hypothyroidism (ATA guideline). Liothyronine as the only thyroid hormone. New treatment: start 25 mcg by mouth once daily and increase by 25 mcg every 1 to 2 weeks to the usual 25 to 75 mcg daily; start 5 mcg daily in older adults or with heart disease. Switching from levothyroxine: stop levothyroxine, start at a low dose and increase by response. These are not add-on doses: the label gives none for use with levothyroxine (label).",
+  "Sole therapy: 25 mcg QD, titrate",
+  "One pill a day; your dose is adjusted by symptoms and blood tests. Do not take levothyroxine with it unless your prescriber tells you to. Call your prescriber for chest pain or a racing heart.",
   "^25\\b"
  ],
  [
   "^liothyronine",
-  "Older adults or heart disease: start 5 mcg by mouth once daily and increase by 5 mcg every 1 to 2 weeks to response and TSH (label).",
+  "Older adults or heart disease: start 5 mcg by mouth once daily and increase by 5 mcg every 1 to 2 weeks to response and TSH. Other adults new to treatment start at 25 mcg once daily. Switching from levothyroxine: stop it, start at a low dose and increase by response (label). Levothyroxine is the preferred treatment for hypothyroidism (ATA guideline). The label gives no add-on dose for use with levothyroxine.",
   "5 mcg QD, titrate",
-  "One small pill a day; your dose is raised slowly.",
+  "One small pill a day; your dose is raised slowly. Do not take levothyroxine with it unless your prescriber tells you to. Call your prescriber for chest pain or a racing heart.",
   "^5\\b"
  ],
  [
   "^(?!.*(rayos|delayed|solution|intensol)).*prednisone",
-  "Dose by condition, 5 to 60 mg by mouth daily, with food (label). A common short course for a flare is 40 mg once daily for 5 days (practice, not label text); taper courses longer than 2 to 3 weeks.",
+  "Dose by condition, 5 to 60 mg by mouth daily, with food; after long-term therapy, withdraw gradually, not abruptly (label). A common short course for a flare is 40 mg once daily for 5 days; taper courses longer than 2 to 3 weeks (practice, not label text).",
   "5-60 mg QD; flare often 40 mg x5d",
-  "Take with food in the morning, at the dose and for the days your prescriber sets.",
+  "Take with food in the morning, at the dose and for the days your prescriber sets. Do not stop suddenly or change the dose without asking your prescriber. After long use the dose has to come down slowly.",
   "^10\\b"
  ],
  [
@@ -896,16 +923,23 @@
  ],
  [
   "^(?!.*(oracea|periostat|delayed|\\bDR\\b|doryx)).*doxycycline",
-  "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease 100 mg twice daily for 10 to 21 days (IDSA). Take with a full glass of water and stay upright 30 minutes.",
+  "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease with erythema migrans 100 mg twice daily for 10 days (IDSA/AAN/ACR 2020). Antacids with aluminum, calcium or magnesium, bismuth subsalicylate and iron cut absorption; separate them (the label gives no interval). Take with a full glass of water (label) and stay upright 30 minutes (practice).",
   "100 mg BID",
-  "One capsule twice a day with a full glass of water. Don't lie down for 30 minutes after.",
+  "One pill twice a day with a full glass of water. Don't lie down for 30 minutes after. Antacids, calcium, magnesium, iron and bismuth (such as Pepto-Bismol) can keep it from working: ask your pharmacist how far apart to take them.",
   "^100\\b"
  ],
  [
+  "^(?!.*(ophthalmic|otic|inject|\\bIV\\b|infusion|solution)).*levofloxacin",
+  "500 mg by mouth once every 24 hours; dose and days depend on the infection, and lower the dose if creatinine clearance is under 50. Take at least 2 hours before or 2 hours after magnesium or aluminum antacids, sucralfate, iron, or multivitamins with zinc (label).",
+  "500 mg QD",
+  "One 500 mg pill once a day. Take it at least 2 hours before or after antacids, sucralfate, iron or multivitamins with zinc.",
+  "500 ?mg"
+ ],
+ [
   "^(?!.*(\\bER\\b|\\bXR\\b|extended|ophthalmic|otic|inject|\\bIV\\b|infusion|suspension)).*ciprofloxacin",
-  "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits (label).",
+  "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits. Take at least 2 hours before or 6 hours after magnesium or aluminum antacids, sucralfate, or products with calcium, iron or zinc; do not take with dairy or calcium-fortified juice alone. CrCl 30-50: 250-500 mg every 12 hours; 5-29: every 18 hours; dialysis: every 24 hours, after dialysis. Contraindicated with tizanidine (label).",
   "500 mg BID",
-  "One pill twice a day. Avoid taking it with dairy, antacids or iron.",
+  "One pill twice a day. Take it at least 2 hours before or 6 hours after antacids, sucralfate, calcium, iron or zinc. Don't take it with only milk, yogurt or calcium-added juice; with a full meal is fine. Do not take it with tizanidine.",
   "^500\\b"
  ],
  [
@@ -961,8 +995,8 @@
  ],
  [
   "^(?!.*(furoscix|onyu|inject|solution)).*furosemide",
-  "Edema: 20 to 80 mg by mouth as a single dose; repeat or raise by 20 or 40 mg no sooner than 6 to 8 hours later until the response is right (label). Check potassium.",
-  "20-80 mg QAM, titrate",
-  "One pill in the morning. Your dose may be adjusted to how much fluid you lose."
+  "Edema: 20 to 80 mg by mouth as a single dose; if needed, repeat it or raise it by 20 or 40 mg no sooner than 6 to 8 hours later, then give the effective dose once or twice daily, for example 8 am and 2 pm (label). Check potassium.",
+  "20-80 mg QD-BID, titrate",
+  "Take the dose your prescriber sets, once or twice a day; if twice, usually in the morning and early afternoon. Your dose may change with how much fluid you need to lose."
  ]
 ]

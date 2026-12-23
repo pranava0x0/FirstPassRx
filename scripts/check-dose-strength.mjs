@@ -14,6 +14,7 @@
 //
 // Exit 0 always: this is a review list, not a gate (some flags are legitimate, e.g. a pick whose
 // strength field names the maintenance dose while the sig titrates up to it).
+import './fresh-formulary.mjs'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { formOf, sameForm, sameMolecule, strengthNum, words } from './costplus-lib.mjs'
 import { amounts, fitsSig, startDose } from './dose-lib.mjs'

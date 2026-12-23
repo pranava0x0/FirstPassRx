@@ -9,8 +9,10 @@ import {
   STATUS_LABEL,
   STATUS_ORDER,
   buildMedMap,
+  cashScope,
   guidesToLoad,
   outcomeTable,
+  otherForms,
   resolveMed,
   stateOutcomes,
   statesWithOutcome,
@@ -23,8 +25,12 @@ import {
 } from '../lib/medicationMap'
 import { clockFor, stepLawFor, usePaRules } from '../lib/paRules'
 import { PaLawNotes } from './PaLawNotes'
-import { cashNote, costPlusPrice, costPlusUrl, goodRxPrice, goodRxUrl, hasCashLinkRule, pricesCapturedAt } from '../lib/cash'
-import { copayProgramFor } from '../lib/copayPrograms'
+import { CashBlock, CopayBlock } from './CashAndCopay'
+import { PlanPickLine } from './PlanPick'
+import { PlanDocuments } from './PlanDocuments'
+import { ClassPeers } from './ClassPeers'
+import { DownloadCsv } from './DownloadCsv'
+import { OUTCOME_SHORT, lc } from './outcomeGlyph'
 import { US_TILES } from '../lib/usTiles'
 import { MedicationPicker } from './MedicationLookup'
 
@@ -35,10 +41,11 @@ interface TopDrugs {
   states: Record<string, [string, number, string | null][]>
 }
 
-/** Glyph + word, never hue alone (DESIGN.md). */
+/** Glyph + word, never hue alone (docs/runbooks/design.md). */
 export const STATUS_GLYPH: Record<MedStatus, string> = {
   preferred: '✓',
   alternative: '+',
+  conditional: '◐',
   pa: '!',
   nonformulary: '✕',
   notListed: '–',
@@ -64,13 +71,13 @@ function writeParams(med: string, state: string) {
 const reducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
-
 /** "Covered, no PA on 8 of 8 · not the preferred pick" — the line a state tile and row read. */
 export function stateLine(s: MedState): string {
   const n = s.plans.length
   const clean = s.counts.preferred + s.counts.alternative
-  const pick = s.counts.preferred === n ? 'preferred pick on every plan' : s.counts.preferred ? `preferred pick on ${s.counts.preferred}` : 'not the preferred pick'
+  const picks = s.counts.preferred + s.conditionalPicks
+  const some = s.conditionalPicks ? ` (PA for some patients on ${s.conditionalPicks})` : ''
+  const pick = picks === n ? `preferred pick on every plan${some}` : picks ? `preferred pick on ${picks}${some}` : 'not the preferred pick'
   return `Covered, no PA on ${clean} of ${n} · ${pick}`
 }
 
@@ -83,7 +90,7 @@ function StatusWord({ status }: { status: MedStatus }) {
 }
 
 function Confetti() {
-  // 18 bits flung out radially; pure CSS, 300ms (DESIGN.md motion cap). Never rendered under
+  // 18 bits flung out radially; pure CSS, 300ms (docs/runbooks/design.md motion cap). Never rendered under
   // prefers-reduced-motion (and the CSS hides it there too).
   return (
     <div className="confetti" aria-hidden="true">
@@ -93,11 +100,6 @@ function Confetti() {
     </div>
   )
 }
-
-/** A label inside a sentence: first letter down, "PA" left alone. */
-const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
-
-const OUTCOME_SHORT: Record<Outcome, string> = { clear: 'No barrier', pa: 'PA or step', no: 'Not covered', unconfirmed: 'Unconfirmed' }
 
 const ROW_LABEL = { ...PAYER_TYPE_LABEL, medicare: 'Medicare Part D', all: 'All plans' } as const
 
@@ -147,7 +149,7 @@ function StatStrip({ map }: { map: MedMap }) {
         <strong>
           {map.label}: covered without PA on {map.totals.preferred + map.totals.alternative} of {n} plans
         </strong>{' '}
-        in {map.states.length} states · preferred pick on {map.totals.preferred}
+        in {map.states.length} states · preferred pick on {map.totals.preferred + map.conditionalPicks}
         {parts.map((s) => (
           <span key={s}>
             {' '}
@@ -160,6 +162,8 @@ function StatStrip({ map }: { map: MedMap }) {
         name it; it is not the same as excluded. Unconfirmed counts plans we hold no confirmed answer for, including not listed.
       </p>
       <OutcomeTable map={map} />
+      <PlanDocuments map={map} />
+      <DownloadCsv map={map} />
     </div>
   )
 }
@@ -205,44 +209,12 @@ function TileMap({ map, selected, onSelect }: { map: MedMap; selected: string; o
   )
 }
 
-function CashBlock({ labels }: { labels: string[] }) {
-  // Cash prices key on the drug name; different labels can resolve to the same rule, so
-  // de-duplicate by what is shown.
-  const rows = new Map<string, { vendor: string; price: string; quantity: string; date: string | null; url: string; note?: string | null }>()
-  for (const label of labels) {
-    if (!hasCashLinkRule(label)) continue
-    const g = goodRxPrice(label)
-    const c = costPlusPrice(label)
-    const captured = pricesCapturedAt(label)
-    if (g) rows.set(`g${g.price}${g.quantity}`, { vendor: 'GoodRx', price: money(g.price), quantity: g.quantity, date: g.capturedAt ?? captured, url: goodRxUrl(label), note: cashNote(label) })
-    const cpUrl = costPlusUrl(label)
-    if (c && cpUrl) rows.set(`c${c.price}${c.quantity}`, { vendor: 'Cost Plus Drugs', price: money(c.price), quantity: c.quantity, date: c.capturedAt ?? captured, url: cpUrl })
-  }
-  return (
-    <div className="med-cash">
-      <h4>Cash price, without insurance</h4>
-      {rows.size ? (
-        <ul>
-          {[...rows.values()].map((r) => (
-            <li key={r.vendor + r.price + r.quantity}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer">
-                {r.vendor}: <span className="mono">{r.price}</span> for {r.quantity} ↗
-              </a>{' '}
-              <span className="med-note">as of {r.date ?? 'unknown date'}; live price may differ.{r.note && ' ' + r.note}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="med-note">No captured cash price for these listings.</p>
-      )}
-    </div>
-  )
-}
-
 let topDrugsPending: Promise<TopDrugs | null> | null = null
-/** Each covered state's top Medicare Part D drugs. null while loading or when the file is unavailable (nothing is shown then). */
-function useTopDrugs(): TopDrugs | null {
+/** Each covered state's top Medicare Part D drugs. `top` is null while loading and when the file failed. */
+export function useTopDrugs(): { top: TopDrugs | null; failed: boolean; retry: () => void } {
   const [top, setTop] = useState<TopDrugs | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let live = true
     topDrugsPending ??= fetch(topDrugsUrl)
@@ -256,15 +228,20 @@ function useTopDrugs(): TopDrugs | null {
       })
       .catch((e: unknown) => {
         console.error(e)
-        topDrugsPending = null // a later mount retries; the view shows nothing meanwhile
+        topDrugsPending = null // a retry or a later mount fetches again
         return null
       })
-    void topDrugsPending.then((t) => live && setTop(t))
+    setFailed(false)
+    void topDrugsPending.then((t) => {
+      if (!live) return
+      setTop(t)
+      setFailed(!t)
+    })
     return () => {
       live = false
     }
-  }, [])
-  return top
+  }, [attempt])
+  return { top, failed, retry: () => setAttempt((n) => n + 1) }
 }
 
 /**
@@ -296,7 +273,7 @@ function TopDrugsList({ top, catalog, stateCode, region, onPick }: { top: TopDru
 
 /** Entry point for a visitor with no drug in mind: pick a state, then one of its top drugs. */
 function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: string, stateCode: string) => void }) {
-  const top = useTopDrugs()
+  const { top } = useTopDrugs()
   const [code, setCode] = useState('')
   if (!top) return null
   const states = US_TILES.filter(([c]) => top.states[c])
@@ -324,20 +301,22 @@ function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: 
  */
 function CellLaw({ stateCode, plan, cell }: { stateCode: string; plan: MedPlan; cell: MedCell }) {
   const rules = usePaRules(stateCode, plan.payer.marketSegment)
-  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'nonformulary')) return null
-  return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} />
+  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'conditional' && cell.status !== 'nonformulary')) return null
+  // No worksheet on this page, so the default hint ("answer in the drugs-tried rows below") would point at nothing.
+  return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} groundsHint="Exception grounds the law lists:" />
 }
 
 function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedState; label: string; celebrate: number; catalog: Catalog; onPick: (entry: string, stateCode: string) => void }) {
-  const top = useTopDrugs()
+  const { top } = useTopDrugs()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
     heading.current?.scrollIntoView?.({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' })
   }, [state.stateCode])
-  const listed = [...new Set(state.plans.flatMap((p) => p.cells.flatMap((c) => c.labels)))]
-  const copay = copayProgramFor(label)
   const hasCommercial = state.plans.some((p) => p.type === 'commercial')
+  const cash = cashScope(
+    state.plans.map((p) => ({ name: p.payer.name, listed: p.cells.flatMap((c) => c.labels), brand: p.cells.find((c) => c.requiredBrand)?.requiredBrand })),
+  )
   return (
     <section className="med-state" aria-labelledby="med-state-h">
       {celebrate > 0 && !reducedMotion() && <Confetti key={celebrate} />}
@@ -362,6 +341,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
                 </p>
                 {cell.labels.length > 0 && <p className="med-note">Listed as: {cell.labels.join('; ')}</p>}
                 <CellLaw stateCode={state.stateCode} plan={plan} cell={cell} />
+                <PlanPickLine pick={cell.pick} guideId={cell.guideId} payerId={plan.payer.id} classId={cell.classId} where={`${plan.payer.name}, ${state.region}`} />
                 <dl className="med-kv">
                   <dt>Tier</dt>
                   <dd>{cell.tier ?? '—'}</dd>
@@ -395,26 +375,9 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
           </li>
         ))}
       </ul>
-      <CashBlock labels={[label, ...listed]} />
+      <CashBlock {...cash} labels={[label, ...cash.labels]} />
       {top && <TopDrugsList top={top} catalog={catalog} stateCode={state.stateCode} region={state.region} onPick={onPick} />}
-      {copay && (
-        <div className="med-cash">
-          <h4>Manufacturer copay card</h4>
-          <p>
-            <a href={copay.url} target="_blank" rel="noopener noreferrer">
-              {copay.name} ↗
-            </a>
-            {hasCommercial ? '' : ' (no commercial plan in this state in our data)'}
-          </p>
-          <p className="med-note">
-            {copay.terms} Per{' '}
-            <a href={copay.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {copay.sourceLabel} ↗
-            </a>
-            , read {copay.capturedAt}.
-          </p>
-        </div>
-      )}
+      <CopayBlock label={label} note={hasCommercial ? '' : ' (no commercial plan in this state in our data)'} />
     </section>
   )
 }
@@ -482,6 +445,7 @@ export function MedicationMap() {
     if (catalog) writeParams(med, stateCode)
   }, [catalog, med, stateCode])
 
+  const title = useRef<HTMLHeadingElement>(null)
   function choose(label: string, state = '') {
     setPicked(label)
     setStateCode(state)
@@ -492,11 +456,13 @@ export function MedicationMap() {
     const s = map?.states.find((x) => x.stateCode === code)
     if (s?.allPreferred) setCelebrate((c) => ({ code, n: c.n + 1 }))
   }
+  // A link that did not name an entry exactly may have meant another form of it, so say what opened.
+  const siblings = !picked && med && med !== query.trim() ? otherForms(names, med) : []
   const quick = QUICK_PICKS.map((q) => resolveMed(names, q)).filter((q): q is string => !!q)
 
   return (
     <section className="med-workspace med-map" aria-label="Medication across states">
-      <h2>One medication, every state</h2>
+      <h2 ref={title} tabIndex={-1}>One medication, every state</h2>
       {catalogFailed ? (
         <p role="alert">
           Medication list could not load. <button onClick={() => setAttempt((n) => n + 1)}>Retry</button>
@@ -514,6 +480,16 @@ export function MedicationMap() {
               </button>
             ))}
           </p>
+          {siblings.length > 0 && (
+            <p className="med-quick">
+              Showing {med}. Also listed:{' '}
+              {siblings.map((name) => (
+                <button key={name} type="button" onClick={() => choose(name, stateCode)}>
+                  {name}
+                </button>
+              ))}
+            </p>
+          )}
           {!med ? (
             query && !picked ? (
               <p role="status">No single medication matches “{query}”. Pick one from the list.</p>
@@ -532,6 +508,7 @@ export function MedicationMap() {
           ) : (
             <>
               <StatStrip map={map} />
+              <ClassPeers key={med} label={med} scopes={scopes} guides={guides.views!} names={names} onPick={(name) => { choose(name, stateCode); title.current?.focus() }} />
               <TileMap map={map} selected={stateCode} onSelect={pickState} />
               <ul className="med-legend" aria-label="Legend">
                 {STATUS_ORDER.map((s) => (

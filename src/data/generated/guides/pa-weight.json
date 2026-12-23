@@ -102,40 +102,44 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/0.75 mL pen (standard label maintenance dose; not printed on PDL)",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
-      "preferredRestriction": "PA required (not on the preferred list)",
+      "preferredRestriction": "Excluded: GLP-1 drugs are not covered for overweight or obesity since January 1, 2026; other labeled uses need PA.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Non-Preferred Agents (PDL)",
+      "tier": "Not covered for overweight or obesity",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Zepbound (tirzepatide) pen",
-          "outcome": "pa",
-          "reason": "PA required (not on the preferred list)",
+          "outcome": "nonformulary",
+          "reason": "Excluded for overweight or obesity since January 1, 2026; PA covers other labeled uses only",
           "sourceIds": [
-            "pa-medicaid-newtopics-2026-10"
+            "pa-medicaid-pa-criteria-obesity-oral-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read directly from PDL p.27 (GLP-1 Receptor Agonists section). Wegovy pen and Zepbound pen both appear on the non-preferred side with QL only; PA applies from the footer rule. The PDL does not state whether the weight-management indication is covered, so coverage is recorded as a partial finding; confirm with DHS/MCO. Saxenda (liraglutide) and Wegovy tablets are not on the PDL and are not inferred as excluded. Ozempic, Victoza, Mounjaro and generic liraglutide appear only as diabetes-labeled products and are excluded from this class. Both listed agents are PA-gated, so no noCoveredAgent flag is set.",
+      "verificationNote": "Read directly from PDL p.27 (GLP-1 Receptor Agonists section). Wegovy pen and Zepbound pen both appear on the non-preferred side with QL only; PA applies from the footer rule for covered uses. MA Bulletin 01-26-39 ends coverage of GLP-1 drugs for overweight or obesity from January 1, 2026, and of Saxenda for any indication. Ozempic, Victoza, Mounjaro and generic liraglutide appear only as diabetes-labeled products and are excluded from this class. [Audit 2026-12-23: the obesity bulletin excludes GLP-1 drugs for weight loss, so no agent is covered for this class]",
       "sourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
       "coverageSourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
       "restrictionSourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "pa-medicaid"
+      "lastReviewed": "2026-12-23",
+      "payerId": "pa-medicaid",
+      "noCoveredAgent": true
     },
     {
       "classId": "aom-oral",
@@ -245,9 +249,9 @@
         "brand": "Wegovy",
         "genericAvailable": false,
         "strength": "0.25 mg/0.5 mL pen (starting dose)",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "PA required; weight-loss benefit rider required (R); quantity limit (QL) applies (PDF p.57)",
       "boglActive": false,
@@ -433,15 +437,7 @@
           ]
         },
         {
-          "drug": "Zepbound Kwikpen Subcutaneous Pen Injector (10 mg/0.6 mL (40 mg/2.4 mL), 12.5 mg/0.6 mL (50 mg/2.4 mL), 15 mg/0.6 mL (60 mg/2.4 mL), 2.5 mg/0.6 mL (10 mg/2.4 mL), 5 mg/0.6 mL (20 mg/2.4 mL), 7.5 mg/0.6 mL (30 mg/2.4 mL))",
-          "outcome": "pa",
-          "reason": "PA required per Highmark drug search (Tier 3)",
-          "sourceIds": [
-            "highmark-bcbs-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Zepbound Subcutaneous Pen Injector (10 mg/0.5 mL, 12.5 mg/0.5 mL, 15 mg/0.5 mL, 2.5 mg/0.5 mL, 5 mg/0.5 mL, 7.5 mg/0.5 mL)",
+          "drug": "Zepbound Kwikpen Subcutaneous Pen Injector (10 mg/0.6 mL (40 mg/2.4 mL), 12.5 mg/0.6 mL (50 mg/2.4 mL), 15 mg/0.6 mL (60 mg/2.4 mL), 2.5 mg/0.6 mL (10 mg/2.4 mL), 5 mg/0.6 mL (20 mg/2.4 mL), 7.5 mg/0.6 mL (30 mg/2.4 mL)); Zepbound Subcutaneous Pen Injector (10 mg/0.5 mL, 12.5 mg/0.5 mL, 15 mg/0.5 mL, 2.5 mg/0.5 mL, 5 mg/0.5 mL, 7.5 mg/0.5 mL)",
           "outcome": "pa",
           "reason": "PA required per Highmark drug search (Tier 3)",
           "sourceIds": [

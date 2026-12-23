@@ -3,7 +3,7 @@
 // payerId-classId, in the shape .claude/workflows/formulary-gather.js writes) into a new
 // single-class guide in src/data/formulary.json.
 //
-// Generalizes the ad-hoc merge_state()-style Python script CLAUDE.md's scar tissue says every
+// Generalizes the ad-hoc merge_state()-style Python script docs/lessons/gathering.md's scar tissue says every
 // prior multi-topic merge recreated by hand in a scratchpad and then threw away. Scoped to the
 // DOAC anticoagulant scale-out (one class, `doac-anticoagulant`) rather than the fully generic
 // multi-class merge_state() shape -- extend it if a future single-class topic needs the same
@@ -27,6 +27,7 @@
 // checkpoint file, or if the target guide id already exists -- run `npm run data:split && npm
 // test` after this succeeds.
 
+import { assemble, saveFormulary } from './formulary-files.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -55,6 +56,7 @@ for (const req of ['checkpointDir', 'guideId', 'label', 'stateCode', 'region', '
 const today = args.today || new Date().toISOString().slice(0, 10)
 const CLASS_ID = 'doac-anticoagulant'
 
+assemble(root)
 const formulary = JSON.parse(fs.readFileSync(formularyPath, 'utf8'))
 
 if (formulary.guides.some((g) => g.id === args.guideId)) {
@@ -109,7 +111,7 @@ if (missing.length > 0) {
   console.error(
     `Missing checkpoint(s) for payer(s): ${missing.join(', ')} -- every payer in "${args.reusePayersFrom}" ` +
       `needs a checkpoint before this guide can be merged (formulary.json's own validate() enforces a ` +
-      `full payer x class grid per guide -- see CLAUDE.md). Not writing formulary.json.`,
+      `full payer x class grid per guide -- see docs/lessons/gathering.md). Not writing formulary.json.`,
   )
   process.exit(1)
 }
@@ -203,7 +205,7 @@ const newGuide = {
 }
 
 formulary.guides.push(newGuide)
-fs.writeFileSync(formularyPath, `${JSON.stringify(formulary, null, 2)}\n`)
+saveFormulary(formulary, root)
 
 console.log(
   `Merged guide "${args.guideId}" (${newPayers.length} payers, ${newRecords.length} records) into formulary.json.`,
@@ -212,5 +214,5 @@ console.log('Next: npm run data:split && npm test -- and add the guide id to for
 console.log(
   `Reminder: also add a paRequired reason-wording check -- avoid the words "non-preferred"/"higher ` +
     `tier" in any barrier's reason unless it is genuinely a cost-tier-only item (see formulary.ts's ` +
-    `validate() heuristic and CLAUDE.md's reword-vs-reclassify rule).`,
+    `validate() heuristic and docs/lessons/catalog-and-status.md's reword-vs-reclassify rule).`,
 )

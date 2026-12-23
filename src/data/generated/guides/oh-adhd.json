@@ -462,7 +462,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read p.52 table and p.53 criteria and age footnotes. Mixed amphetamine salts IR is the lowest-cost preferred agent; its only PA is the under-3 age edit (p.53). BvG: brand Vyvanse capsule and brand Procentra are preferred over their generics, so generic lisdexamfetamine capsule is non-preferred. This does not apply to the preferred pick, so boglActive is false. Strength and sig are standard label dosing, not printed on the UPDL. [Sonnet check 2026-10-21: lisdexamfetamine chewable tablet is in the PREFERRED column on p.52 (checked by text position), not non-preferred; moved from paRequired to alternatives. Only the capsule (generic) is non-preferred.]",
+      "verificationNote": "Read p.52 table and p.53 criteria and age footnotes. Mixed amphetamine salts IR is the lowest-cost preferred agent; its only PA is the under-3 age edit (p.53). BvG: brand Vyvanse capsule and brand Procentra are preferred over their generics, so generic lisdexamfetamine capsule is non-preferred. This does not apply to the preferred pick, so boglActive is false. Strength and sig are standard label dosing, not printed on the UPDL. [Sonnet check 2026-10-21: lisdexamfetamine chewable tablet is in the PREFERRED column on p.52 (checked by text position), not non-preferred; moved from paRequired to alternatives. Only the capsule (generic) is non-preferred.] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
       "sourceIds": [
         "oh-medicaid-newtopics-2026-10"
       ],
@@ -473,7 +473,9 @@
         "oh-medicaid-newtopics-2026-10"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "oh-medicaid"
+      "payerId": "oh-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -512,19 +514,22 @@
           "sourceIds": [
             "oh-medicaid-newtopics-2026-10"
           ]
-        },
-        {
-          "drug": "Qelbree (viloxazine ER)",
-          "note": "Preferred; step therapy (ST), see stepTherapy",
-          "sourceIds": [
-            "oh-medicaid-newtopics-2026-10"
-          ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Qelbree (viloxazine ER)",
+          "outcome": "step",
+          "reason": "Preferred; step therapy (ST), see stepTherapy",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        }
+      ],
       "stepTherapy": "Qelbree (viloxazine) ST: inadequate clinical response of at least 30 days with atomoxetine or at least 1 preferred ADHD agent (p.53)",
       "verification": "verified",
-      "verificationNote": "p.52 non-stimulant table has no non-preferred entries, so paRequired is empty. Step therapy (ST) flag is on Qelbree only (p.52-53). Guanfacine ER has no flag on p.52.",
+      "verificationNote": "p.52 non-stimulant table has no non-preferred entries, so paRequired is empty. Step therapy (ST) flag is on Qelbree only (p.52-53). Guanfacine ER has no flag on p.52. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "oh-medicaid-newtopics-2026-10"
       ],
@@ -918,15 +923,7 @@
           ]
         },
         {
-          "drug": "Methylphenidate ER (osm) 45 mg, 63 mg",
-          "outcome": "nonformulary",
-          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
-          "sourceIds": [
-            "ny-uhc-commercial-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Methylphenidate ER (osm) 72 mg",
+          "drug": "Methylphenidate ER (osm) 45 mg, 63, 72 mg",
           "outcome": "nonformulary",
           "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
           "sourceIds": [

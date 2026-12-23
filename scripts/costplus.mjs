@@ -17,6 +17,7 @@
 //   --strict                             exit 1 on DEAD paths or price DRIFT
 //
 // The list is cached at data-gathering/costplus/pricelist-<date>.json (gitignored).
+import './fresh-formulary.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { CASH_LINK_RULES, costPlusUrl, priceSuppressedByForm } from '../src/lib/cash.ts'
 import { cashPrice, formOf, strengthKey, sameForm, sameMolecule, slugOf, strengthNum, unitsFor, words } from './costplus-lib.mjs'

@@ -171,13 +171,6 @@
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ]
-        },
-        {
-          "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Preferred column, PA and QL (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -226,11 +219,20 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Xopenex HFA (levalbuterol)",
+          "outcome": "pa",
+          "reason": "Preferred column, PA and QL (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.]",
+      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -289,20 +291,6 @@
           ]
         },
         {
-          "drug": "Alvesco (ciclesonide)",
-          "note": "Preferred, PA and QL (PDL p.75)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Pulmicort Respules (budesonide)",
-          "note": "Preferred, PA and QL (PDL p.75)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
           "drug": "Budesonide inhalation suspension",
           "note": "Preferred, PA for age over 8 and QL (PDL p.75)",
           "sourceIds": [
@@ -340,11 +328,29 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Alvesco (ciclesonide)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.75)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Pulmicort Respules (budesonide)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.75)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics.",
+      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -368,7 +374,7 @@
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Write brand Symbicort: the generic budesonide-formoterol products and Breyna need prior authorization (PDL p. 74).",
       "boglActive": false,
       "boglNote": null,
       "noCoveredAgent": false,
@@ -528,7 +534,7 @@
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "partial",
-      "verificationNote": "Read PDL p.74. Symbicort brand is preferred and both budesonide/formoterol generic and Breyna are listed with PA. Brand-over-generic pattern flagged in boglActive. Advair brands are preferred too; Symbicort chosen as the preferred pick for its MDI generic comparison. Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.]",
+      "verificationNote": "Read PDL p.74. Symbicort brand is preferred and both budesonide/formoterol generic and Breyna are listed with PA. Brand-over-generic pattern flagged in boglActive. Advair brands are preferred too; Symbicort chosen as the preferred pick for its MDI generic comparison. Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-22: generic budesonide-formoterol and Breyna are listed with PA, so the card must not say a generic is fine (PDL p.74)] [Audit 2026-12-22: the restriction text above concerns the generic, not the pick]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -539,7 +545,8 @@
         "tn-medicaid-newtopics-2026-10"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "tn-medicaid"
+      "payerId": "tn-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "lama",
@@ -561,20 +568,6 @@
         {
           "drug": "Anoro Ellipta (umeclidinium/vilanterol)",
           "note": "Preferred, QL only; LAMA/LABA combination, not LAMA monotherapy (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Breztri Aerosphere (triple therapy)",
-          "note": "Preferred, PA and QL; combination (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Trelegy Ellipta (triple therapy)",
-          "note": "Preferred, PA and QL; combination (PDL p.74)",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ]
@@ -739,11 +732,29 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Breztri Aerosphere (triple therapy)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL; combination (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Trelegy Ellipta (triple therapy)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL; combination (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "partial",
-      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.]",
+      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -1303,7 +1314,7 @@
       },
       "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is marked \"E\" (may be excluded/subject to PA), so the brand is effectively the cleaner-covered option in this class on this PDL.",
       "boglActive": true,
-      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL.",
+      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic.",
       "alternatives": [
         {
           "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol, LAMA/LABA combo)",
@@ -1365,7 +1376,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
       "sourceIds": [
         "uhc-md-inhalers-source-2026-07-07"
       ],
@@ -1470,13 +1481,13 @@
       "preferredAgent": {
         "inn": "Budesonide-formoterol",
         "brand": "SYMBICORT",
-        "genericAvailable": false,
+        "genericAvailable": true,
         "strength": "80-4.5 mcg/actuation HFA aerosol (160-4.5 mcg also listed)",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "This list names only brand Symbicort, not generic budesonide-formoterol. Write Symbicort, or check the plan before switching.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 3, QL 30.6 per 30 days",
@@ -1492,7 +1503,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)]",
+      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Audit 2026-12-23: a generic is sold; the note says what the list prints]",
       "sourceIds": [
         "humana-premier-rx-pdp-newtopics-2026-10"
       ],

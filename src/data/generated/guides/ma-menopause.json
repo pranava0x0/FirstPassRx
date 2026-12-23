@@ -18,7 +18,7 @@
       "shortName": "MassHealth",
       "aka": "Massachusetts Medicaid",
       "pbm": "Conduent (PBA)",
-      "formularyUrl": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubtheradetail.do?id=23",
+      "formularyUrl": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubdruglist.do?index=E&d-49378-s=1&d-49378-o=2",
       "paPolicyUrl": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubpa.do?category=Prior+Authorization+Forms+for+Pharmacy+Services",
       "sourceIds": [
         "masshealth-menopause-ht-source-2026-07-07"
@@ -286,7 +286,7 @@
       "classId": "est-td",
       "preferredAgent": {
         "inn": "Estradiol transdermal patch (twice-weekly)",
-        "brand": null,
+        "brand": "Vivelle-Dot",
         "genericAvailable": true,
         "strength": "0.05mg/day patch, twice-weekly",
         "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
@@ -294,8 +294,8 @@
         "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
       },
       "preferredRestriction": null,
-      "boglActive": false,
-      "boglNote": null,
+      "boglActive": true,
+      "boglNote": "MassHealth prefers the brand (Vivelle-Dot or Minivelle) over the generic twice-weekly patch. The generic needs a trial of the brand or a clinical reason.",
       "alternatives": [
         {
           "drug": "estradiol-Alora patch",
@@ -306,7 +306,7 @@
         },
         {
           "drug": "estradiol-Divigel (gel)",
-          "note": "Covered without PA, A90 designation",
+          "note": "Covered without PA; the Divigel brand is preferred over its generic (BP)",
           "sourceIds": [
             "masshealth-menopause-ht-source-2026-07-07"
           ]
@@ -319,15 +319,50 @@
           ]
         },
         {
-          "drug": "estradiol-Elestrin, -Estring, -Evamist, -Femring, -Menostar, -Minivelle",
+          "drug": "Elestrin (estradiol)",
           "note": "Listed under HORMONE REPLACEMENT THERAPY class without PA symbol in the MHDL A-Z drug list; M90/A90 supply designations vary by product",
           "sourceIds": [
             "masshealth-menopause-ht-source-2026-07-07"
           ]
         },
         {
-          "drug": "Vivelle-Dot (brand estradiol patch)",
-          "note": "Covered without PA; BP flag (brand preferred) and M90, no \"#\" marker (MHDL A-Z row estradiol-Vivelle-Dot)",
+          "drug": "Estring (estradiol)",
+          "note": "Listed under HORMONE REPLACEMENT THERAPY class without PA symbol in the MHDL A-Z drug list; M90/A90 supply designations vary by product",
+          "sourceIds": [
+            "masshealth-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Evamist (estradiol)",
+          "note": "Listed under HORMONE REPLACEMENT THERAPY class without PA symbol in the MHDL A-Z drug list; M90/A90 supply designations vary by product",
+          "sourceIds": [
+            "masshealth-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Femring (estradiol)",
+          "note": "Listed under HORMONE REPLACEMENT THERAPY class without PA symbol in the MHDL A-Z drug list; M90/A90 supply designations vary by product",
+          "sourceIds": [
+            "masshealth-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Menostar (estradiol)",
+          "note": "Listed under HORMONE REPLACEMENT THERAPY class without PA symbol in the MHDL A-Z drug list; M90/A90 supply designations vary by product",
+          "sourceIds": [
+            "masshealth-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Minivelle (estradiol)",
+          "note": "Covered without PA; brand preferred over its generic (BP), 90-day supply (M90)",
+          "sourceIds": [
+            "masshealth-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "estradiol weekly patch (generic Climara)",
+          "note": "Covered without PA; 90-day supply (M90)",
           "sourceIds": [
             "masshealth-menopause-ht-source-2026-07-07"
           ]
@@ -335,18 +370,18 @@
       ],
       "paRequired": [
         {
-          "drug": "estradiol-Climara patch",
+          "drug": "Climara (brand estradiol weekly patch)",
           "outcome": "pa",
-          "reason": "Brand requires PA per the \"#\" marker (A-rated generic estradiol patch payable); MHDL A-Z row Climara shows M90, #",
+          "reason": "Brand Climara needs prior authorization; the generic weekly patch does not",
           "sourceIds": [
             "masshealth-menopause-ht-source-2026-07-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "No explicit dollar/tier language in MHDL; generic estradiol transdermal patch is covered without PA and carries mandatory 90-day supply (M90) or allowable 90-day (A90) designation depending on the specific product.",
+      "tier": "Vivelle-Dot and Minivelle are brand preferred over their generics, with a 90-day supply required after the first fill. The generic weekly (Climara-type) patch is covered without PA.",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via the alphabetic index pages (pubdruglist.do?index=E and index=V) in the current session (2026-07-07). Confirmed generic estradiol transdermal patch entries (Alora, Climara, Divigel, generic gel, Elestrin, Estring, Evamist, Femring, Menostar, Minivelle) show no PA symbol, only M90/A90 supply designations, while Vivelle-Dot specifically shows \"BP, M90\" (brand preferred over generic). No dedicated PA-policy detail page exists for this class in the MHDL therapeutic-table list (Hormone Replacement Therapy is not among the ~84 numbered tables), consistent with it being a largely non-restricted class; this is inferred from the absence of any HRT-specific entry in the site's PA-forms directory (pubpa.do) combined with direct confirmation that individual patch products carry no PA marker. The 0.05mg twice-weekly strength/sig is a standard representative dose, not verbatim from the MHDL page (which documents coverage/PA status by product, not detailed dosing). [Audit 2026-10-22: Vivelle-Dot row shows no PA (BP, M90); record wrongly said PA] [Audit 2026-10-22: Climara row carries \"#\" (brand requires PA); record said covered without PA] [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's]",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via the alphabetic index pages (pubdruglist.do?index=E and index=V) in the current session (2026-07-07). Confirmed generic estradiol transdermal patch entries (Alora, Climara, Divigel, generic gel, Elestrin, Estring, Evamist, Femring, Menostar, Minivelle) show no PA symbol, only M90/A90 supply designations, while Vivelle-Dot specifically shows \"BP, M90\" (brand preferred over generic). No dedicated PA-policy detail page exists for this class in the MHDL therapeutic-table list (Hormone Replacement Therapy is not among the ~84 numbered tables), consistent with it being a largely non-restricted class; this is inferred from the absence of any HRT-specific entry in the site's PA-forms directory (pubpa.do) combined with direct confirmation that individual patch products carry no PA marker. The 0.05mg twice-weekly strength/sig is a standard representative dose, not verbatim from the MHDL page (which documents coverage/PA status by product, not detailed dosing). [Audit 2026-10-22: Vivelle-Dot row shows no PA (BP, M90); record wrongly said PA] [Audit 2026-10-22: Climara row carries \"#\" (brand requires PA); record said covered without PA] [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: MassHealth marks Vivelle-Dot and Minivelle \"brand preferred\", so the brand is covered ahead of the generic twice-weekly patch] [Audit 2026-12-23: Vivelle-Dot is now the pick] [Audit 2026-12-23: Minivelle is also marked brand preferred] [Audit 2026-12-23: Divigel is marked brand preferred] [Audit 2026-12-23: The generic weekly patch is listed with no PA; only brand Climara needs it] [Audit 2026-12-23: The PA applies to the Climara brand, not the generic weekly patch]",
       "sourceIds": [
         "masshealth-menopause-ht-source-2026-07-07"
       ],
@@ -420,7 +455,7 @@
       "classId": "progestogen",
       "preferredAgent": {
         "inn": "progesterone (micronized)",
-        "brand": "Prometrium",
+        "brand": null,
         "genericAvailable": true,
         "strength": "100mg or 200mg capsule",
         "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
@@ -476,7 +511,7 @@
       "stepTherapy": null,
       "tier": "No explicit dollar/tier language in MHDL; generic micronized progesterone capsule and generic medroxyprogesterone/norethindrone acetate tablets are covered without PA.",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=P (Prometrium: \"A90, #\"; Provera: \"A90, #\") and pubdruglist.do?index=A (Aygestin/norethindrone: A90, no PA symbol) in the current session (2026-07-07). Also checked the MHDL's numbered \"Progesterone Agents\" therapeutic table (Table 70, reached via pubtheradetail.do?id=253) and confirmed that table covers ONLY obstetric/pregnancy indications (preterm birth prevention, miscarriage prevention, secondary amenorrhea progestin-challenge) for progesterone gel (Crinone) and vaginal insert (Endometrin) — it does not address menopausal HRT endometrial-protection use, which instead lives under the separate \"HORMONE REPLACEMENT THERAPY\" A-Z class with generic progesterone/medroxyprogesterone/norethindrone acetate covered without PA (only brand names carry the \"#\" PA marker). This class distinction (pregnancy-indication progesterone vs. HRT-indication progestogen) is directly confirmed, not inferred.",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=P (Prometrium: \"A90, #\"; Provera: \"A90, #\") and pubdruglist.do?index=A (Aygestin/norethindrone: A90, no PA symbol) in the current session (2026-07-07). Also checked the MHDL's numbered \"Progesterone Agents\" therapeutic table (Table 70, reached via pubtheradetail.do?id=253) and confirmed that table covers ONLY obstetric/pregnancy indications (preterm birth prevention, miscarriage prevention, secondary amenorrhea progestin-challenge) for progesterone gel (Crinone) and vaginal insert (Endometrin) — it does not address menopausal HRT endometrial-protection use, which instead lives under the separate \"HORMONE REPLACEMENT THERAPY\" A-Z class with generic progesterone/medroxyprogesterone/norethindrone acetate covered without PA (only brand names carry the \"#\" PA marker). This class distinction (pregnancy-indication progesterone vs. HRT-indication progestogen) is directly confirmed, not inferred. [Audit 2026-12-23: the plan covers generic micronized progesterone and requires PA for brand Prometrium (MHDL A-Z marker), so the pick is the generic, not the brand]",
       "sourceIds": [
         "masshealth-menopause-ht-source-2026-07-07"
       ],
@@ -493,7 +528,7 @@
       "classId": "vaginal",
       "preferredAgent": {
         "inn": "estradiol vaginal cream",
-        "brand": "Estrace vaginal cream",
+        "brand": null,
         "genericAvailable": true,
         "strength": "0.01% cream",
         "sig": "Atrophic vaginitis: 2-4 g intravaginally daily for 1-2 weeks, then half that dose for 1-2 weeks, then 1 g one to three times a week (label).",
@@ -541,7 +576,7 @@
       "stepTherapy": null,
       "tier": "No explicit dollar/tier language in MHDL; generic low-dose vaginal estradiol products (cream, tablet, ring) are covered without PA, only branded versions carry the brand-vs-generic \"#\" PA marker.",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=E (estradiol cream-Estrace: \"A90, #\") and pubdruglist.do?index=V (Vagifem estradiol: \"M90, #\") in the current session (2026-07-07). Estring (vaginal ring) appeared in the same E-index fetch listed among HRT-class estradiol brand variants without an explicit PA symbol captured in that pass — its no-PA status is inferred by pattern consistency with other non-oral/non-tablet estradiol delivery forms in the same list rather than independently re-confirmed with its own row read, so that specific alternative is marked partial-strength evidence within an otherwise verified class. No dedicated PA-policy detail table exists for vaginal estrogen in the MHDL's numbered therapeutic-table list, consistent with the class being non-restricted at the generic level.",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=E (estradiol cream-Estrace: \"A90, #\") and pubdruglist.do?index=V (Vagifem estradiol: \"M90, #\") in the current session (2026-07-07). Estring (vaginal ring) appeared in the same E-index fetch listed among HRT-class estradiol brand variants without an explicit PA symbol captured in that pass — its no-PA status is inferred by pattern consistency with other non-oral/non-tablet estradiol delivery forms in the same list rather than independently re-confirmed with its own row read, so that specific alternative is marked partial-strength evidence within an otherwise verified class. No dedicated PA-policy detail table exists for vaginal estrogen in the MHDL's numbered therapeutic-table list, consistent with the class being non-restricted at the generic level. [Audit 2026-12-22: the pick is the generic; naming the brand, which the record restricts, read as a contradiction]",
       "sourceIds": [
         "masshealth-menopause-ht-source-2026-07-07"
       ],
@@ -633,9 +668,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "No explicit dollar/tier language in MHDL; the generic estradiol/norethindrone acetate tablet and most other oral estrogen-progestin combination brands (Combipatch, Prefest, Angeliq, Premphase, Prempro) are covered without PA; only Activella brand and Bijuva require PA.",
+      "tier": "The generic estradiol/norethindrone acetate tablet, Combipatch, Prefest, Angeliq, Premphase and Prempro are covered without PA. Brand Activella, brand Femhrt and Bijuva need PA.",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=E (estradiol/norethindrone-Activella generic: \"M90, #\"; estradiol/norethindrone-Combipatch: no PA symbol; estradiol/norgestimate: no PA symbol) and index=P (Premphase, Prempro, Prefest: no PA symbols) and index=B (Bijuva: \"PA\" with paId=21 link) in the current session (2026-07-07). Confirmed the generic estradiol/norethindrone acetate combination tablet (marketed generically and as Mimvey, per WebSearch cross-check against Teva/GoodRx product pages, though the MHDL row itself does not name Mimvey specifically) is the practical first-pass oral combo pick, filling without PA, while the Activella brand name and the newer bioidentical Bijuva combination require PA. No dedicated PA-policy detail table exists for this class in the MHDL's numbered therapeutic-table list, consistent with oral combination HRT being a largely non-restricted class apart from Activella/Bijuva brand-specific PA.",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) A-Z drug list, therapeutic class \"HORMONE REPLACEMENT THERAPY,\" accessed via pubdruglist.do?index=E (estradiol/norethindrone-Activella generic: \"M90, #\"; estradiol/norethindrone-Combipatch: no PA symbol; estradiol/norgestimate: no PA symbol) and index=P (Premphase, Prempro, Prefest: no PA symbols) and index=B (Bijuva: \"PA\" with paId=21 link) in the current session (2026-07-07). Confirmed the generic estradiol/norethindrone acetate combination tablet (marketed generically and as Mimvey, per WebSearch cross-check against Teva/GoodRx product pages, though the MHDL row itself does not name Mimvey specifically) is the practical first-pass oral combo pick, filling without PA, while the Activella brand name and the newer bioidentical Bijuva combination require PA. No dedicated PA-policy detail table exists for this class in the MHDL's numbered therapeutic-table list, consistent with oral combination HRT being a largely non-restricted class apart from Activella/Bijuva brand-specific PA. [Audit 2026-12-23: Brand Femhrt is also marked as needing PA, so Activella and Bijuva are not the only ones]",
       "sourceIds": [
         "masshealth-menopause-ht-source-2026-07-07"
       ],
@@ -673,7 +708,25 @@
       ],
       "paRequired": [
         {
-          "drug": "Climara / Vivelle-Dot / Minivelle (estradiol patch, brand)",
+          "drug": "Climara (estradiol patch, brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — the Comprehensive Drug Removal List names all three under 'ESTROGENS', with formulary option 'estradiol' (the generic patch).",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Vivelle-Dot (estradiol patch, brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — the Comprehensive Drug Removal List names all three under 'ESTROGENS', with formulary option 'estradiol' (the generic patch).",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Minivelle (estradiol patch, brand)",
           "outcome": "nonformulary",
           "reason": "Confirmed removed — the Comprehensive Drug Removal List names all three under 'ESTROGENS', with formulary option 'estradiol' (the generic patch).",
           "sourceIds": [
@@ -691,7 +744,52 @@
           ]
         },
         {
-          "drug": "Alora / Divigel / Elestrin / Estrogel / Evamist / Adlarity / Menostar (brand)",
+          "drug": "Alora (brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Divigel (brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Elestrin (brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Estrogel (brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Evamist (brand)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Menostar (brand)",
           "outcome": "nonformulary",
           "reason": "Confirmed removed — all listed on the Comprehensive Drug Removal List under 'ESTROGENS' / 'MENOPAUSAL SYMPTOM AGENTS' with formulary option 'estradiol'.",
           "sourceIds": [
@@ -781,7 +879,7 @@
       "classId": "progestogen",
       "preferredAgent": {
         "inn": "progesterone (micronized)",
-        "brand": "Prometrium",
+        "brand": null,
         "genericAvailable": true,
         "strength": "100 mg capsule",
         "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
@@ -828,7 +926,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 (generic)",
       "verification": "verified",
-      "verificationNote": "Read directly off the CVS Caremark-administered BCBS MA Standard Control Comprehensive Covered Medication List and Comprehensive Drug Removal List (both effective July 2026, 'PROGESTINS' section). Confirms the prior partial finding exactly: generic micronized progesterone is Tier 1 unrestricted; brand Prometrium is confirmed removed (formerly inferred from its absence, now confirmed via the explicit removal list).",
+      "verificationNote": "Read directly off the CVS Caremark-administered BCBS MA Standard Control Comprehensive Covered Medication List and Comprehensive Drug Removal List (both effective July 2026, 'PROGESTINS' section). Confirms the prior partial finding exactly: generic micronized progesterone is Tier 1 unrestricted; brand Prometrium is confirmed removed (formerly inferred from its absence, now confirmed via the explicit removal list). [Audit 2026-12-22: the pick is the generic; naming the brand, which the record restricts, read as a contradiction]",
       "sourceIds": [
         "bcbsma-std-covered-2026-07",
         "bcbsma-std-removals-2026-07"
@@ -876,7 +974,34 @@
       ],
       "paRequired": [
         {
-          "drug": "Estring / Yuvafem (generic estradiol vaginal tablet) / Premarin Cream / Intrarosa",
+          "drug": "Estring",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — the Comprehensive Drug Removal List names these under 'ESTROGENS', with formulary options 'estradiol vaginal cream, Imvexxy, Vagifem'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Yuvafem (generic estradiol vaginal tablet)",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — the Comprehensive Drug Removal List names these under 'ESTROGENS', with formulary options 'estradiol vaginal cream, Imvexxy, Vagifem'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Premarin Cream",
+          "outcome": "nonformulary",
+          "reason": "Confirmed removed — the Comprehensive Drug Removal List names these under 'ESTROGENS', with formulary options 'estradiol vaginal cream, Imvexxy, Vagifem'.",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07",
+            "bcbsma-std-removals-2026-07"
+          ]
+        },
+        {
+          "drug": "Intrarosa",
           "outcome": "nonformulary",
           "reason": "Confirmed removed — the Comprehensive Drug Removal List names these under 'ESTROGENS', with formulary options 'estradiol vaginal cream, Imvexxy, Vagifem'.",
           "sourceIds": [
@@ -1306,7 +1431,14 @@
           ]
         },
         {
-          "drug": "PREMPRO / PREMPHASE (conjugated estrogens-medroxyprogesterone)",
+          "drug": "PREMPRO (conjugated estrogens-medroxyprogesterone)",
+          "note": "Covered at a higher cost-sharing tier; no PA or step restriction confirmed in the source.",
+          "sourceIds": [
+            "tufts-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "PREMPHASE (conjugated estrogens-medroxyprogesterone)",
           "note": "Covered at a higher cost-sharing tier; no PA or step restriction confirmed in the source.",
           "sourceIds": [
             "tufts-menopause-ht-source-2026-07-07"
@@ -1855,7 +1987,7 @@
       ],
       "paRequired": [
         {
-          "drug": "Aygestin (brand name only; generic norethindrone acetate is listed)",
+          "drug": "Aygestin (brand)",
           "outcome": "nonformulary",
           "reason": "Brand not listed anywhere in the 2026 formulary document -- only the generic norethindrone acetate oral line is carried",
           "sourceIds": [

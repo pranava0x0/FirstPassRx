@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -290,7 +290,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Statuses read from PDL pp. 6-8. Pick: hydrocodone/acetaminophen tablets, PREFERRED, the most commonly written short-acting opioid in this class; judgment call. Controlled substance (C-II): the PDL prints no quantity or day-supply limit, so none is recorded and a QL alone is not treated as PA. Strength and sig are standard label dosing. ER opioids (OxyContin, morphine ER, which is PREFERRED_WITH_PA on p. 7) are outside this IR class and were left out. [Sonnet check 2026-10-30: moved 7 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).]",
+      "verificationNote": "Statuses read from PDL pp. 6-8. Pick: hydrocodone/acetaminophen tablets, PREFERRED, the most commonly written short-acting opioid in this class; judgment call. Controlled substance (C-II): the PDL prints no quantity or day-supply limit, so none is recorded and a QL alone is not treated as PA. Strength and sig are standard label dosing. ER opioids (OxyContin, morphine ER, which is preferred with PA on p. 7) are outside this IR class and were left out. [Sonnet check 2026-10-30: moved 7 not-preferred PDL items from alternatives to paRequired (binary PDL: not preferred is the PA trigger).]",
       "sourceIds": [
         "il-medicaid-next11-2026-10"
       ],
@@ -350,15 +350,7 @@
       ],
       "paRequired": [
         {
-          "drug": "Neurontin (gabapentin) capsules",
-          "outcome": "pa",
-          "reason": "Not preferred on the HFS PDL; prior authorization required (PDL p. 19)",
-          "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Neurontin tablets",
+          "drug": "Neurontin (gabapentin) capsules; Neurontin tablets",
           "outcome": "pa",
           "reason": "Not preferred on the HFS PDL; prior authorization required (PDL p. 19)",
           "sourceIds": [
@@ -670,23 +662,15 @@
         {
           "drug": "Tapentadol HCl (immediate-release)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.25); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 25).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
         },
         {
-          "drug": "Tramadol HCl 25 mg tablets (generic)",
+          "drug": "Tramadol HCl 25, 100 mg tablets (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
-          "sourceIds": [
-            "aetna-better-health-il-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Tramadol HCl 100 mg tablets (generic)",
-          "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 26).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -694,7 +678,7 @@
         {
           "drug": "Tramadol HCl oral solution (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 26).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -702,7 +686,7 @@
         {
           "drug": "Dilaudid (hydromorphone) tablets and oral liquid",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 26).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -710,7 +694,7 @@
         {
           "drug": "Roxicodone (oxycodone)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 26).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -718,7 +702,7 @@
         {
           "drug": "Roxybond (oxycodone)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.26); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 26).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -726,7 +710,7 @@
         {
           "drug": "Percocet (oxycodone/acetaminophen)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.27); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 27).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -734,7 +718,7 @@
         {
           "drug": "Nalocet (oxycodone/acetaminophen)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.27); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 27).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -742,7 +726,7 @@
         {
           "drug": "Prolate (oxycodone/acetaminophen)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.27); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 27).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -826,7 +810,7 @@
         {
           "drug": "Gabapentin capsules 200 mg (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.42); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 42).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -834,7 +818,7 @@
         {
           "drug": "Neurontin (gabapentin) capsules, solution and 600/800 mg tablets",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.44); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 44).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -842,7 +826,7 @@
         {
           "drug": "Lyrica (pregabalin)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.44); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 44).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -850,7 +834,7 @@
         {
           "drug": "Pregabalin ER (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.273); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 273).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -858,7 +842,7 @@
         {
           "drug": "Gralise (gabapentin once-daily)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.273); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 273).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -866,7 +850,7 @@
         {
           "drug": "Horizant (gabapentin enacarbil)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.274); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 274).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -971,7 +955,7 @@
         {
           "drug": "Cyclobenzaprine HCl ER capsules (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.252); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 252).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -979,7 +963,7 @@
         {
           "drug": "Amrix (cyclobenzaprine ER)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -987,7 +971,7 @@
         {
           "drug": "Carisoprodol tablets 250 and 350 mg (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.252); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 252).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -995,7 +979,7 @@
         {
           "drug": "Soma (carisoprodol)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1003,7 +987,7 @@
         {
           "drug": "Metaxalone (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.252); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 252).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1011,7 +995,7 @@
         {
           "drug": "Methocarbamol 1000 mg tablets (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.252); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 252).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1019,7 +1003,7 @@
         {
           "drug": "Tizanidine HCl capsules (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1027,7 +1011,7 @@
         {
           "drug": "Zanaflex (tizanidine)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1035,7 +1019,7 @@
         {
           "drug": "Baclofen oral solution (generic)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.252); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 252).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1043,7 +1027,7 @@
         {
           "drug": "Ozobax DS (baclofen)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1051,7 +1035,7 @@
         {
           "drug": "Fleqsuvy (baclofen)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.253); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 253).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -1178,15 +1162,7 @@
           ]
         },
         {
-          "drug": "Tramadol HCl 100 mg tablets (generic)",
-          "outcome": "pa",
-          "reason": "Not preferred on the list; PA, ME, and QL printed (formulary p. 11)",
-          "sourceIds": [
-            "bcbs-community-il-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Tramadol HCl 25 and 75 mg tablets (generic)",
+          "drug": "Tramadol HCl 100, 25 and 75 mg tablets (generic)",
           "outcome": "pa",
           "reason": "Not preferred on the list; PA, ME, and QL printed (formulary p. 11)",
           "sourceIds": [
@@ -1562,7 +1538,7 @@
         },
         {
           "drug": "Tapentadol IR (Nucynta)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1618,7 +1594,7 @@
       "paRequired": [
         {
           "drug": "Gralise and Horizant (gabapentin ER)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1626,7 +1602,7 @@
         },
         {
           "drug": "Lyrica CR (pregabalin ER)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1717,7 +1693,7 @@
       "paRequired": [
         {
           "drug": "Carisoprodol",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1725,7 +1701,7 @@
         },
         {
           "drug": "Metaxalone",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1733,7 +1709,7 @@
         },
         {
           "drug": "Cyclobenzaprine ER (Amrix)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary; unlisted drugs need a formulary exception (p. 16)",
           "sourceIds": [
             "countycare-next11-2026-10"
@@ -1766,125 +1742,133 @@
         "sigShort": "1-2 tabs q4-6h PRN",
         "plainSig": "One or two pills every 4 to 6 hours if needed for pain."
       },
-      "preferredRestriction": "Quantity limit only: 12 tablets per day (PDL p. 9). Controlled substance (C-II); no PA printed.",
+      "preferredRestriction": "Quantity limit only: 12 tablets per day (PDL p. 14). Controlled substance (C-II); no PA printed.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "PREFERRED (PDL p. 9); QL 12 per day",
+      "tier": "PREFERRED (PDL p. 14); QL 12 per day",
       "alternatives": [
         {
           "drug": "Oxycodone/acetaminophen tablets (325/10, 325/5, 325/2.5, 325/7.5)",
-          "note": "PREFERRED (PDL p. 10); QL 12 to 13 per day by strength",
+          "note": "Preferred; QL 12 to 13 per day by strength (PDL p. 14)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Oxycodone HCl tablets (5, 10, 15, 20, 30 mg)",
-          "note": "PREFERRED (PDL p. 9); 5 mg row has QL 4 per day",
+          "note": "Preferred; 5 mg row has QL 4 per day (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Oxycodone HCl capsules and oral solution/concentrate",
-          "note": "PREFERRED (PDL p. 9); QL 4 per day on capsules",
+          "note": "Preferred; QL 4 per day on capsules (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tramadol HCl 50 mg tablets",
-          "note": "PREFERRED (PDL p. 9); QL 8 per day; age limit 18 and older",
+          "note": "Preferred; QL 8 per day (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Morphine sulfate IR tablets, oral solution and suppository",
-          "note": "PREFERRED (PDL pp. 8-9); QL by form",
+          "note": "Preferred; QL by form (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Hydromorphone HCl tablets (2, 4, 8 mg), oral liquid and suppository",
-          "note": "PREFERRED (PDL p. 8); 2 and 4 mg rows have QL 4 per day",
+          "note": "Preferred; 2 and 4 mg tablet rows have QL 4 per day (PDL p. 12)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Codeine sulfate 30 mg tablets",
-          "note": "PREFERRED (PDL p. 8); QL 6 per day; age limit 18 and older",
+          "note": "Preferred; QL 6 per day; age 18 and older (PDL p. 12)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Acetaminophen/codeine tablets and oral solution",
-          "note": "PREFERRED (PDL p. 9); QL by form; age limit 18 and older",
+          "note": "Preferred; QL by form; age 18 and older (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Nucynta (tapentadol IR) tablets, brand",
-          "note": "Not preferred (PDL p. 9); no PA printed",
+          "outcome": "pa",
+          "reason": "Non-formulary; benefit exception needed (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Roxicodone (oxycodone IR), brand",
-          "note": "Not preferred (PDL p. 9); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 13)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Percocet (oxycodone/acetaminophen), brand",
-          "note": "Not preferred (PDL p. 10); QL 12 to 13 per day; no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 14); some Percocet strengths are non-formulary",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Nalocet and Prolate (oxycodone/acetaminophen), brand",
-          "note": "Not preferred (PDL p. 10); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 14)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Dilaudid (hydromorphone) tablets and liquid, brand",
-          "note": "Not preferred (PDL p. 8); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 12)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tramadol HCl 25 mg and 100 mg tablets",
-          "note": "Not preferred (PDL p. 9); age limit 18 and older; no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 13); age 18 and older on the 25 mg and 100 mg rows",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Meridian PDL is dated December 1, 2024 (footer 'Updated December 1, 2024'), so it is about 22 months old as of 2026-10-31 and statuses may have changed. Page numbers are the printed PDL footer numbers (PDF page = printed + 4 for these sections). Statuses read from PDL pp. 8-10. Pick: hydrocodone/acetaminophen 5/325 tablets, PREFERRED, the most commonly written short-acting opioid in this class; a judgment call. Controlled substance (C-II): the QL of 12 tablets per day is recorded as a quantity limit only and is not treated as PA. Strength and sig are standard label dosing. Morphine ER tablets (PREFERRED with PA, PDL p. 9) and OxyContin are outside this IR class and were left out. Hydrocodone/ibuprofen is a combination and is not in the class description.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 12-14). Nucynta is now non-formulary and other NP brand or strength rows require PA.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "gabapentinoid",
@@ -1900,94 +1884,101 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "PREFERRED (PDL p. 19); QL 9 per day",
+      "tier": "PREFERRED (PDL p. 24); QL 9 per day",
       "alternatives": [
         {
           "drug": "Gabapentin oral solution",
-          "note": "PREFERRED (PDL p. 19); QL 75 mL per day",
+          "note": "Preferred; QL 75 mL per day (PDL p. 24)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Gabapentin tablets 600 mg",
-          "note": "PREFERRED (PDL p. 19); QL 6 per day",
+          "note": "Preferred; QL 6 per day (PDL p. 24)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Gabapentin tablets 800 mg",
-          "note": "PREFERRED (PDL p. 19); QL 4 per day",
+          "note": "Preferred; QL 4 per day (PDL p. 24)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Pregabalin capsules (generic)",
-          "note": "PREFERRED (PDL p. 20); QL 2 per day",
+          "note": "Preferred; QL 2 per day (PDL p. 25)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Pregabalin oral solution (generic)",
-          "note": "PREFERRED (PDL p. 20); QL 30 mL per day",
+          "note": "Preferred; QL 30 mL per day (PDL p. 25)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Neurontin (gabapentin), brand capsules, tablets and solution",
-          "note": "Not preferred (PDL p. 19); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25); one solution row is non-formulary; no PA for anticonvulsants with an epilepsy diagnosis (PDL p. 3)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Lyrica (pregabalin), brand capsules and oral solution",
-          "note": "Not preferred (PDL p. 20); no PA printed. Lyrica solution has a non-formulary row (PDL p. 20)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 25); some Lyrica rows are non-formulary; no PA for anticonvulsants with an epilepsy diagnosis (PDL p. 3)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Gralise (gabapentin once-daily) and generic gabapentin once-daily tablets",
-          "note": "Not preferred (PDL p. 177); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 221)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Horizant (gabapentin enacarbil)",
-          "note": "Not preferred (PDL p. 178); no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 221)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Lyrica CR (pregabalin ER) and generic pregabalin ER tablets",
-          "note": "Not preferred (PDL p. 177); no PA printed. One Lyrica CR row is non-formulary (PDL p. 177)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 221); one Lyrica CR row is non-formulary",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Meridian PDL is dated December 1, 2024 (footer 'Updated December 1, 2024'), so it is about 22 months old as of 2026-10-31 and statuses may have changed. Page numbers are the printed PDL footer numbers (PDF page = printed + 4 for these sections). Statuses read from PDL pp. 19-20 and 177-178. Pick: gabapentin 300 mg capsules, PREFERRED with no PA printed; the strength is not printed for the capsule row, so 300 mg is the standard starting dose. PDL p. 2 says no PA applies to anticonvulsants for a documented epilepsy diagnosis, and the PDL prints no PA on any gabapentinoid, so every non-preferred gabapentinoid stays in alternatives. Pregabalin capsules are an equal PREFERRED option for the pick.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 24-25 and 221). NP rows require PA, but the PDL exempts anticonvulsants for a documented epilepsy diagnosis (p. 3).",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "muscle-relaxant",
@@ -2003,118 +1994,132 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "PREFERRED (PDL p. 168); QL 3 per day",
+      "tier": "PREFERRED (PDL p. 212); QL 3 per day",
       "alternatives": [
         {
           "drug": "Cyclobenzaprine HCl 7.5 mg tablets",
-          "note": "PREFERRED (PDL p. 168); QL 4 per day",
+          "note": "Preferred; QL 4 per day (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Methocarbamol tablets 500 mg and 750 mg",
-          "note": "PREFERRED (PDL p. 168)",
+          "note": "Preferred (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tizanidine HCl tablets",
-          "note": "PREFERRED (PDL p. 168)",
+          "note": "Preferred (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Baclofen tablets (5, 10, 20 mg) and baclofen oral suspension",
-          "note": "PREFERRED (PDL p. 168)",
+          "note": "Preferred (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Chlorzoxazone tablets",
-          "note": "PREFERRED (PDL p. 168)",
+          "note": "Preferred (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Orphenadrine citrate ER tablets",
-          "note": "PREFERRED (PDL p. 168)",
+          "note": "Preferred (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Amrix (cyclobenzaprine ER capsules) and generic cyclobenzaprine ER capsules",
-          "note": "Not preferred (PDL p. 168); no PA printed",
-          "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Carisoprodol tablets (generic) and Soma, brand",
-          "note": "Not preferred (PDL p. 168); no PA printed",
-          "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Metaxalone tablets (generic)",
-          "note": "Not preferred (PDL p. 168); no PA printed",
-          "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Zanaflex (tizanidine) brand and tizanidine HCl capsules",
-          "note": "Not preferred (PDL p. 168); no PA printed",
-          "sourceIds": [
-            "meridian-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Baclofen oral solution (generic), Fleqsuvy (baclofen) and Lyvispah (baclofen granules)",
-          "note": "Not preferred (PDL p. 168); no PA printed",
-          "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Skelaxin (metaxalone), brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary on the Meridian PDL (PDL p. 169); generic metaxalone covered",
+          "drug": "Amrix (cyclobenzaprine ER capsules) and generic cyclobenzaprine ER capsules",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Carisoprodol tablets (generic) and Soma, brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Metaxalone tablets (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Zanaflex (tizanidine) brand and tizanidine HCl capsules",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212); some Zanaflex rows are non-formulary",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Baclofen oral solution (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Fleqsuvy (baclofen)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Lyvispah (baclofen granules)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Ozobax DS (baclofen oral solution), brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary on the Meridian PDL (PDL p. 169); generic baclofen covered",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 212)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Meridian PDL is dated December 1, 2024 (footer 'Updated December 1, 2024'), so it is about 22 months old as of 2026-10-31 and statuses may have changed. Page numbers are the printed PDL footer numbers (PDF page = printed + 4 for these sections). Statuses read from PDL pp. 168-169. Pick: cyclobenzaprine 5 mg tablets, PREFERRED with no PA printed, a judgment call as the most commonly written generic in the class. Cyclobenzaprine carries QL 3 per day, which is not a PA. Strength and sig are standard label dosing. Norgesic Forte (orphenadrine/aspirin/caffeine) is a combination and is not in the class description, so it was left out. [Sonnet check 2026-10-31: barrier rule applied to both Meridian files. PDL legend: 'NP Non-Preferred: Drug is not preferred'; 'PA Prior Authorization: required before prescription can be filled'; 'NF Non-formulary: Drug is not included on the formulary'. So NP without a PA/ST flag goes in alternatives; paRequired holds only rows printing PA/ST or NF (quoted).]",
+      "verification": "partial",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 212). NP rows require PA; Skelaxin is not printed, and Ozobax DS is now NP rather than non-formulary.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "opioid-ir",
@@ -2464,7 +2469,7 @@
           ]
         },
         {
-          "drug": "Methocarbamol 1000 mg tablets, Tanlor and Atmeksi oral suspension",
+          "drug": "Methocarbamol 1000 mg tablets",
           "outcome": "pa",
           "reason": "Not preferred; prior authorization required; Atmeksi on PDF p.349 (PDF p.349)",
           "sourceIds": [
@@ -2472,7 +2477,23 @@
           ]
         },
         {
-          "drug": "Tizanidine HCl capsules 2/4/6/8 mg, Zanaflex capsules and Zanaflex tablets, Ontralfy solution",
+          "drug": "Tanlor",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Atmeksi on PDF p.349 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Atmeksi oral suspension",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Atmeksi on PDF p.349 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tizanidine HCl capsules 2/4/6/8 mg",
           "outcome": "pa",
           "reason": "Not preferred; prior authorization required; Zanaflex on PDF p.350 (PDF p.349)",
           "sourceIds": [
@@ -2480,7 +2501,47 @@
           ]
         },
         {
-          "drug": "Baclofen oral solution (generic), Ozobax DS, Lyvispah and Fleqsuvy",
+          "drug": "Zanaflex capsules and Zanaflex tablets",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Zanaflex on PDF p.350 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Ontralfy solution",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Zanaflex on PDF p.350 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Baclofen oral solution (generic)",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Lyvispah and Ozobax on PDF p.350 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Ozobax DS",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Lyvispah and Ozobax on PDF p.350 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Lyvispah",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; Lyvispah and Ozobax on PDF p.350 (PDF p.349)",
+          "sourceIds": [
+            "molina-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Fleqsuvy",
           "outcome": "pa",
           "reason": "Not preferred; prior authorization required; Lyvispah and Ozobax on PDF p.350 (PDF p.349)",
           "sourceIds": [
@@ -3056,15 +3117,6 @@
       "accessed": "2026-10-31"
     },
     {
-      "id": "meridian-next11-2026-10",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-next11-2026-10",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -3090,6 +3142,14 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-30"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

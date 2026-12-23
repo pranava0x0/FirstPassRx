@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List, effective 2026-05-01",
@@ -162,7 +162,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-ssris-source-2026-07",
-      "label": "Virginia Cardinal Care Formulary — Medicaid-Approved Preferred Drug List",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list",
       "publisher": "Virginia DMAS / Virginia Medicaid Pharmacy Services (hosted on FormularyNavigator)",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
@@ -248,6 +248,15 @@
       "type": "payer",
       "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/form-doc-drug-list-standard-formulary?v=bc1e43fc",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "va-ssris-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -268,7 +277,7 @@
       "classId": "ssri-oral",
       "preferredAgent": {
         "inn": "sertraline",
-        "brand": "Zoloft",
+        "brand": null,
         "genericAvailable": true,
         "strength": "50 mg tablet",
         "sig": "Depression or OCD: 50 mg by mouth once daily (OCD ages 6-12: 25 mg). Panic disorder, PTSD or social anxiety: 25 mg once daily for 1 week, then 50 mg. Increase weekly as needed; max 200 mg/day (label).",
@@ -281,64 +290,62 @@
       "alternatives": [
         {
           "drug": "Citalopram (Celexa) oral tablet/solution",
-          "note": "On PDL, no PA/QL",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.29); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Escitalopram (Lexapro) oral tablet",
-          "note": "On PDL; quantity limit (QL) applies",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.29); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Fluoxetine oral capsule/solution",
-          "note": "On PDL, no PA/QL",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.29); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Fluvoxamine oral tablet",
-          "note": "On PDL, no PA/QL",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.29); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Paroxetine (Paxil) oral tablet",
-          "note": "On PDL, no PA/QL",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.29); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Sertraline (Zoloft) oral concentrate",
-          "outcome": "pa",
-          "reason": "PA required on the oral-concentrate/liquid formulation; the tablet form of the same molecule carries no restriction",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.29).",
           "sourceIds": [
-            "va-medicaid-ffs-ssris-source-2026-07"
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
-      "tier": "PDL preferred generic · flat Medicaid copay",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Fetched the cited PDF directly with a dedicated PDF-reading tool (a plain WebFetch on this URL returned only raw PDF object/binary stream text, consistent with this repo's known large-PDF extraction gap). Page 1 confirms the document title 'VA Cardinal Care Formulary — Medicaid-Approved Preferred Drug List, Effective May 1, 2026' and the restriction-code legend (AL, DO, GR, OTC, PA, QL, SP, ST). The 'SELECTIVE SEROTONIN REUPTAKE INHIBITORS (SSRIS)' section (PDF page 23, under 'ANTIDEPRESSANTS') was located via full-text search for 'SSRI' and read verbatim: citalopram hydrobromide oral solution (no code) and oral tablet (reference CeleXA, no code); escitalopram oxalate oral tablet (reference Lexapro, QL); fluoxetine hcl oral capsule and oral solution (no code); fluvoxamine maleate oral tablet (no code); paroxetine hcl oral tablet (reference Paxil, no code); sertraline hcl oral concentrate (reference Zoloft, PA) and oral tablet (reference Zoloft, no code). All six SSRI molecules in standard oral tablet/capsule/solution form are on this Preferred Drug List with no PA/step therapy (only escitalopram tablet carries a QL, and only the sertraline oral-concentrate liquid form carries PA) -- consistent with the convention used across every other payer already in this dataset's ssri-oral class. Sertraline tablet was selected as the representative preferred agent because it is the most broadly first-line-prescribed generic SSRI in clinical practice, not because the source ranks one SSRI above the other four equally-listed, no-restriction agents -- this single-agent selection among clinically-tied options is an inference, matching this repo's cross-payer ssri-oral convention. The 50 mg strength and once-daily sig are standard prescribing convention, not stated in the PDL itself (which lists drug/formulation names and restriction codes only, no dosing guidance). No class-wide step-therapy criterion appears anywhere in the Antidepressants section for the SSRI molecules. This is a binary PDL (listed = covered, with inline restriction codes), not a tiered commercial formulary, so 'tier' reflects PDL/copay-flat status rather than a numbered cost tier.",
+      "verificationNote": "Fetched the cited PDF directly with a dedicated PDF-reading tool (a plain WebFetch on this URL returned only raw PDF object/binary stream text, consistent with this repo's known large-PDF extraction gap). Page 1 confirms the document title 'VA Cardinal Care Formulary — Medicaid-Approved Preferred Drug List, Effective May 1, 2026' and the restriction-code legend (AL, DO, GR, OTC, PA, QL, SP, ST). The 'SELECTIVE SEROTONIN REUPTAKE INHIBITORS (SSRIS)' section (PDF page 23, under 'ANTIDEPRESSANTS') was located via full-text search for 'SSRI' and read verbatim: citalopram hydrobromide oral solution (no code) and oral tablet (reference CeleXA, no code); escitalopram oxalate oral tablet (reference Lexapro, QL); fluoxetine hcl oral capsule and oral solution (no code); fluvoxamine maleate oral tablet (no code); paroxetine hcl oral tablet (reference Paxil, no code); sertraline hcl oral concentrate (reference Zoloft, PA) and oral tablet (reference Zoloft, no code). All six SSRI molecules in standard oral tablet/capsule/solution form are on this Preferred Drug List with no PA/step therapy (only escitalopram tablet carries a QL, and only the sertraline oral-concentrate liquid form carries PA) -- consistent with the convention used across every other payer already in this dataset's ssri-oral class. Sertraline tablet was selected as the representative preferred agent because it is the most broadly first-line-prescribed generic SSRI in clinical practice, not because the source ranks one SSRI above the other four equally-listed, no-restriction agents -- this single-agent selection among clinically-tied options is an inference, matching this repo's cross-payer ssri-oral convention. The 50 mg strength and once-daily sig are standard prescribing convention, not stated in the PDL itself (which lists drug/formulation names and restriction codes only, no dosing guidance). No class-wide step-therapy criterion appears anywhere in the Antidepressants section for the SSRI molecules. This is a binary PDL (listed = covered, with inline restriction codes), not a tiered commercial formulary, so 'tier' reflects PDL/copay-flat status rather than a numbered cost tier. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.29 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the pick is the generic; brand Zoloft is not preferred on the Virginia PDL (10/1/2026, p.30), so the brand name is removed]",
       "sourceIds": [
-        "va-medicaid-ffs-ssris-source-2026-07"
+        "va-ssris-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-ssris-source-2026-07"
+        "va-ssris-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-ssris-source-2026-07"
+        "va-ssris-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -444,55 +451,69 @@
         {
           "drug": "Sertraline capsule",
           "outcome": "pa",
-          "reason": "Restricted form on the state PDL; PA required (preferred sertraline forms are tablet/concentrate/solution)",
+          "reason": "Service authorization required: capsules are a restricted form on the state PDL. Sertraline tablets are the preferred form.",
           "sourceIds": [
             "anthem-healthkeepers-plus-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Brisdelle (paroxetine mesylate 7.5mg brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic paroxetine substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Brisdelle is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic paroxetine is preferred.",
           "sourceIds": [
-            "anthem-healthkeepers-plus-ssris-source-2026-07"
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Celexa (citalopram brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic citalopram substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Celexa is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic citalopram is preferred.",
           "sourceIds": [
-            "anthem-healthkeepers-plus-ssris-source-2026-07"
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Lexapro (escitalopram brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic escitalopram substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Lexapro is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic escitalopram is preferred.",
           "sourceIds": [
-            "anthem-healthkeepers-plus-ssris-source-2026-07"
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Paxil / Paxil CR (paroxetine brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic paroxetine substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Paxil is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic paroxetine is preferred.",
           "sourceIds": [
-            "anthem-healthkeepers-plus-ssris-source-2026-07"
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Prozac (fluoxetine brand, capsule and weekly)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic fluoxetine substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Prozac is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic fluoxetine is preferred.",
           "sourceIds": [
-            "anthem-healthkeepers-plus-ssris-source-2026-07"
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Zoloft (sertraline brand, concentrate/tablet)",
-          "outcome": "nonformulary",
-          "reason": "Not listed as preferred; mandatory generic sertraline substitution",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Zoloft is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic sertraline is preferred.",
+          "sourceIds": [
+            "anthem-healthkeepers-plus-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Sertraline oral concentrate",
+          "outcome": "pa",
+          "reason": "PA flag on Anthem's list (11/1/2026, p.23).",
           "sourceIds": [
             "anthem-healthkeepers-plus-ssris-source-2026-07"
           ]
@@ -501,7 +522,7 @@
       "stepTherapy": null,
       "tier": "PDL preferred generic · no service authorization (Medicaid has no tier system)",
       "verification": "verified",
-      "verificationNote": "Read directly from Virginia's Medicaid Preferred Drug List (PDL)/Common Core Formulary, effective 4/1/2026 (Version 04/01/2026 v1), pages 29-30 of the 73-page PDF, 'Antidepressants > SSRI' section. Confirmed verbatim: Preferred Agents column lists citalopram soln/tab, escitalopram tab, fluoxetine cap/soln, fluvoxamine tab, paroxetine tab, and sertraline conc/soln/tab/cap (sertraline capsule appears split across the page break onto p.30 as a Non-Preferred entry -- see note below). Non-Preferred Agents column lists Brisdelle, Celexa tab, citalopram HBR 30mg, escitalopram soln, fluoxetine DR cap/tab, fluvoxamine ER, Lexapro tab, paroxetine CR, paroxetine susp, Paxil tab/susp/CR, Prozac cap/weekly, sertraline cap (on p.30), and Zoloft conc/tab. The SA Criteria column for this SSRI section is blank (no PA-criteria narrative), unlike the adjacent 'Antidepressants Other' and CGRP sections, which have explicit narrative service-authorization criteria -- confirming SSRI non-preferred items follow only the routine PDL prior-authorization edit (no clinical criteria beyond preferred-first). VA Medicaid MCOs including Anthem HealthKeepers Plus follow this statewide PDL (confirmed via Anthem's pharmacy page linking the same Cardinal Care PDL, and the payer's own Cardinal Care formulary printout, effective 5/1/2026, tracking the same PDL). Preferred agent chosen as sertraline per this dataset's cross-payer convention (most commonly prescribed first-line SSRI); citalopram, escitalopram, fluoxetine, fluvoxamine, and paroxetine are equally preferred per the PDL and listed as alternatives. Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention, not itself stated in the PDL (which lists drug names and preferred/non-preferred status only, not strengths/sigs beyond dosage form). Virginia Medicaid PDLs do not publish per-agent dollar copay tiers -- 'tier' reflects PDL preferred/non-preferred status only, consistent with every other anthem-healthkeepers-plus cell in this dataset (see the metformin-oral cell for the identical tier phrasing and pa/nonformulary convention).",
+      "verificationNote": "Read directly from Virginia's Medicaid Preferred Drug List (PDL)/Common Core Formulary, effective 4/1/2026 (Version 04/01/2026 v1), pages 29-30 of the 73-page PDF, 'Antidepressants > SSRI' section. Confirmed verbatim: Preferred Agents column lists citalopram soln/tab, escitalopram tab, fluoxetine cap/soln, fluvoxamine tab, paroxetine tab, and sertraline conc/soln/tab/cap (sertraline capsule appears split across the page break onto p.30 as a Non-Preferred entry -- see note below). Non-Preferred Agents column lists Brisdelle, Celexa tab, citalopram HBR 30mg, escitalopram soln, fluoxetine DR cap/tab, fluvoxamine ER, Lexapro tab, paroxetine CR, paroxetine susp, Paxil tab/susp/CR, Prozac cap/weekly, sertraline cap (on p.30), and Zoloft conc/tab. The SA Criteria column for this SSRI section is blank (no PA-criteria narrative), unlike the adjacent 'Antidepressants Other' and CGRP sections, which have explicit narrative service-authorization criteria -- confirming SSRI non-preferred items follow only the routine PDL prior-authorization edit (no clinical criteria beyond preferred-first). VA Medicaid MCOs including Anthem HealthKeepers Plus follow this statewide PDL (confirmed via Anthem's pharmacy page linking the same Cardinal Care PDL, and the payer's own Cardinal Care formulary printout, effective 5/1/2026, tracking the same PDL). Preferred agent chosen as sertraline per this dataset's cross-payer convention (most commonly prescribed first-line SSRI); citalopram, escitalopram, fluoxetine, fluvoxamine, and paroxetine are equally preferred per the PDL and listed as alternatives. Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention, not itself stated in the PDL (which lists drug names and preferred/non-preferred status only, not strengths/sigs beyond dosage form). Virginia Medicaid PDLs do not publish per-agent dollar copay tiers -- 'tier' reflects PDL preferred/non-preferred status only, consistent with every other anthem-healthkeepers-plus cell in this dataset (see the metformin-oral cell for the identical tier phrasing and pa/nonformulary convention). [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.23 and export: sertraline oral concentrate is marked PA] [Audit 2026-12-23: Brisdelle is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Celexa is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Lexapro is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Paxil is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Prozac is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Zoloft is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it]",
       "sourceIds": [
         "anthem-healthkeepers-plus-ssris-source-2026-07"
       ],
@@ -511,7 +532,7 @@
       "restrictionSourceIds": [
         "anthem-healthkeepers-plus-ssris-source-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "sentara-community",
@@ -568,48 +589,53 @@
       "paRequired": [
         {
           "drug": "Zoloft (sertraline brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed on the drug list at all; Virginia Medicaid's mandated generic substitution policy (stated on page 6 of the formulary) requires multi-source drugs to be dispensed generically unless the prescriber requests 'Brand Medically Necessary' or the brand is itself the state PDL preferred product, and generic sertraline is the covered/preferred product here.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
-            "sentara-community-ssris-source-2026-07"
+            "sentara-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Celexa (citalopram brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed; mandated generic substitution applies since generic citalopram is on the formulary.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
-            "sentara-community-ssris-source-2026-07"
+            "sentara-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Lexapro (escitalopram brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed; mandated generic substitution applies since generic escitalopram is on the formulary.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
-            "sentara-community-ssris-source-2026-07"
+            "sentara-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Prozac (fluoxetine brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed; mandated generic substitution applies since generic fluoxetine is on the formulary.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
-            "sentara-community-ssris-source-2026-07"
+            "sentara-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Paxil / Paxil CR (paroxetine brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed; mandated generic substitution applies since generic paroxetine tablet is on the formulary.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
-            "sentara-community-ssris-source-2026-07"
+            "sentara-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Luvox (fluvoxamine brand)",
-          "outcome": "nonformulary",
-          "reason": "Not listed; mandated generic substitution applies since generic fluvoxamine tablet is on the formulary.",
+          "outcome": "pa",
+          "reason": "Brand is not listed; a non-covered drug request goes through prior authorization (p.5), and Virginia generic substitution applies unless the prescriber requests Brand Medically Necessary (p.6)",
           "sourceIds": [
             "sentara-community-ssris-source-2026-07"
           ]
@@ -618,7 +644,7 @@
       "stepTherapy": null,
       "tier": "Generic (formulary lists a single 'Generic' tier for these six agents; no numbered cost-share tiers used in this Medicaid drug list)",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly from the URL discovered on the Sentara Health Plans Medicaid prescription-drug-lists page (https://www.sentarahealthplans.com/en/members/medicaid/prescription-drug-lists), which links to '2026 Sentara Community Plan Prescription Drug Formulary (Effective 7/1/2026)'; a plain WebFetch on the PDF URL itself returned only binary/compressed stream data (consistent with prior scar tissue on large PDFs in this repo), so extracted text with pdfplumber instead. Page 1 confirms title 'SENTARA COMMUNITY PLAN PRESCRIPTION DRUG FORMULARY (July-September 2026)', 'This formulary was updated on 07/01/2026', doc code SHP_MD_MEM_OMSC_230005. Page 2 confirms this is the Virginia Medicaid P&T-committee-approved preferred drug list, administered per DMAS PDL rules, with PBM Express Scripts named explicitly on page 6. Pages 34, 36, and 38 (within the psychiatric/CNS section) list all six oral SSRIs verbatim: citalopram oral tablet/solution, escitalopram oxalate oral tablet, fluoxetine oral capsule/solution, fluvoxamine oral tablet, paroxetine hcl oral tablet, sertraline oral tablet/concentrate -- every single row assigned 'Generic' tier with only a Quantity Limit (QL) restriction column value, no PA and no age restriction (unlike many nearby antipsychotic/stimulant rows on the same pages, which DO carry PA-for-age flags). Confirmed via full-text search across all 160 pages that no brand-name SSRI (Zoloft, Celexa, Lexapro, Prozac, Paxil, Luvox) appears anywhere in the document (the one 'luvox' text match was a substring false-positive inside the word 'fluvoxamine'). Page 6's 'Mandated Generic Substitution' policy statement (multi-source drugs must be filled generically unless brand is PDL-preferred or prescriber requests brand-medically-necessary) is read verbatim and applied to explain why the never-listed brand names are 'nonformulary' rather than fabricating a specific PA/ST code for them -- this inference (brand status) is the one non-verbatim step; every generic agent's tier and restriction is read directly off the page. No class-wide step-therapy criterion is stated anywhere near the SSRI rows. Choice of sertraline as the single 'preferred agent' for this app's schema is this session's convention (matching sibling ssri-oral records for other Medicaid/commercial payers in this repo), not a distinction the source itself draws -- the source treats all six generics as equally covered with no ranking beyond identical Generic tier and QL-only limits.",
+      "verificationNote": "Fetched the PDF directly from the URL discovered on the Sentara Health Plans Medicaid prescription-drug-lists page (https://www.sentarahealthplans.com/en/members/medicaid/prescription-drug-lists), which links to '2026 Sentara Community Plan Prescription Drug Formulary (Effective 7/1/2026)'; a plain WebFetch on the PDF URL itself returned only binary/compressed stream data (consistent with prior scar tissue on large PDFs in this repo), so extracted text with pdfplumber instead. Page 1 confirms title 'SENTARA COMMUNITY PLAN PRESCRIPTION DRUG FORMULARY (July-September 2026)', 'This formulary was updated on 07/01/2026', doc code SHP_MD_MEM_OMSC_230005. Page 2 confirms this is the Virginia Medicaid P&T-committee-approved preferred drug list, administered per DMAS PDL rules, with PBM Express Scripts named explicitly on page 6. Pages 34, 36, and 38 (within the psychiatric/CNS section) list all six oral SSRIs verbatim: citalopram oral tablet/solution, escitalopram oxalate oral tablet, fluoxetine oral capsule/solution, fluvoxamine oral tablet, paroxetine hcl oral tablet, sertraline oral tablet/concentrate -- every single row assigned 'Generic' tier with only a Quantity Limit (QL) restriction column value, no PA and no age restriction (unlike many nearby antipsychotic/stimulant rows on the same pages, which DO carry PA-for-age flags). Confirmed via full-text search across all 160 pages that no brand-name SSRI (Zoloft, Celexa, Lexapro, Prozac, Paxil, Luvox) appears anywhere in the document (the one 'luvox' text match was a substring false-positive inside the word 'fluvoxamine'). Page 6's 'Mandated Generic Substitution' policy statement (multi-source drugs must be filled generically unless brand is PDL-preferred or prescriber requests brand-medically-necessary) is read verbatim and applied to explain why the never-listed brand names are 'nonformulary' rather than fabricating a specific PA/ST code for them -- this inference (brand status) is the one non-verbatim step; every generic agent's tier and restriction is read directly off the page. No class-wide step-therapy criterion is stated anywhere near the SSRI rows. Choice of sertraline as the single 'preferred agent' for this app's schema is this session's convention (matching sibling ssri-oral records for other Medicaid/commercial payers in this repo), not a distinction the source itself draws -- the source treats all six generics as equally covered with no ranking beyond identical Generic tier and QL-only limits. [Audit 2026-12-23: Zoloft is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Celexa is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Lexapro is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Prozac is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it] [Audit 2026-12-23: Paxil is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it]",
       "sourceIds": [
         "sentara-community-ssris-source-2026-07"
       ],
@@ -628,7 +654,7 @@
       "restrictionSourceIds": [
         "sentara-community-ssris-source-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "uhc-community",
@@ -685,7 +711,7 @@
       "paRequired": [
         {
           "drug": "Celexa (citalopram brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Brand, Tier 2, PA required; generic citalopram tablet/solution is preferred instead.",
           "sourceIds": [
             "uhc-community-ssris-source-2026-07"
@@ -717,7 +743,7 @@
         },
         {
           "drug": "Lexapro (escitalopram brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Brand, Tier 2, PA required; generic escitalopram tablet is preferred instead.",
           "sourceIds": [
             "uhc-community-ssris-source-2026-07"
@@ -749,10 +775,11 @@
         },
         {
           "drug": "Prozac (fluoxetine brand)",
-          "outcome": "nonformulary",
-          "reason": "Brand product; generic fluoxetine capsule/solution is preferred instead (no separate brand line item appears in this PDL section beyond the generic listings, but brand is excluded from the Tier 1 preferred rows).",
+          "outcome": "pa",
+          "reason": "Brand product; a medically necessary brand needs prior approval (p.11)",
           "sourceIds": [
-            "uhc-community-ssris-source-2026-07"
+            "uhc-community-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -789,7 +816,7 @@
         },
         {
           "drug": "Paxil (paroxetine brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Brand, Tier 2, PA required; generic paroxetine tablet is preferred instead.",
           "sourceIds": [
             "uhc-community-ssris-source-2026-07"
@@ -797,7 +824,7 @@
         },
         {
           "drug": "Paxil CR (paroxetine ER brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Brand, Tier 2, PA required; generic paroxetine tablet is preferred instead.",
           "sourceIds": [
             "uhc-community-ssris-source-2026-07"
@@ -813,7 +840,7 @@
         },
         {
           "drug": "Zoloft (sertraline brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Brand, Tier 2, PA required; generic sertraline tablet/concentrate is preferred instead.",
           "sourceIds": [
             "uhc-community-ssris-source-2026-07"
@@ -823,7 +850,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic; subject to a quantity limit (QL)",
       "verification": "verified",
-      "verificationNote": "Fetched the UHC Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF directly (curl with a browser User-Agent; a plain WebFetch was not attempted first given this repo's known uhcprovider.com/formulary-PDF-host block pattern). Cover page (PDF page 1) reads 'Preferred Drug List (PDL), Virginia Cardinal Care, Effective Date: 7/1/2026, (c) 2024 United HealthCare Services, Inc.' -- confirming publisher and effective date. Read the 'SSRIs/SNRIs (Selective Serotonin Reuptake Inhibitors/Serotonin and Norepinephrine Reuptake Inhibitor) - Antidepressants' section verbatim, PDF pages 282-283 (printed page 260-261 per footer). Confirmed verbatim, Preferred Agents column (Tier 1, no PA): citalopram hydrobromide oral solution 10mg/5ml and oral tablet, escitalopram oxalate oral tablet, fluoxetine hcl oral capsule (10mg/40mg and 20mg) and oral solution, fluvoxamine maleate, paroxetine hcl oral tablet, sertraline hcl oral concentrate and oral tablet (also present in the same preferred column but out of scope for this SSRI-only class: desvenlafaxine ER, trazodone, venlafaxine/venlafaxine ER, vilazodone). Confirmed verbatim, Non-Preferred Agents column (mix of Tier 1-with-PA dosage forms and Tier 2 PA brands): Celexa, citalopram capsule, escitalopram capsule, escitalopram solution, Lexapro, fluoxetine (PMDD product), fluoxetine DR/weekly capsule, fluoxetine tablet, fluvoxamine ER, paroxetine ER, paroxetine suspension, paroxetine mesylate, Paxil, Paxil CR, sertraline capsule, Zoloft. The legend footer on both pages defines Tier 1 = Generic, Tier 2 = Brand, PA = Prior Auth Required, QL = Quantity Limit, AL = age-limited, ST = Step Therapy -- no ST codes appear anywhere in this SSRI/SNRI section, so no class-wide step-therapy criterion is stated. Preferred agent chosen as sertraline (standard first-line convention, consistent with other guides in this dataset); citalopram, escitalopram, fluoxetine, paroxetine, and fluvoxamine (in their Tier-1-no-PA forms) are equally preferred per the source and listed as alternatives. Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention -- inferred, not itself stated in the PDL, which lists drug/dosage-form names and coverage codes only, hence 'partial' would apply narrowly to the sig fields alone while the coverage/PA facts are fully verified verbatim.",
+      "verificationNote": "Fetched the UHC Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF directly (curl with a browser User-Agent; a plain WebFetch was not attempted first given this repo's known uhcprovider.com/formulary-PDF-host block pattern). Cover page (PDF page 1) reads 'Preferred Drug List (PDL), Virginia Cardinal Care, Effective Date: 7/1/2026, (c) 2024 United HealthCare Services, Inc.' -- confirming publisher and effective date. Read the 'SSRIs/SNRIs (Selective Serotonin Reuptake Inhibitors/Serotonin and Norepinephrine Reuptake Inhibitor) - Antidepressants' section verbatim, PDF pages 282-283 (printed page 260-261 per footer). Confirmed verbatim, Preferred Agents column (Tier 1, no PA): citalopram hydrobromide oral solution 10mg/5ml and oral tablet, escitalopram oxalate oral tablet, fluoxetine hcl oral capsule (10mg/40mg and 20mg) and oral solution, fluvoxamine maleate, paroxetine hcl oral tablet, sertraline hcl oral concentrate and oral tablet (also present in the same preferred column but out of scope for this SSRI-only class: desvenlafaxine ER, trazodone, venlafaxine/venlafaxine ER, vilazodone). Confirmed verbatim, Non-Preferred Agents column (mix of Tier 1-with-PA dosage forms and Tier 2 PA brands): Celexa, citalopram capsule, escitalopram capsule, escitalopram solution, Lexapro, fluoxetine (PMDD product), fluoxetine DR/weekly capsule, fluoxetine tablet, fluvoxamine ER, paroxetine ER, paroxetine suspension, paroxetine mesylate, Paxil, Paxil CR, sertraline capsule, Zoloft. The legend footer on both pages defines Tier 1 = Generic, Tier 2 = Brand, PA = Prior Auth Required, QL = Quantity Limit, AL = age-limited, ST = Step Therapy -- no ST codes appear anywhere in this SSRI/SNRI section, so no class-wide step-therapy criterion is stated. Preferred agent chosen as sertraline (standard first-line convention, consistent with other guides in this dataset); citalopram, escitalopram, fluoxetine, paroxetine, and fluvoxamine (in their Tier-1-no-PA forms) are equally preferred per the source and listed as alternatives. Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention -- inferred, not itself stated in the PDL, which lists drug/dosage-form names and coverage codes only, hence 'partial' would apply narrowly to the sig fields alone while the coverage/PA facts are fully verified verbatim. [Audit 2026-12-23: Prozac is listed as not preferred on the Virginia PDL (10/1/2026, pp.29-30), so authorization gets it]",
       "sourceIds": [
         "uhc-community-ssris-source-2026-07"
       ],
@@ -833,7 +860,7 @@
       "restrictionSourceIds": [
         "uhc-community-ssris-source-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "aetna-better-health",
@@ -891,7 +918,7 @@
         {
           "drug": "Citalopram HBr capsule 30mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier in Aetna's formulary export (preferred citalopram forms are tablet/solution); Restricted PDL status routes through the state PA edit",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred citalopram forms are tablet/solution).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -899,7 +926,7 @@
         {
           "drug": "Escitalopram oxalate capsule 15mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred escitalopram forms are tablet/solution)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred escitalopram forms are tablet/solution).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -907,7 +934,7 @@
         {
           "drug": "Fluoxetine HCl tablet (10/20/60mg) and delayed-release/weekly capsule 90mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred fluoxetine forms are capsule/solution)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred fluoxetine forms are capsule/solution).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -915,7 +942,7 @@
         {
           "drug": "Fluoxetine HCl (PMDD) tablet 10/20mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier; PMDD-labeled generic-for-Sarafem product, not the preferred fluoxetine form",
+          "reason": "Service authorization required: not preferred in Aetna's export; this PMDD-labeled product is not the preferred fluoxetine form.",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -923,7 +950,7 @@
         {
           "drug": "Fluvoxamine maleate ER capsule 100/150mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred fluvoxamine form is immediate-release tablet)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred fluvoxamine form is immediate-release tablet).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -931,7 +958,7 @@
         {
           "drug": "Paroxetine HCl ER tablet 12.5/25/37.5mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred paroxetine form is immediate-release tablet)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred paroxetine form is immediate-release tablet).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -939,7 +966,7 @@
         {
           "drug": "Paroxetine HCl suspension 10mg/5ml",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred paroxetine form is tablet)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred paroxetine form is tablet).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -947,55 +974,56 @@
         {
           "drug": "Sertraline HCl capsule 150/200mg",
           "outcome": "pa",
-          "reason": "Listed as 'State PDL Restricted' tier (preferred sertraline forms are tablet/concentrate)",
+          "reason": "Service authorization required: not preferred in Aetna's export (preferred sertraline forms are tablet/concentrate).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Brisdelle (paroxetine mesylate 7.5mg capsule, brand)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic paroxetine tablet is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Brisdelle is not preferred on the Virginia PDL (10/1/2026, pp.29-30); generic paroxetine tablet is preferred.",
           "sourceIds": [
-            "aetna-better-health-ssris-source-2026-07"
+            "aetna-better-health-ssris-source-2026-07",
+            "va-ssris-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Celexa (citalopram brand, tablet)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic citalopram is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Lexapro (escitalopram brand, tablet 5/10/20mg)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic escitalopram is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Paxil / Paxil CR / Paxil suspension (paroxetine brand)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic paroxetine is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Prozac (fluoxetine brand capsule, all strengths)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic fluoxetine is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
         },
         {
           "drug": "Zoloft (sertraline brand, concentrate/tablet)",
-          "outcome": "nonformulary",
-          "reason": "Listed as 'State PDL Restricted' brand entry; generic sertraline is the covered substitute",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "aetna-better-health-ssris-source-2026-07"
           ]
@@ -1004,7 +1032,7 @@
       "stepTherapy": null,
       "tier": "Preferred (state PDL) · no PA/step flag on the preferred forms",
       "verification": "verified",
-      "verificationNote": "Fetched Aetna Better Health of Virginia's own FormularyNavigator FBO export directly (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, a plain WebFetch 403s the host but a browser-UA curl succeeds per this project's known FormularyNavigator quirk) -- confirmed the page's own Profile_Information caption: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026. Searched all 102,529 NDC rows in Drug_Information for every SSRI generic/brand name (sertraline/Zoloft, citalopram/Celexa, escitalopram/Lexapro, fluoxetine/Prozac/Sarafem, paroxetine/Paxil/Brisdelle, fluvoxamine/Luvox) and grouped by ndc_label_name. Confirmed verbatim per-drug drug_tier values: citalopram tablet/solution, escitalopram tablet/solution, fluoxetine capsule/solution, fluvoxamine tablet, paroxetine tablet, and sertraline tablet/concentrate are all tier='Preferred'; every brand-name entry (Zoloft, Celexa, Lexapro, Prozac, Paxil/Paxil CR, Brisdelle) and every non-standard form (sertraline capsule, fluoxetine tablet/PMDD tablet/DR weekly capsule, paroxetine ER/suspension, fluvoxamine ER, escitalopram capsule, citalopram capsule) is tier='State PDL Non-Preferred'. The prior_authorization and step_therapy booleans are false on every SSRI row in this export (both preferred and non-preferred) -- the 'State PDL Non-Preferred' tier label itself, not a separate boolean flag, is how this MCO's export encodes the state PDL's routine PA edit, matching the pattern already confirmed for the sibling anthem-healthkeepers-plus VA Medicaid MCO cell (whose direct DMAS PDL PDF read shows no clinical PA-criteria narrative for SSRI non-preferred items, only the routine preferred-first PDL edit). One discrepancy versus that April 2026 DMAS PDL PDF: this July 2026 Aetna export shows escitalopram oral solution as Preferred with a quantity limit (QL=true), where the 4/1/2026 statewide PDL PDF listed escitalopram solution as non-preferred (tablet only preferred) -- plausibly reflects the newer 7/1/2026 quarterly PDL update captured live in Aetna's claims export versus the older PDF revision; the escitalopram tablet forms are Preferred in both sources regardless, so the class's preferred-agent pick (sertraline) and overall structure are unaffected. All VA Medicaid MCOs including Aetna Better Health follow the same statewide Cardinal Care PDL by contract (confirmed for this payer specifically via its own live FBO export, per this project's convention of preferring the payer's own FormularyNavigator export over a shared-PDL mirror). Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention, not itself stated in the export (which carries NDC/tier/PA/QL flags, not sig text). No numbered dollar-tier language appears in this Medicaid export -- 'tier' reflects PDL preferred/non-preferred status only.",
+      "verificationNote": "Fetched Aetna Better Health of Virginia's own FormularyNavigator FBO export directly (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, a plain WebFetch 403s the host but a browser-UA curl succeeds per this project's known FormularyNavigator quirk) -- confirmed the page's own Profile_Information caption: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026. Searched all 102,529 NDC rows in Drug_Information for every SSRI generic/brand name (sertraline/Zoloft, citalopram/Celexa, escitalopram/Lexapro, fluoxetine/Prozac/Sarafem, paroxetine/Paxil/Brisdelle, fluvoxamine/Luvox) and grouped by ndc_label_name. Confirmed verbatim per-drug drug_tier values: citalopram tablet/solution, escitalopram tablet/solution, fluoxetine capsule/solution, fluvoxamine tablet, paroxetine tablet, and sertraline tablet/concentrate are all tier='Preferred'; every brand-name entry (Zoloft, Celexa, Lexapro, Prozac, Paxil/Paxil CR, Brisdelle) and every non-standard form (sertraline capsule, fluoxetine tablet/PMDD tablet/DR weekly capsule, paroxetine ER/suspension, fluvoxamine ER, escitalopram capsule, citalopram capsule) is tier='State PDL Non-Preferred'. The prior_authorization and step_therapy booleans are false on every SSRI row in this export (both preferred and non-preferred) -- the 'State PDL Non-Preferred' tier label itself, not a separate boolean flag, is how this MCO's export encodes the state PDL's routine PA edit, matching the pattern already confirmed for the sibling anthem-healthkeepers-plus VA Medicaid MCO cell (whose direct DMAS PDL PDF read shows no clinical PA-criteria narrative for SSRI non-preferred items, only the routine preferred-first PDL edit). One discrepancy versus that April 2026 DMAS PDL PDF: this July 2026 Aetna export shows escitalopram oral solution as Preferred with a quantity limit (QL=true), where the 4/1/2026 statewide PDL PDF listed escitalopram solution as non-preferred (tablet only preferred) -- plausibly reflects the newer 7/1/2026 quarterly PDL update captured live in Aetna's claims export versus the older PDF revision; the escitalopram tablet forms are Preferred in both sources regardless, so the class's preferred-agent pick (sertraline) and overall structure are unaffected. All VA Medicaid MCOs including Aetna Better Health follow the same statewide Cardinal Care PDL by contract (confirmed for this payer specifically via its own live FBO export, per this project's convention of preferring the payer's own FormularyNavigator export over a shared-PDL mirror). Dose/sig (sertraline 50mg once daily) is standard first-line dosing convention, not itself stated in the export (which carries NDC/tier/PA/QL flags, not sig text). No numbered dollar-tier language appears in this Medicaid export -- 'tier' reflects PDL preferred/non-preferred status only. [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): brand is listed as State PDL Non-Preferred, so service authorization, not non-formulary] [Audit 2026-12-23: Aetna's export has no \"State PDL Restricted\" tier; these are listed as not preferred]",
       "sourceIds": [
         "aetna-better-health-ssris-source-2026-07"
       ],
@@ -1014,7 +1042,7 @@
       "restrictionSourceIds": [
         "aetna-better-health-ssris-source-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-commercial",

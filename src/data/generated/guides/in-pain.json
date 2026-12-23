@@ -259,7 +259,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Pick hydrocodone/acetaminophen 5/325 mg, preferred (the non-preferred row is the 10-300 mg/15 mL solution). PSQC is Point of Sale Quick Check, a real-time automated PA. Sig is the labeled 1-2 tablets q4-6h PRN. Long-acting opioids on p. 31 are outside this class and not recorded. MME and quantity limits are on the linked Opioid PA criteria; recorded only as the PA status the page prints. Pages read: 31. [Review 2026-12-22: Re-read p.31: hydrocodone/apap (all strengths except the 10-300 mg/15 mL solution), oxycodone, oxycodone/apap, tramadol, tramadol/apap, morphine, hydromorphone, apap/codeine, codeine sulfate, hydrocodone/ibuprofen are preferred; the 11 non-preferred short-acting rows match.]",
+      "verificationNote": "Pick hydrocodone/acetaminophen 5/325 mg, preferred (the non-preferred row is the 10-300 mg/15 mL solution). PSQC is Point of Sale Quick Check, a real-time automated PA. Sig is the labeled 1-2 tablets q4-6h PRN. Long-acting opioids on p. 31 are outside this class and not recorded. MME and quantity limits are on the linked Opioid PA criteria; recorded only as the PA status the page prints. Pages read: 31. [Review 2026-12-22: Re-read p.31: hydrocodone/apap (all strengths except the 10-300 mg/15 mL solution), oxycodone, oxycodone/apap, tramadol, tramadol/apap, morphine, hydromorphone, apap/codeine, codeine sulfate, hydrocodone/ibuprofen are preferred; the 11 non-preferred short-acting rows match.] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
       "sourceIds": [
         "in-medicaid-pdl-2026-08"
       ],
@@ -270,7 +270,9 @@
         "in-medicaid-pdl-2026-08"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "in-medicaid"
+      "payerId": "in-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "gabapentinoid",
@@ -369,20 +371,6 @@
         {
           "drug": "Baclofen tablet",
           "note": "Preferred, no PA (PDL p. 32)",
-          "sourceIds": [
-            "in-medicaid-pdl-2026-08"
-          ]
-        },
-        {
-          "drug": "Baclofen 5 mg/5 mL and 10 mg/5 mL solution; 25 mg/5 mL suspension",
-          "note": "Preferred; step therapy, must be unable to swallow tablets (PDL p. 32)",
-          "sourceIds": [
-            "in-medicaid-pdl-2026-08"
-          ]
-        },
-        {
-          "drug": "Lyvispah (baclofen) granules",
-          "note": "Preferred; step therapy, must be unable to swallow tablets (PDL p. 32)",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -528,11 +516,29 @@
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
+        },
+        {
+          "drug": "Baclofen 5 mg/5 mL and 10 mg/5 mL solution; 25 mg/5 mL suspension",
+          "outcome": "step",
+          "reason": "Preferred; step therapy, must be unable to swallow tablets (PDL p. 32)",
+          "sourceIds": [
+            "in-medicaid-pdl-2026-08"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Lyvispah (baclofen) granules",
+          "outcome": "step",
+          "reason": "Preferred; step therapy, must be unable to swallow tablets (PDL p. 32)",
+          "sourceIds": [
+            "in-medicaid-pdl-2026-08"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Pick cyclobenzaprine IR 5 mg three times daily, the labeled starting dose; preferred with no PA (PDL p. 32). Carisoprodol's PA criteria and the carisoprodol QL are recorded as printed. Pages read: 32. [Review 2026-12-22: Re-read p.32: preferred and non-preferred lists match; baclofen liquids/Lyvispah step (unable to swallow tablets) confirmed.]",
+      "verificationNote": "Pick cyclobenzaprine IR 5 mg three times daily, the labeled starting dose; preferred with no PA (PDL p. 32). Carisoprodol's PA criteria and the carisoprodol QL are recorded as printed. Pages read: 32. [Review 2026-12-22: Re-read p.32: preferred and non-preferred lists match; baclofen liquids/Lyvispah step (unable to swallow tablets) confirmed.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "in-medicaid-pdl-2026-08"
       ],
@@ -731,7 +737,7 @@
           ]
         },
         {
-          "drug": "Gabarone (brand, listed as E and PA)",
+          "drug": "Gabarone (brand)",
           "outcome": "pa",
           "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) and PA (p.11)",
           "sourceIds": [

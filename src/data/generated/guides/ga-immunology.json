@@ -475,12 +475,12 @@
         "inn": "Etanercept",
         "brand": "Enbrel",
         "genericAvailable": false,
-        "strength": "50 mg/mL prefilled syringe or SureClick autoinjector",
-        "sig": "Inject 50 mg under the skin once weekly (RA, PsA, AS). Plaque psoriasis: 50 mg twice weekly for 3 months, then 50 mg once weekly (label).",
-        "sigShort": "50 mg SC weekly",
-        "plainSig": "One shot under the skin once a week."
+        "strength": "25 mg/0.5 mL single-dose vial",
+        "sig": "Inject 50 mg under the skin once weekly, as two 25 mg injections from vials (RA, PsA, AS). Plaque psoriasis: 50 mg twice weekly for 3 months, then 50 mg once weekly (label).",
+        "sigShort": "50 mg SC weekly (two 25 mg)",
+        "plainSig": "Two shots of 25 mg under the skin on one day each week."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Quantity limit 4 mL per 28 days (PDL p. 15). The vial solution shows no PA; the syringe, SureClick and Mini need PA.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 2 (preferred brand)",
@@ -527,7 +527,7 @@
           ]
         },
         {
-          "drug": "Enbrel syringe",
+          "drug": "Enbrel prefilled syringe",
           "outcome": "pa",
           "reason": "PA required; QL 4 mL per 28 days (PDL p. 15, printed p. 12)",
           "sourceIds": [
@@ -537,7 +537,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read from the CareSource GA Medicaid PDL (7/1/2026) cached copy, PDF page numbers. The PDL says it is not a full list, so absent drugs are not confirmed excluded. Enbrel subcutaneous solution (PDF p. 15 (printed p. 12)) is Tier 2 with QL 4 mL per 28 days and no PA printed, so it is the lowest-barrier pick. Enbrel syringe, SureClick and Mini need PA. Adalimumab-adaz, adalimumab-adbm and Hadlima need PA. Humira, Cimzia, Simponi, Amjevita, Cyltezo, Yusimry, Simlandi, Erelzi, Eticovo and infliximab are not listed; infliximab is usually medical benefit. [Sonnet check 2026-11-02: pick read with its status on the PDL; absences are informational only, so raised to verified; cites made PDF p. (printed p.)]",
+      "verificationNote": "Read from the CareSource GA Medicaid PDL (7/1/2026) cached copy, PDF page numbers. The PDL says it is not a full list, so absent drugs are not confirmed excluded. Enbrel subcutaneous solution (PDF p. 15 (printed p. 12)) is Tier 2 with QL 4 mL per 28 days and no PA printed, so it is the lowest-barrier pick. Enbrel syringe, SureClick and Mini need PA. Adalimumab-adaz, adalimumab-adbm and Hadlima need PA. Humira, Cimzia, Simponi, Amjevita, Cyltezo, Yusimry, Simlandi, Erelzi, Eticovo and infliximab are not listed; infliximab is usually medical benefit. [Sonnet check 2026-11-02: pick read with its status on the PDL; absences are informational only, so raised to verified; cites made PDF p. (printed p.)] [Audit 2026-12-22: the syringe and SureClick named by the pick need PA; only the solution does not (PDL p. 15)] [Audit 2026-12-23: the Enbrel vial solution is the one form listed without prior authorization]",
       "sourceIds": [
         "caresource-ga-next11-2026-10"
       ],
@@ -548,7 +548,8 @@
         "caresource-ga-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "caresource-ga"
+      "payerId": "caresource-ga",
+      "preferredPaRequired": false
     },
     {
       "classId": "il17-il23",
@@ -759,7 +760,39 @@
           ]
         },
         {
-          "drug": "Hadlima, Hyrimoz, Cyltezo, Yusimry, Amjevita (other adalimumab products)",
+          "drug": "Hadlima (adalimumab)",
+          "outcome": "nonformulary",
+          "reason": "Not on the 2026 Georgia list (page 2); only Simlandi is listed",
+          "sourceIds": [
+            "anthem-ga-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Hyrimoz (adalimumab)",
+          "outcome": "nonformulary",
+          "reason": "Not on the 2026 Georgia list (page 2); only Simlandi is listed",
+          "sourceIds": [
+            "anthem-ga-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Cyltezo (adalimumab)",
+          "outcome": "nonformulary",
+          "reason": "Not on the 2026 Georgia list (page 2); only Simlandi is listed",
+          "sourceIds": [
+            "anthem-ga-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Yusimry (adalimumab)",
+          "outcome": "nonformulary",
+          "reason": "Not on the 2026 Georgia list (page 2); only Simlandi is listed",
+          "sourceIds": [
+            "anthem-ga-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Amjevita (adalimumab)",
           "outcome": "nonformulary",
           "reason": "Not on the 2026 Georgia list (page 2); only Simlandi is listed",
           "sourceIds": [

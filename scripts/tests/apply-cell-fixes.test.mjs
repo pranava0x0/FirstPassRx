@@ -10,6 +10,7 @@ test('reviewed removals require an explicit collection when a barrier also exist
   try {
     mkdirSync(join(root, 'scripts'))
     copyFileSync(new URL('../apply-cell-fixes.mjs', import.meta.url), join(root, 'scripts/apply-cell-fixes.mjs'))
+    writeFileSync(join(root, 'scripts/fresh-formulary.mjs'), '')
     writeFileSync(join(root, 'scripts/write-formulary.mjs'), `import {writeFileSync} from 'node:fs'; export const FORMULARY='data.json'; export const writeValidatedFormulary=data=>writeFileSync(FORMULARY, JSON.stringify(data));`)
     const record = { payerId: 'p', classId: 'c', tier: 'original', verificationNote: 'source',
       alternatives: [{ drug: 'same', sourceIds: ['s'] }], paRequired: [{ drug: 'same', outcome: 'pa', sourceIds: ['s'] }] }

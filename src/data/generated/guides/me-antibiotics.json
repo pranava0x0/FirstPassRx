@@ -456,7 +456,7 @@
       ],
       "paRequired": [
         {
-          "drug": "Azithromycin powder for oral suspension",
+          "drug": "Azithromycin powder",
           "outcome": "pa",
           "reason": "Not preferred (p. 2); prior authorization required: preferred drugs must be tried first",
           "sourceIds": [
@@ -522,7 +522,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 2, Macrolides / Erythromycin's block, read by row position. Azithromycin tablet chosen: preferred, MC/DEL, no PA. The PDL prints no strength; 250 mg is the standard tablet strength (day 1 dose is two tablets). Clarithromycin suspension note 1 (7-day supply per month without PA) is a quantity edit on a non-preferred product. DDI edits on erythromycin and clarithromycin are printed on p. 2. Dificid and Zinplava are in the C. difficile class.",
+      "verificationNote": "PDL p. 2, Macrolides / Erythromycin's block, read by row position. Azithromycin tablet chosen: preferred, MC/DEL, no PA. The PDL prints no strength; 250 mg is the standard tablet strength (day 1 dose is two tablets). Clarithromycin suspension note 1 (7-day supply per month without PA) is a quantity edit on a non-preferred product. DDI edits on erythromycin and clarithromycin are printed on p. 2. Dificid and Zinplava are in the C. difficile class. [Audit 2026-12-22: the row is printed AZITHROMYCIN POW; the preferred azithromycin suspension is a separate row and needs no PA (p. 2)]",
       "sourceIds": [
         "me-medicaid-pdl-2026-10"
       ],
@@ -543,9 +543,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "100 mg",
-        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease 100 mg twice daily for 10 to 21 days (IDSA). Take with a full glass of water and stay upright 30 minutes.",
+        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease with erythema migrans 100 mg twice daily for 10 days (IDSA/AAN/ACR 2020). Antacids with aluminum, calcium or magnesium, bismuth subsalicylate and iron cut absorption; separate them (the label gives no interval). Take with a full glass of water (label) and stay upright 30 minutes (practice).",
         "sigShort": "100 mg BID",
-        "plainSig": "One capsule twice a day with a full glass of water. Don't lie down for 30 minutes after."
+        "plainSig": "One pill twice a day with a full glass of water. Don't lie down for 30 minutes after. Antacids, calcium, magnesium, iron and bismuth (such as Pepto-Bismol) can keep it from working: ask your pharmacist how far apart to take them."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -672,9 +672,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "500 mg",
-        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits (label).",
+        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits. Take at least 2 hours before or 6 hours after magnesium or aluminum antacids, sucralfate, or products with calcium, iron or zinc; do not take with dairy or calcium-fortified juice alone. CrCl 30-50: 250-500 mg every 12 hours; 5-29: every 18 hours; dialysis: every 24 hours, after dialysis. Contraindicated with tizanidine (label).",
         "sigShort": "500 mg BID",
-        "plainSig": "One pill twice a day. Avoid taking it with dairy, antacids or iron."
+        "plainSig": "One pill twice a day. Take it at least 2 hours before or 6 hours after antacids, sucralfate, calcium, iron or zinc. Don't take it with only milk, yogurt or calcium-added juice; with a full meal is fine. Do not take it with tizanidine."
       },
       "preferredRestriction": "DDI edit (PDL p. 3): all preferred fluoroquinolones need clinical PA for patients over 60 who are currently on immunosuppressants or steroid therapy.",
       "boglActive": false,
@@ -740,7 +740,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 3, Fluoroquinolones block, read by row position. Ciprofloxacin tablet 500 mg chosen: preferred, MC/DEL, no PA. The PDL prints no strength; 500 mg is the standard tablet strength. The preferred-class DDI edit (clinical PA for patients over 60 on immunosuppressants or steroids) is recorded as the pick restriction. Avelox SOLN is an intravenous product and is excluded; ophthalmic and otic fluoroquinolones are not in this class. [Review 2026-12-22: Levaquin prints in two adjacent rows (tablets/solution/injection and tablets); recorded once. Moxifloxacin generic is not printed (gap).]",
+      "verificationNote": "PDL p. 3, Fluoroquinolones block, read by row position. Ciprofloxacin tablet 500 mg chosen: preferred, MC/DEL, no PA. The PDL prints no strength; 500 mg is the standard tablet strength. The preferred-class DDI edit (clinical PA for patients over 60 on immunosuppressants or steroids) is recorded as the pick restriction. Avelox SOLN is an intravenous product and is excluded; ophthalmic and otic fluoroquinolones are not in this class. [Review 2026-12-22: Levaquin prints in two adjacent rows (tablets/solution/injection and tablets); recorded once. Moxifloxacin generic is not printed (gap).] [Audit 2026-12-23: approval is needed for some patients only, so the card must say so and offer the request]",
       "sourceIds": [
         "me-medicaid-pdl-2026-10"
       ],
@@ -752,7 +752,8 @@
       ],
       "lastReviewed": "2026-12-22",
       "preferredPaRequired": false,
-      "payerId": "me-medicaid"
+      "payerId": "me-medicaid",
+      "preferredPaConditional": true
     },
     {
       "classId": "abx-uti",
@@ -953,7 +954,7 @@
           ]
         },
         {
-          "drug": "Metronidazole 375 mg capsule",
+          "drug": "Metronidazole 375 mg capsule; Metronidazole 750 mg tablet",
           "outcome": "pa",
           "reason": "Not preferred (p. 3); prior authorization required: preferred drugs must be tried first",
           "sourceIds": [
@@ -961,23 +962,7 @@
           ]
         },
         {
-          "drug": "Metronidazole 750 mg tablet",
-          "outcome": "pa",
-          "reason": "Not preferred (p. 3); prior authorization required: preferred drugs must be tried first",
-          "sourceIds": [
-            "me-medicaid-pdl-2026-10"
-          ]
-        },
-        {
-          "drug": "Flagyl tablet (metronidazole brand)",
-          "outcome": "pa",
-          "reason": "Not preferred (p. 3); prior authorization required: preferred drugs must be tried first",
-          "sourceIds": [
-            "me-medicaid-pdl-2026-10"
-          ]
-        },
-        {
-          "drug": "Flagyl capsule (metronidazole brand)",
+          "drug": "Flagyl tablet, capsule (metronidazole brand)",
           "outcome": "pa",
           "reason": "Not preferred (p. 3); prior authorization required: preferred drugs must be tried first",
           "sourceIds": [
@@ -1257,9 +1242,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "100 mg capsule",
-        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease 100 mg twice daily for 10 to 21 days (IDSA). Take with a full glass of water and stay upright 30 minutes.",
+        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease with erythema migrans 100 mg twice daily for 10 days (IDSA/AAN/ACR 2020). Antacids with aluminum, calcium or magnesium, bismuth subsalicylate and iron cut absorption; separate them (the label gives no interval). Take with a full glass of water (label) and stay upright 30 minutes (practice).",
         "sigShort": "100 mg BID",
-        "plainSig": "One capsule twice a day with a full glass of water. Don't lie down for 30 minutes after."
+        "plainSig": "One pill twice a day with a full glass of water. Don't lie down for 30 minutes after. Antacids, calcium, magnesium, iron and bismuth (such as Pepto-Bismol) can keep it from working: ask your pharmacist how far apart to take them."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1401,9 +1386,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "500 mg tablet",
-        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits (label).",
+        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits. Take at least 2 hours before or 6 hours after magnesium or aluminum antacids, sucralfate, or products with calcium, iron or zinc; do not take with dairy or calcium-fortified juice alone. CrCl 30-50: 250-500 mg every 12 hours; 5-29: every 18 hours; dialysis: every 24 hours, after dialysis. Contraindicated with tizanidine (label).",
         "sigShort": "500 mg BID",
-        "plainSig": "One pill twice a day. Avoid taking it with dairy, antacids or iron."
+        "plainSig": "One pill twice a day. Take it at least 2 hours before or 6 hours after antacids, sucralfate, calcium, iron or zinc. Don't take it with only milk, yogurt or calcium-added juice; with a full meal is fine. Do not take it with tizanidine."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1825,9 +1810,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "100 mg capsule",
-        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease 100 mg twice daily for 10 to 21 days (IDSA). Take with a full glass of water and stay upright 30 minutes.",
+        "sig": "100 mg by mouth every 12 hours on day 1, then 100 mg once or twice daily by infection (label); early Lyme disease with erythema migrans 100 mg twice daily for 10 days (IDSA/AAN/ACR 2020). Antacids with aluminum, calcium or magnesium, bismuth subsalicylate and iron cut absorption; separate them (the label gives no interval). Take with a full glass of water (label) and stay upright 30 minutes (practice).",
         "sigShort": "100 mg BID",
-        "plainSig": "One capsule twice a day with a full glass of water. Don't lie down for 30 minutes after."
+        "plainSig": "One pill twice a day with a full glass of water. Don't lie down for 30 minutes after. Antacids, calcium, magnesium, iron and bismuth (such as Pepto-Bismol) can keep it from working: ask your pharmacist how far apart to take them."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1879,9 +1864,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "500 mg tablet",
-        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits (label).",
+        "sig": "500 mg by mouth every 12 hours for 7 to 14 days by infection; uncomplicated cystitis 250 mg every 12 hours for 3 days when no alternative fits. Take at least 2 hours before or 6 hours after magnesium or aluminum antacids, sucralfate, or products with calcium, iron or zinc; do not take with dairy or calcium-fortified juice alone. CrCl 30-50: 250-500 mg every 12 hours; 5-29: every 18 hours; dialysis: every 24 hours, after dialysis. Contraindicated with tizanidine (label).",
         "sigShort": "500 mg BID",
-        "plainSig": "One pill twice a day. Avoid taking it with dairy, antacids or iron."
+        "plainSig": "One pill twice a day. Take it at least 2 hours before or 6 hours after antacids, sucralfate, calcium, iron or zinc. Don't take it with only milk, yogurt or calcium-added juice; with a full meal is fine. Do not take it with tizanidine."
       },
       "preferredRestriction": null,
       "boglActive": false,

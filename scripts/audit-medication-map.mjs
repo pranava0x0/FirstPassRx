@@ -6,10 +6,11 @@
 // regression tests pin what was fixed).
 //
 //   node scripts/audit-medication-map.mjs [--json=out.json] [--states=IN,MN,...] [--show=N]
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { medicationEntries, productKey, rawProductKey } from '../src/lib/medicationEntries.mjs'
+import { SAME_PRODUCT_SALTS, medicationEntries, productKey, rawProductKey } from '../src/lib/medicationEntries.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const gen = (f) => JSON.parse(readFileSync(join(ROOT, 'src/data/generated', f), 'utf8'))
@@ -25,6 +26,8 @@ const scopeStates = (scopes) => new Set([...scopes].map((s) => stateOf(s.split('
 const baseOf = (key) => key.split(' ').filter((w) => !w.startsWith('~'))
 const formOf = (key) => key.split(' ').filter((w) => w.startsWith('~')).join(' ')
 const SALT = new Set(['sodium', 'potassium', 'calcium', 'magnesium', 'hydrobromide', 'maleate', 'succinate', 'tartrate', 'mesylate', 'besylate', 'fumarate', 'phosphate', 'acetate', 'citrate', 'bromide', 'chloride', 'nitrate', 'sulfate', 'hcl'])
+// Words the key rules drop on purpose (medicationEntries.mjs): one-salt drugs, Farxiga's salt, "combo".
+const DROPPED_BY_RULE = new Set([...Object.values(SAME_PRODUCT_SALTS).flat(), 'propanediol', 'combo', 'combination'])
 // Words that mean a label carries prose, not a product name.
 const PROSE = new Set(['is', 'to', 'for', 'in', 'the', 'as', 'or', 'listed', 'labeled', 'printed', 'document', 'entry', 'row', 'italic', 'available', 'lowercase', 'plain', 'preferred', 'combo', 'forms', 'strengths', 'pdl', 'section', 'see', 'note', 'per', 'with', 'without', 'covered', 'not', 'on', 'of', 'at', 'by', 'also', 'both', 'listing', 'brand', 'generic'])
 
@@ -121,7 +124,7 @@ for (const [k, v] of keys) {
 for (const [from, to] of Object.entries(aliases)) {
   const f = new Set(baseOf(from))
   const t = new Set(baseOf(to))
-  const dropped = [...f].filter((w) => !t.has(w) && !SALT.has(w))
+  const dropped = [...f].filter((w) => !t.has(w) && !SALT.has(w) && !DROPPED_BY_RULE.has(w))
   const added = [...t].filter((w) => !f.has(w))
   if (dropped.length) out.merges.push([from, to, `drops ${dropped.join(',')}`])
   else if (added.length > 3) out.merges.push([from, to, `adds ${added.join(',')}`])

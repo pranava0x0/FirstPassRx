@@ -1,0 +1,442 @@
+{
+  "id": "ma-mra",
+  "label": "MA · Spironolactone and eplerenone",
+  "stateCode": "MA",
+  "region": "Massachusetts",
+  "topicId": "mra",
+  "topic": "Spironolactone and eplerenone",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "masshealth",
+      "name": "MassHealth",
+      "shortName": "MassHealth",
+      "aka": "Massachusetts Medicaid",
+      "pbm": "Conduent (PBA)",
+      "formularyUrl": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubdownloadpdfcurrent.do?id=45",
+      "paPolicyUrl": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubpa.do?category=Prior+Authorization+Forms+for+Pharmacy+Services",
+      "sourceIds": [
+        "masshealth-mhdl-common6-2026-11"
+      ],
+      "productName": "MassHealth fee-for-service pharmacy benefit",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "MassHealth Drug List (November 16, 2026)"
+    },
+    {
+      "id": "bcbsma",
+      "name": "Blue Cross Blue Shield of Massachusetts",
+      "shortName": "BCBS MA",
+      "aka": "Blue Cross",
+      "pbm": "CVS Caremark",
+      "formularyUrl": "https://home.bluecrossma.com/collateral/sites/g/files/csphws1571/files/acquiadam-assets/55-000720261-standard-control-with-advanced-control-specialty-formulary-comprehensive-covered-medication-list-july-2026.pdf",
+      "sourceIds": [
+        "bcbsma-std-covered-2026-07"
+      ],
+      "productName": "Standard Control with Advanced Control Specialty Formulary (CVS Caremark)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "BCBS MA Standard Control with Advanced Control Specialty Formulary — Comprehensive Covered Medication List (effective July 2026)"
+    },
+    {
+      "id": "tufts",
+      "name": "Tufts Health Plan",
+      "shortName": "Tufts",
+      "aka": "Point32Health",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://contenthub-aem.optumrx.com/content/dam/contenthub/rx-assets/en/documents/clients/harvard-pilgrim/p32-formulary-documents/2026/P32H-Value-Direct-3T-Comprehensive-Tufts.pdf",
+      "paPolicyUrl": "https://www.point32health.org/documents/hphc-ma-std-pa-form-medication",
+      "sourceIds": [
+        "tufts-formulary-2026"
+      ],
+      "productName": "Tufts Value Direct 3-Tier",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Tufts Health Plan (Point32Health) — Value Direct 3-Tier Formulary, eff. Jan 1 2026"
+    },
+    {
+      "id": "harvardpilgrim",
+      "name": "Harvard Pilgrim Health Care",
+      "shortName": "Harvard Pilgrim",
+      "aka": "Point32Health",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://contenthub-aem.optumrx.com/content/dam/contenthub/rx-assets/en/documents/clients/harvard-pilgrim/hphc-formulary-documents/2026-oe/HPHC-Select-3T-Comprehensive.pdf",
+      "paPolicyUrl": "https://www.point32health.org/documents/hphc-ma-std-pa-form-medication",
+      "sourceIds": [
+        "hphc-formulary-2026"
+      ],
+      "productName": "Harvard Pilgrim Select 3-Tier",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Harvard Pilgrim (Point32Health) — Select 3-Tier 2026 Prescription Drug List"
+    },
+    {
+      "id": "mgb",
+      "name": "Mass General Brigham Health Plan",
+      "shortName": "MGB Health Plan",
+      "aka": "formerly AllWays / Neighborhood Health Plan",
+      "pbm": "Optum Rx",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/192/20266T.pdf",
+      "paPolicyUrl": "https://massgeneralbrighamhealthplan.org/providers/pharmacy-guidelines/commercial",
+      "sourceIds": [
+        "mgb-formulary-2026"
+      ],
+      "productName": "MGB Health Plan 6-Tier commercial formulary",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Mass General Brigham Health Plan — 2026 6-Tier Commercial Pharmacy Formulary (current as of 10/1/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "aldosterone-antagonist",
+      "name": "Mineralocorticoid receptor antagonists",
+      "shortName": "MRA",
+      "plainName": "Potassium-sparing water pill",
+      "description": "Steroidal mineralocorticoid receptor antagonists: spironolactone (Aldactone, CaroSpir suspension) and eplerenone (Inspra). Finerenone (Kerendia) may be listed as an alternative only. Needs potassium and kidney monitoring.",
+      "plainDescription": "A water pill that keeps potassium in the body. Used for the heart, blood pressure and fluid.",
+      "indication": "Heart failure, resistant hypertension, edema, primary hyperaldosteronism",
+      "sourceIds": [
+        "masshealth-mhdl-common6-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "No PA (M90)",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "eplerenone tablet (generic)",
+          "outcome": "step",
+          "reason": "PA: appropriate diagnosis and inadequate response, adverse reaction or contraindication to spironolactone tablet (MHDL p. 266)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Inspra (eplerenone)",
+          "outcome": "step",
+          "reason": "PA: appropriate diagnosis and inadequate response, adverse reaction or contraindication to spironolactone tablet (MHDL p. 266)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "spironolactone suspension (Carospir)",
+          "outcome": "pa",
+          "reason": "PA: appropriate diagnosis and medical necessity for a suspension formulation (MHDL p. 266)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Aldactone (spironolactone tablet, brand)",
+          "outcome": "pa",
+          "reason": "Brand (#) with an A-rated generic: PA required for the brand (MHDL p. 266)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "finerenone (Kerendia)",
+          "outcome": "pa",
+          "reason": "PA required (MHDL p. 44; Table 83, p. 938)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read on Table 18 - Cardiovascular Agents, 'Aldosterone Receptor Antagonists', MHDL p. 266 (text layer), with the A-Z entries on pp. 30, 41, 44, 50 and 76. Spironolactone tablet (generic) has no PA and M90; the pick is 25 mg as in the brief (strength not printed). Eplerenone and Inspra need a documented trial of spironolactone; spironolactone suspension needs a suspension-formulation justification; Aldactone is # PA. Spironolactone-HCTZ is a diuretic combination and is outside this class. Finerenone is in the taxonomy as an alternative only. MHDL page numbers are PDF page numbers. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "sourceIds": [
+        "masshealth-mhdl-common6-2026-11"
+      ],
+      "coverageSourceIds": [
+        "masshealth-mhdl-common6-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "masshealth-mhdl-common6-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "masshealth"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "eplerenone tablet 25 mg, 50 mg (generic)",
+          "note": "Tier 1; no PA, step or QL printed (Standard Control covered list p. 51)",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Kerendia (finerenone, brand)",
+          "note": "Tier 2; no PA, step or QL printed (Standard Control covered list p. 90)",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read on the Standard Control covered list, Selective Aldosterone Receptor Antagonists, p. 51 (eplerenone tablets 25 mg and 50 mg, Tier 1, no requirements) and Potassium Sparing Diuretics, p. 87 (spironolactone suspension and tablets 25, 50 and 100 mg, Tier 1, no requirements). Pick is the 25 mg tablet as in the brief. Spironolactone-HCTZ is a combination and is outside this class. Aldactone and Inspra are not printed on the Standard Control list. Kerendia tablets 10, 20 and 40 mg are Tier 2 with no requirement lines (p. 90); it is recorded as an alternative only.",
+      "sourceIds": [
+        "bcbsma-std-covered-2026-07",
+        "bcbsma-std-removals-2026-07"
+      ],
+      "coverageSourceIds": [
+        "bcbsma-std-covered-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "bcbsma-std-covered-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "bcbsma"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1 ($)",
+      "alternatives": [
+        {
+          "drug": "eplerenone oral tablet 25 mg, 50 mg (generic)",
+          "note": "Tier 1 ($); no PA, ST or QL printed (p. 66)",
+          "sourceIds": [
+            "tufts-formulary-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "finerenone (Kerendia) oral tablet 10 mg, 20 mg, 40 mg",
+          "outcome": "pa",
+          "reason": "Tier 3; PA required; QL 1 per day (p. 129)",
+          "sourceIds": [
+            "tufts-formulary-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read on the spironolactone row, p. 70, and the eplerenone row, p. 66 (text layer). Spironolactone oral tablet 25 mg is Tier 1 with no notes and is the pick (25 mg as in the brief). Eplerenone tablets 25 and 50 mg are Tier 1 with no notes. Spironolactone-HCTZ is a combination and is outside this class. Kerendia is Tier 3 with PA and a quantity limit (p. 129); it is recorded as an alternative only. Spironolactone suspension (Carospir), Aldactone and Inspra are not printed on the list. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "sourceIds": [
+        "tufts-formulary-2026"
+      ],
+      "coverageSourceIds": [
+        "tufts-formulary-2026"
+      ],
+      "restrictionSourceIds": [
+        "tufts-formulary-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "tufts"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Eplerenone oral tablet 25 mg, 50 mg",
+          "note": "Tier 1; HSA only; no PA, ST or QL (p. 72)",
+          "sourceIds": [
+            "hphc-formulary-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Kerendia (finerenone) oral tablet 10 mg, 20 mg, 40 mg",
+          "outcome": "pa",
+          "reason": "Tier 3; PA required; QL max 1 per day (p. 138)",
+          "sourceIds": [
+            "hphc-formulary-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 76 (spironolactone), p. 72 (eplerenone) and p. 138 (Kerendia). Spironolactone 25, 50 and 100 mg are Tier 1 with HSA only. Eplerenone 25 and 50 mg are Tier 1 with HSA only. Kerendia is Tier 3 and its row says PA. Spironolactone-HCTZ 25-25 mg is a combination product and is not listed as a class alternative. Header says Created October 1, 2025 (matches label); footer says Last Update 10/15/26. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "sourceIds": [
+        "hphc-formulary-2026"
+      ],
+      "coverageSourceIds": [
+        "hphc-formulary-2026"
+      ],
+      "restrictionSourceIds": [
+        "hphc-formulary-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "harvardpilgrim"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Eplerenone oral tablet",
+          "note": "Tier 2; no PA, ST or QL flag (p. 31)",
+          "sourceIds": [
+            "mgb-formulary-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Kerendia (finerenone) oral tablet 10 mg, 20 mg",
+          "outcome": "pa",
+          "reason": "Tier 4; PA required; QL (p. 50)",
+          "sourceIds": [
+            "mgb-formulary-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 83 (Spironolactone Oral Tablet / Aldactone: Tier 1, no flag), p. 31 (Eplerenone: Tier 2, no flag), p. 50 (Kerendia: Tier 4, PA; QL). Spironolactone-HCTZ (p. 83) is a combination and is not listed as an alternative. Document is 'CURRENT AS OF 10/1/2026'; label date changed to match. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "sourceIds": [
+        "mgb-formulary-2026"
+      ],
+      "coverageSourceIds": [
+        "mgb-formulary-2026"
+      ],
+      "restrictionSourceIds": [
+        "mgb-formulary-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "mgb"
+    }
+  ],
+  "references": [
+    {
+      "id": "masshealth-mhdl-common6-2026-11",
+      "label": "MassHealth Drug List (November 16, 2026)",
+      "publisher": "MassHealth (Executive Office of Health and Human Services)",
+      "type": "gov",
+      "url": "https://mhdl.pharmacy.services.conduent.com/MHDL/pubdownloadpdfcurrent.do?id=45",
+      "effectiveDate": "2026-11-16",
+      "accessed": "2026-11-25"
+    },
+    {
+      "id": "bcbsma-std-covered-2026-07",
+      "label": "BCBS MA Standard Control with Advanced Control Specialty Formulary — Comprehensive Covered Medication List (effective July 2026)",
+      "publisher": "CVS Caremark (administers pharmacy benefits for Blue Cross Blue Shield of Massachusetts)",
+      "type": "pbm",
+      "url": "https://home.bluecrossma.com/collateral/sites/g/files/csphws1571/files/acquiadam-assets/55-000720261-standard-control-with-advanced-control-specialty-formulary-comprehensive-covered-medication-list-july-2026.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-07-16"
+    },
+    {
+      "id": "bcbsma-std-removals-2026-07",
+      "label": "BCBS MA Standard Control with Advanced Control Specialty Formulary — Comprehensive Drug Removal List (effective July 2026)",
+      "publisher": "CVS Caremark (administers pharmacy benefits for Blue Cross Blue Shield of Massachusetts)",
+      "type": "pbm",
+      "url": "https://home.bluecrossma.com/collateral/sites/g/files/csphws1571/files/acquiadam-assets/55-10654612D-drug-removals-for-standard-control-with-advanced-control-specialty-formulary-july-2026.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-07-16"
+    },
+    {
+      "id": "tufts-formulary-2026",
+      "label": "Tufts Health Plan (Point32Health) — Value Direct 3-Tier Formulary, eff. Jan 1 2026",
+      "publisher": "Tufts Health Plan / Point32Health (via OptumRx)",
+      "type": "payer",
+      "url": "https://contenthub-aem.optumrx.com/content/dam/contenthub/rx-assets/en/documents/clients/harvard-pilgrim/p32-formulary-documents/2026/P32H-Value-Direct-3T-Comprehensive-Tufts.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-06-22"
+    },
+    {
+      "id": "hphc-formulary-2026",
+      "label": "Harvard Pilgrim (Point32Health) — Select 3-Tier 2026 Prescription Drug List",
+      "publisher": "Harvard Pilgrim Health Care / Point32Health (via OptumRx)",
+      "type": "payer",
+      "url": "https://contenthub-aem.optumrx.com/content/dam/contenthub/rx-assets/en/documents/clients/harvard-pilgrim/hphc-formulary-documents/2026-oe/HPHC-Select-3T-Comprehensive.pdf",
+      "effectiveDate": "2025-10-01",
+      "accessed": "2026-06-22"
+    },
+    {
+      "id": "mgb-formulary-2026",
+      "label": "Mass General Brigham Health Plan — 2026 6-Tier Commercial Pharmacy Formulary (current as of 10/1/2026)",
+      "publisher": "Mass General Brigham Health Plan (via FormularyNavigator)",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/192/20266T.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-06-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

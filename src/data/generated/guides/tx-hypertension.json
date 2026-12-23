@@ -120,7 +120,14 @@
       "tier": "Preferred on PDL (no tier stated)",
       "alternatives": [
         {
-          "drug": "DIOVAN (valsartan) brand; EDARBI (azilsartan) brand",
+          "drug": "DIOVAN (valsartan) brand",
+          "note": "Preferred (p.16)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "EDARBI (azilsartan) brand",
           "note": "Preferred (p.16)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -134,7 +141,28 @@
           ]
         },
         {
-          "drug": "Losartan/HCTZ (generic); irbesartan/HCTZ; DIOVAN-HCT; EDARBYCLOR",
+          "drug": "Losartan/HCTZ (generic)",
+          "note": "Preferred combination products listed separately (p.16); alternatives only, not single-agent ARBs",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "irbesartan/HCTZ",
+          "note": "Preferred combination products listed separately (p.16); alternatives only, not single-agent ARBs",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "DIOVAN-HCT",
+          "note": "Preferred combination products listed separately (p.16); alternatives only, not single-agent ARBs",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "EDARBYCLOR",
           "note": "Preferred combination products listed separately (p.16); alternatives only, not single-agent ARBs",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -143,7 +171,24 @@
       ],
       "paRequired": [
         {
-          "drug": "ARBLI (losartan); COZAAR (losartan)",
+          "drug": "ARBLI (losartan)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.16",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-arb-2026-11"
+          ]
+        },
+        {
+          "drug": "COZAAR (losartan)",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.16",
           "sourceIds": [
@@ -267,7 +312,14 @@
       "tier": "Preferred on PDL (no tier stated)",
       "alternatives": [
         {
-          "drug": "NORVASC (amlodipine) brand; NORLIQVA (amlodipine oral solution)",
+          "drug": "NORVASC (amlodipine) brand",
+          "note": "Preferred (p.37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "NORLIQVA (amlodipine oral solution)",
           "note": "Preferred (p.37)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -281,14 +333,56 @@
           ]
         },
         {
-          "drug": "Diltiazem IR (generic); diltiazem ER (generic); TIAZAC; CARTIA XT; DILT XR",
+          "drug": "Diltiazem IR (generic)",
           "note": "Preferred (pp.36-37)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
           ]
         },
         {
-          "drug": "Nifedipine IR (generic); nifedipine ER (generic); felodipine ER (generic)",
+          "drug": "diltiazem ER (generic)",
+          "note": "Preferred (pp.36-37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "TIAZAC",
+          "note": "Preferred (pp.36-37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "CARTIA XT",
+          "note": "Preferred (pp.36-37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "DILT XR",
+          "note": "Preferred (pp.36-37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Nifedipine IR (generic)",
+          "note": "Preferred (p.37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "nifedipine ER (generic)",
+          "note": "Preferred (p.37)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "felodipine ER (generic)",
           "note": "Preferred (p.37)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -330,7 +424,7 @@
           ]
         },
         {
-          "drug": "PROCARDIA XL (nifedipine); nisoldipine (generic); SULAR (nisoldipine)",
+          "drug": "PROCARDIA XL (nifedipine)",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.37",
           "sourceIds": [
@@ -347,7 +441,7 @@
           ]
         },
         {
-          "drug": "KATERZIA (amlodipine); levamlodipine (generic)",
+          "drug": "nisoldipine (generic)",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.37",
           "sourceIds": [
@@ -364,7 +458,92 @@
           ]
         },
         {
-          "drug": "TAZTIA XT; TIADYLT ER; MATZIM LA (diltiazem)",
+          "drug": "SULAR (nisoldipine)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.37",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-ccb-2026-11"
+          ]
+        },
+        {
+          "drug": "KATERZIA (amlodipine)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.37",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-ccb-2026-11"
+          ]
+        },
+        {
+          "drug": "levamlodipine (generic)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.37",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-ccb-2026-11"
+          ]
+        },
+        {
+          "drug": "TAZTIA XT (diltiazem)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.37",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-ccb-2026-11"
+          ]
+        },
+        {
+          "drug": "TIADYLT ER (diltiazem)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.37",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-ccb-2026-11"
+          ]
+        },
+        {
+          "drug": "MATZIM LA (diltiazem)",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.37",
           "sourceIds": [
@@ -437,7 +616,14 @@
           ]
         },
         {
-          "drug": "Bisoprolol (generic); BYSTOLIC (nebivolol)",
+          "drug": "Bisoprolol (generic)",
+          "note": "Preferred (p.33)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "BYSTOLIC (nebivolol)",
           "note": "Preferred (p.33)",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -458,7 +644,14 @@
           ]
         },
         {
-          "drug": "Carvedilol (generic); COREG CR",
+          "drug": "Carvedilol (generic)",
+          "note": "Preferred (p.33); COREG immediate-release is not preferred",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "COREG CR",
           "note": "Preferred (p.33); COREG immediate-release is not preferred",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
@@ -481,7 +674,41 @@
       ],
       "paRequired": [
         {
-          "drug": "KAPSPARGO (metoprolol succinate); TOPROL XL; LOPRESSOR (metoprolol) solution and tablet",
+          "drug": "KAPSPARGO (metoprolol succinate)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.33",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-beta-blocker-2026-11"
+          ]
+        },
+        {
+          "drug": "TOPROL XL",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.33",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-beta-blocker-2026-11"
+          ]
+        },
+        {
+          "drug": "LOPRESSOR (metoprolol) solution and tablet",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.33",
           "sourceIds": [
@@ -547,7 +774,7 @@
           ]
         },
         {
-          "drug": "Carvedilol ER (generic); COREG (carvedilol) immediate-release",
+          "drug": "Carvedilol ER (generic)",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.33",
           "sourceIds": [
@@ -564,7 +791,41 @@
           ]
         },
         {
-          "drug": "TENORETIC (atenolol/HCTZ); metoprolol/HCTZ",
+          "drug": "COREG (carvedilol) immediate-release",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.33",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-beta-blocker-2026-11"
+          ]
+        },
+        {
+          "drug": "TENORETIC (atenolol/HCTZ)",
+          "outcome": "pa",
+          "reason": "PDL PA (not preferred), PDL p.33",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Failed a 14-day treatment trial with at least 1 preferred agent in the past medical and/or pharmacy claims history (approve).",
+            "Documented allergy or contraindication to preferred agents in this class (approve).",
+            "Necessary for treatment of stage-4 advanced metastatic cancer and associated conditions (approve; otherwise deny)."
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "tx-medicaid-pa-criteria-beta-blocker-2026-11"
+          ]
+        },
+        {
+          "drug": "metoprolol/HCTZ",
           "outcome": "pa",
           "reason": "PDL PA (not preferred), PDL p.33",
           "sourceIds": [

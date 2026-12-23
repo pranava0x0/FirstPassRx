@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
+import { CASH_LINK_RULES, brandCash, pickCash, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
+import { requiredBrand } from './requiredBrand'
 import { coveredCashNames, cashGapChanges } from './cashCoverage.mjs'
 import knownCashGaps from '../../scripts/data/cash-gaps.json'
 import costPlusSnapshot from '../data/costplus-prices.json'
@@ -156,6 +157,14 @@ function coveredDrugNames(): string[] {
   return coveredCashNames(guides)
 }
 
+describe('potassium chloride prices only the captured 20 mEq tablet', () => {
+  it('withholds the price from a 10 mEq product named in the drug text', () => {
+    const name = 'Potassium chloride ER tablet 10 mEq'
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(costPlusPrice('Potassium chloride extended-release tablet', '20 mEq')?.quantity).toMatch(/20mEq/)
+  })
+})
+
 describe('cash price coverage across the live formulary', () => {
   it('reports the exact new or resolved cash-rule gaps, even when the total is unchanged', () => {
     const unmatched = coveredDrugNames().filter((name) => !hasCashLinkRule(name))
@@ -182,6 +191,13 @@ describe('cash price coverage across the live formulary', () => {
     // (not ER): Cost Plus only carries the 200mg extended-release capsule, not the
     // immediate-release 50/75mg one; GoodRx pending for the same reason.
     const KNOWN_PRICE_UNAVAILABLE = [
+      // Brand Singulair: link only, so it never shows the generic price.
+      /singulair/i,
+      // 2026-12-23: link-only glaucoma, finerenone and Exelon rules. Bimatoprost with no
+      // concentration named has no single price.
+      /^\s*(lumigan|vyzulta|travatan|exelon)\b/i,
+      /latanoprostene|kerendia|finerenone/i,
+      /^(?!.*0\.0[13] ?%).*\bbimatoprost\b/i,
       /climara/i,
       // 2026-12-14: Airsupra (albuterol/budesonide) is brand-only; no cash price captured yet.
       /airsupra/i,
@@ -190,7 +206,7 @@ describe('cash price coverage across the live formulary', () => {
       /tofacitinib|xeljanz/i,
       /sofosbuvir|epclusa|bictegravir|biktarvy|dupilumab|dupixent|ixekizumab|taltz/i,
       /upadacitinib|rinvoq|suvorexant|belsomra|paliperidone|invega|risperdal consta|microsphere|glecaprevir|mavyret/i,
-      /adalimumab|humira|hadlima|hyrimoz|cyltezo|yusimry|simlandi|amjevita|ustekinumab|stelara|wezlana|selarsdi|pyzchiva|otulfi|imuldosa|yesintek|steqeyma|starjemza/i,
+      /adalimumab|humira|hadlima|hyrimoz|cyltezo|yusimry|simlandi|amjevita|ustekinumab|stelara|wezlana|selarsdi|pyzchiva|otulfi|imuldosa|yesintek|steqeyma|starjemza|hulio/i,
       // 2026-10-21 new topics: brand weight-loss GLP-1s and CGRP/PCSK9 injectables show only
       // manufacturer savings offers on GoodRx, not a cash price.
       /wegovy|zepbound|saxenda|foundayo|weight management/i,
@@ -277,6 +293,9 @@ describe('cash price coverage across the live formulary', () => {
       /albuterol.*\bER\b/i,
       /apidra/i,
       /glulisine/i,
+      // 2026-12-23: constipation topic. Cost Plus's price list carries no linaclotide, plecanatide,
+      // PEG 3350 or brand Amitiza; link only.
+      /linaclotide|linzess|plecanatide|trulance|^\s*amitiza|polyethylene glycol 3350 powder/i,
     ]
     const matched = coveredDrugNames().filter((name) => hasCashLinkRule(name))
     const missingPrice = matched.filter((name) => !goodRxPrice(name) && !costPlusPrice(name))
@@ -744,5 +763,183 @@ describe('alternative labels retain captured products and reject other strengths
     const name = 'dabigatran etexilate (generic Pradaxa) 75 mg / 110 mg / 150 mg capsules'
     expect(costPlusPrice(name, name)?.quantity).toContain('75mg')
     expect(costPlusUrl(name, name)).toContain('dabigatran-etexilate-mesylate-75mg')
+  })
+})
+
+// 2026-12-22: gout, leukotriene, glaucoma, MRA and dementia rules (Cost Plus only).
+describe('gout, leukotriene, glaucoma, MRA and dementia cash rules', () => {
+  it.each([
+    ['Allopurinol tablet', '100 mg', '30 tablets, 100mg'],
+    ['Allopurinol tablet', '300 mg', '30 tablets, 300mg'],
+    ['Latanoprost ophthalmic solution', '0.005%', '2.5 mL, 0.005% eye drops'],
+    ['Montelukast tablet', '10 mg', '30 tablets, 10mg'],
+    ['Spironolactone tablet', '25 mg', '30 tablets, 25mg'],
+    ['Donepezil tablet', '5 mg', '30 tablets, 5mg'],
+    ['Donepezil tablet', '10 mg', '30 tablets, 10mg'],
+    ['Galantamine extended-release capsule', '8 mg', '30 capsules, 8mg ER'],
+  ])('prices the preferred pick %s %s', (name, strength, quantity) => {
+    expect(costPlusPrice(name, strength)?.quantity).toBe(quantity)
+    expect(costPlusUrl(name, strength)).not.toBeNull()
+  })
+
+  it.each([
+    ['Montelukast sodium chewable tablet 4 mg', 'chewable'],
+    ['Montelukast oral granules in packet', 'granule'],
+    ['Donepezil HCl ODT (oral tablet dispersible)', 'disintegrating'],
+    ['Spironolactone oral suspension 25 mg/5 ml', 'suspension'],
+    ['Galantamine oral solution 4 mg/mL', 'solution'],
+    ['Rivastigmine transdermal patch', 'patches'],
+    ['Rivastigmine tartrate capsule', 'capsules'],
+    ['Galantamine HBr tablet 12 mg', 'tablets, 12mg'],
+  ])('%s is priced as its own form', (name, word) => {
+    expect(costPlusPrice(name, name)?.quantity).toContain(word)
+  })
+
+  it.each([
+    'Allopurinol 200 mg tablet',
+    'Xalatan (latanoprost)',
+    'Latanoprost emulsion (Xelpros)',
+    'Latanoprostene bunod solution (Vyzulta)',
+    'Bimatoprost ophthalmic solution',
+    'Zolymbus (bimatoprost, preservative free) 0.01%',
+    'Galantamine (dosage form not printed)',
+    'Galantamine tablet and oral solution',
+    'Rivastigmine capsules and patches generic',
+    'Memantine-donepezil ER capsule',
+    'Donepezil transdermal patch (Adlarity)',
+    'CaroSpir (spironolactone) suspension',
+  ])('%s gets no price', (name) => {
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+  })
+})
+
+describe('a listing that names several glaucoma drugs', () => {
+  it('shows no single product price', () => {
+    expect(costPlusPrice('travoprost (generic), tafluprost, ZIOPTAN (tafluprost), ZOLYMBUS (bimatoprost)')).toBeNull()
+    expect(costPlusPrice('Tafluprost 0.0015% ophthalmic solution')).not.toBeNull()
+  })
+})
+
+describe('brand Singulair', () => {
+  it('is not priced as generic montelukast', () => {
+    for (const name of ['Singulair tablet', 'SINGULAIR oral tablet', 'Singulair (montelukast, brand)'])
+      expect(costPlusPrice(name), name).toBeNull()
+    expect(costPlusPrice('Montelukast sodium tablet 10 mg')).toEqual(expect.objectContaining({ quantity: '30 tablets, 10mg' }))
+  })
+})
+
+describe('variants and exclusions in the 2026-12-22 rules', () => {
+  const rule = (path: string) => CASH_LINK_RULES.find((r) => r.costPlusPath === path)!
+
+  it('prices spironolactone-HCTZ as the combination, which the plain rule excludes', () => {
+    for (const name of ['Spironolactone-HCTZ tablet', 'Spironolactone/hydrochlorothiazide tablet']) {
+      expect(costPlusPrice(name, '25/25 mg')?.quantity, name).toBe('30 tablets, 25mg/25mg')
+      expect(goodRxUrl(name), name).toBe('https://www.goodrx.com/spironolactone-hctz')
+      expect(rule('spironolactone-25mg-tablet').matches.test(name), name).toBe(false)
+    }
+    expect(costPlusPrice('Spironolactone/hydrochlorothiazide tablet', '50/50 mg')).toBeNull()
+  })
+
+  it.each([
+    ['Eplerenone tablet', '25 mg', '30 tablets, 25mg'],
+    ['Eplerenone tablet', '50 mg', '30 tablets, 50mg'],
+    ['Febuxostat tablet', '40 mg', '30 tablets, 40mg'],
+    ['Febuxostat tablet', '80 mg', '30 tablets, 80mg'],
+    ['Zafirlukast tablet', '10 mg', '60 tablets, 10mg'],
+    ['Zafirlukast tablet', '20 mg', '60 tablets, 20mg'],
+    ['Zileuton ER tablet', '600 mg', '120 tablets, 600mg ER'],
+    ['Travoprost ophthalmic solution', '0.004%', '2.5 mL, 0.004% eye drops (BAK free)'],
+    ['Tafluprost ophthalmic solution', '0.0015%', '30 doses, 0.0015% single-use containers'],
+    ['Donepezil tablet', '23 mg', '30 tablets, 23mg'],
+    ['Bimatoprost 0.01% ophthalmic solution', '0.01%', '2.5 mL, 0.01% eye drops'],
+    ['Bimatoprost 0.03% ophthalmic solution', '0.03%', '2.5 mL, 0.03% eye drops'],
+  ])('prices %s %s', (name, strength, quantity) => {
+    expect(costPlusPrice(name, strength)?.quantity).toBe(quantity)
+    expect(costPlusUrl(name, strength)).not.toBeNull()
+  })
+
+  it('does not price immediate-release zileuton as the ER tablet', () => {
+    expect(costPlusPrice('Zileuton tablet', '600 mg')).toBeNull()
+    expect(rule('zileuton-er-600mg-tablet-extended-release-zyflo-cr').matches.test('Zileuton tablet 600 mg')).toBe(false)
+  })
+
+  it.each([
+    'Allopurinol/lesinurad tablet',
+    'Netarsudil and latanoprost ophthalmic solution',
+    'Bimatoprost/timolol ophthalmic solution 0.01%',
+    'Travoprost/timolol ophthalmic solution',
+    'Tafluprost/timolol ophthalmic solution',
+    'Donepezil/memantine capsule',
+  ])('%s gets no single-agent price', (name) => {
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+  })
+})
+
+describe('link-only glaucoma, finerenone and Exelon rules', () => {
+  it.each([
+    ['LUMIGAN (bimatoprost 0.01%) ophthalmic', 'lumigan'],
+    ['Bimatoprost ophthalmic', 'bimatoprost'],
+    ['Vyzulta (latanoprostene bunod) ophthalmic solution', 'vyzulta'],
+    ['Travatan Z (travoprost)', 'travatan-z'],
+    ['finerenone (Kerendia)', 'kerendia'],
+    ['Exelon patch (rivastigmine)', 'exelon'],
+  ])('%s links to /%s with no price', (name, slug) => {
+    expect(goodRxUrl(name, name)).toBe(`https://www.goodrx.com/${slug}`)
+    expect(costPlusUrl(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+    expect(costPlusPrice(name, name)).toBeNull()
+  })
+})
+
+describe('a brand-over-generic pick never shows its generic price', () => {
+  it('links Vivelle-Dot to the brand with no price (it showed the generic estradiol patch)', () => {
+    const inn = 'Estradiol transdermal patch (twice-weekly)'
+    const strength = '0.05 mg/day (twice-weekly patch)'
+    expect(goodRxPrice(inn, strength)?.price).toBeGreaterThan(0)
+    expect(pickCash({ boglActive: true, preferredAgent: { inn, brand: 'Vivelle-Dot', strength } })).toEqual({
+      goodRxHref: 'https://www.goodrx.com/vivelle-dot', goodRx: null, costPlusHref: null, costPlus: null, capturedAt: null,
+    })
+  })
+
+  it('keeps the generic price when the plan does not require the brand', () => {
+    const cash = pickCash({ boglActive: false, preferredAgent: { inn: 'Dapagliflozin', brand: 'Farxiga', strength: '10 mg' } })
+    expect(cash.goodRx).toEqual(goodRxPrice('Dapagliflozin', '10 mg'))
+  })
+
+  it.each(['Lantus', 'Prolia'])('shows the price captured for the %s brand itself', (brand) => {
+    expect(brandCash(brand).goodRx?.price).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ['Concerta', 'concerta'], ['Vyvanse', 'vyvanse'], ['Symbicort', 'symbicort'], ['Spiriva (HandiHaler / Respimat)', 'spiriva'],
+    ['VENTOLIN HFA', 'ventolin'], ['ADVAIR DISKUS / ADVAIR HFA', 'advair'], ['Xeljanz', 'xeljanz'], ['Climara', 'climara'],
+  ])('links %s to the brand page', (brand, slug) => {
+    const cash = brandCash(brand)
+    expect(cash.goodRxHref).toBe(`https://www.goodrx.com/${slug}`)
+    expect([cash.goodRx, cash.costPlus, cash.costPlusHref]).toEqual([null, null, null])
+  })
+
+  it('holds for every brand-over-generic pick in the dataset', () => {
+    // The only brands whose own price has been captured. Adding one means reading the vendor page.
+    const brandPriced = /\b(lantus|prolia)\b/i
+    const wrong: string[] = []
+    let checked = 0
+    for (const guide of guides) for (const record of guide.records) {
+      const brand = requiredBrand(record)
+      if (!record.boglActive) continue
+      if (!brand) {
+        expect(record.preferredAgent.brand).toMatch(/^generic\b/i)
+        continue
+      }
+      checked++
+      const cash = pickCash(record)
+      const page = new URL(cash.goodRxHref).pathname.slice(1).split('-')[0]!
+      if (cash.costPlus || cash.costPlusHref || (cash.goodRx && !brandPriced.test(brand)) || !brand.toLowerCase().includes(page))
+        wrong.push(`${guide.id}:${record.payerId}:${brand} -> ${cash.goodRxHref}`)
+    }
+    expect(checked).toBeGreaterThan(150)
+    expect(wrong).toEqual([])
   })
 })

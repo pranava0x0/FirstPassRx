@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "paSubmission": {
         "fax": "800-932-6651",
         "phone": "800-932-6648",
@@ -166,7 +166,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-doac-source-202609",
-      "label": "Virginia Cardinal Care Formulary - Medicaid-Approved Preferred Drug List (Anticoagulants, p. 20)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list",
       "publisher": "Virginia DMAS Cardinal Care (FormularyNavigator-hosted)",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
@@ -252,6 +252,24 @@
       "type": "payer",
       "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/form-doc-drug-list-standard-formulary?v=bc1e43fc",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "va-doac-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-doac-dmas-bulletin-2026-07",
+      "label": "DMAS bulletin: Virginia Medicaid Preferred Drug List changes effective July 1, 2026",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://vamedicaid.dmas.virginia.gov/bulletin/virginia-medicaid-drug-utilization-review-board-approved-updates-and-preferred-drug-list",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -285,59 +303,78 @@
       "alternatives": [
         {
           "drug": "rivaroxaban (Xarelto) oral tablet and oral suspension",
-          "note": "Also listed on the Cardinal Care PDL with no PA, ST, or QL flag on the tablet or suspension rows; co-listed with Eliquis (apixaban chosen as the guideline-first-line pick). The PDL lists the brand only, with no strengths broken out.",
+          "note": "Preferred as brand Xarelto; write the brand, generic rivaroxaban is not preferred (Virginia PDL 10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "warfarin sodium oral tablet",
-          "note": "Listed under Coumarin Anticoagulants with no restriction flags; the old-line vitamin K antagonist comparator (needs INR monitoring).",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.18); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "dabigatran etexilate (generic) capsules",
+          "note": "Preferred since July 1, 2026 (Virginia PDL 10/1/2026, p.18)",
+          "sourceIds": [
+            "va-doac-va-pdl-criteria-2026-10-01",
+            "va-doac-dmas-bulletin-2026-07"
+          ]
+        },
+        {
+          "drug": "rivaroxaban (Xarelto Starter Pack) oral tablet therapy pack",
+          "note": "Preferred brand pack (Virginia PDL 10/1/2026, p.18).",
+          "sourceIds": [
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "dabigatran (Pradaxa) oral capsule",
-          "outcome": "pa",
-          "reason": "Listed on the PDL with a PA flag; the prescriber must obtain prior authorization before it is covered. No generic dabigatran appears on the list.",
-          "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
-          ]
-        },
-        {
-          "drug": "rivaroxaban (Xarelto Starter Pack) oral tablet therapy pack",
-          "outcome": "pa",
-          "reason": "The 15 mg/20 mg DVT/PE starter pack row carries PA and QL flags, so prior authorization is required for this pack (regular Xarelto tablets carry no flag).",
-          "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
-          ]
-        },
-        {
           "drug": "edoxaban (Savaysa) oral tablet",
-          "outcome": "nonformulary",
-          "reason": "Not listed anywhere in the Anticoagulants class of the Cardinal Care Preferred Drug List, so it is not on the preferred list and would need a prior authorization / exception request.",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column, with diagnosis and kidney-function criteria (Virginia PDL 10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Pradaxa (brand dabigatran) capsules",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Pradaxa is not preferred in the closed anticoagulant class (Virginia PDL 10/1/2026, p.18)",
+          "sourceIds": [
+            "va-doac-va-pdl-criteria-2026-10-01",
+            "va-doac-dmas-bulletin-2026-07"
+          ]
+        },
+        {
+          "drug": "generic rivaroxaban tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Xarelto is preferred over the generic (Virginia PDL 10/1/2026, p.18).",
+          "sourceIds": [
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Binary Preferred Drug List (listed = preferred; no cost-sharing tiers published; Medicaid FFS has no tiered copays)",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Downloaded https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf with curl (browser UA; HTTP 200, application/pdf, 738,077 bytes, 173 pages, sha256 4cce9f81e166fa2a6e9ed81fbc68d66ce1c00b802e98e4c0d436c01eb0bf398a) and saved to raw/. Page 1 caption reads 'VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List / Effective August 1, 2026' (legend: PA, QL, ST, DO, AL, SP). Text extracted with pypdf; the class was read on page 20, 'ANTICOAGULANTS': Coumarin Anticoagulants = warfarin sodium oral tablet (no flag); Direct Factor Xa Inhibitors = ELIQUIS 1.5 mg pack / 2 mg pack / DVT-PE starter pack / oral capsule sprinkle / oral tablet / oral tablet soluble (no flags), XARELTO oral suspension / oral tablet (no flags) and XARELTO STARTER PACK oral tablet therapy pack (flag 'PA; QL'); Thrombin Inhibitors = PRADAXA oral capsule (flag 'PA'). Note-column alignment in the layout extraction places 'PA; QL' on the last wrapped line of the Xarelto Starter Pack entry (same convention as ENOXILUV kit 'PA'), so I read it as applying to the starter pack only, not to Xarelto tablets; I could not render the page image (no poppler) to eyeball this, so that alignment reading is inferred from layout text. Savaysa/edoxaban and generic dabigatran do not appear anywhere in the class; they are recorded as not listed (non-formulary/PA-by-exception), an inference from absence in a document titled Preferred Drug List, with no explicit 'unlisted drugs need PA' sentence captured. The PDL does not break out strengths (rows say 'ELIQUIS ORAL TABLET'), so the 5 mg strength and the sig (5 mg PO BID, standard AFib dosing convention) are standard dosing convention, not published on the formulary. Apixaban has no generic in the US (launch delayed to about 2028), so genericAvailable false and BOGL not applicable. Both Eliquis and Xarelto tablets are co-listed with no barrier; Eliquis chosen as guideline-first-line and Xarelto recorded as an alternative. This is the statewide DMAS Cardinal Care PDL as published on FormularyNavigator (Fee-for-Service; the document does not name the fiscal agent/PBM, Conduent attribution is from the task brief, not the document).",
+      "verificationNote": "Downloaded https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf with curl (browser UA; HTTP 200, application/pdf, 738,077 bytes, 173 pages, sha256 4cce9f81e166fa2a6e9ed81fbc68d66ce1c00b802e98e4c0d436c01eb0bf398a) and saved to raw/. Page 1 caption reads 'VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List / Effective August 1, 2026' (legend: PA, QL, ST, DO, AL, SP). Text extracted with pypdf; the class was read on page 20, 'ANTICOAGULANTS': Coumarin Anticoagulants = warfarin sodium oral tablet (no flag); Direct Factor Xa Inhibitors = ELIQUIS 1.5 mg pack / 2 mg pack / DVT-PE starter pack / oral capsule sprinkle / oral tablet / oral tablet soluble (no flags), XARELTO oral suspension / oral tablet (no flags) and XARELTO STARTER PACK oral tablet therapy pack (flag 'PA; QL'); Thrombin Inhibitors = PRADAXA oral capsule (flag 'PA'). Note-column alignment in the layout extraction places 'PA; QL' on the last wrapped line of the Xarelto Starter Pack entry (same convention as ENOXILUV kit 'PA'), so I read it as applying to the starter pack only, not to Xarelto tablets; I could not render the page image (no poppler) to eyeball this, so that alignment reading is inferred from layout text. Savaysa/edoxaban and generic dabigatran do not appear anywhere in the class; they are recorded as not listed (non-formulary/PA-by-exception), an inference from absence in a document titled Preferred Drug List, with no explicit 'unlisted drugs need PA' sentence captured. The PDL does not break out strengths (rows say 'ELIQUIS ORAL TABLET'), so the 5 mg strength and the sig (5 mg PO BID, standard AFib dosing convention) are standard dosing convention, not published on the formulary. Apixaban has no generic in the US (launch delayed to about 2028), so genericAvailable false and BOGL not applicable. Both Eliquis and Xarelto tablets are co-listed with no barrier; Eliquis chosen as guideline-first-line and Xarelto recorded as an alternative. This is the statewide DMAS Cardinal Care PDL as published on FormularyNavigator (Fee-for-Service; the document does not name the fiscal agent/PBM, Conduent attribution is from the task brief, not the document). [Audit 2026-12-23: generic dabigatran replaced Pradaxa as the preferred product on July 1, 2026 (Virginia PDL p.18)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.18 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-doac-source-202609"
+        "va-doac-va-pdl-criteria-2026-10-01",
+        "va-doac-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-doac-source-202609"
+        "va-doac-va-pdl-criteria-2026-10-01",
+        "va-doac-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-doac-source-202609"
+        "va-doac-va-pdl-criteria-2026-10-01",
+        "va-doac-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-09-24"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -459,16 +496,16 @@
       "paRequired": [
         {
           "drug": "edoxaban (Savaysa) tablets",
-          "outcome": "nonformulary",
-          "reason": "Not listed anywhere in the plan's drug list; the plan's non-covered drug process applies, so the prescriber must submit a coverage request showing medical necessity and contraindication to or failure of the listed alternatives.",
+          "outcome": "pa",
+          "reason": "Not listed; a non-covered drug request goes through prior authorization (p.5), showing medical necessity and contraindication to or failure of the listed alternatives",
           "sourceIds": [
             "sentara-community-doac-source-202609"
           ]
         },
         {
           "drug": "dabigatran (Pradaxa) brand capsules",
-          "outcome": "nonformulary",
-          "reason": "Brand Pradaxa is not listed (only generic dabigatran etexilate is); a coverage request through the non-covered drug process is needed to get the brand.",
+          "outcome": "pa",
+          "reason": "Brand Pradaxa is not listed (generic dabigatran etexilate is); a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "sentara-community-doac-source-202609"
           ]
@@ -585,7 +622,7 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "rivaroxaban (Xarelto) 15 mg / 20 mg tablets (also 2.5 mg, 10 mg, starter pack, oral suspension)",
+          "drug": "Xarelto (brand) 15 mg / 20 mg tablets (also 2.5 mg, 10 mg, starter pack, oral suspension)",
           "note": "Listed at the Preferred tier, same as Eliquis, with no prior-authorization, step-therapy, or quantity-limit flag on any Xarelto NDC row — an equally covered alternative DOAC (brand only at 15/20 mg)",
           "sourceIds": [
             "aetna-better-health-doac-source-202609"
@@ -635,7 +672,7 @@
       "stepTherapy": null,
       "tier": "Two-level State Medicaid PDL: Preferred vs. State PDL Non-Preferred (no cost-sharing tiers)",
       "verification": "verified",
-      "verificationNote": "Downloaded Aetna Better Health of Virginia's own FormularyNavigator JSON export (FBO/111, 27.3 MB, 2026-09-24) via curl with a browser User-Agent. Header reads formulary_name 'ABH VA V2', formulary_id 22791, version 35, formulary_type 'State Medicaid', formulary_effective_date 09/01/2026. Filtered 614 NDC rows matching apixaban/Eliquis, rivaroxaban/Xarelto, dabigatran/Pradaxa, edoxaban/Savaysa, warfarin/Jantoven (saved to raw/aetna-better-health/doac-ndc-rows.json). Confirmed directly: every Eliquis row (0.5/1.5/2/2.5/5 mg forms, DVT/PE starter pack) = drug_tier 'Preferred', prior_authorization false, step_therapy false, quantity_limit false; every Xarelto row (2.5/10/15/20 mg, starter pack, suspension) = Preferred with no flags; generic dabigatran 75/110/150 mg = Preferred with no flags; warfarin/Jantoven = Preferred with no flags. Brand Pradaxa (capsules and packets), Savaysa 15/30/60 mg, and generic rivaroxaban 2.5 mg tablet / 1 mg/mL suspension = drug_tier 'State PDL Non-Preferred'. The prior_authorization flag is false even on the non-preferred rows; recording them as 'pa' is an INFERENCE from the payer's binary statewide-PDL structure (the tier label itself names the state PDL, and non-preferred status is the PA trigger under it), not from a PA flag in the file. Both Eliquis and Xarelto are co-preferred; Eliquis (apixaban) chosen as preferredAgent as the guideline-first-line DOAC, Xarelto recorded as an alternative. Generic rivaroxaban exists here only as the 2.5 mg tablet and oral suspension, never at 15/20 mg. No generic apixaban appears in the file, consistent with the known US launch delay to 2028 (not independently re-searched this pass, taken from task brief). Sig is standard apixaban AF dosing convention (5 mg PO BID), not published on the formulary. Tier vocabulary contains no dollar cost-sharing.",
+      "verificationNote": "Downloaded Aetna Better Health of Virginia's own FormularyNavigator JSON export (FBO/111, 27.3 MB, 2026-09-24) via curl with a browser User-Agent. Header reads formulary_name 'ABH VA V2', formulary_id 22791, version 35, formulary_type 'State Medicaid', formulary_effective_date 09/01/2026. Filtered 614 NDC rows matching apixaban/Eliquis, rivaroxaban/Xarelto, dabigatran/Pradaxa, edoxaban/Savaysa, warfarin/Jantoven (saved to raw/aetna-better-health/doac-ndc-rows.json). Confirmed directly: every Eliquis row (0.5/1.5/2/2.5/5 mg forms, DVT/PE starter pack) = drug_tier 'Preferred', prior_authorization false, step_therapy false, quantity_limit false; every Xarelto row (2.5/10/15/20 mg, starter pack, suspension) = Preferred with no flags; generic dabigatran 75/110/150 mg = Preferred with no flags; warfarin/Jantoven = Preferred with no flags. Brand Pradaxa (capsules and packets), Savaysa 15/30/60 mg, and generic rivaroxaban 2.5 mg tablet / 1 mg/mL suspension = drug_tier 'State PDL Non-Preferred'. The prior_authorization flag is false even on the non-preferred rows; recording them as 'pa' is an INFERENCE from the payer's binary statewide-PDL structure (the tier label itself names the state PDL, and non-preferred status is the PA trigger under it), not from a PA flag in the file. Both Eliquis and Xarelto are co-preferred; Eliquis (apixaban) chosen as preferredAgent as the guideline-first-line DOAC, Xarelto recorded as an alternative. Generic rivaroxaban exists here only as the 2.5 mg tablet and oral suspension, never at 15/20 mg. No generic apixaban appears in the file, consistent with the known US launch delay to 2028 (not independently re-searched this pass, taken from task brief). Sig is standard apixaban AF dosing convention (5 mg PO BID), not published on the formulary. Tier vocabulary contains no dollar cost-sharing. [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Xarelto is Preferred; generic rivaroxaban (2.5 mg and suspension) is State PDL Non-Preferred]",
       "sourceIds": [
         "aetna-better-health-doac-source-202609"
       ],

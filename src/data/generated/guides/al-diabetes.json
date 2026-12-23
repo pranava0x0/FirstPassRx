@@ -251,50 +251,7 @@
       "preferredRestriction": "Preferred with clinical criteria (\"cc\") -- a prior authorization request must still be submitted and approved even though the agent is on the preferred list.",
       "boglActive": false,
       "boglNote": "Brand semaglutide, dulaglutide, and tirzepatide products have no generic competitor; for liraglutide and exenatide, brand (Victoza*/Byetta*, both \"cc\") is preferred while the bare generic sits in the Non-Preferred/PA column -- but both routes still require the same clinical-criteria PA, so this isn't a true no-PA-vs-PA BOGL split.",
-      "alternatives": [
-        {
-          "drug": "dulaglutide (Trulicity)",
-          "note": "preferred with clinical criteria, PA required",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "semaglutide oral (Rybelsus)",
-          "note": "preferred with clinical criteria, PA required",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "tirzepatide (Mounjaro)",
-          "note": "preferred with clinical criteria, PA required, T2D indication",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "liraglutide (Victoza, brand or generic)",
-          "note": "preferred with clinical criteria, PA required",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "exenatide (Byetta, brand or generic)",
-          "note": "preferred with clinical criteria, PA required",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "semaglutide (Wegovy)",
-          "note": "preferred with clinical criteria for cardiovascular risk reduction and MASH indications only; PA required; non-covered for weight reduction",
-          "sourceIds": [
-            "al-medicaid-diabetes-source-202607"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "tirzepatide (Zepbound)",
@@ -312,13 +269,68 @@
           "criteriaMode": "all",
           "criteriaSourceIds": [
             "al-medicaid-pa-criteria-incretin-nondiabetes-2026-10"
-          ]
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "semaglutide (Wegovy)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria for cardiovascular risk reduction and MASH indications only; PA required; non-covered for weight reduction",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "dulaglutide (Trulicity)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria, PA required",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "semaglutide oral (Rybelsus)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria, PA required",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "liraglutide (Victoza, brand or generic)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria, PA required",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "exenatide (Byetta, brand or generic)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria, PA required",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "tirzepatide (Mounjaro)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria, PA required, T2D indication",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred with clinical criteria (PA required)",
       "verification": "verified",
-      "verificationNote": "Read directly from the 'Incretin Mimetics' subsection (page 15 of the PDF) of Alabama Medicaid's PDL Reference Tool, effective 07/01/2026, plus the document's own footnote legend defining 'cc' ('preferred with clinical criteria in place... will also require a prior authorization request') on page 1. Byetta, Mounjaro, Ozempic, Rybelsus, Trulicity, Victoza, Wegovy, and Zepbound are all marked cc in the Preferred Brand column; generic exenatide and liraglutide sit in the Non-Preferred/PA column. Wegovy and Zepbound both carry explicit indication-restriction footnotes read verbatim from the source.",
+      "verificationNote": "Read directly from the 'Incretin Mimetics' subsection (page 15 of the PDF) of Alabama Medicaid's PDL Reference Tool, effective 07/01/2026, plus the document's own footnote legend defining 'cc' ('preferred with clinical criteria in place... will also require a prior authorization request') on page 1. Byetta, Mounjaro, Ozempic, Rybelsus, Trulicity, Victoza, Wegovy, and Zepbound are all marked cc in the Preferred Brand column; generic exenatide and liraglutide sit in the Non-Preferred/PA column. Wegovy and Zepbound both carry explicit indication-restriction footnotes read verbatim from the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "al-medicaid-diabetes-source-202607"
       ],
@@ -443,7 +455,23 @@
           ]
         },
         {
-          "drug": "empagliflozin-linagliptin (Glyxambi) / linagliptin-empagliflozin-metformin (Trijardy XR)",
+          "drug": "empagliflozin-linagliptin (Glyxambi)",
+          "outcome": "pa",
+          "reason": "Restricted; PA required.",
+          "sourceIds": [
+            "al-medicaid-diabetes-source-202607"
+          ],
+          "criteria": [
+            "Appropriate diagnosis supported by documentation in the patient record.",
+            "Failed 30-day trials of two preferred antidiabetic agents within 12 months, OR allergy/contraindication to all preferred agents, OR documented stable therapy on the requested drug 60+ days."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "al-medicaid-pa-criteria-antidiabetic-2026-10"
+          ]
+        },
+        {
+          "drug": "linagliptin-empagliflozin-metformin (Trijardy XR)",
           "outcome": "pa",
           "reason": "Restricted; PA required.",
           "sourceIds": [
@@ -695,7 +723,21 @@
           ]
         },
         {
-          "drug": "glipizide-metformin, glyburide-metformin, pioglitazone-metformin combos",
+          "drug": "glipizide-metformin combo",
+          "note": "Tier 1, generic, no PA",
+          "sourceIds": [
+            "bcbs-al-commercial-diabetes-source-202607"
+          ]
+        },
+        {
+          "drug": "glyburide-metformin combo",
+          "note": "Tier 1, generic, no PA",
+          "sourceIds": [
+            "bcbs-al-commercial-diabetes-source-202607"
+          ]
+        },
+        {
+          "drug": "pioglitazone-metformin combo",
           "note": "Tier 1, generic, no PA",
           "sourceIds": [
             "bcbs-al-commercial-diabetes-source-202607"
@@ -1034,27 +1076,6 @@
       "boglNote": "No generic GLP-1 receptor agonist exists on this formulary; all covered agents are brand-only.",
       "alternatives": [
         {
-          "drug": "RYBELSUS (oral semaglutide)",
-          "note": "Tier 3, PA + QL (30 tabs/30 days), oral alternative to the injectable",
-          "sourceIds": [
-            "bcbs-al-medicare-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "TRULICITY (dulaglutide)",
-          "note": "Tier 3, PA + QL (4 pens/28 days)",
-          "sourceIds": [
-            "bcbs-al-medicare-diabetes-source-202607"
-          ]
-        },
-        {
-          "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
-          "note": "Tier 3, PA + QL (4 pens/28 days)",
-          "sourceIds": [
-            "bcbs-al-medicare-diabetes-source-202607"
-          ]
-        },
-        {
           "drug": "SOLIQUA 100/33 (insulin glargine-lixisenatide)",
           "note": "Tier 3, QL only (6 pens/30 days) — no PA; combination basal insulin + GLP-1 product",
           "sourceIds": [
@@ -1078,12 +1099,36 @@
           "sourceIds": [
             "bcbs-al-medicare-diabetes-source-202607"
           ]
+        },
+        {
+          "drug": "TRULICITY (dulaglutide)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA + QL (4 pens/28 days)",
+          "sourceIds": [
+            "bcbs-al-medicare-diabetes-source-202607"
+          ]
+        },
+        {
+          "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA + QL (4 pens/28 days)",
+          "sourceIds": [
+            "bcbs-al-medicare-diabetes-source-202607"
+          ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA + QL (30 tabs/30 days)",
+          "sourceIds": [
+            "bcbs-al-medicare-diabetes-source-202607"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 3, PA + QL (1 pen/28 days)",
       "verification": "verified",
-      "verificationNote": "Read verbatim from the 'Diabetic Therapy' section (pdf pages 48-49, printed pages 33-34). Confirmed Ozempic, Rybelsus, Trulicity, and Mounjaro all at Tier 3 with 'PA, QL' in the Requirements/Limits column, and Soliqua 100/33 at Tier 3 with QL only (no PA). Searched the full document for 'liraglutide', 'Victoza', 'Byetta', 'Bydureon', 'exenatide' — none appear, confirming the nonformulary gap. Weight-loss-labeled brands (Wegovy, Zepbound) were not searched since they are outside this diabetes-focused class and are statutorily excluded from Part D regardless.",
+      "verificationNote": "Read verbatim from the 'Diabetic Therapy' section (pdf pages 48-49, printed pages 33-34). Confirmed Ozempic, Rybelsus, Trulicity, and Mounjaro all at Tier 3 with 'PA, QL' in the Requirements/Limits column, and Soliqua 100/33 at Tier 3 with QL only (no PA). Searched the full document for 'liraglutide', 'Victoza', 'Byetta', 'Bydureon', 'exenatide' — none appear, confirming the nonformulary gap. Weight-loss-labeled brands (Wegovy, Zepbound) were not searched since they are outside this diabetes-focused class and are statutorily excluded from Part D regardless. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbs-al-medicare-diabetes-source-202607"
       ],

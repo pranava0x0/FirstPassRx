@@ -248,6 +248,15 @@
       "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_3_Tier_NY_ABS_IND.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "ny-medicaid-pdl-2026-10-22",
+      "label": "NYRx Preferred Drug List (revised 2026-10-22)",
+      "publisher": "NYRx, the Medicaid Pharmacy Program (Prime Therapeutics for NY State DOH)",
+      "type": "gov",
+      "url": "https://newyork.fhsc.com/downloads/providers/NYRx_PDP_PDL.pdf",
+      "accessed": "2026-11-03",
+      "effectiveDate": "2026-10-22"
     }
   ],
   "glossary": [
@@ -312,7 +321,7 @@
         {
           "drug": "Airsupra (albuterol/budesonide)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list combination rescue inhaler; not listed among preferred short-acting beta agonists",
+          "reason": "Not on NYRx's preferred list: combination rescue inhaler; not listed among preferred short-acting beta agonists",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -320,7 +329,7 @@
         {
           "drug": "albuterol HFA (generic Ventolin HFA)",
           "outcome": "pa",
-          "reason": "listed as not on NYRx's preferred list generic-of-brand variant; the BLTG brand Ventolin HFA is preferred instead",
+          "reason": "Listed as not on NYRx's preferred list: generic-of-brand variant; the BLTG brand Ventolin HFA is preferred instead",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -328,7 +337,7 @@
         {
           "drug": "levalbuterol solution",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list nebulizer solution alternative to preferred albuterol nebulizer solution",
+          "reason": "Not on NYRx's preferred list: nebulizer solution alternative to preferred albuterol nebulizer solution",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -336,7 +345,7 @@
         {
           "drug": "Xopenex HFA",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand levalbuterol inhaler",
+          "reason": "Not on NYRx's preferred list: brand levalbuterol inhaler",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -381,29 +390,15 @@
           ]
         },
         {
-          "drug": "Asmanex Twisthaler / Asmanex HFA (mometasone)",
-          "note": "preferred, no PA",
+          "drug": "Asmanex Twisthaler (mometasone)",
+          "note": "Preferred, no PA (p.59, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
         },
         {
           "drug": "Arnuity Ellipta (fluticasone furoate)",
           "note": "preferred under BLTG, no PA",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "beclomethasone HFA (generic Qvar)",
-          "note": "preferred, no PA",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "fluticasone DISKUS",
-          "note": "preferred, no PA - dry powder inhaler alternative",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -421,33 +416,57 @@
         {
           "drug": "QVAR RediHaler",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand beclomethasone device; generic beclomethasone HFA is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
+        },
+        {
+          "drug": "beclomethasone HFA (generic Qvar)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "fluticasone DISKUS",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "Asmanex HFA (mometasone)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.59, revised 2026-10-22)"
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (Tier 1) - no PA required when prescribed per FDA labeling",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section XV. Respiratory, 'Corticosteroids – Inhaled' subsection, page 57 of 85, revision date June 4, 2026 (preferred/non-preferred status dated 2/19/2026). Preferred column verbatim: 'Alvesco, Arnuity Ellipta BLTG, Asmanex Twisthaler, fluticasone HFA, Asmanex HFA, beclomethasone HFA (gen Qvar), fluticasone DISKUS'; non-preferred: 'fluticasone ellipta (gen Arnuity Ellipta), QVAR RediHaler'. Generic fluticasone HFA (the classic ICS workhorse) is confirmed preferred with no PA footnote. No class-wide clinical criteria or F/Q/D restriction appears attached to this subsection heading in the source (unlike the LABA and ICS/LABA subsections which carry CC/F-Q-D flags).",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, p.59 (Corticosteroids, Inhaled). Preferred: Alvesco, Arnuity Ellipta (BLTG), Asmanex Twisthaler, fluticasone HFA. Not preferred (PA): Asmanex HFA, beclomethasone HFA (generic Qvar), fluticasone Diskus, fluticasone ellipta, QVAR RediHaler. [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "ny-medicaid",
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide/formoterol",
-        "brand": null,
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160/4.5 mcg per actuation",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
@@ -455,8 +474,8 @@
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
       "preferredRestriction": "PA required for all new prescriptions in patients under the FDA/compendia-supported age for that specific product/strength (e.g., budesonide-formoterol 80/4.5 mcg requires age >= 4 years, 160/4.5 mcg requires age >= 12 years)",
-      "boglActive": false,
-      "boglNote": null,
+      "boglActive": true,
+      "boglNote": "NYRx lists brand Symbicort as preferred under its Brand Less Than Generic (BLTG) program; generic budesonide/formoterol needs PA (p.60).",
       "alternatives": [
         {
           "drug": "Advair Diskus (fluticasone/salmeterol)",
@@ -478,20 +497,13 @@
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
-        },
-        {
-          "drug": "Breo Ellipta (fluticasone furoate/vilanterol)",
-          "note": "preferred, no PA (age restriction per CC applies)",
-          "sourceIds": [
-            "ny-medicaid-inhalers-source-2026-07"
-          ]
         }
       ],
       "paRequired": [
         {
           "drug": "fluticasone-salmeterol (generic AirDuo RespiClick)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Advair products are preferred instead under BLTG",
+          "reason": "Not on NYRx's preferred list: generic; brand Advair products are preferred instead under BLTG",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -509,7 +521,7 @@
         {
           "drug": "fluticasone-salmeterol (generic Advair Diskus)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Advair Diskus is preferred instead under BLTG",
+          "reason": "Not on NYRx's preferred list: generic; brand Advair Diskus is preferred instead under BLTG",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -527,7 +539,7 @@
         {
           "drug": "fluticasone-salmeterol (generic Advair HFA)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Advair HFA is preferred instead under BLTG",
+          "reason": "Not on NYRx's preferred list: generic; brand Advair HFA is preferred instead under BLTG",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -545,7 +557,25 @@
         {
           "drug": "fluticasone-vilanterol (generic Breo Ellipta)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Breo Ellipta is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.60, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "criteria": [
+            "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
+            "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",
+            "Breo Ellipta 50/25 mcg: age 5 or older. Advair Diskus 250/50 or 500/50, Advair HFA, Dulera 100 or 200 mcg, Symbicort 160/4.5, Breo 100/25: age 12 or older.",
+            "Breo Ellipta 200/25 mcg: age 18 years or older."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
+          ]
+        },
+        {
+          "drug": "Breo Ellipta (fluticasone furoate/vilanterol)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.60, revised 2026-10-22)",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -559,22 +589,40 @@
           "criteriaSourceIds": [
             "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
           ]
+        },
+        {
+          "drug": "budesonide/formoterol (generic Symbicort)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required; brand Symbicort is preferred under BLTG (p.60, revised 2026-10-22)",
+          "criteria": [
+            "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
+            "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",
+            "Breo Ellipta 50/25 mcg: age 5 or older. Advair Diskus 250/50 or 500/50, Advair HFA, Dulera 100 or 200 mcg, Symbicort 160/4.5, Breo 100/25: age 12 or older.",
+            "Breo Ellipta 200/25 mcg: age 18 years or older."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "ny-medicaid-pa-criteria-pdl-ics-laba-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred (Tier 1) - no PA required if within FDA/compendia-supported age for the product, per CC",
+      "tier": "Preferred brand (BLTG) - no PA if within FDA/compendia-supported age for the product, per CC (p.60)",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section XV. Respiratory, 'Corticosteroid/Beta2 Adrenergic Agent (Long-Acting) Combinations – Inhaled' subsection (marked CC, F/Q/D), page 58 of 85, revision date June 4, 2026. Preferred column verbatim: 'Advair Diskus BLTG, Advair HFA BLTG, Dulera, Symbicort BLTG, Breo Ellipta, budesonide/formoterol (gen Symbicort)'; non-preferred: 'fluticasone-salmeterol (gen AirDuo RespiClick, gen Advair Diskus, gen Advair HFA), fluticasone-vilanterol (gen Breo Ellipta)'. The Clinical Criteria table gives exact FDA/compendia-supported ages per product/strength and F/Q/D caps (e.g., budesonide/formoterol up to 8 inhalers every 180 days), read verbatim from the same page.",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, p.60. Preferred: Advair Diskus, Advair HFA and Symbicort (all BLTG) and Dulera. Not preferred (PA): Breo Ellipta, budesonide/formoterol (generic Symbicort), the fluticasone-salmeterol generics and fluticasone-vilanterol. The class heading adds PA for new long-acting beta agonist prescriptions below the supported age. [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-inhalers-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06",
+      "lastReviewed": "2026-12-23",
       "preferredCriteria": [
         "PA is required for new prescriptions for patients under the FDA/compendia-supported age for the product and strength.",
         "Advair Diskus 100/50, Dulera 50 mcg, Symbicort 80/4.5 mcg: age 4 years or older.",
@@ -650,7 +698,7 @@
         {
           "drug": "umeclidinium (generic Incruse Ellipta)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Incruse Ellipta is preferred instead under BLTG",
+          "reason": "Not on NYRx's preferred list: generic; brand Incruse Ellipta is preferred instead under BLTG",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -658,7 +706,7 @@
         {
           "drug": "umeclidinium/vilanterol (generic Anoro Ellipta)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Anoro Ellipta is preferred instead under BLTG",
+          "reason": "Not on NYRx's preferred list: generic; brand Anoro Ellipta is preferred instead under BLTG",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -666,7 +714,7 @@
         {
           "drug": "Duaklir Pressair (aclidinium/formoterol)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list LAMA/LABA combination",
+          "reason": "Not on NYRx's preferred list: LAMA/LABA combination",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -674,7 +722,7 @@
         {
           "drug": "Trelegy Ellipta (fluticasone/umeclidinium/vilanterol, triple therapy)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list triple-combination inhaler",
+          "reason": "Not on NYRx's preferred list: triple-combination inhaler",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -682,7 +730,7 @@
         {
           "drug": "Bevespi Aerosphere (glycopyrrolate/formoterol)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list LAMA/LABA combination",
+          "reason": "Not on NYRx's preferred list: LAMA/LABA combination",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -690,7 +738,7 @@
         {
           "drug": "Breztri Aerosphere (budesonide/glycopyrrolate/formoterol, triple therapy)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list triple-combination inhaler",
+          "reason": "Not on NYRx's preferred list: triple-combination inhaler",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ],
@@ -706,7 +754,7 @@
         {
           "drug": "Yupelri (revefenacin)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list nebulized LAMA",
+          "reason": "Not on NYRx's preferred list: nebulized LAMA",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -714,7 +762,7 @@
         {
           "drug": "Ohtuvayre (ensifentrine)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list newer COPD bronchodilator, not on preferred list",
+          "reason": "Not on NYRx's preferred list: newer COPD bronchodilator, not on preferred list",
           "sourceIds": [
             "ny-medicaid-inhalers-source-2026-07"
           ]
@@ -907,9 +955,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "100/50 mcg/inhalation powder (Diskus)",
-        "sig": "1 inhalation by mouth twice daily",
-        "sigShort": "1 puff BID",
-        "plainSig": "One puff, twice a day, every day, even if you feel fine."
+        "sig": "1 inhalation by mouth twice daily, about 12 hours apart (100/50, 250/50 or 500/50 mcg); rinse mouth after use (label).",
+        "sigShort": "1 inh BID",
+        "plainSig": "One breath from the inhaler twice a day; rinse your mouth after."
       },
       "preferredRestriction": "QL (quantity limit applies); PV (on the Preventive Drug List)",
       "boglActive": false,
@@ -1207,24 +1255,17 @@
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide-formoterol fumarate",
-        "brand": "generic Symbicort",
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160/4.5 mcg/actuation inhaler",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": "PA required even though it is the generic form -- marked 'E' in the PDL, meaning it may be excluded from coverage or subject to Prior Authorization in New York specifically",
+      "preferredRestriction": "No PA. Quantity limit; Refill and Save (p.49). The generic is marked \"E\" in New York (p.48).",
       "boglActive": true,
-      "boglNote": "The PDL's own NY/CT/NJ-specific exclusion symbol ('E') is applied to the generic budesonide-formoterol, while the brand SYMBICORT sits at Tier 3 with no PA flag -- effectively steering NY members toward paying for the brand-tier product over its own generic, the reverse of typical generic preference and a brand-over-generic-like pattern documented directly in the source.",
+      "boglNote": "UnitedHealthcare marks generic budesonide-formoterol \"E\" (may be excluded or need PA) in New York, while brand Symbicort is Tier 3 (PDL pp.48-49).",
       "alternatives": [
-        {
-          "drug": "SYMBICORT",
-          "note": "Tier 3, QL, Refill and Save -- brand, higher tier but covered without PA",
-          "sourceIds": [
-            "ny-uhc-commercial-inhalers-source-2026-07"
-          ]
-        },
         {
           "drug": "ADVAIR HFA",
           "note": "Tier 3, QL, Refill and Save -- brand fluticasone-salmeterol, higher tier but covered",
@@ -1262,6 +1303,14 @@
         }
       ],
       "paRequired": [
+        {
+          "drug": "budesonide-formoterol (generic Symbicort)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL, RS\": may be excluded from coverage or need prior authorization in New York (p.48)",
+          "sourceIds": [
+            "ny-uhc-commercial-inhalers-source-2026-07"
+          ]
+        },
         {
           "drug": "ADVAIR DISKUS",
           "outcome": "pa",
@@ -1304,9 +1353,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Formulary tier not clearly assigned to preferred generic (see restriction note); Tier 3 (highest cost) for the brand SYMBICORT alternative",
+      "tier": "Tier 3",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed] [Review 2026-12-23: pick moved from the excluded generic to brand Symbicort, pp.48-49.]",
       "sourceIds": [
         "ny-uhc-commercial-inhalers-source-2026-07"
       ],
@@ -1316,7 +1365,8 @@
       "restrictionSourceIds": [
         "ny-uhc-commercial-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-07-06",
+      "preferredPaRequired": false
     },
     {
       "payerId": "ny-uhc-commercial",
@@ -1332,7 +1382,7 @@
       },
       "preferredRestriction": null,
       "boglActive": true,
-      "boglNote": "The brand products SPIRIVA HANDIHALER and SPIRIVA RESPIMAT are both Tier 2 with no PA/exclusion flag, while the generic 'tiotropium bromide monohydrate' is marked 'E' (may be excluded from coverage or subject to Prior Authorization in CT, NJ and NY) -- the reverse of typical generic preference, so brand SPIRIVA is the practical preferred pick for NY members on this plan.",
+      "boglNote": "The brand products SPIRIVA HANDIHALER and SPIRIVA RESPIMAT are both Tier 2 with no PA/exclusion flag, while the generic 'tiotropium bromide monohydrate' is marked 'E' (may be excluded from coverage or subject to Prior Authorization in CT, NJ and NY) -- the reverse of typical generic preference, so brand SPIRIVA is the practical preferred pick for NY members on this plan. The generic is the HandiHaler capsule only; Respimat has no generic.",
       "alternatives": [
         {
           "drug": "ANORO ELLIPTA (umeclidinium-vilanterol, LAMA/LABA combo)",
@@ -1392,7 +1442,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 (mid-range cost), QL for brand SPIRIVA HANDIHALER and SPIRIVA RESPIMAT",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 48-49, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line items: 'SPIRIVA HANDIHALER -- 2 QL' and 'SPIRIVA RESPIMAT -- 2 QL' (both Tier 2, no PA flag), while 'tiotropium bromide monohydrate -- E QL' (generic form carries the NY-specific exclusion/PA flag per the page-5 legend). Note: this class is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; all LAMA/LAMA-combo items in this PDL appear under the shared 'Drugs for Asthma and COPD' heading rather than a separate LAMA-only section. YUPELRI (a nebulized LAMA) is Tier 4 with PA required, confirmed from page 49.",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 48-49, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line items: 'SPIRIVA HANDIHALER -- 2 QL' and 'SPIRIVA RESPIMAT -- 2 QL' (both Tier 2, no PA flag), while 'tiotropium bromide monohydrate -- E QL' (generic form carries the NY-specific exclusion/PA flag per the page-5 legend). Note: this class is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; all LAMA/LAMA-combo items in this PDL appear under the shared 'Drugs for Asthma and COPD' heading rather than a separate LAMA-only section. YUPELRI (a nebulized LAMA) is Tier 4 with PA required, confirmed from page 49. [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
       "sourceIds": [
         "ny-uhc-commercial-inhalers-source-2026-07"
       ],
@@ -1739,13 +1789,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "levalbuterol inhalation solution for nebulization",
-          "note": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
-          "sourceIds": [
-            "ny-excellus-medicare-inhalers-source-2026-07"
-          ]
-        },
-        {
           "drug": "VENTOLIN HFA (brand albuterol)",
           "note": "Tier 3, QL (36 GM per 30 days), covered but non-preferred vs generic",
           "sourceIds": [
@@ -1798,12 +1841,20 @@
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
+        },
+        {
+          "drug": "levalbuterol inhalation solution for nebulization",
+          "outcome": "pa",
+          "reason": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
+          "sourceIds": [
+            "ny-excellus-medicare-inhalers-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 3 - Preferred Brand (formulary lists the generic HFA inhaler under this tier; the plan's tier schedule has no distinct 'preferred generic inhaler' carve-out for this item)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so]",
+      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "ny-excellus-medicare-inhalers-source-2026-07"
       ],
@@ -1834,13 +1885,6 @@
         {
           "drug": "QVAR REDIHALER (beclomethasone)",
           "note": "Tier 3, QL by strength (10.6 GM or 21.2 GM per 30 days) — covered brand ICS inhaler, no PA",
-          "sourceIds": [
-            "ny-excellus-medicare-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
-          "note": "Tier 3, requires B/D PA but still covered once approved",
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
@@ -1883,12 +1927,20 @@
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
+        },
+        {
+          "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
+          "outcome": "pa",
+          "reason": "Tier 3, requires B/D PA but still covered once approved",
+          "sourceIds": [
+            "ny-excellus-medicare-inhalers-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 4 - Non-Preferred Drug (the generic fluticasone HFA inhaler lands on Tier 4 in this plan's tier structure, not a lower generic tier)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "ny-excellus-medicare-inhalers-source-2026-07"
       ],

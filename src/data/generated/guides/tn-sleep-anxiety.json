@@ -268,7 +268,7 @@
       ],
       "stepTherapy": "Approval of non-preferred agents requires trial and failure of 2 preferred agents (PDL p.1). No DORA is on the preferred list.",
       "verification": "verified",
-      "verificationNote": "Read PDL p.31. No orexin receptor antagonist is preferred. Belsomra is listed Non-Preferred with QL only; Dayvigo and Quviviq are Non-Preferred with PA and QL. Belsomra is picked as the lowest-barrier agent (no PA flag, but the step rule applies). QL quantities are not printed here. [Sonnet check 2026-11-02: sedative-hypnote table is PDL p.31 (cite corrected from p.32). Belsomra NP with QL, Dayvigo/Quviviq NP with PA, QL; preferred hypnotics (zolpidem, eszopiclone, zaleplon, ramelteon, doxepin) exist, so the p.1 two-preferred-agents rule applies. p.1 legend also says NP agents require PA before dispensing. Confirmed as non-preferred step pick.]",
+      "verificationNote": "Read PDL p.31. No orexin receptor antagonist is preferred. Belsomra is listed Non-Preferred with QL only; Dayvigo and Quviviq are Non-Preferred with PA and QL. Belsomra is picked as the lowest-barrier agent (no PA flag, but the step rule applies). QL quantities are not printed here. [Sonnet check 2026-11-02: sedative-hypnote table is PDL p.31 (cite corrected from p.32). Belsomra NP with QL, Dayvigo/Quviviq NP with PA, QL; preferred hypnotics (zolpidem, eszopiclone, zaleplon, ramelteon, doxepin) exist, so the p.1 two-preferred-agents rule applies. p.1 legend also says NP agents require PA before dispensing. Confirmed as non-preferred step pick.] [Audit 2026-12-22: the pick needs a trial and failure of 2 preferred agents before the plan pays (PDL p.1)]",
       "sourceIds": [
         "tn-medicaid-next11-2026-10"
       ],
@@ -279,23 +279,24 @@
         "tn-medicaid-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "tn-medicaid"
+      "payerId": "tn-medicaid",
+      "preferredPaRequired": true
     },
     {
       "classId": "benzodiazepine",
       "preferredAgent": {
-        "inn": "Buspirone HCl",
+        "inn": "Alprazolam",
         "brand": null,
         "genericAvailable": true,
-        "strength": "10 mg",
-        "sig": "1 tablet by mouth twice daily (standard label dosing; dose titrated)",
-        "sigShort": "1 tab BID",
-        "plainSig": "One pill, twice a day."
+        "strength": "0.25 mg tablet",
+        "sig": "Anxiety: 0.25-0.5 mg three times daily; increase every 3-4 days if needed, max 4 mg/day. Taper to stop (label).",
+        "sigShort": "0.25-0.5 mg TID",
+        "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA and quantity limit required (TennCare PDL p.24).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred (PDL column; QL only, no PA)",
+      "tier": "Preferred (PDL column; PA and QL required)",
       "alternatives": [
         {
           "drug": "Hydroxyzine HCl tabs",
@@ -310,17 +311,16 @@
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
-          "drug": "Alprazolam tabs",
-          "outcome": "pa",
-          "reason": "PA and QL required; preferred column (PDL p.24)",
+          "drug": "Buspirone HCl tabs 5, 10, 15 and 30 mg",
+          "note": "Not a benzodiazepine. Preferred, quantity limit, no PA (p.24).",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Alprazolam ER tabs",
           "outcome": "pa",
@@ -452,7 +452,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.24 (Anti-Anxiety and Anti-Panic Agents). Buspirone 5/10/15/30 mg tabs preferred, QL only, the only preferred anxiolytic with no PA. The section header carries 'ID' (class PA for I/DD patients); not recorded as general PA. Strength and sig are standard label dosing. Benzodiazepine QL quantities are not printed here. Meprobamate is outside this class description and omitted.",
+      "verificationNote": "Read PDL p.24 (Anti-Anxiety and Anti-Panic Agents). Every benzodiazepine on p.24 needs PA and has a quantity limit; alprazolam tablets, in the preferred column, are picked. Buspirone 5/10/15/30 mg tablets (quantity limit, no PA) and hydroxyzine are not benzodiazepines and are kept as alternatives. The section header carries 'ID' (class PA for I/DD patients); not recorded as general PA. Strength and sig are standard label dosing. Benzodiazepine QL quantities are not printed here. Meprobamate is outside this class description and omitted. [Audit 2026-12-23: buspirone is not a benzodiazepine; the pick is now alprazolam, which needs PA like every benzodiazepine on this list]",
       "sourceIds": [
         "tn-medicaid-next11-2026-10"
       ],

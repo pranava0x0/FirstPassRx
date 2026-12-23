@@ -302,7 +302,7 @@
       "stepTherapy": null,
       "tier": "Illinois HFS uses a three-status PDL (Preferred / Preferred With PA / Non-Preferred), not cost-sharing tiers; Eliquis and Xarelto are 'Preferred With PA' and warfarin is 'Preferred'.",
       "verification": "verified",
-      "verificationNote": "Read directly off the Illinois Medicaid Preferred Drug List PDF (150 pages, downloaded via curl with a browser UA, sha256 95523c7f7e17...9adb, saved to raw/il-medicaid/pdl07012026.pdf), whose page 1 caption reads 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (publisher: HFS, Illinois). Class rows are on pages 16-17 (ANTICOAGULANTS : COUMARIN on p16; ANTICOAGULANTS : DIRECT FACTOR XA INHIBITORS & MISC on p17); page 17 was also rendered and inspected visually to confirm which column (Preferred / Preferred With PA / Non-Preferred) each row sits in, not just the text extraction. Confirmed: ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = PREFERRED_WITH_PA; XARELTO TABS, SUSR, STARTER PACK = PREFERRED_WITH_PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = NON_PREFERRED; p16: DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = NON_PREFERRED; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row exists, consistent with no US generic on the market (launch delayed to 2028 per the task brief; not independently re-checked). Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent, so preferredRestriction is set. Eliquis and Xarelto are co-preferred (both Preferred With PA); apixaban chosen as headline as the guideline-first-line agent for AF stroke prevention, Xarelto recorded in paRequired since it also needs PA. The PDL lists product/dosage form only, not strengths, so 5 mg is the standard AF-dose convention, and the sig/sigShort/plainSig are standard dosing convention, not sourced from the PDL. NOT read: the actual HFS PA clinical criteria for DOACs (they live on the JS-rendered ilpriorauth.com formal-criteria pages, which did not yield text via curl), so any step or diagnosis requirements are unknown and stepTherapy is null (unstated, not confirmed absent). A WebSearch showed the July 1, 2026 PDL as the newest full PDL (an earlier Jan 27, 2026 version also exists); no later version was found.",
+      "verificationNote": "Read directly off the Illinois Medicaid Preferred Drug List PDF (150 pages, downloaded via curl with a browser UA, sha256 95523c7f7e17...9adb, saved to raw/il-medicaid/pdl07012026.pdf), whose page 1 caption reads 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (publisher: HFS, Illinois). Class rows are on pages 16-17 (ANTICOAGULANTS : COUMARIN on p16; ANTICOAGULANTS : DIRECT FACTOR XA INHIBITORS & MISC on p17); page 17 was also rendered and inspected visually to confirm which column (Preferred / Preferred With PA / Non-Preferred) each row sits in, not just the text extraction. Confirmed: ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = preferred with PA; XARELTO TABS, SUSR, STARTER PACK = preferred with PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = non-preferred; p16: DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = non-preferred; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row exists, consistent with no US generic on the market (launch delayed to 2028 per the task brief; not independently re-checked). Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent, so preferredRestriction is set. Eliquis and Xarelto are co-preferred (both Preferred With PA); apixaban chosen as headline as the guideline-first-line agent for AF stroke prevention, Xarelto recorded in paRequired since it also needs PA. The PDL lists product/dosage form only, not strengths, so 5 mg is the standard AF-dose convention, and the sig/sigShort/plainSig are standard dosing convention, not sourced from the PDL. NOT read: the actual HFS PA clinical criteria for DOACs (they live on the JS-rendered ilpriorauth.com formal-criteria pages, which did not yield text via curl), so any step or diagnosis requirements are unknown and stepTherapy is null (unstated, not confirmed absent). A WebSearch showed the July 1, 2026 PDL as the newest full PDL (an earlier Jan 27, 2026 version also exists); no later version was found.",
       "sourceIds": [
         "il-medicaid-doac-source-202609"
       ],
@@ -491,7 +491,7 @@
       "paRequired": [
         {
           "drug": "dabigatran (Pradaxa) capsules",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed anywhere on this closed formulary (no match in the Direct Factor Xa Inhibitors section or the alphabetical index); the plan states unlisted drugs need a formulary exception request reviewed against non-formulary prescription criteria.",
           "sourceIds": [
             "countycare-doac-source-202609"
@@ -499,7 +499,7 @@
         },
         {
           "drug": "edoxaban (Savaysa) tablets",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed anywhere on this closed formulary (no match in the Direct Factor Xa Inhibitors section or the alphabetical index); the plan states unlisted drugs need a formulary exception request reviewed against non-formulary prescription criteria.",
           "sourceIds": [
             "countycare-doac-source-202609"
@@ -705,7 +705,14 @@
           ]
         },
         {
-          "drug": "enoxaparin, fondaparinux (injectable anticoagulants)",
+          "drug": "enoxaparin (injectable)",
+          "note": "Tier 2, no prior authorization or step requirement. Injectable options, not oral DOAC substitutes.",
+          "sourceIds": [
+            "bcbs-illinois-commercial-doac-source-202609"
+          ]
+        },
+        {
+          "drug": "fondaparinux (injectable)",
           "note": "Tier 2, no prior authorization or step requirement. Injectable options, not oral DOAC substitutes.",
           "sourceIds": [
             "bcbs-illinois-commercial-doac-source-202609"

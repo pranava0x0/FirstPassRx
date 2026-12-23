@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import rulesJson from '../data/pa-state-rules.json'
 import { HAS_DURATION } from './paRulesCopy'
-import { clockFor, letterLawLines, paRules, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
+import { clockFor, letterLawLines, paRules, sameStateRules, stateProgramLaw, stepLawFor, stepLawSentence, type PaStateRulesFile } from './paRules'
 import { buildPaRequest, emptyPaRequest } from './paRequest'
 import { buildPrescriberAppeal } from './appealLetter'
 
@@ -183,12 +183,18 @@ describe('paRules: review findings on PR #49', () => {
     expect(clockFor(paRules(real, 'VA', 'medicaid-mco'), { outcome: 'pa' } as PaItem)?.source).toBe('medicaid')
   })
 
-  it('a general review deadline that does not name drugs says so (Louisiana)', () => {
-    const general = ['GA', 'KY', 'LA', 'MO', 'NC', 'NV', 'NY', 'RI', 'SD', 'WV']
+  it('a general review deadline that does not name drugs says so (North Carolina)', () => {
+    const general = ['NC', 'NV', 'NY', 'RI', 'SD']
     for (const code of general) {
       expect(paRules(real, code, 'commercial-employer').clock?.condition, code).toMatch(/general prior authorization deadline; the statute does not name prescription drugs/)
     }
     expect(paRules(real, 'IL', 'commercial-employer').clock?.condition).toBeUndefined()
+    // Their statutes' definitions include drugs, so no doubt is shown; Kentucky's missed deadline grants.
+    for (const code of ['GA', 'KY', 'LA', 'MO', 'WV']) {
+      expect(paRules(real, code, 'commercial-employer').clock?.condition ?? '', code).not.toMatch(/does not name prescription drugs/)
+    }
+    expect(paRules(real, 'KY', 'commercial-employer').clock?.deemedGranted).toBe(true)
+    expect(paRules(real, 'KY', 'commercial-employer').clock?.condition).toMatch(/beyond the insurer's control/)
     // The research note and the flag agree: no verified entry admits doubt about drugs without the flag.
     for (const [code, st] of Object.entries(real.states)) {
       const p = st.paDecision as { verified?: boolean; appliesTo?: string | null; drugScope?: string | null }
@@ -201,14 +207,34 @@ describe('paRules: review findings on PR #49', () => {
   it('a law for one disease, or one that only bars repeating a step, is not shown as an exception process', () => {
     for (const code of ['ND', 'MT', 'WY']) {
       const r = paRules(real, code, 'commercial-employer')
-      expect(r.stepLaw, code).toBeUndefined()
+      expect(stepLawFor(r, { outcome: 'step' } as PaItem), code).toBeUndefined()
       expect(letterLawLines(r, { outcome: 'step' } as PaItem, false, 'request'), code).toEqual([])
+    }
+    expect(paRules(real, 'ND', 'commercial-employer').stepLaw).toBeUndefined()
+    // Montana and Wyoming only bar repeating a step: shown once the worksheet records a trial.
+    for (const code of ['MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      const law = stepLawFor(r, { outcome: 'step' } as PaItem, true)
+      expect(law, code).toMatchObject({ noRepeat: true, grounds: [], deemedApproved: false })
+      expect(law?.quote, code).toMatch(/repeat a step therapy protocol/)
+      expect(stepLawFor(r, { outcome: 'pa' } as PaItem, true), code).toBeUndefined()
     }
     for (const [code, st] of Object.entries(real.states)) {
       const law = paRules(real, code, 'commercial-employer', '2030-01-01').stepLaw
-      if (!law || law.ban) continue
+      if (!law || law.ban || law.noRepeat) continue
       expect(`${law.citation} ${law.grounds.join(' ')}`, code).not.toMatch(/metastatic cancer only|not an exception process|not a full exception/i)
       expect((st.stepTherapy as { appliesTo?: string }).appliesTo ?? '', code).not.toMatch(/not a full exception process|covers only/i)
+    }
+  })
+
+  it('cites a no-repeat rule in the letter only once a trial is recorded', () => {
+    for (const code of ['MT', 'WY']) {
+      const r = paRules(real, code, 'commercial-employer')
+      for (const letter of ['request', 'appeal'] as const) {
+        const lines = letterLawLines(r, { outcome: 'step' } as PaItem, false, letter, true)
+        expect(lines, code).toHaveLength(1)
+        expect(lines[0], code).toMatch(/may not require this patient to repeat a step already tried/)
+      }
     }
   })
 
@@ -342,5 +368,69 @@ describe('pa-state-rules.json, every state and segment', () => {
     // Alabama has no verified step-therapy law: the letter reads as it did before this feature.
     expect(letter('AL', 'commercial-employer')).toBe(buildPaRequest(record, item, payer('commercial-employer'), drugClass, input))
     expect(letter('AL', 'medicaid-ffs')).toMatch(/within 24 hours \(42 U\.S\.C\. § 1396r-8\(d\)\(5\)\)/)
+  })
+})
+
+describe('stateProgramLaw', () => {
+  it('says who every verified gold-card law applies to', () => {
+    const laws = Object.keys(real.states).flatMap((code) => {
+      const { goldCard } = stateProgramLaw(real, code)
+      return goldCard?.hasLaw ? [{ code, appliesTo: goldCard.appliesTo }] : []
+    })
+    expect(laws.length).toBeGreaterThanOrEqual(10)
+    expect(laws.filter((l) => !l.appliesTo).map((l) => l.code)).toEqual([])
+  })
+  const withPrograms = (goldCard: object, uniformPaForm: object = {}) => {
+    const f = file(step(), pa())
+    Object.assign(f.states.ZZ!, { goldCard, uniformPaForm })
+    return f
+  }
+  const gold = (over: object = {}) => ({ hasLaw: true, citation: 'Test Code § 3', url: 'https://law.example.gov/3', threshold: '90% (percentage not legible in the text)', coversDrugs: false, verified: true, ...over })
+  const form = (over: object = {}) => ({ hasLaw: true, citation: 'Test Code § 4', formName: 'Form 1', formUrl: null, verified: true, ...over })
+
+  it('reads verified entries, without the researcher’s asides', () => {
+    const r = stateProgramLaw(withPrograms(gold(), form()), 'ZZ', '2026-12-22')
+    expect(r.goldCard).toMatchObject({ hasLaw: true, citation: 'Test Code § 3', threshold: '90%', coversDrugs: false, notUntil: undefined })
+    expect(r.uniformForm).toMatchObject({ citation: 'Test Code § 4', formName: 'Form 1', formUrl: undefined })
+  })
+  it('says nothing for an unverified, uncited or missing entry, and never infers "no law"', () => {
+    expect(stateProgramLaw(withPrograms(gold({ verified: false }), form({ verified: false })), 'ZZ')).toEqual({})
+    expect(stateProgramLaw(withPrograms(gold({ citation: null }), form({ citation: null })), 'ZZ')).toEqual({})
+    expect(stateProgramLaw(file(step(), pa()), 'ZZ')).toEqual({})
+    expect(stateProgramLaw(real, 'XX')).toEqual({})
+  })
+  it('reports a cited, verified absence, and an unknown drug scope as unknown', () => {
+    expect(stateProgramLaw(withPrograms(gold({ hasLaw: false, coversDrugs: undefined })), 'ZZ').goldCard).toMatchObject({ hasLaw: false, coversDrugs: null })
+  })
+  it('drops only the aside from a citation, keeping the rest of its parenthetical', () => {
+    const at = (citation: string) => stateProgramLaw(withPrograms(gold({ citation })), 'ZZ', '2026-12-22').goldCard
+    expect(at('Test Code § 3 (eff. 2028-01-01; 2026 Acts ch. 1 referenced in search results)')).toMatchObject({ citation: 'Test Code § 3 (eff. 2028-01-01)', notUntil: '2028-01-01' })
+    expect(at('Test Code § 3 (page not opened)')?.citation).toBe('Test Code § 3')
+    expect(at('Test Code § 3(b) (Act 5 of 2025)')?.citation).toBe('Test Code § 3(b) (Act 5 of 2025)')
+  })
+  it('flags a law that is not in force yet', () => {
+    const f = withPrograms(gold({ citation: 'Test Code § 3 (eff. 2028-01-01)' }))
+    expect(stateProgramLaw(f, 'ZZ', '2026-12-22').goldCard?.notUntil).toBe('2028-01-01')
+    expect(stateProgramLaw(f, 'ZZ', '2028-01-01').goldCard?.notUntil).toBeUndefined()
+    expect(stateProgramLaw(real, 'KY', '2026-12-22').goldCard?.notUntil).toBe('2028-01-01')
+  })
+  it('gives every verified entry in the real file a citation, and no research note', () => {
+    const all = Object.keys(real.states).map((c) => stateProgramLaw(real, c, '2026-12-22'))
+    expect(all.filter((r) => r.goldCard).length).toBe(10)
+    expect(all.filter((r) => r.uniformForm).length).toBe(6)
+    for (const r of all) {
+      const { url: _g, ...gold } = r.goldCard ?? {}
+      const { url: _f, formUrl: _u, ...form } = r.uniformForm ?? {}
+      for (const text of [...Object.values(gold), ...Object.values(form)].filter((v): v is string => typeof v === 'string'))
+        expect(text).not.toMatch(/search results|not (?:legible|opened|read|checked)|to me|\bI |could not/i)
+    }
+  })
+})
+
+describe('sameStateRules', () => {
+  it('ignores only the employer-plan caveat', () => {
+    const both = (f: PaStateRulesFile) => sameStateRules(paRules(f, 'ZZ', 'commercial-exchange'), paRules(f, 'ZZ', 'commercial-employer'))
+    expect(both(file(step(), pa()))).toBe(true)
+    expect(both(file(step({ groupOnly: true }), pa()))).toBe(false)
   })
 })

@@ -1,3 +1,4 @@
+import './fresh-formulary.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -82,7 +83,9 @@ for (const [key, { scopes, labels: spellings }] of byKey) {
   for (const [l, docs] of labels) { const w = formWord(l); if (w) tally.set(w, (tally.get(w) ?? 0) + docs.size) }
   const majority = [...tally].sort((a, b) => b[1] - a[1])[0]?.[0]
   const pool = [...labels].filter(([l]) => !majority || !formWord(l) || formWord(l) === majority)
-  const name = (pool.length ? pool : [...labels]).sort((a, b) => bare(a[0]) - bare(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
+  // A lone lowercase word ("metformin", a list's table cell) never names an entry that has a better spelling.
+  const lone = (l) => (/^[a-z]+$/.test(l) ? 1 : 0)
+  const name = (pool.length ? pool : [...labels]).sort((a, b) => bare(a[0]) - bare(b[0]) || lone(a[0]) - lone(b[0]) || b[1].size - a[1].size || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]
   catalog.set(name, scopes)
   nameByKey.set(key, name)
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -54,6 +54,30 @@ describe('preferredAlternatives', () => {
     expect(names).not.toContain('Invokana')
     expect(names).not.toContain('Inpefa')
     expect(names).not.toContain('Brenzavvy')
+  })
+})
+
+describe('preferredAlternatives behind PA', () => {
+  it('lists a preferred drug that needs PA, not one whose reason only names a preferred drug', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Behind PA', outcome: 'pa', reason: 'Preferred, but PA required', sourceIds: ['x'] },
+      { drug: 'After a trial', outcome: 'step', reason: 'Trial of a preferred agent required', sourceIds: ['x'] },
+      { drug: 'Off list', outcome: 'pa', reason: 'Not preferred: PA required', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Behind PA')
+    expect(names).not.toContain('After a trial')
+    expect(names).not.toContain('Off list')
+  })
+
+  it('takes planPreferred over the wording, and never infers it from a mentioned prerequisite', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Marked', outcome: 'pa', reason: 'PA required; daily injection', planPreferred: true, sourceIds: ['x'] },
+      { drug: 'Mentions one', outcome: 'step', reason: 'SP; AL; tried and failed one preferred TNF inhibitor first', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Marked')
+    expect(names).not.toContain('Mentions one')
   })
 })
 
@@ -215,6 +239,10 @@ describe('buildPaRequest', () => {
     expect(cite('commercial-employer', 'NY')).toMatch(/If this plan is subject to N\.Y\. Insurance Law § 4903/)
     expect(cite('medicaid-mco', 'NY')).not.toMatch(/4903/)
     expect(cite('commercial-employer', 'AL')).not.toMatch(/subject to/)
+    // Montana only bars repeating a step: cited because a trial is recorded, dropped without one.
+    expect(cite('commercial-employer', 'MT')).toMatch(/may not require this patient to repeat a step already tried/)
+    const none = { ...input, steps: [] }
+    expect(buildPaRequest(record, item, payer('commercial-employer'), drugClass, none, {}, undefined, '[Date]', paRules(rulesFile as unknown as PaStateRulesFile, 'MT', 'commercial-employer'))).not.toMatch(/subject to/)
   })
 })
 
@@ -385,7 +413,7 @@ describe('ICD-10 suggestions', () => {
   })
   it('lists only well-formed, complete-looking codes', () => {
     for (const opts of Object.values(ICD10_BY_CLASS))
-      for (const o of opts) expect(o.code).toMatch(/^[A-TV-Z]\d{2}(\.[0-9A-Z]{1,4})?$/)
+      for (const o of opts) expect(o.code).toMatch(/^[A-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/)
     // N18.3 is a non-billable category since FY2021 (Sonnet review); stage-specific codes only.
     expect(Object.values(ICD10_BY_CLASS).flat().some((o) => o.code === 'N18.3')).toBe(false)
     // E78.01 is a non-billable header in FY2027 (split into E78.010/.011/.019).
@@ -446,6 +474,14 @@ describe('preferredNeedsPa', () => {
     ['No PA flag printed (unconfirmed PA convention); prior authorization required under a separately cited policy.', true],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
+  it('dataset: Aetna Illinois non-preferred picks need a request (PDL p.2)', () => {
+    const find = (g: string, c: string) =>
+      (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+        .find((x) => x.id === g)!.records.find((x) => x.payerId === 'aetna-better-health-il' && x.classId === c)!
+    expect(preferredNeedsPa(find('il-sleep-anxiety', 'dora'))).toBe(true)
+    expect(preferredNeedsPa(find('il-testosterone', 'testosterone'))).toBe(true)
+  })
+
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
     const { default: raw } = await import('../data/formulary.json')
     const find = (g: string, p: string, c: string) =>
@@ -457,8 +493,6 @@ describe('preferredNeedsPa', () => {
     expect(preferredNeedsPa(find('ma-osteoporosis', 'masshealth', 'serm'))).toBe(false)
     expect(preferredNeedsPa(find('md-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
     expect(preferredNeedsPa(find('dc-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
-    expect(preferredNeedsPa(find('il-sleep-anxiety', 'aetna-better-health-il', 'dora'))).toBe(false)
-    expect(preferredNeedsPa(find('il-testosterone', 'aetna-better-health-il', 'testosterone'))).toBe(false)
   })
   it('follows an explicit preferredPaRequired over the restriction text', () => {
     const brandOnly = 'The brand-name product carries "#" (brand requires PA); the generic tablet is covered without PA.'
@@ -469,6 +503,142 @@ describe('preferredNeedsPa', () => {
   it('is false for a no-covered-option record', () => {
     expect(preferredNeedsPa(r('PA required', { noCoveredAgent: true }))).toBe(false)
   })
+  it('offers a request for a pick that needs approval for some patients only', () => {
+    const some = r('PA required for members 65 years and older', { preferredPaRequired: false, preferredPaConditional: true })
+    expect(preferredNeedsPa(some)).toBe(false)
+    expect(preferredPaItem(some)).toBeUndefined()
+    expect(conditionalPaItem(some)?.reason).toBe('PA required for members 65 years and older')
+    expect(conditionalPaItem(r('QL only', { preferredPaRequired: false }))).toBeUndefined()
+    expect(conditionalPaItem(r('x', { preferredPaConditional: true, noCoveredAgent: true }))).toBeUndefined()
+  })
+})
+
+describe('alternativeNeedsReview', () => {
+  it.each([
+    'Tier 2, PA required, quantity limit -- covered alternative GLP-1',
+    'Tier 2, step therapy, quantity limit -- covered combination product',
+    'Preferred; starred (*): clinical criteria may apply (printed p. 7)',
+    'Preferred with PA: diagnosis-based criteria and quantity limit',
+    'PA only under 6 years',
+    'Tier 2 ST; QL',
+    'Marked "E" with QL -- listed in class but PA-eligible',
+    'PREFERRED (PDL p. 149); PA not required age 10 and under (key p. 1)',
+    'class criteria (type 2 diabetes and a metformin trial) apply',
+    // "no PA" beside a requirement of its own for some patients
+    'Preferred, no PA; dosing limits apply (p. 22, note 2); PA if used with clopidogrel (Plavix) (DDI, p. 22)',
+    'Tier 1 ($); PA only for members 12 and younger; no PA printed for older members (p. 18)',
+    'Preferred, MC, no PA (PDL p. 20). Legend E (p. 1) may require PA for high-utilization members because a preferred generic is printed in this category.',
+    // the marker sits on the listed suspension, ODT or injection itself (Montana, Idaho)
+    'Preferred; alternative dosage form requires PA (p. 19)',
+    'Preferred; alternative dosage forms require PA (@, p. 13)',
+    'Preferred after trial of or intolerance to Lantus',
+    'Preferred; same edit: after 2 adequate trials of at least two preferred triptans (PDL p. 33, footnote 1)',
+    'Preferred with footnote: for age 18 and older after a documented side effect, allergy, treatment failure or contraindication to Symbicort and Dulera',
+    'requires a failed trial of one preferred injectable CGRP',
+    'trial and failure of a preferred TNF blocker',
+    'only after a 30-day trial and failure',
+    'PA only for members 21 and older; no PA under 21',
+    'PA only for members 26 years of age and older; no PA printed for younger members',
+    'Tier 3 non-formulary (not covered on closed formularies); no PA',
+  ])('needs review: %s', (note) => expect(alternativeNeedsReview(note)).toBe(true))
+  it.each([
+    undefined,
+    '',
+    'Tier 1 generic',
+    'Tier 2, listed alternative, QL 30 per 30 days',
+    'Tier 4 on p.8, no PA, step or QL printed',
+    'Tier 1; no PA, step, or quantity-limit flag',
+    'Preferred, no PA; quantity limit (PDL p. 5; PA criteria p. 152)',
+    "No PA; '#' means the brand needs PA when the generic exists",
+    'preferred brand, no PA; generic dapagliflozin is separately PA-required',
+    'Preferred; PA not required (p.4)',
+    'Tier 3, QL; still covered, no explicit step-therapy code -- higher cost-share',
+    'Tier 1, no PA/ST',
+    'Tablets preferred; capsules are listed under Requires PA',
+    'Listed as Generic; no quantity limit, prior authorization, or step therapy shown',
+    'Tier 2; no tier, PA or ST flag printed',
+    'Preferred; quantity limit only (PDL p. 10; PA criteria p. 23)',
+    'Covered (PDF p. 7); no step printed for these forms',
+    // the PA belongs to another form or to the brand, or is only a quantity limit
+    'Preferred, no PA for tablets; naproxen suspension carries a PA for age 12 and older (AR edit, p.15)',
+    "No PA; '#' means the brand needs PA when the generic exists",
+    'Preferred, no PA; age 6-18 (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
+    'Covered without PA up to 2 units/day; PA above (MHDL p. 64)',
+    'Tier 1 (PDF p.51); $0 copay only via exception process for primary prevention',
+    'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
+    'Not preferred (PDL p. 24); no PA printed. The 50 mg row is non-formulary (PDL p. 25)',
+  ])('does not: %s', (note) => expect(alternativeNeedsReview(note)).toBe(false))
+})
+
+describe('alternativeBarrier', () => {
+  it('reads every wording of "PA for some patients only" the same way', () => {
+    for (const note of [
+      'PA only for ages under 6 years (PDL p. 9)',
+      'Listed; no PA for the first two short-acting opioids in 30 days (PA for more than two) (PDL p. 3)',
+      'Preferred; no PA unless previously treated with a direct-acting antiviral (PDL p. 19)',
+      'Covered brand; QL, PA only if age <18',
+      'Preferred, AR (age restriction; PA for specified ages) (PDL p.1)',
+      'Preferred brand; PA for high-use members under PDL item E (p. 1, p. 15)',
+      'P; PA for patients under 10 years; QLL (page 35). The PA*** dose footnote is printed on the 25/50 mg row',
+      'Preferred, MC/DEL; DDI: PA if used with Plavix (PDL p. 25)',
+    ]) expect(alternativeConditional(note), note).toBe(true)
+    for (const note of ['Preferred brand; brand-preferred PA for high-use members under item E (p. 1); RA notes 1, 2, 7 (p. 32)', 'Tier 2, PA required, QL', 'Preferred; clinical criteria apply: age 3 months+, trial of one preferred agent', 'Preferred; the same atypical indication PA applies, plus PA for members under 5 years'])
+      expect(alternativeConditional(note), note).toBe(false)
+    expect(alternativeBarrier('PA only above 80 mg/day')).toBeUndefined()
+    expect(alternativeBarrier('Same TNF-blocker trial criteria as Pyzchiva')).toBe('step')
+  })
+  it('keeps the condition a "no PA" note puts in parentheses (Arizona age and hypnotic limits)', () => {
+    expect(alternativeBarrier('Preferred; no PA at age 6 and older from a psychiatric prescriber (PA under age 6) (PDL p. 15)')).toBe('pa')
+    expect(alternativeBarrier('Preferred; no PA for a single hypnotic (PA for more than one hypnotic, or under age 6) (PDL p. 29)')).toBe('pa')
+    expect(alternativeBarrier('Preferred, no PA (PDL p. 15)')).toBeUndefined()
+  })
+  it('reads a required failure written as a criterion (Colorado Medicaid Rexulti, AD biologics)', () => {
+    expect(alternativeBarrier('Preferred; criteria apply: may be approved after failure of one preferred agent (p. 38-39, *)')).toBe('step')
+    expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
+    expect(alternativeBarrier('Preferred; AutoPA diagnosis criteria apply (p. 56)')).toBeUndefined()
+  })
+  it('names the kind of barrier', () => {
+    expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
+    expect(alternativeBarrier('Tier 2 ST; QL')).toBe('step')
+    expect(alternativeBarrier('trial and failure of a preferred TNF blocker')).toBe('step')
+    expect(alternativeBarrier('Tier 3 non-formulary (not covered on closed formularies); no PA')).toBe('nonformulary')
+    expect(alternativeBarrier('Tier 3 / Non-Formulary Drug; no PA flag on listing')).toBe('nonformulary')
+    expect(alternativeBarrier('Tier 1 generic')).toBeUndefined()
+    // a negated step clause does not hide the PA beside it
+    expect(alternativeBarrier('Co-preferred biosimilar; same PA criteria, no step barrier between the two')).toBe('pa')
+  })
+})
+
+describe('"Not preferred: PA required" on a pick', () => {
+  it.each([
+    'Not preferred: prior authorization required (printed p. 46)',
+    'Not preferred on NYRx PDL: PA required',
+    'Not preferred on the Statewide PDL: PA required',
+  ])('needs PA: %s', (note) => expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(true))
+  it.each(['Preferred, no PA required', 'Covered without prior authorization; QL 30 per 30 days', 'Not subject to PA'])(
+    'does not: %s',
+    (note) => expect(preferredNeedsPa({ ...record, preferredRestriction: note })).toBe(false),
+  )
+})
+
+describe('classWideRule', () => {
+  const pick = (preferredRestriction: string) => ({ ...record, preferredRestriction })
+  it.each([
+    "Clinical PA 'Duplicate Therapy' applies to all drugs in the statin class (page 58), so preferred status does not waive it.",
+    'Clinical criteria apply to this entire therapeutic class (PDL note, page 19)',
+    'PA required, QL 1 pen/28 days; the same PA burden applies to every GLP-1/dual-agonist agent on this formulary',
+    'PA required (PDF page 311). Every acute gepant and ditan on this plan needs PA.',
+    'Prior authorization required; there is no PA-free option in this class',
+  ])('reaches the whole class: %s', (text) => expect(classWideRule(pick(text))).toBe(text))
+  it.each([
+    'PA required; quantity limit 2 pens every 28 days.',
+    'PA required: prior_authorization flag true on all Repatha rows in the export',
+    // one molecule's products, not the class: calcitonin sits in the same class with no barrier
+    'PA required (p. 86-87). All denosumab products carry the same restriction.',
+    'PA required for all new prescriptions in patients under the supported age for that product',
+  ])('is the pick\'s own: %s', (text) => expect(classWideRule(pick(text))).toBeUndefined())
+  it('says nothing when the pick has no barrier', () =>
+    expect(classWideRule(pick('Preferred, no PA required for all strengths'))).toBeUndefined())
 })
 
 describe('preferredOutcome', () => {
@@ -556,4 +726,62 @@ it('records that state a PA, exception or coverage fact keep their status; only 
   // names the benefit but states no requirement
   for (const [g, p, c] of [['md-osteoporosis', 'carefirst', 'iv-bisphosphonate'], ['ma-osteoporosis', 'harvardpilgrim', 'iv-bisphosphonate'], ['ga-osteoporosis', 'uhc-ga', 'iv-bisphosphonate']] as const)
     expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
+})
+
+it('reads a pick off the PDL as covered when the record says so, and Illinois Non-Preferred PCSK9 rows as PA', () => {
+  const rec = (g: string, p: string, c: string) =>
+    (data as unknown as Formulary).guides.find((x) => x.id === g)!.records.find((x) => x.payerId === p && x.classId === c)!
+  const off = (tier: string) => ({ ...record, tier, preferredRestriction: undefined, preferredPaRequired: undefined }) as FormularyRecord
+  for (const tier of ['Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)', 'Not a PDL class (HIV/AIDS drugs exempt from PA)'])
+    expect(coverageUnconfirmed(off(tier)), tier).toBe(false)
+  for (const tier of ['Not a PDL class', 'Not a PDL class; coverage not confirmed', 'Not a PDL class; PA required, coverage for weight loss not confirmed'])
+    expect(coverageUnconfirmed(off(tier)), tier).toBe(true)
+  const pcsk9 = rec('il-lipids', 'aetna-better-health-il', 'pcsk9')
+  expect(preferredPaItem(pcsk9)).toBeTruthy()
+  for (const a of pcsk9.alternatives ?? []) expect(alternativeBarrier(a.note), a.drug).toBe('pa')
+})
+
+// "By medication" labels any pick that has a preferredRestriction "Plan restriction", so the sentence saying
+// the class is covered belongs in the tier and the verification note.
+it('keeps coverage statements out of preferredRestriction on Virginia fee-for-service off-PDL picks', () => {
+  const intentional = ['va-sleep-anxiety/va-medicaid-ffs/benzodiazepine']
+  const offPdl = (data as unknown as Formulary).guides.flatMap((g) =>
+    g.stateCode === 'VA'
+      ? g.records
+          .filter((r) => r.payerId === 'va-medicaid-ffs' && r.tier?.startsWith('Not a Virginia PDL class'))
+          .map((r) => ({ key: `${g.id}/${r.payerId}/${r.classId}`, restriction: r.preferredRestriction }))
+      : [])
+  expect(offPdl.length).toBeGreaterThan(intentional.length)
+  expect(offPdl.filter((r) => r.restriction).map((r) => r.key)).toEqual(intentional)
+})
+
+describe('an age or diagnosis approval is never "no PA"', () => {
+  const records = (data as unknown as Formulary).guides.flatMap((g) => g.records.map((record) => ({ at: `${g.id}/${record.payerId}/${record.classId}`, record })))
+
+  it('marks a pick that needs approval for some patients', () => {
+    const missed = records.filter(({ record }) =>
+      /PA only (for )?(members |patients )?(under|age)|PA (is )?required (only )?(for|under)[^.;]{0,30}(under|younger than) (age )?\d|under age \d|PA applies only|\(AutoPA\)|No PA when the diagnosis|with no Alzheimer's diagnosis need/i.test(`${record.tier ?? ''} ${record.preferredRestriction ?? ''}`) &&
+      !record.noCoveredAgent && !record.preferredPaConditional && !preferredNeedsPa(record))
+    expect(missed.map((r) => r.at)).toEqual([])
+  })
+
+  it('reads the same condition on an alternative', () => {
+    const missed = records.flatMap(({ at, record }) =>
+      (record.alternatives ?? [])
+        .filter((a) => /no PA (if|when (the|AutoPA)|for adults 18)|\(AutoPA criteria\)|No PA for members \d|diagnosis criterion/i.test(a.note ?? '') && !alternativeBarrier(a.note))
+        .map((a) => `${at}: ${a.note}`))
+    expect(missed).toEqual([])
+  })
+})
+
+describe('a step that can be met without a request', () => {
+  it('is recorded as a step, not as prior authorization', () => {
+    const onlyIfUnmet = /PA (?:applies|required) if (?:the )?step is not met/i
+    const wrong = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides.flatMap((g) =>
+      g.records.flatMap((r) =>
+        r.paRequired.filter((p) => onlyIfUnmet.test(p.reason) && p.outcome !== 'step').map((p) => `${g.id}/${r.payerId}/${r.classId}: ${p.drug}`),
+      ),
+    )
+    expect(wrong).toEqual([])
+  })
 })

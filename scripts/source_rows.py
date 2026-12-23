@@ -5,12 +5,14 @@
 
 Writes <out-dir>/<sha256>.json (rows) and <out-dir>/index.json ({url: {sha256, fetched_at, rows, layout}}).
 Raw bytes are cached under <out-dir>/raw/<sha256>.<ext>; a re-run reuses them (no download) and reuses the
-rows file too unless this script changed (signature = sha256 of this file) or --refresh is given.
-Layouts are documented in docs/data-audit.md ("Adding a document layout").
+rows file too unless the code that produced it changed (see reader_signatures) or --refresh is given.
+--signatures prints the current signature of every reader.
+Layouts are documented in docs/runbooks/data-audit.md ("Adding a document layout").
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import html
 import json
@@ -21,6 +23,7 @@ import subprocess
 import sys
 import time
 from html.parser import HTMLParser
+from importlib import metadata
 from pathlib import Path
 from typing import Any, Callable, Optional
 from urllib.parse import parse_qs, urlsplit
@@ -33,13 +36,17 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_SIGNATURE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+SCRIPT_SOURCE = Path(__file__).read_text(encoding="utf-8")  # as loaded: an edit mid-run cannot restamp rows
 DEFAULT_OUT = "data-gathering/rows"
 FLAG_RE = re.compile(r"(?<![A-Za-z])(PA|ST|QL|SP|AL|AGE|OTC|HCD|MC|NF|DL|LA|HD|LD|MB)(?![A-Za-z])")
 FORMULARYNAV_JSON = {
     "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json": "Aetna_Better_Health_of_Virginia",
     "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json": "VA Anthem Cardinal Care Formulary",
 }
+# Exports known to file one NDC twice with different coverage. Both readings are kept and marked
+# for review; every other export is still refused.
+FORMULARYNAV_CONTRADICTORY = {"https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json"}
+MAX_CONTRADICTORY_NDCS = 10
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -355,7 +362,7 @@ def parse_bcbs_page(ps: PageScan, header_y: float) -> list[dict[str, Any]]:
 # (character columns preserved) and cover the two shapes almost every other source takes:
 #   pdlcols  Medicaid PDL with status columns: "PREFERRED | (PREFERRED WITH PA) | NON-PREFERRED".
 #            The column a drug sits in is its status; non-preferred / with-PA columns carry PA
-#            (on a binary Medicaid PDL being non-preferred is the PA trigger, see CLAUDE.md).
+#            (on a binary Medicaid PDL being non-preferred is the PA trigger, see docs/lessons/sources-and-readers.md).
 #   tiered   Commercial / Part D list: "Drug Name | Tier | Requirements" (often two side-by-side
 #            halves). A wrapped drug name is closed by the line that carries its tier.
 # Rows carry generic=True; audit-cells.mjs never lets a generic row alone produce FLAG_MISMATCH on
@@ -402,6 +409,27 @@ def _col_of(start: int, cols: list[tuple[int, str]]) -> str:
     return best
 
 
+def _index_page(text: str) -> bool:
+    """A back-of-book index: mostly dot leaders. Its columns are not a status, so it holds no rows."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    leaders = sum(1 for line in lines if INDEX_LEADER_RE.search(line))
+    return leaders >= 10 and leaders >= 0.4 * len(lines)
+
+
+LIMITS_ONLY_RE = re.compile(r"(?:PA|ST|QL|SP|AL|GE|DX2RX)(?:;|$)")  # a wrapped limits line, not a class
+
+
+def _wrapped_tail(row: str, line: str) -> bool:
+    """Does `line` finish the listing `row` left open: a parenthesis, its "(generic for x)", or its
+    "- Tier 1;" and limits?"""
+    row, line = norm_space(row), norm_space(line)
+    if row.count("(") > row.count(")") and line.count(")") > line.count("("):
+        return True
+    if re.match(r"\((?:generic|brand) for\b", line):
+        return True
+    return bool(re.search(r"(?:;|\bTier|\) -)$", row) and re.match(r"(?:PA|ST|QL|SP|AL|GE|DX2RX|Tier|[1-3];)(?:\b|(?<=;))", line))
+
+
 def parse_pdlcols_page(text: str, cols: Optional[list[tuple[int, str]]]) -> tuple[list[dict[str, Any]], Optional[list[tuple[int, str]]]]:
     rows: list[dict[str, Any]] = []
     last: dict[str, dict[str, Any]] = {}
@@ -418,16 +446,22 @@ def parse_pdlcols_page(text: str, cols: Optional[list[tuple[int, str]]]) -> tupl
             if kind == "class":
                 section = seg if seg.isupper() or not section else f"{section} {seg}"
                 continue
-            if kind == "pref" and not any(k == "class" for _s, k in cols) and seg.isupper() and len(seg.split()) >= 2 and not re.search(r"\d", seg):
+            if kind == "pref" and not any(k == "class" for _s, k in cols) and seg.isupper() and len(seg.split()) >= 2 and not re.search(r"\d", seg) \
+                    and not LIMITS_ONLY_RE.match(seg):
                 section, last = seg, {}  # an all-caps class heading in a PDL with no class column
                 continue
             if re.match(r"(?:Non-)?Preferred Agents\b", seg):
                 continue  # a column heading repeated inside a criteria table, not a product
             first = seg.split()[0].lower().strip(",.;()")
             prev = last.get(kind)
-            if prev is not None and (first in CONT_WORDS or re.match(r"^[\d(.%/]", seg)):
+            # A wrapped "name (brand for x) - Tier 2; PA" listing: the line finishes the row above,
+            # and its limits belong to that row.
+            tail = prev is not None and _wrapped_tail(prev["drug"], seg)
+            if prev is not None and (tail or first in CONT_WORDS or re.match(r"^[\d(.%/]", seg)):
                 prev["drug"] = norm_space(prev["drug"] + " " + seg)
                 prev["raw"] = norm_space(prev["raw"].split(" | ")[0] + " " + seg) + " | " + prev["notes"]
+                if tail:
+                    prev["flags"] += [f for f in extract_flags(seg) if f not in prev["flags"]]
                 continue
             status = {"pref": "Preferred", "prefpa": "Preferred with PA", "nonpref": "Non-preferred"}[kind]
             flags = extract_flags(seg)
@@ -531,7 +565,7 @@ def parse_tiered_page(text: str, halves: Optional[list[int]]) -> tuple[list[dict
                 last = None
                 continue
             flags = extract_flags(notes)
-            # a commercial "non-preferred" tier is a cost tier, not a PA (CLAUDE.md, BCBS IL note): no flag added
+            # a commercial "non-preferred" tier is a cost tier, not a PA (docs/lessons/gathering.md, BCBS IL note): no flag added
             last = {"drug": drug, "tier": tier, "notes": notes, "flags": flags, "section": section,
                     "generic": True, "raw": norm_space(f"{drug} | tier {tier} | {notes}")}
             rows.append(last)
@@ -2122,6 +2156,253 @@ def extract_virginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
     return rows, stats
 
 
+# Virginia Medicaid PDL with SA criteria: Preferred | Non-Preferred | SA Criteria, one product per line,
+# names wrapped inside a column, headings in filled bars. The column, not the font, gives the status
+# (the menopause page prints preferred products in italics).
+VAPDL_BARS = {(0.33, 0.55, 0.83): "category", (0.55, 0.7, 0.89): "class", (0.58, 0.7, 0.84): "class",
+              (0.72, 0.8, 0.89): "class", (0.21, 0.37, 0.57): "sub", (0.0, 0.12, 0.38): "sub",
+              (0.76, 0.84, 0.61): "schedule", (0.09, 0.21, 0.37): "sub"}
+VAPDL_BLUE = (0.0, 1.0, 1.0)  # highlight: "brand is preferred over generic" (p.1)
+VAPDL_PLAIN = {(1.0, 1.0, 1.0), (1.0, 1.0, 0.0), (0.84, 0.89, 0.74), VAPDL_BLUE}
+VAPDL_CRITERIA_X = 369.0
+# First words that only ever continue the product above (checked over the April and October 2026 editions).
+VAPDL_CONT_WORDS = {
+    "acetate", "acetonide", "and", "cap/susp/tab", "cartridge/vial/pen", "cleanser", "cr", "cream", "generic",
+    "inj", "kwikpen", "mcg", "mg", "oint", "ophthalmic", "otc", "pack", "packet", "patch(ql)", "peroxide",
+    "powder", "protamine", "rectal", "rx/otc", "sl", "soln", "solution", "spray", "sprinkle", "sulfate",
+    "sulfates(authorized", "supp", "supp(age)", "susp", "syringe", "tab", "tabs", "thasone", "transdermal",
+    "units/ml", "vial/mdv", "w/codeine", "xr",
+}
+# "cr/oint/soln", "tab/susp", "U/ml": a run of dosage forms
+VAPDL_FORMS_RE = re.compile(r"^(?:cr|tab|oint|susp|pen|u)/")
+VAPDL_OPEN_END_RE = re.compile(r"(?:[\-/&]|\b(?:and|or|for|of|with))$", re.I)
+VAPDL_NOT_PRODUCTS = {"Generic only class", "All Brands require a SA"}
+# A sentence putting every agent of a class behind a clinical SA; conditions are judged separately.
+VAPDL_ALL_RE = re.compile(r"\bAll\b(?!\s+non)[^.]{0,120}?\brequire[sd]?\b[^.]*", re.I)
+VAPDL_CONDITION_RE = re.compile(r"\bif\b|\bfor children\b|\bover\b|\bunder\b|\bwhen\b|\byears of age\b|\bbrand\b", re.I)
+# "Routine PDL edits plus ..." is followed by criteria that may bind preferred agents too.
+VAPDL_PLUS_RE = re.compile(r"Routine PDL edits? plus(?!\W+(?:\w+\W+){0,3}?Non[- ]Preferred)", re.I)
+VAPDL_PREFERRED_RE = re.compile(r"(?<!non-)(?<!non )\bpreferred (?:\w+ )?(?:agents?|drugs?|products?)\b"
+                                r"[^.]{0,80}\b(?:require|must)\b[^.]*", re.I)
+
+
+def _vapdl_clean(text: str) -> str:
+    text = re.sub(r"[\u00ae\u2122\u2666\ue000-\uf8ff]", " ", text)
+    text = re.sub(r"(?:(?<=[a-z])|(?<=ER)|(?<=XR)|(?<=DT)|(?<![A-Za-z]))TM(?![A-Za-z])", " ", text)
+    return re.sub(r"(?<=\() | (?=[),/])", "", norm_space(text))
+
+
+class VaPdlState:
+    def __init__(self) -> None:
+        self.scope: Optional[dict[str, Any]] = None
+        self.scopes: list[dict[str, Any]] = []
+        self.category = ""
+        self.cls: Optional[dict[str, Any]] = None
+        self.items: list[dict[str, Any]] = []
+        self.open: list[Optional[dict[str, Any]]] = [None, None]  # last product per column
+
+    def head(self, level: str, text: str) -> None:
+        self.open = [None, None]
+        if level == "category":
+            self.category, self.cls, self.scope = text, None, None
+            return
+        scope = self.scope
+        if scope is not None and scope["level"] == level and not scope["items"]:
+            # a heading printed over two lines or two bars, before any product
+            scope["name"] = f"{scope['name']} {text}" if level == "class" else f"{scope['name']} > {text}"
+            return
+        scope = {"level": level, "name": text, "category": self.category,
+                 "cls": self.cls if level == "sub" else None, "criteria": [], "items": 0}
+        if level == "class":
+            self.cls = scope
+        self.scope = scope
+        self.scopes.append(scope)
+
+
+def parse_virginia_pdl_page(words: list[tuple], fills: list[tuple], state: VaPdlState, page: int) -> None:
+    """One page: `words` are PyMuPDF words, `fills` are ((x0, y0, x1, y1), rgb) for every filled shape."""
+    header = [w for w in words if 110 < w[1] < 125 and w[4] == "Non-Preferred"]
+    footer = [w[1] for w in words if w[1] > 500 and w[4] == "|"]
+    if len(header) != 1 or not footer:
+        raise ValueError(f"Unrecognised Virginia PDL header or footer on page {page}")
+    split = header[0][0] - 4.0
+    top, bottom = header[0][3], min(footer)
+    bars: list[tuple[tuple[float, ...], str]] = []
+    highlights: list[tuple[float, ...]] = []
+    for rect, colour in fills:
+        if rect[1] < top or rect[3] > bottom + 2:
+            continue
+        rgb = tuple(round(c, 2) for c in colour)
+        if rgb == VAPDL_BLUE:
+            highlights.append(rect)
+        elif rgb in VAPDL_BARS:
+            if rect[2] - rect[0] > 100:
+                bars.append((rect, VAPDL_BARS[rgb]))
+        elif rgb not in VAPDL_PLAIN and rect[2] - rect[0] > 100 and rect[3] - rect[1] > 6:
+            raise ValueError(f"Unknown fill colour {rgb} on Virginia PDL page {page}")
+
+    cells: dict[tuple[str, int], list[tuple]] = {}
+    for w in words:
+        if not (w[1] > top and w[3] <= bottom + 1):
+            continue
+        middle = (w[1] + w[3]) / 2
+        bar = next((b for b in bars if b[0][1] - 1 <= middle <= b[0][3] + 1
+                    and b[0][0] - 30 <= w[0] < b[0][2]), None)
+        if bar:
+            key = (f"head:{bar[1]}", 0)
+        elif w[0] >= VAPDL_CRITERIA_X - 1:
+            key = ("criteria", 0)
+        else:
+            key = ("product", 0 if w[0] < split else 1)
+        cells.setdefault(key, []).append(w)
+
+    events: list[tuple[float, int, str, int, list[tuple]]] = []
+    for (kind, column), found in cells.items():
+        lines: list[list[tuple]] = []
+        for w in sorted(found, key=lambda w: (w[1] + w[3]) / 2):
+            if lines and (w[1] + w[3]) / 2 - (lines[-1][0][1] + lines[-1][0][3]) / 2 < 5:
+                lines[-1].append(w)
+            else:
+                lines.append([w])
+        for line in lines:
+            line.sort(key=lambda w: w[0])
+            y = (line[0][1] + line[0][3]) / 2
+            # a bar sorts ahead of the criteria printed beside it
+            events.append((y - 5 if kind.startswith("head:") else y, column, kind, column, line))
+
+    last_y = [-100.0, -100.0]
+    for y, _order, kind, column, line in sorted(events, key=lambda e: (e[0], e[1])):
+        text = norm_space(" ".join(w[4] for w in line))
+        if kind.startswith("head:"):
+            level = kind[5:]
+            if level == "category" or line[0][0] < 80 and level != "schedule":
+                state.head("category", _vapdl_clean(text))
+            elif level != "schedule":  # "Preferred (Sch III-VI)" repeats the column header
+                state.head(level, text)
+            continue
+        if state.scope is None:
+            raise ValueError(f"Virginia PDL text above any class heading on page {page}: {text}")
+        if kind == "criteria":
+            state.scope["criteria"].append(text)
+            continue
+        if column == 0 and max(w[2] for w in line) > split + 8:
+            raise ValueError(f"Unrecognised heading or prose on Virginia PDL page {page}: {text}")
+        blue = any(r[0] - 1 <= (w[0] + w[2]) / 2 <= r[2] + 1 and r[1] - 1 <= (w[1] + w[3]) / 2 <= r[3] + 1
+                   for w in line for r in highlights)
+        item = state.open[column]
+        first = line[0][4].lower().lstrip("*")
+        # a gap over one line pitch is a new paragraph; a page break always leaves room to continue
+        near = item is not None and (item["page"] != page or y - last_y[column] < 14)
+        if near and (item["text"].count("(") > item["text"].count(")")
+                     or VAPDL_OPEN_END_RE.search(item["text"])
+                     or (item["text"].endswith(",") and not (len(line) == 1 and re.search("[\u00ae\u2122]$", text)))
+                     or text.startswith(("(", ")", "&")) or first[:1].isdigit()
+                     or first in VAPDL_CONT_WORDS or VAPDL_FORMS_RE.match(first)):
+            item["text"] = f"{item['text']}{'' if item['text'].endswith(('-', '/')) else ' '}{text}"
+            item["blue"] = item["blue"] or blue
+        else:
+            item = {"text": text, "preferred": column == 0, "page": page, "scope": state.scope, "blue": blue}
+            state.items.append(item)
+            state.open[column] = item
+            state.scope["items"] += 1
+        last_y[column] = y
+
+
+def _vapdl_covers(sentence: str, heading: str) -> bool:
+    """"All Antisense Oligonucleotides require ..." under Duchenne Muscular Dystrophy is not the class."""
+    subject = re.split(r"\brequire", sentence, maxsplit=1)[0].split("(")[0].replace("-", " ").lower()
+    heading = heading.replace("-", " ").lower()
+    general = {"all", "agents", "drugs"}
+    return all(word.rstrip("s") in heading for word in subject.split() if word not in general)
+
+
+def virginia_pdl_rows(state: VaPdlState) -> list[dict[str, Any]]:
+    """Rows, once every page has been read: criteria can follow the products they govern."""
+    carried: list[tuple[Optional[dict[str, Any]], str]] = []
+    facts: dict[int, tuple[str, list[str], bool]] = {}
+    for scope in state.scopes:
+        text = norm_space(" ".join(scope["criteria"]))
+        parent = scope["cls"]
+        unconditional, notes = "", []
+        for match in VAPDL_ALL_RE.finditer(text):
+            sentence = match.group(0)
+            if not re.search(r"\bSA\b|service authorization", sentence, re.I):
+                continue
+            if VAPDL_CONDITION_RE.search(sentence):
+                notes.append(f"Clinical SA only when: {sentence}")
+            elif not _vapdl_covers(sentence, f"{parent['name'] if parent else ''} {scope['name']}"):
+                notes.append(f"Clinical SA for a subgroup: {sentence}")
+            else:
+                unconditional = sentence
+                # "All CGRPs ..." names a drug family that the class's later sub-blocks also hold
+                if parent is not None and re.match(r"All [A-Z0-9]{3,}s?\b", sentence, re.I) \
+                        and re.match(r"(?i:all) [A-Z]{3,}", sentence):
+                    carried.append((parent, sentence))
+        for match in VAPDL_PREFERRED_RE.finditer(text):
+            if "do not require" not in match.group(0):
+                notes.append(match.group(0))
+        if not unconditional:
+            unconditional = next((s for p, s in carried if p is not None and p is parent), "")
+        marked = any(mark in (scope["name"] + (parent["name"] if parent else "")) for mark in "*\u2666") \
+            or bool(VAPDL_PLUS_RE.search(text))
+        facts[id(scope)] = (unconditional, list(dict.fromkeys(notes)), marked)
+
+    lines = [_vapdl_clean(i["text"].replace("*", " ")) for i in state.items]
+    # ingredients some line lists under their own name
+    listed = " | ".join(re.sub(r"\([^)]*\)", " ", line) for line in lines if line[:1].islower())
+    rows: list[dict[str, Any]] = []
+    for item in state.items:
+        scope = item["scope"]
+        parent = scope["cls"]
+        unconditional, notes, marked = facts[id(scope)]
+        names = [scope["category"], parent["name"] if parent else "", scope["name"]]
+        heading = " ".join(names[1:])
+        section = _vapdl_clean(" > ".join(n.replace("*", " ") for n in names if n))
+        for part in re.split(r"\s+&\s+(?=\*)", item["text"]):
+            drug = _vapdl_clean(part.replace("*", " ")).rstrip(", ")
+            if not drug or drug in VAPDL_NOT_PRODUCTS:
+                continue
+            preferred = item["preferred"]
+            flags = [code for code in ("QL", "ST", "AGE")
+                     if re.search(rf"\([^)]*\b{code}\b[^)]*\)", f"{heading} {drug}")]
+            row_notes = list(notes) if preferred else []
+            if "CLOSED CLASS" in heading:
+                row_notes.append("closed class")
+            if preferred and unconditional:
+                flags.insert(0, "PA")
+                row_notes.insert(0, f"every agent needs a clinical SA: {unconditional}")
+            extra: dict[str, Any] = {"page": item["page"], "generic": drug[0].islower()}
+            if preferred and (marked or "*" in part or notes):
+                extra["classCriteria"] = True
+                row_notes.append("clinical criteria are printed for this class or product")
+            if preferred and item["blue"]:
+                extra["genericNonPreferred"] = True
+                row_notes.append("highlighted: brand preferred over generic")
+            # "Vyvanse (lisdexamfetamine)": the ingredient is no alias when it has a line of its own
+            inner = re.search(r"\(([a-z]{5,}(?:[ /-][a-z]+)*)\)", drug)
+            if inner and drug[0].isupper() and re.search(rf"\b{re.escape(inner.group(1))}\b", listed):
+                extra["ownIngredientRow"] = True
+            status = "Preferred" if preferred else "Non-preferred"
+            rows.append(pdl_row(drug, preferred, section, row_notes, flags,
+                                f"{status} | {section} | {norm_space(part)}", **extra))
+    return rows
+
+
+def extract_virginia_pdl_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "virginia-pdl-criteria-mupdf"
+    state = VaPdlState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [1], "layouts": {layout: 0}}
+        for number in range(1, len(document)):  # p.1 is the general rules and legend
+            page = document[number]
+            fills = [(tuple(d["rect"]), d["fill"]) for d in page.get_drawings() if d.get("fill") is not None]
+            parse_virginia_pdl_page(page.get_text("words"), fills, state, number + 1)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return virginia_pdl_rows(state), stats
+
+
 # ---------------------------------------------------------------- state Medicaid PDLs (column layouts)
 #
 # The 2026-12-22 state PDLs print each class as side-by-side status columns (preferred | non-preferred,
@@ -2954,6 +3235,7 @@ def extract_arkansas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 ID_FLAGS = {"CC", "QTY", "AGE", "DS", "PC", "PAD", "NR"}
 ID_FLAG_RE = re.compile(r"\{([A-Z, ]+)\}")
 ID_WRAP_START_RE = re.compile(r"(?:fumarate|disoproxil|alafenamide|solution|suspension|injection|pack)\b")
+ID_DIAGNOSIS_ONLY_RE = re.compile(r"ICD-10 diagnosis of [^.]*\bsubmitted with pharmacy claim")
 
 
 def page_spans_marked(page: Any) -> list[tuple]:
@@ -3030,7 +3312,11 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
                 state.last, state.sub = {}, None
             state.heading_y = g["y"]
             continue
-        if text.startswith("Non-Preferred Agents") or text.startswith("Additional Criteria"):
+        if text.startswith("Non-Preferred Agents"):
+            # "Non-Preferred Agents CC" (pp.3-4): that class code is about this column only.
+            state.box.setdefault("nonpref_only", set()).update(_id_split_flags(text)[1])
+            continue
+        if text.startswith("Additional Criteria"):
             continue
         if not state.box["name"]:
             raise ValueError(f"Idaho product before any class on page {page}: {text}")
@@ -3065,6 +3351,23 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
         state.last[col] = item
 
 
+def _id_criteria_spare_preferred(criteria: list[str]) -> bool:
+    """True when the class's criteria ask nothing of a preferred product beyond a diagnosis code on the
+    claim (p.1: "Some preferred agents require an ICD-10 diagnosis code") and say so: every block is for
+    non-preferred agents, a diagnosis code, a form link, or an age, quantity or medical-benefit limit.
+    """
+    spared = False
+    for block in criteria:
+        head, *asks = [part.strip() for part in block.split("\uf076")]
+        if head.startswith("Criteria for Non-Preferred Agent") or (
+                head.startswith(("Clinical Criteria", "Criteria for Preferred Agent"))
+                and asks and all(ID_DIAGNOSIS_ONLY_RE.fullmatch(ask) for ask in asks)):
+            spared = True
+        elif not head.startswith(("Link to", "Age Limit", "Quantity Limit", "PAD Criteria")):
+            return False
+    return spared
+
+
 def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     mapping = {"QTY": "QL", "AGE": "AGE"}
@@ -3074,7 +3377,13 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         flags += [f for f in sub["flags"] if f not in flags]
         # CC (class/clinical criteria), DS (drug-specific) and PC (criteria for a preferred agent)
         # are prior-authorization criteria; QTY and AGE are quantity and age limits (PDL p.1 legend).
-        codes = flags + [f for f in box["flags"] if f not in flags]
+        class_codes = [f for f in box["flags"] if f not in flags]
+        dropped: list[str] = []
+        if item["col"] == "pref":
+            spared = {"CC", "DS", "PC"} if _id_criteria_spare_preferred(box["criteria"]) else box.get("nonpref_only", set())
+            dropped = [f for f in class_codes if f in spared]
+            class_codes = [f for f in class_codes if f not in spared]
+        codes = flags + class_codes
         out = []
         for code in codes:
             flag = "PA" if code in {"CC", "DS", "PC"} else mapping.get(code)
@@ -3090,6 +3399,8 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         raw = " | ".join([t for t in (box["name"], sub["name"]) if t] + [
             item["text"], "Preferred Agents" if item["col"] == "pref" else "Non-Preferred Agents"])
         extra = {"subsection": sub["name"]} if sub["name"] else {}
+        if dropped and "PA" not in out:
+            extra["classCriteria"] = True  # the audit reads a PA claim here as unsettled, not as wrong
         rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, out, raw, page=item["page"], **extra))
     return rows
 
@@ -3142,6 +3453,9 @@ def extract_idaho_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
 MT_MARK_RE = re.compile(r"(?<![\d.])([%#@*]+)(1?)(?=\s|$|[)/])")
 MT_CLASS_PA_RE = re.compile(r"clinical criteria appl(?:y|ies) to (?:this |the )?class", re.I)
 MT_CLASS_QL_RE = re.compile(r"quantity limits? appl(?:y|ies) to (?:this |the )?class", re.I)
+# "Requires clinical PA if > 26 years old." / "PA for class required for members eight and under"
+MT_AGE_NOTE_RE = re.compile(r"(?=.*\b(?:requires?\b.*\bPA|PA\b.*\brequired)\b).*\b(?:years? old|years of age|and under|and younger|and older)\b", re.I)
+MT_AGE_NAME_RE = re.compile(r"\([<>]=?\s*\d+\s*y\.?o\.?\)", re.I)
 
 
 def _mt_split_marks(text: str) -> tuple[str, list[str], list[str]]:
@@ -3248,6 +3562,14 @@ def montana_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 flags.append("QL")
         notes += [f"class note: {n}" for n in class_notes]
         preferred = item["col"] == 0
+        # Only where age is the sole reason for PA: a segment starting "PA" reads as a conditional PA.
+        if preferred and "PA" not in flags:
+            ages = [n for n in class_notes if MT_AGE_NOTE_RE.search(n)]
+            if MT_AGE_NAME_RE.search(drug):
+                ages.append("preferred only for the age in its name")
+            if ages:
+                flags.append("PA")
+                notes += [f"PA age condition: {n}" for n in ages]
         raw = " | ".join([t for t in (box["name"], item["sub"]) if t] + [
             item["text"], ["Preferred Agents", "Non-Preferred", "Non-Preferred Cont."][item["col"]]])
         extra = {"subsection": item["sub"]} if item["sub"] else {}
@@ -3349,7 +3671,1949 @@ def extract_alaska_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
     return alaska_rows(items), stats
 
 
+# WI ForwardHealth PDL quick reference (2026-11 edition): four ruled panels per page, each name |
+# DR / SCN | P or NP. The status cell's fill says which PA form applies (key on p.1); a filled "P"
+# cell is a preferred product that still goes through prior authorization.
+WI_PANELS = (18.0, 207.0, 396.0, 585.0)  # left edge of each panel; each is 186pt wide
+WI_FORMS = [((0.74, 0.84, 0.93), "PA/PDL Exemption Form (STAT-PA or paper)"),
+            ((0.34, 0.82, 0.89), "PA/DGA Form Section VI (paper only)"),
+            ((1.0, 0.22, 0.53), "Brand Before Generic (BBG) drug"),
+            ((0.70, 0.63, 0.78), "specific drug PA form (STAT-PA or paper)"),
+            ((0.76, 0.84, 0.61), "specific drug PA form (paper only)"),
+            ((0.85, 0.59, 0.58), "PA/DGA Form Section VII (paper only)")]
+WI_CHANGE = (1.0, 0.75, 0.0)  # orange: monthly change to the PDL
+WI_AGE_RE = re.compile(r"\byears? of age\b", re.I)
+
+
+def _near(a: tuple[float, ...], b: tuple[float, ...]) -> bool:
+    return all(abs(x - y) < 0.02 for x, y in zip(a, b))
+
+
+class WisconsinState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.done = False  # the "Brand Name Drugs with Generic Copay" table ends the list
+        self.items: list[dict[str, Any]] = []
+        self.footnotes: dict[str, list[str]] = {}
+
+
+def _wi_text(spans: list[tuple]) -> str:
+    lines: list[list[tuple]] = []
+    for sp in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        if lines and abs((sp[1] + sp[3]) / 2 - (lines[-1][0][1] + lines[-1][0][3]) / 2) < 3:
+            lines[-1].append(sp)
+        else:
+            lines.append([sp])
+    text = ""
+    for line in lines:
+        part = norm_space("".join(s[4] for s in sorted(line, key=lambda s: s[0])))
+        text = text + part if text.endswith(("/", "-")) else f"{text} {part}".strip()
+    return text
+
+
+def parse_wisconsin_page(spans: list[tuple], rects: list[tuple], state: WisconsinState, page: int) -> None:
+    """`rects` are filled rectangles (x0, y0, x1, y1, fill). Rows are the gaps between the thin black
+    rules that cross a panel's status column, so the page number and legend below a table are never
+    read. Class headings are white text on a black bar; "*" and "NOTE" rows are class footnotes."""
+    black = [r for r in rects if _near(r[4], (0.0, 0.0, 0.0))]
+    bars = [r for r in black if r[3] - r[1] > 5 and r[2] - r[0] > 100]
+    for left in WI_PANELS:
+        status_x = left + 161
+        rules: list[float] = []
+        # A heading bar is not always ruled off from the row under it, so its outer edges count too.
+        stack = [r for r in bars if r[0] - 1 <= left + 90 <= r[2] + 1]
+        edges = [r[1] for r in stack if not any(abs(o[3] - r[1]) < 2 for o in stack)]
+        edges += [r[3] for r in stack if not any(abs(o[1] - r[3]) < 2 for o in stack)]
+        for y in sorted(edges + [r[1] for r in black
+                                 if r[3] - r[1] < 1.2 and r[0] - 1 <= left + 173 <= r[2] + 1]):
+            if not rules or y - rules[-1] > 2:
+                rules.append(y)
+        inside = [s for s in spans if left - 1 <= s[0] < left + 186]
+        for top, bottom in zip(rules, rules[1:]):
+            if state.done:
+                return
+            cell = [s for s in inside if top < (s[1] + s[3]) / 2 < bottom]
+            if not cell:
+                continue
+            mid = (top + bottom) / 2
+            if any(r[0] - 1 <= left + 90 <= r[2] + 1 and r[1] - 1 <= mid <= r[3] + 1 for r in bars):
+                # Continuation bars are typeset with a curly apostrophe; one class, one spelling.
+                heading = norm_space(re.sub(r"\(cont\)", "", _wi_text(cell))).replace("\u2019", "'")
+                if heading.startswith("Brand Name Drugs with Generic Copay"):
+                    state.done = True
+                    return
+                # A heading that wraps spans two ruled rows of the same bar.
+                state.section = heading if heading else state.section
+                continue
+            status = norm_space("".join(s[4] for s in cell if s[0] >= status_x))
+            marks = [s for s in cell if s[0] >= left + 100 and s[0] < status_x and s[4].strip() in ("DR", "SCN")]
+            name = _wi_text([s for s in cell if s[0] < status_x and s not in marks])
+            if not state.section:
+                raise ValueError(f"Wisconsin row before any class on page {page}: {name} {status}")
+            if re.match(r"\*|NOTE\b|Note:", name):
+                state.footnotes.setdefault(state.section, []).append(name)
+                continue
+            marked = [s[4].strip() for s in marks]
+            if name.endswith(" SCN"):  # a long name's span can run into the SCN column
+                name = name[:-4]
+                marked.append("SCN")
+            if status not in ("P", "NP") or not name:
+                raise ValueError(f"Wisconsin row without a P or NP status on page {page}: {name!r} {status!r}")
+            fills = [r[4] for r in rects
+                     if status_x - 1 <= (r[0] + r[2]) / 2 <= left + 187 and top < (r[1] + r[3]) / 2 < bottom
+                     and r[3] - r[1] > 4 and r[2] - r[0] > 8 and not _near(r[4], (0.0, 0.0, 0.0))
+                     and not _near(r[4], (1.0, 1.0, 1.0))]
+            forms = []
+            for fill in fills:
+                form = [label for colour, label in WI_FORMS if _near(fill, colour)]
+                if not form and not _near(fill, WI_CHANGE):
+                    raise ValueError(f"Unknown Wisconsin status colour {fill} on page {page}: {name}")
+                forms += [f for f in form if f not in forms]
+            changed = any(_near(r[4], WI_CHANGE) and left <= r[0] < left + 186 and top < (r[1] + r[3]) / 2 < bottom
+                          for r in rects)
+            state.items.append({"name": name, "status": status, "marks": marked,
+                                "forms": forms, "changed": changed, "section": state.section, "page": page})
+
+
+def wisconsin_rows(state: WisconsinState) -> list[dict[str, Any]]:
+    rows = []
+    for item in state.items:
+        preferred = item["status"] == "P"
+        section, name = item["section"], item["name"]
+        drug = norm_space(name.replace("*", ""))
+        flags: list[str] = []
+        notes: list[str] = []
+        if item["forms"]:
+            # Filled "P" cells are the classes the list sends through a PA form (growth hormone,
+            # PCSK9, weight management).
+            if preferred:
+                flags.append("PA")
+            notes.append("status cell colour: " + " and ".join(item["forms"]))
+        if "DR" in item["marks"]:
+            notes.append("DR (diagnosis restriction)")
+        if "SCN" in item["marks"]:
+            notes.append("SCN (SeniorCare does not cover OTC or unrebated drugs)")
+        for footnote in state.footnotes.get(section, []):
+            all_drugs = re.search(r"prior authorization is required for all drugs in this class", footnote, re.I)
+            starred = "*" in name and "*" in footnote
+            if not (all_drugs or starred):
+                continue
+            if all_drugs and "PA" not in flags:
+                flags.append("PA")
+            if starred and WI_AGE_RE.search(footnote) and "AGE" not in flags:
+                flags.append("AGE")
+            aged = re.search(r"\bPA required (for [^.;]*years of age[^.;]*)", footnote) if starred else None
+            if aged and preferred and "PA" not in flags:
+                # A segment that starts "PA ..." is read as a conditional PA by audit-row-facts.
+                flags.append("PA")
+                notes.insert(0, "PA required " + aged.group(1).replace(",", ""))
+            # One notes segment per footnote: a comma could start a segment that reads as a PA condition.
+            notes.append("class footnote: " + re.sub(r"[;,]", "", footnote))
+        if item["changed"]:
+            notes.append("highlighted as a monthly change")
+        raw = " | ".join([section, name, *item["marks"], item["status"]])
+        rows.append(pdl_row(drug, preferred, section, notes, flags, raw, page=item["page"]))
+    return rows
+
+
+def extract_wisconsin_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "wisconsin-pdl-mupdf"
+    state = WisconsinState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            rects = [(d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1, tuple(d["fill"]))
+                     for d in page.get_drawings() if d.get("fill")]
+            before = len(state.items)
+            if not state.done:
+                parse_wisconsin_page(page_spans(page), rects, state, pn)
+            if len(state.items) == before:
+                stats["skipped_pages"].append(pn)  # p.1: the key
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return wisconsin_rows(state), stats
+
+
+# WV PDL (2026-10-01 edition): Preferred Agents | Non-Preferred Agents | PA Criteria under 12pt class
+# headings, a green class-criteria band and grey subclass bars. Products are not indented when they
+# wrap, so a line continues the one above only on a textual signal.
+WV_CONT_WORDS = {"mg", "mg,", "and", "patches", "tablets", "TABLETS", "capsules", "solution", "diacetate",
+                 "fumarate", "PAC", "800", "chloride/sodium", "chloride/magnesium", "sulfate/potassium"}
+# Lines where the source runs two products together with no bracket to split on.
+WV_RUNONS = {
+    "oxycodone capsules, solution, tablets oxycodone/APAP":
+        ["oxycodone capsules, solution, tablets", "oxycodone/APAP"],
+    "oxycodone concentrate oxycodone/ibuprofen": ["oxycodone concentrate", "oxycodone/ibuprofen"],
+    "oxycodone/ASA tramadol tablets**": ["oxycodone/ASA", "tramadol tablets**"],
+    "desoximetasone cream, gel, ointment, spray diflorasone diacetate":
+        ["desoximetasone cream, gel, ointment, spray", "diflorasone diacetate"],
+}
+# "BRAND (generic) NEXTBRAND", "BRAND (generic) nextgeneric" and "... fumarate NEXTBRAND (".
+WV_SPLIT_BRAND_RE = re.compile(r"(?<=\))(\**)\s+(?=(?!TABLETS\b|CAPSULES\b)[A-Z]{4,}\b)")
+WV_SPLIT_GENERIC_RE = re.compile(r"(?<=\))\s+(?=(?!tablets\b|capsules\b|suspension\b|solution\b)[a-z]{6,}\b)")
+WV_SPLIT_SALT_RE = re.compile(r"(?<=fumarate)\s+(?=[A-Z]{5,} \()")
+WV_AGE_PA_RE = re.compile(r"(?:\bPA\b|authorization)[^.]*?\byears? of age\b|\byears? of age\b[^.]*?\bPA\b", re.I)
+# A sentence that says PA is required, not one that only mentions both a PA and an age.
+WV_AGE_REQUIRED_RE = re.compile(r"(?:\brequires? prior authorization|\b(?:prior authorization|PA) (?:is )?required)\b"
+                                r"[^.]*\byears? of age\b", re.I)
+WV_COLUMNS = (289.0, 505.0)  # left of the first is preferred, left of the second non-preferred
+WV_FLAG_CODES = {"CL", "CL/PA", "AP"}
+
+
+class WestVirginiaState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.sections: list[dict[str, Any]] = []
+        self.sub: Optional[dict[str, Any]] = None
+        self.items: list[dict[str, Any]] = []
+        self.footnotes: list[dict[str, Any]] = []  # {section, sub, stars, text}
+        self.block_text: dict[tuple[int, str], str] = {}  # unstarred criteria per (class, subclass)
+        self.last: dict[int, dict[str, Any]] = {}
+        self.footnote: Optional[dict[str, Any]] = None
+        self.heading_y: Optional[float] = None
+        self.done = False
+
+
+def _wv_codes(text: str) -> tuple[str, list[str]]:
+    """Superscripts arrive in braces; return the text without them and their codes."""
+    codes = re.findall(r"\{([^}]*)\}", text)
+    for code in codes:
+        if code.split(" ")[0] not in WV_FLAG_CODES:
+            raise ValueError(f"Unknown West Virginia superscript {code!r} in {text!r}")
+    return norm_space(re.sub(r"\s*\{[^}]*\}", "", text)), codes
+
+
+def _wv_lines(spans: list[tuple]) -> list[dict[str, Any]]:
+    lines: list[list[tuple]] = []
+    for sp in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        mid = (sp[1] + sp[3]) / 2
+        if lines and abs(mid - lines[-1][0][1] - (lines[-1][0][3] - lines[-1][0][1]) / 2) < 3.5:
+            lines[-1].append(sp)
+        else:
+            lines.append([sp])
+    out = []
+    for line in lines:
+        line.sort(key=lambda s: s[0])
+        # page_spans_marked appends a space after a superscript's closing brace.
+        text = norm_space("".join(s[4] for s in line)).replace("} *", "}*")
+        if text:
+            out.append({"y": min(s[1] for s in line), "text": text, "x0": line[0][0]})
+    return out
+
+
+def parse_westvirginia_page(spans: list[tuple], greys: list[tuple], greens: list[tuple], rules: list[float],
+                            state: WestVirginiaState, page: int) -> None:
+    """`spans` are page_spans_marked tuples between the column header and the footer; `greys` and
+    `greens` are (top, bottom) of the subclass bars and class-criteria bands; `rules` are the y of the
+    horizontal table rules. A wrap never crosses a rule."""
+    def mid(s: tuple) -> float:
+        return (s[1] + s[3]) / 2
+
+    heading = [s for s in spans if s[6] >= 11.5]
+    heading_mids = [mid(s) for s in heading]
+    heading = [s for s in spans if any(abs(mid(s) - y) < 7 for y in heading_mids)]
+    rest = [s for s in spans if s not in heading]
+    events: list[tuple[float, str, Any]] = [(line["y"], "class", line["text"]) for line in _wv_lines(heading)]
+    subs = [s for s in rest if any(a - 0.5 <= mid(s) <= b + 0.5 for a, b in greys) and "Bold" in s[5]]
+    events += [(line["y"], "sub", line["text"]) for line in _wv_lines(subs)]
+    crit = [s for s in rest if any(a - 0.5 <= mid(s) <= b + 0.5 for a, b in greens)]
+    events += [(line["y"], "band", line["text"]) for line in _wv_lines(crit)]
+    body = [s for s in rest if s not in subs and s not in crit]
+    for col, (lo, hi) in enumerate([(0.0, WV_COLUMNS[0]), WV_COLUMNS, (WV_COLUMNS[1], 10000.0)]):
+        events += [(line["y"], f"col{col}", line["text"]) for line in _wv_lines([s for s in body if lo <= s[0] < hi])]
+    cuts = sorted(rules + [y for band in greys + greens for y in band])
+    state.heading_y = None
+    for y, kind, text in sorted(events, key=lambda e: (round(e[0]), e[1])):
+        if state.done:
+            return
+        if kind == "class":
+            name, codes = _wv_codes(text)
+            if name == "MISCELLANEOUS COVERED AGENTS":
+                state.done = True
+                return
+            if state.heading_y is not None and y - state.heading_y < 16:
+                current = state.sections[-1]
+                current["name"] = norm_space(f"{current['name']} {name}")
+                current["codes"] += codes
+            else:
+                state.sections.append({"name": name, "codes": codes, "criteria": ""})
+                state.sub, state.last, state.footnote = None, {}, None
+            state.heading_y = y
+            continue
+        if not state.sections:
+            raise ValueError(f"West Virginia text before any class on page {page}: {text}")
+        section = state.sections[-1]
+        if kind == "sub":
+            name, codes = _wv_codes(text)
+            state.sub = {"name": name, "codes": codes}
+            state.last, state.footnote = {}, None
+            continue
+        if kind == "band":
+            section["criteria"] = norm_space(f"{section['criteria']} {text.replace('CLASS PA CRITERIA:', '')}")
+            continue
+        key = (len(state.sections) - 1, state.sub["name"] if state.sub else "")
+        if kind == "col2":
+            stars = re.match(r"\*+", text)
+            open_note = state.footnote
+            if stars:
+                state.footnote = {"key": key, "stars": len(stars.group(0)), "text": text.lstrip("* "), "y": y,
+                                  "page": page}
+                state.footnotes.append(state.footnote)
+            elif (open_note is not None and open_note["page"] == page and y - open_note["y"] < 15
+                  or open_note is not None and open_note["page"] == page - 1 and y < 110):
+                open_note["text"] = norm_space(f"{open_note['text']} {text}")
+                open_note["y"], open_note["page"] = y, page
+            else:
+                state.footnote = None
+                state.block_text[key] = norm_space(f"{state.block_text.get(key, '')} {text}")
+            continue
+        col = int(kind[3:])
+        last = state.last.get(col)
+        if last is not None and last["page"] == page and not any(last["y"] + 2 < c < y + 4 for c in cuts):
+            prev = last["text"]
+            if (prev.count("(") > prev.count(")") or re.search(r"[,/\-]$|\b(?:and|or|generic)$", prev)
+                    or text.startswith(("(", ")")) or text.split()[0] in WV_CONT_WORDS):
+                last["text"] = prev + text if prev.endswith(("-", "/")) else f"{prev} {text}"
+                last["y"] = y
+                continue
+        item = {"text": text, "col": col, "key": key, "y": y, "page": page,
+                "sub": state.sub, "section": section}
+        state.items.append(item)
+        state.last[col] = item
+
+
+def _wv_products(text: str) -> list[str]:
+    if text in WV_RUNONS:
+        return list(WV_RUNONS[text])
+    marked = WV_SPLIT_BRAND_RE.sub(lambda m: m.group(1) + "\n", text)
+    marked = WV_SPLIT_GENERIC_RE.sub("\n", marked)
+    return [norm_space(t) for t in WV_SPLIT_SALT_RE.sub("\n", marked).split("\n") if t.strip()]
+
+
+def westvirginia_rows(state: WestVirginiaState) -> list[dict[str, Any]]:
+    rows = []
+    for item in state.items:
+        section, sub = item["section"], item["sub"] or {"name": "", "codes": []}
+        preferred = item["col"] == 0
+        for product in _wv_products(item["text"]):
+            if product.startswith("Please use individual components") or re.match(r"1\. preferred PPI", product):
+                continue  # H. pylori instructions; the numbered lines after them name the components
+            component = re.match(r"[2-9]\.\s+", product)
+            text, codes = _wv_codes(product[component.end():] if component else product)
+            stars = text.count("*")
+            drug = norm_space(text.replace("*", ""))
+            flags: list[str] = []
+            notes: list[str] = []
+            conditions: list[str] = []  # restrictions on a preferred product that are not unconditional
+            aged: list[str] = []  # class or subclass criteria that require PA at some ages
+            if component:
+                notes.append("H. pylori regimen: use the individual components")
+            for code in codes:
+                if code.startswith("CL"):
+                    flags.append("PA")
+                    notes.append(f"{code} (clinical PA)")
+                else:
+                    conditions.append(f"automatic PA criteria (AP){code[2:]}")
+                    notes.append(f"{code} (automatic PA criteria)")
+            for owner, scope in ((section, "class"), (sub, "subclass")):
+                if any(c.startswith("CL") for c in owner["codes"]):
+                    flags.append("PA")
+                    notes.append(f"{scope} {owner['name']} is marked CL (clinical PA for all agents)")
+                elif owner["codes"]:
+                    notes.append(f"{scope} {owner['name']} is marked AP (automatic PA criteria)")
+            if re.search(r"(?:^|: |\. )\*?Full PA criteria may be found", section["criteria"]):
+                flags.append("PA")
+                notes.append("class criteria: Full PA criteria may be found on the PA Criteria page")
+            # Criteria that name an age, printed for the class or for this subclass block.
+            for sentence in re.split(r"(?<=\.)\s+", f"{section['criteria']} {state.block_text.get(item['key'], '')}"):
+                if re.search(r"\bAll (?:[\w-]+ )*?(?:agents|products) (?:will )?require prior authorization", sentence):
+                    if "tramadol and codeine" in sentence and not re.search(r"tramadol|codeine", drug, re.I):
+                        continue
+                    if not re.search(r"years of age", sentence):
+                        flags.append("PA")
+                        notes.append("class criteria: " + re.sub(r"[;,]", "", sentence))
+                        continue
+                if WV_AGE_PA_RE.search(sentence):
+                    flags.append("AGE")
+                    notes.append("age-limited criteria: " + re.sub(r"[;,]", "", sentence))
+                    if WV_AGE_REQUIRED_RE.search(sentence):
+                        aged.append(sentence.removeprefix("NOTE: "))
+            if stars:
+                found = [f for f in state.footnotes if f["stars"] == stars and f["key"] == item["key"]]
+                if not found:
+                    found = [f for f in state.footnotes if f["stars"] == stars and f["key"][0] == item["key"][0]]
+                    found = found if len(found) == 1 else []
+                for footnote in found:
+                    body = re.sub(r"(?i)prior authorization required", "prior authorization is required",
+                                  re.sub(r"[;,]", "", footnote["text"]))
+                    notes.append("footnote: " + body)
+                    if re.search(r"quantity limits? (?:may )?apply", body, re.I):
+                        flags.append("QL")
+                    if re.search(r"years of age", body) and re.search(r"\bPA\b|authori[sz]|approv", body, re.I):
+                        flags.append("AGE")
+                    if re.match(r"(?:Full )?PA criteria|Full PA", body):
+                        flags.append("PA")
+                    elif re.search(r"\bPA\b|authori[sz]|approv|appeal", body):
+                        conditions.append(f"see footnote: {body}")
+            flags = list(dict.fromkeys(flags))
+            conditions = aged + conditions  # the age is read from the first PA segment
+            if preferred and conditions and "PA" not in flags:
+                # A segment that starts "PA ..." is read as a conditional PA by audit-row-facts.
+                flags.append("PA")
+                notes = [f"PA condition: {re.sub(r'[;,]', '', c)}" for c in conditions] + notes
+            raw = " | ".join([t for t in (section["name"], sub["name"]) if t] + [
+                product, "Preferred Agents" if preferred else "Non-Preferred Agents"])
+            extra = {"subsection": sub["name"]} if sub["name"] else {}
+            rows.append(pdl_row(drug, preferred, section["name"], list(dict.fromkeys(notes)), flags, raw,
+                                page=item["page"], **extra))
+    return rows
+
+
+def _wv_bands(filled: list[dict[str, Any]], colours: list[tuple[float, ...]],
+              max_height: float = 10000.0) -> list[tuple[float, float]]:
+    """(top, bottom) of the full-width rects of one band colour. A bar is painted as one rect or as
+    one per cell, so widths are summed by line; a single shaded cell is not a bar."""
+    lines: dict[int, dict[tuple[int, int], tuple[float, float]]] = {}
+    for d in filled:
+        rect = d["rect"]
+        if 7.5 < rect.height < max_height and any(_near(d["fill"], colour) for colour in colours):
+            lines.setdefault(round(rect.y0), {})[(round(rect.x0), round(rect.x1))] = (rect.y0, rect.y1)
+    return [(min(y[0] for y in cells.values()), max(y[1] for y in cells.values()))
+            for cells in lines.values() if sum(x1 - x0 for x0, x1 in cells) > 600]
+
+
+def extract_westvirginia_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "westvirginia-pdl-mupdf"
+    state = WestVirginiaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans_marked(page)
+            header = [s for s in spans if s[4].strip() == "PREFERRED AGENTS"]
+            if not header or state.done:
+                stats["skipped_pages"].append(pn)
+                continue
+            # The column header sits higher on some pages, so the cut follows it.
+            top = header[0][3] + 1
+            # The footer is where this page prints it; a ruled row can end just above.
+            footer = min([s[1] for s in spans if s[4].startswith("Bureau for Medical") and s[1] > top]
+                         + [page.rect.height])
+            body = [s for s in spans if top < s[1] < footer - 2]
+            filled = [d for d in page.get_drawings() if d.get("fill")]
+            greys = _wv_bands(filled, [(0.85, 0.85, 0.85), (0.82, 0.82, 0.82)], 12.5)
+            # Some pages paint the criteria colour under the whole table: a band has no column rule.
+            dividers = [(d["rect"].y0 + d["rect"].y1) / 2 for d in filled
+                        if d["rect"].width < 1.5 and d["rect"].height > 5 and 290 < d["rect"].x0 < 300]
+            greens = [(a, b) for a, b in _wv_bands(filled, [(0.92, 0.94, 0.87)])
+                      if not any(a + 1 < y < b - 1 for y in dividers)]
+            rules = [d["rect"].y0 for d in filled if d["rect"].height < 1.5 and d["rect"].width > 100]
+            before = len(state.items)
+            parse_westvirginia_page(body, greys, greens, rules, state, pn)
+            if len(state.items) == before:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return westvirginia_rows(state), stats
+
+
+# NE PDL legend (every page): CL prior authorization / class criteria apply, QL quantity or duration
+# limit, AL age limit, NR not reviewed (new drug criteria apply).
+NE_CODE_RE = re.compile(r"(?<![A-Za-z0-9])(?:CL|QL|AL|NR)(?![A-Za-z0-9])")
+NE_RUN_RE = re.compile(r"(?<![A-Za-z0-9])(?:CL|QL|AL|NR)(?:\s*[,.]?\s*(?:CL|QL|AL|NR))*(?![A-Za-z0-9])")
+NE_BRACE_RE = re.compile(r"\{([^}]*)\}")
+NE_FORM_LINE_RE = re.compile(r"^(?:(?:VIALS?|KWIKPEN|PENS?|CAPS?|CAPSULES?|TABS?|TABLETS?|SUSP|SOLN|SYR|CREAM|GEL|LOTION|"
+                             r"OINT|FOAM|PATCH|POWDER|PACKETS?|SPRAY|AUTOINJ|AUTO-INJ|CARTRIDGES?|SUB-Q|OTC|DROPS|KIT|PEN-KIT|PELLETS|ENEMA)[,&/ ]*)+$")
+NE_GENERIC_RE = re.compile(r"\s*\(\s*generic\s+([^()]*(?:\([^()]*\))?[^()]*)\)", re.I)
+
+
+def _ne_split_codes(text: str) -> tuple[str, list[str]]:
+    """Take the superscript (braced) and inline legend codes out of a line."""
+    codes: list[str] = []
+    for part in [*NE_BRACE_RE.findall(text), *NE_RUN_RE.findall(NE_BRACE_RE.sub(" ", text))]:
+        letters = re.sub(r"[^A-Z]", "", part)
+        if len(letters) % 2 or any(letters[i:i + 2] not in ("CL", "QL", "AL", "NR") for i in range(0, len(letters), 2)):
+            if re.fullmatch(r"\W*(?:®|™|TM)\W*", part):
+                continue
+            raise ValueError(f"Unknown Nebraska superscript {part!r} in {text!r}")
+        codes += [c for c in (letters[i:i + 2] for i in range(0, len(letters), 2)) if c not in codes]
+    bare = NE_RUN_RE.sub(" ", NE_BRACE_RE.sub(" ", text))
+    return norm_space(re.sub(r"\s+([,)])", r"\1", bare)).strip(" ,\\"), codes
+
+
+def ne_lines(spans: list[tuple]) -> list[dict[str, Any]]:
+    """Physical lines of one column. A superscript sits about 3pt above its line, so lines are
+    grouped on a 5pt tolerance (the line pitch is over 10pt). A span's left edge includes its
+    leading spaces (Arial: 0.278em each), which would hide or fake the wrap indent."""
+    spans = [(s[0] + (len(s[4]) - len(s[4].lstrip(" "))) * 0.278 * s[6], *s[1:]) for s in spans]
+    rows: list[list[tuple]] = []
+    for s in sorted(spans, key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        mid = (s[1] + s[3]) / 2
+        if rows and mid - sum((t[1] + t[3]) / 2 for t in rows[-1]) / len(rows[-1]) < 5:
+            rows[-1].append(s)
+        else:
+            rows.append([s])
+    return [_segment(sorted(row, key=lambda s: s[0])) for row in rows]
+
+
+class NebraskaState:
+    def __init__(self) -> None:
+        self.classes: dict[str, dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+
+
+def parse_nebraska_table(spans: list[tuple], edges: tuple[float, float], rules: list[float], heading: str,
+                         state: NebraskaState, page: int) -> None:
+    """One NE Medicaid PDL table: Preferred Agents | Non-Preferred Agents | PA/Class Criteria.
+    `edges` are the left edges of the last two columns, `rules` the horizontal lines inside the
+    preferred column: a bold line between two of them heads a subclass. A product wraps with a
+    hanging indent, but some wraps start at the same edge (an open parenthesis, a trailing comma or
+    slash, or a line that is only dosage forms).
+    """
+    name, codes = _ne_split_codes(heading)
+    name = re.sub(r"\s*(?:\(\s*Continued\s*\)|,\s*continued)", "", name, flags=re.I).strip()
+    if not name:
+        raise ValueError(f"Nebraska table without a class heading on page {page}")
+    box = state.classes.setdefault(name, {"name": name, "codes": [], "criteria": []})
+    box["codes"] += [c for c in codes if c not in box["codes"]]
+    nonpref_x, crit_x = edges
+
+    criteria: list[str] = []
+    bullet = True
+    for g in ne_lines([s for s in spans if s[0] >= crit_x - 2]):
+        text = norm_space(NE_BRACE_RE.sub(r"\1", g["text"]))
+        if re.match(r"^[•▪■o](?:\s|$)", text):
+            bullet, text = True, text[1:].strip()
+        if not text:
+            continue
+        if bullet or not criteria:
+            criteria.append(text)
+        else:
+            criteria[-1] = f"{criteria[-1]} {text}"
+        bullet = False
+    block = " | ".join(criteria)
+    if block and block not in box["criteria"]:
+        box["criteria"].append(block)
+
+    body = [s for s in spans if s[0] < crit_x - 2]
+    subs: list[dict[str, Any]] = []
+    for top, bottom in zip(rules, rules[1:]):
+        inside = [s for s in body if top - 1 < (s[1] + s[3]) / 2 < bottom + 1]
+        words = [s for s in inside if not NE_BRACE_RE.fullmatch(s[4].strip())]
+        if bottom - top < 34 and words and all("Bold" in s[5] for s in words):
+            text, sub_codes = _ne_split_codes(" ".join(g["text"] for g in ne_lines(inside)))
+            subs.append({"name": text, "codes": sub_codes, "y": bottom})
+            body = [s for s in body if s not in inside]
+
+    for col, group in (("pref", [s for s in body if s[0] < nonpref_x - 2]),
+                       ("nonpref", [s for s in body if s[0] >= nonpref_x - 2])):
+        last: Optional[dict[str, Any]] = None
+        lines = ne_lines(group)
+        if lines and lines[0]["text"].startswith("All reviewed agents"):
+            # Oral contraceptives (p.31) print a paragraph where the list would be.
+            note = " ".join(g["text"] for g in lines)
+            if note not in box["criteria"]:
+                box["criteria"].append(note)
+            continue
+        for g in lines:
+            text = g["text"]
+            sub = next((s for s in reversed(subs) if s["y"] - 1 <= g["y"] + 5), None)
+            if last is not None and last["sub"] is not sub:
+                last = None
+            bare = _ne_split_codes(text)[0]
+            if bare and not re.search(r"[A-Za-z0-9]", bare):
+                continue  # a stray "`" on p.57
+            wrapped = False
+            # Products can be set apart by a blank line (vitamins, p.84); a wrap never is.
+            if last is not None and (g["y"] - last["y"] < 17 or g["x0"] > last["x0"] + 6.5):
+                prev = NE_BRACE_RE.sub("", last["text"]).rstrip()
+                opened = prev.count("(") > prev.count(")")
+                new_brand = re.match(r"[A-Z][A-Z0-9.-]+(?: [A-Z0-9.-]+)* \(", bare)
+                wrapped = bool(g["x0"] > last["x0"] + 6.5 or not bare or bare.startswith(("(", ")"))
+                               or (opened and not new_brand) or re.search(r"[-/,&]$|\b(?:and|or|generic)$", prev)
+                               or NE_FORM_LINE_RE.match(bare) or re.match(r"\d[\d.,]*\s*(?:%|mg\b|mcg\b)", bare))
+            if wrapped:
+                last["text"] = norm_space(f"{last['text']} {text}")
+                last["y"] = g["y"]
+                continue
+            if not bare:
+                raise ValueError(f"Orphaned Nebraska code on page {page}: {text}")
+            last = {"text": text, "x0": g["x0"], "y": g["y"], "col": col, "section": box, "sub": sub, "page": page}
+            state.items.append(last)
+
+
+def nebraska_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        box, sub = item["section"], item["sub"] or {"name": "", "codes": []}
+        text, codes = _ne_split_codes(item["text"])
+        references = [norm_space(m) for m in NE_GENERIC_RE.findall(text)]
+        drug = norm_space(NE_GENERIC_RE.sub(" ", text))
+        every = codes + [c for c in sub["codes"] + box["codes"] if c not in codes]
+        flags = [f for c, f in (("CL", "PA"), ("QL", "QL"), ("AL", "AL")) if c in every]
+        notes = []
+        if codes:
+            notes.append(f"codes: {', '.join(codes)}")
+        if sub["codes"]:
+            notes.append(f"subclass codes: {', '.join(sub['codes'])}")
+        if box["codes"]:
+            notes.append(f"class codes: {', '.join(box['codes'])}")
+        if box["criteria"]:
+            notes.append("criteria: " + " | ".join(box["criteria"]))
+        column = "Preferred Agents" if item["col"] == "pref" else "Non-Preferred Agents"
+        raw = " | ".join([t for t in (box["name"], sub["name"]) if t] + [NE_BRACE_RE.sub(r" \1", item["text"]), column])
+        extra: dict[str, Any] = {"subsection": sub["name"]} if sub["name"] else {}
+        if references:
+            extra["genericReference"] = "; ".join(references)
+        rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, flags, norm_space(raw),
+                            page=item["page"], **extra))
+    return rows
+
+
+def extract_nebraska_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "nebraska-pdl-mupdf"
+    state = NebraskaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            # Some legend codes are only set small (6pt in a 9pt line), not flagged as superscript.
+            spans = [(*s[:4], "{" + s[4].strip() + "} ", *s[5:]) if s[6] < 7 and NE_RUN_RE.fullmatch(s[4].strip()) else s
+                     for s in page_spans_marked(page)]
+            headers = sorted((s for s in spans if s[4].strip().startswith("Non-Preferred Agents")), key=lambda s: s[1])
+            if not headers:
+                stats["skipped_pages"].append(pn)  # p.1: general information
+                continue
+            drawings = [d for d in page.get_drawings() if d.get("fill")]
+            navy = [d["rect"] for d in drawings  # the header cells' dark blue (two shades)
+                    if d["fill"][0] < 0.2 and 0.3 < d["fill"][2] < 0.55 and d["rect"].width > 50 and d["rect"].height > 10]
+            footer = min(s[1] for s in spans if s[4].startswith("Unless otherwise specified"))
+            tables = []
+            for head in headers:
+                mid = (head[1] + head[3]) / 2
+                cells = [r for r in navy if r.y0 - 1 <= mid <= r.y1 + 1]
+                if not cells:
+                    continue  # the words in running text, not a header cell
+                lefts = sorted(dedupe_sorted([r.x0 for r in cells], 3))
+                if len(lefts) != 3:
+                    raise ValueError(f"Nebraska header without three columns on page {pn}: {lefts}")
+                top, bottom = min(r.y0 for r in cells), max(r.y1 for r in cells)
+                # The class heading is the bold line at the margin just above the header row.
+                title = [s for s in spans if "Bold" in s[5] and s[6] >= 11.5 and s[0] < 60 and 0 < top - s[1] < 32]
+                if not title:
+                    raise ValueError(f"Nebraska table without a class heading on page {pn}")
+                y = title[0][1]
+                line = [s for s in spans if s[1] < top - 2 and abs((s[1] + s[3]) / 2 - (y + title[0][3]) / 2) < 8]
+                text = " ".join(s[4].strip() for s in sorted(line, key=lambda s: s[0]))
+                tables.append({"heading": text, "lefts": lefts, "top": min(s[1] for s in line), "bottom": bottom})
+            for i, table in enumerate(tables):
+                end = tables[i + 1]["top"] - 1 if i + 1 < len(tables) else footer - 1
+                body = [s for s in spans if table["bottom"] - 1 < (s[1] + s[3]) / 2 < end]
+                left, nonpref, crit = table["lefts"]
+                rules = sorted(dedupe_sorted([d["rect"].y0 for d in drawings
+                                       if d["rect"].height < 1.5 and d["rect"].width > 80 and abs(d["rect"].x0 - left) < 4
+                                       and table["bottom"] - 4 < d["rect"].y0 < end], 3))
+                # Lower sub-tables can be drawn narrower than the header row (HIV, p.56).
+                nonpref = min([d["rect"].x0 for d in drawings
+                               if d["rect"].height < 1.5 and d["rect"].width > 80 and abs(d["rect"].x0 - nonpref) < 15
+                               and table["bottom"] - 4 < d["rect"].y0 < end] + [nonpref])
+                parse_nebraska_table(body, (nonpref, crit), rules, table["heading"], state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return nebraska_rows(state.items), stats
+
+
+# ME PDL column rules (identical on pp.2-53): category | coverage | preferred | coverage | step order |
+# non-preferred (PA required) | footnotes | criteria.
+ME_EDGES = [16, 99, 123, 218, 242, 264, 360, 455, 775]
+ME_FOOTNOTE_RE = re.compile(r"^(\d{1,2})\.(?!\d)\s*(.*)$")
+ME_PA_NOTE_RE = re.compile(r"\b(?:clinical (?:PA|prior auth)|PA (?:is |will be )?(?:required|needed)|"
+                           r"prior auth\w* (?:is |will be )?required|"
+                           r"(?:requires?|required|need) (?:a )?(?:clinical )?(?:PA\b|prior auth)|with PA\b)", re.I)
+# "No PA for this group" says everyone else needs one.
+ME_PA_EXCEPT_RE = re.compile(r"\bPA (?:is not|will not be) required\b|\bnot require (?:a )?PA\b|"
+                             r"\b(?:available|preferred|approved) without (?:a )?(?:PA|prior auth\w*)\b[^.]*\b(?:if|only)\b", re.I)
+ME_PA_CONDITION_RE = re.compile(r"\b(?:if|when|over|under|above|greater|exceed\w*|after|unless|age[ds]?|years?|yrs?|older|"
+                                r"younger|users?|combinations?|or PA)\b|[<>≥≤]", re.I)
+ME_QL_NOTE_RE = re.compile(r"\b(?:quantity limits?|QL|dos(?:e|ing) limits?|limit(?:ed)? (?:of|to)\b.*\b(?:per|day|daily|month)|"
+                           r"per (?:\d+ )?(?:days?|month))\b", re.I)
+# A footnote that puts a trial or another drug ahead of a preferred product.
+ME_STEP_NOTE_RE = re.compile(r"\bpreferred (?:only )?if\b|\bmust (?:first )?(?:fail|try|have (?:tried|failed))\b|"
+                             r"\bstep through\b|\bafter (?:a )?single step\b|\bpreferred with (?:a )?trial\b", re.I)
+
+
+# The Criteria column requires PA for a box's preferred drugs (antipsychotics, p.26).
+ME_CLASS_PA_RE = re.compile(r"[^.|]*\bPrior Authorization will be required for (?:the )?preferred medications? to\b[^.|]*", re.I)
+ME_SEE_CRITERIA_RE = re.compile(r"\bsee (?:the )?criteria section\b", re.I)
+
+
+def maine_footnote_step(text: str) -> bool:
+    return any(ME_STEP_NOTE_RE.search(sentence) and not re.search(r"before (?:the )?non[- ]*preferred", sentence, re.I)
+               for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", text))
+
+
+def maine_footnote_pa(text: str) -> str:
+    """"always", "conditional" or "" for what one numbered footnote says about prior authorization."""
+    found = ""
+    for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", text):
+        if ME_PA_EXCEPT_RE.search(sentence):
+            found = "conditional"
+        elif ME_PA_NOTE_RE.search(sentence):
+            if not ME_PA_CONDITION_RE.search(sentence):
+                return "always"
+            found = "conditional"
+    return found
+
+
+def maine_prose(text: str) -> str:
+    """Keep prose in one notes segment, so a clause after a comma is not read as a PA status."""
+    return re.sub(r"\s*[;,]\s*", " - ", text)
+
+
+class MaineState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.box: Optional[dict[str, Any]] = None
+        self.classes: dict[tuple[str, str], dict[str, Any]] = {}
+        self.items: list[dict[str, Any]] = []
+        self.skipped: list[str] = []
+
+
+def parse_maine_box(spans: list[tuple], subheads: list[tuple], indicators: list[tuple], state: MaineState,
+                    page: int) -> None:
+    """One ME PDL class box (between two full-width rules). A product carries a coverage indicator
+    (MC or MC/DEL) beside it; a wrapped name has none, or is indented under the same one. Numbered
+    footnotes in the column after the lists apply to the products that carry that superscript.
+    `subheads` are the coloured bars inside the lists ("GENE", "HIGH POTENCY").
+    """
+    edges = ME_EDGES
+
+    def column(lo: int, hi: int) -> list[dict[str, Any]]:
+        return ne_lines([s for s in spans if edges[lo] - 1 <= s[0] < edges[hi] - 1])
+
+    def plain(lines: list[dict[str, Any]]) -> str:
+        return norm_space(" ".join(NE_BRACE_RE.sub(r"\1", g["text"]) for g in lines))
+
+    category = plain(column(0, 1))
+    if category:
+        state.box = state.classes.setdefault((state.section, category),
+                                             {"name": category, "notes": [], "footnotes": {}, "criteria": []})
+    box = state.box
+    criteria = plain(column(7, 8))
+    notes = column(6, 7)
+    if box is None:
+        if criteria or notes or any(edges[2] - 1 <= s[0] < edges[6] for s in spans):
+            raise ValueError(f"Maine text before any category on page {page}")
+        return
+    if criteria and criteria not in box["criteria"]:
+        box["criteria"].append(criteria)
+    number = ""
+    for g in notes:
+        text = norm_space(NE_BRACE_RE.sub(r"\1", g["text"]))
+        match = ME_FOOTNOTE_RE.match(text)
+        if match:
+            number = match.group(1)
+            box["footnotes"][number] = match.group(2)
+        elif re.match(r"(?:Use )?(?:Anti-\w+ )?PA [Ff]orm\b|Use PA\b", text):
+            continue
+        elif number:
+            box["footnotes"][number] = norm_space(f"{box['footnotes'][number]} {text}")
+        elif not box["notes"] or g["y"] - box.get("note_y", -99) > 9:
+            box["notes"].append(text)
+        else:
+            box["notes"][-1] = norm_space(f"{box['notes'][-1]} {text}")
+        box["note_y"] = g["y"]
+    box.pop("note_y", None)
+
+    for col, lo, preferred in ((0, 2, True), (1, 5, False)):
+        marks = [s for s in indicators if edges[lo - 1 if preferred else 3] - 1 <= s[0] < edges[lo if preferred else 4] - 1]
+        steps = [s for s in indicators if edges[4] - 1 <= s[0] < edges[5] - 1]
+        last: Optional[dict[str, Any]] = None
+        sub, sub_y = "", -1.0
+        for g in column(lo, lo + 1):
+            mid = g["y"] + 3
+            head = next((s for s in subheads if edges[lo] - 1 <= s[0] < edges[lo + 1] and abs((s[1] + s[3]) / 2 - mid) < 4), None)
+            if head is not None:
+                sub, last = norm_space(head[4]), None
+                continue
+            indented = g["x0"] > edges[lo] + 4
+            mark = next((s for s in marks if abs((s[1] + s[3]) / 2 - mid) < 6), None)
+            near = last is not None and g["y"] - last["y"] < 14
+            if near and (indented or mark is None or mark is last["mark"] or re.search(r"[-/]$", last["text"])):
+                last["text"] = norm_space(f"{last['text']} {g['text']}")
+                last["y"] = g["y"]
+                continue
+            if mark is None:
+                # A supply list without indicators (p.10) and the bipolar step-order chart (p.35).
+                state.skipped.append(f"p.{page}: {g['text']}")
+                continue
+            step = "" if preferred else " ".join(
+                s[4].strip() for s in steps if abs((s[1] + s[3]) / 2 - (mark[1] + mark[3]) / 2) < 3)
+            last = {"text": g["text"], "y": g["y"], "col": col, "mark": mark, "coverage": mark[4].strip(),
+                    "step": step, "section": box, "group": state.section, "sub": sub, "page": page}
+            state.items.append(last)
+
+
+def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        box, preferred = item["section"], item["col"] == 0
+        marks = [n for m in NE_BRACE_RE.findall(item["text"]) for n in re.findall(r"\d+", m)]
+        drug = norm_space(NE_BRACE_RE.sub(" ", item["text"]))
+        flags: list[str] = []
+        notes = [f"coverage: {item['coverage']}"]
+        class_pa = ME_CLASS_PA_RE.search(" | ".join(box["criteria"])) if preferred else None
+        see_criteria = False
+        if class_pa:
+            flags.append("PA")
+            notes.append(f"criteria column: {maine_prose(class_pa.group(0).strip())}")
+        if item["step"]:
+            flags.append("ST")
+            notes.append(f"step order {item['step']}")
+        for number in marks:
+            text = box["footnotes"].get(number)
+            if text is None:
+                continue
+            if ME_QL_NOTE_RE.search(text) and "QL" not in flags:
+                flags.append("QL")
+            if preferred and ME_SEE_CRITERIA_RE.search(text):
+                see_criteria = True
+            if preferred and "ST" not in flags and maine_footnote_step(text):
+                flags.append("ST")
+            pa = maine_footnote_pa(text)
+            if pa == "always" and "PA" not in flags:
+                flags.append("PA")
+            elif pa == "conditional" and preferred and not class_pa:  # otherwise PA is needed whatever this says
+                notes.append(f"PA only when: {maine_prose(text)}")
+                continue
+            notes.append(f"note {number}: {maine_prose(text)}")
+        notes += [f"class note: {maine_prose(n)}" for n in box["notes"]]
+        column = "Preferred Drugs" if preferred else "Non-Preferred Drugs"
+        raw = " | ".join([t for t in (box["name"], item["sub"]) if t]
+                         + [norm_space(NE_BRACE_RE.sub(r" \1", item["text"])), column])
+        extra: dict[str, Any] = {"subsection": item["sub"]} if item["sub"] else {}
+        if box["criteria"]:
+            extra["criteria"] = " | ".join(box["criteria"])
+        if see_criteria:
+            extra["classCriteria"] = True  # the footnote sends the reader to that column
+        rows.append(pdl_row(drug, preferred, box["name"], notes, flags, raw, page=item["page"], **extra))
+    return rows
+
+
+def maine_hidden(blocks: list[dict], drawings: list[dict]) -> set[tuple[int, int]]:
+    """Positions of text a reader cannot see: white spans with no dark fill behind them. The PDL
+    leaves old step-order numbers in the Step Order column this way; white heading text on the teal
+    bars is visible and kept.
+    """
+    dark = [d["rect"] for d in drawings if d.get("fill") and min(d["fill"]) < 0.95]
+    hidden = set()
+    for block in blocks:
+        for line in block.get("lines", []):
+            for s in line["spans"]:
+                x0, y0, x1, y1 = s["bbox"]
+                x, y = (x0 + x1) / 2, (y0 + y1) / 2
+                if s["color"] == 0xFFFFFF and not any(r[0] <= x <= r[2] and r[1] <= y <= r[3] for r in dark):
+                    hidden.add((round(x0), round(y0)))
+    return hidden
+
+
+def extract_maine_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "maine-pdl-mupdf"
+    state = MaineState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans_marked(page)
+            if not any(s[4].strip() == "Coverage" for s in spans):
+                stats["skipped_pages"].append(pn)  # legend, dose consolidation list, pain policy
+                continue
+            drawings = page.get_drawings()
+            vertical = [d["rect"] for d in drawings if d["rect"].width < 1.5 and d["rect"].height > 100]
+            edges = sorted(dedupe_sorted([r.x0 for r in vertical], 3))
+            if len(edges) != len(ME_EDGES) or any(abs(a - b) > 3 for a, b in zip(edges, ME_EDGES)):
+                raise ValueError(f"Maine column rules moved on page {pn}: {edges}")
+            flat = [d["rect"] for d in drawings if d["rect"].height < 1.5 and d["rect"].width > 2]
+            extents: dict[int, list[float]] = {}
+            for r in flat:
+                e = extents.setdefault(round(r.y0), [r.x0, r.x1])
+                e[0], e[1] = min(e[0], r.x0), max(e[1], r.x1)
+            bottom = max(r.y1 for r in vertical)
+            rules = sorted(y for y, (a, b) in extents.items() if a < 20 and b > 770)
+            teal = [d["rect"] for d in drawings if d.get("fill") and d["fill"][0] < 0.3 and d["fill"][1] > 0.75
+                    and d["fill"][2] > 0.75 and d["rect"].width > 100]
+            # Re-read the colour: subheadings inside the lists are the only blue text there.
+            blocks = page.get_text("dict")["blocks"]
+            blue = {(round(s["bbox"][0]), round(s["bbox"][1])) for b in blocks
+                    for line in b.get("lines", []) for s in line["spans"] if s["color"] in (255, 3563666)}
+            hidden = maine_hidden(blocks, drawings)
+            head = next(s for s in spans if s[4].strip() == "Coverage")
+            tops = [y for y in rules if y > head[3]]  # rules under the repeated column header
+            body = [s for s in spans if tops[0] - 1 < (s[1] + s[3]) / 2 < bottom
+                    and (round(s[0]), round(s[1])) not in hidden]
+            bars = sorted((r for r in teal if r.y0 > tops[0] - 2), key=lambda r: r.y0)
+            cuts = sorted({*tops, round(bottom)})
+            for top, end in zip(cuts, cuts[1:]):
+                inside = [s for s in body if top < (s[1] + s[3]) / 2 < end]
+                if any(r.y0 - 2 <= (top + end) / 2 <= r.y1 + 2 for r in bars):
+                    title = norm_space(" ".join(s[4] for s in inside))
+                    if title:
+                        state.section, state.box = title, None
+                    continue
+                subheads = [s for s in inside if (round(s[0]), round(s[1])) in blue]
+                indicators = [s for s in inside if (ME_EDGES[1] - 1 <= s[0] < ME_EDGES[2] - 1
+                                                    or ME_EDGES[3] - 1 <= s[0] < ME_EDGES[5] - 1)]
+                if any(s[4].startswith("New drugs are initially") for s in inside):
+                    continue  # the closing statement under the last table
+                parse_maine_box([s for s in inside if s not in indicators], subheads, indicators, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["skipped_lines"] = state.skipped
+    return maine_rows(state.items), stats
+
+
+def extract_ahcccs_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Arizona AHCCCS Drug List: a ruled table, one product per row. Section headings are rows with no
+    reference brand. A blank status or PA cell means the list prints none for that product."""
+    import fitz  # type: ignore
+    layout = "ahcccs-ruled-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            tables = page.find_tables().tables
+            if not tables:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for table in tables:
+                for line in table.extract():
+                    cells = [norm_space(c or "") for c in line]
+                    if len(cells) != 8 or cells[0].startswith("Drug Class"):
+                        continue
+                    name, brand, brand_note, pref, pa, step, ql, days = cells
+                    if not name:
+                        continue
+                    if not brand:
+                        section = name
+                        continue
+                    # A PA with a condition ("for Ages < 6 years") is left in the notes without the flag.
+                    flags = (["PA"] if re.fullmatch(r"PA REQUIRED", pa, re.I) else []) + (["ST"] if step else []) + (["QL"] if ql else [])
+                    notes = "; ".join(t for t in (pref, brand_note, pa, step) if t)
+                    rows.append({"drug": f"{name} ({brand})", "tier": None, "status": "Preferred" if pref else "Listed",
+                                 "notes": notes, "flags": flags, "section": section,
+                                 "raw": " | ".join(cells), "page": pn})
+    return rows, stats
+
+
+# ---------------------------------------------------------------- New Mexico Medicaid PDL
+# Ruled tables per class: "Preferred product" or "Non-preferred product" | strengths and forms |
+# Notes (2027-01-01 edition). The 13pt heading above a table is the class; it carries across pages.
+
+NM_STRENGTHS_HEADER = "Strengths and dosage forms covered"
+
+
+def newmexico_rows(table: list[list[Optional[str]]], section: str, page: int) -> list[dict[str, Any]]:
+    """Rows of one product table (PyMuPDF `extract()`, header first). A preferred product needs PA only
+    when its Notes cell says so; a non-preferred one always does."""
+    header = [join_cell(c) for c in table[0] if c]
+    if header[1:] != [NM_STRENGTHS_HEADER, "Notes"] or header[0] not in ("Preferred product", "Non-preferred product"):
+        raise ValueError(f"New Mexico PDL p.{page}: unexpected table header {header}")
+    preferred = header[0] == "Preferred product"
+    if not section:
+        raise ValueError(f"New Mexico PDL p.{page}: product table with no class heading above it")
+    rows: list[dict[str, Any]] = []
+    for line in table[1:]:
+        # Merged grid columns come back as None; a sliver under the last rule is entirely blank.
+        cells = [join_cell(c) for c in line if c is not None]
+        if not any(cells):
+            continue
+        if len(cells) != 3 or not cells[0] or not cells[1]:
+            raise ValueError(f"New Mexico PDL p.{page}: incomplete product row {cells}")
+        drug, strengths, note = cells
+        flags: list[str] = []
+        notes: list[str] = []
+        if note:
+            conditional = re.match(r"PA\b", note)
+            if not (conditional or re.search(r"\bCC\b|clinical criteria", note, re.I)):
+                raise ValueError(f"New Mexico PDL p.{page}: unread note {note!r} on {drug}")
+            flags.append("PA")
+            # A segment starting "PA" reads as a conditional PA, which a non-preferred product's is not.
+            notes.append(note if preferred else f"Note: {note}")
+        rows.append(pdl_row(drug, preferred, section, notes, flags,
+                            " | ".join(t for t in cells if t), strengths=strengths, page=page))
+    return rows
+
+
+def extract_newmexico_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "newmexico-pdl-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    skipped: list[str] = []
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            headers = sum(s[4].strip() == NM_STRENGTHS_HEADER for s in spans)
+            if not headers:  # cover, abbreviation key, table of contents
+                if rows and any(s[4].strip().endswith("product") for s in spans):
+                    raise ValueError(f"New Mexico PDL p.{pn}: product table without the expected header")
+                stats["skipped_pages"].append(pn)
+                continue
+            tables = [(t.bbox, t.extract()) for t in page.find_tables().tables]
+            tables = [(box, data) for box, data in tables
+                      if any(join_cell(c or "") == NM_STRENGTHS_HEADER for c in data[0])]
+            if len(tables) != headers:
+                raise ValueError(f"New Mexico PDL p.{pn}: {headers} table headers, {len(tables)} tables read")
+            headings = sorted((s[1], norm_space(s[4])) for s in spans
+                              if s[6] >= 12.5 and not any(box[1] <= s[1] < box[3] for box, _ in tables))
+            for box, data in sorted(tables, key=lambda t: t[0][1]):
+                while headings and headings[0][0] < box[1]:
+                    section = headings.pop(0)[1]
+                rows.extend(newmexico_rows(data, section, pn))
+            if headings:
+                raise ValueError(f"New Mexico PDL p.{pn}: class heading below the last table: {headings}")
+            skipped.extend(s[4] for s in spans if s[4].startswith("No non-preferred"))
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["skipped_lines"] = skipped
+    return rows, stats
+
+
+# ---------------------------------------------------------------- Connecticut Medicaid PDL
+# Four independent ruled columns per page, read down each column. Every product printed is preferred;
+# non-preferred products are not printed at all. A grey cell is a class heading, orange and centred
+# green cells are class notes, green or blue product cells mark step-therapy and clinical PA classes
+# (whose preferred products are exempt). A bold product is a preferred brand with a non-preferred
+# generic. Page 1's first column is the legend, not a product list.
+
+CT_GREY, CT_ORANGE, CT_GREEN, CT_BLUE = (0.75, 0.75, 0.75), (1.0, 0.8, 0.6), (0.84, 0.91, 0.79), (0.82, 0.89, 0.95)
+CT_QUALIFIER_RE = re.compile(r"\s*\(\s*(?:DX CODE REQ|not\b|\d{4,5}-\d{3,4}-\d)[^()]*\)", re.I)
+
+
+class ConnecticutState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.class_notes: list[str] = []
+        self.heading_open = False
+        self.rows: list[dict[str, Any]] = []
+        self.empty_classes: list[str] = []
+
+
+def parse_connecticut_cells(cells: list[tuple], state: ConnecticutState, page: int) -> None:
+    """One column, top to bottom: (text, bold, fill) for every non-blank cell."""
+    for text, bold, fill in cells:
+        if fill is not None and fill not in (CT_GREY, CT_ORANGE, CT_GREEN, CT_BLUE):
+            raise ValueError(f"Connecticut PDL p.{page}: unknown cell colour {fill} on {text!r}")
+        if fill == CT_GREY:
+            if state.heading_open:
+                state.section = f"{state.section} {text}"
+            else:
+                state.section, state.class_notes, state.heading_open = text, [], True
+            continue
+        if fill == CT_ORANGE or text == "(STEP THERAPY CATEGORY)":
+            state.class_notes.append(text.strip("()") if text.endswith(")") and text.startswith("(") else text)
+            continue
+        if not state.section:
+            raise ValueError(f"Connecticut PDL p.{page}: {text!r} has no class heading above it")
+        if text.startswith("***"):  # a notice, or a sub-label and form links, which are not kept
+            if "OPIOIDS MAY REQUIRE" in text or "REPATHA REQUIRES" in text:
+                state.class_notes.append(text.strip("* "))
+            continue
+        if text.startswith("All agents require"):
+            state.empty_classes.append(f"{state.section}: {text}")
+            state.heading_open = False
+            continue
+        state.heading_open = False
+        drug = text.rstrip("* ")
+        qualifiers = [q.strip()[1:-1].strip() for q in CT_QUALIFIER_RE.findall(drug)]
+        drug = norm_space(CT_QUALIFIER_RE.sub("", drug))
+        cut = drug.rfind("(")  # a long name is cut off at the cell's edge, mid-bracket
+        truncated = cut > drug.rfind(")")
+        if truncated:
+            drug = drug[:cut].rstrip()
+        notes = ["Preferred"]
+        if truncated:
+            notes.append("name cut off in the source")
+        if bold:
+            notes.append("Preferred brand whose generic is non-preferred (bold)")
+        notes.extend(qualifiers)
+        flags: list[str] = []
+        for note in state.class_notes:
+            if "OPIOIDS MAY REQUIRE" in note:
+                # Starts with "PA" so the auditor reads it as a conditional PA, which it is.
+                notes.append("PA may be required above a cumulative morphine milligram equivalent threshold")
+            elif note.startswith("REPATHA REQUIRES"):
+                if drug.startswith("REPATHA"):
+                    flags.append("PA")
+                    notes.append(note)
+            else:
+                notes.append(note)
+        state.rows.append({"drug": drug, "tier": None, "status": "Preferred", "notes": "; ".join(notes),
+                           "flags": flags, "section": state.section, "raw": text, "page": page,
+                           **({"genericNonPreferred": True} if bold else {})})
+
+
+def connecticut_spans(page: Any) -> list[tuple]:
+    """page_spans() from the text-drawing runs: `get_text` merges a clipped name with the cell to its
+    right into one span."""
+    out = []
+    for run in page.get_texttrace():
+        text = "".join(chr(char[0]) for char in run["chars"])
+        if text.strip():
+            x0, y0, x1, y1 = run["bbox"]
+            out.append((x0, y0, x1, y1, text, run["font"], run["size"]))
+    return out
+
+
+def connecticut_columns(table_cells: list[list[Optional[tuple]]], spans: list[tuple],
+                        fills: list[tuple]) -> tuple[list[list[tuple]], int]:
+    """(columns of (text, bold, fill), spans placed). A span belongs to the cell it starts in: long
+    names run past the right rule into the next column."""
+    columns: dict[int, list[tuple]] = {}
+    placed = 0
+    for row in table_cells:
+        for index, box in enumerate(row):
+            if box is None:
+                continue
+            x0, y0, x1, y1 = box
+            inside = sorted((s for s in spans if x0 - 1 <= s[0] < x1 - 1 and y0 <= (s[1] + s[3]) / 2 < y1),
+                            key=lambda s: (round(s[1]), s[0]))
+            placed += len(inside)
+            if not inside:
+                continue
+            colour = None
+            for fx0, fy0, fx1, fy1, rgb in fills:
+                if fx0 <= (x0 + x1) / 2 <= fx1 and fy0 <= (y0 + y1) / 2 <= fy1:
+                    colour = None if rgb in ((1.0, 1.0, 1.0), (0.0, 0.0, 0.0)) else rgb
+            columns.setdefault(index, []).append((_segment(inside)["text"], "Bold" in inside[0][5], colour))
+    return [columns[i] for i in sorted(columns)], placed
+
+
+def extract_connecticut_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "connecticut-pdl-mupdf"
+    state = ConnecticutState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            tables = page.find_tables().tables
+            if len(tables) != 1 or tables[0].col_count != 4:
+                raise ValueError(f"Connecticut PDL p.{pn}: expected one four-column table")
+            table = tables[0]
+            spans = connecticut_spans(page)
+            fills = [(*d["rect"], tuple(round(c, 2) for c in d["fill"])) for d in page.get_drawings()
+                     if d.get("fill") and d["rect"].height > 4]
+            columns, placed = connecticut_columns([row.cells for row in table.rows], spans, fills)
+            # Only the date and page number print outside the table.
+            below = sum(s[1] >= table.bbox[3] for s in spans)
+            if placed + below != len(spans):
+                raise ValueError(f"Connecticut PDL p.{pn}: {len(spans) - placed - below} text spans outside every cell")
+            if pn == 1:
+                if not columns or not columns[0][0][0].startswith("CONNECTICUT MEDICAID"):
+                    raise ValueError("Connecticut PDL p.1: the legend column is not where it was")
+                columns = columns[1:]
+            for cells in columns:
+                parse_connecticut_cells(cells, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    stats["classes_without_products"] = state.empty_classes
+    return state.rows, stats
+
+
+# ---------------------------------------------------------------- ruled three-column plan lists
+# Drug name | tier or status | restrictions, one ruled row per product (PyMuPDF find_tables).
+
+def join_cell(text: str) -> str:
+    """Join a wrapped cell. A line broken after "-" or "/" continues the same word."""
+    out = ""
+    for line in (norm_space(part) for part in text.split("\n")):
+        if line:
+            out += line if not out or re.search(r"\S[-/]$", out) else " " + line
+    return out
+
+
+# Dosage-form shorthand the name matcher would otherwise read as part of the drug name, or lose the
+# extended/delayed release with (tokens holding digits are dropped by the matcher).
+FORM_ABBREVIATIONS = {
+    "tabs": "tablet", "caps": "capsule", "soln": "solution", "susp": "suspension",
+    "susr": "suspension", "susy": "injection suspension", "solr": "solution", "tb12": "tablet er",
+    "tb24": "tablet er", "t24a": "tablet er", "tbcr": "tablet er", "tbec": "tablet dr", "tbed": "tablet er odt",
+    "cp12": "capsule er", "cp24": "capsule er", "cpcr": "capsule er", "cpdr": "capsule dr", "cpep": "capsule dr",
+    "suer": "suspension er", "tbdp": "tablet odt", "subl": "sublingual tablet", "chew": "chewable tablet",
+    "soaj": "injection auto-injector", "sosy": "injection syringe", "sopn": "injection pen",
+    "soct": "injection cartridge", "sotj": "injection", "ajkt": "injection auto-injector kit",
+    "pskt": "injection syringe kit", "ptch": "patch", "pt24": "patch", "ptwk": "patch", "pttw": "patch",
+    "crea": "cream", "lotn": "lotion", "oint": "ointment", "aero": "aerosol inhalation",
+    "aers": "aerosol inhalation", "aerb": "aerosol inhalation", "aepb": "inhaler", "nebu": "inhalation solution",
+    "liqd": "liquid", "supp": "suppository",
+}
+ROUTE_ABBREVIATIONS = {"PO": "oral", "IJ": "injection", "IM": "injection", "IV": "injection", "SC": "injection",
+                       "EX": "external", "TD": "transdermal", "OP": "ophthalmic", "SL": "sublingual",
+                       "VA": "vaginal", "IN": "inhalation", "NA": "nasal"}
+
+
+def expand_forms(name: str, style: str) -> str:
+    """Spell out a list's dosage-form shorthand. The source spelling stays in the row's `raw`."""
+    if style == "medispan":  # Meridian: form and route codes are upper case
+        def swap(match: re.Match) -> str:
+            token = match.group(0)
+            if not token.isupper():
+                return token
+            return ROUTE_ABBREVIATIONS.get(token, FORM_ABBREVIATIONS.get(token.lower(), token))
+        return re.sub(r"(?<![\w-])[A-Z][A-Z0-9]{1,3}(?![\w-])", swap, name)
+    if style == "lower":  # BCBST
+        return re.sub(r"(?<![\w-])[a-z][a-z0-9]{2,3}(?![\w-])",
+                      lambda m: FORM_ABBREVIATIONS.get(m.group(0), m.group(0)), name)
+    if style == "bcbs":  # BCBS Community IL
+        name = re.sub(r"\bpow(?:d)? ba\b|\bpowd\b", "powder", name)
+        name = re.sub(r"\bpref syr\b|\bprefilled syr\b|\bsyr\b", "syringe", name)
+        for short, full in (("inhal", "inhalation"), ("aero", "aerosol"), ("aer", "aerosol"), ("nebu", "inhalation"),
+                            ("sl", "sublingual"), ("vag", "vaginal"), ("td", "transdermal")):
+            name = re.sub(rf"(?<![\w-]){short}(?![\w-])", full, name)
+    return name
+
+
+# Parentheticals that describe a route, source or pack. The matcher reads a row's parenthetical as
+# another name, so "(eye)" would make every eye drop answer for any record saying "(eye)".
+GLOSS_RE = re.compile(r"\s*\((?:eye|ear|nasal|otic|ophth|topical|rectal|dental|vaginal|mouth-throat|human|porcine|"
+                      r"recombinant|isophane|pf|rx|otc|antineoplastic|\d+|generic [a-z]+)\)", re.I)
+
+
+def drop_glosses(name: str) -> str:
+    return norm_space(GLOSS_RE.sub(" ", name))
+
+
+class RuledProfile:
+    def __init__(self, layout: str, tiers: dict[str, tuple[str, str]], name_header: str = "Drug Name",
+                 tier_header: str = "Drug Tier", forms: str = "", pa_tiers: tuple[str, ...] = (),
+                 blank: str = "continuation", unprinted_pa_tiers: tuple[str, ...] = ()) -> None:
+        self.layout, self.tiers, self.forms, self.pa_tiers, self.blank = layout, tiers, forms, pa_tiers, blank
+        self.unprinted_pa_tiers = unprinted_pa_tiers
+        self.name_header, self.tier_header = name_header, tier_header
+
+
+def _listed(*values: str) -> dict[str, tuple[str, str]]:
+    return {value: (value, "formulary") for value in values}
+
+
+MERIDIAN_PROFILE = RuledProfile(
+    "meridian-mupdf", forms="medispan", pa_tiers=("NP",),
+    tiers={"P": ("Preferred", "formulary"),
+           "NP": ("Non-preferred (requires prior authorization)", "formulary"),
+           "NF": ("Non-formulary", "nonformulary")})
+# The column prints PA itself; the 2025 edition leaves some NP products (anticonvulsants) without it.
+BCBS_IL_PROFILE = RuledProfile(
+    "bcbs-il-medicaid-mupdf", forms="bcbs", tier_header="Preferred Status",
+    tiers={"P": ("Preferred", "formulary"), "NP": ("Non-preferred", "formulary"),
+           "SC": ("Supplemental coverage", "formulary")})
+ABHIL_PROFILE = RuledProfile(
+    "aetna-better-health-il-mupdf", name_header="Prescription Drug Name", blank="star-heading",
+    # The key does not say a non-preferred drug needs PA, and many such rows print no PA code.
+    unprinted_pa_tiers=("Non – Preferred",),
+    tiers={"Preferred": ("Preferred", "formulary"), "Non – Preferred": ("Non-preferred", "formulary")})
+BCBSM_PROFILE = RuledProfile(
+    "bcbsm-mupdf", blank="heading",
+    tiers={**_listed("Generic", "Preferred brand", "Nonpreferred brand", "Preventive", "Covered $0",
+                     "Preferred brand specialty", "Nonpreferred specialty", "Generic specialty"),
+           "Not covered": ("Not covered", "nonformulary")})
+AETNA_ACP_PROFILE = RuledProfile(
+    "aetna-acp-mupdf", name_header="Prescription Drug Name", blank="heading",
+    tiers={**_listed("PG", "PB", "NP", "CE", "PSP", "NPSP"), "NF": ("Non-formulary", "nonformulary")})
+SENTARA_PROFILE = RuledProfile(
+    "sentara-mupdf", tiers={t: (f"Tier {t}", "formulary") for t in "12349"})
+# The Virginia Medicaid edition prints Generic or Brand where the commercial one prints a tier number.
+SENTARA_MEDICAID_PROFILE = RuledProfile("sentara-medicaid-mupdf", tiers=_listed("Generic", "Brand"))
+
+_PRIME = "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/"
+_SENTARA = "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/"
+RULED_LIST_PROFILES = {
+    "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf": MERIDIAN_PROFILE,
+    "https://www.bcbsil.com/medicaid/pdf/bcchp-drug-list-il.pdf": BCBS_IL_PROFILE,
+    "https://www.bcbsil.com/il/documents/medicaid/bcchp/bcchp-drug-list-il.pdf": BCBS_IL_PROFILE,
+    "https://www.aetnabetterhealth.com/content/dam/aetna/medicaid/pdfs/formulary/ABHIL_Formulary.pdf": ABHIL_PROFILE,
+    "https://www.bcbsm.com/amslibs/content/dam/public/marketplace/2026-individual/documents/custom-select-drug-list/five-tier.pdf": BCBSM_PROFILE,
+    "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Advanced_Control_Plan_Aetna_01012026.pdf": AETNA_ACP_PROFILE,
+    _SENTARA + "form-doc-drug-list-standard-formulary?v=bc1e43fc": SENTARA_PROFILE,
+    _SENTARA + "997ff47b1f3f4230b5cfa61fb88fbb06?v=4a5919a2": SENTARA_PROFILE,
+    _SENTARA + "c578301cc93142fab86c08ba7f99e697?v=aa8c0486": SENTARA_MEDICAID_PROFILE,
+}
+
+
+# Aetna's note N8 restricts only the higher strengths a row lists; the row prints no PA code.
+HIGH_STRENGTH_PA_RE = re.compile(r"High Strength Requires Prior Auth", re.I)
+
+
+def parse_ruled_list_table(table: list[list[Optional[str]]], profile: RuledProfile, section: str,
+                           rows: list[dict[str, Any]], page: int) -> str:
+    """Append one table's products to `rows`; return the class heading in force afterwards.
+
+    A blank tier cell is a class heading (merged cell, or the profile's own heading form) or the rest
+    of a row split across a column or page. Anything else that cannot be classified stops the run.
+    """
+    for cells in table[1:]:
+        if len(cells) < 3 or any((extra or "").strip() for extra in cells[3:]):
+            raise ValueError(f"Unexpected columns on page {page}: {cells}")
+        name, tier, notes = (join_cell(c or "") for c in cells[:3])
+        if not tier:
+            if not name and not notes:
+                continue
+            if notes:
+                raise ValueError(f"Restrictions without a tier on page {page}: {name} | {notes}")
+            if cells[1] is None or (profile.blank == "star-heading" and name.startswith("*")):
+                section = name
+            elif profile.blank == "heading":
+                if name[:1].islower() or re.search(r"\d\s*(?:mg|mcg|ml)\b", name, re.I):
+                    raise ValueError(f"Product without a tier on page {page}: {name}")
+                section = name
+            else:
+                if not rows:
+                    raise ValueError(f"Continuation before any product on page {page}: {name}")
+                last = rows[-1]
+                _set_name(last, profile, last["sourceName"] + " " + name)
+            continue
+        if tier not in profile.tiers or not name:
+            raise ValueError(f"Unrecognized row on page {page}: {name!r} | {tier!r} | {notes!r}")
+        status, formulary = profile.tiers[tier]
+        flags = extract_flags(notes)
+        if tier in profile.pa_tiers and "PA" not in flags:
+            flags.insert(0, "PA")
+        # An inferred PA supports neither a PA claim nor a "no PA" claim: the row goes to policy review.
+        unprinted = tier in profile.unprinted_pa_tiers and "PA" not in flags
+        implied = "No PA code printed; PA is only implied by non-preferred status" if unprinted else ""
+        if HIGH_STRENGTH_PA_RE.search(notes):  # conditional: neither "PA for all of it" nor "no PA"
+            implied = "PA (high strength only)"
+            if "PA" not in flags:
+                flags.insert(0, "PA")
+        row = {"tier": tier, "status": status, "formularyStatus": formulary,
+               "notes": "; ".join(t for t in (status, implied, notes) if t), "restrictions": notes,
+               "flags": flags, "section": section, "page": page}
+        if unprinted:
+            row.update(requiresPolicyReview=True, reviewReason=implied)
+        _set_name(row, profile, name)
+        rows.append(row)
+    return section
+
+
+def _set_name(row: dict[str, Any], profile: RuledProfile, source_name: str) -> None:
+    """The matcher's name: forms spelled out, and no text that names a different product."""
+    name = source_name.replace("–", " - ")
+    name = re.sub(r"\bamphet\b", "amphetamine", re.sub(r"\bdextroamphet\b", "dextroamphetamine", name))
+    name = re.sub(r"\(base (?:equivalent|equiv|eq)\.?\)", " ", name, flags=re.I)
+    if profile is MERIDIAN_PROFILE:  # "(Use X)" points at the alternative, it does not name this product
+        name = re.sub(r"\(Use (?:[^()]|\([^()]*\))*\)", " ", name)
+    if profile is BCBS_IL_PROFILE and name[:1].islower():  # "(Requip xl)" is the reference brand
+        references = re.findall(r"\(([^()]*)\)", name)
+        if references:
+            row["genericReference"] = "; ".join(references)
+            name = re.sub(r"\([^()]*\)", " ", name)
+    if profile is AETNA_ACP_PROFILE:
+        name = re.sub(r"\bBREATH[ -]ACTIVATED\b", " ", name, flags=re.I)
+    row["sourceName"] = source_name
+    row["drug"] = re.sub(r"\s+,", ",", drop_glosses(expand_forms(norm_space(name), profile.forms)))
+    row["generic"] = source_name[:1].islower()
+    row["raw"] = norm_space(f"{source_name} | tier {row['tier']} | {row['restrictions']}")
+
+
+def _form_classes(name: str) -> set[str]:
+    classes = {"tablet": r"tablet", "capsule": r"capsule", "liquid": r"solution|suspension|liquid",
+               "inject": r"inject|syringe|intramuscular|subcutaneous|intravenous|cartridge",
+               "topical": r"cream|ointment|\bgel\b|lotion|foam", "patch": r"patch", "inhal": r"inhal|aerosol"}
+    return {cls for cls, pattern in classes.items() if re.search(pattern, name, re.I)}
+
+
+def drop_ingredient_aliases(rows: list[dict[str, Any]]) -> None:
+    """A brand row's "(ingredient)" must not answer for a generic the list prints in its own row.
+
+    The ingredient stays when the brand is the only listing of it in that dosage form.
+    """
+    generics = [(row["drug"].lower(), _form_classes(row["drug"])) for row in rows if row["generic"]]
+    for row in rows:
+        match = None if row["generic"] else re.search(r"\s*\(([^()]*)\)$", row["drug"])
+        if match is None:
+            continue
+        ingredient, forms = match.group(1).lower(), _form_classes(row["drug"])
+        if any(name.startswith(ingredient + " ") and (not forms or not have or forms & have) for name, have in generics):
+            row["ingredient"] = match.group(1)
+            row["drug"] = row["drug"][: match.start()]
+
+
+def extract_ruled_list_pdf(path: Path, profile: RuledProfile) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [],
+                                 "layouts": {profile.layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = []
+            for table in page.find_tables().tables:
+                cells = table.extract()
+                header = [join_cell(c or "") for c in cells[0][:2]]
+                if header == [profile.name_header, profile.tier_header]:
+                    found.append((table, cells))
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            found.sort(key=lambda item: (round(item[0].bbox[0]), item[0].bbox[1]))
+            # A named status in the tier column but outside every table would be a lost row.
+            texts = [((line["bbox"][0] + line["bbox"][2]) / 2, (line["bbox"][1] + line["bbox"][3]) / 2,
+                      norm_space("".join(s["text"] for s in line["spans"])))
+                     for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
+            for table, _cells in found:
+                left, _top, right, head_bottom = table.rows[0].cells[1]
+                name_left = table.rows[0].cells[0][0]
+                for x, y, text in texts:
+                    if text in profile.tiers and left < x < right and y > head_bottom and not any(
+                            t.bbox[0] < x < t.bbox[2] and t.bbox[1] < y < t.bbox[3] for t, _c in found
+                    ) and any(name_left < nx < left and abs(ny - y) < 4 for nx, ny, _t in texts):
+                        raise ValueError(f"Tier cell outside the table on page {pn}, y={y:.0f}")
+            before = len(rows)
+            for _table, cells in found:
+                section = parse_ruled_list_table(cells, profile, section, rows, pn)
+            if len(rows) == before:
+                raise ValueError(f"Table without products on page {pn}")
+            stats["table_pages"] += 1
+            stats["layouts"][profile.layout] += 1
+    if profile is AETNA_ACP_PROFILE:
+        drop_ingredient_aliases(rows)
+    return rows, stats
+
+
+# ---------------------------------------------------------------- Priority Partners (Maryland HealthChoice)
+# Ruled rows of indent | Drug Name | Requirements/Limits; class headings are merged rows. Brand or
+# generic is printed only as 1 pt text, which the page does not show.
+
+PPMCO_URL = "https://www.ppmco.org/wp-content/uploads/2023/03/ppmco_formulary.pdf"
+PPMCO_HEADER = ["Drug Name", "Requirements/Limits"]
+
+
+def parse_ppmco_rows(cells: list[list[Optional[tuple]]], spans: list[tuple], section: str,
+                     rows: list[dict[str, Any]], page: int) -> str:
+    """Append one page's products to `rows`; return the class heading in force afterwards.
+
+    `cells` is each table row's cell boxes after the header, `spans` are (x0, y0, x1, y1, text, size).
+    """
+    def inside(box: tuple) -> list[tuple]:
+        return sorted((s for s in spans if box[0] - 1 <= (s[0] + s[2]) / 2 < box[2] + 1
+                       and box[1] <= (s[1] + s[3]) / 2 < box[3]), key=lambda s: (round(s[1] / 4), s[0]))
+
+    def text(found: list[tuple]) -> str:
+        return norm_space(" ".join(s[4] for s in found if s[5] > 3))
+
+    for row in cells:
+        if row[1] is None:
+            section = text(inside(row[0])) or section
+            continue
+        printed, notes = inside(row[1]), text(inside(row[2]))
+        name = text(printed)
+        if not name:
+            if notes:
+                raise ValueError(f"Priority Partners p.{page}: restrictions without a drug: {notes}")
+            continue
+        # The list separates codes with commas; rows.notes uses ";" so "PA, QL (...)" is not read as
+        # a PA with a condition. "Opioid PA" is, by the legend, PA only above a daily dose.
+        notes = re.sub(r",(?![^()]*\))", ";", notes).replace("Opioid PA", "PA above 90 MME per day, all opioids")
+        kind = [s[4].strip() for s in printed if s[5] <= 3]
+        rows.append({"drug": drop_glosses(norm_space(re.sub(r"\(generic of [^)]*\)", " ", name))), "tier": "",
+                     "status": "Formulary", "formularyStatus": "formulary", "notes": notes,
+                     "flags": extract_flags(notes), "section": section, "page": page,
+                     "generic": kind[:1] == ["Generic drug"], "raw": norm_space(f"{name} | {notes}")})
+    return section
+
+
+def extract_ppmco_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "ppmco-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [],
+                                 "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = [t for t in page.find_tables().tables
+                     if t.col_count == 3 and [norm_space(c or "") for c in t.extract()[0][1:]] == PPMCO_HEADER]
+            if not found:
+                if rows and "Requirements/Limits" in page.get_text():
+                    raise ValueError(f"Priority Partners p.{pn}: a drug table that did not read")
+                stats["skipped_pages"].append(pn)
+                continue
+            spans = [(*s["bbox"], s["text"], s["size"]) for b in page.get_text("dict")["blocks"]
+                     for line in b.get("lines", []) for s in line["spans"] if s["text"].strip()]
+            for table in found:
+                body = [row.cells for row in table.rows[1:]]
+                top, bottom = table.rows[0].bbox[3], table.bbox[3]
+                left, right = table.bbox[0], table.bbox[2]
+                boxes = [c for row in body for c in row if c]
+                lost = [s[4] for s in spans if s[5] > 3 and top < (s[1] + s[3]) / 2 < bottom and left < s[0] < right
+                        and not any(b[1] <= (s[1] + s[3]) / 2 < b[3] for b in boxes)]
+                if lost:
+                    raise ValueError(f"Priority Partners p.{pn}: text outside every row: {lost[:3]}")
+                section = parse_ppmco_rows(body, spans, section, rows, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+# ---------------------------------------------------------------- BCBST Essential Formulary
+
+def parse_bcbst_lines(lines: list[tuple], rules: list[float], section: str, page: int) -> tuple[list[dict[str, Any]], str]:
+    """One product between each pair of drawn row rules: name | tier | requirements.
+
+    `lines` are (x0, y0, x1, y1, text, bold). Bold lines are column titles and class headings.
+    """
+    rows: list[dict[str, Any]] = []
+    edges = sorted(set(round(y, 1) for y in rules))
+    body = sorted([l for l in lines if 60 < l[1] < 725 and l[4] not in ("Drug Name", "Drug Tier", "Requirements/Limits")],
+                  key=lambda l: (round(l[1], 1), l[0]))
+    used = 0
+    for lo, hi in zip(edges, edges[1:]):
+        inside = [l for l in body if lo < (l[1] + l[3]) / 2 < hi]
+        used += sum(not l[5] for l in inside)
+        cells = [norm_space(" ".join(l[4] for l in inside if not l[5] and low <= l[0] < high))
+                 for low, high in ((0, 360), (360, 405), (405, 612))]
+        name, tier, notes = cells
+        if not any(cells):
+            continue
+        if not name or not re.fullmatch(r"[1-5]", tier):
+            raise ValueError(f"Unreadable BCBST row on page {page}, y={lo}: {cells}")
+        headings = [l for l in body if l[5] and l[1] < lo + 2]
+        current = norm_space(headings[-1][4]) if headings else section
+        rows.append({"drug": drop_glosses(expand_forms(name, "lower")), "tier": tier, "status": f"Tier {tier}",
+                     "formularyStatus": "formulary", "notes": notes, "flags": extract_flags(notes),
+                     "section": current, "page": page, "raw": norm_space(f"{name} | tier {tier} | {notes}")})
+    if used != sum(not l[5] for l in body):
+        raise ValueError(f"BCBST text outside the ruled rows on page {page}")
+    headings = [l for l in body if l[5]]
+    return rows, norm_space(headings[-1][4]) if headings else section
+
+
+def extract_bcbst_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "bcbst-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            rules = [(d["rect"].y0 + d["rect"].y1) / 2 for d in page.get_drawings()
+                     if d["rect"].height < 1.5 and d["rect"].width > 250 and 90 < d["rect"].x0 < 100]
+            if not rules:
+                stats["skipped_pages"].append(pn)
+                continue
+            lines = [(*line["bbox"], "".join(s["text"] for s in line["spans"]).strip(),
+                      any("Bold" in s["font"] or s["flags"] & 16 for s in line["spans"]))
+                     for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
+            found, section = parse_bcbst_lines([l for l in lines if l[4]], rules, section, pn)
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+# ---------------------------------------------------------------- Kaiser Washington
+
+def parse_kaiser_wa_half(lines: list[tuple], boundaries: list[float], columns: tuple[float, float, float, float],
+                         top: float, section: str, page: int) -> tuple[list[dict[str, Any]], str]:
+    """One half of the two-half page: Drug Name | Drug Tier | Notes between ruled rows.
+
+    `lines` are (x0, y0, x1, y1, text, white); white text is a class heading on a shaded band.
+    ACA preventive products ("++") can print no tier.
+    """
+    left, tier_x, notes_x, right = columns
+    body = sorted([l for l in lines if left - 2 <= l[0] < right and top < l[1] < 722], key=lambda l: (round(l[1], 1), l[0]))
+    rows: list[dict[str, Any]] = []
+    used = 0
+    edges = sorted(set(round(y, 1) for y in boundaries if y > top - 6))
+    heading: list[str] = []
+    for lo, hi in zip(edges, edges[1:]):
+        inside = [l for l in body if lo < (l[1] + l[3]) / 2 < hi]
+        used += len(inside)
+        white = [l[4] for l in inside if l[5]]
+        if white:
+            heading.extend(white)
+        cells = [norm_space(" ".join(l[4] for l in inside if not l[5] and low <= l[0] < high))
+                 for low, high in ((0, tier_x - 2), (tier_x - 2, notes_x - 2), (notes_x - 2, right))]
+        name, tier, notes = cells
+        if not any(cells) or (not name and not notes and tier):  # a ruled row the list left unnamed
+            continue
+        if not name or not re.fullmatch(r"[1-6]?", tier) or not (tier or notes):
+            raise ValueError(f"Unreadable Kaiser WA row on page {page}, y={lo}: {cells}")
+        if heading:
+            section, heading = norm_space(" ".join(heading)), []
+        rows.append({"drug": drop_glosses(name), "tier": tier or None, "status": f"Tier {tier}" if tier else "Listed",
+                     "formularyStatus": "formulary", "notes": notes, "flags": extract_flags(notes),
+                     "section": section, "page": page, "raw": norm_space(f"{name} | tier {tier} | {notes}")})
+    if used != len(body):
+        raise ValueError(f"Kaiser WA text outside the ruled rows on page {page}")
+    return rows, norm_space(" ".join(heading)) if heading else section
+
+
+def extract_kaiser_wa_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "kaiser-wa-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            lines = [(*line["bbox"], "".join(s["text"] for s in line["spans"]).strip(),
+                      all(s["color"] == 0xFFFFFF for s in line["spans"] if s["text"].strip()))
+                     for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])]
+            lines = [l for l in lines if l[4]]
+            headers = sorted([l for l in lines if l[4] == "Notes" and l[1] < 60], key=lambda l: l[0])
+            if not headers:
+                stats["skipped_pages"].append(pn)
+                continue
+            drawings = [d["rect"] for d in page.get_drawings()]
+            verticals = sorted(r.x0 for r in drawings if r.width < 1.2 and r.height > 8)
+            found: list[dict[str, Any]] = []
+            for header in headers:
+                notes_x = max(x for x in verticals if x < header[0])
+                tier_x = max(x for x in verticals if x < notes_x - 20)
+                left = max(x for x in verticals if x < tier_x - 80)
+                boundaries = []
+                for r in drawings:
+                    if r.width > 100 and abs(r.x0 - left) < 4:
+                        boundaries.extend([r.y0, r.y1] if r.height >= 3 else [(r.y0 + r.y1) / 2])
+                half, section = parse_kaiser_wa_half(lines, boundaries, (left, tier_x, notes_x, left + 248),
+                                                     header[3] + 3, section, pn)
+                found.extend(half)
+            if not found:
+                raise ValueError(f"Kaiser WA header without rows on page {pn}")
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+# ---------------------------------------------------------------- Aetna Standard Plan Drug Guide
+# A list of preferred products by class, then "formulary removals". No tier, PA or ST is printed.
+
+def _aetna_names(text: str) -> tuple[str, str]:
+    """(product name, exceptions). "(except ...)" lists strengths or NDCs that are NOT the listed item."""
+    pattern = r"\(except(?:[^()]|\([^()]*\))*\)?|\[[^\]]*\]"
+    exceptions = " ".join(m.group(0) for m in re.finditer(pattern, text))
+    return norm_space(re.sub(pattern, " ", text)).strip(" ,"), exceptions
+
+
+def split_outside_brackets(text: str) -> list[str]:
+    """Split a comma list, keeping commas inside (possibly nested) parentheses or brackets."""
+    parts, depth, start = [], 0, 0
+    for i, char in enumerate(text):
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth = max(0, depth - 1)
+        elif char == "," and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+    parts.append(text[start:])
+    return [part.strip() for part in parts if part.strip()]
+
+
+def parse_aetna_category_lines(lines: list[tuple], section: str, page: int) -> tuple[list[dict[str, Any]], str]:
+    """Four columns of entries under bold class headings; a wrapped entry is indented.
+
+    `lines` are (x0, y0, x1, y1, text, bold, white). White text is a category banner or the key.
+    """
+    key = any(l[4] == "Key" and l[6] for l in lines)
+    body = [l for l in lines if (140 if key else 30) < l[1] < 745 and not l[6] and l[4] != "•"]
+    columns: dict[int, list[tuple]] = {}
+    for line in body:
+        columns.setdefault(int((line[0] - 10) // 143.7), []).append(line)
+    entries: list[list[Any]] = []
+    heading: list[str] = []
+    for _number, column in sorted(columns.items()):
+        plain = [l[0] for l in column if not l[5]]
+        base = min(plain) if plain else 0.0
+        for line in sorted(column, key=lambda l: l[1]):
+            if line[5]:
+                heading.append(line[4])
+                continue
+            if heading:
+                section, heading = norm_space(" ".join(heading)), []
+            if line[0] > base + 5 and entries:
+                entries[-1][0] += "\n" + line[4]
+            else:
+                entries.append([line[4], section])
+    rows = []
+    for text, under in entries:
+        source = join_cell(text)
+        name, exceptions = _aetna_names(source)
+        # "(except ...)" leaves some strengths or packs off, so the row cannot refute a non-formulary claim.
+        rows.append({"drug": name, "tier": None, "status": "Listed",
+                     "formularyStatus": "formulary-with-exceptions" if exceptions else "formulary",
+                     "notes": "Listed as a preferred option", "exceptions": exceptions, "flags": [],
+                     "section": under, "page": page, "raw": f"{source} | listed | {under}"})
+    return rows, norm_space(" ".join(heading)) if heading else section
+
+
+def column_lines(words: list[tuple], cuts: list[float]) -> list[tuple]:
+    """(x0, y0, x1, y1, text) from PyMuPDF words, cut where an option column starts.
+
+    A long product name and its first option can share one text line.
+    """
+    groups: dict[tuple, list[tuple]] = {}
+    for word in words:
+        groups.setdefault((word[5], word[6], sum(word[0] >= cut for cut in cuts)), []).append(word)
+    return [(min(w[0] for w in g), min(w[1] for w in g), max(w[2] for w in g), max(w[3] for w in g),
+             " ".join(w[4] for w in g)) for g in groups.values()]
+
+
+def parse_aetna_removal_lines(lines: list[tuple], page: int) -> list[dict[str, Any]]:
+    """Two DRUG NAME(S) | PREFERRED OPTION(S) pairs; a wider line gap starts the next removal."""
+    names = sorted([l for l in lines if l[4] == "DRUG NAME(S)"], key=lambda l: l[0])
+    options = sorted([l for l in lines if l[4] == "PREFERRED OPTION(S)"], key=lambda l: l[0])
+    if len(names) != len(options):
+        raise ValueError(f"Unpaired removal headers on page {page}")
+    rows: list[dict[str, Any]] = []
+    for i, (name_head, option_head) in enumerate(zip(names, options)):
+        start, split = name_head[0] - 3, option_head[0] - 3
+        end = names[i + 1][0] - 3 if i + 1 < len(names) else 612
+        body = sorted([l for l in lines if start <= l[0] < end and name_head[3] + 3 < l[1] < 745], key=lambda l: (l[1], l[0]))
+        items: list[list[tuple]] = []
+        for line in (l for l in body if l[0] < split):
+            if items and line[1] - items[-1][-1][1] <= 15:
+                items[-1].append(line)
+            else:
+                items.append([line])
+        for n, item in enumerate(items):
+            low = item[0][1] - 3
+            high = items[n + 1][0][1] - 3 if n + 1 < len(items) else 745
+            preferred = join_cell("\n".join(l[4] for l in body if l[0] >= split and low <= l[1] < high))
+            if not preferred:
+                raise ValueError(f"Removal without options on page {page}: {item[0][4]}")
+            source = join_cell("\n".join(l[4] for l in item))
+            products: list[str] = []
+            for piece in split_outside_brackets(source):
+                if products and piece[:1].isdigit():  # "capsule 25 mg, 35 mg" is one product
+                    products[-1] += f", {piece}"
+                else:
+                    products.append(piece)
+            for product in products:
+                # "(... only)", "(NDC ...)" and a trailing strength remove some packages or strengths,
+                # not the product.
+                if re.search(r"\(NDCs?\b|\bonly\)|\d\s*(?:mg|mcg|gm)(?:/\d+\s*mL)?$|\d%$", product, re.I):
+                    continue
+                name, exceptions = _aetna_names(product)
+                if not name:
+                    continue
+                rows.append({"drug": name, "tier": None, "status": "Formulary removal",
+                             "formularyStatus": "nonformulary",
+                             "notes": "Formulary removal: covered only when preferred options are not clinically appropriate",
+                             "preferredOptions": preferred, "exceptions": exceptions, "flags": [],
+                             "section": "Formulary removals", "page": page,
+                             "raw": norm_space(f"{product} | formulary removal | printed as {source} | use {preferred}")})
+    return rows
+
+
+def extract_aetna_guide_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "aetna-standard-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            lines = []
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    spans = [s for s in line["spans"] if s["text"].strip()]
+                    if spans:
+                        lines.append((*line["bbox"], norm_space("".join(s["text"] for s in line["spans"])),
+                                      bool(spans[0]["flags"] & 16), all(s["color"] == 0xFFFFFF for s in spans),
+                                      spans[0]["color"]))
+            if any(l[4] == "DRUG NAME(S)" for l in lines):
+                cuts = sorted(l[0] - 3 for l in lines if l[4] == "PREFERRED OPTION(S)")
+                found = parse_aetna_removal_lines(column_lines(page.get_text("words"), cuts), pn)
+            elif sum(l[5] and l[7] == 0x333333 for l in lines) >= 3:  # class headings
+                found, section = parse_aetna_category_lines([l[:7] for l in lines], section, pn)
+            else:  # cover, introduction, the A-Z quick reference (a repeat) and closing notes
+                found = []
+            if not found:
+                stats["skipped_pages"].append(pn)
+                continue
+            rows.extend(found)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return rows, stats
+
+
+KAISER_WA_URL = "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/wa/largegroup-tier-1-2-formulary-wa-en.pdf"
+NYRX_RED = 16711680  # the PDL prints its program marks as red superscripts
+NYRX_WHITE = 16777215
+NYRX_SECTION_RE = re.compile(r"^[IVX]+\.\s")
+NYRX_MARK_NOTES = {
+    "CC": "clinical criteria apply (Coverage Parameters column)", "ST": "step therapy",
+    "F/Q/D": "frequency, quantity or duration limit", "DO": "dose optimization program",
+    "BLTG": "brand less than generic program", "MR": "cost optimization program",
+    "CDRP": "Clinical Drug Review Program", "1": "newly preferred", "2": "newly non-preferred",
+}
+
+
+class NyrxState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.heading = ""
+        self.subheading = ""
+        self.marks: list[str] = []
+        self.open: list[Optional[dict[str, Any]]] = [None, None]  # last product per column
+        self.items: list[dict[str, Any]] = []
+
+
+def nyrx_join(head: str, tail: str) -> str:
+    return head + tail if head.endswith(("-", "/")) else f"{head} {tail}"
+
+
+def parse_nyrx_spans(spans: list[tuple], cols: tuple[float, float, float], state: NyrxState, page: int) -> None:
+    """Read one page's table body. spans: (x0, y0, x1, y1, text, font, size, color); cols: the left
+    edges of the preferred, non-preferred and coverage-parameter columns."""
+    left, mid, right = cols
+    text_spans = [s for s in spans if s[4].strip() and s[7] != NYRX_WHITE]
+    # A class bar runs across the whole table, so its marks can sit over the coverage-parameter column.
+    bars = [(s[1] + s[3]) / 2 for s in text_spans if "Bold" in s[5] and s[6] >= 10.5 and s[0] < right - 3]
+    body = [s for s in text_spans
+            if s[0] < right - 3 or (s[6] < 9 and any(abs(y - (s[1] + s[3]) / 2) < 8 for y in bars))]
+    lines: list[dict[str, Any]] = []
+    for s in sorted((s for s in body if s[6] >= 9), key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        centre = (s[1] + s[3]) / 2
+        bold = "Bold" in s[5] and s[6] >= 10.5
+        column = 0 if s[0] < mid - 3 else 1
+        line = next((l for l in reversed(lines) if abs(l["centre"] - centre) < 4 and l["bold"] == bold
+                     and (bold or l["column"] == column)), None)
+        if line is None:
+            line = {"centre": centre, "bold": bold, "column": column, "spans": [], "marks": []}
+            lines.append(line)
+        line["spans"].append(s)
+    # A mark sits just above its line's centre. One further off wraps onto a line of its own.
+    for s in sorted((s for s in body if s[6] < 9), key=lambda s: (s[1], s[0])):
+        centre = (s[1] + s[3]) / 2
+        heading = next((l for l in lines if l["bold"] and abs(l["centre"] - centre) < 8), None)
+        column = 0 if s[0] < mid - 3 else 1
+        near = [l for l in lines if not l["bold"] and l["column"] == column and abs(l["centre"] - centre) < 6.5]
+        line = heading or (min(near, key=lambda l: abs(l["centre"] - centre)) if near else None)
+        mark = s[4].strip() if s[7] == NYRX_RED else ""
+        if line is None:
+            if not mark:
+                continue
+            line = {"centre": centre, "bold": False, "column": column, "spans": [], "marks": [], "x0": s[0]}
+            lines.append(line)
+        line["marks"].extend(m for m in re.split(r"[,\s]+", mark) if m)
+    for line in sorted(lines, key=lambda l: (l["centre"], l["column"])):
+        parts = sorted(line["spans"], key=lambda s: s[0])
+        text = ""
+        for i, s in enumerate(parts):
+            if i and s[0] - parts[i - 1][2] > 1.5 and not text.endswith(" "):
+                text += " "
+            text += s[4]
+        text = norm_space(re.sub(r"[®™]", " ", text))
+        text = norm_space(re.sub(r"\s+([,)])", r"\1", text).replace("( ", "("))
+        if line["bold"]:
+            state.open = [None, None]
+            if NYRX_SECTION_RE.match(text):
+                state.section = text
+            elif text.startswith("**") or text.endswith("**"):
+                continue  # a note set under a class heading
+            elif (parts[0][0] + parts[-1][2]) / 2 < mid + 60:  # a narrow bar over the two drug columns
+                state.subheading = text
+                state.marks = list(dict.fromkeys(state.marks + line["marks"]))
+            else:
+                state.heading, state.subheading, state.marks = text, "", line["marks"]
+            continue
+        column = line["column"]
+        x0 = parts[0][0] if parts else line["x0"]
+        previous = state.open[column]
+        if not parts or x0 > (left if column == 0 else mid) + 6:  # indented: the product above wraps
+            if previous is None:
+                raise ValueError(f"NYRx continuation without a product on page {page}: {text!r}")
+            if text:
+                previous["drug"] = nyrx_join(previous["drug"], text)
+            previous["marks"].extend(line["marks"])
+            continue
+        if not state.heading:
+            raise ValueError(f"NYRx product before any class heading on page {page}: {text!r}")
+        item = {"page": page, "drug": text, "preferred": column == 0, "marks": list(line["marks"]),
+                "section": " – ".join(p for p in (state.heading, state.subheading) if p),
+                "class_marks": list(state.marks)}
+        state.items.append(item)
+        state.open[column] = item
+
+
+def nyrx_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        marks = list(dict.fromkeys(item["marks"]))
+        unknown = [m for m in marks + item["class_marks"] if m not in NYRX_MARK_NOTES]
+        if unknown:
+            raise ValueError(f"Unknown NYRx mark {unknown} at {item['drug']!r}")
+        preferred = item["preferred"]
+        flags = [flag for mark, flag in (("ST", "ST"), ("F/Q/D", "QL")) if mark in marks]
+        notes = [NYRX_MARK_NOTES[m] for m in marks]
+        # A preferred product needs PA only where the list marks it, or its whole class is in the CDRP.
+        conditions = [NYRX_MARK_NOTES[m] for m in ("CC", "MR", "CDRP")
+                      if preferred and (m in marks or (m == "CDRP" and m in item["class_marks"]))]
+        if conditions:
+            flags.append("PA")
+            notes.insert(0, f"PA condition: {', '.join(conditions)}")
+        if item["class_marks"]:
+            notes.append(f"class heading marks: {', '.join(item['class_marks'])}")
+        raw = " | ".join(filter(None, [item["drug"], "Preferred" if preferred else "Non-preferred",
+                                       " ".join(marks)]))
+        # A CC or ST on the class heading has criteria in the right-hand column that the row does not carry.
+        extra = {"classCriteria": True} if {"CC", "ST"} & set(item["class_marks"]) else {}
+        rows.append(pdl_row(item["drug"], preferred, item["section"], notes, flags, raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_nyrx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """NYRx Preferred Drug List: Preferred | Non-Preferred | Coverage Parameters, ruled by class."""
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "nyrx-pdl-mupdf"
+    state = NyrxState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = [(*s["bbox"], s["text"], s["font"], s["size"], s["color"])
+                     for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]
+                     if s["text"].strip()]
+            heads = sorted((s for s in spans if s[4].strip() == "Preferred Drugs" and s[7] == NYRX_WHITE),
+                           key=lambda s: s[1])
+            if not heads:
+                continue
+            tables = [t for t in page.find_tables().tables if (t.extract()[0][0] or "") == "Preferred Drugs"]
+            if len(tables) != len(heads):
+                raise ValueError(f"NYRx page {pn}: {len(heads)} header rows but {len(tables)} tables")
+            footer = min((s[1] for s in spans if s[4].startswith("1 = Preferred as of")), default=page.rect.height)
+            before = len(state.items)
+            for i, table in enumerate(sorted(tables, key=lambda t: t.bbox[1])):
+                cells = table.rows[0].cells
+                end = heads[i + 1][1] - 2 if i + 1 < len(heads) else footer - 2
+                top = cells[0][3]
+                parse_nyrx_spans([s for s in spans if top - 1 < (s[1] + s[3]) / 2 < end],
+                                 (cells[0][0], cells[1][0], cells[2][0]), state, pn)
+            if len(state.items) > before:
+                stats["table_pages"] += 1
+    rows = nyrx_rows(state.items)
+    stats["layouts"][layout] = len(rows)
+    return rows, stats
+
+
+BCBST_URL = "https://www.bcbst.com/docs/providers/2026-essential-formulary.pdf"
+AETNA_STANDARD_URL = "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf"
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
+    ("NYRx, the Medicaid Drug Program", extract_nyrx_pdf),
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
@@ -3358,91 +5622,148 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Idaho Medicaid Preferred Drug List", extract_idaho_pdf),
     ("Montana Healthcare Programs Preferred Drug List", extract_montana_pdf),
     ("Alaska Medicaid Preferred Drug List (PDL)", extract_alaska_pdf),
+    ("Wisconsin Medicaid, BadgerCare Plus Standard, and SeniorCare Preferred Drug List", extract_wisconsin_pdf),
+    ("The West Virginia Bureau for Medical Services", extract_westvirginia_pdf),
+    ("Nebraska Medicaid Preferred Drug List", extract_nebraska_pdf),
+    ("MaineCare PDL", extract_maine_pdf),
+    ("ACUTE - LONG TERM CARE DRUG LIST", extract_ahcccs_pdf),
+    ("New Mexico Health Care Authority Preferred Drug List (PDL), effective", extract_newmexico_pdf),
+    ("The Connecticut Medicaid Preferred Drug List (PDL) is a", extract_connecticut_pdf),
+    ("Virginia’s Medicaid Pharmacy Benefits Management System", extract_virginia_pdl_pdf),
 ]
 
 
-def detect_state_pdl(path: Path) -> Optional[Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]:
-    """Pick a state PDL reader from the document's own first-page text, so a path or a reissued URL works."""
+def document_head(path: Path) -> str:
+    """The document's own first two pages, which pick a state PDL reader whatever the URL or edition."""
     try:
         import fitz  # type: ignore
     except ImportError:
-        return None
+        return ""
     try:
         with fitz.open(str(path)) as document:
-            head = norm_space(" ".join(document[i].get_text() for i in range(min(2, len(document)))))
+            return norm_space(" ".join(document[i].get_text() for i in range(min(2, len(document)))))
     except Exception as exc:  # not a PDF PyMuPDF can open: the generic reader reports it
         LOG.debug("state PDL detection skipped for %s: %s", path, exc)
-        return None
-    return next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
+        return ""
 
 
-def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    state_reader = detect_state_pdl(path)
+def content_kind(data: bytes) -> str:
+    if data[:5] == b"%PDF-":
+        return "pdf"
+    if b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
+        return "html"
+    return "other"
+
+
+def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]], dict[str, Any]]:
+    """Which reader reads this document, and with what arguments. Add a new list here.
+
+    This function and the tables only it reads are left out of the reader signatures: each cached
+    document records the answer it got, and goes stale when the answer changes. So it must stay a
+    pure lookup on its three arguments; anything else in its body makes it shared code again.
+    """
+    if url in FORMULARYNAV_JSON:
+        conflicting = {"flag_conflicts": True} if url in FORMULARYNAV_CONTRADICTORY else {}
+        return extract_formulary_json, {"expected_name": FORMULARYNAV_JSON[url], **conflicting}
+    if kind == "html":
+        location = urlsplit(url)
+        query = parse_qs(location.query)
+        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
+            return extract_highmark_html, {}
+        return extract_mhdl_html, {}
+    if kind != "pdf":
+        return None, {}
+    state_reader = next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
     if state_reader is not None:
-        return state_reader(path)
-    if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
-        return extract_molina_illinois_pdf(path)
-    if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
-        return extract_illinois_pdf(path)
-    if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
-        return extract_ibx_pdf(path)
-    if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
-        return extract_wellcare_pdf(path)
-    if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
-        return extract_tenncare_pdf(path)
-    if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
-        return extract_maryland_pdf(path)
-    if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
-        return extract_virginia_pdf(path)
-    if source_url in {
+        return state_reader, {}
+    if url in RULED_LIST_PROFILES:
+        return extract_ruled_list_pdf, {"profile": RULED_LIST_PROFILES[url]}
+    if url == PPMCO_URL:
+        return extract_ppmco_pdf, {}
+    if url == BCBST_URL:
+        return extract_bcbst_pdf, {}
+    if url == KAISER_WA_URL:
+        return extract_kaiser_wa_pdf, {}
+    if url == AETNA_STANDARD_URL:
+        return extract_aetna_guide_pdf, {}
+    if url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
+        return extract_molina_illinois_pdf, {}
+    if url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+        return extract_illinois_pdf, {}
+    if url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
+        return extract_ibx_pdf, {}
+    if url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
+        return extract_wellcare_pdf, {}
+    if url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
+        return extract_tenncare_pdf, {}
+    if url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
+        return extract_maryland_pdf, {}
+    if url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
+        return extract_virginia_pdf, {}
+    if url in {
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
     }:
-        return extract_countycare_pdf(path)
-    if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
-        return extract_prime_pdf(path, north_carolina=True)
-    if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
-        return extract_georgia_pdf(path)
-    if source_url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
-        return extract_ohio_pdf(path)
-    if source_url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
-        return extract_ruled_plan_pdf(path, humana=False, caresource=True)
-    if source_url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
-        return extract_texas_pdf(path)
-    if source_url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
-        return extract_florida_pdf(path)
-    if source_url in {
+        return extract_countycare_pdf, {}
+    if url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
+        return extract_prime_pdf, {"north_carolina": True}
+    if url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
+        return extract_georgia_pdf, {}
+    if url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
+        return extract_ohio_pdf, {}
+    if url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
+        return extract_ruled_plan_pdf, {"humana": False, "caresource": True}
+    if url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
+        return extract_texas_pdf, {}
+    if url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
+        return extract_florida_pdf, {}
+    if url in {
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf",
         "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
     }:
-        return extract_prime_pdf(path)
-    if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
-        return extract_ruled_plan_pdf(path, humana=True)
-    if source_url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
-        return extract_ruled_plan_pdf(path, humana=False, california=True)
-    if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
-        return extract_ruled_plan_pdf(path, humana=False)
-    if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
-        return extract_mhdl_pdf(path)
-    if "dc.fhsc.com/" in source_url and "DCRx_PDL_listing.pdf" in source_url:
-        return extract_dc_pdf(path, medicaid=True)
-    if "amerihealthcaritasdc.com/" in source_url and "drug-formulary.pdf" in source_url:
-        return extract_dc_pdf(path, medicaid=False)
-    if "myprime.com/" in source_url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in source_url:
-        return extract_sourcerx_pdf(path)
-    if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:
-        return extract_alabama_pdf(path, medicaid=True)
-    if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
-        return extract_alabama_pdf(path, medicaid=False)
-    if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
-        return extract_kaiser_pdf(path)
-    if source_url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
-        return extract_kaiser_pdf(path, california=True)
-    if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
-        return extract_uhc_pdf(path)
-    if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
-        return extract_uhc_pdf(path, part_d=True)
+        return extract_prime_pdf, {}
+    if url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
+        return extract_ruled_plan_pdf, {"humana": True}
+    if url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
+        return extract_ruled_plan_pdf, {"humana": False, "california": True}
+    if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", url):
+        return extract_ruled_plan_pdf, {"humana": False}
+    if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", url):
+        return extract_mhdl_pdf, {}
+    if "dc.fhsc.com/" in url and "DCRx_PDL_listing.pdf" in url:
+        return extract_dc_pdf, {"medicaid": True}
+    if "amerihealthcaritasdc.com/" in url and "drug-formulary.pdf" in url:
+        return extract_dc_pdf, {"medicaid": False}
+    if "myprime.com/" in url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in url:
+        return extract_sourcerx_pdf, {}
+    if "medicaid.alabama.gov/" in url and "PDL_Reference_Tool" in url:
+        return extract_alabama_pdf, {"medicaid": True}
+    if "bcbsalmedicare.com/" in url and "h0104_chf26_c" in url:
+        return extract_alabama_pdf, {"medicaid": False}
+    if "healthy.kaiserpermanente.org/" in url and "/mas/marketplace-formulary-mas-en.pdf" in url:
+        return extract_kaiser_pdf, {}
+    if url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
+        return extract_kaiser_pdf, {"california": True}
+    if "www.uhcprovider.com/" in url and "/commercial-pdl-jan-2026.pdf" in url:
+        return extract_uhc_pdf, {}
+    if url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
+        return extract_uhc_pdf, {"part_d": True}
+    return extract_generic_pdf, {}
+
+
+def pdf_reader(path: Path, source_url: str = "") -> tuple[Callable[..., Any], dict[str, Any]]:
+    """The reader for this PDF and its extra arguments."""
+    return route(source_url, "pdf", document_head(path))
+
+
+def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    reader, kwargs = pdf_reader(path, source_url)
+    return reader(path, **kwargs)
+
+
+def extract_generic_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """pypdf table layouts, with a PyMuPDF fallback: every PDF no other reader claims."""
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))
@@ -3498,6 +5819,10 @@ def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]],
                         page_rows.append(r)
             else:
                 text = page.extract_text(extraction_mode="layout")
+                if _index_page(text):
+                    pdl_cols = tier_halves = None
+                    stats["skipped_pages"].append(pn)
+                    continue
                 page_rows, pdl_cols = parse_pdlcols_page(text, pdl_cols)
                 layout = "pdlcols"
                 if not page_rows:
@@ -3830,9 +6155,160 @@ def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, An
     return rows, {'layouts': {'highmark-results-html': 1}, 'declared_rows': int(counts[0])}
 
 
+# ---------------------------------------------------------------- signatures
+
+# A reader is a top-level function named extract_<list>_pdf, _html or _json. What only one reader
+# reaches is that reader's. route() and the data only it reads are nobody's: a document records
+# which reader and arguments route() gave it, and is stale once route() answers differently.
+# Everything else (anything two readers reach, functions, imports, loose statements) is shared and
+# stales every cached rows file. All of it is derived from the code.
+READER_NAME_RE = re.compile(r"extract_\w+_(?:pdf|html|json)")
+DYNAMIC_NAMES = {"globals", "locals", "vars", "eval", "exec"}  # lookups no static read can follow
+ROUTE_FUNCTION = "route"
+ROUTE_CALLS = {"urlsplit", "parse_qs", "next", "get", "match", "fullmatch", "search", "startswith", "endswith", "lower"}
+_SIGNATURES: Optional[dict[str, str]] = None
+
+
+def is_pure_lookup(node: ast.AST) -> bool:
+    """Whether a function only reads: nothing it could do besides return an answer."""
+    for child in ast.walk(node):
+        if isinstance(child, (ast.Global, ast.Nonlocal, ast.Delete, ast.AugAssign, ast.Import, ast.ImportFrom)):
+            return False
+        if isinstance(child, (ast.Attribute, ast.Subscript)) and isinstance(child.ctx, (ast.Store, ast.Del)):
+            return False
+        if isinstance(child, ast.Expr) and not isinstance(child.value, ast.Constant):
+            return False
+        if isinstance(child, ast.Call):
+            called = child.func.attr if isinstance(child.func, ast.Attribute) else getattr(child.func, "id", None)
+            if called not in ROUTE_CALLS:
+                return False
+    return True
+
+
+def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
+    """{reader name: hash of its own code plus all shared code}; "none" is shared code alone."""
+    lines = source.split("\n")
+    texts: list[str] = []
+    refs: list[set[str]] = []
+    defined: dict[str, set[int]] = {}
+    readers: dict[str, int] = {}
+    data_units: set[int] = set()
+    routers: set[int] = set()
+    for i, node in enumerate(ast.parse(source).body):
+        first = min([node.lineno, *(d.lineno for d in getattr(node, "decorator_list", []))])
+        texts.append("\n".join(lines[first - 1:node.end_lineno]))
+        refs.append({n.id for n in ast.walk(node) if isinstance(n, ast.Name)})
+        names: set[str] = set()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names = {node.name}
+            if READER_NAME_RE.fullmatch(node.name):
+                readers[node.name] = i
+            elif node.name == ROUTE_FUNCTION and is_pure_lookup(node):
+                routers.add(i)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            names = {n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+            if names:
+                data_units.add(i)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = {(a.asname or a.name).split(".")[0] for a in node.names}
+        for name in names:
+            defined.setdefault(name, set()).add(i)
+
+    def closure(roots: set[int], stop: set[int]) -> set[int]:
+        seen, todo = set(roots), list(roots)
+        while todo:
+            for name in refs[todo.pop()]:
+                for j in defined.get(name, set()) - seen - stop:
+                    seen.add(j)
+                    todo.append(j)
+        return seen
+
+    reach = {name: closure({i}, set()) for name, i in readers.items()}
+    reached = [j for units in reach.values() for j in units]
+    every = set(range(len(texts)))
+    stop = set(readers.values()) | routers
+    routed = routers | (closure(routers, stop) & data_units)
+    shared = closure(every - set(reached) - routed, stop) | {j for j in every if reached.count(j) > 1}
+    if any(r & DYNAMIC_NAMES for r in refs):
+        shared = every
+
+    def digest(units: set[int]) -> str:
+        return sha256_bytes("\n".join([libraries, *(texts[j] for j in sorted(units))]).encode("utf-8"))[:12]
+
+    return {"none": digest(shared), **{name: digest(shared | units) for name, units in reach.items()}}
+
+
+def canonical(value: Any) -> str:
+    """A spelling of a reader argument that is the same in every process and changes with the value."""
+    if value is None or isinstance(value, (bool, int, float, str, bytes)):
+        return repr(value)
+    if isinstance(value, dict):
+        return "{" + ",".join(f"{canonical(k)}:{canonical(v)}" for k, v in value.items()) + "}"
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(canonical(v) for v in value) + "]"
+    if isinstance(value, (set, frozenset)):
+        return "(" + ",".join(sorted(canonical(v) for v in value)) + ")"
+    if isinstance(value, re.Pattern):
+        return f"re({value.pattern!r},{value.flags})"
+    if type(value).__module__ == __name__ and hasattr(value, "__dict__"):
+        return type(value).__name__ + canonical(value.__dict__)
+    raise TypeError(f"route() passes a reader argument with no stable spelling: {type(value).__name__}")
+
+
+def route_stamp(url: str, kind: str, head: str) -> dict[str, str]:
+    reader, kwargs = route(url, kind, head)
+    return {"reader": reader.__name__ if reader else "none", "args": sha256_bytes(canonical(kwargs).encode("utf-8"))[:12]}
+
+
+def route_file(out_dir: Path, sha: str) -> Path:
+    """Beside <sha>.json: what route() was asked and answered when those rows were written."""
+    return out_dir / f"{sha}.route.json"
+
+
+def is_routed_as_recorded(out_dir: Path, sha: str, urls: set[str]) -> bool:
+    try:
+        record = json.loads(route_file(out_dir, sha).read_text())
+        return all(route_stamp(url, record["kind"], record["head"]) == record["route"]
+                   for url in urls | {record["url"]})
+    except (OSError, ValueError, KeyError, TypeError) as exc:  # unrecorded or unreadable: stale
+        LOG.debug("no usable route record for %s: %s", sha, exc)
+        return False
+
+
+def rerouted(out_dir: Path) -> list[str]:
+    """Cached documents (by sha256) that route() would no longer read the way their rows were read."""
+    index_path = out_dir / "index.json"
+    index = json.loads(index_path.read_text()) if index_path.exists() else {}
+    urls: dict[str, set[str]] = {}
+    for url, entry in index.items():
+        urls.setdefault(entry.get("sha256"), set()).add(url)
+    cached = (p.stem for p in out_dir.glob("*.json") if re.fullmatch(r"[0-9a-f]{64}", p.stem))
+    return sorted(sha for sha in cached if not is_routed_as_recorded(out_dir, sha, urls.get(sha, set())))
+
+
+def library_versions() -> str:
+    """The PDF libraries decide the rows too, so an upgrade stales every cache."""
+    found = []
+    for name in ("pypdf", "PyMuPDF"):
+        try:
+            found.append(f"{name}={metadata.version(name)}")
+        except metadata.PackageNotFoundError:
+            found.append(f"{name}=missing")
+    return ";".join(found)
+
+
+def signatures() -> dict[str, str]:
+    global _SIGNATURES
+    if _SIGNATURES is None:
+        _SIGNATURES = reader_signatures(SCRIPT_SOURCE, library_versions())
+    return _SIGNATURES
+
+
 # ---------------------------------------------------------------- driver
 
-def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_formulary_json(data: bytes, expected_name: str,
+                           flag_conflicts: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Group identical NDC products without merging strengths, tiers or utilization gates."""
     document = json.loads(data)
     profile = document.get("Profile_Information") if isinstance(document, dict) else None
@@ -3845,6 +6321,7 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
     groups: dict[tuple, dict[str, Any]] = {}
     ndc_facts: dict[str, tuple] = {}
     tiers: dict[str, int] = {}
+    conflicts: set[str] = set()
     for record in records:
         if not isinstance(record, dict):
             raise ValueError("Invalid formulary drug record")
@@ -3859,7 +6336,9 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
             raise ValueError(f"Missing or non-boolean utilization flag for NDC {ndc}")
         facts = (tier, *(record[k] for k in gates))
         if ndc in ndc_facts and ndc_facts[ndc] != facts:
-            raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+            if not flag_conflicts or len(conflicts | {ndc}) > MAX_CONTRADICTORY_NDCS:
+                raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+            conflicts.add(ndc)
         ndc_facts[ndc] = facts
         tiers[tier] = tiers.get(tier, 0) + 1
         key = (label, *facts)
@@ -3871,9 +6350,15 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
         groups[key]["ndcs"].add(ndc)
     rows = list(groups.values())
     for row in rows:
+        if conflicts & row["ndcs"]:
+            row["requiresPolicyReview"] = True
+            row["reviewReason"] = "the export files this NDC twice with different coverage"
         row["ndcs"] = sorted(row["ndcs"])
-    return rows, {"layouts": {"formularynavigator-json": 1}, "profile": profile,
-                  "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+    stats = {"layouts": {"formularynavigator-json": 1}, "profile": profile,
+             "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+    if conflicts:
+        stats["conflicting_ndcs"] = sorted(conflicts)
+    return rows, stats
 
 
 def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: bool = False) -> None:
@@ -3881,40 +6366,52 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
     rows_file = out_dir / f"{sha}.json"
     if rows_file.exists() and not refresh:
         prev = json.loads(rows_file.read_text())
-        if prev.get("script_signature") == SCRIPT_SIGNATURE:
+        reader_name = prev.get("reader")
+        if (reader_name in signatures() and prev.get("script_signature") == signatures()[reader_name]
+                and is_routed_as_recorded(out_dir, sha, {url})):
             LOG.info("cache hit rows %s (%d rows)", url, len(prev["rows"]))
-            index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"]}
+            index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"],
+                          "reader": reader_name, "script_signature": prev["script_signature"]}
             return
     data = path.read_bytes()
-    if url in FORMULARYNAV_JSON:
-        rows, stats = extract_formulary_json(data, FORMULARYNAV_JSON[url])
-    elif data[:5] == b"%PDF-":
-        rows, stats = extract_pdf(path, source_url=url)
-    elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
-        location = urlsplit(url)
-        query = parse_qs(location.query)
-        if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
-            rows, stats = extract_highmark_html(data.decode('utf-8'))
-        else:
-            rows, stats = extract_mhdl_html(path)
-    else:
+    kind = content_kind(data)
+    head = document_head(path) if kind == "pdf" else ""
+    reader, kwargs = route(url, kind, head)
+    if reader is None:
         rows, stats = [], {"layouts": {}, "note": "unsupported content type"}
+    elif reader is extract_formulary_json:
+        rows, stats = reader(data, **kwargs)
+    elif reader is extract_highmark_html:
+        rows, stats = reader(data.decode('utf-8'))
+    else:
+        rows, stats = reader(path, **kwargs)
     layout = ",".join(sorted(stats.get("layouts", {}))) or "none"
-    out = {"url": url, "sha256": sha, "fetched_at": fetched_at, "script_signature": SCRIPT_SIGNATURE,
-           "layout": layout, "stats": stats, "rows": rows}
+    reader_name = reader.__name__ if reader else "none"
+    stamp = {"reader": reader_name, "script_signature": signatures()[reader_name]}
+    out = {"url": url, "sha256": sha, "fetched_at": fetched_at, **stamp, "layout": layout, "stats": stats, "rows": rows}
+    record = {"url": url, "kind": kind, "head": head, "route": route_stamp(url, kind, head)}
+    route_file(out_dir, sha).unlink(missing_ok=True)  # a half-written pair must read as stale
     rows_file.write_text(json.dumps(out, indent=0, ensure_ascii=False))
-    index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(rows), "layout": layout}
+    route_file(out_dir, sha).write_text(json.dumps(record, ensure_ascii=False))
+    index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(rows), "layout": layout, **stamp}
     LOG.info("extracted %s: %d rows, layout=%s", url, len(rows), layout)
 
 
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sources", nargs="+")
+    ap.add_argument("sources", nargs="*")
+    ap.add_argument("--signatures", action="store_true",
+                    help="print each reader's current signature, and the rerouted documents in --out-dir, as JSON")
     ap.add_argument("--out-dir", default=DEFAULT_OUT)
     ap.add_argument("--refresh", action="store_true", help="re-extract (and re-read bytes)")
     ap.add_argument("--live", action="store_true", help="fetch the current edition instead of the archived copy")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if args.signatures:
+        print(json.dumps({**signatures(), "rerouted": rerouted(Path(args.out_dir))}, sort_keys=True))
+        return 0
+    if not args.sources:
+        ap.error("at least one source is required")
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s %(message)s")
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

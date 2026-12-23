@@ -28,7 +28,7 @@ export interface Reference {
   url: string
   /** The document's own effective/revision date, if shown. */
   effectiveDate?: string
-  /** When we captured it (ISO date). Distinct from effectiveDate (CLAUDE.md). */
+  /** When we captured it (ISO date). Distinct from effectiveDate (AGENTS.md). */
   accessed: string
 }
 
@@ -106,6 +106,8 @@ export interface PreferredAgent {
   sigShort: string
   /** Plain-language reading a patient understands, e.g. "two puffs, morning and night". */
   plainSig: string
+  /** Set by some gathers. The app reads only the record's `boglActive`, so validate() requires that too. */
+  boglActive?: boolean
 }
 
 /** A drug that won't ship clean for this payer/class, with the reason it rejects. */
@@ -121,6 +123,9 @@ export interface PaItem {
   criteriaSourceIds?: string[]
   /** A true coverage barrier; covered higher-tier/non-preferred choices belong in alternatives. */
   outcome: 'pa' | 'step' | 'nonformulary'
+  /** The plan's list prints this drug as preferred, but the reason does not open by saying so.
+   *  preferredAlternatives() lists it with the plan's preferred agents. Omit otherwise. */
+  planPreferred?: true
   /** Short human-readable reason, e.g. "PA required" or "Non-formulary". */
   reason: string
 }
@@ -156,6 +161,12 @@ export interface FormularyRecord {
    * Overrides the keyword scan of preferredRestriction in preferredNeedsPa().
    */
   preferredPaRequired?: boolean
+  /**
+   * The pick needs sign-off for some patients only (an age group, an indication, later refills, an
+   * interaction). preferredNeedsPa() stays false; the card says so and offers the request. A dose
+   * or quantity ceiling alone is not this. preferredRestriction states the condition.
+   */
+  preferredPaConditional?: boolean
   /**
    * True when NO drug in this class appears on the plan's list: either a documented exclusion
    * (e.g. weight-loss drugs) or a class the list doesn't manage (some Medicaid PDLs). preferredAgent

@@ -454,7 +454,21 @@
           ]
         },
         {
-          "drug": "Propranolol tablet and ER capsule; nadolol tablet; labetalol tablet",
+          "drug": "Propranolol tablet and ER capsule",
+          "note": "Preferred, no PA (PDL p.15)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "nadolol tablet",
+          "note": "Preferred, no PA (PDL p.15)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "labetalol tablet",
           "note": "Preferred, no PA (PDL p.15)",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
@@ -548,7 +562,24 @@
           ]
         },
         {
-          "drug": "Betapace and Betapace AF (sotalol) tablets; Sotylize solution",
+          "drug": "Betapace and Betapace AF (sotalol) tablets",
+          "outcome": "pa",
+          "reason": "Not preferred; PA required (PDL p.15)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Non-preferred beta blocker: failed, contraindicated, or intolerant to the preferred beta blockers approved for the diagnosis.",
+            "Therapeutic duplication with another beta blocker: titrating or tapering from it, or a literature-supported medical reason.",
+            "Quantity above the quantity limit: Quantity Limits chapter criteria also apply."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "pa-medicaid-pa-criteria-beta-blockers-2026-11"
+          ]
+        },
+        {
+          "drug": "Sotylize solution",
           "outcome": "pa",
           "reason": "Not preferred; PA required (PDL p.15)",
           "sourceIds": [
@@ -1097,7 +1128,7 @@
       "classId": "arb",
       "preferredAgent": {
         "inn": "Losartan potassium",
-        "brand": "Cozaar",
+        "brand": null,
         "genericAvailable": true,
         "strength": "50 mg tablet",
         "sig": "50 mg once daily (25 mg if volume-depleted or with liver disease); range 25-100 mg/day (label).",
@@ -1186,7 +1217,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Losartan 50 mg tablet is Tier 1 generic with a Quantity Limit flag and a Low-Cost Generic Rx flag. A QL alone is not PA, and the listing does not print the quantity, so none is recorded. Irbesartan, olmesartan and valsartan generics are Tier 1 with QL flags (alternatives). Telmisartan, candesartan, azilsartan and the brand ARBs are Tier 3; valsartan oral solution has a PA flag. ARB-combination products are not listed as alternatives, per the class description. Listing rows read for this class: 43; alternatives shown 13 of 13 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 2. Pick row icons: Tier 1/ Formulary Generic Drug, Quantity Limit, Low-Cost Generic Rx. [Sonnet check 2026-10-28: trimmed lists from 13 alternatives/2 PA items to the first 8/12; full list is in the source pages.]",
+      "verificationNote": "Losartan 50 mg tablet is Tier 1 generic with a Quantity Limit flag and a Low-Cost Generic Rx flag. A QL alone is not PA, and the listing does not print the quantity, so none is recorded. Irbesartan, olmesartan and valsartan generics are Tier 1 with QL flags (alternatives). Telmisartan, candesartan, azilsartan and the brand ARBs are Tier 3; valsartan oral solution has a PA flag. ARB-combination products are not listed as alternatives, per the class description. Listing rows read for this class: 43; alternatives shown 13 of 13 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 2. Pick row icons: Tier 1/ Formulary Generic Drug, Quantity Limit, Low-Cost Generic Rx. [Sonnet check 2026-10-28: trimmed lists from 13 alternatives/2 PA items to the first 8/12; full list is in the source pages.] [Audit 2026-12-23: the pick is the formulary generic (Tier 1); brand Cozaar is listed non-formulary, so the pick names no brand]",
       "sourceIds": [
         "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
       ],

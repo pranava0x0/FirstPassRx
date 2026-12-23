@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ClassMeta, FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import { useGuide } from '../lib/formulary'
-import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
+import { brandCash, goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt, type PickCash } from '../lib/cash'
+import { alternativeRequiredBrand } from '../lib/requiredBrand'
 import { appealWindow, buildAppealLetter, buildPrescriberAppeal } from '../lib/appealLetter'
 import { useCopyToClipboard } from '../lib/clipboard'
 import { paDraftKey, usePaDraft } from '../lib/paDrafts'
@@ -63,7 +64,8 @@ export function PrescribeOptions({
 
   const alternates: Row[] = (record.alternatives ?? []).map((alt) => ({
     drug: alt.drug,
-    role: roleOf(`${alt.drug} ${alt.note ?? ''}`),
+    // A note saying the plan takes the brand names the generic too; the badge follows the brand.
+    role: alternativeRequiredBrand(alt.drug, alt.note) ? 'Brand' : roleOf(`${alt.drug} ${alt.note ?? ''}`),
     cost: alt.note ?? 'covered',
     cashName: alt.drug,
     type: 'alternative',
@@ -103,12 +105,20 @@ export function PrescribeOptions({
       
       <div className="rx-cards-list">
         {rows.map((row, i) => {
-          // Alternatives carry their strength/form in the product label. Apply the same
-          // mismatch checks as the preferred pick before showing an amount or pinned link.
-          const costPlusHref = costPlusUrl(row.cashName, row.cashName)
-          const goodRxPoint = row.type === 'alternative' ? goodRxPrice(row.cashName, row.cashName) : null
-          const costPlusPoint = row.type === 'alternative' ? costPlusPrice(row.cashName, row.cashName) : null
-          const capturedAt = pricesCapturedAt(row.cashName)
+          // Listings carry their strength/form in the product label. Apply the same mismatch checks as
+          // the preferred pick before showing an amount or pinned link. One the plan takes as the brand
+          // shows the brand's own price or link, never the generic's. A drug behind PA or step gets the
+          // boxes only when a price was captured for it; a nonformulary one gets none.
+          const listed = row.paItem?.outcome !== 'nonformulary'
+          const brand = listed ? alternativeRequiredBrand(row.drug, row.cost) : undefined
+          const found: PickCash | null = !listed ? null : brand ? brandCash(brand, row.cashName) : {
+            goodRxHref: goodRxUrl(row.cashName, row.cashName),
+            goodRx: goodRxPrice(row.cashName, row.cashName),
+            costPlusHref: costPlusUrl(row.cashName, row.cashName),
+            costPlus: costPlusPrice(row.cashName, row.cashName),
+            capturedAt: pricesCapturedAt(row.cashName),
+          }
+          const cash = row.type === 'alternative' || found?.goodRx || found?.costPlus ? found : null
           return (
             <div key={row.drug} className={`rx-option-card is-${row.type}`}>
             <div className="rx-option-card__header">
@@ -118,15 +128,9 @@ export function PrescribeOptions({
             <p className="rx-option-card__cost">
               <strong>Coverage:</strong> {cleanNote(row.cost)}
             </p>
-            {row.type === 'alternative' ? (
-              <CashPriceBoxes
-                goodRxHref={goodRxUrl(row.cashName, row.cashName)}
-                goodRx={goodRxPoint}
-                costPlusHref={costPlusHref}
-                costPlus={costPlusPoint}
-                capturedAt={capturedAt}
-              />
-            ) : (
+            {cash ? <CashPriceBoxes {...cash} /> : null}
+            {/* A blocked drug keeps its citation beside any price. */}
+            {row.type === 'barrier' ? (
               <div className="rx-option-card__footer">
                 <span className="rx-option-card__label">Details:</span>
                 <span className="rx-option-card__links">
@@ -144,7 +148,7 @@ export function PrescribeOptions({
                   ))}
                 </span>
               </div>
-            )}
+            ) : null}
             {onCompare && <button className="desk-action" onClick={()=>onCompare(row.drug)}>Compare plans</button>}
             {row.type === 'barrier' && row.paItem && drugClass ? (
               <AppealAction

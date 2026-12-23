@@ -1,0 +1,296 @@
+{
+  "id": "ct-acid-reflux",
+  "label": "CT · Acid reflux & ulcers",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "acid-reflux",
+  "topic": "Acid reflux & ulcers",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "ppi",
+      "name": "Proton pump inhibitors",
+      "shortName": "PPI",
+      "plainName": "Acid blocker (PPI)",
+      "description": "Proton pump inhibitors: omeprazole (Prilosec), pantoprazole (Protonix), esomeprazole (Nexium), lansoprazole (Prevacid, SoluTab), rabeprazole (Aciphex), dexlansoprazole (Dexilant), omeprazole/sodium bicarbonate (Zegerid, Konvomep). Capsules, tablets, packets and suspensions. Not H2 blockers or vonoprazan.",
+      "plainDescription": "A once-a-day pill that shuts down most stomach acid. Used for reflux, ulcers and to protect the stomach.",
+      "indication": "GERD, erosive esophagitis, ulcers, H. pylori",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "pcab",
+      "name": "Potassium-competitive acid blocker",
+      "shortName": "P-CAB",
+      "plainName": "Newer acid blocker (vonoprazan)",
+      "description": "Vonoprazan (Voquezna tablets; Voquezna Triple Pak and Dual Pak for H. pylori). Brand only, no generic. Usually a step after PPIs. If the plan lists no vonoprazan, that is the finding: pick Voquezna as the reference product and record the barrier.",
+      "plainDescription": "A newer brand-name acid blocker, used when the usual acid pills haven't worked.",
+      "indication": "Erosive esophagitis, heartburn from GERD, H. pylori",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "h2ra",
+      "name": "H2 blockers",
+      "shortName": "H2RA",
+      "plainName": "Milder acid reducer (H2 blocker)",
+      "description": "Histamine-2 receptor antagonists: famotidine (Pepcid; tablets, suspension), cimetidine, nizatidine. Prescription strengths. Not PPIs.",
+      "plainDescription": "A milder acid pill, often taken at bedtime or as needed.",
+      "indication": "Reflux, ulcers",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "ppi",
+      "preferredAgent": {
+        "inn": "Pantoprazole sodium delayed-release tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "40 mg",
+        "sig": "40 mg by mouth once daily, with or without food, swallowed whole: up to 8 weeks for erosive esophagitis, with a further 8 weeks if not healed (label).",
+        "sigShort": "40 mg daily",
+        "plainSig": "One tablet once a day. Swallow it whole."
+      },
+      "preferredRestriction": "On the state Optimal Dose List: PA only above 1/day may apply.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Omeprazole capsule (Rx)",
+          "note": "Preferred, no PA printed (PDL p. 7); on the state Optimal Dose List: PA only above 1/day may apply",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Esomeprazole capsule",
+          "note": "Preferred, no PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Nexium packet suspension",
+          "note": "Preferred brand (bold); its generic is not preferred. No PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Protonix suspension",
+          "note": "Preferred brand (bold); its generic is not preferred. No PA printed (PDL p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Esomeprazole suspension packet (generic of Nexium)",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; the brand is preferred over its generic (PDL p. 1, p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Pantoprazole suspension (generic of Protonix)",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; the brand is preferred over its generic (PDL p. 1, p. 7)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 7); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
+      "verification": "verified",
+      "verificationNote": "PDL p. 7 lists PROTON PUMP INHIBITORS (STEP THERAPY CATEGORY): esomeprazole 20 and 40 mg capsule, Nexium packet (bold), omeprazole capsule, pantoprazole tablet and Protonix suspension (bold), all preferred-list rows. No strength is printed for pantoprazole; 40 mg is the labeled tablet strength. Vonoprazan is in its own class. [Review 2026-12-23: the green rows are preferred drugs in a step therapy category, not step items] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: Pantoprazole tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA.] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
+    },
+    {
+      "classId": "pcab",
+      "preferredAgent": {
+        "inn": "Vonoprazan (Voquezna) tablet",
+        "brand": "Voquezna",
+        "genericAvailable": false,
+        "strength": "10 mg",
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
+      },
+      "preferredRestriction": "PA required: the state drug search file (10/21/2026) lists Voquezna as non-preferred (Provider Bulletin 2025-59 p. 2). The PDL does not print it.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Non-preferred: PA required",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Searched all eight pages for vonoprazan, Voquezna, Voquezna Triple Pak and Dual Pak: none printed. Voquezna is the class reference; 10 mg is the labeled heartburn strength. [Review 2026-12-23: removed noCoveredAgent and the unsupported state-exclusion wording] [Review 2026-12-23: the drug search file lists Voquezna, Dual Pak and Triple Pak as non-preferred, so coverage is with PA.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": true
+    },
+    {
+      "classId": "h2ra",
+      "preferredAgent": {
+        "inn": "Famotidine tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mg",
+        "sig": "GERD: 20 mg by mouth twice daily for up to 6 weeks. Duodenal ulcer: 40 mg once daily at bedtime or 20 mg twice daily for up to 8 weeks. Gastric ulcer: 40 mg once daily at bedtime (label).",
+        "sigShort": "20 mg BID (GERD)",
+        "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Famotidine suspension",
+          "note": "Preferred, no PA (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 4 HISTAMINE II RECEPTOR BLOCKER: FAMOTIDINE TABLET (not CHEW) (Rx and OTC) and FAMOTIDINE SUSPENSION are unshaded (preferred), with no PA or step text. No strength is printed; 20 mg is the labeled usual GERD dose. Cimetidine and nizatidine are not printed.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-step-pa-form-2026-07",
+      "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

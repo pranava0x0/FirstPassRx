@@ -221,7 +221,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from Table 15 (Hypnotics). Zolpidem 10 mg generic row carries Ambien brand with '#' flag, meaning generic payable and brand needs PA. Quantity limits are the thresholds printed on each row; QL-only is not treated as PA, PA is shown where printed as PA with a threshold. [Sonnet check 2026-10-22: Table 15 and drug list print zolpidem 10 mg as 'PA - < 6 years and PA > 1 unit/day' (5 mg: > 1.5 units/day); eszopiclone, zaleplon and Ambien CR the same; ramelteon (Rozerem BP) only > 1 unit/day. Earlier restriction omitted the under-6 clause. QL alone is not PA. Verified.] [2026-10-22 review: default strength set to the FDA-labeled 5 mg starting dose for women and older adults.]",
+      "verificationNote": "Read directly from Table 15 (Hypnotics). Zolpidem 10 mg generic row carries Ambien brand with '#' flag, meaning generic payable and brand needs PA. Quantity limits are the thresholds printed on each row; QL-only is not treated as PA, PA is shown where printed as PA with a threshold. [Sonnet check 2026-10-22: Table 15 and drug list print zolpidem 10 mg as 'PA - < 6 years and PA > 1 unit/day' (5 mg: > 1.5 units/day); eszopiclone, zaleplon and Ambien CR the same; ramelteon (Rozerem BP) only > 1 unit/day. Earlier restriction omitted the under-6 clause. QL alone is not PA. Verified.] [2026-10-22 review: default strength set to the FDA-labeled 5 mg starting dose for women and older adults.] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
       "sourceIds": [
         "masshealth-next11-2026-10-t15"
       ],
@@ -232,7 +232,9 @@
         "masshealth-next11-2026-10-t15"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "masshealth"
+      "payerId": "masshealth",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "dora",
@@ -492,7 +494,7 @@
       ],
       "stepTherapy": "Psychiatric-use PA criteria for PA-required benzodiazepines: inadequate response (at least 4 weeks) or adverse reaction to three agents including at least one SSRI and one SNRI, or contraindication to listed agents including buspirone, gabapentinoids, mirtazapine, SNRI, SSRI, TCA, Trintellix, vilazodone (MHDL Table 69 text).",
       "verification": "verified",
-      "verificationNote": "Alprazolam tablet chosen as the most commonly written generic benzodiazepine; adult coverage conflicts between the class table and the drug list (see preferredRestriction). Table title on the MHDL page is 'Antianxiety Agents, Barbiturates and Benzodiazepines' (table id 234, brief lists it as Table 69). Hydroxyzine from drug list only (not in table). Strength and sig are label dosing. [Sonnet check 2026-10-22: Table 69 (id 234) and drug list print alprazolam tablet (Xanax # brand row) as 'PA - < 6 years' with no quantity limit, so adults and children 6+ have no PA; the earlier 'conflict' was HTML stripping. Alprazolam solution and lorazepam solution are 'PA - < 6 years and >= 13 years'. Hydroxyzine dropped (not a benzodiazepine, not in Table 69); buspirone tablet is age-only PA, capsule plain PA. Verified.] [2026-10-22 review: sig replaced with label dosing by indication/titration.]",
+      "verificationNote": "Alprazolam tablet chosen as the most commonly written generic benzodiazepine; adult coverage conflicts between the class table and the drug list (see preferredRestriction). Table title on the MHDL page is 'Antianxiety Agents, Barbiturates and Benzodiazepines' (table id 234, brief lists it as Table 69). Hydroxyzine from drug list only (not in table). Strength and sig are label dosing. [Sonnet check 2026-10-22: Table 69 (id 234) and drug list print alprazolam tablet (Xanax # brand row) as 'PA - < 6 years' with no quantity limit, so adults and children 6+ have no PA; the earlier 'conflict' was HTML stripping. Alprazolam solution and lorazepam solution are 'PA - < 6 years and >= 13 years'. Hydroxyzine dropped (not a benzodiazepine, not in Table 69); buspirone tablet is age-only PA, capsule plain PA. Verified.] [2026-10-22 review: sig replaced with label dosing by indication/titration.] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
       "sourceIds": [
         "masshealth-next11-2026-10-t234",
         "masshealth-next11-2026-10-druglist"
@@ -505,7 +507,9 @@
         "masshealth-next11-2026-10-t234"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "masshealth"
+      "payerId": "masshealth",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "z-drug",
@@ -893,7 +897,14 @@
           ]
         },
         {
-          "drug": "Hydroxyzine HCl tablets, syrup and hydroxyzine pamoate capsules",
+          "drug": "Hydroxyzine HCl tablets, syrup",
+          "note": "Tier 1 ($), no PA printed (p. 60)",
+          "sourceIds": [
+            "tufts-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Hydroxyzine pamoate capsules",
           "note": "Tier 1 ($), no PA printed (p. 60)",
           "sourceIds": [
             "tufts-next11-2026-10"

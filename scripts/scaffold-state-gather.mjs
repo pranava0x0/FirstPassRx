@@ -2,7 +2,7 @@
 // one Medicaid document set read by agents, plus the national UnitedHealthcare commercial PDL and
 // Humana Premier Rx PDP records exported from Kentucky (same documents in every state).
 //
-//   node scripts/scaffold-state-gather.mjs --state=IN --src=<dir with the downloaded documents> [--date=YYYY-MM-DD] [--no-national]
+//   node scripts/scaffold-state-gather.mjs --state=IN --src=<dir with the downloaded documents> [--date=YYYY-MM-DD] [--no-national] [--dir=<out>]
 //
 // Inputs (committed, so a later session does not depend on a gitignored checkpoint dir):
 //   scripts/data/gather/state-sources.json   per state: region, Medicaid payer metadata, documents + reader notes
@@ -31,14 +31,14 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
-function fill(template, vars) {
+export function fill(template, vars) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`template variable ${k} has no value`);
     return vars[k];
   });
 }
 
-function sourceSection(cfg, st) {
+export function sourceSection(cfg, st) {
   const lines = [];
   const m = cfg.medicaid;
   lines.push(`payerId \`${m.id}\` — ${m.name}. ${cfg.medicaidNote}`);
@@ -62,7 +62,7 @@ function sourceSection(cfg, st) {
 // the prose is retargeted; ids, source ids and URLs are left alone.
 const UHC_E_CARVE_OUT = new Set(['CT', 'NJ', 'NY']);
 const PROSE_KEYS = new Set(['verificationNote', 'reason', 'note', 'preferredRestriction', 'tier', 'boglNote', 'stepTherapy']);
-function retargetStateProse(file, state, region) {
+export function retargetStateProse(file, state, region) {
   if (UHC_E_CARVE_OUT.has(state)) {
     throw new Error(`${state} is a UnitedHealthcare "E" carve-out state: remap E items to PA by hand (docs/daily-burndown.md) instead of exporting Kentucky's records`);
   }
@@ -97,7 +97,8 @@ function main() {
   const cfg = sources[state];
   if (!cfg) throw new Error(`no entry for ${state} in scripts/data/gather/state-sources.json`);
   const st = state.toLowerCase();
-  const dir = path.join(ROOT, 'data-gathering', `${st}-all-${date}`);
+  // --dir: scaffold somewhere else (tests); the default is the gitignored gather folder.
+  const dir = arg('dir') ? path.resolve(arg('dir')) : path.join(ROOT, 'data-gathering', `${st}-all-${date}`);
   fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
 
   for (const doc of cfg.documents) {

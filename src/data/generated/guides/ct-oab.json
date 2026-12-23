@@ -1,0 +1,240 @@
+{
+  "id": "ct-oab",
+  "label": "CT · Overactive bladder",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "oab",
+  "topic": "Overactive bladder",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "oab-antimuscarinic",
+      "name": "Antimuscarinics for overactive bladder",
+      "shortName": "ANTIMUSC",
+      "plainName": "Bladder pill (oxybutynin type)",
+      "description": "Oxybutynin IR/ER/patch/gel, tolterodine IR/ER, solifenacin, darifenacin, trospium IR/ER, fesoterodine (Toviaz).",
+      "plainDescription": "A daily pill to calm an overactive bladder.",
+      "indication": "Overactive bladder",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "oab-beta3",
+      "name": "Beta-3 agonists for overactive bladder",
+      "shortName": "BETA-3",
+      "plainName": "Bladder pill (Myrbetriq type)",
+      "description": "Mirabegron (Myrbetriq, generic mirabegron ER) and vibegron (Gemtesa).",
+      "plainDescription": "A newer daily bladder pill with fewer dry-mouth and memory side effects.",
+      "indication": "Overactive bladder",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "oab-antimuscarinic",
+      "preferredAgent": {
+        "inn": "Oxybutynin chloride (immediate-release) tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg two to three times daily (label).",
+        "sigShort": "5 mg BID-TID",
+        "plainSig": "One pill two or three times a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Oxybutynin chloride ER tablet",
+          "note": "Preferred, no PA printed (PDL p. 3); on the state Optimal Dose List: PA only above 1/day may apply",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Solifenacin tablet",
+          "note": "Preferred, no PA printed (PDL p. 3); on the state Optimal Dose List: PA only above 1/day may apply",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Fesoterodine ER tablet (Toviaz generic)",
+          "note": "Preferred, no PA printed (PDL p. 3); PA only above 1/day of 4 mg (Optimal Dose List)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Tolterodine",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Bladder Relaxant Preparations outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Trospium",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Bladder Relaxant Preparations outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Darifenacin",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Bladder Relaxant Preparations outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Oxybutynin 'SOLUTION, TABLET (not 2.5MG)' is printed on PDL p. 3 under Bladder relaxant preparations with no PA marker; the 5 mg IR tablet is the label starting strength. Oxybutynin ER, solifenacin and fesoterodine ER are printed in the same section (p. 3). Tolterodine, trospium and darifenacin are not printed. Under the PDL bulletin (p. 1), the new clinical PA applies to non-preferred agents in Bladder Relaxant Preparations, so non-listed antimuscarinics carry clinical PA. [Review 2026-12-23: split the combined PA entry; the p. 1 bulletin box names Bladder Relaxant Preparations] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "oab-beta3",
+      "preferredAgent": {
+        "inn": "Mirabegron ER",
+        "brand": "Myrbetriq",
+        "genericAvailable": true,
+        "strength": "25 mg ER tablet",
+        "sig": "25 mg once daily; may increase to 50 mg after 4 to 8 weeks (label).",
+        "sigShort": "25 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": "On the state Optimal Dose List: PA only above 1/day may apply.",
+      "boglActive": true,
+      "boglNote": "Prescribe brand Myrbetriq: the PDL prints it in bold (p. 3), which means the brand is preferred and generic mirabegron ER is not (p. 1).",
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Generic mirabegron ER (generic equivalent of Myrbetriq)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 1 legend; brand printed in bold on p. 3)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Gemtesa (vibegron)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Bladder Relaxant Preparations outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "MYRBETRIQ ER TABLET is printed in bold on PDL p. 3, the bold marker the legend on p. 1 defines as a preferred brand-name medication with a non-preferred generic equivalent. Bold was confirmed from the PDF font, not inferred from the text. Generic mirabegron ER is not printed as preferred. Vibegron (Gemtesa) is not printed and is not listed as an alternative; it falls under the PDL bulletin's clinical PA for Bladder Relaxant Preparations. [Review 2026-12-23: BOGL holds: generic mirabegron ER 25 and 50 mg tablets are sold (docs/generic-switch-audit.md)] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

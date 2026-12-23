@@ -168,9 +168,9 @@
         "brand": "Ventolin HFA",
         "genericAvailable": true,
         "strength": "90 mcg/actuation HFA inhaler",
-        "sig": "Inhale as needed for bronchospasm (standard label dosing)",
-        "sigShort": "PRN",
-        "plainSig": "A quick-relief inhaler for sudden breathing trouble."
+        "sig": "2 puffs (90 mcg each) by mouth every 4 to 6 hours as needed for wheeze or shortness of breath; for exercise-induced bronchospasm, 2 puffs 15 to 30 minutes before exercise (label).",
+        "sigShort": "2 puffs q4-6h PRN",
+        "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -288,7 +288,8 @@
           "reason": "Preferred (lower copay) but PA required for patients over 13 years (p.74); no PA flag at 13 and under",
           "sourceIds": [
             "ga-medicaid-newtopics-2026-10"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Fluticasone propionate diskus generic",
@@ -337,9 +338,9 @@
         "brand": "Advair Diskus",
         "genericAvailable": false,
         "strength": "100/50 mcg/inhalation powder (Diskus)",
-        "sig": "Inhale 1 blister twice daily (standard label dosing)",
+        "sig": "1 inhalation by mouth twice daily, about 12 hours apart (100/50, 250/50 or 500/50 mcg); rinse mouth after use (label).",
         "sigShort": "1 inh BID",
-        "plainSig": "One daily-use inhaler that combines the steroid with a long-acting opener."
+        "plainSig": "One breath from the inhaler twice a day; rinse your mouth after."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -417,9 +418,9 @@
         "brand": "Spiriva HandiHaler",
         "genericAvailable": true,
         "strength": "18 mcg inhalation capsule (HandiHaler)",
-        "sig": "Inhale contents of 1 capsule once daily via HandiHaler (standard label dosing)",
-        "sigShort": "1 cap daily",
-        "plainSig": "A once-daily opener used mainly for COPD, not a rescue inhaler."
+        "sig": "Inhale the contents of 1 capsule (18 mcg) once daily, using 2 inhalations from the HandiHaler per capsule; do not swallow the capsules (label).",
+        "sigShort": "1 cap inh QD",
+        "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -483,9 +484,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "90 mcg/actuation HFA inhaler",
-        "sig": "2 puffs by mouth every 4-6 hours as needed for wheezing (label dosing)",
+        "sig": "2 puffs (90 mcg each) by mouth every 4 to 6 hours as needed for wheeze or shortness of breath; for exercise-induced bronchospasm, 2 puffs 15 to 30 minutes before exercise (label).",
         "sigShort": "2 puffs q4-6h PRN",
-        "plainSig": "Two puffs when you can't breathe, up to every 4 to 6 hours."
+        "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -506,19 +507,21 @@
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Tier 2, ST; QL (2 EA per 180 days) (PDF p.9)",
+          "outcome": "step",
+          "reason": "Tier 2, ST; QL (2 EA per 180 days) (PDF p.9)",
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Albuterol HFA inhaler: tier 1, QL (4 EA per 90 days) (PDF p.8). Printed page = PDF page minus 3. [Sonnet check 2026-10-21: rewrote a garbled note; levalbuterol tartrate row (p.9) prints no dosage form, so the 'inhalation solution' label was unsupported and was removed.] [Strength 2026-11-04: list names no strength (\"Strength not printed on PDL; standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Albuterol HFA inhaler: tier 1, QL (4 EA per 90 days) (PDF p.8). Printed page = PDF page minus 3. [Sonnet check 2026-10-21: rewrote a garbled note; levalbuterol tartrate row (p.9) prints no dosage form, so the 'inhalation solution' label was unsupported and was removed.] [Strength 2026-11-04: list names no strength (\"Strength not printed on PDL; standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "caresource-ga-newtopics-2026-10"
       ],
@@ -605,9 +608,9 @@
       "alternatives": [],
       "paRequired": [
         {
-          "drug": "Fluticasone propionate-salmeterol blister 100-50 mcg/dose (tier 1)",
+          "drug": "Fluticasone propionate-salmeterol blister 100-50 mcg/dose",
           "outcome": "step",
-          "reason": "ST; QL (2 EA per 1 day) (PDF p.9); step protocol not printed",
+          "reason": "ST; QL (2 EA per 1 day) (PDF p.9); step protocol not printed; tier 1",
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]
@@ -659,7 +662,7 @@
         "brand": "Spiriva Respimat",
         "genericAvailable": false,
         "strength": "2.5 mcg/actuation (Respimat)",
-        "sig": "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations (1.25 mcg each) once daily (label).",
+        "sig": "COPD: 2 inhalations (2.5 mcg each) once daily. Asthma: 2 inhalations once daily from the 1.25 mcg inhaler (label).",
         "sigShort": "2 inh QD",
         "plainSig": "Two puffs once a day."
       },
@@ -814,9 +817,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "100/50 mcg/inhalation powder (Diskus)",
-        "sig": "Use as directed on the label (dose not printed on the plan list).",
-        "sigShort": "As directed on label",
-        "plainSig": "Take exactly as your prescriber tells you."
+        "sig": "1 inhalation by mouth twice daily, about 12 hours apart (100/50, 250/50 or 500/50 mcg); rinse mouth after use (label).",
+        "sigShort": "1 inh BID",
+        "plainSig": "One breath from the inhaler twice a day; rinse your mouth after."
       },
       "preferredRestriction": "QL applies; no PA listed (p.15)",
       "boglActive": false,
@@ -1257,7 +1260,7 @@
       },
       "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is marked \"E\" (may be excluded/subject to PA), so the brand is effectively the cleaner-covered option in this class on this PDL.",
       "boglActive": true,
-      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL.",
+      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic.",
       "alternatives": [
         {
           "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol, LAMA/LABA combo)",
@@ -1319,7 +1322,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
       "sourceIds": [
         "uhc-md-inhalers-source-2026-07-07"
       ],
@@ -1424,13 +1427,13 @@
       "preferredAgent": {
         "inn": "Budesonide-formoterol",
         "brand": "SYMBICORT",
-        "genericAvailable": false,
+        "genericAvailable": true,
         "strength": "80-4.5 mcg/actuation HFA aerosol (160-4.5 mcg also listed)",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "This list names only brand Symbicort, not generic budesonide-formoterol. Write Symbicort, or check the plan before switching.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 3, QL 30.6 per 30 days",
@@ -1446,7 +1449,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)]",
+      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Audit 2026-12-23: a generic is sold; the note says what the list prints]",
       "sourceIds": [
         "humana-premier-rx-pdp-newtopics-2026-10"
       ],

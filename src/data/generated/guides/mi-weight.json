@@ -211,68 +211,82 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "PDL Preferred Agent (p.100)",
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Benzphetamine (generic)",
-          "note": "PDL Preferred, p.100; CF p.31 age edit + PA",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31 age edit + PA",
           "sourceIds": [
             "mi-medicaid-newtopics-2026-10-pdl",
             "mi-medicaid-newtopics-2026-10-cf"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Diethylpropion IR and ER (generic)",
-          "note": "PDL Preferred, p.100; CF p.31 age edit + PA",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31 age edit + PA",
           "sourceIds": [
             "mi-medicaid-newtopics-2026-10-pdl",
             "mi-medicaid-newtopics-2026-10-cf"
-          ]
-        },
-        {
-          "drug": "Phendimetrazine IR and ER (generic)",
-          "note": "PDL Preferred, p.100; CF p.31-32 age edit + PA",
-          "sourceIds": [
-            "mi-medicaid-newtopics-2026-10-pdl",
-            "mi-medicaid-newtopics-2026-10-cf"
-          ]
-        },
-        {
-          "drug": "Orlistat (generic) and Xenical (brand)",
-          "note": "PDL Preferred, p.100; CF p.92 age edit + PA + QL",
-          "sourceIds": [
-            "mi-medicaid-newtopics-2026-10-pdl",
-            "mi-medicaid-newtopics-2026-10-cf"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Adipex-P (brand phentermine)",
-          "note": "PDL Preferred, p.100; CF p.31 age edit + PA",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31 age edit + PA",
           "sourceIds": [
             "mi-medicaid-newtopics-2026-10-pdl",
             "mi-medicaid-newtopics-2026-10-cf"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Lomaira (brand phentermine 8 mg)",
-          "note": "PDL Preferred, p.100; CF p.31 age edit + PA",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31 age edit + PA",
           "sourceIds": [
             "mi-medicaid-newtopics-2026-10-pdl",
             "mi-medicaid-newtopics-2026-10-cf"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Phentermine/topiramate ER (generic)",
-          "note": "PDL Preferred, p.100; CF p.31 age edit + PA",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31 age edit + PA",
           "sourceIds": [
             "mi-medicaid-newtopics-2026-10-pdl",
             "mi-medicaid-newtopics-2026-10-cf"
-          ]
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Orlistat (generic) and Xenical (brand)",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.92 age edit + PA + QL",
+          "sourceIds": [
+            "mi-medicaid-newtopics-2026-10-pdl",
+            "mi-medicaid-newtopics-2026-10-cf"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Phendimetrazine IR and ER (generic)",
+          "outcome": "pa",
+          "reason": "PDL Preferred, p.100; CF p.31-32 age edit + PA",
+          "sourceIds": [
+            "mi-medicaid-newtopics-2026-10-pdl",
+            "mi-medicaid-newtopics-2026-10-cf"
+          ],
+          "planPreferred": true
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.99-100 and CF pp.31-32, 92 directly. No oral anti-obesity agent is listed as non-preferred. Contrave (naltrexone/bupropion) is on neither document, and Qsymia brand is absent (generic phentermine/topiramate is listed). The CF does not claim a complete list (p.2), so Contrave is not recorded as excluded; confirm with plan. Strength and sig are standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: Preferred-agent PA confirmed on CF pp.32, 92. Contrave and brand Qsymia are absent from both documents (generic phentermine/topiramate is listed). Phentermine/topiramate kept as it is a taxonomy agent; kept partial.]",
+      "verificationNote": "Read PDL pp.99-100 and CF pp.31-32, 92 directly. No oral anti-obesity agent is listed as non-preferred. Contrave (naltrexone/bupropion) is on neither document, and Qsymia brand is absent (generic phentermine/topiramate is listed). The CF does not claim a complete list (p.2), so Contrave is not recorded as excluded; confirm with plan. Strength and sig are standard label dosing, not printed on the PDL. [Sonnet check 2026-10-21: Preferred-agent PA confirmed on CF pp.32, 92. Contrave and brand Qsymia are absent from both documents (generic phentermine/topiramate is listed). Phentermine/topiramate kept as it is a taxonomy agent; kept partial.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mi-medicaid-newtopics-2026-10-pdl",
         "mi-medicaid-newtopics-2026-10-cf"
@@ -293,10 +307,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg (standard label dosing; not printed on list)",
-        "sig": "Inject 2.4 mg under the skin once weekly (standard label dosing; not printed on list)",
-        "sigShort": "2.4 mg SC weekly",
-        "plainSig": "A weekly shot for weight loss."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-loss drug appears on this plan's 2026 list; weight-loss drugs fall under the excluded lifestyle-drug category (PDF p. 5). Coverage likely excluded (confirm with plan).",
       "boglActive": false,
@@ -417,10 +431,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg",
-        "sig": "2.4 mg by subcutaneous injection once weekly (chronic weight management labeling)",
-        "sigShort": "2.4 mg SC weekly",
-        "plainSig": "A weekly shot for weight loss."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-loss GLP-1 (Wegovy, Zepbound, Saxenda) appears on this plan's 2026 PDL; coverage likely excluded (confirm with plan)",
       "boglActive": false,
@@ -483,10 +497,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "Standard label dosing",
-        "sig": "As directed per FDA label (weight management; dose not stated in document)",
-        "sigShort": "Per label",
-        "plainSig": "Taken as your doctor directs."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-loss GLP-1 appears on this plan's 2026 list (Wegovy, Zepbound, Saxenda absent); coverage likely excluded (confirm with plan). Part D generally excludes weight-loss drugs; the document does not state this exclusion.",
       "boglActive": false,

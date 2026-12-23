@@ -6,7 +6,7 @@ from typing import Optional
 import unittest
 from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 
 SPEC = importlib.util.spec_from_file_location('source_rows', Path(__file__).parents[1] / 'source_rows.py')
 P = importlib.util.module_from_spec(SPEC)
@@ -107,6 +107,18 @@ class FormularyNavigatorJson(unittest.TestCase):
         self.assertEqual(stats['unique_ndcs'], 1)
         with self.assertRaisesRegex(ValueError, 'conflicting coverage.*00000000001'):
             P.extract_formulary_json(self.payload([first, {**alias, 'prior_authorization': True}]), 'Fixture')
+
+    def test_json_flags_both_readings_of_a_listed_contradictory_export(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        other = {**first, 'drug_tier': 'State PDL Non-Preferred', 'quantity_limit': False}
+        clean = {**first, 'ndc': '00000000002', 'ndc_label_name': 'Untouched Tablet'}
+        rows, stats = P.extract_formulary_json(self.payload([first, other, clean]), 'Fixture', flag_conflicts=True)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual([r.get('requiresPolicyReview', False) for r in rows], [True, True, False])
+        self.assertEqual(stats['conflicting_ndcs'], ['00000000001'])
+        many = [{**item, 'ndc': f'{n:011d}'} for n in range(P.MAX_CONTRADICTORY_NDCS + 1) for item in (first, other)]
+        with self.assertRaisesRegex(ValueError, 'conflicting coverage'):
+            P.extract_formulary_json(self.payload(many), 'Fixture', flag_conflicts=True)
 
     def test_json_rejects_wrong_profile_missing_empty_or_malformed_fields(self) -> None:
         with self.assertRaisesRegex(ValueError, 'profile'):
@@ -662,6 +674,24 @@ class PdlColumnRows(unittest.TestCase):
         self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'Plavix', 'prasugrel', 'Brilinta'])
 
 
+    def test_a_line_closing_a_parenthesis_joins_its_row_with_its_limits(self) -> None:
+        text = "\n".join([
+            "Preferred Agents                       Non-Preferred Agents",
+            "ziprasidone capsule                    ZYPREXA ZYDIS 5 MG (brand for",
+            "quetiapine tablet                      olanzapine) - Tier 2; PA; AL",
+        ])
+        rows, _cols = P.parse_pdlcols_page(text, None)
+        self.assertEqual([r['drug'] for r in rows],
+                         ['ziprasidone capsule', 'ZYPREXA ZYDIS 5 MG (brand for olanzapine) - Tier 2; PA; AL', 'quetiapine tablet'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'AL'])
+        self.assertEqual(rows[2]['flags'], [])
+
+    def test_an_index_page_is_recognized_by_its_dot_leaders(self) -> None:
+        index = "\n".join(f"drug {n}..............................{n}" for n in range(12))
+        self.assertTrue(P._index_page(index))
+        self.assertFalse(P._index_page("Preferred Agents   Non-Preferred Agents\nclopidogrel   Plavix"))
+
+
 class RuledPlanRows(unittest.TestCase):
     def test_ohio_status_columns_stop_before_criteria_and_preserve_wrapped_names(self) -> None:
         words = [word(42, 85, 'Preferred'), word(100, 85, 'Agents'), word(389, 85, 'Non-Preferred'), word(480, 85, 'Agents'),
@@ -1213,6 +1243,61 @@ class VirginiaEnglishPdl(unittest.TestCase):
                 P.parse_virginia_words(words, rules)
 
 
+class VirginiaCriteriaPdl(unittest.TestCase):
+    HEADER = [word(87, 112, 'Preferred'), word(223, 112, 'Non-Preferred'), word(755, 545, '|')]
+
+    def parse(self, words: list[tuple], fills: Optional[list[tuple]] = None) -> list[dict]:
+        bars = [((82, 133, 763, 145), (0.55, 0.7, 0.89))]
+        state = P.VaPdlState()
+        P.parse_virginia_pdl_page(self.HEADER + [word(90, 134, '*Growth'), word(130, 134, 'Hormone')] + words,
+                                  bars + (fills or []), state, 2)
+        return P.virginia_pdl_rows(state)
+
+    def test_columns_give_status_and_wrapped_names_join(self) -> None:
+        rows = self.parse([word(87, 150, 'Example\u2122'), word(87, 162, 'sulfate'),
+                           word(223, 150, 'other'), word(250, 150, '(generic'), word(223, 162, 'Brandname)'),
+                           word(375, 150, 'ALL Growth Hormone drugs require a Clinical SA.')])
+        self.assertEqual([(r['drug'], r['status']) for r in rows],
+                         [('Example sulfate', 'Preferred'), ('other (generic Brandname)', 'Non-preferred')])
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertTrue(rows[0]['classCriteria'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+
+    def test_conditional_and_subgroup_rules_are_notes_not_pa(self) -> None:
+        for sentence in ('All Growth Hormone drugs require a Clinical SA if the member is under 18.',
+                         'All Antisense Oligonucleotides require submission of a Clinical SA.'):
+            with self.subTest(sentence=sentence):
+                row = self.parse([word(87, 150, 'somatropin'), word(375, 150, sentence)])[0]
+                self.assertEqual(row['flags'], [])
+                self.assertTrue(row['classCriteria'])
+                self.assertIn('Clinical SA', row['notes'])
+
+    def test_blue_highlight_means_brand_over_generic(self) -> None:
+        rows = self.parse([word(87, 150, 'Branded'), word(87, 175, 'plain')],
+                          [((87, 150, 140, 160), (0.0, 1.0, 1.0))])
+        self.assertEqual([r.get('genericNonPreferred', False) for r in rows], [True, False])
+
+    def test_unknown_layout_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_virginia_pdl_page([word(87, 112, 'Preferred')], [], P.VaPdlState(), 2)
+        with self.assertRaises(ValueError):
+            self.parse([], [((82, 200, 763, 212), (0.5, 0.1, 0.1))])
+        with self.assertRaises(ValueError):
+            self.parse([word(87, 150, 'A sentence of prose that runs far past the preferred column edge')])
+
+    def test_archived_october_edition(self) -> None:
+        rows = committed_rows(self, 'va-acid-reflux-va-pdl-criteria-2026-10-01.pdf', 'extract_virginia_pdl_pdf')
+        by_name = {r['drug']: r for r in rows}
+        self.assertEqual(len(rows), len({(r['page'], r['raw']) for r in rows}))
+        self.assertEqual(by_name['Butrans (buprenorphine) Transdermal Patch']['status'], 'Preferred')
+        self.assertEqual(by_name['lisdexamfetamine(generic Vyvanse)']['status'], 'Non-preferred')
+        self.assertTrue(by_name['Vyvanse capsule (lisdexamfetamine)']['ownIngredientRow'])
+        self.assertTrue(by_name['Symbicort']['genericNonPreferred'])
+        self.assertIn('All methylphenidate IR generic', by_name)
+        self.assertIn('methylphenidate soln', by_name)
+        self.assertNotIn('Typical', by_name)  # a heading bar in the page-header colour
+
+
 REPO = Path(__file__).parents[2]
 
 
@@ -1578,13 +1663,47 @@ class IdahoPdl(unittest.TestCase):
         self.assertEqual((fentanyl['status'], fentanyl['flags']), ('Non-preferred', ['PA']))
         self.assertIn('codes: CC', fentanyl['notes'])
         oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
-        self.assertEqual((oxy['section'], oxy['flags']), ('ANALGESICS, OPIOID – SHORT-ACTING', ['PA', 'QL']))
+        self.assertEqual(oxy['section'], 'ANALGESICS, OPIOID – SHORT-ACTING')
         biktarvy = rows['BIKTARVY (bictegravir/emtricitabine/tenofovir alafenamide)']
         self.assertEqual((biktarvy['status'], biktarvy['flags'], biktarvy['subsection']),
                          ('Preferred', [], 'Combination Products – Multiple Classes'))
         self.assertEqual(rows['efavirenz/lamivudine/tenofovir disoproxil fumarate (SYMFI)']['status'], 'Non-preferred')
         repatha = rows['REPATHA sureclick, syringe (evolocumab)']
         self.assertEqual((repatha['status'], repatha['flags']), ('Preferred', ['PA']))
+
+    def test_a_class_code_marked_on_the_non_preferred_column_leaves_preferred_products_without_pa(self) -> None:
+        rows = {r['drug']: r for r in self.rows(self.page())}
+        oxy = rows['oxycodone tablets, capsules, solution, concentrate and oral syringe']
+        self.assertEqual(oxy['flags'], ['QL'])
+        self.assertIn('class codes: CC, QTY', oxy['notes'])
+
+    def criteria_page(self, *criteria: str) -> list[dict]:
+        return [seg(35.8, 124, 'STIMULANTS AND RELATED DRUGS {CC}'),
+                seg(90.4, 136, 'Preferred Agents'), seg(260.6, 136, 'Non-Preferred Agents'),
+                seg(35.8, 147, 'dexmethylphenidate IR'), seg(216.0, 147, 'ZENZEDI (dextroamphetamine)'),
+                seg(35.8, 159, 'modafinil {PC}'),
+                *(seg(396.0, 171 + 12 * i, text) for i, text in enumerate(criteria))]
+
+    def test_diagnosis_code_and_non_preferred_criteria_are_not_pa_for_preferred_products(self) -> None:
+        state = P.IdahoState()
+        claim = 'member’s record or submitted with pharmacy claim'
+        P.parse_idaho_segments(self.criteria_page(
+            '■ Clinical Criteria', f'\uf076 ICD-10 diagnosis of ADHD in {claim}',
+            '■ Criteria for Non-Preferred Agent', '\uf076 Adequate trial and failure of a preferred agent',
+            '■ Link to PA Form for Oxybate Salts'),
+            lambda g: g['text'].startswith('STIMULANTS'), self.COLS, state, 40)
+        rows = {r['drug']: r['flags'] for r in P.idaho_rows(state.items)}
+        self.assertEqual(rows, {'dexmethylphenidate IR': [], 'ZENZEDI (dextroamphetamine)': ['PA'], 'modafinil': ['PA']})
+        self.assertTrue(P.idaho_rows(state.items)[0]['classCriteria'])
+
+    def test_a_pa_form_or_chart_notes_still_apply_to_preferred_products(self) -> None:
+        for criteria in (('■ Link to PA Form for Growth Hormone',),
+                         ('■ Criteria for Preferred Agent', '\uf076 Submission of chart notes documenting diagnosis',
+                          '■ Criteria for Non-Preferred Agent', '\uf076 Trial of a preferred agent')):
+            state = P.IdahoState()
+            P.parse_idaho_segments(self.criteria_page(*criteria), lambda g: g['text'].startswith('STIMULANTS'),
+                                   self.COLS, state, 40)
+            self.assertEqual(P.idaho_rows(state.items)[0]['flags'], ['PA'], criteria)
 
     def test_products_need_a_class(self) -> None:
         with self.assertRaises(ValueError):
@@ -1648,6 +1767,24 @@ class MontanaPdl(unittest.TestCase):
                          ('Preferred', [], 'TRANSDERMAL'))
         self.assertEqual(estradiol['section'], 'ESTROGEN, OTHERS: ORAL/TRANSDERMAL')
 
+    def test_age_conditions_in_limitations_and_names_are_pa(self) -> None:
+        b, i = 'Calibri-Bold', 'Calibri-Italic'
+        table = lambda y, name, note, preferred, other: [
+            mt_seg(36.0, y, name, b), mt_seg(37.4, y + 16, 'Preferred Agents', b), mt_seg(217.4, y + 16, 'Non-Preferred', b),
+            mt_seg(343.4, y + 16, 'Non-Preferred Cont.', b), mt_seg(469.4, y + 16, 'Limitations', b),
+            mt_seg(37.4, y + 32, preferred), mt_seg(217.4, y + 32, other, i), mt_seg(469.4, y + 32, note, b)]
+        rows = {r['drug']: r for r in self.rows([
+            *table(100, 'TOPICAL RETINOIDS', 'Requires clinical PA if > 26 years old.', 'adapalene gel 0.3% Rx', 'Aklief'),
+            *table(200, 'ATYPICAL ANTIPSYCHOTICS', 'PA for class required for members eight and under', 'risperidone tablet', 'Caplyta'),
+            *table(300, 'CORTICOSTEROIDS INHALED', 'N/A', 'fluticasone HFA 44mcg (<=5y.o.)', 'fluticasone HFA 44mcg (>=6y.o.)')])}
+        self.assertEqual(rows['adapalene gel 0.3% Rx']['flags'], ['PA'])
+        self.assertIn('; PA age condition: Requires clinical PA if > 26 years old.', rows['adapalene gel 0.3% Rx']['notes'])
+        self.assertIn('; PA age condition: PA for class required for members eight and under', rows['risperidone tablet']['notes'])
+        self.assertIn('; PA age condition: preferred only for the age in its name', rows['fluticasone HFA 44mcg (<=5y.o.)']['notes'])
+        # a non-preferred product needs PA at every age
+        self.assertNotIn('PA age condition', rows['Aklief']['notes'])
+        self.assertNotIn('PA age condition', rows['fluticasone HFA 44mcg (>=6y.o.)']['notes'])
+
     def test_products_need_a_table(self) -> None:
         with self.assertRaises(ValueError):
             self.rows([mt_seg(37.4, 150.6, 'Butrans Patch #')])
@@ -1701,6 +1838,687 @@ class AlaskaPdl(unittest.TestCase):
             P.alaska_page_rows(self.page() + [(207.3, 200.0, 240.0, 205.3, 'STRAY TEXT', 'Calibri', 3.96)], 1)
         with self.assertRaises(ValueError):
             P.alaska_page_rows([(476.7, 75.8, 482.8, 81.1, 'ON', 'Calibri', 3.96)], 1)
+
+
+BLACK, WI_BLUE, WI_PURPLE = (0.0, 0.0, 0.0), (0.74, 0.84, 0.93), (0.7, 0.63, 0.78)
+
+
+def wi_row(y: float, name: str, status: str, mark: str = '') -> list[tuple]:
+    cells = [(20, name), (130 if mark == 'DR' else 156, mark), (184, status)]
+    return [span(x, y, text, 'ArialMT', 9) for x, text in cells if text]
+
+
+class WisconsinPdl(unittest.TestCase):
+    """Fixture modelled on the first panel of pp.2, 5, 8 and 14 of the 2026-11 Wisconsin quick reference."""
+
+    def state(self) -> "P.WisconsinState":
+        bar = lambda y: (18.0, y, 204.0, y + 9, BLACK)
+        rule = lambda y: (18.0, y, 204.0, y + 0.5, BLACK)
+        rects = [bar(20), rule(39), rule(49), rule(59), rule(69), bar(70), rule(89), rule(99),
+                 (179.0, 40.5, 204.0, 48.5, WI_PURPLE), (179.0, 50.5, 204.0, 58.5, WI_BLUE),
+                 (18.0, 80.5, 179.0, 88.5, (1.0, 0.75, 0.0))]
+        spans = [span(20, 20.5, 'Growth Hormone', 'Arial-BoldMT', 8),
+                 *wi_row(29.5, 'Genotropin*', 'P'), *wi_row(39.5, 'Norditropin', 'P'),
+                 *wi_row(49.5, 'Humatrope tablets SCN', 'NP'),
+                 span(20, 59.5, '*Products are only covered for members 12 years of age or younger', 'ArialMT', 8),
+                 span(20, 70.5, 'Antiparkinson\u2019s Agents (cont)', 'Arial-BoldMT', 8),
+                 *wi_row(79.5, 'amantadine', 'P', 'DR'), *wi_row(89.5, 'rasagiline', 'NP'),
+                 span(303, 591, 'Page 2 of 14', 'ArialMT', 9)]
+        state = P.WisconsinState()
+        P.parse_wisconsin_page(spans, rects, state, 2)
+        return state
+
+    def test_status_colour_footnotes_and_classes(self) -> None:
+        rows = {r['drug']: r for r in P.wisconsin_rows(self.state())}
+        self.assertEqual(list(rows), ['Genotropin', 'Norditropin', 'Humatrope tablets', 'amantadine', 'rasagiline'])
+        self.assertEqual((rows['Genotropin']['status'], rows['Genotropin']['flags']), ('Preferred', ['AGE']))
+        self.assertEqual((rows['Norditropin']['status'], rows['Norditropin']['flags']), ('Preferred', ['PA']))
+        self.assertIn('specific drug PA form', rows['Norditropin']['notes'])
+        humatrope = rows['Humatrope tablets']
+        self.assertEqual((humatrope['status'], humatrope['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('SCN (SeniorCare', humatrope['notes'])
+        amantadine = rows['amantadine']
+        self.assertEqual((amantadine['section'], amantadine['flags']), ("Antiparkinson's Agents", []))
+        self.assertIn('DR (diagnosis restriction)', amantadine['notes'])
+        self.assertIn('monthly change', amantadine['notes'])
+
+    def test_a_starred_age_footnote_makes_the_preferred_row_a_conditional_pa(self) -> None:
+        state = P.WisconsinState()
+        state.footnotes['Antipsychotics'] = ['*PA required for children 8 years of age and younger. Use the form.']
+        state.items = [{'name': 'aripiprazole*', 'status': status, 'marks': [], 'forms': [], 'changed': False,
+                        'section': 'Antipsychotics', 'page': 5} for status in ('P', 'NP')]
+        preferred, nonpreferred = P.wisconsin_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA required for children 8 years of age and younger', preferred['notes'].split('; '))
+        self.assertNotIn('PA required for children 8 years of age and younger', nonpreferred['notes'].split('; '))
+
+    def test_a_row_without_a_status_or_an_unknown_colour_fails(self) -> None:
+        rects = [(18.0, 20, 204.0, 29, BLACK), (18.0, 39, 204.0, 39.5, BLACK)]
+        title = span(20, 20.5, 'Gout Agents', 'Arial-BoldMT', 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', '')], rects, P.WisconsinState(), 8)
+        with self.assertRaises(ValueError):
+            P.parse_wisconsin_page([title, *wi_row(29.5, 'allopurinol', 'NP')],
+                                   rects + [(179.0, 30.5, 204.0, 38.5, (0.1, 0.2, 0.3))], P.WisconsinState(), 8)
+
+
+class WestVirginiaPdl(unittest.TestCase):
+    """Fixture modelled on pp.7, 21, 25, 30 and 44 of the 2026-10-01 West Virginia PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [span(78, 100, 'CYTOKINE & CAM ANTAGONISTS', bold, 12), span(330, 100, '{CL/PA}', bold, 8),
+                 span(78, 114, 'CLASS PA CRITERIA: Non-preferred agents require a 90-day trial.', size=10),
+                 span(350, 130, 'ANTI-TNFs', bold, 9),
+                 span(78, 142, 'HADLIMA (adalimumab-', size=10), span(303, 142, 'ABRILADA (adalimumab-afzb)', size=10),
+                 span(78, 152, 'bwwd) HUMIRA ', size=10), span(303, 152, 'adalimumab-aacf', size=10),
+                 span(78, 162, '(adalimumab) infliximab ', size=10),
+                 span(78, 200, 'BETA BLOCKERS', bold, 12),
+                 span(78, 214, 'CLASS PA CRITERIA: Non-preferred agents require trials.', size=10),
+                 span(78, 232, 'atenolol', size=10), span(303, 232, 'TENORMIN (atenolol) TOPROL XL (metoprolol)', size=10),
+                 span(528, 232, '*Hemangeol will be authorized for infantile hemangioma.', size=10),
+                 span(78, 243, 'HEMANGEOL (propranolol)*', size=10),
+                 span(78, 270, 'MISCELLANEOUS COVERED AGENTS', bold, 12), span(78, 285, 'Abecma', size=10)]
+        state = P.WestVirginiaState()
+        P.parse_westvirginia_page(spans, [(129.0, 140.0)], [(113.0, 124.0), (213.0, 224.0)],
+                                  [125.0, 196.0, 228.0, 260.0], state, 30)
+        self.assertTrue(state.done)
+        return P.westvirginia_rows(state)
+
+    def test_columns_wraps_and_run_ons(self) -> None:
+        rows = self.rows()
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Preferred'], [
+            'HADLIMA (adalimumab-bwwd)', 'HUMIRA (adalimumab)', 'infliximab', 'atenolol', 'HEMANGEOL (propranolol)'])
+        self.assertEqual([r['drug'] for r in rows if r['status'] == 'Non-preferred'], [
+            'ABRILADA (adalimumab-afzb)', 'adalimumab-aacf', 'TENORMIN (atenolol)', 'TOPROL XL (metoprolol)'])
+
+    def test_class_marks_and_starred_footnotes_set_flags(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        humira = rows['HUMIRA (adalimumab)']
+        self.assertEqual((humira['section'], humira['subsection'], humira['flags']),
+                         ('CYTOKINE & CAM ANTAGONISTS', 'ANTI-TNFs', ['PA']))
+        self.assertEqual(rows['atenolol']['flags'], [])
+        self.assertEqual(rows['TOPROL XL (metoprolol)']['flags'], ['PA'])
+        hemangeol = rows['HEMANGEOL (propranolol)']
+        self.assertEqual(hemangeol['flags'], ['PA'])
+        self.assertTrue(hemangeol['notes'].startswith('Preferred; PA condition: see footnote:'), hemangeol['notes'])
+
+    def test_class_criteria_that_require_pa_by_age_reach_preferred_rows(self) -> None:
+        state = P.WestVirginiaState()
+        section = {'name': 'STIMULANTS', 'codes': [], 'criteria':
+                   'A prior authorization is required for adults 18 years of age or older.'}
+        state.items = [{'text': 'clonidine ER', 'col': col, 'key': (0, ''), 'page': 57, 'sub': None,
+                        'section': section} for col in (0, 1)]
+        preferred, nonpreferred = P.westvirginia_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA condition: A prior authorization is required for adults 18 years of age or older.',
+                      preferred['notes'])
+        self.assertNotIn('PA condition', nonpreferred['notes'])
+
+    def test_only_full_width_lines_are_band_colour(self) -> None:
+        grey = (0.85, 0.85, 0.85)
+        cell = lambda x0, x1, y, h: {'rect': SimpleNamespace(x0=x0, x1=x1, y0=y, y1=y + h, height=h), 'fill': grey}
+        bars = [cell(72, 297, 215, 10), cell(297, 522, 215, 10), cell(522, 730, 215, 10), cell(522, 730, 300, 10),
+                cell(72, 730, 400, 120)]
+        self.assertEqual(P._wv_bands(bars, [grey], 12.5), [(215, 225)])
+
+
+class NebraskaPdl(unittest.TestCase):
+    """Fixture modelled on pp.5, 16, 31 and 89 of the 2026-12 NE Medicaid PDL."""
+
+    def rows(self) -> list[dict]:
+        bold = 'Arial-BoldMT'
+        spans = [
+            span(36, 100, 'ZOLEPLON{CL}'),
+            span(36, 118, 'zolpidem tablet (generic AMBIEN)'), span(216, 100, 'BELSOMRA{AL, QL}'),
+            span(216, 118, 'temazepam 7.5 mg, 22.5 mg'), span(216, 136, 'EDLUAR (zolpidem'), span(216, 150, 'tartrate)'),
+            span(384, 100, '• Trial of two preferred agents'), span(384, 114, 'is required'),
+            span(36, 190, 'OTHERS{CL}', bold),
+            span(36, 215, 'eszopiclone (generic LUNESTA)'), span(216, 215, 'LUNESTA{NR}'),
+        ]
+        state = P.NebraskaState()
+        P.parse_nebraska_table(spans, (214, 382), [183, 207], 'SEDATIVE HYPNOTICS{QL}', state, 3)
+        return P.nebraska_rows(state.items)
+
+    def test_columns_legend_codes_subclass_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows()}
+        self.assertEqual(list(rows), [
+            'ZOLEPLON', 'zolpidem tablet', 'eszopiclone', 'BELSOMRA', 'temazepam 7.5 mg, 22.5 mg',
+            'EDLUAR (zolpidem tartrate)', 'LUNESTA'])
+        self.assertEqual((rows['ZOLEPLON']['status'], rows['ZOLEPLON']['flags']), ('Preferred', ['PA', 'QL']))
+        self.assertEqual((rows['zolpidem tablet']['flags'], rows['zolpidem tablet']['genericReference']),
+                         (['QL'], 'AMBIEN'))
+        self.assertEqual((rows['BELSOMRA']['status'], rows['BELSOMRA']['flags']), ('Non-preferred', ['PA', 'QL', 'AL']))
+        self.assertIn('criteria: Trial of two preferred agents is required', rows['BELSOMRA']['notes'])
+        self.assertEqual(rows['eszopiclone']['flags'], ['PA', 'QL'])
+        self.assertIn('subclass codes: CL', rows['eszopiclone']['notes'])
+        self.assertEqual(rows['LUNESTA']['flags'], ['PA', 'QL'])
+        self.assertIn('codes: NR', rows['LUNESTA']['notes'])
+        self.assertEqual(rows['eszopiclone']['section'], 'SEDATIVE HYPNOTICS')
+        self.assertNotIn('OTHERS', rows)
+
+    def test_table_needs_a_class_heading_and_known_codes(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([], (214, 382), [], '', P.NebraskaState(), 3)
+        with self.assertRaises(ValueError):
+            P.parse_nebraska_table([span(36, 100, 'ZOLEPLON{XX}')], (214, 382), [], 'SEDATIVE HYPNOTICS',
+                                   P.NebraskaState(), 3)
+
+
+class MainePdl(unittest.TestCase):
+    """Fixture modelled on pp.11, 19, 27 and 47 of the 2026-10 MaineCare PDL."""
+
+    def rows(self, spans: list[tuple], indicators: list[tuple], subheads: list[tuple] = ()) -> list[dict]:
+        state = P.MaineState()
+        P.parse_maine_box(spans, list(subheads), indicators, state, 11)
+        self.skipped = state.skipped
+        return P.maine_rows(state.items)
+
+    def box(self) -> tuple[list[tuple], list[tuple]]:
+        pref = lambda y, text: (125, y, 200, y + 7, text, 'ArialNarrow', 4.8)
+        nonpref = lambda y, text: (266, y, 350, y + 7, text, 'ArialNarrow', 4.8)
+        note = lambda y, text: (362, y, 450, y + 7, text, 'ArialNarrow', 4.8)
+        mark = lambda x, y, text='MC/DEL': (x, y, x + 16, y + 7, text, 'ArialNarrow', 4.8)
+        step = lambda y, n: (253, y, 256, y + 7, n, 'ArialNarrow', 4.8)
+        spans = [(18, 100, 90, 107, 'DIABETIC - DPP- 4', 'ArialNarrow', 4.8),
+                 (18, 107, 90, 114, 'ENZYME INHIBITOR', 'ArialNarrow', 4.8),
+                 pref(100, 'JANUVIA {1,2}'), pref(114, 'GLYBURIDE TABS {3}'), pref(128, 'BIVIGAM {4}'),
+                 pref(142, 'DOXYCYCLINE MONOHYDRATE'), (129, 149, 180, 156, '100mg CAPS', 'ArialNarrow', 4.8),
+                 pref(200, 'DIABETIC- LANCETS'),
+                 nonpref(100, 'BRYNOVIN'), nonpref(114, 'OZEMPIC {3}'),
+                 note(100, '1. Preferred if therapeutic doses of metformin are seen in the profile.'),
+                 note(108, '2. Dosing limits apply.'),
+                 note(116, '3. PA required for members ≥65. Greater risk,'), note(124, 'in older adults.'),
+                 note(132, '4. Clinical PA required for appropriate diagnosis.'),
+                 (457, 100, 700, 107, 'Preferred drugs must be tried first.', 'ArialNarrow', 4.8)]
+        indicators = [mark(101, 100), mark(101, 114), mark(101, 128, 'MC'), mark(101, 145),
+                      mark(220, 100), mark(220, 114), step(100, '8'), step(114, '6')]
+        return spans, indicators
+
+    def test_columns_steps_footnotes_and_wraps(self) -> None:
+        rows = {r['drug']: r for r in self.rows(*self.box())}
+        self.assertEqual(list(rows), ['JANUVIA', 'GLYBURIDE TABS', 'BIVIGAM', 'DOXYCYCLINE MONOHYDRATE 100mg CAPS',
+                                      'BRYNOVIN', 'OZEMPIC'])
+        self.assertEqual(self.skipped, ['p.11: DIABETIC- LANCETS'])
+        januvia = rows['JANUVIA']
+        self.assertEqual((januvia['status'], januvia['flags'], januvia['section']),
+                         ('Preferred', ['ST', 'QL'], 'DIABETIC - DPP- 4 ENZYME INHIBITOR'))
+        self.assertEqual(januvia['criteria'], 'Preferred drugs must be tried first.')
+        glyburide = rows['GLYBURIDE TABS']
+        self.assertEqual(glyburide['flags'], [])
+        self.assertIn('PA only when: PA required for members ≥65. Greater risk - in older adults.', glyburide['notes'])
+        self.assertEqual(rows['BIVIGAM']['flags'], ['PA'])
+        self.assertEqual((rows['BRYNOVIN']['status'], rows['BRYNOVIN']['flags']), ('Non-preferred', ['PA', 'ST']))
+        self.assertIn('step order 8', rows['BRYNOVIN']['notes'])
+        self.assertIn('step order 6', rows['OZEMPIC']['notes'])
+        self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
+
+    def test_criteria_column_pa_and_see_criteria_footnotes(self) -> None:
+        box = {'name': 'ATYPICALS', 'notes': [], 'footnotes': {'1': 'PA required for members under the age of 5.',
+                                                              '2': 'See criteria section.'},
+               'criteria': ['Prior Authorization will be required for preferred medication to assure indication.']}
+        item = {'col': 0, 'coverage': 'MC', 'step': '', 'sub': '', 'page': 26, 'section': box}
+        row, = P.maine_rows([{**item, 'text': 'OLANZAPINE {1}'}])
+        self.assertEqual(row['flags'], ['PA'])
+        self.assertNotIn('PA only when', row['notes'])
+        row, = P.maine_rows([{**item, 'text': 'AIMOVIG {2}', 'section': {**box, 'criteria': ['Aimovig: age 18.']}}])
+        self.assertEqual((row['flags'], row['classCriteria']), ([], True))
+
+    def test_white_text_without_a_dark_background_is_hidden(self) -> None:
+        def span(x, y, text, color):
+            return {'bbox': (x, y, x + 10, y + 7), 'text': text, 'color': color}
+        blocks = [{'lines': [{'spans': [span(253, 100, '8', 0xFFFFFF), span(253, 114, '6', 0),
+                                        span(150, 40, 'ANTIDIABETICS', 0xFFFFFF)]}]}]
+        drawings = [{'rect': (100, 38, 400, 50), 'fill': (0.2, 0.8, 0.8)}, {'rect': (240, 98, 270, 108), 'fill': (1, 1, 1)}]
+        self.assertEqual(P.maine_hidden(blocks, drawings), {(253, 100)})
+
+    def test_coloured_bars_are_subheadings_and_text_needs_a_category(self) -> None:
+        spans = [(18, 100, 90, 107, 'TOPICAL - CORTICOSTEROIDS', 'ArialNarrow', 4.8),
+                 (140, 100, 200, 107, 'LOW POTENCY', 'ArialNarrow', 4.8),
+                 (125, 114, 200, 121, 'DESONIDE', 'ArialNarrow', 4.8)]
+        rows = self.rows(spans, [(101, 114, 117, 121, 'MC', 'ArialNarrow', 4.8)], [spans[1]])
+        self.assertEqual([(r['drug'], r['subsection']) for r in rows], [('DESONIDE', 'LOW POTENCY')])
+        with self.assertRaises(ValueError):
+            self.rows(spans[2:], [])
+
+
+def text_line(x: float, y: float, text: str, mark: bool = False) -> tuple:
+    return (x, y, x + len(text) * 4, y + 10, text, mark)
+
+
+class RuledPlanLists(unittest.TestCase):
+    header = ['Drug Name', 'Drug\nTier', 'Requirements/\nLimits']
+
+    def rows(self, cells: list, profile: object, section: str = '') -> tuple:
+        rows: list = []
+        heading = P.parse_ruled_list_table([self.header] + cells, profile, section, rows, 7)
+        return rows, heading
+
+    def test_status_sets_pa_and_the_alternative_named_in_use_is_not_the_product(self) -> None:
+        rows, heading = self.rows([
+            ['Anticoagulants', None, None],
+            ['XARELTO TABS PO 10 MG (Use\nrivaroxaban)', 'NP', 'QL(1 EA daily)'],
+            ['rivaroxaban TB24', 'P', ''],
+            ['FOCALIN (Use dexmethylphenidate hcl (bulk))', 'NF', '']], P.MERIDIAN_PROFILE)
+        self.assertEqual(heading, 'Anticoagulants')
+        self.assertEqual([r['drug'] for r in rows], ['XARELTO tablet oral 10 MG', 'rivaroxaban tablet er', 'FOCALIN'])
+        self.assertEqual(rows[0]['flags'], ['PA', 'QL'])
+        self.assertIn('requires prior authorization', rows[0]['status'])
+        self.assertEqual(rows[1]['flags'], [])
+        self.assertEqual(rows[2]['formularyStatus'], 'nonformulary')
+        self.assertEqual(P.drop_glosses('timolol ophthalmic (eye) drops'), 'timolol ophthalmic drops')
+        self.assertIn('Use rivaroxaban', rows[0]['raw'])
+
+    def test_blank_tier_is_a_split_row_or_a_heading_and_unknown_tiers_stop(self) -> None:
+        rows, _ = self.rows([['estradiol tab 1 mg (base', 'P', ''], ['equivalent), 2 mg', '', '']], P.BCBS_IL_PROFILE)
+        self.assertEqual([r['drug'] for r in rows], ['estradiol tab 1 mg, 2 mg'])
+        with self.assertRaises(ValueError):
+            self.rows([['lisinopril tablet 10 mg', '', '']], P.BCBSM_PROFILE)
+        with self.assertRaises(ValueError):
+            self.rows([['lisinopril', 'Tier X', '']], P.BCBSM_PROFILE)
+
+    def test_brand_ingredient_answers_only_when_no_generic_row_has_that_form(self) -> None:
+        rows, _ = self.rows([
+            ['EXFORGE TABLET 5-160 MG (amlodipine-valsartan)', 'NF', ''],
+            ['amlodipine-valsartan oral tablet 5-160 mg', 'PG', ''],
+            ['EDARBYCLOR TABLET 40-25 MG (azilsartan-chlorthalidone)', 'NF', '']], P.AETNA_ACP_PROFILE)
+        P.drop_ingredient_aliases(rows)
+        self.assertNotIn('amlodipine', rows[0]['drug'])
+        self.assertEqual(rows[0]['ingredient'], 'amlodipine-valsartan')
+        self.assertIn('azilsartan', rows[2]['drug'])
+
+    def test_unprinted_pa_on_a_non_preferred_row_stays_conditional(self) -> None:
+        rows, _ = self.rows([['methylin', 'Non – Preferred', 'QL (30 ML per 1 day)']], P.ABHIL_PROFILE)
+        self.assertNotIn('PA', rows[0]['flags'])
+        self.assertIn('No PA code printed; PA is only implied by non-preferred status', rows[0]['notes'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[0]['reviewReason'], 'No PA code printed; PA is only implied by non-preferred status')
+        printed, _ = self.rows([['methylin', 'Non – Preferred', 'PA'], ['ritalin', 'Preferred', '']], P.ABHIL_PROFILE)
+        self.assertEqual([r.get('requiresPolicyReview', False) for r in printed], [False, False])
+        self.assertEqual(rows[0]['status'], 'Non-preferred')
+
+    def test_a_high_strength_pa_note_is_a_conditional_pa(self) -> None:
+        rows, _ = self.rows([
+            ['tramadol hcl er oral tablet extended release 24 hour 200 mg, 300 mg', 'PG', 'ST; N8 (High Strength Requires Prior Auth)'],
+            ['tramadol hcl oral tablet 50 mg', 'PG', 'ST; N8 (Subject to initial limit)']], P.AETNA_ACP_PROFILE)
+        self.assertEqual([r['flags'] for r in rows], [['PA', 'ST'], ['ST']])
+        self.assertIn('; PA (high strength only); ST; N8', rows[0]['notes'])
+        self.assertNotIn('PA', rows[1]['notes'])
+
+    def test_bcbst_reads_one_product_per_ruled_band(self) -> None:
+        lines = [text_line(84, 70, 'AMPHETAMINES', True), text_line(99, 90, 'methylphenidate hcl  cp24 10mg;'),
+                 text_line(99, 101, 'cpcr 20mg'), text_line(372, 96, '2'), text_line(410, 90, 'PA, QL (60 caps every 30'),
+                 text_line(410, 101, 'days)')]
+        rows, section = P.parse_bcbst_lines(lines, [85.0, 115.0], '', 12)
+        self.assertEqual(rows[0]['drug'], 'methylphenidate hcl capsule er 10mg; capsule er 20mg')
+        self.assertEqual((rows[0]['tier'], rows[0]['flags'], section), ('2', ['PA', 'QL'], 'AMPHETAMINES'))
+        with self.assertRaises(ValueError):
+            P.parse_bcbst_lines(lines + [text_line(99, 130, 'below the last rule')], [85.0, 115.0], '', 12)
+
+    def test_kaiser_wa_reads_half_pages_and_tolerates_the_unnamed_row(self) -> None:
+        lines = [text_line(311, 105, 'vitamin k1 injection'), text_line(461, 105, '1'), text_line(461, 141, '1'),
+                 text_line(311, 160, 'yl folic acid'), text_line(515, 160, '++'),
+                 text_line(311, 180, 'Gastrointestinal Agents', True), text_line(311, 214, 'cimetidine oral'),
+                 text_line(461, 214, '1')]
+        rows, section = P.parse_kaiser_wa_half(lines, [103, 122, 140, 158, 177, 210, 228], (309, 441, 486, 557), 56, '', 33)
+        self.assertEqual([(r['drug'], r['tier']) for r in rows],
+                         [('vitamin k1 injection', '1'), ('yl folic acid', None), ('cimetidine oral', '1')])
+        self.assertEqual((rows[2]['section'], section), ('Gastrointestinal Agents', 'Gastrointestinal Agents'))
+
+    def test_aetna_guide_keeps_exceptions_out_and_skips_partial_removals(self) -> None:
+        listed, _ = P.parse_aetna_category_lines([
+            text_line(23, 180, 'NSAIDS', True) + (False,), text_line(23, 200, 'naproxen (except naproxen') + (False,),
+            text_line(33, 212, 'CR or naproxen suspension)') + (False,), text_line(23, 224, 'ibuprofen') + (False,)],
+            '', 3)
+        self.assertEqual([r['drug'] for r in listed], ['naproxen', 'ibuprofen'])
+        self.assertIn('naproxen CR', listed[0]['exceptions'])
+        self.assertEqual([r['formularyStatus'] for r in listed], ['formulary-with-exceptions', 'formulary'])
+        header = [(29, 34, 90, 44, 'DRUG NAME(S)'), (167, 34, 260, 44, 'PREFERRED OPTION(S)')]
+        removals = P.parse_aetna_removal_lines(header + [
+            (29, 56, 150, 65, 'ACTOS, ACTOPLUS MET'), (167, 56, 250, 65, 'pioglitazone'),
+            (29, 90, 150, 99, 'chlorzoxazone 250 mg'), (167, 90, 250, 99, 'cyclobenzaprine'),
+            (29, 120, 150, 129, 'metformin ext-rel (generics'), (29, 131, 150, 140, 'for FORTAMET only)'),
+            (167, 120, 250, 129, 'metformin'),
+            (29, 160, 150, 169, 'isotretinoin capsule 25 mg, 35 mg'), (167, 160, 250, 169, 'isotretinoin')], 12)
+        self.assertEqual([r['drug'] for r in removals], ['ACTOS', 'ACTOPLUS MET'])
+        self.assertEqual({r['formularyStatus'] for r in removals}, {'nonformulary'})
+
+
+class ReaderSignatures(unittest.TestCase):
+    """An edit stales the reader it belongs to; anything shared or unattributable stales all."""
+    source = Path(P.__file__).read_text(encoding='utf-8')
+
+    def changed(self, old: str, new: str, source: Optional[str] = None) -> set[str]:
+        source = source or self.source
+        self.assertEqual(source.count(old), 1, old)
+        before, after = P.reader_signatures(source), P.reader_signatures(source.replace(old, new))
+        return {name for name in before if before[name] != after.get(name)}
+
+    def all_readers(self) -> set[str]:
+        return set(P.reader_signatures(self.source))
+
+    def test_every_dispatched_reader_is_found(self) -> None:
+        dispatched = set(re.findall(r'return (extract_\w+), \{', self.source))
+        dispatched |= {reader.__name__ for _text, reader in P.STATE_PDL_SIGNATURES}
+        self.assertEqual(dispatched, self.all_readers() - {'none'})
+
+    def test_editing_one_reader_stales_only_that_reader(self) -> None:
+        for name in ['extract_maine_pdf', 'extract_generic_pdf', 'extract_highmark_html', 'extract_formulary_json']:
+            with self.subTest(name):
+                self.assertEqual(self.changed(f'def {name}(', f'def {name}(\n    # edited\n    '), {name})
+
+    def test_a_helper_or_constant_of_one_reader_stays_with_it(self) -> None:
+        self.assertEqual(self.changed('def maine_hidden(', 'def maine_hidden(  # edited\n    '), {'extract_maine_pdf'})
+        self.assertEqual(self.changed('ME_EDGES = [16,', 'ME_EDGES = [17,'), {'extract_maine_pdf'})
+        self.assertEqual(self.changed('def parse_tiered_page(', 'def parse_tiered_page(  # edited\n    '),
+                         {'extract_generic_pdf'})
+
+    def test_editing_a_shared_helper_or_its_constant_stales_all(self) -> None:
+        self.assertEqual(self.changed('return re.sub(r"\\s+", " ", s.replace(', 'return re.sub(r"\\s{1,}", " ", s.replace('),
+                         self.all_readers())
+        self.assertEqual(self.changed('|HD|LD|MB)(?!', '|HD|LD)(?!'), self.all_readers())
+
+    def test_what_cannot_be_attributed_fails_closed(self) -> None:
+        module = ('TABLE = [1]\nOWN = 2\n\ndef extract_a_pdf():\n    return OWN\n\n'
+                  'def extract_b_pdf():\n    return TABLE\n')
+        every = {'none', 'extract_a_pdf', 'extract_b_pdf'}
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 3', module), {'extract_a_pdf'})
+        # A loose statement, an unused definition, a reader called by another and dynamic lookups.
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 2\nTABLE.append(2)', module), every)
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 2\ndef unused(): pass', module), every)
+        called = module.replace('return TABLE', 'return extract_a_pdf()')
+        self.assertEqual(self.changed('return OWN', 'return -OWN', called), every)
+        dynamic = module.replace('return TABLE', 'return globals()["OWN"]')
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 3', dynamic), every)
+
+    def test_a_library_upgrade_stales_all(self) -> None:
+        old, new = P.reader_signatures(self.source, 'pypdf=1'), P.reader_signatures(self.source, 'pypdf=2')
+        self.assertFalse(set(old.values()) & set(new.values()))
+
+    def test_driver_records_the_reader_and_reuses_rows_only_while_its_signature_holds(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json'
+        payload = json.dumps({'Profile_Information': {'public_name': 'VA Anthem Cardinal Care Formulary'},
+                              'Drug_Information': [{'ndc': '00000000001', 'ndc_label_name': 'Example', 'drug_tier': 'Preferred',
+                                                    'prior_authorization': False, 'step_therapy': False,
+                                                    'quantity_limit': False, 'otc': False}]}).encode()
+        current = P.signatures()
+        with TemporaryDirectory() as folder:
+            root = Path(folder); source = root / 'source.bin'; source.write_bytes(payload)
+            index: dict = {}
+            with patch.object(P, 'fetch', return_value=(source, 'fixture', 'capture')):
+                P.process(url, root, False, index)
+                stamp = {'reader': 'extract_formulary_json', 'script_signature': current['extract_formulary_json']}
+                self.assertEqual({k: index[url][k] for k in stamp}, stamp)
+                with patch.object(P, 'extract_formulary_json', autospec=True, side_effect=AssertionError('cached')):
+                    P.process(url, root, False, index)
+                    with patch.object(P, '_SIGNATURES', {**current, 'extract_maine_pdf': 'edited'}):
+                        P.process(url, root, False, index)
+                    with patch.object(P, '_SIGNATURES', {**current, 'extract_formulary_json': 'edited'}):
+                        with self.assertRaisesRegex(AssertionError, 'cached'):
+                            P.process(url, root, False, index)
+                    with patch.dict(P.FORMULARYNAV_JSON, {url: 'Another profile name'}):
+                        self.assertFalse(P.is_routed_as_recorded(root, 'fixture', {url}))
+                        with self.assertRaisesRegex(AssertionError, 'cached'):
+                            P.process(url, root, False, index)
+
+
+class DispatchPerLayout(unittest.TestCase):
+    """route() is not in any reader's signature; each document is stale when its own answer changes."""
+    source = Path(P.__file__).read_text(encoding='utf-8')
+    registry = json.loads((Path(__file__).parents[1] / 'data/source-registry.json').read_text(encoding='utf-8'))
+
+    def setUp(self) -> None:
+        # One cached document per cited list, asked the way its reader is picked: no archive needed.
+        folder = TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        self.rows = Path(folder.name)
+        heads = {reader.__name__: text for text, reader in P.STATE_PDL_SIGNATURES}
+        self.sha: dict[str, str] = {}
+        for entry in self.registry:
+            reader = entry.get('reader')
+            if not entry['minRows'] or not reader:
+                continue
+            url = entry['url']
+            kind = 'other' if reader == 'none' else 'html' if reader.endswith('_html') else 'pdf'
+            head = heads.get(reader, 'A plain drug list')
+            self.assertEqual(P.route_stamp(url, kind, head)['reader'], reader, url)
+            self.record(url, kind, head)
+        self.assertGreater(len(self.sha), 200)
+
+    def record(self, url: str, kind: str, head: str) -> None:
+        sha = self.sha[url] = P.sha256_bytes(url.encode())
+        (self.rows / f'{sha}.json').write_text('{}')
+        P.route_file(self.rows, sha).write_text(json.dumps(
+            {'url': url, 'kind': kind, 'head': head, 'route': P.route_stamp(url, kind, head)}))
+
+    def variant(self, *edits: tuple[str, str]) -> tuple[set[str], list[str]]:
+        """Edit a copy of the source: (readers whose signature moved, documents rerouted)."""
+        source = self.source
+        for old, new in edits:
+            self.assertEqual(source.count(old), 1, old)
+            source = source.replace(old, new)
+        module = ModuleType('source_rows_variant'); module.__file__ = P.__file__
+        exec(compile(source, P.__file__, 'exec'), module.__dict__)
+        before, after = P.reader_signatures(self.source), module.reader_signatures(source)
+        return {name for name in before if before[name] != after.get(name)}, module.rerouted(self.rows)
+
+    def test_an_unedited_copy_is_current(self) -> None:
+        self.assertEqual(self.variant(), (set(), []))
+
+    def test_a_new_layout_stales_no_existing_document(self) -> None:
+        reader = ('DUMMY_EDGE = 40\n\n\ndef dummy_cells(page: Any) -> list:\n    return [norm_space(page)][:DUMMY_EDGE]\n\n\n'
+                  'def extract_dummy_pdf(path: Path) -> tuple:\n    return dummy_cells(str(path)), {}\n\n\n')
+        profile = 'DUMMY_PROFILE = RuledProfile("dummy-mupdf", tiers=_listed("Any"))\nRULED_LIST_PROFILES = {\n'
+        edits = [
+            ('STATE_PDL_SIGNATURES: list', reader + 'STATE_PDL_SIGNATURES: list'),
+            ('    ("MaineCare PDL", extract_maine_pdf),\n',
+             '    ("A Dummy State Preferred Drug List", extract_dummy_pdf),\n    ("MaineCare PDL", extract_maine_pdf),\n'),
+            ('RULED_LIST_PROFILES = {\n', profile + '    "https://example.com/ruled.pdf": DUMMY_PROFILE,\n'),
+            ('    if url == BCBST_URL:\n',
+             '    if url == "https://example.com/dummy.pdf":\n        return extract_dummy_pdf, {}\n    if url == BCBST_URL:\n'),
+        ]
+        self.assertEqual(self.variant(*edits), (set(), []))
+
+    def test_a_dispatch_edit_stales_the_documents_it_moves(self) -> None:
+        url = P.KAISER_WA_URL
+        moved = ('        return extract_kaiser_wa_pdf, {}\n', '        return extract_generic_pdf, {}\n')
+        self.assertEqual(self.variant(moved), (set(), [self.sha[url]]))
+        # A new first-page string that an existing document carries takes it from its URL reader.
+        self.record(url, 'pdf', 'Washington Large Group Formulary')
+        claimed = ('    ("MaineCare PDL", extract_maine_pdf),\n',
+                   '    ("Washington Large Group", extract_maine_pdf),\n    ("MaineCare PDL", extract_maine_pdf),\n')
+        self.assertEqual(self.variant(claimed), (set(), [self.sha[url]]))
+
+    def test_a_changed_reader_argument_stales_only_its_documents(self) -> None:
+        abhil = next(u for u, p in P.RULED_LIST_PROFILES.items() if p is P.ABHIL_PROFILE)
+        self.assertEqual(self.variant(('"Non – Preferred": ("Non-preferred", "formulary")})',
+                                       '"Non – Preferred": ("Not preferred", "formulary")})')), (set(), [self.sha[abhil]]))
+        caresource = 'https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf'
+        self.assertEqual(self.variant(('"caresource": True}', '"caresource": False}')), (set(), [self.sha[caresource]]))
+
+    def test_readers_and_shared_code_still_stale_their_documents(self) -> None:
+        self.assertEqual(self.variant(('def extract_texas_pdf(', 'def extract_texas_pdf(  # edited\n    ')),
+                         ({'extract_texas_pdf'}, []))
+        every = set(P.reader_signatures(self.source))
+        for name in ['norm_space', 'document_head', 'content_kind', 'canonical', 'pdf_reader']:
+            with self.subTest(name):
+                self.assertEqual(self.variant((f'def {name}(', f'def {name}(  # edited\n    '))[0], every)
+        # A router that does more than look up is shared code again.
+        impure = ('    if url in FORMULARYNAV_JSON:\n', '    FORMULARYNAV_JSON.clear()\n    if url in FORMULARYNAV_JSON:\n')
+        self.assertEqual(self.variant(impure)[0], every)
+
+    def test_rows_without_a_usable_route_record_are_stale(self) -> None:
+        first, second, *_ = self.sha.values()
+        P.route_file(self.rows, first).unlink()
+        P.route_file(self.rows, second).write_text('{')
+        self.assertEqual(P.rerouted(self.rows), sorted([first, second]))
+
+    def test_profiles_are_told_apart_by_value(self) -> None:
+        # A reader may test "profile is X", so two profiles must never be spelled the same.
+        profiles = {id(p): p for p in P.RULED_LIST_PROFILES.values()}.values()
+        self.assertEqual(len({P.canonical(p) for p in profiles}), len(profiles))
+
+
+class NewMexicoPdl(unittest.TestCase):
+    """Tables as PyMuPDF extracts the 2027-01-01 New Mexico Medicaid PDL (merged cells are None)."""
+
+    @staticmethod
+    def table(kind, *rows):
+        head = ['', kind + ' product', '', '', 'Strengths and dosage forms covered', '', '', 'Notes', '']
+        return [head, *[[drug, None, None, strengths, None, None, note, None, None] for drug, strengths, note in rows]]
+
+    def test_preferred_and_non_preferred_pa(self) -> None:
+        rows = P.newmexico_rows(self.table(
+            'Preferred', ('tretinoin cream (topical)', '0.025% cream; 0.05% cream', 'PA if age\n\u2265 18'),
+            ('adapalene cream (topical)', '0.1% cream', ''), ('hydrocodone / APAP (oral)', '7.5-300 mg tablet; 10 mg-\n300 mg tablet', '')),
+            'Acne Agents, Topical', 6)
+        rows += P.newmexico_rows(self.table('Non-preferred', ('Aklief (topical)', '0.005% cream', ''),
+                                            ('tretinoin gel (topical)', '0.05% gel', 'PA if age \u2265 18')), 'Acne Agents, Topical', 6)
+        by = {r['drug']: r for r in rows}
+        self.assertEqual(by['tretinoin cream (topical)']['flags'], ['PA'])
+        self.assertEqual(by['tretinoin cream (topical)']['notes'], 'Preferred; PA if age \u2265 18')
+        self.assertEqual(by['adapalene cream (topical)']['flags'], [])
+        self.assertEqual(by['adapalene cream (topical)']['status'], 'Preferred')
+        self.assertEqual(by['hydrocodone / APAP (oral)']['strengths'], '7.5-300 mg tablet; 10 mg-300 mg tablet')
+        self.assertEqual((by['Aklief (topical)']['status'], by['Aklief (topical)']['flags']), ('Non-preferred', ['PA']))
+        # An age note on a non-preferred product must not turn its unconditional PA into a conditional one.
+        self.assertIn('Note: PA if age', by['tretinoin gel (topical)']['notes'])
+        self.assertEqual((by['Aklief (topical)']['page'], by['Aklief (topical)']['section']), (6, 'Acne Agents, Topical'))
+
+    def test_blank_sliver_is_skipped_and_damaged_input_stops(self) -> None:
+        table = self.table('Preferred', ('citalopram tablet (oral)', '10 mg tablet', ''))
+        self.assertEqual(len(P.newmexico_rows(table + [[''] + [None] * 8], 'SSRI', 26)), 1)
+        for bad, section in [(self.table('Preferred', ('citalopram (oral)', '', '')), 'SSRI'),
+                             (self.table('Preferred', ('', '10 mg tablet', '')), 'SSRI'),
+                             (self.table('Preferred', ('citalopram (oral)', '10 mg', 'Step through two')), 'SSRI'),
+                             (self.table('Covered', ('citalopram (oral)', '10 mg', '')), 'SSRI'),
+                             (table, '')]:
+            with self.assertRaises(ValueError):
+                P.newmexico_rows(bad, section, 26)
+
+
+class ConnecticutPdl(unittest.TestCase):
+    """Cells of one column as (text, bold, fill), in the 2026-11-11 Connecticut Medicaid PDL's shapes."""
+
+    def column(self, *cells: tuple) -> 'P.ConnecticutState':
+        state = P.ConnecticutState()
+        P.parse_connecticut_cells(list(cells), state, 1)
+        return state
+
+    def test_every_listed_product_is_preferred_and_bold_marks_a_non_preferred_generic(self) -> None:
+        state = self.column(
+            ('COPD AGENTS', True, P.CT_GREY),
+            ('SPIRIVA HANDIHALER (INHALATION) (not RESPIMAT)', True, None),
+            ('STIOLTO RESPIMAT (INHALATION)*', False, None),
+            ('EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA) (ORA', False, None))
+        spiriva, stiolto, cut = state.rows
+        self.assertEqual(spiriva['drug'], 'SPIRIVA HANDIHALER (INHALATION)')
+        self.assertIn('not RESPIMAT', spiriva['notes'])
+        self.assertTrue(spiriva['genericNonPreferred'])
+        self.assertNotIn('genericNonPreferred', stiolto)
+        self.assertEqual(stiolto['drug'], 'STIOLTO RESPIMAT (INHALATION)')
+        self.assertEqual(cut['drug'], 'EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA)')
+        self.assertEqual({r['status'] for r in state.rows}, {'Preferred'})
+        self.assertEqual([r['flags'] for r in state.rows], [[], [], []])
+
+    def test_headings_span_cells_and_notices_reach_only_their_rows(self) -> None:
+        state = self.column(
+            ('CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST', True, P.CT_GREY),
+            ('AGENTS', True, P.CT_GREY),
+            ('All agents require Clinical PA', False, P.CT_BLUE),
+            ('LIPOTROPICS, OTHER', True, P.CT_GREY),
+            ('*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('***PCSK9i MEDICALLY NECESSARY PA FORM***', True, None),
+            ('PRALUENT PEN (SUBCUTANE.)', False, None),
+            ('REPATHA SYRINGE (SUBCUTANE.)', False, None),
+            ('ANALGESICS, NARCOTICS SHORT', True, P.CT_GREY),
+            ('*** OPIOIDS MAY REQUIRE MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('TRAMADOL 50 MG TABLET (ORAL)', False, None))
+        self.assertEqual(state.empty_classes,
+                         ['CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST AGENTS: All agents require Clinical PA'])
+        praluent, repatha, tramadol = state.rows
+        self.assertEqual((praluent['section'], praluent['flags'], praluent['notes']), ('LIPOTROPICS, OTHER', [], 'Preferred'))
+        self.assertEqual(repatha['flags'], ['PA'])
+        self.assertEqual(tramadol['flags'], [])
+        self.assertIn('; PA may be required above', tramadol['notes'])
+
+    def test_unknown_colour_and_a_product_above_any_heading_stop_the_run(self) -> None:
+        for cell in (('LISINOPRIL TABLET (ORAL)', False, None), ('ACE', True, (0.1, 0.2, 0.3))):
+            with self.assertRaisesRegex(ValueError, 'Connecticut PDL p.1'):
+                self.column(cell)
+
+    def test_a_span_belongs_to_the_cell_it_starts_in(self) -> None:
+        cells = [[(0.0, 0.0, 100.0, 10.0), (100.0, 0.0, 200.0, 10.0)]]
+        spans = [(2.0, 1.0, 130.0, 9.0, 'A LONG NAME (ORA', 'Arial', 7.0),
+                 (102.0, 1.0, 150.0, 9.0, 'NEXT COLUMN', 'Arial-BoldMT', 7.0)]
+        columns, placed = P.connecticut_columns(cells, spans, [(100.0, 0.0, 200.0, 10.0, P.CT_BLUE)])
+        self.assertEqual(columns, [[('A LONG NAME (ORA', False, None)], [('NEXT COLUMN', True, P.CT_BLUE)]])
+        self.assertEqual(placed, 2)
+
+
+class NyrxPdl(unittest.TestCase):
+    """Fixture modelled on pp.36, 59 and 60 of the 2026-10 NYRx PDL."""
+
+    def test_columns_wraps_headings_and_marks(self) -> None:
+        def sp(x0: float, y: float, text: str, bold: bool = False, size: float = 11.0, color: int = 0,
+               x1: float = 0.0) -> tuple:
+            return (x0, y, x1 or x0 + 5 * len(text), y + size, text,
+                    'Arial-BoldMT' if bold else 'ArialMT', size, color)
+        spans = [
+            sp(250, 100, 'Corticosteroid/Beta2 Combinations', bold=True, size=12),
+            sp(532, 99, 'CC', bold=True, size=8, color=P.NYRX_RED),
+            sp(40, 122, 'Symbicort'), sp(86, 120, 'BLTG', size=7, color=P.NYRX_RED),
+            sp(222, 122, 'Breo Ellipta'), sp(222, 140, 'budesonide/formoterol (generic'), sp(232, 154, 'Symbicort)'),
+            sp(260, 200, 'Insulin Agents', bold=True, size=12),
+            sp(40, 220, 'insulin lispro'), sp(105, 218, 'CC', size=7, color=P.NYRX_RED),
+        ]
+        state = P.NyrxState()
+        P.parse_nyrx_spans(spans, (38, 220, 400), state, 4)
+        rows = {r['drug']: r for r in P.nyrx_rows(state.items)}
+        self.assertEqual(list(rows), ['Symbicort', 'Breo Ellipta', 'budesonide/formoterol (generic Symbicort)',
+                                      'insulin lispro'])
+        self.assertEqual((rows['Symbicort']['status'], rows['Symbicort']['flags'], rows['Symbicort']['classCriteria']),
+                         ('Preferred', [], True))
+        self.assertEqual(rows['Breo Ellipta']['flags'], ['PA'])
+        self.assertEqual(rows['insulin lispro']['flags'], ['PA'])
+        self.assertNotIn('classCriteria', rows['insulin lispro'])
+        self.assertIn('Preferred; PA condition: clinical criteria', rows['insulin lispro']['notes'])
+
+    def test_unknown_mark_and_orphan_wrap_stop_the_run(self) -> None:
+        item = {'page': 1, 'drug': 'x', 'preferred': True, 'marks': ['ZZ'], 'section': 's', 'class_marks': []}
+        with self.assertRaisesRegex(ValueError, 'Unknown NYRx mark'):
+            P.nyrx_rows([item])
+        with self.assertRaisesRegex(ValueError, 'continuation'):
+            P.parse_nyrx_spans([(60, 100, 90, 111, 'wrapped', 'ArialMT', 11.0, 0)], (38, 220, 400), P.NyrxState(), 1)
+
+
+class PriorityPartnersList(unittest.TestCase):
+    """Fixture modelled on pp.34 and 40 of the 2026-10 Priority Partners formulary."""
+
+    def test_headings_hidden_brand_generic_text_and_restrictions(self) -> None:
+        def row(y: float) -> list:
+            return [(70, y, 100, y + 15), (100, y, 385, y + 15), (385, y, 548, y + 15)]
+
+        def sp(x: float, y: float, text: str, size: float = 11.0) -> tuple:
+            return (x, y + 2, x + 40, y + 2 + size, text, size)
+        cells = [[(70, 0, 548, 15), None, None], row(15), row(30), row(45)]
+        spans = [
+            sp(85, 0, 'ANALGESICS'),
+            sp(106, 15, 'glipizide tab er 5 mg'), sp(234, 15, '(generic of GLUCOTROL XL)'),
+            sp(104, 18, 'Generic drug', 1.0), sp(389, 15, 'SP, PA'),
+            sp(106, 30, 'oxycodone tab 5 mg'), sp(389, 30, 'QL (180 tabs every 30 days); Opioid PA'),
+            sp(106, 45, 'COMBIVENT AER 20-100'), sp(104, 48, 'Brand drug', 1.0),
+        ]
+        rows: list[dict] = []
+        P.parse_ppmco_rows(cells, spans, '', rows, 3)
+        self.assertEqual([r['drug'] for r in rows],
+                         ['glipizide tab er 5 mg', 'oxycodone tab 5 mg', 'COMBIVENT AER 20-100'])
+        self.assertEqual(rows[0]['notes'], 'SP; PA')
+        self.assertEqual((rows[0]['generic'], rows[2]['generic']), (True, False))
+        self.assertIn('GLUCOTROL XL', rows[0]['raw'])
+        self.assertIn('PA above 90 MME', rows[1]['notes'])
+        self.assertEqual((rows[2]['notes'], rows[2]['flags'], rows[2]['section']), ('', [], 'ANALGESICS'))
+        with self.assertRaisesRegex(ValueError, 'without a drug'):
+            P.parse_ppmco_rows([row(0)], [sp(389, 0, 'PA')], '', [], 3)
 
 
 if __name__ == '__main__':

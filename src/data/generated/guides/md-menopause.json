@@ -442,7 +442,7 @@
       "paRequired": [
         {
           "drug": "Compounded “bioidentical” estradiol",
-          "reason": "Non-formulary",
+          "reason": "Compounded product, not listed on the PDL; coverage is not confirmed",
           "outcome": "nonformulary",
           "sourceIds": [
             "md-daw6-2026"
@@ -498,7 +498,7 @@
       "paRequired": [
         {
           "drug": "Compounded progesterone",
-          "reason": "Non-formulary",
+          "reason": "Compounded product, not listed on the PDL; coverage is not confirmed",
           "outcome": "nonformulary",
           "sourceIds": [
             "md-daw6-2026"
@@ -554,7 +554,7 @@
       "paRequired": [
         {
           "drug": "Compounded vaginal estrogen",
-          "reason": "Non-formulary",
+          "reason": "Compounded product, not listed on the PDL; coverage is not confirmed",
           "outcome": "nonformulary",
           "sourceIds": [
             "md-daw6-2026"
@@ -830,7 +830,7 @@
       ],
       "paRequired": [
         {
-          "drug": "Micronized progesterone (Prometrium generic) — clinically preferred, but PA on this plan",
+          "drug": "Micronized progesterone (Prometrium generic)",
           "reason": "PA required",
           "outcome": "pa",
           "sourceIds": [
@@ -953,8 +953,8 @@
       "paRequired": [
         {
           "drug": "estradiol transdermal gel (Divigel/Estrogel/Elestrin) and spray (Evamist)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
@@ -1068,24 +1068,24 @@
       "paRequired": [
         {
           "drug": "estradiol vaginal insert (Imvexxy)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estradiol vaginal ring (Estring)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estradiol acetate vaginal ring (Femring)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
@@ -1185,7 +1185,21 @@
           ]
         },
         {
-          "drug": "Climara / Vivelle-Dot / Minivelle (brand patches)",
+          "drug": "Climara (brand patch)",
+          "note": "Non-preferred",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Vivelle-Dot (brand patch)",
+          "note": "Non-preferred",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Minivelle (brand patch)",
           "note": "Non-preferred",
           "sourceIds": [
             "uhc-commercial-pdl-2026"
@@ -1481,7 +1495,14 @@
           ]
         },
         {
-          "drug": "PREMPRO / PREMPHASE (conjugated estrogens/medroxyprogesterone)",
+          "drug": "PREMPRO (conjugated estrogens/medroxyprogesterone)",
+          "note": "Tier 2 — preferred brand estrogen+progestin combo",
+          "sourceIds": [
+            "cigna-value4t-2026"
+          ]
+        },
+        {
+          "drug": "PREMPHASE (conjugated estrogens/medroxyprogesterone)",
           "note": "Tier 2 — preferred brand estrogen+progestin combo",
           "sourceIds": [
             "cigna-value4t-2026"
@@ -1646,7 +1667,14 @@
           ]
         },
         {
-          "drug": "PREMPRO / PREMPHASE (conjugated estrogens/MPA)",
+          "drug": "PREMPRO (conjugated estrogens/MPA)",
+          "note": "Covered preferred brand combination tablets (oral)",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "PREMPHASE (conjugated estrogens/MPA)",
           "note": "Covered preferred brand combination tablets (oral)",
           "sourceIds": [
             "aetna-standard-2026"
@@ -1672,11 +1700,18 @@
           "sourceIds": [
             "aetna-standard-2026"
           ]
+        },
+        {
+          "drug": "COMBIPATCH (estradiol/norethindrone patch)",
+          "note": "Covered preferred brand transdermal patch (Drug Guide p.6; preferred option for removed Climara Pro, p.15)",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "CLIMARA PRO (estradiol/levonorgestrel patch) / COMBIPATCH (estradiol/norethindrone patch)",
+          "drug": "CLIMARA PRO (estradiol/levonorgestrel patch)",
           "reason": "Non-formulary",
           "outcome": "nonformulary",
           "sourceIds": [
@@ -1686,12 +1721,12 @@
       ],
       "stepTherapy": "No step therapy on generic transdermal estradiol — it is the covered preferred agent (and is itself the named preferred option for the removed brands CLIMARA, DIVIGEL, EVAMIST). Brand patches/gels/spray are simply removed from coverage with generic estradiol as the covered alternative.",
       "verification": "verified",
-      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'estradiol' is in the covered alphabetical drug list; CLIMARA→'estradiol', DIVIGEL→'estradiol', EVAMIST→'estradiol', CLIMARA PRO/COMBIPATCH in the Formulary Drug Removals (Preferred Options) list. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list (identical mappings). This guide is a therapeutic-category covered/preferred-vs-removed structure and does NOT print numbered tiers; the 'no-PA, lowest-friction first pass' is generic estradiol patch. Sig/strength are clinically standard (not stated in the formulary).",
+      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'estradiol' is in the covered alphabetical drug list; CLIMARA→'estradiol', DIVIGEL→'estradiol', EVAMIST→'estradiol', CLIMARA PRO/COMBIPATCH in the Formulary Drug Removals (Preferred Options) list. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list (identical mappings). This guide is a therapeutic-category covered/preferred-vs-removed structure and does NOT print numbered tiers; the 'no-PA, lowest-friction first pass' is generic estradiol patch. Sig/strength are clinically standard (not stated in the formulary). [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6 and p.15: CombiPatch is listed as a menopausal agent and is the preferred option for removed Climara Pro.] [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6: the guide lists preferred drugs and prints no numbered tiers.]",
       "sourceIds": [
         "aetna-standard-2026"
       ],
       "lastReviewed": "2026-06-27",
-      "tier": "Tier 1",
+      "tier": "Preferred (listed in the Drug Guide; no numbered tier printed)",
       "coverageSourceIds": [
         "aetna-standard-2026"
       ],
@@ -1753,12 +1788,12 @@
       "paRequired": [],
       "stepTherapy": "No step therapy on generic micronized progesterone. On THIS plan micronized progesterone is NOT placed behind a PA/step — generic 'progesterone, micronized' is covered/preferred and is itself the named preferred option (together with medroxyprogesterone) when brand PROMETRIUM is requested. Micronized progesterone is the clean first pass here; medroxyprogesterone is an equally-covered alternative, not a required step before it.",
       "verification": "verified",
-      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'progesterone, micronized' and 'medroxyprogesterone' both appear in the covered drug list (PROGESTINS); PROMETRIUM→'medroxyprogesterone; progesterone, micronized' in the Formulary Drug Removals list. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list. The semicolon lists two co-equal covered generics; the clinically-standard endometrial-protection first pass is micronized progesterone. No numbered tier is printed. Sig/regimen is clinically standard (not stated in the formulary).",
+      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'progesterone, micronized' and 'medroxyprogesterone' both appear in the covered drug list (PROGESTINS); PROMETRIUM→'medroxyprogesterone; progesterone, micronized' in the Formulary Drug Removals list. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list. The semicolon lists two co-equal covered generics; the clinically-standard endometrial-protection first pass is micronized progesterone. No numbered tier is printed. Sig/regimen is clinically standard (not stated in the formulary). [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6: the guide lists preferred drugs and prints no numbered tiers.]",
       "sourceIds": [
         "aetna-standard-2026"
       ],
       "lastReviewed": "2026-06-27",
-      "tier": "Tier 1",
+      "tier": "Preferred (listed in the Drug Guide; no numbered tier printed)",
       "coverageSourceIds": [
         "aetna-standard-2026"
       ],
@@ -1796,7 +1831,21 @@
           ]
         },
         {
-          "drug": "PREMPRO / PREMPHASE / DUAVEE",
+          "drug": "PREMPRO",
+          "note": "Covered preferred brands in the menopausal section (systemic, not local vaginal)",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "PREMPHASE",
+          "note": "Covered preferred brands in the menopausal section (systemic, not local vaginal)",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "DUAVEE",
           "note": "Covered preferred brands in the menopausal section (systemic, not local vaginal)",
           "sourceIds": [
             "aetna-standard-2026"
@@ -1834,12 +1883,12 @@
       "paRequired": [],
       "stepTherapy": "No step therapy on generic estradiol vaginal cream — it is a covered preferred option. The vaginal rings ESTRING and FEMRING, brand PREMARIN CREAM, and the generic estradiol vaginal TABLET (Yuvafem) are removed, each pointing to 'estradiol vaginal cream, IMVEXXY, VAGIFEM' as the covered alternatives. So for an insert/tablet, the plan steers to brand IMVEXXY/VAGIFEM rather than the generic tablet.",
       "verification": "verified",
-      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'estradiol vaginal cream' and brand 'VAGIFEM' appear in the covered drug list; 'IMVEXXY' covered. In the Formulary Drug Removals list: 'estradiol vaginal tablet'→'estradiol vaginal cream, IMVEXXY, VAGIFEM', ESTRING→same, FEMRING→same, PREMARIN CREAM→same, Yuvafem→same. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list. Notable: the generic vaginal tablet is removed in favor of generic cream + brand inserts; generic cream is the clean first pass. No numbered tier printed. Sig is clinically standard (not stated in the formulary).",
+      "verificationNote": "Read directly off the 2026 Aetna Standard Plan Pharmacy Drug Guide: 'estradiol vaginal cream' and brand 'VAGIFEM' appear in the covered drug list; 'IMVEXXY' covered. In the Formulary Drug Removals list: 'estradiol vaginal tablet'→'estradiol vaginal cream, IMVEXXY, VAGIFEM', ESTRING→same, FEMRING→same, PREMARIN CREAM→same, Yuvafem→same. Cross-confirmed in the April 2026 Standard Control Plan Exclusions list. Notable: the generic vaginal tablet is removed in favor of generic cream + brand inserts; generic cream is the clean first pass. No numbered tier printed. Sig is clinically standard (not stated in the formulary). [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6: the guide lists preferred drugs and prints no numbered tiers.]",
       "sourceIds": [
         "aetna-standard-2026"
       ],
       "lastReviewed": "2026-06-27",
-      "tier": "Tier 1",
+      "tier": "Preferred (listed in the Drug Guide; no numbered tier printed)",
       "coverageSourceIds": [
         "aetna-standard-2026"
       ],
@@ -1905,7 +1954,14 @@
           ]
         },
         {
-          "drug": "Climara Pro / Duavee (brand transdermal/combination)",
+          "drug": "Climara Pro (brand transdermal)",
+          "note": "Higher tier",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Duavee (brand combination)",
           "note": "Higher tier",
           "sourceIds": [
             "aarp-medicarerx-2026"
@@ -1963,13 +2019,6 @@
           "sourceIds": [
             "aarp-medicarerx-2026"
           ]
-        },
-        {
-          "drug": "Crinone 8% vaginal progesterone gel",
-          "note": "Brand, Tier 4; PA required (off-label for HRT endometrial protection)",
-          "sourceIds": [
-            "aarp-medicarerx-2026"
-          ]
         }
       ],
       "paRequired": [
@@ -1984,7 +2033,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Medicare Part D coverage varies by plan; this reflects AARP MedicareRx Preferred (UnitedHealthcare), a Maryland Part D plan. Read directly off the AARP Medicare Rx Preferred (PDP) 2026 formulary (Progestins section): 'Progesterone (Oral Capsule)' = Generic, Tier 2, no PA/ST/QL flag; 'Medroxyprogesterone Acetate (Oral Tablet)' = Generic, Tier 1, no flag; 'Crinone (8% Vaginal Gel)' = Brand, Tier 4, 'PA; DL'. IMPORTANT plan-specific note: micronized progesterone is the clean first-pass on THIS (Preferred) plan, BUT on the sibling AARP Medicare Rx Saver (PDP) micronized progesterone is NOT on the formulary at all — there the lowest-friction in-class agent is generic medroxyprogesterone acetate (Tier 2). Medicare Part D coverage varies by plan, so confirm against the patient's specific PDP. Sig/regimen is clinically standard (not stated in the formulary).",
+      "verificationNote": "Medicare Part D coverage varies by plan; this reflects AARP MedicareRx Preferred (UnitedHealthcare), a Maryland Part D plan. Read directly off the AARP Medicare Rx Preferred (PDP) 2026 formulary (Progestins section): 'Progesterone (Oral Capsule)' = Generic, Tier 2, no PA/ST/QL flag; 'Medroxyprogesterone Acetate (Oral Tablet)' = Generic, Tier 1, no flag; 'Crinone (8% Vaginal Gel)' = Brand, Tier 4, 'PA; DL'. IMPORTANT plan-specific note: micronized progesterone is the clean first-pass on THIS (Preferred) plan, BUT on the sibling AARP Medicare Rx Saver (PDP) micronized progesterone is NOT on the formulary at all — there the lowest-friction in-class agent is generic medroxyprogesterone acetate (Tier 2). Medicare Part D coverage varies by plan, so confirm against the patient's specific PDP. Sig/regimen is clinically standard (not stated in the formulary). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "aarp-medicarerx-2026"
       ],
@@ -2043,7 +2092,15 @@
       ],
       "paRequired": [
         {
-          "drug": "Imvexxy / Femring (estradiol vaginal insert / ring)",
+          "drug": "Imvexxy (estradiol vaginal insert)",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Femring (estradiol vaginal ring)",
           "reason": "Non-formulary",
           "outcome": "nonformulary",
           "sourceIds": [
@@ -2271,24 +2328,24 @@
       "paRequired": [
         {
           "drug": "Menest (esterified estrogens oral tablet)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estropipate oral tablet",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "Premarin brand conjugated estrogens oral tablet",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
@@ -2480,12 +2537,12 @@
       "paRequired": [],
       "stepTherapy": "PREMARIN (oral) and MENEST appear on the 'Preferred Options List for Formulary Drug Removals and Drugs Covered Only When Preferred Options Are Not Clinically Appropriate,' with generic estradiol named as the preferred option for both. Effectively a medical-necessity / try-generic-estradiol-first gate before the brand is covered.",
       "verification": "verified",
-      "verificationNote": "Read directly off the plan's own document: 2026 Aetna Standard Plan Pharmacy Drug Guide, January 2026, downloaded from the prompt URL (curl, 593,810 bytes, valid PDF v1.6) and extracted with pypdf (33 pages). (1) MENOPAUSAL SYMPTOM AGENTS preferred-class list (printed p.~9) lists 'estradiol' in lowercase = generic, as the preferred oral estrogen; the other entries in that block are estradiol vaginal cream, estradiol-norethindrone (combo), and brands COMBIPATCH/DUAVEE/IMVEXXY/PREMPHASE/PREMPRO/VAGIFEM (all patch, vaginal, or combo = separate classes). (2) 'PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS AND DRUGS COVERED ONLY WHEN PREFERRED OPTIONS ARE NOT CLINICALLY APPROPRIATE' maps PREMARIN -> estradiol and MENEST -> estradiol, confirming both brand oral estrogens are removed/non-preferred with generic estradiol as the preferred option (a try-generic-first gate). (3) The alphabetical Drug Name(s)/Preferred Option(s) index repeats PREMARIN -> estradiol and MENEST -> estradiol. So for a typical patient, generic estradiol oral tablet ships clean with no PA round-trip; the brand oral estrogens (Premarin oral, Menest) require clearing the preferred-option/medical-necessity gate. boglActive=false (no brand forced over generic). Caveat: this guide does not publish per-drug PA/ST/QL flags or age rules in line, so any plan-design-specific quantity limit or age edit is not visible in this document; the clean-ship conclusion for generic estradiol is grounded in it being the named PREFERRED agent. WebFetch could not decompress the PDF stream, but the URL returns HTTP 200 with a valid 579.9 KB PDF matching the curl download; content was verified from the direct extraction.",
+      "verificationNote": "Read directly off the plan's own document: 2026 Aetna Standard Plan Pharmacy Drug Guide, January 2026, downloaded from the prompt URL (curl, 593,810 bytes, valid PDF v1.6) and extracted with pypdf (33 pages). (1) MENOPAUSAL SYMPTOM AGENTS preferred-class list (printed p.~9) lists 'estradiol' in lowercase = generic, as the preferred oral estrogen; the other entries in that block are estradiol vaginal cream, estradiol-norethindrone (combo), and brands COMBIPATCH/DUAVEE/IMVEXXY/PREMPHASE/PREMPRO/VAGIFEM (all patch, vaginal, or combo = separate classes). (2) 'PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS AND DRUGS COVERED ONLY WHEN PREFERRED OPTIONS ARE NOT CLINICALLY APPROPRIATE' maps PREMARIN -> estradiol and MENEST -> estradiol, confirming both brand oral estrogens are removed/non-preferred with generic estradiol as the preferred option (a try-generic-first gate). (3) The alphabetical Drug Name(s)/Preferred Option(s) index repeats PREMARIN -> estradiol and MENEST -> estradiol. So for a typical patient, generic estradiol oral tablet ships clean with no PA round-trip; the brand oral estrogens (Premarin oral, Menest) require clearing the preferred-option/medical-necessity gate. boglActive=false (no brand forced over generic). Caveat: this guide does not publish per-drug PA/ST/QL flags or age rules in line, so any plan-design-specific quantity limit or age edit is not visible in this document; the clean-ship conclusion for generic estradiol is grounded in it being the named PREFERRED agent. WebFetch could not decompress the PDF stream, but the URL returns HTTP 200 with a valid 579.9 KB PDF matching the curl download; content was verified from the direct extraction. [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6: the guide lists preferred drugs and prints no numbered tiers.]",
       "sourceIds": [
         "aetna-standard-2026"
       ],
       "lastReviewed": "2026-06-28",
-      "tier": "Tier 1",
+      "tier": "Preferred (listed in the Drug Guide; no numbered tier printed)",
       "coverageSourceIds": [
         "aetna-standard-2026"
       ],
@@ -2547,7 +2604,23 @@
           ]
         },
         {
-          "drug": "conjugated estrogens generic / Cenestin / Enjuvia oral tablet",
+          "drug": "conjugated estrogens generic oral tablet",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Cenestin oral tablet",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Enjuvia oral tablet",
           "reason": "Non-formulary",
           "outcome": "nonformulary",
           "sourceIds": [
@@ -2608,7 +2681,14 @@
           ]
         },
         {
-          "drug": "Activella / Mimvey (estradiol/norethindrone acetate, brand)",
+          "drug": "Activella (estradiol/norethindrone acetate, brand)",
+          "note": "Tier 3 brand reference; generic is the first-pass. Covered under standard benefit (not on PDL).",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Mimvey (estradiol/norethindrone acetate, brand)",
           "note": "Tier 3 brand reference; generic is the first-pass. Covered under standard benefit (not on PDL).",
           "sourceIds": [
             "md-pdl-2026"
@@ -2636,7 +2716,14 @@
           ]
         },
         {
-          "drug": "Premphase / Prempro (conjugated estrogens/medroxyprogesterone, brand)",
+          "drug": "Premphase (conjugated estrogens/medroxyprogesterone, brand)",
+          "note": "Tier 3 brand, no generic; covered under standard benefit (not on PDL).",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Prempro (conjugated estrogens/medroxyprogesterone, brand)",
           "note": "Tier 3 brand, no generic; covered under standard benefit (not on PDL).",
           "sourceIds": [
             "md-pdl-2026"
@@ -2706,15 +2793,7 @@
       ],
       "paRequired": [
         {
-          "drug": "BIJUVA CAP 0.5-100 mg (estradiol/progesterone, oral capsule)",
-          "reason": "PA required",
-          "outcome": "pa",
-          "sourceIds": [
-            "carefirst-exchange-2026"
-          ]
-        },
-        {
-          "drug": "BIJUVA CAP 1-100 mg (estradiol/progesterone, oral capsule)",
+          "drug": "BIJUVA CAP 0.5-100, 1-100 mg (estradiol/progesterone, oral capsule)",
           "reason": "PA required",
           "outcome": "pa",
           "sourceIds": [
@@ -2851,32 +2930,32 @@
       "paRequired": [
         {
           "drug": "estradiol / norethindrone acetate tablet (generic of Activella, Mimvey, Amabelz, Lopreeza)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estradiol / drospirenone tablet (Angeliq)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estradiol / progesterone tablet (Bijuva)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
         },
         {
           "drug": "estradiol / norgestimate tablet (Prefest)",
-          "reason": "Non-formulary",
-          "outcome": "nonformulary",
+          "reason": "Not listed in this closed formulary; a non-formulary medical exception must be requested (PDF p.17)",
+          "outcome": "pa",
           "sourceIds": [
             "pp-formulary-2026"
           ]
@@ -3115,11 +3194,18 @@
           "sourceIds": [
             "aetna-standard-2026"
           ]
+        },
+        {
+          "drug": "COMBIPATCH (estradiol/norethindrone transdermal patch)",
+          "note": "Covered preferred brand transdermal patch (Drug Guide p.6; preferred option for removed Climara Pro, p.15)",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "BIJUVA (estradiol/progesterone), ANGELIQ (estradiol/drospirenone), PREFEST (estradiol/norgestimate), femhrt / JINTELI (ethinyl estradiol/norethindrone acetate)",
+          "drug": "BIJUVA (estradiol/progesterone)",
           "reason": "Non-formulary",
           "outcome": "nonformulary",
           "sourceIds": [
@@ -3127,7 +3213,39 @@
           ]
         },
         {
-          "drug": "COMBIPATCH (estradiol/norethindrone transdermal patch) / CLIMARA PRO (estradiol/levonorgestrel patch)",
+          "drug": "ANGELIQ (estradiol/drospirenone)",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "PREFEST (estradiol/norgestimate)",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "femhrt (ethinyl estradiol/norethindrone acetate)",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "JINTELI (ethinyl estradiol/norethindrone acetate)",
+          "reason": "Non-formulary",
+          "outcome": "nonformulary",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "CLIMARA PRO (estradiol/levonorgestrel patch)",
           "reason": "Non-formulary",
           "outcome": "nonformulary",
           "sourceIds": [
@@ -3137,8 +3255,8 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly off the plan's own document: 2026 Aetna Pharmacy Drug Guide — Aetna Standard Plan, doc 1348063-01-04 (01/26), effective January 2026, administered by Aetna (CVS Health family; PBM CVS Caremark). Re-downloaded live from the prompt URL (curl, HTTP 200, 593,810 bytes, valid PDF v1.6, matching the prior capture) and text-extracted with PyMuPDF (33 pages, 99,917 chars). (1) MENOPAUSAL SYMPTOM AGENTS preferred block lists 'estradiol', 'estradiol vaginal cream', 'estradiol-norethindrone' (all lowercase = generic) plus brands COMBIPATCH/DUAVEE/IMVEXXY/PREMPHASE/PREMPRO/VAGIFEM. The lowercase 'estradiol-norethindrone' is the generic ORAL combination tablet (Activella/Mimvey family) and ships clean. (2) The alphabetical covered drug list independently lists 'estradiol-norethindrone' as a covered generic. (3) PREMPHASE and PREMPRO appear in BOTH the menopausal preferred block and the alphabetical covered list = covered preferred brands; neither is on the Formulary Drug Removals list. (4) The 'PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS' contains the transdermal combos CLIMARA PRO and COMBIPATCH (removed, preferred option = generic estradiol) but NO oral combo HRT brand — Bijuva, Angeliq, Prefest, Activella, femhrt, Jinteli are absent from the entire document (grep count 0). (5) Cross-confirmed against the April 2026 Standard Control Plan Formulary Exclusions list (caption confirmed): identical CLIMARA PRO/COMBIPATCH removal mapping; 'estradiol-norethindrone' only appears there on the covered PREFERRED-OPTION side of contraceptive removals. CONCLUSION: for the oral combined estrogen+progestin tablet, generic estradiol-norethindrone ships clean with no PA; PREMPHASE/PREMPRO are covered preferred brands; Bijuva/Angeliq/Prefest/femhrt-Jinteli are effectively non-formulary (exception/PA needed). This guide publishes no per-drug PA/ST/QL flags, so any plan-design-specific quantity limit or age edit is not visible in this document; the clean-ship conclusion is grounded in the generic being the named PREFERRED agent. WebFetch could not decompress the deflate-encoded PDF stream (consistent with prior runs on this same file), so content was read from the direct local extraction of the byte-identical download.",
-      "tier": "Tier 1",
+      "verificationNote": "Read directly off the plan's own document: 2026 Aetna Pharmacy Drug Guide — Aetna Standard Plan, doc 1348063-01-04 (01/26), effective January 2026, administered by Aetna (CVS Health family; PBM CVS Caremark). Re-downloaded live from the prompt URL (curl, HTTP 200, 593,810 bytes, valid PDF v1.6, matching the prior capture) and text-extracted with PyMuPDF (33 pages, 99,917 chars). (1) MENOPAUSAL SYMPTOM AGENTS preferred block lists 'estradiol', 'estradiol vaginal cream', 'estradiol-norethindrone' (all lowercase = generic) plus brands COMBIPATCH/DUAVEE/IMVEXXY/PREMPHASE/PREMPRO/VAGIFEM. The lowercase 'estradiol-norethindrone' is the generic ORAL combination tablet (Activella/Mimvey family) and ships clean. (2) The alphabetical covered drug list independently lists 'estradiol-norethindrone' as a covered generic. (3) PREMPHASE and PREMPRO appear in BOTH the menopausal preferred block and the alphabetical covered list = covered preferred brands; neither is on the Formulary Drug Removals list. (4) The 'PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS' contains the transdermal combos CLIMARA PRO and COMBIPATCH (removed, preferred option = generic estradiol) but NO oral combo HRT brand — Bijuva, Angeliq, Prefest, Activella, femhrt, Jinteli are absent from the entire document (grep count 0). (5) Cross-confirmed against the April 2026 Standard Control Plan Formulary Exclusions list (caption confirmed): identical CLIMARA PRO/COMBIPATCH removal mapping; 'estradiol-norethindrone' only appears there on the covered PREFERRED-OPTION side of contraceptive removals. CONCLUSION: for the oral combined estrogen+progestin tablet, generic estradiol-norethindrone ships clean with no PA; PREMPHASE/PREMPRO are covered preferred brands; Bijuva/Angeliq/Prefest/femhrt-Jinteli are effectively non-formulary (exception/PA needed). This guide publishes no per-drug PA/ST/QL flags, so any plan-design-specific quantity limit or age edit is not visible in this document; the clean-ship conclusion is grounded in the generic being the named PREFERRED agent. WebFetch could not decompress the deflate-encoded PDF stream (consistent with prior runs on this same file), so content was read from the direct local extraction of the byte-identical download. [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6 and p.15: CombiPatch is listed as a menopausal agent and is the preferred option for removed Climara Pro.] [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.6: the guide lists preferred drugs and prints no numbered tiers.]",
+      "tier": "Preferred (listed in the Drug Guide; no numbered tier printed)",
       "sourceIds": [
         "aetna-standard-2026"
       ],

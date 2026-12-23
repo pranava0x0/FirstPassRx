@@ -251,15 +251,7 @@
       "boglActive": true,
       "boglNote": "MHDL marks Myrbetriq 'BP' (brand preferred over generic equivalents). The BP footnote says a generic needs a trial of the brand or a clinical rationale in general; the generic is listed with no PA on the MHDL row.",
       "tier": "MHDL: BP (brand preferred), no PA, A90",
-      "alternatives": [
-        {
-          "drug": "Mirabegron extended-release (generic)",
-          "note": "Same molecule as preferred. Listed with no PA; BP footnote applies (trial of brand or clinical rationale, in general).",
-          "sourceIds": [
-            "masshealth-next11-2026-10-t46"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Vibegron (Gemtesa)",
@@ -276,11 +268,19 @@
           "criteriaSourceIds": [
             "masshealth-pa-criteria-urinary-2026-10"
           ]
+        },
+        {
+          "drug": "Mirabegron extended-release (generic)",
+          "outcome": "pa",
+          "reason": "PA required: generic of the preferred brand (BP): in general MassHealth asks for a trial of the brand or a clinical rationale; the MHDL row itself prints no code.",
+          "sourceIds": [
+            "masshealth-next11-2026-10-t46"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read MHDL Table 46 directly. Myrbetriq row is BP with blank PA. Vibegron is the only other beta-3 agent in the table and needs PA (form 21). Strength and sig are not printed in MHDL; standard starting dose used. [Sonnet check 2026-10-22: Table 46 prints 'mirabegron extended-release | Myrbetriq | blank PA | BP, A90'. BOGL kept: generic mirabegron ER (AB-rated to Myrbetriq) has been marketed since 2024; same ER tablet form.] [2026-10-22 review: sig replaced with label dosing by indication/titration.]",
+      "verificationNote": "Read MHDL Table 46 directly. Myrbetriq row is BP with blank PA. Vibegron is the only other beta-3 agent in the table and needs PA (form 21). Strength and sig are not printed in MHDL; standard starting dose used. [Sonnet check 2026-10-22: Table 46 prints 'mirabegron extended-release | Myrbetriq | blank PA | BP, A90'. BOGL kept: generic mirabegron ER (AB-rated to Myrbetriq) has been marketed since 2024; same ER tablet form.] [2026-10-22 review: sig replaced with label dosing by indication/titration.] [Audit 2026-12-23: the BP footnote puts a brand trial ahead of the generic] [Audit 2026-12-22: brand-preferred generics need PA] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-next11-2026-10-t46"
       ],
@@ -624,13 +624,13 @@
       "preferredAgent": {
         "inn": "Mirabegron",
         "brand": "Myrbetriq",
-        "genericAvailable": false,
+        "genericAvailable": true,
         "strength": "25 mg extended-release tablet",
         "sig": "25 mg once daily; may increase to 50 mg after 4 to 8 weeks (label).",
         "sigShort": "25 mg QD",
         "plainSig": "One pill a day."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "This list names only brand Myrbetriq tablets, not generic mirabegron tablets. Write Myrbetriq, or check the plan before switching.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 2 ($$)",
@@ -653,7 +653,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read p.109 directly. Myrbetriq ER tablets (25 mg, 50 mg) are the only mirabegron tablet printed; the generic listed is the oral suspension, a different product, so no BOGL call. Not printed: Gemtesa (vibegron); not treated as excluded. Sig is standard label dosing, not printed. [Sonnet check 2026-10-22: Re-read p. 109 by x-position: Myrbetriq ER tablets 25/50 mg Tier 2, no flags. The generic mirabegron on the list is the oral suspension only, so no BOGL. Gemtesa is not printed (not treated as excluded). Upgraded to verified.] [2026-10-22 review: sig replaced with label dosing by indication/titration.]",
+      "verificationNote": "Read p.109 directly. Myrbetriq ER tablets (25 mg, 50 mg) are the only mirabegron tablet printed; the generic listed is the oral suspension, a different product, so no BOGL call. Not printed: Gemtesa (vibegron); not treated as excluded. Sig is standard label dosing, not printed. [Sonnet check 2026-10-22: Re-read p. 109 by x-position: Myrbetriq ER tablets 25/50 mg Tier 2, no flags. The generic mirabegron on the list is the oral suspension only, so no BOGL. Gemtesa is not printed (not treated as excluded). Upgraded to verified.] [2026-10-22 review: sig replaced with label dosing by indication/titration.] [Audit 2026-12-23: a generic is sold; the note says what the list prints]",
       "sourceIds": [
         "harvardpilgrim-next11-2026-10"
       ],
@@ -673,7 +673,7 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "5 mg immediate-release tablet",
-        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily (label).",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg two to three times daily (label).",
         "sigShort": "5 mg BID-TID",
         "plainSig": "One pill two or three times a day."
       },

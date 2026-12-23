@@ -106,6 +106,15 @@ describe('ResultCard "What to do next" on a restricted pick', () => {
     expect(screen.getByRole('heading', { name: '4. Coverage not confirmed' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: '4. Preferred option' })).not.toBeInTheDocument()
   })
+  it('does not head a "Not covered" pick as the preferred option', () => {
+    render(
+      <ResultCard record={record({ tier: 'Not covered (weight-loss exclusion)' })} payer={payer} panelId="p" labelId="l" />,
+    )
+    expect(screen.getByRole('heading', { name: '4. Not covered on this plan' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '4. Preferred option' })).not.toBeInTheDocument()
+    expect(next()).toHaveTextContent(/does not cover Prolia/)
+    expect(next()).not.toHaveTextContent(/likely to cover/)
+  })
   it('calls "clinical criteria apply" plan sign-off', () => {
     render(
       <ResultCard
@@ -150,5 +159,41 @@ describe('coverage barrier summary', () => {
     ] })} payer={payer} panelId="p" labelId="l" />)
     expect(screen.queryByRole('button', { name: /Start a PA request/ })).not.toBeInTheDocument()
     expect(document.querySelector('.pa-summary')).toHaveTextContent('Coverage barriers: Unlisted product')
+  })
+})
+
+describe('a pick some patients need approval for', () => {
+  it('says so under "In plan", outside the collapsed coverage detail', () => {
+    render(<ResultCard record={record({ preferredRestriction: 'PA required for members under 18', preferredPaRequired: false, preferredPaConditional: true })} payer={payer} panelId="p" labelId="l" />)
+    const line = screen.getByText('PA for some patients:').closest('p')!
+    expect(line).toHaveTextContent('PA for some patients: PA required for members under 18')
+    expect(line.closest('details')).toBeNull()
+  })
+})
+
+describe('ResultCard cash on a brand-over-generic pick', () => {
+  it('shows the Vivelle-Dot brand link and none of the generic patch prices', () => {
+    const { container } = render(
+      <ResultCard
+        record={record({
+          classId: 'est-td',
+          boglActive: true,
+          boglNote: 'Brand preferred; the generic needs authorization.',
+          preferredAgent: {
+            ...record().preferredAgent,
+            inn: 'Estradiol transdermal patch (twice-weekly)',
+            brand: 'Vivelle-Dot',
+            genericAvailable: true,
+            strength: '0.05 mg/day (twice-weekly patch)',
+          },
+        })}
+        payer={payer}
+        panelId="panel"
+        labelId="label"
+      />,
+    )
+    expect(screen.getByRole('link', { name: /GoodRx/ })).toHaveAttribute('href', 'https://www.goodrx.com/vivelle-dot')
+    expect(screen.queryByRole('link', { name: /Cost\+/ })).toBeNull()
+    expect(container.querySelector('.price-box__amount')).toBeNull()
   })
 })

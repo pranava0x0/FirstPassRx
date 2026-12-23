@@ -401,7 +401,7 @@
         "url": "https://nebraska.fhsc.com/downloads/PDL/NE_PDL-20261201.pdf",
         "effectiveDate": "2026-12-01",
         "accessed": "2026-12-22",
-        "notes": "Layout per class: Preferred Agents | Non-Preferred Agents | Prior Authorization/Class Criteria; legend CL, QL, AL, NR. Atorvastatin, albuterol, sertraline, lisinopril, Ozempic, Wegovy are printed. The listing page also carries a NE_PDL-20270122.pdf dated 01/22/2027 (future, not in force). Earlier monthly editions are on the same page: 20261102, 20261001, and so on."
+        "notes": "Layout per class: Preferred Agents | Non-Preferred Agents | Prior Authorization/Class Criteria; legend CL, QL, AL, NR. Atorvastatin, albuterol, lisinopril, Ozempic, Wegovy are printed; sertraline, trazodone, duloxetine, bupropion, gabapentin and risperidone are not. The listing page also carries a NE_PDL-20270122.pdf dated 01/22/2027 (future, not in force). Earlier monthly editions are on the same page: 20261102, 20261001, and so on."
       }
     ]
   },
@@ -465,7 +465,7 @@
   },
   "NM": {
     "region": "New Mexico",
-    "medicaidNote": "Statewide PDL from the Health Care Authority that started 2026-07-01 and is described as covering Medicaid members across fee-for-service and the Turquoise Care managed care plans.",
+    "medicaidNote": "Statewide PDL from the Health Care Authority, edition effective 2027-01-01, described as covering Medicaid members across fee-for-service and the Turquoise Care managed care plans. Records describe the 1/1/2027 list. The state NDC list posted 12/17/2026 shows today's statuses (through 12/31/2026, by inference from its contents): where they differ from 2027, say so with the date in preferredRestriction or the alternative note.",
     "medicaid": {
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -473,22 +473,33 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Medicaid PDL, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
+      "formularyId": "New Mexico Medicaid PDL, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
       "marketSegment": "medicaid-ffs"
     },
     "documents": [
       {
         "file": "pdl.pdf",
-        "pages": 74,
-        "refId": "nm-medicaid-pdl-2026-07",
-        "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-        "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+        "pages": 145,
+        "refId": "nm-medicaid-pdl-2027-01",
+        "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+        "publisher": "New Mexico Health Care Authority",
         "type": "gov",
-        "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-        "effectiveDate": "2026-07-01",
-        "accessed": "2026-12-22",
-        "notes": "The old NM_PDL-7.1.26V3.pdf link is dead; the file moved to /sites/default/files/2026-07/. The earlier src/nm/pdl.pdf was an HTML 404 page and has been replaced with this PDF. Page 1 notes: only select drug classes are listed; preferred drugs need no PA unless marked PA; non-preferred need PA, CC marks extra clinical criteria; drugs not on the PDL face mandatory generic substitution. Table of contents on page 3. Atorvastatin, albuterol, sertraline, lisinopril are printed; Ozempic and Wegovy are not. A 1.1.27 edition (NM_HCA_PDL 1.1.27.pdf, posted 12/2026) is on the HCA page and is not yet in force. HCA FAQ dated 7/27/2026 describes transition for current members."
+        "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+        "effectiveDate": "2027-01-01",
+        "accessed": "2026-12-23",
+        "notes": "PRIMARY document. p.1: preferred products need no PA unless the Notes column shows clinical criteria; non-preferred need PA; unlisted drugs are only subject to mandatory generic substitution (an unlisted old generic is NOT a PA item); autoimmune, cancer, rare disease and substance use disorder drugs are exempt from PA and step unless a biosimilar, interchangeable or generic exists. Read the Notes column on every row (age-conditional PA such as \"PA if age >= 18\")."
+      },
+      {
+        "file": "ndc-list.csv",
+        "pages": 1,
+        "refId": "nm-medicaid-ndc-2026-12",
+        "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+        "publisher": "New Mexico Health Care Authority",
+        "type": "gov",
+        "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+        "accessed": "2026-12-23",
+        "notes": "SECOND document (CSV extract of the state spreadsheet: class,name,label,status; PDL = preferred, NPD = non-preferred). No effective date in the file; it keeps pre-2027 statuses, so use it for \"until 12/31/2026\" differences and for which strengths and forms exist."
       }
     ]
   }

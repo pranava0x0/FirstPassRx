@@ -128,13 +128,6 @@
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
-        },
-        {
-          "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Preferred; step therapy: must have tried an albuterol HFA inhaler in the past 90 days (PDL p. 58)",
-          "sourceIds": [
-            "in-medicaid-pdl-2026-08"
-          ]
         }
       ],
       "paRequired": [
@@ -171,9 +164,9 @@
           ]
         },
         {
-          "drug": "levalbuterol HFA (generic; generic medically necessary PA also applies)",
+          "drug": "levalbuterol HFA (generic)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 58)",
+          "reason": "Not preferred: PA required (PDL p. 58); generic medically necessary PA also applies",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -185,11 +178,20 @@
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
+        },
+        {
+          "drug": "Xopenex HFA (levalbuterol)",
+          "outcome": "step",
+          "reason": "Preferred; step therapy: must have tried an albuterol HFA inhaler in the past 90 days (PDL p. 58)",
+          "sourceIds": [
+            "in-medicaid-pdl-2026-08"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 58 (Beta Agonists, Short Acting) by x-coordinate: Ventolin HFA sits in the PREFERRED column with a QL line; albuterol HFA (generic) sits in NON-PREFERRED. Preferred pick is the most-prescribed rescue inhaler on the list. AB rating of generic albuterol HFA is not printed on the PDL; BOGL flag rests on the same product/device. Strength is the marketed 90 mcg; sig is the label rescue dose (PDL prints none). [Review 2026-12-22: re-read p. 58 by x-position; preferred/non-preferred placement and QLs confirmed. BOGL rests on p. 1 wording that a brand with a generic, authorized generic or authorized brand alternative is non-preferred unless listed; the PDL does not name the generic's AB rating. Human to confirm an AB generic of Ventolin HFA (not another albuterol HFA reference) is marketed.]",
+      "verificationNote": "Read PDL p. 58 (Beta Agonists, Short Acting) by x-coordinate: Ventolin HFA sits in the PREFERRED column with a QL line; albuterol HFA (generic) sits in NON-PREFERRED. Preferred pick is the most-prescribed rescue inhaler on the list. AB rating of generic albuterol HFA is not printed on the PDL; BOGL flag rests on the same product/device. Strength is the marketed 90 mcg; sig is the label rescue dose (PDL prints none). [Review 2026-12-22: re-read p. 58 by x-position; preferred/non-preferred placement and QLs confirmed. BOGL rests on p. 1 wording that a brand with a generic, authorized generic or authorized brand alternative is non-preferred unless listed; the PDL does not name the generic's AB rating. Human to confirm an AB generic of Ventolin HFA (not another albuterol HFA reference) is marketed.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "in-medicaid-pdl-2026-08"
       ],
@@ -241,7 +243,7 @@
         },
         {
           "drug": "Budesonide inhalation suspension",
-          "note": "Preferred for age 3 years and younger; QL 120 mL or 60 mL per 30 days (PDL p. 59)",
+          "note": "PA required over age 3: preferred for age 3 years and younger; QL 120 mL or 60 mL per 30 days (PDL p. 59)",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -279,9 +281,9 @@
           ]
         },
         {
-          "drug": "Fluticasone furoate (Arnuity Ellipta authorized generic; generic medically necessary PA also applies)",
+          "drug": "Fluticasone furoate (Arnuity Ellipta authorized generic)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 59)",
+          "reason": "Not preferred: PA required (PDL p. 59); generic medically necessary PA also applies",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -289,7 +291,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 59 (Oral Inhaled Glucocorticoids). Fluticasone propionate HFA is in the PREFERRED column with no QL sub-line (the QL under the non-preferred band belongs to the Arnuity authorized generic). The PDL prints no strength; 110 mcg 2 puffs BID is the label starting strength for a daily controller. Brand Flovent HFA is not printed, so brand is null. [Review 2026-12-22: re-read p. 59; preferred/non-preferred placement confirmed. Arnuity Ellipta brand is preferred over the fluticasone furoate authorized brand alternative (generic medically necessary PA), but the pick is fluticasone propionate HFA, so BOGL stays false.]",
+      "verificationNote": "Read PDL p. 59 (Oral Inhaled Glucocorticoids). Fluticasone propionate HFA is in the PREFERRED column with no QL sub-line (the QL under the non-preferred band belongs to the Arnuity authorized generic). The PDL prints no strength; 110 mcg 2 puffs BID is the label starting strength for a daily controller. Brand Flovent HFA is not printed, so brand is null. [Review 2026-12-22: re-read p. 59; preferred/non-preferred placement confirmed. Arnuity Ellipta brand is preferred over the fluticasone furoate authorized brand alternative (generic medically necessary PA), but the pick is fluticasone propionate HFA, so BOGL stays false.] [Audit 2026-12-22: adults are outside the preferred age]",
       "sourceIds": [
         "in-medicaid-pdl-2026-08"
       ],
@@ -414,9 +416,9 @@
           ]
         },
         {
-          "drug": "budesonide/formoterol 80-4.5, 160-4.5 mcg (generic Symbicort; generic medically necessary PA also applies)",
+          "drug": "budesonide/formoterol 80-4.5, 160-4.5 mcg (generic Symbicort)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 57)",
+          "reason": "Not preferred: PA required (PDL p. 57); generic medically necessary PA also applies",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -466,20 +468,13 @@
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
-        },
-        {
-          "drug": "Spiriva Respimat 2.5 mcg (tiotropium)",
-          "note": "Preferred; step therapy: trial and failure of Spiriva HandiHaler for at least 14 days (PDL p. 58)",
-          "sourceIds": [
-            "in-medicaid-pdl-2026-08"
-          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "tiotropium inhalation capsules (generic; generic medically necessary PA also applies)",
+          "drug": "tiotropium inhalation capsules (generic)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 58)",
+          "reason": "Not preferred: PA required (PDL p. 58); generic medically necessary PA also applies",
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
@@ -531,11 +526,20 @@
           "sourceIds": [
             "in-medicaid-pdl-2026-08"
           ]
+        },
+        {
+          "drug": "Spiriva Respimat 2.5 mcg (tiotropium)",
+          "outcome": "step",
+          "reason": "Preferred; step therapy: trial and failure of Spiriva HandiHaler for at least 14 days (PDL p. 58)",
+          "sourceIds": [
+            "in-medicaid-pdl-2026-08"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 58 (Bronchodilator Agents and Long-Acting Anticholinergic). Spiriva HandiHaler is in the PREFERRED column with the QL 1 inhaler per 30 days line; tiotropium inhalation capsules are NON-PREFERRED in the adjacent column. Anoro Ellipta (LAMA/LABA, preferred) is excluded from alternatives as a combination; Incruse Ellipta (single-agent umeclidinium) is listed as an alternative. The PDL prints no strength; 18 mcg is the marketed HandiHaler strength. [Review 2026-12-22: re-read p. 58 by x-position. BOGL holds: Spiriva HandiHaler capsule preferred over generic tiotropium inhalation capsules (generic medically necessary PA), same capsule and device. Spiriva Respimat has no generic and is not the pick.]",
+      "verificationNote": "Read PDL p. 58 (Bronchodilator Agents and Long-Acting Anticholinergic). Spiriva HandiHaler is in the PREFERRED column with the QL 1 inhaler per 30 days line; tiotropium inhalation capsules are NON-PREFERRED in the adjacent column. Anoro Ellipta (LAMA/LABA, preferred) is excluded from alternatives as a combination; Incruse Ellipta (single-agent umeclidinium) is listed as an alternative. The PDL prints no strength; 18 mcg is the marketed HandiHaler strength. [Review 2026-12-22: re-read p. 58 by x-position. BOGL holds: Spiriva HandiHaler capsule preferred over generic tiotropium inhalation capsules (generic medically necessary PA), same capsule and device. Spiriva Respimat has no generic and is not the pick.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "in-medicaid-pdl-2026-08"
       ],
@@ -858,7 +862,7 @@
       },
       "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is marked \"E\" (may be excluded/subject to PA), so the brand is effectively the cleaner-covered option in this class on this PDL.",
       "boglActive": true,
-      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL.",
+      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic.",
       "alternatives": [
         {
           "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol, LAMA/LABA combo)",
@@ -920,7 +924,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [PR 28 review 2026-11-03: strength named only the HandiHaler capsule (the Respimat has no AB-rated generic, so the brand-over-generic flag applies to HandiHaler only).] [Reused: same national UnitedHealthcare commercial PDL]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [PR 28 review 2026-11-03: strength named only the HandiHaler capsule (the Respimat has no AB-rated generic, so the brand-over-generic flag applies to HandiHaler only).] [Reused: same national UnitedHealthcare commercial PDL] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
       "sourceIds": [
         "uhc-md-inhalers-source-2026-07-07"
       ],
@@ -1025,13 +1029,13 @@
       "preferredAgent": {
         "inn": "Budesonide-formoterol",
         "brand": "SYMBICORT",
-        "genericAvailable": false,
+        "genericAvailable": true,
         "strength": "80-4.5 mcg/actuation HFA aerosol (160-4.5 mcg also listed)",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "This list names only brand Symbicort, not generic budesonide-formoterol. Write Symbicort, or check the plan before switching.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 3, QL 30.6 per 30 days",
@@ -1047,7 +1051,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary] [Audit 2026-12-23: a generic is sold; the note says what the list prints]",
       "sourceIds": [
         "humana-premier-rx-pdp-newtopics-2026-10"
       ],

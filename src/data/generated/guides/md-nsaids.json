@@ -350,7 +350,7 @@
           ]
         },
         {
-          "drug": "indomethacin (Indocin)",
+          "drug": "indomethacin capsule (Indocin)",
           "note": "preferred, no PA",
           "sourceIds": [
             "mdmedicaid-nsaids-source-2026-07-07"
@@ -565,7 +565,31 @@
           ]
         },
         {
-          "drug": "Lofena, Coxanto Patch, Relafen DS, Vyscoxa",
+          "drug": "Lofena",
+          "outcome": "pa",
+          "reason": "not on the preferred list branded products; require PA",
+          "sourceIds": [
+            "mdmedicaid-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Coxanto",
+          "outcome": "pa",
+          "reason": "not on the preferred list branded products; require PA",
+          "sourceIds": [
+            "mdmedicaid-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Relafen DS",
+          "outcome": "pa",
+          "reason": "not on the preferred list branded products; require PA",
+          "sourceIds": [
+            "mdmedicaid-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Vyscoxa",
           "outcome": "pa",
           "reason": "not on the preferred list branded products; require PA",
           "sourceIds": [
@@ -654,7 +678,42 @@
           ]
         },
         {
-          "drug": "flurbiprofen, meclofenamate sodium, mefenamic acid, oxaprozin, piroxicam, sulindac",
+          "drug": "flurbiprofen",
+          "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
+          "sourceIds": [
+            "carefirst-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "meclofenamate sodium",
+          "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
+          "sourceIds": [
+            "carefirst-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "mefenamic acid",
+          "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
+          "sourceIds": [
+            "carefirst-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "oxaprozin",
+          "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
+          "sourceIds": [
+            "carefirst-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "piroxicam",
+          "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
+          "sourceIds": [
+            "carefirst-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "sulindac",
           "note": "Tier 1, no PA -- additional covered generic oral NSAID options, no notes column entries",
           "sourceIds": [
             "carefirst-nsaids-source-2026-07-07"
@@ -1135,9 +1194,17 @@
           ]
         },
         {
-          "drug": "LODINE / LOFENA (brand etodolac)",
+          "drug": "LODINE (brand etodolac)",
           "outcome": "pa",
-          "reason": "Marked \"E\" (LODINE) or \"E QL\" (LOFENA) -- brand not preferred vs. generic etodolac",
+          "reason": "Marked \"E\" (may be excluded) -- brand not preferred; generic etodolac is the covered form",
+          "sourceIds": [
+            "uhc-md-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LOFENA (brand diclofenac potassium)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" (may be excluded; quantity limit) -- brand not preferred; diclofenac potassium 50 mg is Tier 2",
           "sourceIds": [
             "uhc-md-nsaids-source-2026-07-07"
           ]
@@ -1346,7 +1413,7 @@
         {
           "drug": "Arthrotec (diclofenac-misoprostol brand)",
           "outcome": "nonformulary",
-          "reason": "Removed from formulary; Drug Guide redirects to celecoxib, diclofenac sodium, ibuprofen, meloxicam tablet, or naproxen WITH a separate PPI, implying step-therapy-like combination logic",
+          "reason": "Removed from formulary; the Drug Guide names celecoxib, or diclofenac sodium, ibuprofen, meloxicam tablet or naproxen with a separate proton pump inhibitor, as preferred options (p.13)",
           "sourceIds": [
             "aetna-nsaids-source-2026-07-07"
           ]
@@ -1363,7 +1430,7 @@
       "stepTherapy": null,
       "tier": "Preferred generic (lowercase tier in Drug Guide key = generic medicine)",
       "verification": "verified",
-      "verificationNote": "Read directly from the '2026 Aetna Pharmacy Drug Guide - Aetna Standard Plan' PDF (doc code 1348063-01-04 (01/26), effective January 2026). ANALGESICS > NSAIDS section (page 3/internal page 1) lists verbatim: 'diclofenac sodium, diclofenac sodium gel 1%, diclofenac sodium solution 1.5%, ibuprofen, meloxicam tablet, naproxen (except naproxen CR or naproxen suspension)'; the adjacent COX-2 INHIBITORS subsection lists 'celecoxib'; NSAIDS, COMBINATIONS lists 'diclofenac sodium-misoprostol, ibuprofen-famotidine'. The PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS section confirms CELEBREX is removed, redirected verbatim to 'celecoxib, diclofenac sodium, ibuprofen, meloxicam tablet, naproxen (except naproxen CR or naproxen suspension)', and separately confirms multiple diclofenac-salt-form removal entries (diclofenac potassium capsule/powder) redirected to the sodium-salt generic tablet forms, plus ARTHROTEC redirected to an NSAID-plus-PPI combination. Naproxen (generic, IR tablet) was selected as representative preferred agent among the several equally-listed oral NSAID generics since it is a first-line guideline choice with favorable cardiovascular safety profile among NSAIDs; the Drug Guide does not rank the generics against each other. Sig/strength are representative standard naproxen dosing, not printed verbatim in the Drug Guide (which lists drug names only, no dosing) - marked inferred.",
+      "verificationNote": "Read directly from the '2026 Aetna Pharmacy Drug Guide - Aetna Standard Plan' PDF (doc code 1348063-01-04 (01/26), effective January 2026). ANALGESICS > NSAIDS section (page 3/internal page 1) lists verbatim: 'diclofenac sodium, diclofenac sodium gel 1%, diclofenac sodium solution 1.5%, ibuprofen, meloxicam tablet, naproxen (except naproxen CR or naproxen suspension)'; the adjacent COX-2 INHIBITORS subsection lists 'celecoxib'; NSAIDS, COMBINATIONS lists 'diclofenac sodium-misoprostol, ibuprofen-famotidine'. The PREFERRED OPTIONS LIST FOR FORMULARY DRUG REMOVALS section confirms CELEBREX is removed, redirected verbatim to 'celecoxib, diclofenac sodium, ibuprofen, meloxicam tablet, naproxen (except naproxen CR or naproxen suspension)', and separately confirms multiple diclofenac-salt-form removal entries (diclofenac potassium capsule/powder) redirected to the sodium-salt generic tablet forms, plus ARTHROTEC redirected to an NSAID-plus-PPI combination. Naproxen (generic, IR tablet) was selected as representative preferred agent among the several equally-listed oral NSAID generics since it is a first-line guideline choice with favorable cardiovascular safety profile among NSAIDs; the Drug Guide does not rank the generics against each other. Sig/strength are representative standard naproxen dosing, not printed verbatim in the Drug Guide (which lists drug names only, no dosing) - marked inferred. [Audit 2026-12-23: Aetna Standard Plan Drug Guide p.13: the removals list names preferred options and states no step therapy.]",
       "sourceIds": [
         "aetna-nsaids-source-2026-07-07"
       ],

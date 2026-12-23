@@ -5,6 +5,7 @@
 //
 //   node scripts/build-pa-targets.mjs --payers=oh-medicaid,pa-medicaid [--topics=pain,hiv] [--out=<file>]
 //   node scripts/build-pa-targets.mjs --summary            counts per payer, largest first
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').slice(n.length + 3)
