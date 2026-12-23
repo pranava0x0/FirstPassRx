@@ -369,6 +369,8 @@ function evalRow(claim, r, ctx = {}) {
     // Connecticut's dose limits sit on a separate Optimal Dose List, not on the PDL row.
     if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'connecticut-pdl-mupdf' && claimsOnlyDoseLimitPa(txt))
       return { status: 'OK', reason: 'listed with no PA; the daily-count PA the record states is not printed on this list' }
+    if (claim.expect === 'pa' && !f.hasPa && !f.step && f.diagnosisCodeOnly && /\b(?:diagnosis|ICD-?10|PC)\b/i.test(txt))
+      return { status: 'OK', reason: 'the list asks only for a diagnosis code, which the record states' }
     if (!f.hasPa && !f.step && f.classCriteria) return { status: 'AMBIGUOUS', reason: 'the class heading has clinical criteria or step therapy; read the source to confirm it applies' }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
     if (f.ageCond && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}") but record states PA without an age` }
