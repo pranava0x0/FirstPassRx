@@ -1,0 +1,116 @@
+{
+  "id": "ct-doac",
+  "label": "CT · DOAC Anticoagulants",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "doac",
+  "topic": "DOAC Anticoagulants",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "doac-anticoagulant",
+      "name": "Oral Anticoagulants (DOACs)",
+      "shortName": "DOAC",
+      "plainName": "Blood thinner",
+      "description": "Direct oral anticoagulants (apixaban, rivaroxaban, dabigatran, edoxaban) — first-line therapy for stroke prevention in atrial fibrillation and treatment/prevention of venous thromboembolism, largely supplanting warfarin.",
+      "plainDescription": "A daily pill that prevents dangerous blood clots and stroke.",
+      "indication": "Atrial fibrillation & venous thromboembolism (DVT/PE) prevention and treatment",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "doac-anticoagulant",
+      "preferredAgent": {
+        "inn": "Apixaban (Eliquis) tablet",
+        "brand": "Eliquis",
+        "genericAvailable": false,
+        "strength": "5 mg",
+        "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID",
+        "plainSig": "One pill twice a day; do not skip doses."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Xarelto tablet (rivaroxaban)",
+          "note": "Printed in BOLD (PDL p. 1 legend: preferred brand with non-preferred generic equivalent)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Dabigatran etexilate capsule",
+          "note": "Preferred, no PA printed (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 1 'ANTICOAGULANTS' lists Eliquis tablet (not bold), Eliquis sprinkle, suspension and starter pack, dabigatran capsule, and Xarelto tablet and starter pack. Xarelto tablet is printed in BOLD, so the generic rivaroxaban is non-preferred. Warfarin and enoxaparin are not DOACs and are excluded. No generic apixaban is printed. Strength is the labeled 5 mg tablet; the sig is the label's standard twice-daily dosing.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

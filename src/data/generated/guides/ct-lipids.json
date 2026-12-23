@@ -1,0 +1,227 @@
+{
+  "id": "ct-lipids",
+  "label": "CT · Cholesterol",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "lipids",
+  "topic": "Cholesterol",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "statin",
+      "name": "Statins",
+      "shortName": "STATIN",
+      "plainName": "Statin",
+      "description": "HMG-CoA reductase inhibitors: atorvastatin (Lipitor), rosuvastatin (Crestor, Ezallor), simvastatin (Zocor), pravastatin, lovastatin (Altoprev), pitavastatin (Livalo, Zypitamag), fluvastatin, and statin combinations (Vytorin, Roszet).",
+      "plainDescription": "A daily pill that lowers LDL cholesterol.",
+      "indication": "Hyperlipidemia / ASCVD risk reduction",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "ezetimibe",
+      "name": "Ezetimibe & other non-statin oral agents",
+      "shortName": "EZE",
+      "plainName": "Ezetimibe / non-statin pill",
+      "description": "Non-statin oral LDL-lowering agents: ezetimibe (Zetia), bempedoic acid (Nexletol) and bempedoic acid/ezetimibe (Nexlizet).",
+      "plainDescription": "A cholesterol pill used with or instead of a statin.",
+      "indication": "Hyperlipidemia",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "pcsk9",
+      "name": "PCSK9 inhibitors & siRNA",
+      "shortName": "PCSK9",
+      "plainName": "Injectable LDL lowerer (PCSK9)",
+      "description": "Injectable PCSK9-pathway agents: evolocumab (Repatha), alirocumab (Praluent), inclisiran (Leqvio).",
+      "plainDescription": "An injection every 2 weeks to 6 months that strongly lowers LDL cholesterol.",
+      "indication": "Hyperlipidemia / ASCVD",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "statin",
+      "preferredAgent": {
+        "inn": "Atorvastatin",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Start 10 or 20 mg by mouth once daily (40 mg if LDL-C must fall more than 45%); range 10-80 mg once daily (label).",
+        "sigShort": "10-80 mg QD",
+        "plainSig": "One pill a day, at any time of day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Rosuvastatin tablet",
+          "note": "Preferred, no PA (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Simvastatin tablet",
+          "note": "Preferred, no PA (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Pravastatin tablet",
+          "note": "Preferred, no PA (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Lovastatin tablet",
+          "note": "Preferred, no PA (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1, p. 5): a drug that is not on the preferred list needs a preferred one tried first.",
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'LIPOTROPICS, STATINS' prints atorvastatin, lovastatin, pravastatin, rosuvastatin and simvastatin under a step therapy category mark (p. 1 key). No statin is bold and no statin PA is printed. Pitavastatin, fluvastatin and brand statins are not printed. 10 mg is the label starting dose; the PDL prints no strength. [Review 2026-12-23: removed the step restriction from preferred statins: step therapy means trying a preferred-list drug first (Conn. Gen. Stat. 17b-274f, read as reproduced on FindLaw 2026-12-23), so the preferred drugs are the first step.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "ezetimibe",
+      "preferredAgent": {
+        "inn": "Ezetimibe",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "10 mg by mouth once daily, alone or with a statin (label).",
+        "sigShort": "10 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 prints ezetimibe tablet under 'LIPOTROPICS, OTHER' with no PA, step or bold mark. Bempedoic acid (Nexletol, Nexlizet) is not printed and is not read as a barrier. The PDL prints no strength; 10 mg is the label dose.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "pcsk9",
+      "preferredAgent": {
+        "inn": "Alirocumab",
+        "brand": "Praluent",
+        "genericAvailable": false,
+        "strength": "75 mg/mL pen",
+        "sig": "75 or 150 mg subcutaneously every 2 weeks, or 300 mg every 4 weeks (label).",
+        "sigShort": "75-150 mg SC q2wk",
+        "plainSig": "One shot under the skin every 2 weeks."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Repatha (evolocumab) SureClick and syringe",
+          "outcome": "pa",
+          "reason": "Repatha requires medically necessary prior authorization (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'LIPOTROPICS, OTHER' prints '*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', then on its own row a link to the PCSK9i medically necessary PA form, then Praluent pen, Repatha SureClick and Repatha syringe. Only Repatha is stated to need PA; the form link is class-level. Inclisiran (Leqvio) is not printed. 75 mg every 2 weeks is the label starting dose. [Review 2026-12-23: removed the restriction on Praluent: the form link sits on its own row above the drug list and the document names only Repatha.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

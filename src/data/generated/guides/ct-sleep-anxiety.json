@@ -1,0 +1,254 @@
+{
+  "id": "ct-sleep-anxiety",
+  "label": "CT · Insomnia and anxiety",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "sleep-anxiety",
+  "topic": "Insomnia and anxiety",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "z-drug",
+      "name": "Z-drug hypnotics",
+      "shortName": "Z-DRUG",
+      "plainName": "Sleep pill (zolpidem type)",
+      "description": "Zolpidem IR/ER/SL (Ambien, Ambien CR, Edluar), eszopiclone (Lunesta), zaleplon; ramelteon (Rozerem) and low-dose doxepin (Silenor) may be listed as alternatives.",
+      "plainDescription": "A bedtime pill for trouble falling or staying asleep.",
+      "indication": "Insomnia",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "dora",
+      "name": "Orexin receptor antagonists",
+      "shortName": "DORA",
+      "plainName": "Orexin blocker sleep pill",
+      "description": "Dual orexin receptor antagonists: suvorexant (Belsomra), lemborexant (Dayvigo), daridorexant (Quviviq).",
+      "plainDescription": "A newer bedtime pill that blocks the brain's wake signal.",
+      "indication": "Insomnia",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "benzodiazepine",
+      "name": "Benzodiazepines and buspirone for anxiety",
+      "shortName": "BZD",
+      "plainName": "Anxiety medicine",
+      "description": "Benzodiazepines (alprazolam IR/ER, lorazepam, clonazepam, diazepam, chlordiazepoxide, clorazepate) and the non-benzodiazepine anxiolytics buspirone and hydroxyzine as alternatives.",
+      "plainDescription": "A medicine for anxiety or panic attacks.",
+      "indication": "Generalized anxiety, panic disorder",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "z-drug",
+      "preferredAgent": {
+        "inn": "Zolpidem tartrate (immediate-release) tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "1 tablet (5 mg) by mouth at bedtime as needed, with at least 7 hours left for sleep. 5 mg is the labeled starting dose for women and adults 65+; men may start at 5 or 10 mg (label dosing).",
+        "sigShort": "5 mg QHS PRN",
+        "plainSig": "One small pill at bedtime when needed, only if you can sleep 7 or more hours."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Eszopiclone tablet",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Zaleplon capsule",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 7, Sedative Hypnotics section: zolpidem tartrate 5 mg and 10 mg tablet (not ER or SL), eszopiclone tablet and zaleplon capsule printed in plain type, no PA marking. Pick: zolpidem IR 5 mg, the label starting dose (label says 5 mg for women; 10 mg is the labeled maximum for men). Zolpidem ER and SL not printed. Ramelteon and low-dose doxepin not printed. Controlled substance: no quantity or day-supply limit printed.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "dora",
+      "preferredAgent": {
+        "inn": "Suvorexant (Belsomra)",
+        "brand": "Belsomra",
+        "genericAvailable": false,
+        "strength": "10 mg",
+        "sig": "10 mg once, within 30 minutes of bedtime, with at least 7 hours left before waking; may increase to 20 mg (label).",
+        "sigShort": "10 mg QHS",
+        "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
+      },
+      "preferredRestriction": "Not listed in this document; coverage is not confirmed. The Sedative Hypnotics class (PDL p. 7) prints no orexin receptor antagonist. Confirm with the plan before prescribing.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not listed on PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Searched every page of the PDL (pp. 1-8) for suvorexant/Belsomra, lemborexant/Dayvigo and daridorexant/Quviviq: none printed. Belsomra is the class reference; the document gives it no preferred or PA status. [Review 2026-12-23: removed noCoveredAgent; the document does not say it is a complete list]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "benzodiazepine",
+      "preferredAgent": {
+        "inn": "Alprazolam (immediate-release) tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.25 mg",
+        "sig": "Anxiety: 0.25-0.5 mg three times daily; increase every 3-4 days if needed, max 4 mg/day. Taper to stop (label).",
+        "sigShort": "0.25-0.5 mg TID",
+        "plainSig": "A small pill up to three times a day for anxiety; do not stop suddenly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Lorazepam tablet",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Lorazepam 2 mg/mL oral concentrate",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Diazepam tablet",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Diazepam 5 mg/5 mL solution",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Clonazepam IR tablet (not ODT or ER)",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Chlordiazepoxide capsule",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Buspirone tablet",
+          "note": "Preferred, no PA",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 2, Anxiolytics column: alprazolam IR tablet (not ER or ODT), buspirone tablet, chlordiazepoxide capsule, diazepam tablet and solution, lorazepam tablet and oral concentrate printed in plain type, no PA marking. PDL p. 1, Anticonvulsants: clonazepam IR tablet printed, preferred. Pick: alprazolam IR 0.25 mg three times daily (label anxiety starting dose). Clorazepate and hydroxyzine not printed. Controlled substance: no quantity limit printed.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
