@@ -77,35 +77,35 @@
         "sigShort": "10-80 mg QD",
         "plainSig": "One pill a day, at any time of day."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA only above 1/day of 10, 20 or 40 mg (Optimal Dose List).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "Rosuvastatin tablet",
-          "note": "Preferred, no PA (PDL p. 5)",
+          "note": "Preferred, no PA (PDL p. 5); on the state Optimal Dose List: PA only above 1/day may apply",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
         },
         {
           "drug": "Simvastatin tablet",
-          "note": "Preferred, no PA (PDL p. 5)",
+          "note": "Preferred, no PA (PDL p. 5); on the state Optimal Dose List: PA only above 1/day may apply",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
         },
         {
           "drug": "Pravastatin tablet",
-          "note": "Preferred, no PA (PDL p. 5)",
+          "note": "Preferred, no PA (PDL p. 5); on the state Optimal Dose List: PA only above 1/day may apply",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
         },
         {
           "drug": "Lovastatin tablet",
-          "note": "Preferred, no PA (PDL p. 5)",
+          "note": "Preferred, no PA (PDL p. 5); PA only above 1/day of 10 or 20 mg (Optimal Dose List)",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
@@ -114,24 +114,28 @@
       "paRequired": [],
       "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 5); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
       "verification": "verified",
-      "verificationNote": "PDL p. 5 'LIPOTROPICS, STATINS' prints atorvastatin, lovastatin, pravastatin, rosuvastatin and simvastatin under a step therapy category mark (p. 1 key). No statin is bold and no statin PA is printed. Pitavastatin, fluvastatin and brand statins are not printed. 10 mg is the label starting dose; the PDL prints no strength. [Review 2026-12-23: removed the step restriction from preferred statins.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: More than 1 tablet a day of atorvastatin 10-40 mg needs an Optimal Dose PA. The same applies to lovastatin 10 or 20 mg.]",
+      "verificationNote": "PDL p. 5 'LIPOTROPICS, STATINS' prints atorvastatin, lovastatin, pravastatin, rosuvastatin and simvastatin under a step therapy category mark (p. 1 key). No statin is bold and no statin PA is printed. Pitavastatin, fluvastatin and brand statins are not printed. 10 mg is the label starting dose; the PDL prints no strength. [Review 2026-12-23: removed the step restriction from preferred statins.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: More than 1 tablet a day of atorvastatin 10-40 mg needs an Optimal Dose PA. The same applies to lovastatin 10 or 20 mg.] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
       "sourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "coverageSourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "restrictionSourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "payerId": "ct-medicaid"
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "ezetimibe",
@@ -316,6 +320,15 @@
       "type": "gov",
       "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
       "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
       "accessed": "2026-12-23"
     }
   ],

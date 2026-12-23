@@ -65,7 +65,7 @@
         "sigShort": "Start per weight/age, titrate to TSH",
         "plainSig": "One pill every morning on an empty stomach, 30 to 60 minutes before breakfast. Take calcium, iron or antacids at least 4 hours before or after it. Your dose is adjusted by blood tests."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA only above 1/day of 25, 50, 75, 100 or 150 mcg (Optimal Dose List).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
@@ -73,21 +73,25 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Text search of pp. 1-8 found no levothyroxine, Synthroid, Levoxyl, Unithroid, Euthyrox, Tirosint or Thyquidity line. Not a PDL class, so no barrier is inferred from absence. 50 mcg is the batch's starting tablet strength; the state formulary was not in the source set, so brand-only and AB rules are not confirmed. [Audit 2026-12-23: More than 1 tablet a day of levothyroxine 25, 50, 75, 100 or 150 mcg needs an Optimal Dose PA.]",
+      "verificationNote": "Text search of pp. 1-8 found no levothyroxine, Synthroid, Levoxyl, Unithroid, Euthyrox, Tirosint or Thyquidity line. Not a PDL class, so no barrier is inferred from absence. 50 mcg is the batch's starting tablet strength; the state formulary was not in the source set, so brand-only and AB rules are not confirmed. [Audit 2026-12-23: More than 1 tablet a day of levothyroxine 25, 50, 75, 100 or 150 mcg needs an Optimal Dose PA.] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
       "sourceIds": [
         "ct-medicaid-pdl-2026-11",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "coverageSourceIds": [
         "ct-medicaid-pdl-2026-11",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "restrictionSourceIds": [
         "ct-medicaid-pdl-2026-11",
-        "ct-dss-pa-search-2026-10"
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "payerId": "ct-medicaid"
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "thyroid-t3-ndt",
@@ -139,6 +143,15 @@
       "type": "gov",
       "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
       "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
       "accessed": "2026-12-23"
     }
   ],

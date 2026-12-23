@@ -73,9 +73,10 @@ it.each([
   expect(within(region).queryByText(absent, { selector: 'strong' })).not.toBeInTheDocument()
   expect(region.querySelectorAll('.med-finding')).toHaveLength(1)
   if (drug.includes('625mg')) {
+    // NY Medicaid prints no dose form on these strengths; the row is the plain tablet, at these strengths only.
     const other = (await screen.findByLabelText('Second plan')).closest('section')!
-    expect(within(other).getByText(/Not listed by this plan.*unknown/)).toBeVisible()
-    expect(other.querySelectorAll('.med-finding')).toHaveLength(0)
+    expect(other.querySelectorAll('.med-finding')).toHaveLength(1)
+    expect(other).toHaveTextContent(/PA required.*Listed as: metformin 625 mg, 750 mg/)
   }
 })
 

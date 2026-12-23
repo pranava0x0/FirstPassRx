@@ -3,6 +3,7 @@ export function preferredLabel(agent: PreferredAgent): string
 export function medicationEntries(record: FormularyRecord): (
   { label: string; kind: 'pick' } | { label: string; kind: 'alternative' | 'barrier'; index: number }
 )[]
+export const KEEP_FORM: ReadonlySet<string>
 export function productKey(label: string, aliases?: Record<string, string>): string
 export const SAME_PRODUCT_SALTS: Readonly<Record<string, readonly string[]>>
 export function rawProductKey(label: string): string

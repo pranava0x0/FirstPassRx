@@ -1,8 +1,8 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW } from './medicationLookup'
+import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
@@ -109,6 +109,33 @@ export interface MedMap {
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
+ * A drug asked for by its bare name means its tablet or capsule when every other listing of those words is an
+ * extended or delayed release of it. A pen, patch, liquid or vial makes the name ambiguous again.
+ */
+function plainTablet(names: readonly string[], key: string): string | undefined {
+  if (key.includes('~')) return undefined
+  let plain: string | undefined
+  for (const name of names) {
+    const parts = productKey(name, aliases).split(' ')
+    const forms = parts.filter((w) => w.startsWith('~'))
+    if (parts.filter((w) => !w.startsWith('~')).join(' ') !== key) continue
+    if (forms.some((w) => w !== '~po' && w !== '~er' && w !== '~dr')) return undefined
+    if (forms.join(' ') === '~po') plain = name
+  }
+  return plain
+}
+
+/** The words of a product key that name the drug, with the dose forms left out. */
+const drugWords = (name: string) =>
+  productKey(name, aliases).split(' ').filter((w) => !w.startsWith('~') && !KEEP_FORM.has(w)).join(' ')
+
+/** The same drug in its other forms (liquid, ER, injection), for a link that opened one of them. */
+export function otherForms(names: readonly string[], med: string): string[] {
+  const drug = drugWords(med)
+  return names.filter((n) => n !== med && drugWords(n) === drug).sort((a, b) => a.localeCompare(b))
+}
+
+/**
  * The catalog product a `?med=` link names: the exact entry, else the entry for the same product
  * under another spelling ("DOVATO (dolutegravir/lamivudine)"), else the only entry naming it as a
  * whole word ("dovato"). Ambiguous or unknown → undefined; never a guess between two products.
@@ -121,6 +148,8 @@ export function resolveMed(names: readonly string[], query: string): string | un
   const same = names.filter((n) => productKey(n, aliases) === key)
   if (same.length === 1) return same[0]
   if (q.length < 3) return undefined
+  const plain = plainTablet(names, key)
+  if (plain) return plain
   const re = new RegExp(`(^|[^a-z0-9])${escape(q)}($|[^a-z0-9])`, 'i')
   const words = names.filter((n) => re.test(n))
   // "dovato" names one product; a bare brand never stands in for a combination it appears in.
@@ -142,6 +171,49 @@ export function cellFor(guide: GuideView, record: FormularyRecord | undefined, c
   const cell = statusCell(guide, record, classId, label)
   const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
   return { ...cell, pick: record && barred ? planPick(record, label) : null }
+}
+
+/** What one finding (one row of a record) says on its own. */
+export function readFinding(record: FormularyRecord, f: Finding & { matched: string }) {
+  // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
+  // preferred pick (with or without its own PA): the record's tier and restriction.
+  if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
+  // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
+  // with the note as the reason so the state's decision clock shows beside it.
+  if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
+    // The listing's own note decides the kind; a class rule appended to it is a plan review.
+    const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
+    return {
+      status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
+      tier: null,
+      restriction: f.detail,
+      item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
+    }
+  }
+  if (f.label === CONDITIONAL_REVIEW)
+    return f.listed
+      ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
+      : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
+  if (f.label !== 'Plan review required' && f.item)
+    return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
+  // A partly verified pick the plan lists (strength or form not printed, say) is still that
+  // plan's preferred product, as its own card shows; only a pick the list does not confirm is
+  // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
+  // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
+  // state earns its star on verified cells.
+  // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
+  // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
+  if (coverageDenied(record))
+    return {
+      status: 'nonformulary' as MedStatus,
+      tier: record.tier ?? null,
+      restriction: record.preferredRestriction ?? null,
+      item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
+    }
+  // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
+  // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
+  const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
+  return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
 }
 
 /** The one status rule: what this record says about the product. */
@@ -172,47 +244,7 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
       item: null,
       sources: guide.resolveSources(record.coverageSourceIds),
     }
-  const reads = hits.map(({ f }) => {
-    // Alternative: its note is the tier text. Barrier: the reason is the restriction. The
-    // preferred pick (with or without its own PA): the record's tier and restriction.
-    if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
-    // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
-    // with the note as the reason so the state's decision clock shows beside it.
-    if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
-      // The listing's own note decides the kind; a class rule appended to it is a plan review.
-      const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
-      return {
-        status: (outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus,
-        tier: null,
-        restriction: f.detail,
-        item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
-      }
-    }
-    if (f.label === CONDITIONAL_REVIEW)
-      return f.listed
-        ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
-        : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
-    if (f.label !== 'Plan review required' && f.item)
-      return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
-    // A partly verified pick the plan lists (strength or form not printed, say) is still that
-    // plan's preferred product, as its own card shows; only a pick the list does not confirm is
-    // unknown. A document that says it does not carry the pick (medical benefit, carved out) answers neither PA
-    // nor preferred, whatever its restriction text goes on to say. The cell keeps its verification level, and a
-    // state earns its star on verified cells.
-    // A record whose own tier says "Not covered" is a not-covered cell, not a preferred one, and gets the
-    // formulary-exception item so the state's exception clock shows beside it (as for an exclusion in paRequired).
-    if (coverageDenied(record))
-      return {
-        status: 'nonformulary' as MedStatus,
-        tier: record.tier ?? null,
-        restriction: record.preferredRestriction ?? null,
-        item: { drug: record.preferredAgent.brand ?? record.preferredAgent.inn, outcome: 'nonformulary' as const, reason: record.preferredRestriction ?? 'Not covered', sourceIds: record.restrictionSourceIds },
-      }
-    // A tier that says "not on the PDL grid" while the criteria establish coverage through step therapy (NY
-    // Medicaid Forteo) is a barrier, not an unknown: an explicit requirement outranks the unconfirmed tier.
-    const status: MedStatus = f.item && statesPaRequired(record) ? 'pa' : coverageUnconfirmed(record) ? 'unknown' : f.item ? 'pa' : 'preferred'
-    return { status, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: status === 'pa' ? (f.item ?? null) : null }
-  })
+  const reads = hits.map(({ f }) => readFinding(record, f))
   const top = reads.reduce((a, b) => (STATUS_ORDER.indexOf(b.status) < STATUS_ORDER.indexOf(a.status) ? b : a))
   return {
     ...base,
