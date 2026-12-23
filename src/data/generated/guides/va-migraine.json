@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Formulary: Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
@@ -198,13 +198,12 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
           "drug": "Maxalt and Maxalt-MLT (brand rizatriptan)",
           "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.30).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10",
             "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         },
@@ -212,7 +211,6 @@
           "drug": "Imitrex STATdose autoinjector (brand, sumatriptan)",
           "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.30).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10",
             "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         },
@@ -234,17 +232,14 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred]",
+      "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-12-23",
@@ -262,36 +257,37 @@
         "sigShort": "50-100 mg at onset; may repeat in 2 h",
         "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
       },
-      "preferredRestriction": "PA required; AL (age limit); QL",
+      "preferredRestriction": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.30).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List (listed; PA required)",
+      "tier": "Preferred on the Virginia PDL; service authorization required",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Nurtec ODT (rimegepant) orally disintegrating tablet",
           "outcome": "pa",
-          "reason": "PA required (PDL p.106)",
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, pp.30, 31).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.106 (Migraine products - CGRP receptor antagonists). Ubrelvy (ubrogepant) and Nurtec ODT (rimegepant) both carry PA; AL; QL. No acute gepant on this list is PA-free. Zavzpret (zavegepant nasal) and Reyvow (lasmiditan) are not on this PDL and are not inferred as excluded. Ubrogepant is picked as the preferred row because it is acute-only; both carry the same PA barrier. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.106 (Migraine products - CGRP receptor antagonists). Ubrelvy (ubrogepant) and Nurtec ODT (rimegepant) both carry PA; AL; QL. No acute gepant on this list is PA-free. Zavzpret (zavegepant nasal) and Reyvow (lasmiditan) are not on this PDL and are not inferred as excluded. Ubrogepant is picked as the preferred row because it is acute-only; both carry the same PA barrier. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "va-medicaid-ffs"
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": true
     },
     {
       "classId": "cgrp-preventive",
@@ -304,60 +300,61 @@
         "sigShort": "10-60 mg QD",
         "plainSig": "One pill a day to prevent migraines."
       },
-      "preferredRestriction": "PA required; AL (age limit); QL",
+      "preferredRestriction": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.30).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List (listed; PA required)",
+      "tier": "Preferred on the Virginia PDL; service authorization required",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Aimovig (erenumab) auto-injector and prefilled syringe",
           "outcome": "pa",
-          "reason": "PA required (PDL p.106)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.30).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Ajovy (fremanezumab) auto-injector and prefilled syringe",
           "outcome": "pa",
-          "reason": "PA required (PDL p.106)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.30).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Emgality (galcanezumab) auto-injector and prefilled syringe",
           "outcome": "pa",
-          "reason": "PA required (PDL p.106)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.30).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Nurtec ODT (rimegepant, preventive use)",
           "outcome": "pa",
-          "reason": "PA required (PDL p.106)",
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, pp.30, 31).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.106 (CGRP receptor antagonists - monoclonal antibodies; Migraine products - CGRP). Qulipta (atogepant) oral, and erenumab (Aimovig), fremanezumab (Ajovy), galcanezumab (Emgality) all carry PA; AL; QL. Eptinezumab (Vyepti, IV) is not on this PDL and is not inferred as excluded. Every listed preventive carries the same PA barrier; the oral agent is picked as the preferred row. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.106 (CGRP receptor antagonists - monoclonal antibodies; Migraine products - CGRP). Qulipta (atogepant) oral, and erenumab (Aimovig), fremanezumab (Ajovy), galcanezumab (Emgality) all carry PA; AL; QL. Eptinezumab (Vyepti, IV) is not on this PDL and is not inferred as excluded. Every listed preventive carries the same PA barrier; the oral agent is picked as the preferred row. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-migraine-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "va-medicaid-ffs"
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": true
     },
     {
       "classId": "triptan",

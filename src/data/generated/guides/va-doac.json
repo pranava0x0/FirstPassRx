@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "paSubmission": {
         "fax": "800-932-6651",
         "phone": "800-932-6648",
@@ -305,21 +305,20 @@
           "drug": "rivaroxaban (Xarelto) oral tablet and oral suspension",
           "note": "Preferred as brand Xarelto; write the brand, generic rivaroxaban is not preferred (Virginia PDL 10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "warfarin sodium oral tablet",
-          "note": "Listed under Coumarin Anticoagulants with no restriction flags; the old-line vitamin K antagonist comparator (needs INR monitoring).",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.18); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "dabigatran etexilate (generic) capsules",
           "note": "Preferred since July 1, 2026 (Virginia PDL 10/1/2026, p.18)",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609",
             "va-doac-va-pdl-criteria-2026-10-01",
             "va-doac-dmas-bulletin-2026-07"
           ]
@@ -328,7 +327,7 @@
           "drug": "rivaroxaban (Xarelto Starter Pack) oral tablet therapy pack",
           "note": "Preferred brand pack (Virginia PDL 10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -338,7 +337,7 @@
           "outcome": "pa",
           "reason": "Service authorization required: not on the preferred column, with diagnosis and kidney-function criteria (Virginia PDL 10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609"
+            "va-doac-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -346,7 +345,6 @@
           "outcome": "pa",
           "reason": "Service authorization required: brand Pradaxa is not preferred in the closed anticoagulant class (Virginia PDL 10/1/2026, p.18)",
           "sourceIds": [
-            "va-medicaid-ffs-doac-source-202609",
             "va-doac-va-pdl-criteria-2026-10-01",
             "va-doac-dmas-bulletin-2026-07"
           ]
@@ -361,21 +359,18 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Binary Preferred Drug List (listed = preferred; no cost-sharing tiers published; Medicaid FFS has no tiered copays)",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Downloaded https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf with curl (browser UA; HTTP 200, application/pdf, 738,077 bytes, 173 pages, sha256 4cce9f81e166fa2a6e9ed81fbc68d66ce1c00b802e98e4c0d436c01eb0bf398a) and saved to raw/. Page 1 caption reads 'VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List / Effective August 1, 2026' (legend: PA, QL, ST, DO, AL, SP). Text extracted with pypdf; the class was read on page 20, 'ANTICOAGULANTS': Coumarin Anticoagulants = warfarin sodium oral tablet (no flag); Direct Factor Xa Inhibitors = ELIQUIS 1.5 mg pack / 2 mg pack / DVT-PE starter pack / oral capsule sprinkle / oral tablet / oral tablet soluble (no flags), XARELTO oral suspension / oral tablet (no flags) and XARELTO STARTER PACK oral tablet therapy pack (flag 'PA; QL'); Thrombin Inhibitors = PRADAXA oral capsule (flag 'PA'). Note-column alignment in the layout extraction places 'PA; QL' on the last wrapped line of the Xarelto Starter Pack entry (same convention as ENOXILUV kit 'PA'), so I read it as applying to the starter pack only, not to Xarelto tablets; I could not render the page image (no poppler) to eyeball this, so that alignment reading is inferred from layout text. Savaysa/edoxaban and generic dabigatran do not appear anywhere in the class; they are recorded as not listed (non-formulary/PA-by-exception), an inference from absence in a document titled Preferred Drug List, with no explicit 'unlisted drugs need PA' sentence captured. The PDL does not break out strengths (rows say 'ELIQUIS ORAL TABLET'), so the 5 mg strength and the sig (5 mg PO BID, standard AFib dosing convention) are standard dosing convention, not published on the formulary. Apixaban has no generic in the US (launch delayed to about 2028), so genericAvailable false and BOGL not applicable. Both Eliquis and Xarelto tablets are co-listed with no barrier; Eliquis chosen as guideline-first-line and Xarelto recorded as an alternative. This is the statewide DMAS Cardinal Care PDL as published on FormularyNavigator (Fee-for-Service; the document does not name the fiscal agent/PBM, Conduent attribution is from the task brief, not the document). [Audit 2026-12-23: generic dabigatran replaced Pradaxa as the preferred product on July 1, 2026 (Virginia PDL p.18)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.18 lists it as preferred; the stored PA claim is not from the PDL]",
+      "verificationNote": "Downloaded https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf with curl (browser UA; HTTP 200, application/pdf, 738,077 bytes, 173 pages, sha256 4cce9f81e166fa2a6e9ed81fbc68d66ce1c00b802e98e4c0d436c01eb0bf398a) and saved to raw/. Page 1 caption reads 'VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List / Effective August 1, 2026' (legend: PA, QL, ST, DO, AL, SP). Text extracted with pypdf; the class was read on page 20, 'ANTICOAGULANTS': Coumarin Anticoagulants = warfarin sodium oral tablet (no flag); Direct Factor Xa Inhibitors = ELIQUIS 1.5 mg pack / 2 mg pack / DVT-PE starter pack / oral capsule sprinkle / oral tablet / oral tablet soluble (no flags), XARELTO oral suspension / oral tablet (no flags) and XARELTO STARTER PACK oral tablet therapy pack (flag 'PA; QL'); Thrombin Inhibitors = PRADAXA oral capsule (flag 'PA'). Note-column alignment in the layout extraction places 'PA; QL' on the last wrapped line of the Xarelto Starter Pack entry (same convention as ENOXILUV kit 'PA'), so I read it as applying to the starter pack only, not to Xarelto tablets; I could not render the page image (no poppler) to eyeball this, so that alignment reading is inferred from layout text. Savaysa/edoxaban and generic dabigatran do not appear anywhere in the class; they are recorded as not listed (non-formulary/PA-by-exception), an inference from absence in a document titled Preferred Drug List, with no explicit 'unlisted drugs need PA' sentence captured. The PDL does not break out strengths (rows say 'ELIQUIS ORAL TABLET'), so the 5 mg strength and the sig (5 mg PO BID, standard AFib dosing convention) are standard dosing convention, not published on the formulary. Apixaban has no generic in the US (launch delayed to about 2028), so genericAvailable false and BOGL not applicable. Both Eliquis and Xarelto tablets are co-listed with no barrier; Eliquis chosen as guideline-first-line and Xarelto recorded as an alternative. This is the statewide DMAS Cardinal Care PDL as published on FormularyNavigator (Fee-for-Service; the document does not name the fiscal agent/PBM, Conduent attribution is from the task brief, not the document). [Audit 2026-12-23: generic dabigatran replaced Pradaxa as the preferred product on July 1, 2026 (Virginia PDL p.18)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.18 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-doac-source-202609",
         "va-doac-va-pdl-criteria-2026-10-01",
         "va-doac-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-doac-source-202609",
         "va-doac-va-pdl-criteria-2026-10-01",
         "va-doac-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-doac-source-202609",
         "va-doac-va-pdl-criteria-2026-10-01",
         "va-doac-dmas-bulletin-2026-07"
       ],

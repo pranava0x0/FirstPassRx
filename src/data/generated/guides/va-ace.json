@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "paSubmission": {
         "fax": "800-932-6651",
         "phone": "800-932-6648",
@@ -289,23 +289,23 @@
       "alternatives": [
         {
           "drug": "benazepril hcl (Lotensin)",
-          "note": "preferred, no PA, no notes column entry",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.18); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "enalapril maleate (Vasotec)",
-          "note": "preferred, no PA, no notes column entry",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.18); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "ramipril",
-          "note": "preferred, no PA, no notes column entry",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.19); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -315,7 +315,7 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.18).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -323,7 +323,7 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.19).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -331,7 +331,7 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.19).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -339,7 +339,7 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.19).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -347,7 +347,7 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.19).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -355,24 +355,24 @@
           "outcome": "nonformulary",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.19).",
           "sourceIds": [
-            "va-medicaid-ffs-ace-source-2026-07"
+            "va-ace-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf) and extracted text with a local PDF parser after WebFetch's HTML/text conversion failed to render the drug tables (binary/PDF rendering issue, consistent with prior project experience on large government PDL PDFs). Page 1 caption confirms: 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026' -- matches the requested payer and document exactly. Page 32, under the 'ANTIHYPERTENSIVES' > '*ACE INHIBITORS***' heading, lists exactly four agents with blank Notes columns (meaning no AL/DO/GR/PA/QL/SP/ST restriction applies per the document's own legend on page 1): benazepril hcl oral tablet (Lotensin), enalapril maleate oral tablet (Vasotec), lisinopril oral tablet (Zestril), and ramipril oral capsule. All four are therefore clean-covered preferred agents with no PA. Lisinopril was selected as the single 'preferredAgent' for this record because it is the conventional first-line ACE inhibitor in national guidelines and this PDL applies no differential restriction among the four -- the other three are captured as alternatives with identical 'preferred, no PA' status, which is directly read off the document, not inferred. Searched the full 153-page document (all pages, case-insensitive) for captopril, fosinopril, quinapril, moexipril, trandolapril, and perindopril: none appear anywhere in the PDL. Since this document format lists ONLY covered/preferred drugs (confirmed by reviewing page 1's legend and scanning multiple other classes for a 'non-preferred' section, which does not exist in this PDL), any agent absent from the list is not on the PDL and is tagged 'nonformulary' here -- inferred from the absence pattern (verified this is the document's format, not a fetch/extraction gap, since hundreds of other classes elsewhere in the same document render correctly with populated Notes columns like 'PA', 'PA; AL', 'PA; QL' etc., proving the extraction was complete and the omission is real, not an artifact). No class-wide step-therapy criterion or BOGL note appears near the ACE inhibitor section. Tier statement reflects that this is a single-tier PDL-based Medicaid program (no multi-tier copay structure), so 'tier' captures the PDL-covered/non-covered structure per the document, not a numeric tier. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.18 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.19 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
+      "verificationNote": "Fetched the PDF directly (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf) and extracted text with a local PDF parser after WebFetch's HTML/text conversion failed to render the drug tables (binary/PDF rendering issue, consistent with prior project experience on large government PDL PDFs). Page 1 caption confirms: 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026' -- matches the requested payer and document exactly. Page 32, under the 'ANTIHYPERTENSIVES' > '*ACE INHIBITORS***' heading, lists exactly four agents with blank Notes columns (meaning no AL/DO/GR/PA/QL/SP/ST restriction applies per the document's own legend on page 1): benazepril hcl oral tablet (Lotensin), enalapril maleate oral tablet (Vasotec), lisinopril oral tablet (Zestril), and ramipril oral capsule. All four are therefore clean-covered preferred agents with no PA. Lisinopril was selected as the single 'preferredAgent' for this record because it is the conventional first-line ACE inhibitor in national guidelines and this PDL applies no differential restriction among the four -- the other three are captured as alternatives with identical 'preferred, no PA' status, which is directly read off the document, not inferred. Searched the full 153-page document (all pages, case-insensitive) for captopril, fosinopril, quinapril, moexipril, trandolapril, and perindopril: none appear anywhere in the PDL. Since this document format lists ONLY covered/preferred drugs (confirmed by reviewing page 1's legend and scanning multiple other classes for a 'non-preferred' section, which does not exist in this PDL), any agent absent from the list is not on the PDL and is tagged 'nonformulary' here -- inferred from the absence pattern (verified this is the document's format, not a fetch/extraction gap, since hundreds of other classes elsewhere in the same document render correctly with populated Notes columns like 'PA', 'PA; AL', 'PA; QL' etc., proving the extraction was complete and the omission is real, not an artifact). No class-wide step-therapy criterion or BOGL note appears near the ACE inhibitor section. Tier statement reflects that this is a single-tier PDL-based Medicaid program (no multi-tier copay structure), so 'tier' captures the PDL-covered/non-covered structure per the document, not a numeric tier. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.18 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.19 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-ace-source-2026-07"
+        "va-ace-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-ace-source-2026-07"
+        "va-ace-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-ace-source-2026-07"
+        "va-ace-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",

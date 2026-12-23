@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "paSubmission": {
         "fax": "800-932-6651",
         "phone": "800-932-6648",
@@ -472,6 +472,24 @@
       "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
       "effectiveDate": "2026-07-01",
       "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-diabetes-sentara-community-formulary-2026-11",
+      "label": "Sentara Community Plan Prescription Drug Formulary, updated 10/26/2026",
+      "publisher": "Sentara Health Plans",
+      "type": "payer",
+      "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+      "effectiveDate": "2026-10-26",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-diabetes-aetna-better-health-export-2026-11",
+      "label": "Aetna Better Health of Virginia formulary (FormularyNavigator export, effective 11/1/2026)",
+      "publisher": "Aetna Better Health of Virginia / CVS Caremark, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -499,34 +517,32 @@
         "inn": "metformin",
         "brand": null,
         "genericAvailable": true,
-        "strength": "850 mg tablet",
-        "sig": "850 mg once daily with a meal; increase by 850 mg every 2 weeks as tolerated; max 2550 mg/day (label).",
-        "sigShort": "850 mg daily",
-        "plainSig": "One pill a day with a meal."
+        "strength": "500 mg tablet",
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
       },
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "Metformin 1000 mg tablet",
-          "note": "On PDL with no PA (age limit only)",
-          "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
-          ]
-        },
-        {
           "drug": "Metformin ER 24-hr tablet",
-          "note": "Generic Glucophage XR is preferred (Virginia PDL 10/1/2026, p.49); age limit. The 11/1/2026 list differs (p.23); confirm if a claim rejects",
+          "note": "Generic Glucophage XR is preferred (Virginia PDL 10/1/2026, p.49); age limit.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026",
             "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Metformin 500 mg tablet",
-          "note": "Preferred (Virginia PDL 10/1/2026, p.49); age limit. The 11/1/2026 list differs (p.24); confirm if a claim rejects",
+          "drug": "Metformin 850 mg tablet",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.49); age limit.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026",
+            "va-diabetes-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Metformin 1000 mg tablet",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.49); age limit.",
+          "sourceIds": [
             "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         }
@@ -535,54 +551,51 @@
         {
           "drug": "Fortamet",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "Glumetza",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "Riomet",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "brand Glucophage",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         }
       ],
       "stepTherapy": null,
-      "tier": "PDL preferred generic · flat Medicaid copay",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List PDF (effective May 1, 2026), *BIGUANIDES* section, p. 24: metformin 1000 mg and 850 mg tablets carry only an age-limit (AL) flag; metformin 500 mg tablets and metformin ER 24-hr both carry PA. No brand metformin (Glucophage/Fortamet/Glumetza/Riomet) appears anywhere in the document. [Audit 2026-11-02: pick strength 1000 mg tablet -> 500 mg tablet: the sig starts at 500 mg (scripts/check-dose-strength.mjs)] [Audit 2026-12-22: the 500 mg tablet needs PA; 850 and 1000 mg carry only an age limit (PDL p. 24)] [Audit 2026-12-23: the alternative repeated the 850 mg pick; the same PDL row lists 1000 mg] [Audit 2026-12-23: the Virginia PDL (p.49) lists metformin 500 mg and generic Glucophage XR as preferred; the 11/1/2026 list prints an authorization flag beside their age limit]",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary / Medicaid-Approved Preferred Drug List PDF (effective May 1, 2026), *BIGUANIDES* section, p. 24: metformin 1000 mg and 850 mg tablets carry only an age-limit (AL) flag; metformin 500 mg tablets and metformin ER 24-hr both carry PA. No brand metformin (Glucophage/Fortamet/Glumetza/Riomet) appears anywhere in the document. [Audit 2026-11-02: pick strength 1000 mg tablet -> 500 mg tablet: the sig starts at 500 mg (scripts/check-dose-strength.mjs)] [Audit 2026-12-22: the 500 mg tablet needs PA; 850 and 1000 mg carry only an age limit (PDL p. 24)] [Audit 2026-12-23: the alternative repeated the 850 mg pick; the same PDL row lists 1000 mg] [Audit 2026-12-23: the Virginia PDL (p.49) lists metformin 500 mg and generic Glucophage XR as preferred; the 11/1/2026 list prints an authorization flag beside their age limit] [Audit 2026-12-23: PR 61 record review. pick is 500 mg; re-cited to the state PDL p.49; rows re-read from the plan's own document.] [Audit 2026-12-23: the 11/1/2026 list named above is Anthem's, not fee-for-service's.]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-12-23",
-      "preferredRestriction": "Age limit (AL, PDL p. 24).",
+      "preferredRestriction": "Age limit (Virginia PDL 10/1/2026, p.49).",
       "preferredPaRequired": false
     },
     {
@@ -604,7 +617,7 @@
           "drug": "Victoza (liraglutide)",
           "note": "Preferred brand; clinical criteria apply: diagnosis of type 2 diabetes (Virginia PDL 10/1/2026, p.48).",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -612,61 +625,58 @@
         {
           "drug": "Ozempic (semaglutide inj)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Rybelsus (oral semaglutide)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Mounjaro (tirzepatide)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Byetta (exenatide)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Bydureon BCise (exenatide)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         }
       ],
       "stepTherapy": "Preferred incretins (Trulicity, Victoza) carry one clinical criterion, a diagnosis of type 2 diabetes (Virginia PDL 10/1/2026, p.48).",
-      "tier": "PDL preferred brand with clinical criteria · flat Medicaid copay",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)* section, p. 26: only Trulicity and Victoza are listed, both flagged PA; AL; QL. Ozempic, Rybelsus, Mounjaro, Byetta, Bydureon, and generic liraglutide do not appear anywhere in the 153-page document, so they require service authorization as non-formulary agents. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48: preferred incretin clinical criterion] [Audit 2026-12-23: cite Virginia PDL 10/1/2026 v2]",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)* section, p. 26: only Trulicity and Victoza are listed, both flagged PA; AL; QL. Ozempic, Rybelsus, Mounjaro, Byetta, Bydureon, and generic liraglutide do not appear anywhere in the 153-page document, so they require service authorization as non-formulary agents. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48: preferred incretin clinical criterion] [Audit 2026-12-23: cite Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-02",
+      "lastReviewed": "2026-12-23",
       "preferredRestriction": "Clinical criteria apply: diagnosis of type 2 diabetes (Virginia PDL 10/1/2026, p.48)."
     },
     {
@@ -688,15 +698,15 @@
           "drug": "Farxiga (dapagliflozin)",
           "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026",
+            "va-diabetes-va-pdl-criteria-2026-10-01",
             "aetna-better-health-formulary-json-2026"
           ]
         },
         {
           "drug": "Generic dapagliflozin",
-          "note": "On PDL, no PA; age limit and quantity limit apply",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.51); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026",
+            "va-diabetes-va-pdl-criteria-2026-10-01",
             "aetna-better-health-formulary-json-2026"
           ]
         }
@@ -705,43 +715,44 @@
         {
           "drug": "Invokana (canagliflozin)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.51)."
         },
         {
           "drug": "Steglatro (ertugliflozin)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.51)."
         },
         {
           "drug": "Brenzavvy (bexagliflozin)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "pa",
-          "reason": "Service authorization required"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.51)."
         }
       ],
       "stepTherapy": null,
-      "tier": "PDL preferred brand, no PA · flat Medicaid copay",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026",
+        "va-diabetes-va-pdl-criteria-2026-10-01",
         "aetna-better-health-formulary-json-2026"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-pdl-2026"
+        "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-pdl-2026"
+        "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "preferredRestriction": null
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -760,9 +771,9 @@
       "alternatives": [
         {
           "drug": "Insulin aspart vial/FlexPen (generic NovoLog)",
-          "note": "Preferred rapid-acting; no PA",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.48); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -770,7 +781,6 @@
           "note": "Preferred rapid-acting; no PA (Virginia PDL 10/1/2026, p.49)",
           "sourceIds": [
             "anthem-healthkeepers-plus-dmas-pdl-2026",
-            "va-medicaid-ffs-pdl-2026",
             "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
@@ -778,28 +788,28 @@
           "drug": "Insulin lispro vial (generic Admelog)",
           "note": "Preferred (Virginia PDL 10/1/2026, p.49); brand Admelog is not preferred.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Humulin N",
-          "note": "Listed with OTC flag (write OTC on the prescription)",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.48); write OTC on the prescription.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Humulin R",
-          "note": "Listed with OTC flag (write OTC on the prescription)",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.48); write OTC on the prescription.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Humulin 70-30",
-          "note": "Listed with OTC flag (write OTC on the prescription)",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.48); write OTC on the prescription.",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -821,65 +831,65 @@
         {
           "drug": "Basaglar (insulin glargine follow-on)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Semglee / unbranded glargine-yfgn biosimilar",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Rezvoglar (insulin glargine-aglr)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Tresiba (insulin degludec)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "Levemir (insulin detemir)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.48)."
         },
         {
           "drug": "Humalog (brand)",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "Fiasp",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Service authorization required: not preferred on the Virginia PDL (10/1/2026, p.49)."
         },
         {
           "drug": "Toujeo SoloStar (insulin glargine U-300)",
           "outcome": "step",
           "reason": "Step edit: tried and failed, or intolerant to, Lantus (Virginia PDL 10/1/2026, p.48).",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -900,23 +910,21 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "PDL preferred brand · flat Medicaid copay",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA. [Audit 2026-12-23: the Virginia PDL of 10/1/2026 (p.49) lists brand NovoLog cartridge, vial and FlexPen as preferred] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49: the generic is preferred, only the brand needs SA; split into two entries] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49 preferred column] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48: the generic is preferred, only the brand needs SA; split into two entries] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48 preferred column]",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA. [Audit 2026-12-23: the Virginia PDL of 10/1/2026 (p.49) lists brand NovoLog cartridge, vial and FlexPen as preferred] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49: the generic is preferred, only the brand needs SA; split into two entries] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49 preferred column] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48: the generic is preferred, only the brand needs SA; split into two entries] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48 preferred column] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026",
-        "anthem-healthkeepers-plus-dmas-pdl-2026",
-        "va-diabetes-va-pdl-criteria-2026-10-01"
+        "va-diabetes-va-pdl-criteria-2026-10-01",
+        "anthem-healthkeepers-plus-dmas-pdl-2026"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-pdl-2026",
         "va-diabetes-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "preferredRestriction": null
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -1027,7 +1035,7 @@
       "alternatives": [
         {
           "drug": "Victoza (liraglutide, brand)",
-          "note": "Preferred on PDL; T2D-diagnosis clinical criteria; daily injection; brand Victoza is PDL-preferred over generic liraglutide — write the brand.",
+          "note": "PA printed on Anthem's own export, with a quantity limit; the statewide PDL prefers brand Victoza (type 2 diabetes criteria). Write the brand.",
           "sourceIds": [
             "anthem-healthkeepers-plus-dmas-pdl-2026",
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026"
@@ -1079,7 +1087,7 @@
       "stepTherapy": "Closed class: preferred GLP-1s (Trulicity, Victoza) require only a Type 2 diabetes diagnosis, while all non-preferred agents need a service authorization documenting why a preferred agent cannot be used (routine PDL edits).",
       "tier": "PDL preferred brand · clinical criteria (T2D diagnosis); no tier system",
       "verification": "verified",
-      "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Diabetes Hypoglycemics: Injectable and Oral Incretin Mimetics — CLOSED CLASS' (p. 48): preferred Trulicity and Victoza (clinical criteria: Type 2 diabetes diagnosis); non-preferred exenatide, liraglutide, Mounjaro, Ozempic, Rybelsus, Soliqua, Tanzeum, Xultophy. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, INCRETIN MIMETIC AGENTS section, p. 26) lists only Trulicity and Victoza, both flagged PA; AL; QL — the PA reflects the T2D-diagnosis clinical criteria. Byetta was dropped from preferred between the 1/1/2025 and 4/1/2026 PDL versions.",
+      "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Diabetes Hypoglycemics: Injectable and Oral Incretin Mimetics — CLOSED CLASS' (p. 48): preferred Trulicity and Victoza (clinical criteria: Type 2 diabetes diagnosis); non-preferred exenatide, liraglutide, Mounjaro, Ozempic, Rybelsus, Soliqua, Tanzeum, Xultophy. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, INCRETIN MIMETIC AGENTS section, p. 26) lists only Trulicity and Victoza, both flagged PA; AL; QL — the PA reflects the T2D-diagnosis clinical criteria. Byetta was dropped from preferred between the 1/1/2025 and 4/1/2026 PDL versions. [Audit 2026-12-23: PR 61 record review. Victoza carries PA on Anthem's export.]",
       "sourceIds": [
         "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
         "anthem-healthkeepers-plus-dmas-pdl-2026"
@@ -1091,7 +1099,7 @@
       "restrictionSourceIds": [
         "anthem-healthkeepers-plus-dmas-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02",
+      "lastReviewed": "2026-12-23",
       "preferredRestriction": "PA (service authorization) — statewide PDL clinical criteria for GLP-1s; quantity limit."
     },
     {
@@ -1448,7 +1456,7 @@
           "note": "Covered brand on formulary; PA required, daily injection; brand Victoza is PDL-preferred over generic liraglutide — write the brand.",
           "sourceIds": [
             "sentara-community-formulary-2026q3",
-            "sentara-community-va-cardinal-care-pdl-2026"
+            "va-diabetes-sentara-community-formulary-2026-11"
           ]
         }
       ],
@@ -1505,19 +1513,19 @@
       "stepTherapy": "Both covered GLP-1s (Trulicity, Victoza) require prior authorization under the statewide PDL clinical criteria; all other GLP-1s including Ozempic, Rybelsus, and Mounjaro are off-formulary and need a non-formulary service-authorization request.",
       "tier": "Brand tier · Medicaid formulary, PA required (QL 2 mL/28 days)",
       "verification": "verified",
-      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'TRULICITY — Brand — PA; PA for Age less than 10 year(s); QL (2 ML per 28 days)' and 'VICTOZA 2-PAK / 3-PAK — Brand — PA; PA for Age less than 10 year(s)'. Ozempic, Rybelsus, Mounjaro, Byetta, Bydureon, generic liraglutide, Wegovy, Saxenda, and Zepbound appear nowhere in the document (grep of full extracted text = 0 hits). Matches the statewide VA Cardinal Care PDL (May 1, 2026), which likewise lists only Trulicity and Victoza (both PA; AL; QL) in the incretin-mimetic class.",
+      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'TRULICITY — Brand — PA; PA for Age less than 10 year(s); QL (2 ML per 28 days)' and 'VICTOZA 2-PAK / 3-PAK — Brand — PA; PA for Age less than 10 year(s)'. Ozempic, Rybelsus, Mounjaro, Byetta, Bydureon, generic liraglutide, Wegovy, Saxenda, and Zepbound appear nowhere in the document (grep of full extracted text = 0 hits). Matches the statewide VA Cardinal Care PDL (May 1, 2026), which likewise lists only Trulicity and Victoza (both PA; AL; QL) in the incretin-mimetic class. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
         "sentara-community-formulary-2026q3",
-        "sentara-community-va-cardinal-care-pdl-2026"
+        "va-diabetes-sentara-community-formulary-2026-11"
       ],
       "coverageSourceIds": [
         "sentara-community-formulary-2026q3",
-        "sentara-community-va-cardinal-care-pdl-2026"
+        "va-diabetes-sentara-community-formulary-2026-11"
       ],
       "restrictionSourceIds": [
         "sentara-community-formulary-2026q3"
       ],
-      "lastReviewed": "2026-07-02",
+      "lastReviewed": "2026-12-23",
       "preferredRestriction": "PA (service authorization) — statewide PDL clinical criteria for GLP-1s; quantity limit."
     },
     {
@@ -1540,7 +1548,7 @@
           "note": "Service authorization required: brand Farxiga is not on Sentara's 10/26/2026 formulary; generic dapagliflozin is.",
           "sourceIds": [
             "sentara-community-formulary-2026q3",
-            "sentara-community-va-cardinal-care-pdl-2026"
+            "va-diabetes-sentara-community-formulary-2026-11"
           ]
         },
         {
@@ -1594,14 +1602,14 @@
       "stepTherapy": null,
       "tier": "Brand tier · Medicaid formulary, no PA for adults (QL applies)",
       "verification": "verified",
-      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence] [Audit 2026-12-23: Sentara's 10/26/2026 formulary (p.66) lists generic dapagliflozin only; SGLT2 is a closed class]",
+      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence] [Audit 2026-12-23: Sentara's 10/26/2026 formulary (p.66) lists generic dapagliflozin only; SGLT2 is a closed class] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
         "sentara-community-formulary-2026q3",
-        "sentara-community-va-cardinal-care-pdl-2026"
+        "va-diabetes-sentara-community-formulary-2026-11"
       ],
       "coverageSourceIds": [
         "sentara-community-formulary-2026q3",
-        "sentara-community-va-cardinal-care-pdl-2026"
+        "va-diabetes-sentara-community-formulary-2026-11"
       ],
       "restrictionSourceIds": [
         "sentara-community-formulary-2026q3"
@@ -2387,11 +2395,11 @@
       "stepTherapy": "Preferred GLP-1s (Trulicity, Victoza) still carry the statewide PDL’s diabetes clinical criteria — service authorization applies class-wide.",
       "tier": "Preferred (state PDL) · PA clinical criteria + quantity limit",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 ('Diabetes: Injectable Hypoglycemics'). Trulicity and Victoza are the only preferred GLP-1s (both with quantity limits); Ozempic, Rybelsus, Mounjaro, Bydureon BCise, and generic liraglutide all carry 'State PDL Non-Preferred'. Byetta does not appear on either document. Correction 2026-07-02: the original read (\"no service authorization\") understated the barrier — the statewide Cardinal Care PDL, which governs MCO PDL-managed classes, flags Trulicity/Victoza PA; AL; QL, so the class clinical criteria apply; aligned with the FFS read of that document. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48 'Preferred Agents Clinical Criteria: diagnosis of type II diabetes' covers both preferred incretins]",
+      "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 ('Diabetes: Injectable Hypoglycemics'). Trulicity and Victoza are the only preferred GLP-1s (both with quantity limits); Ozempic, Rybelsus, Mounjaro, Bydureon BCise, and generic liraglutide all carry 'State PDL Non-Preferred'. Byetta does not appear on either document. Correction 2026-07-02: the original read (\"no service authorization\") understated the barrier — the statewide Cardinal Care PDL, which governs MCO PDL-managed classes, flags Trulicity/Victoza PA; AL; QL, so the class clinical criteria apply; aligned with the FFS read of that document. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.48 'Preferred Agents Clinical Criteria: diagnosis of type II diabetes' covers both preferred incretins] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
       "sourceIds": [
         "aetna-better-health-dmas-pdl-2026",
         "aetna-better-health-formulary-json-2026",
-        "va-medicaid-ffs-pdl-2026"
+        "va-diabetes-aetna-better-health-export-2026-11"
       ],
       "coverageSourceIds": [
         "aetna-better-health-dmas-pdl-2026",
@@ -2400,9 +2408,9 @@
       "restrictionSourceIds": [
         "aetna-better-health-dmas-pdl-2026",
         "aetna-better-health-formulary-json-2026",
-        "va-medicaid-ffs-pdl-2026"
+        "va-diabetes-aetna-better-health-export-2026-11"
       ],
-      "lastReviewed": "2026-07-02",
+      "lastReviewed": "2026-12-23",
       "preferredRestriction": "PA (service authorization) clinical criteria per the statewide PDL; quantity limit."
     },
     {
