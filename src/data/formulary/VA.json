@@ -1990,7 +1990,7 @@
           "alternatives": [
             {
               "drug": "Synjardy",
-              "note": "Preferred on both the UHC PDL and the state PDL; generic dapagliflozin-metformin ER 5-500/10-500 mg is also preferred Tier 1",
+              "note": "Preferred on both the UHC PDL and the state PDL",
               "sourceIds": [
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
@@ -1998,7 +1998,7 @@
             },
             {
               "drug": "Synjardy XR",
-              "note": "Preferred on both the UHC PDL and the state PDL; generic dapagliflozin-metformin ER 5-500/10-500 mg is also preferred Tier 1",
+              "note": "Preferred on both the UHC PDL and the state PDL",
               "sourceIds": [
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
@@ -2006,7 +2006,7 @@
             },
             {
               "drug": "Xigduo XR",
-              "note": "Preferred on both the UHC PDL and the state PDL; generic dapagliflozin-metformin ER 5-500/10-500 mg is also preferred Tier 1",
+              "note": "Preferred on both the UHC PDL and the state PDL",
               "sourceIds": [
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
@@ -2062,7 +2062,7 @@
           "stepTherapy": "The state PDL runs SGLT2 inhibitors as a closed class — any non-preferred agent requires a service authorization documenting failure or intolerance of a preferred agent.",
           "tier": "Tier 2 · preferred brand (quantity and age edits only)",
           "verification": "verified",
-          "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.50: brand Farxiga is not preferred with PA; generic dapagliflozin is preferred]",
+          "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.50: brand Farxiga is not preferred with PA; generic dapagliflozin is preferred] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.51) lists dapagliflozin-metformin ER as not preferred, so the note no longer presents it beside the preferred combinations]",
           "sourceIds": [
             "uhc-community-dmas-pdl-2026",
             "uhc-community-pdl-2026"
@@ -8430,7 +8430,7 @@
           "classId": "progestogen",
           "preferredAgent": {
             "inn": "progesterone",
-            "brand": "Prometrium",
+            "brand": null,
             "genericAvailable": true,
             "strength": "oral capsule, 100mg or 200mg",
             "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
@@ -8467,7 +8467,7 @@
           "stepTherapy": null,
           "tier": "Preferred on the Virginia PDL",
           "verification": "verified",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*PROGESTINS*' > '*PROGESTINS***', lists exactly four entries, all with blank Notes columns (clean covered, no PA/AL/QL): GALLIFREY ORAL TABLET (brand for norethindrone acetate), medroxyprogesterone acetate oral tablet (Provera), norethindrone acetate oral tablet (Gallifrey), progesterone intramuscular oil, and progesterone oral capsule (Prometrium). Micronized progesterone (progesterone oral capsule/Prometrium) was selected as the preferredAgent per current clinical guideline preference (micronized progesterone preferred for endometrial protection per the class description), and this PDL applies no differential restriction among any of the four listed agents - all are equally clean-covered, captured here as alternatives with identical 'no notes column entry' status directly read off the document. No PA-required, step-therapy, or nonformulary items exist for this class since every named agent that appears is clean-covered and no other progestin (e.g. norethindrone alone in a different strength, or drospirenone as a standalone progestin) appears anywhere else needing exclusion. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*PROGESTINS*' > '*PROGESTINS***', lists exactly four entries, all with blank Notes columns (clean covered, no PA/AL/QL): GALLIFREY ORAL TABLET (brand for norethindrone acetate), medroxyprogesterone acetate oral tablet (Provera), norethindrone acetate oral tablet (Gallifrey), progesterone intramuscular oil, and progesterone oral capsule (Prometrium). Micronized progesterone (progesterone oral capsule/Prometrium) was selected as the preferredAgent per current clinical guideline preference (micronized progesterone preferred for endometrial protection per the class description), and this PDL applies no differential restriction among any of the four listed agents - all are equally clean-covered, captured here as alternatives with identical 'no notes column entry' status directly read off the document. No PA-required, step-therapy, or nonformulary items exist for this class since every named agent that appears is clean-covered and no other progestin (e.g. norethindrone alone in a different strength, or drospirenone as a standalone progestin) appears anywhere else needing exclusion. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the pick is the generic; brand Prometrium is not preferred on the Virginia PDL (10/1/2026, p.54; generic progesterone capsules are preferred, p.55), so the brand name is removed]",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01"
           ],
@@ -8493,7 +8493,7 @@
           },
           "preferredRestriction": null,
           "boglActive": true,
-          "boglNote": "No generic vaginal estradiol tablet or cream is listed on this PDL under its own line; both listed products (Premarin cream, Vagifem tablet) appear as brand names with no restriction, so brand is effectively the covered path.",
+          "boglNote": "The Virginia PDL prefers the brands Vagifem tablet and Premarin cream; generic estradiol vaginal cream and tablet are not preferred (10/1/2026 PDL, p.52).",
           "alternatives": [
             {
               "drug": "PREMARIN VAGINAL CREAM (conjugated estrogens)",
@@ -8532,7 +8532,7 @@
           "stepTherapy": null,
           "tier": "Preferred on the Virginia PDL",
           "verification": "verified",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*VAGINAL ANTI-INFECTIVES***' heading's neighboring '*VAGINAL ESTROGENS***' subsection, lists exactly two entries, both with blank Notes columns (clean covered): PREMARIN VAGINAL CREAM and VAGIFEM VAGINAL TABLET. A full-document case-insensitive search for 'estring' and 'imvexxy' returned zero matches anywhere in the 153 pages, and no generic estradiol vaginal cream/tablet/insert line item appears under this heading - only the two named brands are listed, confirming this is a real coverage gap (brand-name-only class) rather than an extraction miss (the immediately surrounding Vaginal Anti-Infectives and Spermicides subsections both render correctly with populated entries). boglActive is true because both covered products are brand-name with no generic alternative on this PDL. Vagifem (estradiol vaginal tablet/insert) was selected as preferredAgent as the lower-systemic-absorption, most commonly prescribed option per current guideline preference for genitourinary syndrome of menopause; Premarin cream is captured as the clean alternative. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.52 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*VAGINAL ANTI-INFECTIVES***' heading's neighboring '*VAGINAL ESTROGENS***' subsection, lists exactly two entries, both with blank Notes columns (clean covered): PREMARIN VAGINAL CREAM and VAGIFEM VAGINAL TABLET. A full-document case-insensitive search for 'estring' and 'imvexxy' returned zero matches anywhere in the 153 pages, and no generic estradiol vaginal cream/tablet/insert line item appears under this heading - only the two named brands are listed, confirming this is a real coverage gap (brand-name-only class) rather than an extraction miss (the immediately surrounding Vaginal Anti-Infectives and Spermicides subsections both render correctly with populated entries). boglActive is true because both covered products are brand-name with no generic alternative on this PDL. Vagifem (estradiol vaginal tablet/insert) was selected as preferredAgent as the lower-systemic-absorption, most commonly prescribed option per current guideline preference for genitourinary syndrome of menopause; Premarin cream is captured as the clean alternative. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.52 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.52) does list generic estradiol vaginal cream and tablet, as not preferred; the brand-over-generic note said they were not listed]",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01"
           ],
@@ -8549,7 +8549,7 @@
           "classId": "combo",
           "preferredAgent": {
             "inn": "estradiol-norethindrone acetate",
-            "brand": "Abigale",
+            "brand": null,
             "genericAvailable": true,
             "strength": "oral tablet, 1mg-0.5mg",
             "sig": "1 tablet by mouth once daily, continuously (label).",
@@ -8614,9 +8614,9 @@
             }
           ],
           "stepTherapy": null,
-          "tier": "Preferred on the Virginia PDL",
+          "tier": "Not a Virginia PDL class",
           "verification": "partial",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGEN & PROGESTIN***', lists six entries, all with blank Notes columns (clean covered, no PA/AL/QL): ABIGALE LO ORAL TABLET, ABIGALE ORAL TABLET, estradiol-norethindrone acet oral tablet (generic name, brand Abigale), FYAVOLV ORAL TABLET, JINTELI ORAL TABLET, MIMVEY ORAL TABLET, and norethindrone-eth estradiol oral tablet (generic name, brand Fyavolv). The generic 'estradiol-norethindrone acet oral tablet' line was selected as preferredAgent per the class description's guidance that generic estradiol/norethindrone acetate is the usual first-pass; all other five entries are equally clean-covered (no differential restriction) and captured as alternatives. A full-document case-insensitive search for 'prempro' and 'premphase' (conjugated estrogens-medroxyprogesterone combinations) returned zero matches anywhere in the 153 pages, confirming that combination is not on this PDL at all. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGEN & PROGESTIN***', lists six entries, all with blank Notes columns (clean covered, no PA/AL/QL): ABIGALE LO ORAL TABLET, ABIGALE ORAL TABLET, estradiol-norethindrone acet oral tablet (generic name, brand Abigale), FYAVOLV ORAL TABLET, JINTELI ORAL TABLET, MIMVEY ORAL TABLET, and norethindrone-eth estradiol oral tablet (generic name, brand Fyavolv). The generic 'estradiol-norethindrone acet oral tablet' line was selected as preferredAgent per the class description's guidance that generic estradiol/norethindrone acetate is the usual first-pass; all other five entries are equally clean-covered (no differential restriction) and captured as alternatives. A full-document case-insensitive search for 'prempro' and 'premphase' (conjugated estrogens-medroxyprogesterone combinations) returned zero matches anywhere in the 153 pages, confirming that combination is not on this PDL at all. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the Virginia PDL (10/1/2026) prints no estrogen-progestin tablet combination, so the pick is not a PDL preferred product; the pick is the generic]",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01"
           ],
@@ -20382,7 +20382,7 @@
           "classId": "ezetimibe",
           "preferredAgent": {
             "inn": "Ezetimibe",
-            "brand": "Zetia",
+            "brand": null,
             "genericAvailable": true,
             "strength": "10 mg tablet",
             "sig": "10 mg by mouth once daily, alone or with a statin (label).",
@@ -20397,7 +20397,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.31 (Intestinal cholesterol absorption inhibitors). Ezetimibe (Zetia) is listed with no PA. Bempedoic acid (Nexletol, Nexlizet) is not on this PDL and is not inferred as excluded. Niacin (Niacor, PA) is a nicotinic acid product, not part of this class, and is not listed here. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
+          "verificationNote": "Read PDL p.31 (Intestinal cholesterol absorption inhibitors). Ezetimibe (Zetia) is listed with no PA. Bempedoic acid (Nexletol, Nexlizet) is not on this PDL and is not inferred as excluded. Niacin (Niacor, PA) is a nicotinic acid product, not part of this class, and is not listed here. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.] [Audit 2026-12-23: the pick is the generic; brand Zetia is not preferred on the Virginia PDL (10/1/2026, p.22), so the brand name is removed]",
           "sourceIds": [
             "va-lipids-va-pdl-criteria-2026-10-01"
           ],
@@ -23495,7 +23495,7 @@
           "classId": "triptan",
           "preferredAgent": {
             "inn": "Sumatriptan succinate tablet",
-            "brand": "Imitrex",
+            "brand": null,
             "genericAvailable": true,
             "strength": "50 mg tablet",
             "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
@@ -23539,7 +23539,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
+          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: the pick is the generic; brand Imitrex is not preferred on the Virginia PDL (10/1/2026, p.30), so the brand name is removed]",
           "sourceIds": [
             "va-migraine-va-pdl-criteria-2026-10-01"
           ],
@@ -23926,15 +23926,16 @@
             {
               "drug": "Rimegepant ODT (Nurtec ODT), Brand",
               "outcome": "pa",
-              "reason": "PA required; separate PA for age under 18 (PDF p. 26)",
+              "reason": "Clinical service authorization required, as for every CGRP drug (Virginia PDL 10/1/2026, pp.30-31). Sentara's list prints step therapy, and PA under age 18 (p.26).",
               "sourceIds": [
-                "sentara-community-newtopics-2026-10"
+                "sentara-community-newtopics-2026-10",
+                "va-migraine-va-pdl-criteria-2026-10-01"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDF p. 26 (printed p. 20). Ubrelvy and Nurtec ODT are the only acute gepants listed; both are brand with PA. Ubrelvy is picked as the preferred reference because it is acute-only; Nurtec ODT carries the same barrier. Zavzpret (zavegepant) and Reyvow (lasmiditan) are not listed; not inferred as excluded. Strength and sig are standard label dosing, not printed. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.26 prints ST (not PA) for adults; Virginia PDL 10/1/2026 v2 pp.30-31 require a clinical SA for every CGRP drug]",
+          "verificationNote": "Read PDF p. 26 (printed p. 20). Ubrelvy and Nurtec ODT are the only acute gepants listed; both are brand with PA. Ubrelvy is picked as the preferred reference because it is acute-only; Nurtec ODT carries the same barrier. Zavzpret (zavegepant) and Reyvow (lasmiditan) are not listed; not inferred as excluded. Strength and sig are standard label dosing, not printed. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.26 prints ST (not PA) for adults; Virginia PDL 10/1/2026 v2 pp.30-31 require a clinical SA for every CGRP drug] [Audit 2026-12-23: Sentara's list (p.26) prints step therapy for Nurtec ODT and PA only under age 18; the authorization for adults comes from the Virginia PDL (p.30)]",
           "sourceIds": [
             "sentara-community-newtopics-2026-10"
           ],
@@ -23944,7 +23945,7 @@
           "restrictionSourceIds": [
             "sentara-community-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "payerId": "sentara-community",
           "preferredPaRequired": true
         },
@@ -37691,7 +37692,7 @@
           "classId": "testosterone",
           "preferredAgent": {
             "inn": "Testosterone (transdermal gel)",
-            "brand": "AndroGel Pump",
+            "brand": null,
             "genericAvailable": true,
             "strength": "Standard label dosing (strength not printed on PDL)",
             "sig": "Standard label dosing (dose not printed on PDL)",
@@ -37703,27 +37704,10 @@
           "boglNote": null,
           "tier": "Preferred on the Virginia PDL",
           "alternatives": [],
-          "paRequired": [
-            {
-              "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
-              "outcome": "pa",
-              "reason": "Fee-for-service status is not confirmed: the Virginia PDL (10/1/2026, p.1) does not cover this class or drug. Anthem's Cardinal Care list requires PA.",
-              "sourceIds": [
-                "va-testosterone-va-pdl-criteria-2026-10-01"
-              ]
-            },
-            {
-              "drug": "Testosterone enanthate intramuscular solution",
-              "outcome": "pa",
-              "reason": "Fee-for-service status is not confirmed: the Virginia PDL (10/1/2026, p.1) does not cover this class or drug. Anthem's Cardinal Care list requires PA.",
-              "sourceIds": [
-                "va-testosterone-va-pdl-criteria-2026-10-01"
-              ]
-            }
-          ],
+          "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the pick is the generic; the Virginia PDL (10/1/2026, p.47) prefers the generic of the AndroGel pump and does not list the brand as preferred] [Audit 2026-12-23: fee-for-service PA claim rested only on Anthem's list; the state PDL prints no status for this product]",
           "sourceIds": [
             "va-testosterone-va-pdl-criteria-2026-10-01"
           ],
@@ -57757,7 +57741,7 @@
           "alternatives": [
             {
               "drug": "Travatan Z (travoprost 0.004%) ophthalmic solution",
-              "note": "Listed on Sentara's list (10/26/2026, p.105); no PA printed. Sentara prints generic travoprost; the Travatan Z brand name is not printed.",
+              "note": "Listed on Sentara's list (10/26/2026, p.105) as Brand; no PA printed. Generic travoprost is also listed.",
               "sourceIds": [
                 "va-glaucoma-sentara-community-formulary-2026-11"
               ]
@@ -57766,7 +57750,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read p. 157 (Prostaglandins, Ophthalmic). Latanoprost ophthalmic solution (Xalatan reference) is listed with no notes code. Travatan Z is listed with no notes code. Lumigan, Zioptan, generic bimatoprost, tafluprost, Vyzulta, Xelpros and Iyuzeh are not printed on this list. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Read p. 157 (Prostaglandins, Ophthalmic). Latanoprost ophthalmic solution (Xalatan reference) is listed with no notes code. Travatan Z is listed with no notes code. Lumigan, Zioptan, generic bimatoprost, tafluprost, Vyzulta, Xelpros and Iyuzeh are not printed on this list. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: Sentara's list (10/26/2026, p.105) prints Travatan Z as a Brand with no PA]",
           "sourceIds": [
             "va-glaucoma-sentara-community-formulary-2026-11"
           ],
