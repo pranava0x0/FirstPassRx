@@ -1,0 +1,170 @@
+{
+  "id": "ct-thyroid",
+  "label": "CT · Thyroid",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "thyroid",
+  "topic": "Thyroid",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "levothyroxine",
+      "name": "Levothyroxine (T4)",
+      "shortName": "T4",
+      "plainName": "Thyroid hormone (levothyroxine)",
+      "description": "Levothyroxine sodium: generic tablets and the brands Synthroid, Levoxyl, Unithroid, Euthyrox; Tirosint capsules; oral solutions Tirosint-SOL, Thyquidity, Ermeza. Generic tablets are AB-rated to specific reference brands, so a brand-only rule matters. Not liothyronine or desiccated thyroid.",
+      "plainDescription": "The standard daily pill that replaces thyroid hormone when your thyroid is underactive.",
+      "indication": "Hypothyroidism",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "thyroid-t3-ndt",
+      "name": "Liothyronine (T3) and desiccated thyroid",
+      "shortName": "T3/NDT",
+      "plainName": "T3 or natural thyroid",
+      "description": "Liothyronine (Cytomel, generic tablets) and desiccated thyroid (Armour Thyroid, NP Thyroid; unapproved drugs under FDA enforcement action, often non-formulary; Adthyza reportedly discontinued). Levothyroxine is never this class's pick.",
+      "plainDescription": "Other thyroid pills, used alongside or instead of levothyroxine in some patients.",
+      "indication": "Hypothyroidism (second line)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "levothyroxine",
+      "preferredAgent": {
+        "inn": "Levothyroxine tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mcg",
+        "sig": "Healthy adults: full replacement about 1.6 mcg/kg once daily. Older adults or heart disease: start lower (often 12.5 to 25 mcg daily) and raise by 12.5 to 25 mcg every 6 to 8 weeks. Adjust to TSH. Take on an empty stomach 30 to 60 minutes before breakfast, and at least 4 hours before or after calcium, iron or antacids (label).",
+        "sigShort": "Start per weight/age, titrate to TSH",
+        "plainSig": "One pill every morning on an empty stomach, 30 to 60 minutes before breakfast. Take calcium, iron or antacids at least 4 hours before or after it. Your dose is adjusted by blood tests."
+      },
+      "preferredRestriction": "PA only above 1/day of 25, 50, 75, 100 or 150 mcg (Optimal Dose List).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Text search of pp. 1-8 found no levothyroxine, Synthroid, Levoxyl, Unithroid, Euthyrox, Tirosint or Thyquidity line. Not a PDL class, so no barrier is inferred from absence. 50 mcg is the batch's starting tablet strength; the state formulary was not in the source set, so brand-only and AB rules are not confirmed. [Audit 2026-12-23: More than 1 tablet a day of levothyroxine 25, 50, 75, 100 or 150 mcg needs an Optimal Dose PA.] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
+    },
+    {
+      "classId": "thyroid-t3-ndt",
+      "preferredAgent": {
+        "inn": "Liothyronine (T3) tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mcg",
+        "sig": "Levothyroxine is the preferred treatment for hypothyroidism (ATA guideline). Liothyronine as the only thyroid hormone. New treatment: start 25 mcg by mouth once daily and increase by 25 mcg every 1 to 2 weeks to the usual 25 to 75 mcg daily; start 5 mcg daily in older adults or with heart disease. Switching from levothyroxine: stop levothyroxine, start at a low dose and increase by response. These are not add-on doses: the label gives none for use with levothyroxine (label).",
+        "sigShort": "Sole therapy: 25 mcg QD, titrate",
+        "plainSig": "One pill a day; your dose is adjusted by symptoms and blood tests. Do not take levothyroxine with it unless your prescriber tells you to. Call your prescriber for chest pain or a racing heart."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Text search of pp. 1-8 found no liothyronine, Cytomel, Armour Thyroid or NP Thyroid line. Not a PDL class, so no barrier is inferred. 25 mcg is the labeled starting strength. Levothyroxine is not this class's pick.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

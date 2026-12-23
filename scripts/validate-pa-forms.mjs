@@ -1,4 +1,4 @@
-// Validate the captured PA-form corpus in docs/pa-drafting/forms/ against its manifest.
+// Validate the captured PA-form corpus in docs/research/pa-drafting/forms/ against its manifest.
 //
 // Default (offline): every manifest entry's file exists on disk and its sha256 matches the
 // manifest — catches silent edits/corruption of the committed blank forms.
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const formsDir = path.join(root, 'docs', 'pa-drafting', 'forms');
+const formsDir = path.join(root, 'docs', 'research', 'pa-drafting', 'forms');
 const manifestPath = path.join(formsDir, 'manifest.json');
 const live = process.argv.includes('--live');
 

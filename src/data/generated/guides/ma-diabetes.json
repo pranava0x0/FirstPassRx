@@ -454,22 +454,7 @@
       "preferredRestriction": "All GLP-1 agents, including the preferred agents, require PA. A SmartPA pathway lets claims process at the pharmacy without a manual PA request if the member has a history of at least 84 days of therapy with a GLP-1/GIP/GLP-1 agonist within the prior 120 days.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "dulaglutide (Trulicity)",
-          "note": "Preferred drug (PD); requires PA like all GLP-1 agents, quantity limit one pen carton per 28 days",
-          "sourceIds": [
-            "masshealth-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "tirzepatide (Mounjaro)",
-          "note": "Preferred drug (PD); requires PA, quantity limit one pen carton per 28 days",
-          "sourceIds": [
-            "masshealth-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "liraglutide (Victoza) and other non-preferred GLP-1 injectables",
@@ -521,12 +506,30 @@
           "criteriaSourceIds": [
             "masshealth-pa-criteria-exenatide-2026-10"
           ]
+        },
+        {
+          "drug": "dulaglutide (Trulicity)",
+          "outcome": "pa",
+          "reason": "Preferred drug (PD); requires PA like all GLP-1 agents, quantity limit one pen carton per 28 days",
+          "sourceIds": [
+            "masshealth-diabetes-source-2026-07-07"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "tirzepatide (Mounjaro)",
+          "outcome": "pa",
+          "reason": "Preferred drug (PD); requires PA, quantity limit one pen carton per 28 days",
+          "sourceIds": [
+            "masshealth-diabetes-source-2026-07-07"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "For prediabetes indication, PA requires documentation of inadequate response to metformin at a daily dose of 2,000mg (defined as A1c > 5.7%) or an adverse reaction with mitigation attempts. For type 2 diabetes, PA requires an appropriate diagnosis and confirmation the requested agent will not be combined with another GLP-1 receptor agonist.",
       "tier": "No explicit dollar/tier language in MHDL; dulaglutide, semaglutide injection, and tirzepatide are marked \"Preferred Drug (PD)\" but all require PA (SmartPA can auto-approve based on 84 days of recent therapy history).",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed dulaglutide (Trulicity), semaglutide injection (Ozempic), and tirzepatide (Mounjaro) are the three agents marked Preferred Drug (PD), that ALL GLP-1 agents require PA with no PA-free pathway, and the SmartPA auto-approval mechanism (84 days of therapy in prior 120 days) plus quantity limits (one pen carton per 28-day supply for Mounjaro/Trulicity, one pen per 30-day supply for Ozempic). The choice of semaglutide/Ozempic as the single \"preferred agent\" for this checkpoint (rather than listing all three as co-preferred) is an inference for schema purposes — the source treats all three as equally preferred, so this is marked partial for that specific choice, though the PA/preferred-status facts themselves are verified.",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed dulaglutide (Trulicity), semaglutide injection (Ozempic), and tirzepatide (Mounjaro) are the three agents marked Preferred Drug (PD), that ALL GLP-1 agents require PA with no PA-free pathway, and the SmartPA auto-approval mechanism (84 days of therapy in prior 120 days) plus quantity limits (one pen carton per 28-day supply for Mounjaro/Trulicity, one pen per 30-day supply for Ozempic). The choice of semaglutide/Ozempic as the single \"preferred agent\" for this checkpoint (rather than listing all three as co-preferred) is an inference for schema purposes — the source treats all three as equally preferred, so this is marked partial for that specific choice, though the PA/preferred-status facts themselves are verified. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-diabetes-source-2026-07-07"
       ],
@@ -652,15 +655,7 @@
       "preferredRestriction": "Brand Humalog in prefilled syringe/pen or vial needs PA; the generic insulin lispro syringe/vial and Humalog cartridge fill without PA (MHDL A-Z list).",
       "boglActive": true,
       "boglNote": "Insulin degludec (Tresiba) and insulin glargine (Toujeo) are explicitly noted \"Brand preferred over generic\" in the MHDL antidiabetic table.",
-      "alternatives": [
-        {
-          "drug": "insulin aspart (Novolog)",
-          "note": "Rapid-acting alternative; PA required but SmartPA-eligible pathways may apply",
-          "sourceIds": [
-            "masshealth-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "insulin degludec (Tresiba)",
@@ -727,7 +722,25 @@
           ]
         },
         {
-          "drug": "insulin aspart (Fiasp, Novolog)",
+          "drug": "insulin aspart (Fiasp)",
+          "outcome": "pa",
+          "reason": "Requires inadequate response (≥90 days in 180-day period), adverse reaction, or contraindication to insulin lispro.",
+          "sourceIds": [
+            "masshealth-diabetes-source-2026-07-07"
+          ],
+          "criteria": [
+            "Appropriate diagnosis",
+            "Inadequate response (≥90 of 180 days), adverse reaction, or contraindication to insulin lispro (Humalog or therapeutically equivalent generic)",
+            "For Kirsty and Merilog only: medical necessity for the requested agent instead of Novolog (insulin aspart)",
+            "For Lyumjev Tempo only: medical necessity for the Tempo pen instead of the Kwikpen (member has access to the Tempo smart button and app)"
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "masshealth-pa-criteria-rapid-insulin-2026-10"
+          ]
+        },
+        {
+          "drug": "insulin aspart (Novolog)",
           "outcome": "pa",
           "reason": "Requires inadequate response (≥90 days in 180-day period), adverse reaction, or contraindication to insulin lispro.",
           "sourceIds": [
@@ -838,7 +851,7 @@
       "stepTherapy": "Basal: PA requires medical necessity for use of the requested agent instead of insulin glargine prefilled syringe or vial (SmartPA can auto-approve Toujeo/Tresiba with ≥90 days of therapy in the last 120 days). Rapid-acting: PA requires inadequate response (≥90 days of therapy within a 180-day period), adverse reaction, or contraindication to insulin lispro (Humalog or a therapeutically equivalent generic).",
       "tier": "No explicit dollar/tier language in MHDL; insulin glargine (generic Lantus) is the preferred basal agent and insulin lispro (Humalog standard formulation) is the preferred rapid-acting agent, both covered without PA.",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed insulin glargine (generic Lantus) is preferred for basal insulin and insulin lispro (Humalog standard formulation) is preferred for rapid-acting, both without PA; all other basal agents (Tresiba, Rezvoglar, Semglee, Toujeo) and rapid-acting agents (Fiasp, Novolog, Merilog, Kirsty, Lyumjev/Lyumjev Tempo, Admelog, Apidra) require PA with documented step-therapy criteria. Tresiba and Toujeo are explicitly marked \"Brand preferred over generic\" (BOGL) in the source, and both have a SmartPA auto-approval pathway. Combining basal and rapid-acting into a single checkpoint record per the schema's single-preferredAgent shape is a structural simplification — both categories' facts are independently verified from the same table. [Audit 2026-10-22: Humalog brand prefilled syringe/vial row shows PA; generic lispro syringe/vial and Humalog cartridge show none] [Audit 2026-10-22: Humalog brand syringe/vial and 200 units/mL rows carry PA]",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed insulin glargine (generic Lantus) is preferred for basal insulin and insulin lispro (Humalog standard formulation) is preferred for rapid-acting, both without PA; all other basal agents (Tresiba, Rezvoglar, Semglee, Toujeo) and rapid-acting agents (Fiasp, Novolog, Merilog, Kirsty, Lyumjev/Lyumjev Tempo, Admelog, Apidra) require PA with documented step-therapy criteria. Tresiba and Toujeo are explicitly marked \"Brand preferred over generic\" (BOGL) in the source, and both have a SmartPA auto-approval pathway. Combining basal and rapid-acting into a single checkpoint record per the schema's single-preferredAgent shape is a structural simplification — both categories' facts are independently verified from the same table. [Audit 2026-10-22: Humalog brand prefilled syringe/vial row shows PA; generic lispro syringe/vial and Humalog cartridge show none] [Audit 2026-10-22: Humalog brand syringe/vial and 200 units/mL rows carry PA] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-diabetes-source-2026-07-07"
       ],
@@ -926,29 +939,7 @@
       "preferredRestriction": "pa",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "Trulicity (dulaglutide)",
-          "note": "Tier 2, PA required — covered alternative in class",
-          "sourceIds": [
-            "bcbsma-std-covered-2026-07"
-          ]
-        },
-        {
-          "drug": "Rybelsus (oral semaglutide)",
-          "note": "Tier 2, PA required — oral alternative",
-          "sourceIds": [
-            "bcbsma-std-covered-2026-07"
-          ]
-        },
-        {
-          "drug": "Liraglutide (generic Victoza)",
-          "note": "Tier 1, PA required — cheaper generic alternative, same PA gate",
-          "sourceIds": [
-            "bcbsma-std-covered-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Mounjaro (tirzepatide)",
@@ -958,12 +949,36 @@
             "bcbsma-std-covered-2026-07",
             "bcbsma-std-removals-2026-07"
           ]
+        },
+        {
+          "drug": "Liraglutide (generic Victoza)",
+          "outcome": "pa",
+          "reason": "Tier 1, PA required",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Trulicity (dulaglutide)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA required",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Rybelsus (oral semaglutide)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA required",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2, PA required (class-wide)",
       "verification": "verified",
-      "verificationNote": "Read directly off the CVS Caremark-administered BCBS MA Standard Control Comprehensive Covered Medication List (effective July 2026, 'INCRETIN MIMETIC AGENTS' section). Every listed agent (Mounjaro, Ozempic, Rybelsus, Trulicity, generic liraglutide) explicitly shows 'PA' as a requirement — confirms the prior finding that this is a class-wide PA gate, not payer favoritism toward a specific brand. Ozempic stays the preferred pick (same molecule/device family as the highest-volume prescription); generic liraglutide is the one Tier 1 option in the class, still gated by the same PA.",
+      "verificationNote": "Read directly off the CVS Caremark-administered BCBS MA Standard Control Comprehensive Covered Medication List (effective July 2026, 'INCRETIN MIMETIC AGENTS' section). Every listed agent (Mounjaro, Ozempic, Rybelsus, Trulicity, generic liraglutide) explicitly shows 'PA' as a requirement — confirms the prior finding that this is a class-wide PA gate, not payer favoritism toward a specific brand. Ozempic stays the preferred pick (same molecule/device family as the highest-volume prescription); generic liraglutide is the one Tier 1 option in the class, still gated by the same PA. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbsma-std-covered-2026-07",
         "bcbsma-std-removals-2026-07"
@@ -1007,7 +1022,28 @@
           ]
         },
         {
-          "drug": "Synjardy / Xigduo XR / Trijardy XR / Glyxambi (SGLT2 combo brands)",
+          "drug": "Synjardy (brand)",
+          "note": "Tier 2 — higher-cost combo products, no PA",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Xigduo XR (brand)",
+          "note": "Tier 2 — higher-cost combo products, no PA",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Trijardy XR (brand)",
+          "note": "Tier 2 — higher-cost combo products, no PA",
+          "sourceIds": [
+            "bcbsma-std-covered-2026-07"
+          ]
+        },
+        {
+          "drug": "Glyxambi (brand)",
           "note": "Tier 2 — higher-cost combo products, no PA",
           "sourceIds": [
             "bcbsma-std-covered-2026-07"
@@ -1157,29 +1193,8 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "metformin hcl er (osm) 500 mg (generic Fortamet)",
-          "note": "Tier 1, but PA required",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "metformin hcl er (osm) 1000 mg",
-          "note": "Tier 1, but PA required",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "metformin hcl er 500 mg / 750 mg (generic Glucophage XR)",
           "note": "Tier 1, no PA",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "metformin hcl er (mod) 500/1000 mg",
-          "note": "Tier 2, PA required",
           "sourceIds": [
             "tufts-diabetes-source-2026-07-07"
           ]
@@ -1208,7 +1223,7 @@
       ],
       "paRequired": [
         {
-          "drug": "metformin hcl er (osm) (generic Fortamet, extended-release osmotic formulation)",
+          "drug": "metformin hcl er (osm) 500 mg, 1000 mg (generic Fortamet)",
           "outcome": "pa",
           "reason": "Listed Tier 1 but flagged PA in the LIMITATIONS column — plan requires prior authorization for this specific extended-release osmotic generic formulation.",
           "sourceIds": [
@@ -1227,7 +1242,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the 'Diabetes - Antidiabetic Agents' section (PDF pages 83-85, effective Jan. 1, 2026, 'Last Update: 06/15/26'). Immediate-release metformin hcl oral tablet (500/850/1000 mg) and oral solution are Tier 1 with no PA/ST/QL flag, explicitly annotated 'Generic Glucophage' (and CRMED for the 500/1000mg tablet). Metformin hcl er oral tablet extended release 500/750 mg is also Tier 1, no PA, annotated 'Generic Glucophage XR'. Two specific ER generic sub-formulations (the 'osm' osmotic-release and 'mod' modified-release forms) are separately flagged PA in the same table rows, confirmed verbatim.",
+      "verificationNote": "Read directly from the 'Diabetes - Antidiabetic Agents' section (PDF pages 83-85, effective Jan. 1, 2026, 'Last Update: 06/15/26'). Immediate-release metformin hcl oral tablet (500/850/1000 mg) and oral solution are Tier 1 with no PA/ST/QL flag, explicitly annotated 'Generic Glucophage' (and CRMED for the 500/1000mg tablet). Metformin hcl er oral tablet extended release 500/750 mg is also Tier 1, no PA, annotated 'Generic Glucophage XR'. Two specific ER generic sub-formulations (the 'osm' osmotic-release and 'mod' modified-release forms) are separately flagged PA in the same table rows, confirmed verbatim. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tufts-diabetes-source-2026-07-07"
       ],
@@ -1254,36 +1269,7 @@
       "preferredRestriction": "Prior authorization and quantity limit (max 1 pen [3 mL] per 28 days) required even for Ozempic, the top formulary pick in this class.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "Ozempic oral tablet 1.5/4/9 mg",
-          "note": "Tier 2, PA + QL required",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "Trulicity (dulaglutide) subcutaneous pen",
-          "note": "Tier 2, PA required, QL max 4 pens per 28 days",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "Rybelsus (oral semaglutide) 3/7/14 mg",
-          "note": "Tier 2, PA + QL required",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "Mounjaro (tirzepatide) subcutaneous pen",
-          "note": "Tier 2, PA required, QL max 4 pens (2 mL) per 28 days",
-          "sourceIds": [
-            "tufts-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Xultophy (insulin degludec-liraglutide)",
@@ -1332,12 +1318,44 @@
           "sourceIds": [
             "tufts-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "Ozempic oral tablet 1.5/4/9 mg",
+          "outcome": "pa",
+          "reason": "Tier 2, PA + QL required",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rybelsus (oral semaglutide) 3/7/14 mg",
+          "outcome": "pa",
+          "reason": "Tier 2, PA + QL required",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Mounjaro (tirzepatide) subcutaneous pen",
+          "outcome": "pa",
+          "reason": "Tier 2, PA required, QL max 4 pens (2 mL) per 28 days",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Trulicity (dulaglutide) subcutaneous pen",
+          "outcome": "pa",
+          "reason": "Tier 2, PA required, QL max 4 pens per 28 days",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2 - brand (no generic GLP-1 agonist exists)",
       "verification": "verified",
-      "verificationNote": "Read directly from 'Diabetes - Antidiabetic Agents' (PDF pages 84-85, effective Jan. 1, 2026, 'Last Update: 06/15/26'). Ozempic subcutaneous solution pen-injector is Tier 2 with 'PA; QL: 1 pen (3 mL) per 28 days' printed verbatim in the LIMITATIONS column — confirming PA/QL apply even to this class's most commonly prescribed agent, so it is captured as the de facto formulary-preferred (lowest brand tier, injectable route matching typical first-line GLP-1 use) despite the restriction. Trulicity, Rybelsus, Mounjaro, and Xultophy rows were each individually read with their own PA/QL text. Victoza, Wegovy, Saxenda, Zepbound, and Bydureon were confirmed absent via full-text search of the extracted document (case-insensitive), and no anti-obesity/weight-loss category exists in the document's table of drug-class section headers, supporting a 'nonformulary/excluded' conclusion for weight-management GLP-1s rather than an oversight.",
+      "verificationNote": "Read directly from 'Diabetes - Antidiabetic Agents' (PDF pages 84-85, effective Jan. 1, 2026, 'Last Update: 06/15/26'). Ozempic subcutaneous solution pen-injector is Tier 2 with 'PA; QL: 1 pen (3 mL) per 28 days' printed verbatim in the LIMITATIONS column — confirming PA/QL apply even to this class's most commonly prescribed agent, so it is captured as the de facto formulary-preferred (lowest brand tier, injectable route matching typical first-line GLP-1 use) despite the restriction. Trulicity, Rybelsus, Mounjaro, and Xultophy rows were each individually read with their own PA/QL text. Victoza, Wegovy, Saxenda, Zepbound, and Bydureon were confirmed absent via full-text search of the extracted document (case-insensitive), and no anti-obesity/weight-loss category exists in the document's table of drug-class section headers, supporting a 'nonformulary/excluded' conclusion for weight-management GLP-1s rather than an oversight. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tufts-diabetes-source-2026-07-07"
       ],
@@ -1486,7 +1504,21 @@
           ]
         },
         {
-          "drug": "Humulin R / N / 70-30 (human insulin) pens and vials",
+          "drug": "Humulin R (human insulin) pens and vials",
+          "note": "Tier 2, no PA (vial/pen forms), INSUL flag",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Humulin N (human insulin) pens and vials",
+          "note": "Tier 2, no PA (vial/pen forms), INSUL flag",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Humulin 70-30 (human insulin) pens and vials",
           "note": "Tier 2, no PA (vial/pen forms), INSUL flag",
           "sourceIds": [
             "tufts-diabetes-source-2026-07-07"
@@ -1535,7 +1567,15 @@
           ]
         },
         {
-          "drug": "Semglee / Rezvoglar (insulin glargine biosimilars)",
+          "drug": "Semglee (insulin glargine biosimilar)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere on the formulary; confirmed absent via full-text search.",
+          "sourceIds": [
+            "tufts-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rezvoglar (insulin glargine biosimilar)",
           "outcome": "nonformulary",
           "reason": "Not listed anywhere on the formulary; confirmed absent via full-text search.",
           "sourceIds": [
@@ -1575,13 +1615,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "metformin hcl er (osm) 500 mg (generic Fortamet)",
-          "note": "Tier 1, but PA required",
-          "sourceIds": [
-            "harvardpilgrim-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "metformin hcl er tablet 500 mg/750 mg (generic Glucophage XR)",
           "note": "Tier 1, no PA",
           "sourceIds": [
@@ -1617,7 +1650,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the 'Diabetes - Antidiabetic Agents' section (PDF pages 92-93, extracted text lines ~7220-7404) of the HPHC Select 3-Tier 2026 Prescription Drug List. 'metformin hcl oral tablet 1000 mg, 500 mg, 850 mg' (Generic Glucophage) is Tier 1 with only an 'HSA' note -- no PA/ST. The plain extended-release generic ('metformin hcl er oral tablet extended release 24 hour 500 mg' and '750 mg', noted 'Generic Glucophage XR') is also Tier 1 with no PA. However two other ER formulations are flagged 'PA; HSA' at line-level: 'metformin hcl er (mod)' (modified-release, Tier 2, PA) and 'metformin hcl er (osm)' (osmotic-release, generic Fortamet, Tier 1 but still PA-flagged per the document's own note column). Metformin combination products (glipizide-metformin, glyburide-metformin, pioglitazone-metformin, and all the branded combo tablets like Janumet/Synjardy/Xigduo) are listed separately and are out of scope for this plain-metformin class. Cover page: 'Created: October 1, 2025'; content pages: 'Last Update: 06/15/26'.",
+      "verificationNote": "Read directly off the 'Diabetes - Antidiabetic Agents' section (PDF pages 92-93, extracted text lines ~7220-7404) of the HPHC Select 3-Tier 2026 Prescription Drug List. 'metformin hcl oral tablet 1000 mg, 500 mg, 850 mg' (Generic Glucophage) is Tier 1 with only an 'HSA' note -- no PA/ST. The plain extended-release generic ('metformin hcl er oral tablet extended release 24 hour 500 mg' and '750 mg', noted 'Generic Glucophage XR') is also Tier 1 with no PA. However two other ER formulations are flagged 'PA; HSA' at line-level: 'metformin hcl er (mod)' (modified-release, Tier 2, PA) and 'metformin hcl er (osm)' (osmotic-release, generic Fortamet, Tier 1 but still PA-flagged per the document's own note column). Metformin combination products (glipizide-metformin, glyburide-metformin, pioglitazone-metformin, and all the branded combo tablets like Janumet/Synjardy/Xigduo) are listed separately and are out of scope for this plain-metformin class. Cover page: 'Created: October 1, 2025'; content pages: 'Last Update: 06/15/26'. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "harvardpilgrim-diabetes-source-2026-07-07"
       ],
@@ -1644,36 +1677,7 @@
       "preferredRestriction": "Prior authorization required; quantity limit of 1 pen (3 mL) per 28 days",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "OZEMPIC oral tablet (1.5/4/9 mg)",
-          "note": "Tier 2, PA + QL required; DIAB mandate note",
-          "sourceIds": [
-            "harvardpilgrim-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "MOUNJARO (tirzepatide) subcutaneous auto-injector",
-          "note": "Tier 2, PA + QL required (4 pens/28 days)",
-          "sourceIds": [
-            "harvardpilgrim-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "TRULICITY (dulaglutide) subcutaneous auto-injector",
-          "note": "Tier 2, PA + QL required (max 4 pens/28 days)",
-          "sourceIds": [
-            "harvardpilgrim-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "RYBELSUS (oral semaglutide) tablet",
-          "note": "Tier 2, PA + QL required",
-          "sourceIds": [
-            "harvardpilgrim-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "OZEMPIC subcutaneous solution pen-injector",
@@ -1700,17 +1704,81 @@
           ]
         },
         {
-          "drug": "RYBELSUS (oral semaglutide)",
+          "drug": "RYBELSUS (oral semaglutide) tablet",
           "outcome": "pa",
-          "reason": "Prior authorization + quantity limit required",
+          "reason": "Tier 2, PA + QL required",
           "sourceIds": [
             "harvardpilgrim-diabetes-source-2026-07-07"
           ]
         },
         {
-          "drug": "WEGOVY / ZEPBOUND / SAXENDA / VICTOZA / BYETTA / BYDUREON (weight-management / other GLP-1 brands)",
+          "drug": "WEGOVY (weight management)",
           "outcome": "nonformulary",
           "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ZEPBOUND (weight management)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SAXENDA (weight management)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "VICTOZA (brand)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BYETTA (brand)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BYDUREON (brand)",
+          "outcome": "nonformulary",
+          "reason": "Not listed anywhere in the 161-page 2026 Select 3-Tier drug list; absent = non-formulary on this plan",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "MOUNJARO (tirzepatide) subcutaneous auto-injector",
+          "outcome": "pa",
+          "reason": "Tier 2, PA + QL required (4 pens/28 days)",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRULICITY (dulaglutide) subcutaneous auto-injector",
+          "outcome": "pa",
+          "reason": "Tier 2, PA + QL required (max 4 pens/28 days)",
+          "sourceIds": [
+            "harvardpilgrim-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "OZEMPIC oral tablet (1.5/4/9 mg)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA + QL required; DIAB mandate note",
           "sourceIds": [
             "harvardpilgrim-diabetes-source-2026-07-07"
           ]
@@ -1719,7 +1787,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 - preferred brand (no generic exists)",
       "verification": "verified",
-      "verificationNote": "Read directly off the 'Diabetes - Antidiabetic Agents' section (PDF pages 92-93, extracted text lines ~7220-7404) of the HPHC Select 3-Tier 2026 Prescription Drug List. Every GLP-1 agent that appears (OZEMPIC injectable and oral, MOUNJARO, TRULICITY, RYBELSUS) is Tier 2 and carries 'PA' plus a quantity limit in the notes column -- confirmed verbatim, e.g. 'OZEMPIC SUBCUTANEOUS SOLUTION PEN-INJECTOR ... 2 / PA; QL: 1 pen (3 mL) per 28 days; HSA'. No GLP-1 has a generic (none exist industry-wide as of this date for injectable semaglutide/tirzepatide/dulaglutide), so genericAvailable is correctly false for all. A targeted string search across the full extracted document text confirmed WEGOVY, ZEPBOUND, VICTOZA, BYETTA, BYDUREON, SAXENDA do not appear anywhere -- treated as non-formulary/excluded rather than fabricated as covered. Semaglutide (Ozempic) was selected as the representative preferred agent since it is the most commonly prescribed GLP-1 for type 2 diabetes in this list, though the formulary does not explicitly rank agents within the class -- all listed GLP-1s carry the identical PA+QL restriction, so 'preferred' here reflects typical prescribing frequency, not a formulary-stated preference. Cover page: 'Created: October 1, 2025'; content pages: 'Last Update: 06/15/26'.",
+      "verificationNote": "Read directly off the 'Diabetes - Antidiabetic Agents' section (PDF pages 92-93, extracted text lines ~7220-7404) of the HPHC Select 3-Tier 2026 Prescription Drug List. Every GLP-1 agent that appears (OZEMPIC injectable and oral, MOUNJARO, TRULICITY, RYBELSUS) is Tier 2 and carries 'PA' plus a quantity limit in the notes column -- confirmed verbatim, e.g. 'OZEMPIC SUBCUTANEOUS SOLUTION PEN-INJECTOR ... 2 / PA; QL: 1 pen (3 mL) per 28 days; HSA'. No GLP-1 has a generic (none exist industry-wide as of this date for injectable semaglutide/tirzepatide/dulaglutide), so genericAvailable is correctly false for all. A targeted string search across the full extracted document text confirmed WEGOVY, ZEPBOUND, VICTOZA, BYETTA, BYDUREON, SAXENDA do not appear anywhere -- treated as non-formulary/excluded rather than fabricated as covered. Semaglutide (Ozempic) was selected as the representative preferred agent since it is the most commonly prescribed GLP-1 for type 2 diabetes in this list, though the formulary does not explicitly rank agents within the class -- all listed GLP-1s carry the identical PA+QL restriction, so 'preferred' here reflects typical prescribing frequency, not a formulary-stated preference. Cover page: 'Created: October 1, 2025'; content pages: 'Last Update: 06/15/26'. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "harvardpilgrim-diabetes-source-2026-07-07"
       ],
@@ -1932,36 +2000,7 @@
       "preferredRestriction": "Prior authorization required (PA); quantity limit 1 pen per 28 days",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "dulaglutide (Trulicity)",
-          "note": "Tier 3, PA required, QL 4 pens/28 days -- same restriction tier as Ozempic",
-          "sourceIds": [
-            "mgb-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "liraglutide (Victoza)",
-          "note": "Tier 2, PA required, QL 3 pens/28 days",
-          "sourceIds": [
-            "mgb-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "tirzepatide (Mounjaro)",
-          "note": "Tier 3, PA required, QL 4 pens/28 days",
-          "sourceIds": [
-            "mgb-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "semaglutide oral (Rybelsus)",
-          "note": "Tier 3, PA required, QL 30 tabs/30 days",
-          "sourceIds": [
-            "mgb-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "liraglutide -- weight management (Saxenda)",
@@ -1986,12 +2025,44 @@
           "sourceIds": [
             "mgb-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "liraglutide (Victoza)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA required, QL 3 pens/28 days",
+          "sourceIds": [
+            "mgb-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "tirzepatide (Mounjaro)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL 4 pens/28 days",
+          "sourceIds": [
+            "mgb-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "dulaglutide (Trulicity)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL 4 pens/28 days",
+          "sourceIds": [
+            "mgb-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "semaglutide oral (Rybelsus)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL 30 tabs/30 days",
+          "sourceIds": [
+            "mgb-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 3 - non-preferred brand (PA required)",
       "verification": "verified",
-      "verificationNote": "Read directly off the MGB Health Plan 2026 6-Tier Pharmacy Formulary PDF (fm.formularynavigator.com/FBO/192/20266T.pdf, header 'CURRENT AS OF 7/1/2026', PDF metadata mod date 2026-06-30). Every GLP-1 agent in the document carries a PA flag with no exception -- there is no clean 'preferred, no-PA' agent in this class for MGB commercial. Confirmed line items: 'Ozempic (0.25 or 0.5 MG/DOSE)' / 'Ozempic (1 MG/DOSE)' / 'Ozempic (2 MG/DOSE)' = Tier 3, PA + QL 1 pen/28 days; 'Trulicity Subcutaneous Solution Auto-Injector' = Tier 3, PA + QL 4 pens/28 days; 'Mounjaro Subcutaneous Solution Auto-Injector' = Tier 3, PA + QL 4 pens/28 days; 'Liraglutide' (Victoza) = Tier 2, PA + QL 3 pens/28 days; 'Rybelsus' = Tier 3, PA + QL 30 EA/30 days. Weight-management-labeled products (Saxenda, Wegovy, Zepbound) carry an additional explicit note: 'Coverage Varies (Coverage for GLP-1s that share an indication for weight management or obesity depends on the member's specific plan. Plan documents outline exclusions.)' on top of the PA/QL flags -- distinct and more restrictive than the diabetes-indicated agents, so those three are placed in paRequired rather than alternatives. Semaglutide (Ozempic) was selected as the representative preferred/most commonly prescribed diabetes GLP-1, but its PA requirement is captured explicitly in preferredRestriction since no agent in this class is PA-free. Byetta, Bydureon, and Adlyxin (exenatide/lixisenatide) do not appear anywhere in the 134-page document -- confirmed absent (non-formulary), not simply mis-parsed, by checking the alphabetical neighborhood around 'B' and 'A' entries.",
+      "verificationNote": "Read directly off the MGB Health Plan 2026 6-Tier Pharmacy Formulary PDF (fm.formularynavigator.com/FBO/192/20266T.pdf, header 'CURRENT AS OF 7/1/2026', PDF metadata mod date 2026-06-30). Every GLP-1 agent in the document carries a PA flag with no exception -- there is no clean 'preferred, no-PA' agent in this class for MGB commercial. Confirmed line items: 'Ozempic (0.25 or 0.5 MG/DOSE)' / 'Ozempic (1 MG/DOSE)' / 'Ozempic (2 MG/DOSE)' = Tier 3, PA + QL 1 pen/28 days; 'Trulicity Subcutaneous Solution Auto-Injector' = Tier 3, PA + QL 4 pens/28 days; 'Mounjaro Subcutaneous Solution Auto-Injector' = Tier 3, PA + QL 4 pens/28 days; 'Liraglutide' (Victoza) = Tier 2, PA + QL 3 pens/28 days; 'Rybelsus' = Tier 3, PA + QL 30 EA/30 days. Weight-management-labeled products (Saxenda, Wegovy, Zepbound) carry an additional explicit note: 'Coverage Varies (Coverage for GLP-1s that share an indication for weight management or obesity depends on the member's specific plan. Plan documents outline exclusions.)' on top of the PA/QL flags -- distinct and more restrictive than the diabetes-indicated agents, so those three are placed in paRequired rather than alternatives. Semaglutide (Ozempic) was selected as the representative preferred/most commonly prescribed diabetes GLP-1, but its PA requirement is captured explicitly in preferredRestriction since no agent in this class is PA-free. Byetta, Bydureon, and Adlyxin (exenatide/lixisenatide) do not appear anywhere in the 134-page document -- confirmed absent (non-formulary), not simply mis-parsed, by checking the alphabetical neighborhood around 'B' and 'A' entries. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mgb-diabetes-source-2026-07-07"
       ],

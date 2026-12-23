@@ -127,15 +127,19 @@ function validate(data: Formulary): void {
       }
       if (r.noCoveredAgent && !r.preferredRestriction?.trim())
         problems.push(`${G} ${at}: noCoveredAgent needs a preferredRestriction saying why`)
+      if (r.preferredPaConditional && (r.preferredPaRequired !== false || !r.preferredRestriction?.trim()))
+        problems.push(`${G} ${at}: preferredPaConditional needs preferredPaRequired false and a preferredRestriction naming the condition`)
       if (r.noCoveredAgent && r.boglActive) problems.push(`${G} ${at}: noCoveredAgent cannot be boglActive`)
       if (!Array.isArray(r.paRequired)) problems.push(`${G} ${at}: paRequired is not an array`)
       else
         r.paRequired.forEach((p, j) => {
           if (!p || !p.drug || !p.reason)
             problems.push(`${G} ${at}: paRequired[${j}] missing drug/reason`)
+          else if (p.planPreferred !== undefined && p.planPreferred !== true)
+            problems.push(`${G} ${at}: paRequired[${j}] planPreferred must be true or omitted`)
           else if (!BARRIER_OUTCOMES.has(p.outcome))
             problems.push(`${G} ${at}: paRequired[${j}] invalid barrier outcome "${p.outcome}"`)
-          else if (/higher tier|non-preferred/i.test(p.reason))
+          else if (/higher tier|non[- ]?preferred/i.test(p.reason))
             problems.push(`${G} ${at}: paRequired[${j}] is covered/cost-sharing, not a barrier`)
           checkSources(p.sourceIds || [], `${at} paRequired[${j}]`)
           if (!p.sourceIds?.length) problems.push(`${G} ${at}: paRequired[${j}] has no sourceIds`)
@@ -159,6 +163,9 @@ function validate(data: Formulary): void {
             checkSources(alt.sourceIds || [], `${at} alternatives[${j}]`)
           })
       }
+      // The card and the pasted prescription read only the record's flag: without it they name the generic.
+      if (a?.boglActive && !r.boglActive)
+        problems.push(`${G} ${at}: preferredAgent.boglActive is true but the record's boglActive is not`)
       if (r.boglActive && !a?.brand) problems.push(`${G} ${at}: boglActive is true but no brand is set`)
       if (r.boglActive && !a?.genericAvailable)
         problems.push(`${G} ${at}: boglActive is true but the preferred agent has no generic/biosimilar counterpart`)
@@ -171,6 +178,9 @@ function validate(data: Formulary): void {
       if (!r.coverageSourceIds?.length) problems.push(`${G} ${at}: no coverageSourceIds`)
       if (!r.restrictionSourceIds?.length) problems.push(`${G} ${at}: no restrictionSourceIds`)
       checkSources(r.coverageSourceIds || [], `${at} coverage`)
+      // The card's "Verified against" link is the first coverage source; it must be one the record was read from.
+      for (const id of r.coverageSourceIds || [])
+        if (!r.sourceIds?.includes(id)) problems.push(`${G} ${at}: coverage source ${id} is not in sourceIds`)
       checkSources(r.restrictionSourceIds || [], `${at} restrictions`)
     })
 

@@ -15,6 +15,7 @@
 // Every applied fix appends "[Audit 2026-xx-xx: why]" to the record's verificationNote. Drug
 // names must match exactly; unmatched fixes are reported and nothing is guessed. Writes are
 // validated (scripts/write-formulary.mjs) so a bad fix cannot land.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { FORMULARY, writeValidatedFormulary } from './write-formulary.mjs'
 

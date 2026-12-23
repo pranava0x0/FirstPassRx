@@ -1,0 +1,252 @@
+{
+  "id": "al-glaucoma",
+  "label": "AL · Glaucoma eye drops",
+  "stateCode": "AL",
+  "region": "Alabama",
+  "topicId": "glaucoma",
+  "topic": "Glaucoma eye drops",
+  "classNoun": "Prescription type",
+  "unitNoun": "eye drop",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "al-medicaid",
+      "name": "Alabama Medicaid Agency (Fee-for-Service, statewide -- no MCO contracts)",
+      "shortName": "AL Medicaid FFS",
+      "pbm": "Administered directly by the Alabama Medicaid Agency (no contracted PBM identified)",
+      "formularyUrl": "https://medicaid.alabama.gov/documents/4.0_Programs/4.3_Pharmacy-DME/4.3.7_Preferred_Drug_List/4.3.7_PDL_Reference_Tool_9-16-26.pdf",
+      "sourceIds": [
+        "al-medicaid-common6-2026-11"
+      ],
+      "productName": "Alabama Medicaid Agency Preferred Drug List by Therapeutic Category",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Alabama Medicaid PDL Reference Tool (reissued 09/16/2026, effective 10/01/2026)"
+    },
+    {
+      "id": "bcbs-al-commercial",
+      "name": "Blue Cross and Blue Shield of Alabama (Commercial)",
+      "shortName": "BCBS Alabama",
+      "pbm": "Prime Therapeutics",
+      "formularyUrl": "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_AL_4T_Standardized_Source+Rx_1.0.pdf",
+      "sourceIds": [
+        "bcbs-al-commercial-newtopics-2026-10"
+      ],
+      "productName": "Blue Cross and Blue Shield of Alabama Standardized Source+Rx1.0 Prescription Drug List",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Blue Cross and Blue Shield of Alabama Standardized Source+Rx 1.0 Prescription Drug List (October 2026)"
+    },
+    {
+      "id": "bcbs-al-medicare",
+      "name": "BCBS Alabama Blue Advantage (Medicare Advantage / Part D)",
+      "shortName": "Blue Advantage AL",
+      "pbm": "Prime Therapeutics",
+      "formularyUrl": "https://www.bcbsalmedicare.com/sales/documents/d/medicare/h0104_chf26_c-february-508c-updated-01-2026",
+      "sourceIds": [
+        "bcbs-al-medicare-ssris-source-2026-07"
+      ],
+      "productName": "Blue Advantage Choice 2026 Formulary (List of Covered Drugs)",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Blue Advantage Choice 2026 Formulary (List of Covered Drugs)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "prostaglandin",
+      "name": "Prostaglandin analog eye drops",
+      "shortName": "Prostaglandin drops",
+      "plainName": "Eye pressure drops",
+      "description": "Ophthalmic prostaglandin analogs: latanoprost (Xalatan, Xelpros, Iyuzeh), bimatoprost 0.01% and 0.03% drops (Lumigan), travoprost (Travatan Z), tafluprost (Zioptan), latanoprostene bunod (Vyzulta). Not beta blockers or combination drops. Not the eyelash applicator product (Latisse).",
+      "plainDescription": "An eye drop used once a day to lower pressure inside the eye.",
+      "indication": "Open-angle glaucoma, ocular hypertension",
+      "sourceIds": [
+        "al-medicaid-common6-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; coverage not confirmed",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "No glaucoma or ophthalmic prostaglandin product appears in the Alabama PDL reference tool (EENT section p. 17 lists antiallergic, antibacterial and corticosteroid products only), the therapeutic-category PDL, or the PA criteria. Latanoprost is the standard generic pick. This is not a PA finding: no barrier is stated and coverage on the state formulary is not confirmed by these documents.",
+      "sourceIds": [
+        "al-medicaid-common6-2026-11"
+      ],
+      "coverageSourceIds": [
+        "al-medicaid-common6-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "al-medicaid-common6-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "al-medicaid"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": "Dispensing limit applies (PDF p. 122); the list prints no quantity.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Travoprost ophth soln 0.004% (benzalkonium free) (Travatan Z)",
+          "note": "Tier 1, dispensing limit marked (PDF p. 123)",
+          "sourceIds": [
+            "bcbs-al-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Tafluprost preservative free ophth soln 0.0015% (Zioptan)",
+          "note": "Tier 1, dispensing limit marked (PDF p. 123)",
+          "sourceIds": [
+            "bcbs-al-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "ZIOPTAN (tafluprost preservative free ophth soln 0.0015%)",
+          "note": "Tier 3 (non-preferred brand), dispensing limit marked (PDF p. 123)",
+          "sourceIds": [
+            "bcbs-al-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 122 and p. 123. Latanoprost ophth soln 0.005% (Xalatan) is Tier 1 with a dispensing-limit mark and no PA or step mark. Bimatoprost, latanoprostene bunod and the other eye-drop brands in this class are not printed in this list. Edition read: October 2026. PA, step and dispensing-limit marks read by column.",
+      "sourceIds": [
+        "bcbs-al-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "bcbs-al-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "bcbs-al-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "bcbs-al-commercial"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": "Quantity limit 15 mL per 75 days (PDF p. 81)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "LUMIGAN - bimatoprost ophth soln 0.01%",
+          "note": "Tier 3, QL (15 mls/75 days) (PDF p. 81)",
+          "sourceIds": [
+            "bcbs-al-medicare-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Travoprost ophth soln 0.004% (benzalkonium free) (bak free)",
+          "note": "Tier 4, QL (15 mls/75 days) (PDF p. 82)",
+          "sourceIds": [
+            "bcbs-al-medicare-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Bimatoprost ophth soln 0.03%",
+          "note": "Tier 3, QL (15 mls/75 days) (PDF p. 81)",
+          "sourceIds": [
+            "bcbs-al-medicare-ssris-source-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 81 and p. 82. Latanoprost ophth soln 0.005% is Tier 1 with a quantity limit of 15 mls per 75 days and no PA or step printed. Generic bimatoprost 0.03% is printed among the eye drops at Tier 3 with the same quantity limit. Tafluprost (Zioptan), latanoprostene bunod (Vyzulta) and Xelpros are not in this formulary. Edition read: formulary updated 01/20/2026.",
+      "sourceIds": [
+        "bcbs-al-medicare-ssris-source-2026-07"
+      ],
+      "coverageSourceIds": [
+        "bcbs-al-medicare-ssris-source-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "bcbs-al-medicare-ssris-source-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "bcbs-al-medicare"
+    }
+  ],
+  "references": [
+    {
+      "id": "al-medicaid-common6-2026-11",
+      "label": "Alabama Medicaid PDL Reference Tool (reissued 09/16/2026, effective 10/01/2026)",
+      "publisher": "Alabama Medicaid Agency",
+      "type": "gov",
+      "url": "https://medicaid.alabama.gov/documents/4.0_Programs/4.3_Pharmacy-DME/4.3.7_Preferred_Drug_List/4.3.7_PDL_Reference_Tool_9-16-26.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-22"
+    },
+    {
+      "id": "bcbs-al-commercial-newtopics-2026-10",
+      "label": "Blue Cross and Blue Shield of Alabama Standardized Source+Rx 1.0 Prescription Drug List (October 2026)",
+      "publisher": "Blue Cross and Blue Shield of Alabama (PBM: Prime Therapeutics)",
+      "type": "payer",
+      "url": "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_AL_4T_Standardized_Source+Rx_1.0.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "bcbs-al-medicare-ssris-source-2026-07",
+      "label": "Blue Advantage Choice 2026 Formulary (List of Covered Drugs)",
+      "publisher": "Blue Advantage (BCBS Alabama Medicare)",
+      "type": "payer",
+      "url": "https://www.bcbsalmedicare.com/sales/documents/d/medicare/h0104_chf26_c-february-508c-updated-01-2026",
+      "effectiveDate": "2026-01-20",
+      "accessed": "2026-07-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

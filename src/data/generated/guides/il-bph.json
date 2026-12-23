@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -215,7 +215,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Alpha-1 rows read from PDL p. 46 and p. 77. Tamsulosin capsule PREFERRED; alfuzosin ER PREFERRED; doxazosin and terazosin PREFERRED. Silodosin and Cardura/Cardura XL NON_PREFERRED. Flomax, Uroxatral and Rapaflo brands not on PDL.",
+      "verificationNote": "Alpha-1 rows read from PDL p. 46 and p. 77. Tamsulosin capsule PREFERRED; alfuzosin ER PREFERRED; doxazosin and terazosin PREFERRED. Silodosin and Cardura/Cardura XL non-preferred. Flomax, Uroxatral and Rapaflo brands not on PDL.",
       "sourceIds": [
         "il-medicaid-common6-2026-11"
       ],
@@ -272,7 +272,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "5-ARI rows read from PDL p. 77. Generic finasteride 5 mg PREFERRED; Proscar NON_PREFERRED. Dutasteride capsule and Jalyn NON_PREFERRED. Entadfi (finasteride/tadalafil) is not on PDL p. 77 and is not recorded.",
+      "verificationNote": "5-ARI rows read from PDL p. 77. Generic finasteride 5 mg PREFERRED; Proscar non-preferred. Dutasteride capsule and Jalyn non-preferred. Entadfi (finasteride/tadalafil) is not on PDL p. 77 and is not recorded.",
       "sourceIds": [
         "il-medicaid-common6-2026-11"
       ],
@@ -296,14 +296,14 @@
         "sigShort": "5 mg QD",
         "plainSig": "One pill a day at about the same time."
       },
-      "preferredRestriction": "Not a PDL class for BPH. The PDL lists tadalafil tablets (Cialis brand and generic) NON_PREFERRED under cardiovascular misc (p. 50) with no BPH indication printed, so the BPH barrier cannot be confirmed from this document.",
+      "preferredRestriction": "Not a PDL class for BPH. The PDL lists tadalafil tablets (Cialis brand and generic) as non-preferred under cardiovascular misc (p. 50) with no BPH indication printed, so the BPH barrier cannot be confirmed from this document.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not a PDL class (BPH); Non-Preferred row on p. 50 under cardiovascular misc",
       "alternatives": [
         {
           "drug": "Sildenafil citrate tablet",
-          "note": "PREFERRED_WITH_PA for pulmonary hypertension only (PDL p. 51); not a BPH agent",
+          "note": "PA required: listed for pulmonary hypertension only (PDL p. 51); not a BPH agent",
           "sourceIds": [
             "il-medicaid-common6-2026-11"
           ]
@@ -329,7 +329,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "PDL has no BPH PDE5 class. Tadalafil appears on p. 50 (cardiovascular misc, NON_PREFERRED, no indication) and on p. 51 as PREFERRED_WITH_PA for pulmonary hypertension only. Recorded as partial; the BPH cell cannot be confirmed as covered or excluded from this document. Sildenafil is not labeled for BPH.",
+      "verificationNote": "PDL has no BPH PDE5 class. Tadalafil appears on p. 50 (cardiovascular misc, non-preferred, no indication) and on p. 51 as preferred with PA for pulmonary hypertension only. Recorded as partial; the BPH cell cannot be confirmed as covered or excluded from this document. Sildenafil is not labeled for BPH. [Audit 2026-12-22: not a BPH listing]",
       "sourceIds": [
         "il-medicaid-common6-2026-11"
       ],
@@ -504,7 +504,7 @@
           ]
         },
         {
-          "drug": "Tadalafil tablet 5 mg (second listing, PA printed)",
+          "drug": "Tadalafil tablet 5 mg (second listing)",
           "outcome": "pa",
           "reason": "Not preferred: PA required (PDF p. 118)",
           "sourceIds": [
@@ -745,7 +745,7 @@
       "paRequired": [
         {
           "drug": "Rapaflo (silodosin)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -753,7 +753,7 @@
         },
         {
           "drug": "Cardura XL (doxazosin extended-release)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -794,7 +794,7 @@
       "paRequired": [
         {
           "drug": "Avodart (dutasteride) and generic dutasteride",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -802,7 +802,7 @@
         },
         {
           "drug": "Jalyn (dutasteride/tamsulosin)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -810,7 +810,7 @@
         },
         {
           "drug": "Entadfi (finasteride/tadalafil)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -851,7 +851,7 @@
       "paRequired": [
         {
           "drug": "Tadalafil 5 mg tablet for BPH (generic Cialis)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -859,7 +859,7 @@
         },
         {
           "drug": "Cialis (tadalafil) brand",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on formulary; closed formulary, formulary exception required (p. 16)",
           "sourceIds": [
             "countycare-common6-2026-11"
@@ -896,90 +896,79 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred (PDF p.88)",
+      "tier": "Preferred (PDL p. 91); QL 2 per day",
       "alternatives": [
         {
           "drug": "Alfuzosin hydrochloride (extended-release)",
-          "note": "Preferred, MP (PDF p.88)",
+          "note": "Preferred (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Doxazosin mesylate tablet, 4 mg",
-          "note": "Preferred (PDF p.41)",
+          "note": "Preferred (PDL p. 40)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Terazosin hydrochloride tablet",
-          "note": "Preferred (PDF p.41)",
+          "note": "Preferred (PDL p. 40)",
           "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Flomax (tamsulosin), brand",
-          "note": "Not preferred; QL 2 per day (PDF p.88)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Silodosin (generic) capsule",
-          "note": "Not preferred (PDF p.88)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Rapaflo (silodosin) capsule, brand",
-          "note": "Not preferred (PDF p.88)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Cardura XL (doxazosin extended-release), brand",
-          "note": "Not preferred (PDF p.88)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Cardura (doxazosin) tablet, brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary (PDF p.41)",
+          "drug": "Silodosin (generic) capsule",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
-          "drug": "Rapaflo (silodosin) 8 mg capsule, brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary (PDF p.88)",
+          "drug": "Rapaflo (silodosin) capsule, brand",
+          "outcome": "pa",
+          "reason": "Non-formulary; benefit exception needed (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Cardura XL (doxazosin extended-release), brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 91)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Cardura (doxazosin) tablet, brand",
+          "outcome": "pa",
+          "reason": "Cardura 1 mg and 8 mg are non-formulary (PDL p. 40); other Cardura strengths are not preferred and need PA",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Read Prostatic Hypertrophy Agents PDF p.88 (printed p.84) and Alpha-blocker rows on PDF p.41. Tamsulosin PO Preferred, QL 2 per day. Doxazosin 4 mg and terazosin Preferred (PDF p.41). Cardura has a second Non-Preferred row on p.41 (no PA printed). [Sonnet check 2026-11-16: confirmed on PDF pp.41/88/185/186 that Dexilant, Nexium (NP rows), Cardura XL and Entadfi are NP with no PA printed; the legend (p.3) defines NP as 'not preferred' only and PA only where 'PA' appears, so they stay in alternatives. Nexium has separate NF rows (40 mg, 24HR) kept as nonformulary.]",
+      "verification": "partial",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 40 and 91). Flomax brand is not printed; Rapaflo is now non-formulary.",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-11-16",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "bph-5ari",
@@ -995,68 +984,65 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred (PDF p.88)",
-      "alternatives": [
+      "tier": "Preferred (PDL p. 91); QL 1 per day",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Dutasteride capsule (generic)",
-          "note": "Not preferred; no PA printed (PDF p.88)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Dutasteride-tamsulosin capsule (generic)",
-          "note": "Not preferred; no PA printed (PDF p.88)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Jalyn (dutasteride-tamsulosin), brand",
-          "note": "Not preferred (PDF p.88)",
+          "outcome": "pa",
+          "reason": "Non-formulary; benefit exception needed (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Entadfi (finasteride-tadalafil), brand",
-          "note": "Not preferred (PDF p.88)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Proscar (finasteride), brand",
-          "note": "Not preferred; QL 1 per day (PDF p.88)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 91); QL 1 per day",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Avodart (dutasteride), brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary (PDF p.88)",
+          "outcome": "pa",
+          "reason": "Non-formulary; benefit exception needed (PDL p. 91)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Read Prostatic Hypertrophy Agents PDF p.88. Finasteride PO Preferred, QL 1 per day. Strength not printed; 5 mg is the BPH label dose. Avodart has a second Non-Preferred row (no PA printed). Propecia (1 mg) not in this class. [Sonnet check 2026-11-16: confirmed on PDF pp.41/88/185/186 that Dexilant, Nexium (NP rows), Cardura XL and Entadfi are NP with no PA printed; the legend (p.3) defines NP as 'not preferred' only and PA only where 'PA' appears, so they stay in alternatives. Nexium has separate NF rows (40 mg, 24HR) kept as nonformulary.]",
+      "verification": "partial",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 91). Jalyn is now non-formulary and Entadfi is not printed.",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-11-16",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "bph-pde5",
@@ -1069,51 +1055,44 @@
         "sigShort": "5 mg QD",
         "plainSig": "One pill a day at about the same time."
       },
-      "preferredRestriction": "No BPH-specific row. Tadalafil 5 mg is listed only as Non-Preferred under Impotence Agents, and the PDL excludes erectile dysfunction drugs (PDF pp.3, 61). BPH coverage not shown.",
+      "preferredRestriction": "Not preferred: PA required (PDL p. 60). Listed only under Impotence Agents, and the PDL excludes erectile dysfunction drugs (PDL p. 2), so BPH coverage is not confirmed.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Non-Preferred (PDF p.61)",
-      "alternatives": [
-        {
-          "drug": "Cialis (tadalafil) 5 mg tablet, brand",
-          "note": "Not preferred; no PA printed; listed under Impotence Agents (PDF p.61)",
-          "sourceIds": [
-            "meridian-common6-2026-11"
-          ]
-        }
-      ],
+      "tier": "Non-Preferred, PA required (PDL p. 60)",
+      "alternatives": [],
       "paRequired": [
         {
-          "drug": "Cialis (tadalafil) 2.5, 10 and 20 mg, brand",
-          "outcome": "nonformulary",
-          "reason": "Non-formulary (PDF p.61)",
+          "drug": "Cialis (tadalafil) 5 mg tablet, brand",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 60); listed under Impotence Agents",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tadalafil 20 mg (pulmonary hypertension), Adcirca and generic",
           "outcome": "pa",
-          "reason": "PA required for pulmonary hypertension tadalafil, a different product from the BPH dose (PDF p.61)",
+          "reason": "PA required (PDL p. 61); pulmonary hypertension tadalafil is a different product from the BPH dose",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "PDF p.61 (printed p.57). Generic tadalafil 5 mg is listed Non-Preferred only under the Impotence Agents section; the PDL has no BPH-specific tadalafil row. The Preface excludes erectile dysfunction drugs. BPH coverage cannot be confirmed from this document. Pick follows the class (tadalafil 5 mg daily); the tier is recorded as printed.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 2 and 60-61). Tadalafil 5 mg is NP under Impotence Agents and erectile dysfunction drugs are excluded, so BPH coverage is not confirmed.",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-11-16",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "bph-alpha",
@@ -1171,7 +1150,15 @@
           ]
         },
         {
-          "drug": "Cardura (doxazosin tablet); Tezruly (terazosin oral solution)",
+          "drug": "Cardura (doxazosin tablet)",
+          "outcome": "pa",
+          "reason": "Not preferred; prior authorization required; QL on Cardura tablets (PDF p.100)",
+          "sourceIds": [
+            "molina-il-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Tezruly (terazosin oral solution)",
           "outcome": "pa",
           "reason": "Not preferred; prior authorization required; QL on Cardura tablets (PDF p.100)",
           "sourceIds": [
@@ -1212,9 +1199,9 @@
       "alternatives": [],
       "paRequired": [
         {
-          "drug": "Dutasteride (capsule 0.5 mg); Avodart not listed separately",
+          "drug": "Dutasteride (capsule 0.5 mg)",
           "outcome": "pa",
-          "reason": "Not preferred; prior authorization required; max 90-day supply (PDF p.230)",
+          "reason": "Not preferred; prior authorization required; max 90-day supply (PDF p.230); Avodart is not listed separately",
           "sourceIds": [
             "molina-il-common6-2026-11"
           ]
@@ -1696,15 +1683,6 @@
       "accessed": "2026-11-16"
     },
     {
-      "id": "meridian-common6-2026-11",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-11-16"
-    },
-    {
       "id": "molina-il-common6-2026-11",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -1730,6 +1708,14 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-11-16"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

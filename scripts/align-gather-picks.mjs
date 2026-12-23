@@ -6,6 +6,7 @@
 //
 // Only touches <st>-medicaid records. Strength changes apply only to classes the PDL does not
 // print ("Not a PDL class"), where the pick is our standard generic and not a document reading.
+import { assemble, saveFormulary } from './formulary-files.mjs';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -79,9 +80,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(proces
   }
   const dry = process.argv.includes('--dry-run');
   const file = fileURLToPath(new URL('../src/data/formulary.json', import.meta.url));
+  assemble(fileURLToPath(new URL('../', import.meta.url)));
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   const changed = alignPicks(data, state);
   console.log(`aligned ${changed.length} pick(s)`);
   for (const c of changed) console.log(`  ~ ${c}`);
-  if (!dry && changed.length) fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+  if (!dry && changed.length) saveFormulary(data, fileURLToPath(new URL('../', import.meta.url)));
 }

@@ -2,8 +2,13 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { readerNote } from '../lib/readerNote'
 import { GuideProvider, guideOptions, loadGuideView, type GuideView } from '../lib/formulary'
 import { productFindings } from '../lib/medicationLookup'
+import type { FormularyRecord } from '../types/formulary'
+import { cashScope, cellFor, payerType } from '../lib/medicationMap'
+import { CashBlock, CopayBlock } from './CashAndCopay'
+import { PlanPickLine } from './PlanPick'
 import catalogUrl from '../data/generated/medications.json?url'
 import { PaRequest } from './PaRequest'
+import { copayProgramFor } from '../lib/copayPrograms'
 
 type Catalog = Record<string, string[]>
 export type CompareStart = { drug: string; guideId: string; classId: string; payerId: string }
@@ -293,6 +298,11 @@ export function PlanComparison({ start, back }: { start: CompareStart; back: () 
   )
 }
 
+/** The plan's own wording for the product, which may carry the strength a cash price keys on. */
+function planListings(record: FormularyRecord | undefined, drug: string): string[] {
+  return record && record.verification !== 'example' ? productFindings(record, drug).map((f) => f.matched) : []
+}
+
 export function MedicationLookup({ compare }: { compare: (start: CompareStart) => void }) {
   const [catalog, setCatalog] = useState<Catalog | null>(null),
     [failed, setFailed] = useState(false),
@@ -326,6 +336,16 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
       const r = guide.getRecord(p.id, classId)
       return r && productFindings(r, drug).length > 0
     }) ?? []
+  const shown = plan ? (guide?.payers.filter((p) => p.id === plan) ?? []) : matched
+  // A brand rule binds the plans that state it, so the cash block reads the plans shown.
+  const cash = cashScope(
+    guide
+      ? shown.map((p) => {
+          const record = guide.getRecord(p.id, classId)
+          return { name: p.name, listed: planListings(record, drug), brand: cellFor(guide, record, classId, drug).requiredBrand }
+        })
+      : [],
+  )
   const scopeLabel = (s: string) => {
     const [g, c] = s.split('/')
     const summary = guideOptions.find((x) => x.id === g)
@@ -395,12 +415,28 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
               >
                 Compare plans
               </button>
-              {(plan ? guide.payers.filter((p) => p.id === plan) : matched).map((p) => (
+              {shown.map((p) => (
                 <article className="med-card" key={[selected, drug, p.id].join('|')}>
                   <h3>{p.productName || p.name}</h3>
                   <Coverage guide={guide} classId={classId} payerId={p.id} drug={drug} actions />
+                  <PlanPickLine
+                    pick={cellFor(guide, guide.getRecord(p.id, classId), classId, drug).pick}
+                    guideId={id}
+                    payerId={p.id}
+                    classId={classId}
+                    where={p.name}
+                  />
                 </article>
               ))}
+              {/* A cash price is said once for the whole lookup; a plan's brand rule is named beside it. */}
+              <details className="med-price" key={drug}>
+                <summary>{copayProgramFor(drug) ? 'Cash price and copay card' : 'Cash price'}</summary>
+                <CashBlock {...cash} labels={[drug, ...cash.labels]} />
+                <CopayBlock
+                  label={drug}
+                  note={shown.some((p) => payerType(p.marketSegment) === 'commercial') ? '' : ' (no commercial plan among the plans shown)'}
+                />
+              </details>
             </>
           )}
         </>

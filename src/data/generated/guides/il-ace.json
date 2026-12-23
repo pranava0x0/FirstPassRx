@@ -77,9 +77,9 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "sourceIds": [
-        "meridian-ace-inhibitors-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
@@ -178,15 +178,6 @@
       "accessed": "2026-07-07"
     },
     {
-      "id": "meridian-ace-inhibitors-source-2026-07-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-ace-inhibitors-source-2026-07-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -220,6 +211,30 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "il-hfs-pharmacy-handbook-p200",
+      "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "il-hfs-pa-resumption-2025-04",
+      "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -311,57 +326,69 @@
       "paRequired": [
         {
           "drug": "Zestril (brand lisinopril)",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED; generic Lisinopril tablets are preferred",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Lisinopril tablets are preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Qbrelis (lisinopril oral solution)",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Lotensin (brand benazepril)",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED; generic Benazepril Hydrochloride is preferred",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Benazepril Hydrochloride is preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Epaned (enalapril oral solution)",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Enalapril Maleate oral solution (generic)",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED -- only the tablet form of enalapril is preferred",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred -- only the tablet form of enalapril is preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Perindopril Erbumine tablets",
-          "outcome": "nonformulary",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "outcome": "pa",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS NON_PREFERRED', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN NON_PREFERRED' (end of page 44), then page 45: 'EPANED SOLN NON_PREFERRED', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN NON_PREFERRED', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS NON_PREFERRED', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS NON_PREFERRED', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS non-preferred', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN non-preferred' (end of page 44), then page 45: 'EPANED SOLN non-preferred', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN non-preferred', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS non-preferred', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS non-preferred', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
       "sourceIds": [
         "il-medicaid-ace-inhibitors-source-2026-07-07"
       ],
@@ -449,40 +476,40 @@
       "paRequired": [
         {
           "drug": "enalapril maleate oral solution",
-          "outcome": "nonformulary",
-          "reason": "The tablet form of enalapril is preferred, not the oral solution; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred on the plan's list (PDL p.69). Enalapril tablets are preferred. The row prints no PA code; confirm with the plan before prescribing.",
           "sourceIds": [
             "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
           ]
         },
         {
           "drug": "perindopril erbumine (2/4/8 mg tablet)",
-          "outcome": "nonformulary",
-          "reason": "At every strength; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred on the plan's list (PDL p.69). At every strength. The row prints no PA code; confirm with the plan before prescribing.",
           "sourceIds": [
             "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
           ]
         },
         {
           "drug": "EPANED (enalapril oral solution, brand)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred on the plan's list (PDL p.70). The row prints no PA code; confirm with the plan before prescribing.",
           "sourceIds": [
             "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
           ]
         },
         {
           "drug": "LOTENSIN (brand benazepril)",
-          "outcome": "nonformulary",
-          "reason": "Generic benazepril is preferred instead; PA required.",
+          "outcome": "pa",
+          "reason": "Brand, marked Not preferred (PDL p.70); generic benazepril is preferred. The list says a brand is not covered without prior authorization when a preferred generic is available (PDL p.2).",
           "sourceIds": [
             "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
           ]
         },
         {
           "drug": "QBRELIS (lisinopril oral solution, brand)",
-          "outcome": "nonformulary",
-          "reason": "Generic lisinopril tablet is preferred instead; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred on the plan's list (PDL p.70). Lisinopril tablets are preferred. The row prints no PA code; confirm with the plan before prescribing.",
           "sourceIds": [
             "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
           ]
@@ -491,7 +518,7 @@
       "stepTherapy": null,
       "tier": "Preferred",
       "verification": "verified",
-      "verificationNote": "Read directly from the Aetna Better Health of Illinois PDL (IL-20-09-49, July 2026), page 68, '*Ace Inhibitors*** - Drugs For High Blood Pressure' section (also cross-referenced ACE combination sections on pages 67-68). Confirmed verbatim: lisinopril = Preferred QL (2 EA per 1 day); benazepril hcl = Preferred QL (2 EA per 1 day); captopril = Preferred QL (3 EA per 1 day); enalapril maleate oral solution = Non-Preferred; enalapril maleate oral tablet = Preferred QL (2 EA per 1 day); fosinopril sodium = Preferred QL (2 EA per 1 day); moexipril hcl = Preferred; perindopril erbumine (all 3 strengths) = Non-Preferred; quinapril hcl, ramipril = Preferred QL (2 EA per 1 day); trandolapril (all 3 strengths) = Preferred; EPANED, LOTENSIN, QBRELIS = Non-Preferred. Sig is standard lisinopril 10mg once-daily dosing (not stated in the PDL, which lists coverage status and QL only, not clinical directions). Effective date confirmed page 1 header.",
+      "verificationNote": "Read directly from the Aetna Better Health of Illinois PDL (IL-20-09-49, July 2026), page 68, '*Ace Inhibitors*** - Drugs For High Blood Pressure' section (also cross-referenced ACE combination sections on pages 67-68). Confirmed verbatim: lisinopril = Preferred QL (2 EA per 1 day); benazepril hcl = Preferred QL (2 EA per 1 day); captopril = Preferred QL (3 EA per 1 day); enalapril maleate oral solution = Non-Preferred; enalapril maleate oral tablet = Preferred QL (2 EA per 1 day); fosinopril sodium = Preferred QL (2 EA per 1 day); moexipril hcl = Preferred; perindopril erbumine (all 3 strengths) = Non-Preferred; quinapril hcl, ramipril = Preferred QL (2 EA per 1 day); trandolapril (all 3 strengths) = Preferred; EPANED, LOTENSIN, QBRELIS = Non-Preferred. Sig is standard lisinopril 10mg once-daily dosing (not stated in the PDL, which lists coverage status and QL only, not clinical directions). Effective date confirmed page 1 header. [Audit 2026-12-23: ABH IL PDL p.69: listed as Not preferred rather than non-formulary; the row prints no PA code.] [Audit 2026-12-23: ABH IL PDL p.70: listed as Not preferred rather than non-formulary; the row prints no PA code.] [Audit 2026-12-23: ABH IL PDL p.70 and p.2: listed as Not preferred rather than non-formulary; a brand with a preferred generic needs prior authorization.]",
       "sourceIds": [
         "aetna-better-health-il-ace-inhibitors-source-2026-07-07"
       ],
@@ -758,155 +785,156 @@
         "sigShort": "10 mg QD",
         "plainSig": "One pill a day."
       },
-      "preferredRestriction": "Quantity limit (2 EA/day)",
+      "preferredRestriction": "Preferred; QL 2 per day (PDL p. 39)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "benazepril hcl",
-          "note": "Preferred; QL 2 EA/day",
+          "note": "Preferred; QL 2 per day (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "captopril",
-          "note": "Preferred; QL 3 EA/day",
+          "note": "Preferred; QL 3 per day (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "enalapril maleate TABS",
-          "note": "Preferred; QL 2 EA/day",
+          "note": "Preferred; QL 2 per day (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "fosinopril sodium",
-          "note": "Preferred; QL 1-2 EA/day depending on strength",
+          "note": "Preferred; QL 1 to 2 per day by strength (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "moexipril hcl",
-          "note": "Preferred, no QL code shown",
+          "note": "Preferred; no quantity limit printed (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "quinapril hcl",
-          "note": "Preferred; QL 2 EA/day",
+          "note": "Preferred; QL 2 per day (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ramipril CAPS",
-          "note": "Preferred; QL 2 EA/day",
+          "note": "Preferred; QL 2 per day (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "trandolapril",
-          "note": "Preferred; QL 1-2 EA/day depending on strength",
+          "note": "Preferred; QL 1 to 2 per day by strength (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "ACCUPRIL (quinapril brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic quinapril hcl; PA required.",
+          "outcome": "pa",
+          "reason": "Non-formulary: benefit exception required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ALTACE (ramipril brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic ramipril; PA required.",
+          "outcome": "pa",
+          "reason": "Non-formulary: benefit exception required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "LOTENSIN (benazepril brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic benazepril hcl; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "VASOTEC (enalapril brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic enalapril maleate; PA required.",
+          "outcome": "pa",
+          "reason": "Non-formulary: benefit exception required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ZESTRIL (lisinopril brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic lisinopril; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39); a second Zestril row is Non-formulary",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "enalapril maleate SOLN (oral solution)",
-          "outcome": "nonformulary",
-          "reason": "Only the tablet form of enalapril is preferred; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "EPANED SOLN (enalapril oral solution brand)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "perindopril erbumine",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "QBRELIS SOLN (lisinopril oral solution brand)",
-          "outcome": "nonformulary",
-          "reason": "QL 5 mL/day -- only lisinopril tablets are preferred, not the solution; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 39)",
           "sourceIds": [
-            "meridian-ace-inhibitors-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIHYPERTENSIVES - Drugs to Treat High Blood Pressure' section, 'ACE Inhibitors' subsection, page 40 of the PDF (internal page label 36), effective/updated December 1, 2024. Confirmed lisinopril tablets (all six strengths) marked 'P' (Preferred) with QL 2 EA/day and Maintenance Product flag. Benazepril, captopril, enalapril maleate tablets, fosinopril, moexipril, quinapril, ramipril, and trandolapril are all also marked P (essentially the entire generic ACE inhibitor class is preferred). All corresponding brand names (Accupril, Altace, Lotensin, Vasotec, Zestril) are marked NP, routed to their respective generics. Enalapril and lisinopril oral solution forms (Epaned, Qbrelis, and generic enalapril solution) are Non-Preferred -- only tablet/capsule forms are preferred.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 39).",
       "sourceIds": [
-        "meridian-ace-inhibitors-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-ace-inhibitors-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-ace-inhibitors-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "molina-il",

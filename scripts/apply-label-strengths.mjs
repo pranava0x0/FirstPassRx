@@ -11,6 +11,7 @@
 // sig's starting dose is skipped and listed. Picks no row matches (form not stated, e.g. "estradiol
 // patch or cream") are listed, never guessed. Each change appends the old text to the record's
 // verificationNote, so the plan's own wording is kept. Writes are validated.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { compileStrengthRules, fitsSig, labelStrength } from './dose-lib.mjs'
 import { FORMULARY, writeValidatedFormulary } from './write-formulary.mjs'

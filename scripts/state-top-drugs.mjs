@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // State view of the pinned priority pipeline. No hidden downloads: priorities:fetch +
 // priorities:extract refresh source data; this command only compares it with the formulary.
+import './fresh-formulary.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -27,7 +28,7 @@ const text = [
     return `- **${st}**${state.hasGuides ? '' : ' (no guides yet)'}: ` + state.rows.slice(0, top).map((r) => `${r.drug} (${r.claims.toLocaleString('en-US')}${state.hasGuides && r.mentioned ? '; mentioned' : ''})`).join('; ')
   }), '',
 ].join('\n')
-const output = resolve(root, options.out ?? 'docs/state-top-drugs.md')
+const output = resolve(root, options.out ?? 'docs/generated/state-top-drugs.md')
 if (options.check) {
   if (readFileSync(output, 'utf8') !== text) throw new Error('State drug report is stale; run npm run top-drugs')
 } else {

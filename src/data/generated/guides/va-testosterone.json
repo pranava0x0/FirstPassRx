@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
@@ -47,7 +47,7 @@
       "shortName": "Sentara",
       "aka": "formerly Optima Health / Optima Family Care",
       "pbm": "Express Scripts",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
       "paPolicyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/preferred-drug-list/",
       "productName": "Sentara Community Plan (Cardinal Care Medicaid)",
       "marketSegment": "medicaid-mco",
@@ -62,7 +62,7 @@
       "shortName": "UHC Community Plan",
       "aka": "UHC Community Plan of Virginia (Cardinal Care)",
       "pbm": "OptumRx",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
       "paPolicyUrl": "https://www.uhcprovider.com/en/health-plans-by-state/virginia-health-plans/va-comm-plan-home/va-cp-pharmacy.html",
       "productName": "UnitedHealthcare Community Plan — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
@@ -77,7 +77,7 @@
       "shortName": "Aetna Better Health",
       "aka": "Cardinal Care Medicaid managed care",
       "pbm": "CVS Caremark",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
       "productName": "Aetna Better Health of Virginia (Cardinal Care Medicaid MCO)",
       "marketSegment": "medicaid-mco",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
@@ -147,63 +147,46 @@
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
         "strength": "Standard label dosing (strength not printed on PDL)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
         "plainSig": "Pill dosed the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [],
-      "paRequired": [
-        {
-          "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
-          "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Testosterone enanthate intramuscular solution",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
-          "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed.",
+      "verification": "partial",
+      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the pick is the generic; the Virginia PDL (10/1/2026, p.47) prefers the generic of the AndroGel pump and does not list the brand as preferred] [Audit 2026-12-23: fee-for-service PA claim rested only on Anthem's list; the state PDL prints no status for this product]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-02",
+      "lastReviewed": "2026-12-23",
       "payerId": "va-medicaid-ffs"
     },
     {
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "Standard label dosing (strength not printed on PDL)",
+        "strength": "1.62% pump (20.25 mg per actuation)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
-        "plainSig": "Pill dosed the way the label says."
+        "plainSig": "Gel put on the skin, dosed the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": "The generic 1.62% pump (20.25 mg per actuation) is preferred on Anthem's own export; no PA.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
@@ -224,168 +207,197 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Testosterone 1% gel packet (50 mg/5 g)",
+          "outcome": "pa",
+          "reason": "PA required on Anthem's own export; the 1.62% pump is the product without it",
+          "sourceIds": [
+            "va-testosterone-anthem-healthkeepers-plus-export"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Anthem's own export lists the generic testosterone 1.62% pump (20.25 mg per actuation) as preferred with no PA, the brand AndroGel Pump as non-preferred with PA, and 1% 50 mg packets with PA. The other products are carried from the state PDL and were not re-read on this plan's list, so this stays partial. [Audit 2026-12-23: the pick names the generic pump]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
-      "lastReviewed": "2026-11-02",
-      "payerId": "anthem-healthkeepers-plus"
+      "lastReviewed": "2026-12-23",
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": false
     },
     {
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "Standard label dosing (strength not printed on PDL)",
+        "strength": "1.62% pump (20.25 mg per actuation)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
-        "plainSig": "Pill dosed the way the label says."
+        "plainSig": "Gel put on the skin, dosed the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": "PA only for age under 18 (Sentara list p.84). Sentara lists the generic 1.62% pump, not brand AndroGel.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
+      "tier": "Generic",
+      "alternatives": [
+        {
+          "drug": "Testosterone cypionate 100 mg/mL intramuscular oil (generic)",
+          "note": "Listed on Sentara's 10/26/2026 list with no requirements (p.84).",
+          "sourceIds": [
+            "va-testosterone-sentara-community-formulary-2026-11"
+          ]
+        }
+      ],
       "paRequired": [
         {
           "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
           "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "reason": "Brand Depo-Testosterone is not printed on Sentara's list, and generic testosterone cypionate 200 mg/mL needs PA (p.84).",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-sentara-community-formulary-2026-11"
           ]
         },
         {
           "drug": "Testosterone enanthate intramuscular solution",
           "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "reason": "Testosterone enanthate is not listed; a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-sentara-community-formulary-2026-11"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.84 lists the generic 1.62% pump (age under 18), not brand AndroGel; Virginia PDL 10/1/2026 v2 p.47 prefers the generic pump] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.84: brand not printed; generic cypionate 100 mg/mL has no requirement, 200 mg/mL needs PA] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.84 lists testosterone cypionate 100 mg/mL with no requirement (only 200 mg/mL carries PA)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-sentara-community-formulary-2026-11"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-sentara-community-formulary-2026-11"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-sentara-community-formulary-2026-11"
       ],
-      "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "sentara-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "Standard label dosing (strength not printed on PDL)",
+        "strength": "1.62% gel pump (20.25 mg per actuation)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
-        "plainSig": "Pill dosed the way the label says."
+        "plainSig": "Put the gel on your skin the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": "Age limit and quantity limit (UHC list PDF p.39).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on UnitedHealthcare's list; no PA",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
           "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.39).",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Testosterone enanthate intramuscular solution",
           "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.39).",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-uhc-community-pdl-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.39: generic testosterone 1.62% pump is preferred; brand AndroGel Pump is not preferred with PA; Virginia PDL 10/1/2026 v2 p.47 agrees] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-uhc-community-pdl-2026-10"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-uhc-community-pdl-2026-10"
       ],
-      "lastReviewed": "2026-11-02",
+      "lastReviewed": "2026-12-23",
       "payerId": "uhc-community"
     },
     {
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "Standard label dosing (strength not printed on PDL)",
+        "strength": "1.62% gel pump (20.25 mg per actuation)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
         "plainSig": "Pill dosed the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
-      "paRequired": [
+      "tier": "Preferred on Aetna's list; no PA",
+      "alternatives": [
         {
           "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "note": "Preferred on Aetna's list (11/1/2026); no PA printed; quantity limit.",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-aetna-better-health-export-2026-11"
           ]
         },
         {
           "drug": "Testosterone enanthate intramuscular solution",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.12)",
+          "note": "Preferred on Aetna's list (11/1/2026); no PA printed; quantity limit.",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-testosterone-aetna-better-health-export-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "AndroGel Pump (brand), and testosterone gel 1% pump (12.5 mg/actuation) or 2%",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-testosterone-aetna-better-health-export-2026-11"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): AndroGel Pump (brand) State PDL Non-Preferred; 'testosterone gel 20.25 mg/act (1.62%)' Preferred; Virginia PDL 10/1/2026 v2 p.47] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): the preferred pump is 1.62%; Virginia PDL 10/1/2026 v2 p.47] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.47] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): cypionate (incl. Depo-Testosterone) Preferred QL and enanthate 200 mg/mL Preferred, no PA flag] [Audit 2026-12-23: PR 61 record review. added the quantity limit; pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-aetna-better-health-export-2026-11"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-aetna-better-health-export-2026-11"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-testosterone-aetna-better-health-export-2026-11"
       ],
-      "lastReviewed": "2026-11-02",
+      "lastReviewed": "2026-12-23",
       "payerId": "aetna-better-health"
     },
     {
@@ -554,7 +566,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-next11-2026-10",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
@@ -587,6 +599,51 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-30"
+    },
+    {
+      "id": "va-testosterone-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-testosterone-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-testosterone-sentara-community-formulary-2026-11",
+      "label": "Sentara Community Plan Prescription Drug Formulary, updated 10/26/2026",
+      "publisher": "Sentara Health Plans",
+      "type": "payer",
+      "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+      "effectiveDate": "2026-10-26",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-testosterone-uhc-community-pdl-2026-10",
+      "label": "UnitedHealthcare Community Plan of Virginia Preferred Drug List, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan of Virginia (uhcprovider.com)",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-testosterone-aetna-better-health-export-2026-11",
+      "label": "Aetna Better Health of Virginia formulary (FormularyNavigator export, effective 11/1/2026)",
+      "publisher": "Aetna Better Health of Virginia / CVS Caremark, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

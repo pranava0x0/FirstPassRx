@@ -3,6 +3,7 @@
 // card, and each product should appear once. Mirrors MedicationLookup + productFindings.
 //
 //   node scripts/check-medication-catalog.mjs [--json=out.json]
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,7 +32,13 @@ const ROUTES = [
   ['eye/ear', /\b(?:ophthalmic|otic|eye drops?)\b/i],
   ['oral', /\b(?:tablets?|tabs?|capsules?|caps?|oral)\b/i],
 ]
-const namesOf = (table, label) => table.filter(([, re]) => re.test(label)).map(([name]) => name)
+// A pick's strength note may say which other forms the plan "also" lists ("850 mg tablet (..., and ER 500 mg
+// also listed)"): that is the plan's list, not this pick, so the note names no form of the pick.
+const ownWords = (label) => {
+  const [head, ...tail] = label.split(' · ')
+  return [head, tail.join(' ').replace(/\([^()]*\balso\b[^()]*\)/gi, ' ')].join(' ')
+}
+const namesOf = (table, label) => table.filter(([, re]) => re.test(ownWords(label))).map(([name]) => name)
 const routesOf = new Map()
 const releasesOf = new Map()
 for (const g of data.guides) for (const r of g.records) for (const { label } of medicationEntries(r)) {

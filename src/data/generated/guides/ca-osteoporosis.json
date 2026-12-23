@@ -291,20 +291,20 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Not listed on the Medi-Cal Rx pharmacy Contract Drugs List at all — a document-wide search of the 241-page CDL found no entry for denosumab, Prolia, or Xgeva. As a non-listed drug it would require PA as non-formulary if billed as a pharmacy claim; denosumab is commonly billed instead as a physician-administered drug (medical benefit / CMS-1500 claim) rather than through the Medi-Cal Rx pharmacy (NCPDP) benefit — that specific carve-out mechanism is inferred from standard Medicaid physician-administered-drug practice, not stated on this document.",
+      "preferredRestriction": "PA required on a pharmacy claim: no denosumab, Prolia or Xgeva entry appears on the 241-page Contract Drugs List, and unlisted drugs may be covered on authorization from a Medi-Cal consultant (CDL p.4). Denosumab is commonly billed instead as a physician-administered drug; that route is not stated in this document.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Denosumab (Xgeva, oncology-dose 120mg for bone metastases)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on the CDL; different indication/dose from Prolia, also typically physician-administered",
           "sourceIds": [
             "medi-cal-rx-osteoporosis-source-2026-08"
@@ -314,7 +314,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "I read the complete 241-page Medi-Cal Rx Contract Drugs List, effective 08/01/2026, and directly confirmed via full-text search that 'denosumab,' 'Prolia,' and 'Xgeva' appear NOWHERE in the document — this absence is a verified fact from the primary source. What is NOT confirmed from this document: which alternate benefit pathway (physician-administered/medical benefit vs. a separate PAD fee schedule not published alongside the pharmacy CDL) actually pays for it — that explanation is inferred from standard Medicaid administration practice, not stated on the page. Denosumab/Prolia is populated as preferredAgent because it remains the real-world standard RANKL inhibitor a prescriber would reach for; genericAvailable reflects the Sandoz biosimilars (Jubbonti/Wyost), which is general drug-market knowledge, not something the CDL itself states.",
+      "verificationNote": "I read the complete 241-page Medi-Cal Rx Contract Drugs List, effective 08/01/2026, and directly confirmed via full-text search that 'denosumab,' 'Prolia,' and 'Xgeva' appear NOWHERE in the document — this absence is a verified fact from the primary source. What is NOT confirmed from this document: which alternate benefit pathway (physician-administered/medical benefit vs. a separate PAD fee schedule not published alongside the pharmacy CDL) actually pays for it — that explanation is inferred from standard Medicaid administration practice, not stated on the page. Denosumab/Prolia is populated as preferredAgent because it remains the real-world standard RANKL inhibitor a prescriber would reach for; genericAvailable reflects the Sandoz biosimilars (Jubbonti/Wyost), which is general drug-market knowledge, not something the CDL itself states. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "medi-cal-rx-osteoporosis-source-2026-08"
       ],
@@ -338,14 +338,14 @@
         "sigShort": "20 mcg SC QD",
         "plainSig": "One shot under the skin each day."
       },
-      "preferredRestriction": "Not listed on the Medi-Cal Rx pharmacy Contract Drugs List at all — a document-wide search found no entry for teriparatide, Forteo, abaloparatide, Tymlos, romosozumab, or Evenity anywhere in the 241-page document. As non-listed drugs they would require PA as non-formulary if billed as a pharmacy claim; whether Medi-Cal covers them via a separate physician-administered/medical-benefit or specialty-pharmacy pathway is not stated on this document.",
+      "preferredRestriction": "PA required on a pharmacy claim: no teriparatide, Forteo, abaloparatide, Tymlos, romosozumab or Evenity entry appears on the 241-page Contract Drugs List, and unlisted drugs may be covered on authorization from a Medi-Cal consultant (CDL p.4). A physician-administered or specialty route is not stated in this document.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Abaloparatide (Tymlos)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on the CDL",
           "sourceIds": [
             "medi-cal-rx-osteoporosis-source-2026-08"
@@ -353,7 +353,7 @@
         },
         {
           "drug": "Romosozumab (Evenity)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed on the CDL",
           "sourceIds": [
             "medi-cal-rx-osteoporosis-source-2026-08"
@@ -520,20 +520,11 @@
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
-      "paRequired": [
-        {
-          "drug": "denosumab (Prolia)",
-          "outcome": "nonformulary",
-          "reason": "Not listed anywhere in this outpatient Rx formulary PDF",
-          "sourceIds": [
-            "kaiser-permanente-ca-osteoporosis-source-2026-08"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
-      "tier": null,
+      "tier": "Not listed; coverage is not confirmed",
       "verification": "partial",
-      "verificationNote": "This is a correct, current, on-topic source (the Kaiser Permanente 2026 NorCal Commercial HMO Formulary, effective 08/04/2026) but denosumab/Prolia does not appear anywhere in the entire 145-page document — confirmed via full-text search for 'denosumab' and 'prolia' (zero hits) plus a manual scan of MISCELLANEOUS THERAPEUTIC AGENTS (printed pages 84-88, PDF p.85-89) where the other osteoporosis biologics/injectables (teriparatide, zoledronic acid) do appear. This is notable given the document's own text explains that 'administered drugs...covered when prescribed by a Plan Provider...in a Plan Facility' may fall under the medical benefit rather than this outpatient pharmacy formulary (p.7-8 of the PDF) — denosumab, as an office-administered twice-yearly injection, plausibly falls under Kaiser's medical/buy-and-bill benefit and simply isn't represented in this specific pharmacy-formulary document, rather than being categorically excluded from coverage. That explanation is inferred, not stated verbatim for this drug, so this class is marked 'partial': the preferredAgent field names the nationally standard RANKL inhibitor (denosumab/Prolia) since it is the only real drug in this class, but no formulary line, tier, or restriction for it could be read from this source — confirm actual coverage pathway via the plan's EOC or medical-benefit policy.",
+      "verificationNote": "This is a correct, current, on-topic source (the Kaiser Permanente 2026 NorCal Commercial HMO Formulary, effective 08/04/2026) but denosumab/Prolia does not appear anywhere in the entire 145-page document — confirmed via full-text search for 'denosumab' and 'prolia' (zero hits) plus a manual scan of MISCELLANEOUS THERAPEUTIC AGENTS (printed pages 84-88, PDF p.85-89) where the other osteoporosis biologics/injectables (teriparatide, zoledronic acid) do appear. This is notable given the document's own text explains that 'administered drugs...covered when prescribed by a Plan Provider...in a Plan Facility' may fall under the medical benefit rather than this outpatient pharmacy formulary (p.7-8 of the PDF) — denosumab, as an office-administered twice-yearly injection, plausibly falls under Kaiser's medical/buy-and-bill benefit and simply isn't represented in this specific pharmacy-formulary document, rather than being categorically excluded from coverage. That explanation is inferred, not stated verbatim for this drug, so this class is marked 'partial': the preferredAgent field names the nationally standard RANKL inhibitor (denosumab/Prolia) since it is the only real drug in this class, but no formulary line, tier, or restriction for it could be read from this source — confirm actual coverage pathway via the plan's EOC or medical-benefit policy. [Audit 2026-12-22: a drug absent from the list is unconfirmed coverage, not a PA item beside the same pick]",
       "sourceIds": [
         "kaiser-permanente-ca-osteoporosis-source-2026-08"
       ],
@@ -759,20 +750,11 @@
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
-      "paRequired": [
-        {
-          "drug": "denosumab (Prolia)",
-          "outcome": "nonformulary",
-          "reason": "Not listed anywhere in this outpatient pharmacy drug list; a full-text search for 'denosumab' and 'prolia' returned zero hits across all 116 pages.",
-          "sourceIds": [
-            "anthem-bcbs-ca-osteoporosis-source-2026-08"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
-      "tier": null,
+      "tier": "Not listed; coverage is not confirmed",
       "verification": "partial",
-      "verificationNote": "This is a correct, current, on-topic source for this payer (the '2026 California Select Drug List, Four Tier' PDF, effective 08/01/2026 — see saba checkpoint for full source-verification detail) but denosumab/Prolia does not appear anywhere in the entire 116-page document. Confirmed via a Python full-text-search pass for 'denosumab' and 'prolia' (0 hits for both) plus a manual read of the *ENDOCRINE AND METABOLIC AGENTS - MISC.* section (PDF pages 74-75) where the other bone-loss drugs (bisphosphonates, calcitonin, raloxifene) are listed — denosumab is absent from that section and everywhere else. The document's own FAQ (PDF page 7) explains that provider-administered drugs are 'typically covered under your medical benefit' rather than this pharmacy formulary; a twice-yearly office injection like Prolia plausibly falls under that carve-out. That explanation is inferred (not stated verbatim for this specific drug), so this class is marked 'partial': the preferredAgent field names the nationally standard RANKL inhibitor (denosumab/Prolia) since it is the only real drug in this class, but no formulary line, tier, or restriction for it could be read from this pharmacy-benefit source — actual coverage pathway would need to be confirmed via the plan's medical-benefit policy.",
+      "verificationNote": "This is a correct, current, on-topic source for this payer (the '2026 California Select Drug List, Four Tier' PDF, effective 08/01/2026 — see saba checkpoint for full source-verification detail) but denosumab/Prolia does not appear anywhere in the entire 116-page document. Confirmed via a Python full-text-search pass for 'denosumab' and 'prolia' (0 hits for both) plus a manual read of the *ENDOCRINE AND METABOLIC AGENTS - MISC.* section (PDF pages 74-75) where the other bone-loss drugs (bisphosphonates, calcitonin, raloxifene) are listed — denosumab is absent from that section and everywhere else. The document's own FAQ (PDF page 7) explains that provider-administered drugs are 'typically covered under your medical benefit' rather than this pharmacy formulary; a twice-yearly office injection like Prolia plausibly falls under that carve-out. That explanation is inferred (not stated verbatim for this specific drug), so this class is marked 'partial': the preferredAgent field names the nationally standard RANKL inhibitor (denosumab/Prolia) since it is the only real drug in this class, but no formulary line, tier, or restriction for it could be read from this pharmacy-benefit source — actual coverage pathway would need to be confirmed via the plan's medical-benefit policy. [Audit 2026-12-22: a drug absent from the list is unconfirmed coverage, not a PA item beside the same pick]",
       "sourceIds": [
         "anthem-bcbs-ca-osteoporosis-source-2026-08"
       ],

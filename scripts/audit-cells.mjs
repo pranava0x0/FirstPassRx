@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Deterministic cell audit: re-check every record's preferred agent, paRequired items and
 // alternatives against the rows extracted from its cited source documents (scripts/source_rows.py),
-// so LLM agents only review checks this tool flags. See docs/data-audit.md.
+// so LLM agents only review checks this tool flags. See docs/runbooks/data-audit.md.
 //
 //   node scripts/audit-cells.mjs --state=MA [--guides=ma-lipids,ma-ace] [--out=dir] [--strict] [--no-extract]
 //
@@ -12,14 +12,14 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
-import { rowCacheProblems } from './source-registry.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
+  onlyFillerAdded, insulinMarks, deliveryOf, swallowedTabletOnly, oralGranules, looseCore, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from './audit-row-facts.mjs'
+import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
-const readerPath = join(ROOT, 'scripts/source_rows.py')
-const readerSignature = existsSync(readerPath) ? createHash('sha256').update(readFileSync(readerPath)).digest('hex').slice(0, 12) : null
+let signatures
 const registryPath = join(ROOT, 'scripts/data/source-registry.json')
 const sourcePins = new Map((existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : []).map(entry => [entry.url, entry]))
 const sourceIssues = new Map()
@@ -48,18 +48,18 @@ const wantGuides = args.guides ? String(args.guides).split(',') : null
 const SALTS = new Set(
   ('calcium sodium potassium hcl hydrochloride hydrobromide besylate maleate fumarate tartrate succinate mesylate ' +
     'phosphate phos sulfate bromide acetate citrate magnesium dihydrate monohydrate anhydrous hemihydrate mal sod ' +
-    'chloride nacl hbr hydrobrom').split(' '),
+    'chloride nacl hbr hydrobrom pot').split(' '),
 )
 const NOISE = new Set(
   ('tablet tablets tab tabs capsule capsules cap caps oral solution soln solr sol susp suspension susr sus injection ' +
     'injectable inj cream crea gel patch patches kit pen pens prefilled syringe syringes sosy soct soaj suer mis ' +
     'autoinjector injector auto vial inhaler inhalation aerosol aer powder spray nasal topical external transdermal ' +
     'subcutaneous intravenous intramuscular ophthalmic ophth vaginal rectal film chewable sprinkle packet pack pak ' +
-    'hfa mdi dpi diskus ellipta respimat generic generics brand branded preferred non nonpreferred only any all other ' +
+    'hfa mdi dpi diskus ellipta respimat handihaler generic generics brand branded preferred non nonpreferred only any all other ' +
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
     'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
-    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d').split(' '),
+    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -75,7 +75,7 @@ for (const [cls, words] of Object.entries({
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
   vaginal: 'vaginal',
   insert: 'insert inserts',
-  inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
+  inhal: 'inhaler inhalation inh aerosol aer hfa mdi dpi diskus ellipta respimat',
   eye: 'ophthalmic ophth',
   nasal: 'nasal',
 })) for (const w of words.split(' ')) FORM_MAP[w] = cls
@@ -85,11 +85,14 @@ function normText(s) {
   return String(s ?? '')
     .toLowerCase()
     .replace(/\b(?:df|tdf)\b/g, ' disoproxil ')
+    .replace(/plus[\s-]*d\b/g, ' plusd ')
     .replace(/immediate[\s-]*release/g, ' ir ')
     .replace(/extended[\s-]*release|ext[\s-]*rel|extended[\s-]*rel/g, ' er ')
     .replace(/delayed[\s-]*release|delayed[\s-]*rel/g, ' dr ')
     .replace(/sustained[\s-]*release/g, ' er ')
     .replace(/orally[\s-]*disintegrating|dissolving|disintegrating/g, ' odt ')
+    // "tablet dispersible" is an ODT; "chewable dispersible" (lamotrigine) is another product
+    .replace(/(?<!chewable )\b(tablets?) dispersible\b|(?<!chewable )\bdispersible (tablets?)\b/g, ' $1$2 odt ')
     .replace(/[\u2010-\u2015]/g, '-')
 }
 
@@ -98,20 +101,24 @@ function nameKey(text) {
   const core = new Set()
   const mods = new Set()
   const forms = new Set()
-  for (let tok of auditDrugText(normText(text)).split(/[^a-z0-9.]+/)) {
+  const normalized = auditDrugText(normText(text))
+  let ir = false
+  for (let tok of normalized.split(/[^a-z0-9.]+/)) {
     tok = tok.replace(/^\.+|\.+$/g, '')
     if (!tok || /\d/.test(tok)) continue
     if (MOD_MAP[tok]) {
       mods.add(MOD_MAP[tok])
       continue
     }
+    if (tok === 'ir') ir = true
     if (FORM_MAP[tok]) forms.add(FORM_MAP[tok])
     if (NOISE.has(tok) || FORM_MAP[tok] || SALTS.has(tok)) continue
     if (tok.length > 4 && tok.endsWith('s') && !tok.endsWith('ss')) tok = tok.slice(0, -1)
     if (tok.length < 2) continue
     core.add(tok)
   }
-  return { core, mods, forms }
+  for (const mark of insulinMarks(normalized)) core.add(mark)
+  return { core, mods, forms, ir }
 }
 
 function numberTokens(text) {
@@ -128,7 +135,7 @@ const NONSPECIFIC_RE = /\b(all other|any other|other (?:brand|generic|agents?)|r
  * ("Lipitor (brand atorvastatin)": try lipitor, then atorvastatin; "(generic Crestor)" never overrides generic rosuvastatin).
  */
 function parseTargets(text) {
-  const t = String(text ?? '')
+  const t = String(text ?? '').replace(/\bplus[\s-]*d\b/gi, 'PlusD') // Fosamax Plus D is one product, not two
   const parens = [...t.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
   const base = t.replace(/\([^)]*\)/g, ' ')
   const split = (s) =>
@@ -143,13 +150,15 @@ function parseTargets(text) {
       // a bare restriction code ("Latuda (lurasidone brand), QL") annotates the drug before it
       if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
       const k = nameKey(seg)
-      if (!k.core.size && k.mods.size && prevCore) {
-        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms })
+      const own = deliveryOf(seg)
+      // "nebulizer solution" after "levalbuterol HFA and" is that drug in another form
+      if (!k.core.size && (k.mods.size || own) && prevCore) {
+        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir, own })
         continue
       }
       if (!k.core.size) continue
       prevCore = k.core
-      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms })
+      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir, own })
     }
     return out
   }
@@ -157,10 +166,12 @@ function parseTargets(text) {
   // pure descriptors in parentheses ("(extended-release XL)", "(SR)", "(generic, IR capsule)") describe the primary drug
   for (const p of parens.flatMap((x) => split(x))) {
     const k = nameKey(p)
-    if (k.core.size) continue
+    // "(monohydrate/macrocrystals capsule)" describes the product; its form counts.
+    if ([...k.core].some((t) => t !== 'macrocrystal')) continue
     for (const t of primary) {
       if (!t.mods.size) k.mods.forEach((m) => t.mods.add(m))
       if (!t.forms.size) k.forms.forEach((m) => t.forms.add(m))
+      if (k.ir) t.ir = true
     }
   }
   // "emtricitabine and tenofovir DF" is one combination product, not two drugs: try the union first
@@ -173,9 +184,22 @@ function parseTargets(text) {
         core,
         mods: new Set(primary.flatMap((x) => [...x.mods])),
         forms: new Set(primary.flatMap((x) => [...x.forms])),
+        ir: primary.some((x) => x.ir),
       }
   }
-  return { primary, combined, fallback: build(parens.flatMap((p) => split(p))), nums: numberTokens(t) }
+  // A chewable row answers only for a record that names the chewable.
+  const chew = /\bchew/i.test(t)
+  const sublingual = /\bsublingual\b/i.test(t)
+  const delivery = deliveryOf(t)
+  const fallback = build(parens.flatMap((p) => split(p)))
+  // A claim naming two devices or routes is checked form by form; otherwise the one it names applies to all.
+  const perForm = new Set(primary.map((x) => x.own).filter(Boolean)).size > 1
+  for (const target of [...primary, ...(combined ? [combined] : []), ...fallback]) {
+    Object.assign(target, { chew, sublingual, delivery: perForm ? (target.own ?? null) : delivery })
+    // a HandiHaler capsule is inhaled, so an inhalation listing answers it
+    if (delivery === 'handihaler' && target.forms.has('capsule')) target.forms = new Set([...target.forms, 'inhal'])
+  }
+  return { primary, combined, fallback, nums: numberTokens(t) }
 }
 
 // ---------------------------------------------------------------- source rows
@@ -208,7 +232,7 @@ function loadSource(url, index) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
       const pin = sourcePins.get(url)
-      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, readerSignature) : ['UNPINNED_SOURCE']
+      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, (signatures ??= readerSignatures(ROOT))) : ['UNPINNED_SOURCE']
       if (pin?.sha256 && pin.sha256 !== e.sha256) problems.unshift('INDEX_EDITION_DRIFT')
       if (problems.length) {
         sourceIssues.set(url, problems)
@@ -219,12 +243,17 @@ function loadSource(url, index) {
       const rows = d.rows.map((r, i) => {
         const names = auditRowNames({ ...r, layout: d.layout })
         const original = nameKey(r.drug)
-        return { i, row: r, keys: names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size), facts: rowFacts(r) }
+        const genericReference = listedReference({ ...r, layout: d.layout })
+        const heading = headingForm({ ...r, layout: d.layout })
+        const keys = names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size)
+          .map((k) => (heading && !k.forms.size ? { ...k, forms: new Set([heading]) } : k))
+        return { i, row: genericReference ? { ...r, genericReference } : r, keys, irListed: listsImmediate(original.ir, r.drug), chewOnly: chewableOnly(r.drug),
+          delivery: deliveryOf(r.drug), granules: oralGranules(r.drug), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
       for (const r of rows)
         for (const k of r.keys)
-          for (const t of k.core) {
+          for (const t of new Set([...k.core, ...looseCore(k.core)])) {
             if (!tokIndex.has(t)) tokIndex.set(t, new Set())
             tokIndex.get(t).add(r.i)
           }
@@ -240,7 +269,13 @@ const subSet = (a, b) => [...a].every((x) => b.has(x))
 
 /** Rows of one source matching a target: tier 'exact' (same core+mods), 'form' (core same, mods differ), 'partial' (row has extra words). */
 function matchTarget(src, target) {
-  const toks = [...target.core]
+  const strict = matchNames(src, target, (core) => core)
+  return strict.exact.length || strict.form.length || strict.partial.length ? strict : matchNames(src, target, looseCore)
+}
+
+function matchNames(src, target, spell) {
+  const wanted = spell(target.core)
+  const toks = [...wanted]
   const rare = toks.reduce((best, t) => {
     const n = src.tokIndex.get(t)?.size ?? 0
     return best === null || n < best.n ? { t, n } : best
@@ -251,11 +286,21 @@ function matchTarget(src, target) {
   const partial = []
   for (const i of cand) {
     const r = src.rows[i]
+    // A HandiHaler claim is not answered by the Respimat, nor a nebulizer by an HFA inhaler.
+    if (target.delivery && r.delivery && target.delivery !== r.delivery) continue
+    if (r.granules && target.forms.has('topical')) continue
     let best = 0
     for (const k of r.keys) {
-      if (!auditFormsCompatible(target.forms, k.forms)) continue
-      if (eqSet(k.core, target.core)) best = Math.max(best, eqSet(k.mods, target.mods) ? 3 : 2)
-      else if (subSet(target.core, k.core) && k.core.size - target.core.size <= 3) best = Math.max(best, 1)
+      if (!auditFormsCompatible(target.forms, k.forms) && !(target.mods.has('er') && openExtendedRelease(target.forms, k.mods, r.row.drug))) continue
+      // "X IR & ER" lists both releases; an ER-only row cannot answer for an immediate-release claim.
+      const ir = k.ir || r.irListed // of the row as written
+      if (target.ir && !target.mods.size && !ir && (k.mods.has('er') || k.mods.has('dr'))) continue
+      const release = (eqSet(k.mods, target.mods) || (ir && k.mods.has('er') && [...target.mods].every((m) => m === 'er'))) && !(r.chewOnly && !target.chew) &&
+        !(target.sublingual && swallowedTabletOnly(r.row.drug))
+      let core = spell(k.core)
+      if (target.sublingual) core = new Set([...core].filter((t) => t !== 'sl' && t !== 'subl'))
+      if (eqSet(core, wanted) || onlyFillerAdded(wanted, core)) best = Math.max(best, release ? 3 : 2)
+      else if (subSet(wanted, core) && core.size - wanted.size <= 3) best = Math.max(best, 1)
     }
     if (best === 3) exact.push(r)
     else if (best === 2) form.push(r)
@@ -268,14 +313,14 @@ function matchTarget(src, target) {
 function narrowByStrength(rows, nums) {
   if (!nums.length) return rows
   const score = (r) => {
-    const text = `${r.row.drug} ${r.row.reference ?? ''}`
+    const text = `${r.row.drug} ${r.row.reference ?? ''} ${r.row.strengths ?? ''}`
     return nums.filter((n) => new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(text)).length
   }
   const scored = rows.map((r) => [r, score(r)])
   const best = Math.max(...scored.map((x) => x[1]))
   if (best) return scored.filter((x) => x[1] === best).map((x) => x[0])
   // named strengths appear in no row: the rows are other strengths, so a verdict on them is only a hint
-  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(r.row.drug))
+  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(`${r.row.drug} ${r.row.strengths ?? ''}`))
   const out = [...rows]
   out.strengthMiss = strengthMiss
   return out
@@ -301,12 +346,18 @@ function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
-  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: 'source row has an unresolved policy note, change notice or special status' }
+  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: r.row.reviewReason ?? 'source row has an unresolved policy note, change notice or special status' }
   if (claim.expect === 'nonformulary') {
     if (!f.nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
     if (claimsPaFlagIn(txt) && !f.hasPa) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed PA is not shown' }
     if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
     return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
+  }
+  // Virginia's Medicaid PDL (p.1): "Non-preferred drugs require a SA". An MCO export names that tier
+  // without setting its own PA flag on the product.
+  if (ctx.layout === 'formularynavigator-json' && r.row.tier === 'State PDL Non-Preferred' && !f.hasPa && !f.step) {
+    if (claim.expect === 'pa') return { status: 'OK', reason: 'State PDL non-preferred: service authorization required by the statewide PDL' }
+    if (claim.expect === 'covered-nopa') return { status: 'FLAG_MISMATCH', reason: 'record says no PA; the row is State PDL non-preferred, which needs service authorization' }
   }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
@@ -314,6 +365,11 @@ function evalRow(claim, r, ctx = {}) {
     // Authorization in Connecticut, New Jersey and New York". In those states an E row backs a PA claim.
     if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'uhc-commercial-mupdf' && r.row.tier === 'E' && UHC_E_PA_STATES.has(ctx.stateCode))
       return { status: 'OK', reason: `UHC tier E: PA or exclusion in ${ctx.stateCode} per the PDL key` }
+    if (!f.hasPa && !f.step && ctx.genericOfRow && f.genericNonPreferred) return { status: 'OK', reason: 'bold brand: the list makes its generic non-preferred' }
+    // Connecticut's dose limits sit on a separate Optimal Dose List, not on the PDL row.
+    if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'connecticut-pdl-mupdf' && claimsOnlyDoseLimitPa(txt))
+      return { status: 'OK', reason: 'listed with no PA; the daily-count PA the record states is not printed on this list' }
+    if (!f.hasPa && !f.step && f.classCriteria) return { status: 'AMBIGUOUS', reason: 'the class heading has clinical criteria or step therapy; read the source to confirm it applies' }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
     if (f.ageCond && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}") but record states PA without an age` }
     if (f.qtyCond && !saysQty(txt)) return { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}")` }
@@ -374,6 +430,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   }
   const { primary: splitPrimary, combined, fallback, nums } = parseTargets(drug)
   let primary = splitPrimary
+  const references = claimedReferences(drug)
   const brandish = /\bbrand\b/i.test(drug) && !/\bgeneric\b/i.test(drug)
   if (!primary.length && !fallback.length) return { ...check, reason: 'no drug name parsed' }
 
@@ -385,17 +442,25 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
       let tier = null
       let miss = false
       let formMiss = false
+      let formless = false
+      let formNamed = false
       for (const src of sources) {
-        const m = matchTarget(src, target)
+        const m = narrowByReference(matchTarget(src, target), references)
         const pick = m.exact.length ? ['exact', m.exact] : m.form.length ? ['form', m.form] : m.partial.length ? ['partial', m.partial] : null
         if (pick) {
-          const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), nums)
+          const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), strengthsFor(target.core, drug, nums))
           if (narrowed.strengthMiss) miss = true
-          if (target.forms.size && narrowed.some(r => r.keys.every(k => !k.forms.size))) formMiss = true
+          if (target.forms.size) {
+            // a bare "Spiriva" row is the HandiHaler's: the Respimat rows are already set aside
+            if (target.delivery !== 'handihaler' && narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row, drug))) formless = true
+            // the same product in the claimed form, listed by name, on any cited list
+            if (pick[0] === 'exact' && !narrowed.strengthMiss && narrowed.some(r => r.keys.some(k => k.forms.size))) formNamed = true
+          }
           rows.push(...narrowed.map((r) => ({ r, src })))
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
+      formMiss = formless && !formNamed
       conf = auditMatchConfidence({ match: tier, strengthMiss: miss, formMiss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))
@@ -426,7 +491,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
 
   const perTarget = []
   for (const res of foundAll) {
-    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish, layout: src.layout, stateCode }), row: slimRow(r, src) }))
+    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish, layout: src.layout, stateCode, genericOfRow: res.via === 'alias' && /\bgeneric\b/i.test(drug) }), row: slimRow(r, src) }))
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
@@ -446,9 +511,14 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   check.reason = top.reason
   const notFound = results.filter((x) => !x.rows.length && x.via === 'primary')
   // A multi-product string where some products have no source row is not "OK": flag it for review.
-  if (notFound.length && check.status === 'OK') {
+  // "Eletriptan (generic of Relpax)" is answered by the brand row alone, and only that product is.
+  const brandRows = new Set(perTarget.filter((p) => p.verdicts.every((v) => v.reason.startsWith('bold brand'))).map((p) => p.name))
+  const products = drug.split(/(?:\s+(?:and|or|plus)\s+|\s*[;,+]\s*|\s+\/\s+)(?![^()]*\))/i).map((part) => parseTargets(part))
+  const unanswered = notFound.filter((x) => !products.some((p) =>
+    p.primary.some((t) => t.label === x.target.label) && p.fallback.some((t) => brandRows.has(t.label))))
+  if (unanswered.length && check.status === 'OK') {
     check.status = 'AMBIGUOUS'
-    check.reason = `partial match: no source row for ${notFound.map((x) => x.target.label).join(', ')}`
+    check.reason = `partial match: no source row for ${unanswered.map((x) => x.target.label).join(', ')}`
   }
   if (claim.expect === 'absent' && check.status === 'FLAG_MISMATCH') check.reason = 'record says not on list, but a source row lists it'
   return check

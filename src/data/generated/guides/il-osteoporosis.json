@@ -80,12 +80,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian PDL",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07",
+        "meridian-pdl-2026-07",
         "meridian-osteoporosis-iv-bisphosphonate-source-2026-07",
         "meridian-osteoporosis-rankl-inhibitor-source-2026-07",
         "meridian-osteoporosis-anabolic-source-2026-07"
@@ -260,15 +260,6 @@
       "accessed": "2026-07-22"
     },
     {
-      "id": "meridian-osteoporosis-source-2026-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-22"
-    },
-    {
       "id": "meridian-osteoporosis-iv-bisphosphonate-source-2026-07",
       "label": "Clinical Policy: Zoledronic Acid (Reclast) — CP.PHAR.59",
       "publisher": "Centene Corporation (hosted on Meridian Health Plan of Illinois's provider policy library)",
@@ -338,6 +329,30 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "il-hfs-pharmacy-handbook-p200",
+      "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "il-hfs-pa-resumption-2025-04",
+      "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -435,15 +450,17 @@
         {
           "drug": "Boniva (ibandronate, brand)",
           "outcome": "nonformulary",
-          "reason": "Not listed anywhere on the July 2026 IL Medicaid PDL (only generic ibandronate sodium tablet appears, itself restricted) — the brand does not appear to be carried at all.",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): Brand Boniva is not printed on the July 2026 PDL, which lists only generic ibandronate tablets (not preferred); coverage of the brand is not confirmed",
           "sourceIds": [
-            "il-medicaid-osteoporosis-source-2026-07"
+            "il-medicaid-osteoporosis-source-2026-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026' (stated on page 1 and in the page footer of every page). The Bone Density Regulators drug-class table on page 70 of 150 lists 'ALENDRONATE SODIUM' in both SOLN and TABS dosage forms with status PREFERRED — the only Preferred entries in the entire osteoporosis-drug portion of this class. All other oral bisphosphonate entries on the same page (Fosamax, Binosto, Fosamax Plus D, generic ibandronate sodium, Actonel, generic risedronate sodium, Atelvia, risedronate sodium DR) are explicitly labeled NON_PREFERRED in the same table. Per Illinois HFS policy (confirmed via web search of HFS/regulations.justia material, since this PDL document itself carries no narrative PA-criteria text for this class beyond the page-1 legend, which does not call out bone density regulators specifically), Non-Preferred PDL status is enforced through the prior-approval process — i.e., Non-Preferred = PA required — so the pa/nonformulary tags above are a confident, standard-convention inference from the PREFERRED/NON_PREFERRED status codes actually printed in the document, not verbatim PA-criteria text (no class specifically calls out oral bisphosphonates in the page-1 legend bullets). No brand-name ibandronate (Boniva) entry appears anywhere in the 150-page document at all — flagged as nonformulary rather than omitted.",
+      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026' (stated on page 1 and in the page footer of every page). The Bone Density Regulators drug-class table on page 70 of 150 lists 'ALENDRONATE SODIUM' in both SOLN and TABS dosage forms with status PREFERRED — the only Preferred entries in the entire osteoporosis-drug portion of this class. All other oral bisphosphonate entries on the same page (Fosamax, Binosto, Fosamax Plus D, generic ibandronate sodium, Actonel, generic risedronate sodium, Atelvia, risedronate sodium DR) are explicitly labeled non-preferred in the same table. Per Illinois HFS policy (confirmed via web search of HFS/regulations.justia material, since this PDL document itself carries no narrative PA-criteria text for this class beyond the page-1 legend, which does not call out bone density regulators specifically), Non-Preferred PDL status is enforced through the prior-approval process — i.e., Non-Preferred = PA required — so the pa/nonformulary tags above are a confident, standard-convention inference from the PREFERRED/non-preferred status codes actually printed in the document, not verbatim PA-criteria text (no class specifically calls out oral bisphosphonates in the page-1 legend bullets). No brand-name ibandronate (Boniva) entry appears anywhere in the 150-page document at all — flagged as nonformulary rather than omitted.",
       "sourceIds": [
         "il-medicaid-osteoporosis-source-2026-07"
       ],
@@ -491,7 +508,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -623,7 +640,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
+      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status non-preferred; none is PREFERRED or preferred with PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "il-medicaid-osteoporosis-source-2026-07"
       ],
@@ -634,7 +651,7 @@
         "il-medicaid-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Prolia itself is listed NON_PREFERRED on the IL Medicaid PDL — no denosumab product, brand or biosimilar, has Preferred or Preferred-with-PA status in this class, so prior authorization is required to obtain Prolia (or any biosimilar) at all.",
+      "preferredRestriction": "Prolia itself is listed as non-preferred on the IL Medicaid PDL — no denosumab product, brand or biosimilar, has Preferred or Preferred-with-PA status in this class, so prior authorization is required to obtain Prolia (or any biosimilar) at all.",
       "tier": "Non-Preferred — prior authorization required for every denosumab product (no denosumab agent, brand or biosimilar, is Preferred in this class)"
     },
     {
@@ -687,7 +704,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). All five anabolic-class entries printed in the table — TYMLOS (SOPN, abaloparatide), BONSITY (SOPN, teriparatide follow-on), FORTEO (SOPN, brand teriparatide), TERIPARATIDE (SOPN, generic), and EVENITY (SOSY, romosozumab) — carry status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. Like the RANKL-inhibitor class, this is a genuine, verbatim-confirmed finding of a class with no clean-covered agent at all. Generic teriparatide is used as the nominal 'preferredAgent' record (the most established, off-patent anabolic per the class definition) with its PA restriction captured explicitly in preferredRestriction, consistent with the task's convention for a class where the top-line agent itself carries a restriction. Specific clinical PA criteria (e.g., documented bisphosphonate failure, T-score threshold, or duration limits, which commonly apply to anabolic bone agents) are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no class-wide step-therapy criterion is asserted here; confirming exact PA criteria would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
+      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). All five anabolic-class entries printed in the table — TYMLOS (SOPN, abaloparatide), BONSITY (SOPN, teriparatide follow-on), FORTEO (SOPN, brand teriparatide), TERIPARATIDE (SOPN, generic), and EVENITY (SOSY, romosozumab) — carry status non-preferred; none is PREFERRED or preferred with PA. Like the RANKL-inhibitor class, this is a genuine, verbatim-confirmed finding of a class with no clean-covered agent at all. Generic teriparatide is used as the nominal 'preferredAgent' record (the most established, off-patent anabolic per the class definition) with its PA restriction captured explicitly in preferredRestriction, consistent with the task's convention for a class where the top-line agent itself carries a restriction. Specific clinical PA criteria (e.g., documented bisphosphonate failure, T-score threshold, or duration limits, which commonly apply to anabolic bone agents) are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no class-wide step-therapy criterion is asserted here; confirming exact PA criteria would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
       "sourceIds": [
         "il-medicaid-osteoporosis-source-2026-07"
       ],
@@ -698,7 +715,7 @@
         "il-medicaid-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Generic teriparatide is itself listed NON_PREFERRED on the IL Medicaid PDL — no anabolic agent (teriparatide generic or brand, abaloparatide, or romosozumab) has Preferred or Preferred-with-PA status in this class, so prior authorization is required for any agent.",
+      "preferredRestriction": "Generic teriparatide is itself listed as non-preferred on the IL Medicaid PDL — no anabolic agent (teriparatide generic or brand, abaloparatide, or romosozumab) has Preferred or Preferred-with-PA status in this class, so prior authorization is required for any agent.",
       "tier": "Non-Preferred — prior authorization required for every anabolic agent (none is Preferred in this class)"
     },
     {
@@ -727,7 +744,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', page 71 of 150 (Endocrine and Metabolic Agents: Misc, immediately following the Bone Density Regulators section). Both raloxifene entries printed in the table — EVISTA (TABS, brand) and RALOXIFENE HYDROCHLORIDE (TABS, generic) — carry status NON_PREFERRED; neither is PREFERRED or PREFERRED_WITH_PA, so this class also has no clean-covered agent on this PDL. (Note: Osphena/ospemifene appears immediately adjacent in the same table but is excluded here — it is a SERM indicated for dyspareunia, not osteoporosis, and outside this class's scope per the task definition.) Generic raloxifene is used as the nominal 'preferredAgent' record with its PA restriction captured in preferredRestriction. Specific PA criteria are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no step-therapy criterion is asserted.",
+      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', page 71 of 150 (Endocrine and Metabolic Agents: Misc, immediately following the Bone Density Regulators section). Both raloxifene entries printed in the table — EVISTA (TABS, brand) and RALOXIFENE HYDROCHLORIDE (TABS, generic) — carry status non-preferred; neither is PREFERRED or preferred with PA, so this class also has no clean-covered agent on this PDL. (Note: Osphena/ospemifene appears immediately adjacent in the same table but is excluded here — it is a SERM indicated for dyspareunia, not osteoporosis, and outside this class's scope per the task definition.) Generic raloxifene is used as the nominal 'preferredAgent' record with its PA restriction captured in preferredRestriction. Specific PA criteria are not published in this PDL document itself — only the Preferred/Non-Preferred status codes are shown — so no step-therapy criterion is asserted.",
       "sourceIds": [
         "il-medicaid-osteoporosis-source-2026-07"
       ],
@@ -738,7 +755,7 @@
         "il-medicaid-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Generic raloxifene is itself listed NON_PREFERRED on the IL Medicaid PDL — no SERM (brand Evista or generic raloxifene) has Preferred or Preferred-with-PA status, so prior authorization is required regardless of brand/generic choice.",
+      "preferredRestriction": "Generic raloxifene is itself listed as non-preferred on the IL Medicaid PDL — no SERM (brand Evista or generic raloxifene) has Preferred or Preferred-with-PA status, so prior authorization is required regardless of brand/generic choice.",
       "tier": "Non-Preferred — prior authorization required for both brand and generic raloxifene"
     },
     {
@@ -790,7 +807,7 @@
         },
         {
           "drug": "Binosto (alendronate effervescent tablet)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "restricted brand-only effervescent formulation of alendronate; PA required despite sharing the preferred molecule.",
           "sourceIds": [
             "aetna-better-health-il-osteoporosis-source-2026-07"
@@ -798,15 +815,15 @@
         },
         {
           "drug": "Fosamax (alendronate brand tablet)",
-          "outcome": "nonformulary",
-          "reason": "restricted brand when the generic alendronate tablet is the preferred, covered form.",
+          "outcome": "pa",
+          "reason": "Brand is not covered without prior authorization when the preferred generic is available (PDL p.2)",
           "sourceIds": [
             "aetna-better-health-il-osteoporosis-source-2026-07"
           ]
         },
         {
           "drug": "Fosamax Plus D (alendronate/vitamin D combo)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "restricted brand combination product; PA required.",
           "sourceIds": [
             "aetna-better-health-il-osteoporosis-source-2026-07"
@@ -971,7 +988,7 @@
       "paRequired": [
         {
           "drug": "Evista (raloxifene brand)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "restricted brand when the generic raloxifene tablet exists; PA required per the excluded Medications PA Guideline.",
           "sourceIds": [
             "aetna-better-health-il-osteoporosis-serm-source-2026-07"
@@ -1212,7 +1229,7 @@
       "paRequired": [
         {
           "drug": "risedronate (Actonel)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed anywhere in the 117-page PDL document or its alphabetical drug-name index (checked both the Endocrine/Bone Density Regulators section and the full A-Z index). Per the formulary's own Plan Design clause, a medication absent from the document requires a formulary exception request for coverage.",
           "sourceIds": [
             "countycare-osteoporosis-source-2026-07"
@@ -1220,7 +1237,7 @@
         },
         {
           "drug": "ibandronate (Boniva)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Same as risedronate — absent from both the drug-class section and the full alphabetical index; would need a formulary exception request.",
           "sourceIds": [
             "countycare-osteoporosis-source-2026-07"
@@ -1270,7 +1287,7 @@
         "countycare-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Not listed anywhere in the 117-page PDL document or its alphabetical drug-name index. Per the formulary's own Plan Design clause ('If a medication is not listed on the document, a formulary exception may be requested for coverage'), this drug requires a formulary exception / prior authorization request. IV zoledronic acid is also commonly administered in a physician's office and billed under the medical benefit rather than the retail pharmacy benefit this PDL governs, which is a plausible explanation for the total absence but is not stated in the document itself."
+      "preferredRestriction": "PA required: not listed anywhere in the 117-page PDL or its drug index, and p. 16 says coverage of an unlisted drug may be requested. IV zoledronic acid is commonly given in a physician's office and billed under the medical benefit, a plausible reason for the absence that the document does not state."
     },
     {
       "payerId": "countycare",
@@ -1278,7 +1295,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe, subcutaneous",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -1289,7 +1306,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Confirmed by full-text scan of all 117 pages of the CountyCare Health Plan Medicaid Formulary PDF (effective January 1, 2026, updated 01/25/2026) plus its alphabetical drug index (pages 89-117): neither 'denosumab' nor 'Prolia' (nor 'Xgeva', the oncology-dose brand of the same molecule) appear anywhere in the document. The absence is directly verified against the source; genericAvailable is set true reflecting FDA-approved denosumab biosimilars (e.g., Wyost, Jubbonti, Osenvelt, Conexxence) that entered the US market starting 2024, which is general drug-market knowledge rather than something stated in this formulary. A supplementary WebSearch of CountyCare's own provider page confirmed pharmacy prior authorizations for non-PDL drugs route through CVS Caremark, consistent with denosumab being handled outside this printed PDL.",
+      "verificationNote": "Confirmed by full-text scan of all 117 pages of the CountyCare Health Plan Medicaid Formulary PDF (effective January 1, 2026, updated 01/25/2026) plus its alphabetical drug index (pages 89-117): neither 'denosumab' nor 'Prolia' (nor 'Xgeva', the oncology-dose brand of the same molecule) appear anywhere in the document. The absence is directly verified against the source; genericAvailable is set true reflecting FDA-approved denosumab biosimilars (e.g., Wyost, Jubbonti, Osenvelt, Conexxence) that entered the US market starting 2024, which is general drug-market knowledge rather than something stated in this formulary. A supplementary WebSearch of CountyCare's own provider page confirmed pharmacy prior authorizations for non-PDL drugs route through CVS Caremark, consistent with denosumab being handled outside this printed PDL. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "countycare-osteoporosis-source-2026-07"
       ],
@@ -1300,7 +1317,7 @@
         "countycare-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Not listed anywhere in the 117-page PDL document or its alphabetical drug-name index. Per the formulary's own Plan Design clause, a medication absent from the document requires a formulary exception / prior authorization request. Denosumab (Prolia) is frequently billed under the medical benefit as a physician-administered injectable for Medicaid plans rather than dispensed through the retail pharmacy benefit this PDL governs, which plausibly explains the absence but is not stated in the document."
+      "preferredRestriction": "PA required: not listed anywhere in the 117-page PDL or its drug index, and p. 16 says coverage of an unlisted drug may be requested. Denosumab (Prolia) is frequently billed under the medical benefit as a physician-administered injection, a plausible reason for the absence that the document does not state."
     },
     {
       "payerId": "countycare",
@@ -1319,7 +1336,7 @@
       "paRequired": [
         {
           "drug": "abaloparatide (Tymlos)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed anywhere in the PDL or its drug index; requires formulary exception / specialty PA.",
           "sourceIds": [
             "countycare-osteoporosis-source-2026-07"
@@ -1327,7 +1344,7 @@
         },
         {
           "drug": "romosozumab (Evenity)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Not listed anywhere in the PDL or its drug index; requires formulary exception / specialty PA.",
           "sourceIds": [
             "countycare-osteoporosis-source-2026-07"
@@ -1347,7 +1364,7 @@
         "countycare-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Not listed anywhere in the 117-page PDL document or its alphabetical drug-name index — none of teriparatide, abaloparatide, or romosozumab appear. Per the formulary's own Plan Design clause, coverage requires a formulary exception / prior authorization request. Self-injected specialty anabolic agents like these are typically routed through CVS Caremark's separate specialty-pharmacy PA process rather than printed on the standard retail PDL."
+      "preferredRestriction": "PA required: none of teriparatide, abaloparatide or romosozumab appears in the 117-page PDL or its drug index, and p. 16 says coverage of an unlisted drug may be requested. Self-injected specialty anabolic agents are typically routed through the CVS Caremark specialty-pharmacy PA process."
     },
     {
       "payerId": "countycare",
@@ -1377,7 +1394,7 @@
         "countycare-osteoporosis-source-2026-07"
       ],
       "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Not listed anywhere in the 117-page PDL document or its alphabetical drug-name index — notably absent even though the same document DOES list the oncology SERMs tamoxifen citrate and toremifene citrate (both on printed page 43), confirming this is a real coverage gap rather than a section this formulary omits by category. Per the formulary's own Plan Design clause, coverage requires a formulary exception / prior authorization request."
+      "preferredRestriction": "PA required: not listed anywhere in the 117-page PDL or its drug index, although it does list the oncology SERMs tamoxifen and toremifene (p. 43). Page 16 says coverage of an unlisted drug may be requested."
     },
     {
       "payerId": "meridian",
@@ -1397,83 +1414,85 @@
         {
           "drug": "Actonel (risedronate sodium, brand tablet 35 mg/150 mg)",
           "outcome": "pa",
-          "reason": "Restricted ('Use risedronate sodium') on the Meridian PDL; alendronate sodium is the Preferred oral bisphosphonate in this class.",
+          "reason": "Not preferred: PA required (PDL p. 83); a second Actonel row is Non-formulary",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Atelvia (risedronate sodium delayed-release tablet)",
           "outcome": "pa",
-          "reason": "Restricted ('Use risedronate sodium') on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "risedronate sodium (generic tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL despite being a generic — alendronate sodium remains the Preferred agent in this class.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "risedronate sodium (generic delayed-release tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Binosto (alendronate effervescent tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fosamax (alendronate, brand tablet 70 mg)",
           "outcome": "pa",
-          "reason": "Restricted ('Use alendronate sodium') on the Meridian PDL; generic alendronate sodium is Preferred.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fosamax Plus D (alendronate/cholecalciferol combination)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ibandronate sodium (generic tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL; alendronate sodium is Preferred in class.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": false,
       "verification": "verified",
-      "verificationNote": "Read directly from Meridian Health Plan of Illinois's own 'Preferred Drug List,' footer-dated 'IL MHP Medicaid Updated December 1, 2024' on every content page. WebFetch's AI-summarization step misreported this PDF as 'corrupted/binary'; the raw bytes it had already saved locally were read directly and parsed cleanly (full 104-page document, including the complete alphabetical index). The 'Bone Density Regulators' table lists 'alendronate sodium' (SOLN and both TABS strengths) as the only Preferred (P) entries; ACTONEL, ATELVIA, BINOSTO, FOSAMAX, FOSAMAX PLUS D, ibandronate sodium, and risedronate sodium (both TABS and TBEC forms) are all explicitly Non-Preferred (NP) in the same table. No explicit 'PA' flag character is printed next to these NP rows in this particular table (only NP + QL/MP codes) — the pa outcome above is a standard-convention inference (Non-Preferred status under this state's Medicaid PDL structure functions as the PA/redirect trigger, consistent with the sibling il-medicaid and molina-il PDL checkpoints gathered the same day for the same state), not a verbatim printed PA flag on this specific document.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 83-84).",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Quantity limit: 0.143 EA/day (i.e., 1 tablet per week) for the 35 mg/70 mg strengths, or 1 EA/day for the 10 mg strength; otherwise no PA flag shown for the Preferred agent itself.",
-      "tier": "Preferred (P) — no PA flag shown for alendronate sodium itself"
+      "lastReviewed": "2026-12-22",
+      "preferredRestriction": "Preferred; QL 1 tablet per week (35 and 70 mg) or 1 per day (10 mg) (PDL p. 83)",
+      "tier": "Preferred generic (P)",
+      "preferredPaRequired": false,
+      "alternatives": []
     },
     {
       "payerId": "meridian",
@@ -1608,7 +1627,7 @@
       "classId": "serm",
       "preferredAgent": {
         "inn": "raloxifene hcl",
-        "brand": "Evista",
+        "brand": null,
         "genericAvailable": true,
         "strength": "60 mg tablet",
         "sig": "60 mg by mouth once daily (label).",
@@ -1616,40 +1635,42 @@
         "plainSig": "One pill a day."
       },
       "boglActive": false,
-      "boglNote": "Preferred agent (raloxifene hcl) is already the generic molecule; brand Evista is separately listed Non-Preferred/Non-Formulary with no AB-substitution action needed since the generic is what's actually dispensed.",
+      "boglNote": "Preferred agent (raloxifene hcl) is already the generic; brand Evista is also listed as not preferred, so there is no brand-over-generic switch.",
       "paRequired": [
         {
           "drug": "Evista (raloxifene, brand tablet)",
-          "outcome": "nonformulary",
-          "reason": "Listed as both restricted and excluded (two separate line entries, likely reflecting different NDC/pack-size statuses) on the Meridian PDL — generic raloxifene hcl is the agent actually dispensed under this plan's mandatory-generic policy.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 85)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Osphena (ospemifene, brand tablet)",
-          "outcome": "nonformulary",
-          "reason": "Restricted on the Meridian PDL. Ospemifene is a related estrogen-agonist/antagonist used for dyspareunia, not indicated for osteoporosis, and has no generic on this PDL.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 85); used for dyspareunia, not osteoporosis",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": false,
       "verification": "verified",
-      "verificationNote": "Read directly from Meridian Health Plan of Illinois's own 'Preferred Drug List,' footer-dated 'IL MHP Medicaid Updated December 1, 2024' on every content page (raw bytes read directly from the local path WebFetch had saved after its own AI-summarization step falsely reported the file as 'corrupted/binary'). The 'Hormone Receptor Modulators' table lists 'raloxifene hcl' (two entries) as Non-Preferred (NP), 'EVISTA' as both Non-Preferred and Non-Formulary (two separate entries), and 'OSPHENA' as Non-Preferred — there is no Preferred entry anywhere in this table, meaning raloxifene hcl (as the only true SERM, generic, dispensed under Meridian's mandatory-generic-substitution policy) is the de facto preferred/only real option for this class despite its NP tier label. No 'PA' flag character appears printed next to any row in this table (only NP/NF/MP codes), consistent with this being a cost-tier distinction rather than a hard PA gate for raloxifene specifically.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 85). The legend says not preferred drugs require PA, so raloxifene is now marked PA required; no preferred SERM exists.",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Listed Non-Preferred (NP) on Meridian's PDL, but no PA flag is shown next to either raloxifene hcl entry — raloxifene is the only SERM on the PDL (there is no Preferred alternative in this class), so the Non-Preferred tag functions as a cost-tier label rather than a documented access barrier for this drug.",
-      "tier": "Non-Preferred (NP) — only SERM on the PDL, no PA flag shown"
+      "lastReviewed": "2026-12-22",
+      "preferredRestriction": "Not preferred: PA required (PDL p. 85). Raloxifene is the only osteoporosis SERM on the PDL and no SERM is Preferred.",
+      "tier": "Not preferred (NP): PA required",
+      "preferredPaRequired": true,
+      "alternatives": []
     },
     {
       "payerId": "molina-il",
@@ -1810,7 +1831,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -1820,7 +1841,15 @@
       "boglNote": "No brand preference active — every denosumab product, including the reference brand Prolia and all interchangeable biosimilars, carries identical 'Non-Preferred' + PA (+Specialty) status on this PDL.",
       "paRequired": [
         {
-          "drug": "JUBBONTI / WYOST (denosumab-bbdz biosimilar, 60 mg/mL prefilled syringe / 120 mg/1.7 mL)",
+          "drug": "JUBBONTI (denosumab-bbdz biosimilar, 60 mg/mL prefilled syringe)",
+          "outcome": "pa",
+          "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
+          "sourceIds": [
+            "molina-il-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "WYOST (denosumab-bbdz biosimilar, 120 mg/1.7 mL)",
           "outcome": "pa",
           "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
           "sourceIds": [
@@ -1836,7 +1865,7 @@
           ]
         },
         {
-          "drug": "CONEXXENCE (denosumab-bnht biosimilar, 60 mg/mL) / BOMYNTRA (denosumab-bnht, 120 mg/1.7 mL)",
+          "drug": "CONEXXENCE (denosumab-bnht biosimilar, 60 mg/mL)",
           "outcome": "pa",
           "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
           "sourceIds": [
@@ -1844,7 +1873,15 @@
           ]
         },
         {
-          "drug": "OSVYRTI / JUBEREQ (denosumab-desu biosimilar)",
+          "drug": "BOMYNTRA (denosumab-bnht, 120 mg/1.7 mL)",
+          "outcome": "pa",
+          "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
+          "sourceIds": [
+            "molina-il-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "OSVYRTI (denosumab-desu biosimilar)",
           "outcome": "pa",
           "reason": "Denosumab biosimilar; restricted, PA required (no Specialty Pharmacy flag noted on these two specific entries, unlike the rest of the class)",
           "sourceIds": [
@@ -1852,7 +1889,15 @@
           ]
         },
         {
-          "drug": "AUKELSO / BOSAYA (denosumab-kyqq biosimilar)",
+          "drug": "JUBEREQ (denosumab-desu biosimilar)",
+          "outcome": "pa",
+          "reason": "Denosumab biosimilar; restricted, PA required (no Specialty Pharmacy flag noted on these two specific entries, unlike the rest of the class)",
+          "sourceIds": [
+            "molina-il-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "AUKELSO (denosumab-kyqq biosimilar)",
           "outcome": "pa",
           "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
           "sourceIds": [
@@ -1860,7 +1905,23 @@
           ]
         },
         {
-          "drug": "ENOBY / XTRENBO (denosumab-qbde biosimilar)",
+          "drug": "BOSAYA (denosumab-kyqq biosimilar)",
+          "outcome": "pa",
+          "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
+          "sourceIds": [
+            "molina-il-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "ENOBY (denosumab-qbde biosimilar)",
+          "outcome": "pa",
+          "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
+          "sourceIds": [
+            "molina-il-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "XTRENBO (denosumab-qbde biosimilar)",
           "outcome": "pa",
           "reason": "Denosumab biosimilar; restricted, PA + Specialty Pharmacy required",
           "sourceIds": [
@@ -1878,7 +1939,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), July 2026 - September 2026 edition, pages 216-217 (PDF pages 216-217 of 444; printed page numbers 208-209), under the header '*RANK LIGAND (RANKL) INHIBITORS***'. Confirmed verbatim: Prolia (denosumab) and every listed biosimilar (Aukelso, Bildyos, Bilprevda, Bomyntra, Bosaya, Conexxence, Enoby, Jubbonti, Jubereq, Osenvelt, Osvyrti, Stoboclo, Wyost, Xtrenbo) plus Xgeva all carry 'Non-Preferred' status, each with 'PA' and (for most) 'SP' (Specialty Pharmacy) requirement flags — no entry in this class is PA-free, so the 'preferred agent' selected here (Prolia, the reference brand, chosen as the clinically standard first-choice) still carries the same restriction as every alternative. Standard 60 mg/6-month osteoporosis dosing and sig are inferred from FDA labeling, not verbatim from the PDL (which lists only drug name/strength/status/requirement codes, not prescribing directions) — marked partial for the sig fields only; formulary status and restriction flags for every named product are directly verified against the source document, dated July 2026 on its cover and page footers.",
+      "verificationNote": "Read directly from the Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), July 2026 - September 2026 edition, pages 216-217 (PDF pages 216-217 of 444; printed page numbers 208-209), under the header '*RANK LIGAND (RANKL) INHIBITORS***'. Confirmed verbatim: Prolia (denosumab) and every listed biosimilar (Aukelso, Bildyos, Bilprevda, Bomyntra, Bosaya, Conexxence, Enoby, Jubbonti, Jubereq, Osenvelt, Osvyrti, Stoboclo, Wyost, Xtrenbo) plus Xgeva all carry 'Non-Preferred' status, each with 'PA' and (for most) 'SP' (Specialty Pharmacy) requirement flags — no entry in this class is PA-free, so the 'preferred agent' selected here (Prolia, the reference brand, chosen as the clinically standard first-choice) still carries the same restriction as every alternative. Standard 60 mg/6-month osteoporosis dosing and sig are inferred from FDA labeling, not verbatim from the PDL (which lists only drug name/strength/status/requirement codes, not prescribing directions) — marked partial for the sig fields only; formulary status and restriction flags for every named product are directly verified against the source document, dated July 2026 on its cover and page footers. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "molina-il-osteoporosis-source-2026-07"
       ],
@@ -2133,11 +2194,19 @@
           "sourceIds": [
             "bcbs-illinois-commercial-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "abaloparatide (TYMLOS)",
+          "outcome": "pa",
+          "reason": "Tier 5, PA required, QL 1.56 mL/30 days",
+          "sourceIds": [
+            "bcbs-illinois-commercial-osteoporosis-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "The preferred agent (teriparatide, generic, Tier 5, PA, QL 2.24 mL/28 days) and alternative (TYMLOS/abaloparatide, Tier 5, PA, QL 1.56 mL/30 days) are read directly off page 119 (printed page 102) of the cited BCBSIL 'Health Insurance Marketplace 6 Tier Drug List, July 2026' PDF (last updated 07/01/2026 per its cover page), under 'Metabolic Bone Disease Agents (Drugs for the Bone).' No FORTEO brand line item appears anywhere in the 209-page document (confirmed by full-text search for 'teriparatide' and 'forteo' -- only the generic teriparatide entry and an unrelated YORVIPATH/palopegteriparatide entry for hypoparathyroidism appear), consistent with generic-only coverage of this molecule. Romosozumab/EVENITY does not appear anywhere in the document (confirmed by full-text search for 'romosozumab' and 'evenity' -- zero hits); its absence and medical-benefit classification is inferred from standard industry practice for this once-monthly HCP-administered injectable (the same conclusion reached for the analogous NY Excellus BCBS commercial osteoporosis guide already in this dataset), not read verbatim from a BCBSIL-specific medical policy, since the BCBSIL medical-policy portal (medicalpolicy.bcbsil.com) is a JS-driven search interface with no directly fetchable per-drug document. Because the preferred agent, its restriction, its alternative, and the tier are all direct verbatim reads, this class is marked verified overall, with the romosozumab non-formulary conclusion flagged as inferred within its own reason field.",
+      "verificationNote": "The preferred agent (teriparatide, generic, Tier 5, PA, QL 2.24 mL/28 days) and alternative (TYMLOS/abaloparatide, Tier 5, PA, QL 1.56 mL/30 days) are read directly off page 119 (printed page 102) of the cited BCBSIL 'Health Insurance Marketplace 6 Tier Drug List, July 2026' PDF (last updated 07/01/2026 per its cover page), under 'Metabolic Bone Disease Agents (Drugs for the Bone).' No FORTEO brand line item appears anywhere in the 209-page document (confirmed by full-text search for 'teriparatide' and 'forteo' -- only the generic teriparatide entry and an unrelated YORVIPATH/palopegteriparatide entry for hypoparathyroidism appear), consistent with generic-only coverage of this molecule. Romosozumab/EVENITY does not appear anywhere in the document (confirmed by full-text search for 'romosozumab' and 'evenity' -- zero hits); its absence and medical-benefit classification is inferred from standard industry practice for this once-monthly HCP-administered injectable (the same conclusion reached for the analogous NY Excellus BCBS commercial osteoporosis guide already in this dataset), not read verbatim from a BCBSIL-specific medical policy, since the BCBSIL medical-policy portal (medicalpolicy.bcbsil.com) is a JS-driven search interface with no directly fetchable per-drug document. Because the preferred agent, its restriction, its alternative, and the tier are all direct verbatim reads, this class is marked verified overall, with the romosozumab non-formulary conclusion flagged as inferred within its own reason field. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbs-illinois-commercial-osteoporosis-source-2026-07"
       ],
@@ -2150,15 +2219,7 @@
       "lastReviewed": "2026-07-22",
       "preferredRestriction": "PA required; quantity limited to 2.24 mL per 28 days (one pen), matching once-daily 20 mcg dosing and the FDA-labeled maximum 2-year lifetime treatment duration.",
       "tier": "Tier 5",
-      "alternatives": [
-        {
-          "drug": "abaloparatide (TYMLOS)",
-          "note": "Tier 5, PA required, QL 1.56 mL/30 days — also a first-line anabolic option, once-daily self-injection, brand-only (no generic)",
-          "sourceIds": [
-            "bcbs-illinois-commercial-osteoporosis-source-2026-07"
-          ]
-        }
-      ]
+      "alternatives": []
     },
     {
       "payerId": "bcbs-illinois-commercial",
@@ -2358,11 +2419,19 @@
           "sourceIds": [
             "wellcare-value-script-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "Bonsity (brand teriparatide)",
+          "outcome": "pa",
+          "reason": "Tier 5, PA required, QL (2.48 mL per 28 days)",
+          "sourceIds": [
+            "wellcare-value-script-osteoporosis-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the 'OSTEOPOROSIS THERAPY' subsection, PDF page 134-135 (printed pages 120-121) of the Wellcare Value Script (PDP) 2026 Formulary, updated 07/01/2026. Confirmed verbatim: 'teriparatide subcutaneous pen injector 20 mcg/dose (560mcg/2.24ml) 5^ Only Teriparatide NDC 47781065289 is covered; PA; QL (2.48 ML per 28 days)' and 'BONSITY SUBCUTANEOUS PEN INJECTOR 20 MCG/DOSE (560MCG/2.24ML) 5^ PA; QL (2.48 ML per 28 days)'. The '^' symbol is defined on page XI of the document as 'Drug may be available for up to a 30-day supply only' (not a PA marker). Abaloparatide and romosozumab were searched for (including brand names Tymlos/Evenity) across the full extracted text of all 190 pages and found nowhere -- a thorough absence-check rather than an explicit exclusion statement, standard for how Part D formularies represent drugs not offered at all. The lifetime-2-year teriparatide dosing limit and once-daily sig are FDA-label standard-of-care, not stated verbatim in the drug-list document itself (which lists only tier/PA/QL, not clinical dosing text).",
+      "verificationNote": "Read directly from the 'OSTEOPOROSIS THERAPY' subsection, PDF page 134-135 (printed pages 120-121) of the Wellcare Value Script (PDP) 2026 Formulary, updated 07/01/2026. Confirmed verbatim: 'teriparatide subcutaneous pen injector 20 mcg/dose (560mcg/2.24ml) 5^ Only Teriparatide NDC 47781065289 is covered; PA; QL (2.48 ML per 28 days)' and 'BONSITY SUBCUTANEOUS PEN INJECTOR 20 MCG/DOSE (560MCG/2.24ML) 5^ PA; QL (2.48 ML per 28 days)'. The '^' symbol is defined on page XI of the document as 'Drug may be available for up to a 30-day supply only' (not a PA marker). Abaloparatide and romosozumab were searched for (including brand names Tymlos/Evenity) across the full extracted text of all 190 pages and found nowhere -- a thorough absence-check rather than an explicit exclusion statement, standard for how Part D formularies represent drugs not offered at all. The lifetime-2-year teriparatide dosing limit and once-daily sig are FDA-label standard-of-care, not stated verbatim in the drug-list document itself (which lists only tier/PA/QL, not clinical dosing text). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "wellcare-value-script-osteoporosis-source-2026-07"
       ],
@@ -2375,15 +2444,7 @@
       "lastReviewed": "2026-07-22",
       "preferredRestriction": "PA required even for this generic/preferred agent, AND the plan covers only one specific manufacturer's NDC (47781065289) -- a pharmacy dispensing a different labeler's teriparatide would not be covered even though 'teriparatide' nominally appears on the formulary. Tier 5 specialty, capped at a 30-day supply.",
       "tier": "Tier 5 (Specialty Tier) - 25% preferred / 25% standard coinsurance; not eligible for tiering exceptions",
-      "alternatives": [
-        {
-          "drug": "Bonsity (brand teriparatide)",
-          "note": "Tier 5, PA required, QL (2.48 mL per 28 days) -- same restrictions as generic teriparatide, an FDA-approved brand-name teriparatide alternative",
-          "sourceIds": [
-            "wellcare-value-script-osteoporosis-source-2026-07"
-          ]
-        }
-      ]
+      "alternatives": []
     },
     {
       "payerId": "wellcare-value-script",

@@ -1,3 +1,4 @@
+import { requiredBrand } from './requiredBrand.ts'
 import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' }
 
 // Vendor URLs must use canonical medication names, not the clinical labels shown in the UI.
@@ -249,7 +250,7 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  * mentioning iv/injection/injectable/syringe/vial -- several covered names explicitly describe IV
  * ibandronate (a real, distinct, unpriced product Cost Plus does not carry), and pricing those as
  * the cheap oral tablet would have been a route-of-administration mispricing bug, same category as
- * the Reclast/Zometa and Respimat/HandiHaler traps already documented in CLAUDE.md. Remaining gap,
+ * the Reclast/Zometa and Respimat/HandiHaler traps already documented in docs/lessons/cash-prices.md. Remaining gap,
  * all confirmed not-Cost-Plus-carried this session, GoodRx-blocked: zoledronic acid/Reclast,
  * pamidronate (IV only), abaloparatide/Tymlos, romosozumab/Evenity, etidronate disodium, VoSpire
  * ER, Apidra/Admelog (rapid-acting insulin brands), and IV-route ibandronate mentions (intentional
@@ -400,7 +401,7 @@ import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' 
  */
 
 /** A snapshot cash price. Not live — see pricesCapturedAt. Deep-link (goodRxUrl/costPlusUrl) stays
- * the primary, current source; this is "as of" context only (CLAUDE.md: capture dates, don't bake
+ * the primary, current source; this is "as of" context only (docs/lessons/cash-prices.md: capture dates, don't bake
  * volatile numbers as fact). */
 export interface PricePoint {
   price: number
@@ -426,6 +427,10 @@ const COST_PLUS: { fetchedAt: string; paths: Record<string, CostPlusSnapshotEntr
 export interface CashLinkRule {
   matches: RegExp
   goodRxSlug: string
+  /** The brand whose OWN product this rule prices or links to. Set only when the captured price is
+   * the brand's (or the rule is a link-only brand page); every other price here is a generic's. A
+   * brand-over-generic pick reads cash from such a rule or shows a brand link with no price. */
+  brand?: RegExp
   /** Captured product form when the quantity label omits it. */
   capturedForm?: 'vaginal' | 'sublingual' | 'odt' | 'chewable'
   /** Equivalent labeled mass spellings, scoped to this captured product. */
@@ -479,7 +484,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-10-22',
   },
   {
-    matches: /^(?!\s*risperdal)(?!.*\bbrand\b)(?!.*(consta|microsphere|perseris|uzedy|rykindo|inject|solution|odt|disintegrat|extended|seroquel|zyprexa|abilify)).*(risperidone)/i,
+    matches: /^(?!\s*risperdal)(?!.*\bbrand\b)(?!.*(consta|microsphere|perseris|uzedy|rykindo|inject|intramuscular|subcutaneous|vial|long-acting|solution|odt|disintegrat|extended|seroquel|zyprexa|abilify)).*(risperidone)/i,
     goodRxSlug: 'risperidone',
     goodRxParams: 'label_override=risperidone&form=tablet&dosage=1mg&quantity=60',
     goodRxPrice: { price: 29.9, quantity: '60 tablets, 1mg' },
@@ -740,6 +745,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /sofosbuvir.*velpatasvir(?!.*voxilaprevir)|epclusa/i,
     goodRxSlug: 'epclusa',
+    brand: /\bepclusa\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -784,8 +790,10 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-10-22',
   },
   {
-    matches: /risperidone.*(microsphere|extended-release injectable)|risperdal consta/i,
+    // Uzedy, Perseris and Rykindo are other products: this rule is Risperdal Consta's price.
+    matches: /^(?!.*(uzedy|perseris|rykindo)).*(risperidone.*(microsphere|extended-release injectable)|risperdal consta)/i,
     goodRxSlug: 'risperdal-consta',
+    brand: /\brisperdal consta\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -858,6 +866,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /ustekinumab-ttwe|pyzchiva/i,
     goodRxSlug: 'pyzchiva',
+    brand: /\bpyzchiva\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -1226,11 +1235,18 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-07-16',
   },
   {
-    matches: /montelukast|singulair/i,
+    // 10 mg tablet; the chewables and granules have their own rules.
+    matches: /^(?!\s*singulair)(?!.*(\bbrand\b|chew|granule|packet|\bpack\b)).*\bmontelukast\b/i,
     goodRxSlug: 'montelukast',
     costPlusPath: 'montelukast-10mg-tablet',
-    costPlusPrice: { price: 5.79, quantity: '10mg tablet' },
-    pricesCapturedAt: '2026-07-16',
+    costPlusPrice: { price: 5.71, quantity: '30 tablets, 10mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Brand Singulair is not the generic's price: link only.
+    matches: /singulair/i,
+    goodRxSlug: 'singulair',
+    pricesCapturedAt: '2026-12-22',
   },
   {
     matches: /mometasone.*nasal|nasonex/i,
@@ -1419,6 +1435,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /climara/i,
     goodRxSlug: 'climara',
+    brand: /\bclimara\b/i,
     pricesCapturedAt: '2026-10-21',
   },
   {
@@ -2034,7 +2051,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   },
   {
     // Cost Plus slug carries the salt + brand suffix (dapagliflozin-propanediol-...-farxiga), not
-    // the plain generic-name pattern -- see CLAUDE.md's Cost Plus slug scar tissue.
+    // the plain generic-name pattern -- see docs/lessons/cash-prices.md's Cost Plus slug scar tissue.
     matches: /dapagliflozin|farxiga/i,
     goodRxSlug: 'dapagliflozin',
     goodRxParams: 'label_override=dapagliflozin&form=tablet&dosage=10mg&quantity=30',
@@ -2060,6 +2077,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // fixed-dose combo (a GLP-1/insulin combo ~$600+, a different product) per code review.
     matches: /^(?!.*(lixisenatide|soliqua)).*(insulin glargine|glargin|lantus|basaglar|semglee|toujeo)/i,
     goodRxSlug: 'lantus',
+    brand: /\blantus\b/i,
     goodRxPrice: { price: 35.0, quantity: '30-day supply, 100 units/mL (Sanofi $35 program / GoodRx)' },
     pricesCapturedAt: '2026-07-09',
   },
@@ -2428,6 +2446,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches:
       /^(?!.*\bxgeva\b).*(?:\bdenosumab\b|\bprolia\b|\bjubbonti\b|\bwyost\b|\bstoboclo\b|\bosenvelt\b|\bconexxence\b|\bbomyntra\b|\bbildyos\b|\bbosaya\b|\benoby\b|\bospomyv\b|\bosvyrti\b|\bxbryk\b|\bjubereq\b|\bponlimsi\b|\bxtrenbo\b|\bbilprevda\b)/i,
     goodRxSlug: 'prolia',
+    brand: /\bprolia\b/i,
     goodRxPrice: { price: 1832.87, quantity: '1 syringe, 60mg/mL (osteoporosis dose; standard GoodRx price)' },
     pricesCapturedAt: '2026-08-02',
   },
@@ -2488,7 +2507,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // cheap oral tablet would misrepresent a different, unpriced product. Excludes any name
     // mentioning iv/injection/injectable/syringe/vial; those fall through to the unpriced gap
     // instead. Same route-mismatch caution as the Reclast/Zometa and Respimat/HandiHaler traps
-    // documented in CLAUDE.md.
+    // documented in docs/lessons/cash-prices.md.
     matches: /^(?!.*\b(?:iv|injection|injectable|syringe|vial)\b).*(?:\bibandronate\b|\bboniva\b)/i,
     goodRxSlug: 'ibandronate',
     costPlusPath: 'ibandronate-sodium-150mg-tablet-dose-pack-3-boniva',
@@ -2564,7 +2583,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   // own price list). Each is a preferred pick with no prior rule; GoodRx prices were read the same
   // day in a real Chrome session at the pinned dosage (the clindamycin gel and tretinoin cream
   // pages were not checked, so those keep a link without a GoodRx price). Each regex is narrowed to the listed product's
-  // form and excludes the combos/forms a priced molecule shares (CLAUDE.md, combo-drug trap). ----
+  // form and excludes the combos/forms a priced molecule shares (docs/lessons/cash-prices.md, combo-drug trap). ----
   {
     matches: /^(?!.*(\bER\b|\bXL\b|extended|ditropan xl|\bgel\b|gelnique|patch|oxytrol|syrup|solution)).*oxybutynin/i,
     goodRxSlug: 'oxybutynin',
@@ -2639,6 +2658,14 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   },
   // Cost Plus price-list API only (no GoodRx read this run): the GoodRx link is the bare slug.
   // Clopidogrel has no fixed-dose combination on the US market.
+  {
+    // Extended-release tablets only: capsules, packets and liquids are other products at other prices.
+    matches: /\bpotassium chloride\b(?!.*\b(solution|packet|capsule|liquid|effervescent)\b).*\btablet\b/i,
+    goodRxSlug: 'potassium-chloride',
+    costPlusPath: 'potassiumchlorideextendedreleaseer-20meq-tablet',
+    costPlusPrice: { price: 7.76, quantity: '30 tablets, 20mEq' },
+    pricesCapturedAt: '2026-12-22',
+  },
   {
     matches: /\bclopidogrel\b|\bplavix\b/i,
     goodRxSlug: 'clopidogrel',
@@ -2955,6 +2982,269 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxPrice: { price: 198.9, quantity: '30 tablets, 20mg' },
     pricesCapturedAt: '2026-11-06',
   },
+  // ---- Gout, leukotriene, glaucoma, MRA and dementia topics (2026-12-22): prices from the Cost Plus
+  // price list. GoodRx blocks scripts, so these carry a GoodRx link and no GoodRx price. ----
+  {
+    // Tablets; lesinurad and injectable allopurinol are other products.
+    matches: /^(?!\s*(zyloprim|aloprim))(?!.*(\bbrand\b|lesinurad|duzallo|colchicine|inject|suspension|solution)).*\ballopurinol\b/i,
+    goodRxSlug: 'allopurinol',
+    goodRxParams: 'label_override=allopurinol&form=tablet&dosage=100mg&quantity=30',
+    costPlusPath: 'allopurinol-100mg-tablet',
+    costPlusPrice: { price: 5.59, quantity: '30 tablets, 100mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*uloric)(?!.*\bbrand\b).*\bfebuxostat\b/i,
+    goodRxSlug: 'febuxostat',
+    goodRxParams: 'label_override=febuxostat&form=tablet&dosage=40mg&quantity=30',
+    costPlusPath: 'febuxostat-40mg-tablet',
+    costPlusPrice: { price: 8.14, quantity: '30 tablets, 40mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Chewables and granules are separate products from the 10 mg tablet.
+    matches: /^(?!\s*singulair)(?!.*(\bbrand\b|granule|packet)).*montelukast.*chew/i,
+    goodRxSlug: 'montelukast',
+    capturedForm: 'chewable',
+    costPlusVariants: { '5mg': { path: 'montelukast-5mg-chewabletablet', quantity: '30 chewable tablets, 5mg' } },
+    costPlusPath: 'montelukast-4mg-chewabletablet',
+    costPlusPrice: { price: 6.73, quantity: '30 chewable tablets, 4mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*singulair)(?!.*(\bbrand\b|chew)).*montelukast.*(granule|packet|\bpack\b)/i,
+    goodRxSlug: 'montelukast',
+    costPlusPath: 'montelukastsodium-4mg-packet',
+    costPlusPrice: { price: 14.17, quantity: '30 doses, 4mg granule packets' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*accolate)(?!.*\bbrand\b).*\bzafirlukast\b/i,
+    goodRxSlug: 'zafirlukast',
+    goodRxParams: 'label_override=zafirlukast&form=tablet&dosage=20mg&quantity=60',
+    costPlusPath: 'zafirlukast-20mg-tablet-accolate',
+    costPlusPrice: { price: 21.73, quantity: '60 tablets, 20mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Generic extended-release tablet only.
+    matches: /^(?!\s*zyflo)(?!.*\bbrand\b).*\bzileuton\b.*(\bER\b|extended|\bSR\b|tb12)/i,
+    goodRxSlug: 'zileuton',
+    costPlusPath: 'zileuton-er-600mg-tablet-extended-release-zyflo-cr',
+    costPlusPrice: { price: 220.69, quantity: '120 tablets, 600mg ER' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Plain latanoprost 0.005% drops; netarsudil/timolol combinations, latanoprostene, the emulsion
+    // and preservative-free droperettes are other products.
+    matches: /^(?!\s*(xalatan|xelpros|iyuzeh|rocklatan|vyzulta))(?!.*(\bbrand\b|netarsudil|timolol|emulsion|droperette|preservative|\bPF\b|iyuzeh|xelpros)).*\blatanoprost\b/i,
+    goodRxSlug: 'latanoprost',
+    costPlusPath: 'latanoprost-0_01-solution-dropper-2_5-xalatan',
+    costPlusPrice: { price: 7.07, quantity: '2.5 mL, 0.005% eye drops' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Bimatoprost only when the concentration is named: 0.01% and 0.03% are different products.
+    matches: /^(?!\s*(lumigan|latisse))(?!.*(\bbrand\b|latisse|eyelash|implant|durysta|timolol|zolymbus|\bgel\b|preservative|0\.03)).*\bbimatoprost\b.*\b0\.01 ?%/i,
+    goodRxSlug: 'bimatoprost',
+    costPlusPath: 'bimatoprost-0_01percent-bottle-of-ophthalmic-solution--2_5',
+    costPlusPrice: { price: 60.99, quantity: '2.5 mL, 0.01% eye drops' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*(lumigan|latisse))(?!.*(\bbrand\b|latisse|eyelash|implant|durysta|timolol|zolymbus|\bgel\b|preservative|0\.01)).*\bbimatoprost\b.*\b0\.03 ?%/i,
+    goodRxSlug: 'bimatoprost',
+    costPlusPath: 'bimatoprost-0_03-solution-dropper-2_5-lumigan',
+    costPlusPrice: { price: 15.06, quantity: '2.5 mL, 0.03% eye drops' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // The generic Cost Plus carries is the BAK-free solution.
+    matches: /^(?!\s*travatan)(?!.*(\bbrand\b|sandoz|timolol|implant|tafluprost|bimatoprost|latanoprost)).*\btravoprost\b/i,
+    goodRxSlug: 'travoprost',
+    costPlusPath: 'travoprost-(bak-free)-0_004percent-bottle-of-ophthalmic-solution-or-eye-dropper-2_5',
+    costPlusPrice: { price: 12.49, quantity: '2.5 mL, 0.004% eye drops (BAK free)' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*zioptan)(?!.*(\bbrand\b|travoprost|bimatoprost|latanoprost|timolol)).*\btafluprost\b/i,
+    goodRxSlug: 'tafluprost',
+    costPlusPath: 'tafluprost-pf-0_0015-carton-of-solution-containers-10-zioptan',
+    costPlusPrice: { price: 43.15, quantity: '30 doses, 0.0015% single-use containers' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Single-agent tablets; the HCTZ combination and the suspension are below.
+    matches: /^(?!\s*(aldactone|carospir))(?!.*(\bbrand\b|hydrochlorothiazide|hctz|aldactazide|carospir|suspension|\bsusp\b|solution|liquid)).*\bspironolactone\b/i,
+    goodRxSlug: 'spironolactone',
+    goodRxParams: 'label_override=spironolactone&form=tablet&dosage=25mg&quantity=30',
+    costPlusPath: 'spironolactone-25mg-tablet',
+    costPlusPrice: { price: 5.9, quantity: '30 tablets, 25mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*aldactazide)(?!.*(\bbrand\b|suspension)).*\bspironolactone\b.*(hydrochlorothiazide|hctz)/i,
+    goodRxSlug: 'spironolactone-hctz',
+    costPlusPath: 'spironolactone-hctz-25mg-25mg-tablet',
+    costPlusPrice: { price: 15.4, quantity: '30 tablets, 25mg/25mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*carospir)(?!.*(\bbrand\b|hydrochlorothiazide|hctz)).*\bspironolactone\b.*(suspension|\bsusp\b)/i,
+    goodRxSlug: 'spironolactone',
+    costPlusPath: 'spironolactone-25mg-5ml-bottle-of-suspension-118-carospir',
+    costPlusPrice: { price: 171.75, quantity: '118 mL, 25mg/5mL suspension' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*inspra)(?!.*\bbrand\b).*\beplerenone\b/i,
+    goodRxSlug: 'eplerenone',
+    goodRxParams: 'label_override=eplerenone&form=tablet&dosage=25mg&quantity=30',
+    costPlusPath: 'eplerenone-25mg-tablet',
+    costPlusPrice: { price: 9.83, quantity: '30 tablets, 25mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Plain tablets; ODT, the Adlarity patch and memantine combinations are other products.
+    matches: /^(?!\s*(aricept|adlarity|namzaric))(?!.*(\bbrand\b|memantine|namzaric|patch|transdermal|adlarity|\bodt\b|disintegrat|dispersible|tbdp|solution)).*\bdonepezil\b/i,
+    goodRxSlug: 'donepezil',
+    goodRxParams: 'label_override=donepezil&form=tablet&dosage=5mg&quantity=30',
+    costPlusPath: 'donepezil-5mg-tablet',
+    costPlusPrice: { price: 5.62, quantity: '30 tablets, 5mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*aricept)(?!.*(\bbrand\b|memantine|tablets or|patch)).*\bdonepezil\b.*(\bodt\b|disintegrat|dispersible|tbdp)/i,
+    goodRxSlug: 'donepezil',
+    capturedForm: 'odt',
+    costPlusPath: 'donepezil-hcl-5mg-tablet-disintegrating-aricept-odt',
+    costPlusPrice: { price: 14.21, quantity: '30 orally disintegrating tablets, 5mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Galantamine: ER capsules, IR tablets and the oral solution each have their own price; a name
+    // that lists more than one form, or none, stays unpriced.
+    matches: /^(?!\s*razadyne)(?!.*(\bbrand\b|solution|tablet|\btabs?\b|\bIR\b)).*\bgalantamine\b.*(\bER\b|extended|ext rel|capsule|cp24)/i,
+    goodRxSlug: 'galantamine',
+    costPlusPath: 'galantamine-hydrobromide-er-8mg-capsule-extended-release-razadyne-er',
+    costPlusPrice: { price: 20.46, quantity: '30 capsules, 8mg ER' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*razadyne)(?!.*(\bbrand\b|\bER\b|extended|ext rel|capsule|\bcap\b|solution)).*\bgalantamine\b.*(\btablets?\b|\btabs?\b|\bIR\b)/i,
+    goodRxSlug: 'galantamine',
+    goodRxParams: 'label_override=galantamine&form=tablet&dosage=4mg&quantity=60',
+    costPlusPath: 'galantamine-hydrobromide-4mg-tablet-razadyne',
+    costPlusPrice: { price: 10.24, quantity: '60 tablets, 4mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*razadyne)(?!.*(\bbrand\b|tablet|\btabs?\b|capsule|\bIR\b|\bER\b|rivastigmine)).*\bgalantamine\b.*(solution|\bsoln\b)/i,
+    goodRxSlug: 'galantamine',
+    costPlusPath: 'galantamine-hydrobromide-4mg-ml-bottle-of-solution-100-reminyl',
+    costPlusPrice: { price: 387.95, quantity: '100 mL, 4mg/mL solution' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Rivastigmine: patch and capsule are priced apart; a bare or mixed name stays unpriced.
+    matches: /^(?!\s*exelon)(?!.*(\bbrand\b|capsule|\bcaps?\b|solution|tartrate)).*\brivastigmine\b.*(patch|transdermal)/i,
+    goodRxSlug: 'rivastigmine',
+    costPlusPath: 'rivastigmine-4_6mg-patch-exelon',
+    costPlusPrice: { price: 32.43, quantity: '30 patches, 4.6mg/24 hr' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    matches: /^(?!\s*exelon)(?!.*(\bbrand\b|patch|transdermal|\btd\b|solution)).*\brivastigmine\b.*(capsule|\bcap\b|tartrate)/i,
+    goodRxSlug: 'rivastigmine',
+    goodRxParams: 'label_override=rivastigmine&form=capsule&dosage=1.5mg&quantity=60',
+    costPlusPath: 'rivastigmine-tartrate-1_5mg-capsule',
+    costPlusPrice: { price: 9.75, quantity: '60 capsules, 1.5mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Link only, from here down: no price captured. These stop the fallback slug guesser building
+    // pages such as /bimatoprost-ophthalmic. Keep them after the priced rules above.
+    matches: /^\s*lumigan\b(?!.*(timolol|zolymbus))/i,
+    goodRxSlug: 'lumigan',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!\s*latisse)(?!.*(latisse|eyelash|implant|durysta|timolol|zolymbus|\bgel\b)).*\bbimatoprost\b/i,
+    goodRxSlug: 'bimatoprost',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!.*timolol).*(\bvyzulta\b|\blatanoprostene\b)/i,
+    goodRxSlug: 'vyzulta',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^\s*travatan\b/i,
+    goodRxSlug: 'travatan-z',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^.*\b(kerendia|finerenone)\b/i,
+    goodRxSlug: 'kerendia',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^\s*exelon\b/i,
+    goodRxSlug: 'exelon',
+    pricesCapturedAt: '2026-12-23',
+  },
+  // ---- Constipation and IBS-C (2026-12-23): Cost Plus price list, and GoodRx pages read the same day.
+  // Cost Plus lists no linaclotide or PEG 3350. ----
+  {
+    matches: /^(?!\s*amitiza)(?!.*\bbrand\b).*\blubiprostone\b/i,
+    goodRxSlug: 'lubiprostone',
+    goodRxParams: 'label_override=lubiprostone&form=capsule&dosage=24mcg&quantity=60',
+    goodRxPrice: { price: 42.05, quantity: '60 capsules, 24mcg' },
+    costPlusPath: 'lubiprostone-24mcg-capsule-amitiza',
+    costPlusPrice: { price: 16.73, quantity: '60 capsules, 24mcg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!\s*motegrity)(?!.*\bbrand\b).*\bprucalopride\b/i,
+    goodRxSlug: 'prucalopride',
+    goodRxParams: 'label_override=prucalopride&form=tablet&dosage=2mg&quantity=30',
+    goodRxPrice: { price: 39.49, quantity: '30 tablets, 2mg' },
+    costPlusPath: 'prucalopride-succinate-2mg-bottle-of-30-tablets-30',
+    costPlusPrice: { price: 12.25, quantity: '30 tablets, 2mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    // Packets and Kristalose crystals are other products.
+    matches: /^(?!.*(packet|kristalose)).*\blactulose\b/i,
+    goodRxSlug: 'lactulose',
+    goodRxPrice: { price: 33.4, quantity: '473 mL, 10g/15mL solution' },
+    costPlusPath: 'lactulose-10g-15ml-bottle-of-solution-473-duphalac',
+    costPlusPrice: { price: 14.01, quantity: '473 mL, 10g/15mL solution' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\bkristalose\b|\blactulose\b.*packet/i,
+    goodRxSlug: 'kristalose',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    // PEG 3350 laxative only; the electrolyte bowel preps are other products.
+    matches: /^(?!.*(electrolyte|sulf|bicarb|\bkcl\b)).*polyethylene glycol 3350/i,
+    goodRxSlug: 'polyethylene-glycol-3350',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(linzess|linaclotide)\b/i,
+    goodRxSlug: 'linzess',
+    brand: /\blinzess\b/i,
+    goodRxParams: 'label_override=linzess&form=capsule&dosage=145mcg&quantity=30',
+    goodRxPrice: { price: 320.21, quantity: '30 capsules, 145mcg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  { matches: /\b(trulance|plecanatide)\b/i, goodRxSlug: 'trulance', pricesCapturedAt: '2026-12-23' },
+  { matches: /^(?!.*xphozah).*\b(ibsrela|tenapanor)\b/i, goodRxSlug: 'ibsrela', pricesCapturedAt: '2026-12-23' },
+  { matches: /\bamitiza\b/i, goodRxSlug: 'amitiza', pricesCapturedAt: '2026-12-23' },
+  { matches: /\bmotegrity\b/i, goodRxSlug: 'motegrity', pricesCapturedAt: '2026-12-23' },
 ]
 // Rivaroxaban (generic) was deliberately NOT priced this session (al-doac gather, 2026-08-21):
 // its generic is stocked on both GoodRx and Cost Plus only at the LOW 2.5mg antiplatelet dose,
@@ -3071,6 +3361,14 @@ export function strengthMismatch(point: PricePoint, strength: string | undefined
     if (wantPercent.includes(havePercent[0]!)) return null
     return wantPercent.length === 1 ? wantPercent[0]! : true
   }
+  // Potassium is dosed in mEq: a 10 mEq product must not borrow the 20 mEq capture.
+  const mEq = (text: string | undefined) => [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*mEq\b/gi)].map(m => `${Number(m[1])}mEq`)
+  const haveMEq = mEq(quantityWithoutPriceNotes(point.quantity))
+  const wantMEq = mEq(strength)
+  if (haveMEq.length === 1 && wantMEq.length) {
+    if (wantMEq.includes(haveMEq[0]!)) return null
+    return wantMEq.length === 1 ? wantMEq[0]! : true
+  }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
   // Ignore pricing commentary, while retaining real captured strengths in parentheses.
@@ -3127,6 +3425,9 @@ function formConflict(name: string, point: PricePoint, strength?: string): boole
   const extendedRelease = /\b(?:er|xr|sr)\b|extended[ -]release/i
   if (/\bmetformin\b|\bglucophage\b/i.test(name) && extendedRelease.test(`${name} ${strength ?? ''}`) && !extendedRelease.test(q)) return true
   if (/respiclick|digihaler/i.test(name) && /\bHFA\b/i.test(q)) return true
+  // A chewable or ODT capture is that product: "Donepezil ODT" need not also say "tablet".
+  if (/chewable/i.test(q) && /\bchew/i.test(name)) return false
+  if (/disintegrating/i.test(q) && /\bodt\b|disintegrat|dispersible|tbdp/i.test(name)) return false
   if (TABLET.test(q)) return !TABLET.test(name) && (NOT_ORAL_SOLID.test(name) || CAPSULE.test(name))
   if (CAPSULE.test(q)) return !CAPSULE.test(name) && (NOT_ORAL_SOLID.test(name) || TABLET.test(name))
   return false
@@ -3193,4 +3494,46 @@ export function cashNote(name: string): string | null {
 /** Whether this drug resolves to an explicit rule, vs. the generic fallback-slug guesser. */
 export function hasCashLinkRule(name: string): boolean {
   return cashLinkRule(name) !== undefined
+}
+
+/** What a preferred pick shows for cash: the two vendor links and whatever prices belong to them. */
+export interface PickCash {
+  goodRxHref: string
+  goodRx: PricePoint | null
+  costPlusHref: string | null
+  costPlus: PricePoint | null
+  capturedAt: string | null
+}
+
+// GoodRx pages sit at the brand's own name: the first of several listed, without device words.
+function brandSlug(brand: string): string {
+  const first = brand.split(/[/(]/)[0] ?? brand
+  return fallbackSlug(first.replace(/\b(diskus|hfa|handihaler|respimat|solostar)\b/gi, ''))
+}
+
+/** Cash for a product that must be bought as this brand: a price captured for the brand itself, or
+ * a link to the brand with no price. Never a generic's price, page or Cost Plus product. */
+export function brandCash(brand: string, strength?: string): PickCash {
+  if (cashLinkRule(brand)?.brand?.test(brand)) return nameCash(brand, strength)
+  return { goodRxHref: `https://www.goodrx.com/${brandSlug(brand)}`, goodRx: null, costPlusHref: null, costPlus: null, capturedAt: null }
+}
+
+function nameCash(name: string, strength?: string): PickCash {
+  return {
+    goodRxHref: goodRxUrl(name, strength),
+    goodRx: goodRxPrice(name, strength),
+    costPlusHref: costPlusUrl(name, strength),
+    costPlus: costPlusPrice(name, strength),
+    capturedAt: pricesCapturedAt(name),
+  }
+}
+
+/** Cash for a record's preferred pick. */
+export function pickCash(record: {
+  boglActive: boolean
+  preferredAgent: { inn: string; brand?: string | null; strength?: string }
+}): PickCash {
+  const { inn, strength } = record.preferredAgent
+  const brand = requiredBrand(record)
+  return brand ? brandCash(brand, strength) : nameCash(inn, strength)
 }

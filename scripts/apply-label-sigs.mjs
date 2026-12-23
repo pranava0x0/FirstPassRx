@@ -8,6 +8,7 @@
 //   node scripts/apply-label-sigs.mjs --state=MA --topics=pain,oab
 //
 // Records whose preferred agent matches no row are listed, never guessed. Writes are validated.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { FORMULARY, writeValidatedFormulary } from './write-formulary.mjs'
 

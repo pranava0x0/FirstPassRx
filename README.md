@@ -11,7 +11,7 @@ clinical selection and dosing remain outside the formulary tool.
 PA worksheets keep their answers in this tab while you switch views. Clear the worksheet or reload the page to discard those answers. Copied letters and PDFs identify missing documentation. The app does not submit requests.
 
 Static single-page app — React + Vite, no backend, deploys to GitHub Pages. Design identity is
-"Monograph" (a dated drug-compendium page); see [docs/design.md](docs/design.md).
+"Monograph" (a dated drug-compendium page); see [docs/runbooks/design.md](docs/runbooks/design.md).
 
 > ⚠️ **Reference only.** Data is drawn from real, cited sources (MassHealth MHDL, payer formularies,
 > FDA, NHLBI, GINA) but each cell carries a `verification` state — `verified`, `partial`, or
@@ -66,8 +66,9 @@ The site publishes at `https://<user>.github.io/FirstPassRx/`. (`-t` includes th
 
 ## Update the data (the main contribution path)
 
-Everything lives in one file: [`src/data/formulary.json`](src/data/formulary.json), shaped as
-`{ meta, guides[] }`. Global `meta` holds only the title, disclaimer, version, and `defaultGuideId`.
+Everything lives in [`src/data/formulary/`](src/data/formulary), one file per state plus `meta.json`;
+`npm install` assembles them into `src/data/formulary.json` (gitignored), shaped as
+`{ meta, guides[] }`. After a hand edit there, run `npm run formulary:save` ([details](docs/formulary-files.md)). Global `meta` holds only the title, disclaimer, version, and `defaultGuideId`.
 
 - Each **guide** (`guides[]`) is one region × therapeutic area and self-contained: its own
   `payers[]`, `classes[]`, `references[]`, `glossary[]`, `records[]`, plus the masthead/label copy
@@ -90,7 +91,7 @@ guide's `dataStatus` (`verified` only when every cell in that guide is sourced).
 
 ```
 src/
-  data/formulary.json     the data: meta (payers, classes, references, glossary) + records (edit this)
+  data/formulary/         the data, one file per state (canonical; formulary.json is assembled from it)
   types/formulary.ts      the shape (single source of truth)
   lib/formulary.ts        load + validate + index the data; search index; glossary + source lookup
   lib/sig.ts              build the EHR-ready Rx string (brand under BOGL, else generic)
@@ -104,6 +105,6 @@ and declares a coverage `verification` state.
 The UI renders the citations and the state on each result; `npm test` enforces that every cell
 cites a resolvable source and that the verified MassHealth Ventolin BOGL finding stays intact.
 
-See [CLAUDE.md](CLAUDE.md) for engineering principles, [docs/design.md](docs/design.md) for the visual
+See [AGENTS.md](AGENTS.md) for engineering rules and [docs/lessons/](docs/lessons/) for project lessons, [docs/runbooks/design.md](docs/runbooks/design.md) for the visual
 identity, and [backlog.md](backlog.md) for what's next (omni-search, real sourced data, the
 "Automate PA Appeal" and biologics features that ship disabled today).

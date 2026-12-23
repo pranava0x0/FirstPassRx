@@ -296,25 +296,18 @@
       "payerId": "ny-excellus-bcbs",
       "classId": "doac-anticoagulant",
       "preferredAgent": {
-        "inn": "rivaroxaban",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "20 mg tablet",
-        "sig": "Atrial fibrillation: 20 mg by mouth once daily with the evening meal (15 mg if CrCl 15-50 mL/min). DVT/PE treatment: 15 mg twice daily with food for 21 days, then 20 mg once daily (label).",
-        "sigShort": "20 mg QPM with meal",
-        "plainSig": "One pill a day with your evening meal."
+        "inn": "apixaban",
+        "brand": "Eliquis",
+        "genericAvailable": false,
+        "strength": "5 mg",
+        "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID",
+        "plainSig": "One pill twice a day; do not skip doses."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Quantity limit applies",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
-        {
-          "drug": "apixaban (Eliquis, incl. Eliquis DVT-PE Treat 30 Day Starter Pack and Eliquis Sprinkle)",
-          "note": "Tier 2 (preferred brand); QL, PV; no PA listed",
-          "sourceIds": [
-            "ny-excellus-bcbs-doac-source-202609"
-          ]
-        },
         {
           "drug": "dabigatran etexilate (generic Pradaxa)",
           "note": "Tier 3 (generic, non-preferred tier); QL, PV; no PA listed, but highest member cost-share of the covered DOACs",
@@ -324,7 +317,14 @@
         },
         {
           "drug": "rivaroxaban brand (Xarelto, incl. Xarelto DVT-PE Treat 30 Day Starter Pack)",
-          "note": "Tier 2 (preferred brand); QL, PV — generic rivaroxaban at Tier 1 is the lower-cost equivalent",
+          "note": "Tier 2 (preferred brand); QL, PV",
+          "sourceIds": [
+            "ny-excellus-bcbs-doac-source-202609"
+          ]
+        },
+        {
+          "drug": "rivaroxaban tablet 2.5 mg (generic)",
+          "note": "Tier 1; the only strength sold as a generic as of December 2026, so it does not cover a 10, 15 or 20 mg prescription",
           "sourceIds": [
             "ny-excellus-bcbs-doac-source-202609"
           ]
@@ -341,9 +341,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Tier 1 (most cost-effective generic tier, per the guide's own 3-tier description)",
+      "tier": "Tier 2 (preferred brand)",
       "verification": "partial",
-      "verificationNote": "Fetched the cited FormularyNavigator PDF directly (fm.formularynavigator.com/FBO/251/..., 144 pages, 6.5MB) via curl with a browser User-Agent (fm.formularynavigator.com is known to 403 WebFetch's safe-browsing check but serves the real file to a plain browser-UA request). Page 1 confirms the title '2026 Individual & Family Metal Plans Base, Simply Blue Plus and College Blue Plans Formulary Guide (2981)' and publisher ExcellusBCBS.com, a nonprofit independent licensee of the Blue Cross Blue Shield Association; page 5's header states 'CURRENT AS OF 9/1/2026'. Page 4 gives the abbreviation key (MS/PA/PV/QL/S/ST) and the 3-tier definitions (Tier 1 = most cost-effective generics, Tier 2 = preferred brand with clinical/value advantage, Tier 3 = all other brand/generic, often with more cost-effective alternatives). Page 83 lists the 'DIRECT FACTOR XA INHIBITORS' section verbatim: ELIQUIS (Tier 2, QL;PV), ELIQUIS DVT-PE TREAT 30D START (Tier 2, QL;PV), ELIQUIS SPRINKLE (Tier 2, QL;PV), rivaroxaban generic (Tier 1, QL;PV), XARELTO (Tier 2, QL;PV), XARELTO DVT-PE TREAT 30D START (Tier 2, PV). Page 85 lists 'THROMBIN INHIBITOR - SELECTIVE DIRECT AND REVERSIBLE': dabigatran etexilate generic (Tier 3, QL;PV). A full-document keyword scan across all 144 extracted pages found zero occurrences of 'apixaban' as a standalone generic line (only the ELIQUIS brand line exists — no generic apixaban entry on this formulary as of the 9/1/2026 revision, despite generic apixaban being FDA-approved and on the market) and zero occurrences of 'edoxaban' or 'savaysa' anywhere in the document, confirming edoxaban is non-formulary. All of this is read directly (verified), not inferred: tier numbers, restriction codes, and the section headings are transcribed as printed. The choice of 'preferred agent' (generic rivaroxaban, Tier 1, no PA) versus treating apixaban/Eliquis as co-preferred is a light editorial judgment layered on top of directly-read tier data — the source itself does not use the word 'preferred' next to a specific agent, it only assigns tiers — so this single judgment call is the 'partial' component within an otherwise verified record. Representative strength/sig (20 mg once daily with food) reflects rivaroxaban's standard FDA-labeled dosing for the most common DOAC indication (nonvalvular atrial fibrillation stroke prevention), not a value stated in the formulary guide itself, which lists only product names/tiers/restriction codes with no dosing directions.",
+      "verificationNote": "Fetched the cited FormularyNavigator PDF directly (fm.formularynavigator.com/FBO/251/..., 144 pages, 6.5MB) via curl with a browser User-Agent (fm.formularynavigator.com is known to 403 WebFetch's safe-browsing check but serves the real file to a plain browser-UA request). Page 1 confirms the title '2026 Individual & Family Metal Plans Base, Simply Blue Plus and College Blue Plans Formulary Guide (2981)' and publisher ExcellusBCBS.com, a nonprofit independent licensee of the Blue Cross Blue Shield Association; page 5's header states 'CURRENT AS OF 9/1/2026'. Page 4 gives the abbreviation key (MS/PA/PV/QL/S/ST) and the 3-tier definitions (Tier 1 = most cost-effective generics, Tier 2 = preferred brand with clinical/value advantage, Tier 3 = all other brand/generic, often with more cost-effective alternatives). Page 83 lists the 'DIRECT FACTOR XA INHIBITORS' section verbatim: ELIQUIS (Tier 2, QL;PV), ELIQUIS DVT-PE TREAT 30D START (Tier 2, QL;PV), ELIQUIS SPRINKLE (Tier 2, QL;PV), rivaroxaban generic (Tier 1, QL;PV), XARELTO (Tier 2, QL;PV), XARELTO DVT-PE TREAT 30D START (Tier 2, PV). Page 85 lists 'THROMBIN INHIBITOR - SELECTIVE DIRECT AND REVERSIBLE': dabigatran etexilate generic (Tier 3, QL;PV). A full-document keyword scan across all 144 extracted pages found zero occurrences of 'apixaban' as a standalone generic line (only the ELIQUIS brand line exists — no generic apixaban entry on this formulary as of the 9/1/2026 revision, despite generic apixaban being FDA-approved and on the market) and zero occurrences of 'edoxaban' or 'savaysa' anywhere in the document, confirming edoxaban is non-formulary. All of this is read directly (verified), not inferred: tier numbers, restriction codes, and the section headings are transcribed as printed. The choice of 'preferred agent' (generic rivaroxaban, Tier 1, no PA) versus treating apixaban/Eliquis as co-preferred is a light editorial judgment layered on top of directly-read tier data — the source itself does not use the word 'preferred' next to a specific agent, it only assigns tiers — so this single judgment call is the 'partial' component within an otherwise verified record. Representative strength/sig (20 mg once daily with food) reflects rivaroxaban's standard FDA-labeled dosing for the most common DOAC indication (nonvalvular atrial fibrillation stroke prevention), not a value stated in the formulary guide itself, which lists only product names/tiers/restriction codes with no dosing directions. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: only the 2.5 mg rivaroxaban tablet is sold as a generic, and the generic row is not the 20 mg brand row, so the pick is Eliquis]",
       "sourceIds": [
         "ny-excellus-bcbs-doac-source-202609"
       ],
@@ -373,7 +373,7 @@
       "alternatives": [
         {
           "drug": "rivaroxaban",
-          "note": "Tier 2, QL - clean covered generic, no PA",
+          "note": "Tier 2, QL - clean covered generic, no PA. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension.",
           "sourceIds": [
             "ny-uhc-commercial-doac-source-202609"
           ]
@@ -428,7 +428,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 (mid-range cost option, per the PDL's own tier legend)",
       "verification": "partial",
-      "verificationNote": "Fetched the full 80-page PDF directly via curl with a browser User-Agent (uhcprovider.com 403s WebFetch's safe-browsing check but not a plain curl) and read it locally with PyPDF2/Read. Page 1 confirms publisher 'UnitedHealthcare & affiliated companies' and 'Effective: January 1, 2026', matching the payer and the source URL's own filename. Pages 4-5 give the tier legend (Tier 1 = lowest cost, Tier 2 = mid-range, Tier 3 = highest) and the symbol key, including 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly relevant since this record is for the NY footprint. Page 11's 'Anticoagulants - Drugs to Treat or Prevent Blood Clots' section was read verbatim and lists exactly nine lines relevant here: dabigatran etexilate mesylate (Tier 2, QL), ELIQUIS TABLET (Tier 2, QL), jantoven (Tier 1), PRADAXA ORAL CAPSULE (Tier E, QL), rivaroxaban (Tier 2, QL), warfarin sodium oral (Tier 1), and XARELTO (Tier 2, QL) - plus two non-DOAC anticoagulants (enoxaparin/LOVENOX) excluded from this record. Directly verified: apixaban is listed only as brand ELIQUIS (no generic apixaban line anywhere in the document, consistent with generic apixaban not yet having launched in the US as of this Jan 2026 effective date under ongoing patent-settlement exclusivity), at Tier 2 with only a quantity limit (no PA/step) - this is the basis for choosing it as the preferred agent (also the most commonly prescribed, guideline-favored DOAC nationally) and for genericAvailable:false and preferredRestriction:null. Also directly verified: both the rivaroxaban generic and brand XARELTO sit at the identical Tier 2/QL, so no brand-over-generic tier steering is evidenced (boglActive:false); dabigatran's brand PRADAXA carries the 'E' flag (excluded/PA in NY) while its generic is clean Tier 2. The one INFERRED (not directly confirmed) data point is edoxaban/Savaysa: it does not appear anywhere in the document, and since the PDL states it covers only 'the most commonly prescribed medications' rather than every approved drug, its absence is treated as non-formulary but this is an inference from silence, not a read PA-criteria statement - hence overall verification is 'partial' rather than 'verified' despite the preferred-agent data being read verbatim with the effective date visible. [Audit 2026-12-20: UHC NY PRADAXA ORAL CAPSULE (brand dabigatran) is tier E on p.11; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)]",
+      "verificationNote": "Fetched the full 80-page PDF directly via curl with a browser User-Agent (uhcprovider.com 403s WebFetch's safe-browsing check but not a plain curl) and read it locally with PyPDF2/Read. Page 1 confirms publisher 'UnitedHealthcare & affiliated companies' and 'Effective: January 1, 2026', matching the payer and the source URL's own filename. Pages 4-5 give the tier legend (Tier 1 = lowest cost, Tier 2 = mid-range, Tier 3 = highest) and the symbol key, including 'E' = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' - directly relevant since this record is for the NY footprint. Page 11's 'Anticoagulants - Drugs to Treat or Prevent Blood Clots' section was read verbatim and lists exactly nine lines relevant here: dabigatran etexilate mesylate (Tier 2, QL), ELIQUIS TABLET (Tier 2, QL), jantoven (Tier 1), PRADAXA ORAL CAPSULE (Tier E, QL), rivaroxaban (Tier 2, QL), warfarin sodium oral (Tier 1), and XARELTO (Tier 2, QL) - plus two non-DOAC anticoagulants (enoxaparin/LOVENOX) excluded from this record. Directly verified: apixaban is listed only as brand ELIQUIS (no generic apixaban line anywhere in the document, consistent with generic apixaban not yet having launched in the US as of this Jan 2026 effective date under ongoing patent-settlement exclusivity), at Tier 2 with only a quantity limit (no PA/step) - this is the basis for choosing it as the preferred agent (also the most commonly prescribed, guideline-favored DOAC nationally) and for genericAvailable:false and preferredRestriction:null. Also directly verified: both the rivaroxaban generic and brand XARELTO sit at the identical Tier 2/QL, so no brand-over-generic tier steering is evidenced (boglActive:false); dabigatran's brand PRADAXA carries the 'E' flag (excluded/PA in NY) while its generic is clean Tier 2. The one INFERRED (not directly confirmed) data point is edoxaban/Savaysa: it does not appear anywhere in the document, and since the PDL states it covers only 'the most commonly prescribed medications' rather than every approved drug, its absence is treated as non-formulary but this is an inference from silence, not a read PA-criteria statement - hence overall verification is 'partial' rather than 'verified' despite the preferred-agent data being read verbatim with the effective date visible. [Audit 2026-12-20: UHC NY PRADAXA ORAL CAPSULE (brand dabigatran) is tier E on p.11; the PDL key (p.5) says E may be excluded or subject to PA in New York, recorded as PA (same reading as the 2026-12-19 audit change)] [Audit 2026-12-23: only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics]",
       "sourceIds": [
         "ny-uhc-commercial-doac-source-202609"
       ],
@@ -458,7 +458,7 @@
       "alternatives": [
         {
           "drug": "rivaroxaban oral tablet (generic)",
-          "note": "Tier 2, QL, no PA/step -- AB-rated generic for Xarelto, same tier as Eliquis",
+          "note": "Tier 2, QL, no PA/step -- AB-rated generic for Xarelto, same tier as Eliquis. As of December 2026 the generic is sold only as the 2.5 mg tablet and the suspension.",
           "sourceIds": [
             "ny-anthem-bcbs-doac-source-202609"
           ]
@@ -492,7 +492,7 @@
       "stepTherapy": null,
       "tier": "Tier 2",
       "verification": "partial",
-      "verificationNote": "Fetched the exact cited URL directly (curl with a browser User-Agent; HTTP 200, 82-page PDF), text-extracted with PyMuPDF since pdftotext/poppler were unavailable in this environment. Confirmed document identity from its own cover and running headers: 'Anthem Blue Cross and Blue Shield', '2026 New York Select Drug List', 'Three Tier', 'IND' / 'NY Marketplace' (matching the Individual/HIX product named in the task), 'CURRENT AS OF 9/1/2026', with every section footer repeating 'Effective 09012026'. Read the *ANTICOAGULANTS* class (PDF page 16, right after the Xanthines/Respiratory section and immediately before Heparins) verbatim: it contains exactly two subheadings, *COUMARIN ANTICOAGULANTS* (Jantoven/warfarin, Tier 1 -- out of scope, not a DOAC) and *DIRECT FACTOR XA INHIBITORS*, which lists only apixaban (brand ELIQUIS in tablet, soluble tablet, sprinkle capsule, and DVT/PE starter-pack forms, all Tier 2 except the starter pack at Tier 3, all flagged QL only) and rivaroxaban (generic tablet/suspension at Tier 2, brand XARELTO tablet/suspension/starter-pack at Tier 3, all flagged QL only). No PA or ST flag appears on any DOAC line item in this section -- only QL. A full-document text search confirmed zero occurrences of 'dabigatran', 'Pradaxa', 'edoxaban', 'Savaysa', or 'thrombin' anywhere in the 82-page document, so their absence is a genuine non-formulary exclusion rather than an extraction miss. Apixaban's designation as the class's single 'preferred' pick is inferred (per this repo's established convention for this drug class) from standard-of-care first-line DOAC status and its Tier 2 placement tying with the generic rivaroxaban, since the source itself does not label any one DOAC 'preferred' beyond tier and QL codes -- the only inferred element in an otherwise directly-read record. The effective date (2026-09-01) and preferred-agent/restriction data are read directly off the document; the generic-availability claim for apixaban (false) is confirmed by the absence of a generic line in the same table, not merely inferred.",
+      "verificationNote": "Fetched the exact cited URL directly (curl with a browser User-Agent; HTTP 200, 82-page PDF), text-extracted with PyMuPDF since pdftotext/poppler were unavailable in this environment. Confirmed document identity from its own cover and running headers: 'Anthem Blue Cross and Blue Shield', '2026 New York Select Drug List', 'Three Tier', 'IND' / 'NY Marketplace' (matching the Individual/HIX product named in the task), 'CURRENT AS OF 9/1/2026', with every section footer repeating 'Effective 09012026'. Read the *ANTICOAGULANTS* class (PDF page 16, right after the Xanthines/Respiratory section and immediately before Heparins) verbatim: it contains exactly two subheadings, *COUMARIN ANTICOAGULANTS* (Jantoven/warfarin, Tier 1 -- out of scope, not a DOAC) and *DIRECT FACTOR XA INHIBITORS*, which lists only apixaban (brand ELIQUIS in tablet, soluble tablet, sprinkle capsule, and DVT/PE starter-pack forms, all Tier 2 except the starter pack at Tier 3, all flagged QL only) and rivaroxaban (generic tablet/suspension at Tier 2, brand XARELTO tablet/suspension/starter-pack at Tier 3, all flagged QL only). No PA or ST flag appears on any DOAC line item in this section -- only QL. A full-document text search confirmed zero occurrences of 'dabigatran', 'Pradaxa', 'edoxaban', 'Savaysa', or 'thrombin' anywhere in the 82-page document, so their absence is a genuine non-formulary exclusion rather than an extraction miss. Apixaban's designation as the class's single 'preferred' pick is inferred (per this repo's established convention for this drug class) from standard-of-care first-line DOAC status and its Tier 2 placement tying with the generic rivaroxaban, since the source itself does not label any one DOAC 'preferred' beyond tier and QL codes -- the only inferred element in an otherwise directly-read record. The effective date (2026-09-01) and preferred-agent/restriction data are read directly off the document; the generic-availability claim for apixaban (false) is confirmed by the absence of a generic line in the same table, not merely inferred. [Audit 2026-12-23: only the 2.5 mg tablet and the suspension of rivaroxaban are sold as generics]",
       "sourceIds": [
         "ny-anthem-bcbs-doac-source-202609"
       ],

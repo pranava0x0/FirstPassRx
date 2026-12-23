@@ -358,21 +358,21 @@
       "alternatives": [
         {
           "drug": "Dextroamphetamine sulfate tablet",
-          "note": "Preferred, no PA; notes 1-3 (PDL p. 26)",
+          "note": "Preferred; no PA for an ADHD or narcolepsy diagnosis; notes 1-3 (PDL p. 26)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "Amphetamine ER capsule (mixed salts)",
-          "note": "Preferred, no PA; notes 1, 3, 4, 7 (PDL p. 27)",
+          "note": "Preferred; no PA for an ADHD diagnosis at ages 6 and older within dosing limits (PDL p. 27, notes 3, 4, 7)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "Adderall XR (brand, capsule)",
-          "note": "Preferred, MC; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)",
+          "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because preferred generic mixed-salt ER is printed (PDL p. 27, notes 1, 3, 4, 7)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
@@ -386,7 +386,7 @@
         },
         {
           "drug": "Vyvanse (brand)",
-          "note": "Preferred, MC; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)",
+          "note": "Preferred, MC; no PA for an ADHD diagnosis at ages 6 and older within dosing limits; legend E (p. 1) may require PA for high-utilization members because generic lisdexamfetamine is preferred (PDL p. 27, notes 2-4)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
@@ -400,7 +400,7 @@
         },
         {
           "drug": "Dextroamphetamine sulfate ER capsule",
-          "note": "Preferred, no PA (PDL p. 27)",
+          "note": "Preferred; no PA for an ADHD diagnosis (PDL p. 27, note 1)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
@@ -520,7 +520,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pp. 26-27. Amphetamine-dextroamphetamine immediate-release tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 5 mg is the label starting dose. Footnote 1 (p. 26): preferred stimulants are available without PA if the diagnosis is ADHD or narcolepsy. Footnote 4 sets a 50 mg daily maximum; that is a dosing limit, not PA. Brand Adderall tablet is not preferred and uses PA form 20420. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Pick spelled to match the reviewed sig table (5 mg is the label starting dose; the PDL prints no strength). Footnote 1 on this block (p. 26) reads: available without PA for an ADHD or narcolepsy diagnosis.]",
+      "verificationNote": "Read PDL pp. 26-27. Amphetamine-dextroamphetamine immediate-release tablet is preferred (MC/DEL) with no PA. The PDL prints no strength; 5 mg is the label starting dose. Footnote 1 (p. 26): preferred stimulants are available without PA if the diagnosis is ADHD or narcolepsy. Footnote 4 sets a 50 mg daily maximum; that is a dosing limit, not PA. Brand Adderall tablet is not preferred and uses PA form 20420. [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Pick spelled to match the reviewed sig table (5 mg is the label starting dose; the PDL prints no strength). Footnote 1 on this block (p. 26) reads: available without PA for an ADHD or narcolepsy diagnosis.] [Audit 2026-12-22: the footnotes limit the no-PA rule to adults and children 6 or older (p. 27, notes 2 and 7)] [Audit 2026-12-22: preferred stimulants skip PA only with the diagnosis the footnote names (pp. 26-27)] [Audit 2026-12-23: approval is needed for some patients only, so the card must say so and offer the request]",
       "sourceIds": [
         "me-medicaid-pdl-2026-10"
       ],
@@ -532,7 +532,8 @@
       ],
       "lastReviewed": "2026-12-22",
       "preferredPaRequired": false,
-      "payerId": "me-medicaid"
+      "payerId": "me-medicaid",
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -560,13 +561,6 @@
         {
           "drug": "Clonidine ER",
           "note": "Preferred, no PA (PDL p. 27)",
-          "sourceIds": [
-            "me-medicaid-pdl-2026-10"
-          ]
-        },
-        {
-          "drug": "Qelbree (viloxazine ER)",
-          "note": "Preferred after a trial and failure of atomoxetine or any 2 preferred ADHD agents (PDL p. 27, note 7)",
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
@@ -612,11 +606,20 @@
           "sourceIds": [
             "me-medicaid-pdl-2026-10"
           ]
+        },
+        {
+          "drug": "Qelbree (viloxazine ER)",
+          "outcome": "step",
+          "reason": "Preferred, but only after a trial and failure of atomoxetine or any 2 preferred ADHD agents (p. 28, note 7); for ages 6 and older (note 6).",
+          "sourceIds": [
+            "me-medicaid-pdl-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 27. Atomoxetine HCl is preferred (MC/DEL) with no PA or step order. The PDL prints no strength; 40 mg is the label starting dose for patients over 70 kg. Strattera dosing limit (max 100 mg/day) is a dosing note, not PA. Qelbree carries note 7 (trial of atomoxetine or 2 preferred agents first). [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Strattera step 7 criteria added from footnote 1; Intuniv footnote 4 says to use generic guanfacine.]",
+      "verificationNote": "Read PDL p. 27. Atomoxetine HCl is preferred (MC/DEL) with no PA or step order. The PDL prints no strength; 40 mg is the label starting dose for patients over 70 kg. Strattera dosing limit (max 100 mg/day) is a dosing note, not PA. Qelbree carries note 7 (trial of atomoxetine or 2 preferred agents first). [Review 2026-12-22: PA reasons reworded to the PDL p. 1 item B/D wording; rows re-read on the cited page. Strattera step 7 criteria added from footnote 1; Intuniv footnote 4 says to use generic guanfacine.] [Audit 2026-12-22: Qelbree is preferred only after a trial, which is step therapy (footnote 7, printed on p. 28)]",
       "sourceIds": [
         "me-medicaid-pdl-2026-10"
       ],
@@ -752,15 +755,7 @@
           ]
         },
         {
-          "drug": "Methylphenidate ER (osm) 45 mg, 63 mg",
-          "outcome": "nonformulary",
-          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
-          "sourceIds": [
-            "ny-uhc-commercial-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Methylphenidate ER (osm) 72 mg",
+          "drug": "Methylphenidate ER (osm) 45 mg, 63, 72 mg",
           "outcome": "nonformulary",
           "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.23); QL",
           "sourceIds": [

@@ -9,7 +9,7 @@ import { letterLawLines, type PaRules } from './paRules'
  * diagnosis, the plan's own preferred agents answered one by one, then the clinical rationale.
  * A story-first letter makes the reviewer hunt; missing documentation of tried alternatives and
  * missing diagnosis codes are the commonest reasons a request is pended or denied (see
- * docs/pa-drafting/notes and backlog.md, 2026-10-21 PA research).
+ * docs/research/pa-drafting/notes and backlog.md, 2026-10-21 PA research).
  *
  * Nothing here is sent anywhere. Worksheet answers stay in this tab's sessionStorage (paDrafts.tsx);
  * only the prescriber's own details persist on the device (prescriber.ts).
@@ -28,10 +28,19 @@ function affirmativeRestriction(note: string): string {
     .replace(/\(\s*(?:(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\s+per\b[^()]*,\s*not confirmed\b[^()]*|unconfirmed\s+(?:PA|prior auth\w*|step therapy|authorization|clinical criteria)\b[^()]*)\)/gi, ' ')
     // A description of the table's columns does not assert a restriction on this drug.
     .replace(/\b(?:PA|ST|QL)(?:\s*\/\s*(?:PA|ST|QL))*\s+columns?\b/gi, ' ')
-    .replace(/\b(no|not|without)[\s\u2010\u2011-]+[^;.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;.,()—–]*/gi, ' ')
+    // "Not preferred: PA required" (11 Medicaid picks) states the requirement: "not preferred/on/listed/printed"
+    // describes the listing, and a colon ends the negated clause.
+    .replace(/\b(no|not(?![\s\u2010\u2011-]+(?:preferred|on|listed|printed)\b)|without)[\s\u2010\u2011-]+[^;:.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;:.,()—–]*/gi, ' ')
 }
 
-const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
+const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage/i
+
+// "Not a PDL class" says the preferred list does not rank this class, not that the drug is uncovered. It stays
+// an unknown unless the record also says it is covered, exempt from PA or in need of one, and it stays one
+// whatever else it says when coverage is in doubt ("coverage for weight loss not confirmed", "(confirm)").
+const NOT_PDL_CLASS = /not (?:a |on (?:the )?)PDL class/i
+const COVERED_OFF_PDL = /\bcovered on (?:the )?[\w .]{0,60}?formulary\b|^Covered \(|\bdrugs exempt from PA\b|\blisted without restriction\b|\bcommon formulary: (?!carved)/i
+const COVERAGE_DOUBTED = /\bcoverage\b[^.;]{0,60}\bnot confirmed\b|\bcannot be confirmed\b|\(confirm\)/i
 
 // The tier field sometimes holds the finding itself ("Not on PDL", "Not printed for the tablet").
 // "Not stated ..." is different: the product is listed and only its tier is missing.
@@ -74,6 +83,8 @@ export const coverageDenied = (record: FormularyRecord): boolean => !record.noCo
 
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
+  const stated = statedText(record)
+  if (NOT_PDL_CLASS.test(stated) && (COVERAGE_DOUBTED.test(stated) || !(COVERED_OFF_PDL.test(stated) || statesPaRequired(record)))) return true
   return (
     UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) ||
     NOT_ON_LIST.test(record.tier ?? '') ||
@@ -86,11 +97,167 @@ export function preferredNeedsPa(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false
   if (record.preferredPaRequired !== undefined) return record.preferredPaRequired
   if (record.preferredCriteria?.length) return true
+  return noteRequiresReview(record.preferredRestriction ?? '')
+}
+
+/** Whether a restriction or listing note asks for plan sign-off, ignoring negated clauses ("no PA"). */
+export function noteRequiresReview(note: string): boolean {
   // "Clinical criteria apply" (NC, DC, NY Medicaid) is a plan review of the pick, same as a PA.
   return /\b(PA|prior auth\w*|step therapy|step|authorization|TAR|exception|clinical criteria)\b/i.test(
-    affirmativeRestriction(record.preferredRestriction ?? ''),
+    affirmativeRestriction(note),
   )
 }
+
+// Formulary notes also write step therapy as the bare code "ST"; "no PA/ST" is the opposite.
+const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)\s+(?:(?:PA|ST|QL)\**(?:\s*(?:\/|,|or|and)\s*)?)+/gi, ' '))
+
+// A note that says outright that this listing needs no PA. What follows it usually describes another
+// product or a page ("no PA; the capsule requires PA", "no PA, step or QL printed", "PA criteria p. 152").
+// Not when an age follows: "no PA under 21" beside "PA only for members 21 and older" still means PA for adults.
+const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior[- ]auth\w*)\b(?!\s+(?:under \d|for (?:younger|members under)|printed for younger))|\bPA\s+(?:is\s+)?not\s+required\b(?!\s+(?:age|ages|for|under|if|when|up to|through)\b)/i
+
+// The note opens by saying the listing itself is off the formulary ("Tier 3 non-formulary (covered only on open
+// designs...)", "Tier 3 / Non-Formulary Drug"). A later mention usually speaks of another row, strength or program
+// ("one Xanax XR row is non-formulary", "SeniorCare not covered"), so only the opening counts.
+const ALT_NOT_COVERED = /^\s*(?:Tier \d\s*(?:\/\s*|\s+))?non[- ]?formulary\b/i
+
+// Requirements written without the words PA or step: "trial and failure of a preferred TNF blocker",
+// "requires a failed trial of one preferred agent", "class criteria apply" (Nebraska), "two-triptan trial requirement",
+// "Preferred after trial of or intolerance to Lantus", "after 2 adequate trials of at least two preferred triptans".
+const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}\brequired\b|\brequires? (?:a failed trial|documented non-response)\b|\bclass criteria\b(?![^.;]*\bnot\b)|\btrial requirement\b|\bafter\b[^.;]{0,90}\b(?:trials?|treatment failure|intolerance)\b|\bafter (?:the )?failure of\b|\bafter a failed\b|\bcriteria apply\b[^;]{0,120}\btrial of\b|\btrial criteria as\b|\btrial of\b[^.;]{0,40}\bor clinical rationale\b/i
+
+/** Clauses that speak of another product, a page, or a negated list, removed before looking for a requirement. */
+function ownRequirementText(note: string): string {
+  return note
+    .replace(/\bstep-therapy\b/gi, 'step therapy')
+    // "no PA unless previously treated" states a PA for those patients
+    .replace(/\bno (?:PA|prior auth\w*) unless (?=previously\b)/gi, 'PA only if ')
+    // "no PA when the diagnosis is met, otherwise PA" states a PA for everyone else
+    .replace(/,\s*otherwise (PA|prior auth\w*)\b/gi, '; $1 if the criteria are not met')
+    .replace(/\bprior-authorization\b/gi, 'prior authorization')
+    // "capsules are listed under Requires PA", "brand Silenor is PA". Not "alternative dosage form requires PA":
+    // on the lists that print it (Montana, Idaho) the marker sits on the listed suspension, ODT or injection itself.
+    .replace(/\b(?:other (?:forms?|strengths)|capsules?|brand \w+|generic [\w ]+?|vial form)\b[^;.()]*?\b(?:requires? (?:[\w/]+ )?PA|(?:is|are) (?:listed under )?(?:Requires )?PA)\b/gi, ' ')
+    // "no quantity limit, prior authorization, or step therapy shown", "no tier, PA or ST flag printed"
+    .replace(/\bno [\w ]+?(?:, [\w -]+?)*,? (?:or )?(?:prior auth\w*|PA|ST|step therapy)\b[^;.()]*/gi, ' ')
+    // a page reference, not a requirement
+    .replace(/\bPA criteria (?:on )?p(?:p|age)?\.?\s*\d+/gi, ' ')
+    // Georgia's "PA***" footnote is a dose ceiling, printed on one strength's row
+    .replace(/\bPA\*+ dose footnote\b/gi, ' ')
+    .replace(/\bno class criteria\b|\bexcluded from the trial\b/gi, ' ')
+    // "no step printed for these forms", "no step barrier between the two"
+    .replace(/\b(?:no|without)\s+(?:step|ST)\b[^;.,()]*/gi, ' ')
+    // an exception that changes the copay, not whether the plan pays ("$0 copay only via exception process")
+    .replace(/\$0 (?:copay|cost[- ]shar\w+)[^;.()]*\bexception\b[^;.()]*/gi, ' ')
+}
+
+// "Clinical PA applies to all drugs in this class", "every GLP-1 agent", "entire therapeutic class", "class-wide".
+const CLASS_WIDE = new RegExp(
+  [
+    String.raw`\bclass[- ]wide\b|\bentire (?:therapeutic )?class\b`,
+    // "applies to all drugs in this class", "every GLP-1/dual-agonist agent", "all antipsychotic use". Not
+    // "all denosumab products": that is one molecule's products, and the class can list another drug.
+    String.raw`\b(?:all|every)\s+(?:[\w/-]+[ -]){0,2}(?:drugs?|agents?|medications?|use|claims)\b`,
+    // "Age limits apply to all products, preferred included"
+    String.raw`\bapply to all products, preferred included\b`,
+    // "every acute gepant and ditan on this plan needs PA", "all listed gepants need PA", "every ... line carries PA"
+    String.raw`\b(?:all|every)\b[^.;:]{0,120}?\b(?:needs?|requires?|carr(?:y|ies))\s+(?:a\s+)?(?:clinical\s+)?(?:PA|prior auth\w*)\b`,
+    String.raw`\bPA required (?:on|for) every\b`,
+    // "no PA-free option in this class", "no clean-covered option exists in this class", "No agent in this class is PA-free"
+    String.raw`\bno (?:PA-free|clean(?:-covered)?) (?:option|pick)\b|\bno (?:agent|drug|product)\b[^.;]{0,40}\bis PA-free\b|\bnone is PA-free\b`,
+  ].join('|'),
+  'i',
+)
+
+/**
+ * The pick's restriction when the plan prints it for the whole class ("Duplicate Therapy clinical PA applies to
+ * all drugs in the statin class"), so it reaches every listed alternative whatever the alternative's own note says.
+ * Undefined when the pick has no barrier or the restriction is the pick's own.
+ */
+export function classWideRule(record: FormularyRecord): string | undefined {
+  const text = record.preferredRestriction
+  return text && CLASS_WIDE.test(text) && preferredPaItem(record) ? text : undefined
+}
+
+/** The same, for a rule that binds only some patients ("PA for members under 18 (all agents)"). */
+export function classWideConditionalRule(record: FormularyRecord): string | undefined {
+  const text = record.preferredRestriction
+  return text && CLASS_WIDE.test(text) && conditionalPaItem(record) && !preferredPaItem(record) ? text : undefined
+}
+
+// A requirement tied to an age, a diagnosis or another drug: the clause names PA or step and a condition.
+// A quantity alone ("PA above 2 units/day") is a quantity limit, which no view counts as a barrier.
+const CONDITIONAL = /\b(?:if|when|unless|under|over|younger|older|ages?|aged|years?|members?|children|adults?|concurrent\w*|used with|taking|for more than (?:one|two|three))\b/i
+// In a note that says this listing needs no PA, a PA whose subject is another form or the brand/generic twin
+// ("naproxen suspension carries a PA", "the brand needs PA when the generic exists", "generic ..., which is
+// Non-Preferred PA") belongs to that other listing.
+const OTHER_LISTING = /\b(?:suspension|solution|capsules?|brand|generic)\b[^;]*?\b(?:carries (?:a )?PA|needs? PA|requires? PA|(?:is|are) (?:non-preferred )?PA)\b/i
+
+/** The clauses of a "no PA" note that still state a PA or step requirement under a condition. */
+function conditionalClauses(note: string): string {
+  return ownRequirementText(note)
+    .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s|\((?=(?:PA|prior auth\w*)\b)/)
+    .filter((clause) => !NO_PA_STATED.test(clause) && !OTHER_LISTING.test(clause) && CONDITIONAL.test(clause) && noteRequiresReview(clause))
+    .join('; ')
+}
+
+/**
+ * What a listed alternative's own note asks for before the plan pays: 'nonformulary' when the note says the
+ * plan does not cover it, 'step' or 'pa' when it asks for a trial, PA or clinical criteria ("Tier 2, PA required,
+ * QL", "Preferred; clinical criteria apply", "ST", "trial and failure of a preferred agent"), undefined when it
+ * is listed with no barrier. Every view that counts or offers barrier-free alternatives must ask here
+ * (2026-12-22: about 1,100 of 31,519 alternatives were being counted as "covered, no PA").
+ */
+export function alternativeBarrier(note: string | undefined): PaItem['outcome'] | undefined {
+  if (!note) return undefined
+  if (ALT_NOT_COVERED.test(note)) return 'nonformulary'
+  // "Preferred, no PA" settles it unless the note goes on to state a requirement of its own for some patients
+  // ("PA required when used with clopidogrel", "PA for members 12 and younger").
+  const text = ownRequirementText(NO_PA_STATED.test(note) ? conditionalClauses(note) : note)
+  const pa = noteRequiresReview(text)
+  const step = stepCoded(text) || ALT_TRIAL.test(text)
+  // A PA that starts above a dose or quantity is a quantity limit, which no view counts as a barrier.
+  if (pa && !step && QUANTITY_PA.test(text) && !SOME_PATIENTS.test(text) && !noteRequiresReview(text.replace(QUANTITY_PA, ' ')))
+    return undefined
+  if (!pa && !step) return undefined
+  return step || /\bstep\b/i.test(affirmativeRestriction(text)) ? (/\b(?:PA|prior auth\w*)\b/.test(affirmativeRestriction(text)) ? 'pa' : 'step') : 'pa'
+}
+
+export const alternativeNeedsReview = (note: string | undefined): boolean => alternativeBarrier(note) !== undefined
+
+const QUANTITY_PA = /\bPA only above\b[^;]*?(?:\/day|per day|\/\s*\d+ days)/i
+
+// Who needs the PA, as opposed to a dose or quantity ceiling: an age, a heavy user, a second drug of the kind,
+// a prior course.
+const SOME_PATIENTS = new RegExp(
+  [
+    String.raw`\b(?:under|younger than|older than|over)\s+(?:age\s+)?\d+\b(?!\s*(?:units?|tablets?|capsules?|mg|mL|days?|fills?|doses?|[/.]))`,
+    String.raw`\b(?:ages?|aged)\s+\d+|\bage edit\b.{0,40}\bonly\b`,
+    String.raw`\b\d+\s*(?:years?(?: of age| old)?\s*)?(?:and|or) (?:older|younger|over|under)\b|\b(?:age\s*)?\d+\s*\+`,
+    String.raw`\bPA for specified ages\b|\bhigh-(?:use|utilization) members\b`,
+    String.raw`\b(?:younger|older) (?:patients|members)\b|\b(?:adults|children)\b.{0,30}\b(?:under|over|\d+)\b`,
+    String.raw`\bage\s*[<>]=?\s*\d|\bless than\s+\d+\s+years\b|\bage-(?:related|based) PA\b|\bPA only for\b[^;.]*\bduplicat`,
+    String.raw`\bfor more than (?:one|two|three)\b|\bunless\b|\b(?:if|when) (?:used|taken|combined) with\b|\bif age exceeds\b`,
+  ].join('|'),
+  'i',
+)
+
+/** Every requirement the note states is tied to who is asking, and none is a trial or a criteria set. */
+function onlySomePatients(note: string): boolean {
+  // "RA notes 1, 2, 7" (Maine) points at the clinical PA printed for that indication, which binds more patients.
+  if (stepCoded(note) || ALT_TRIAL.test(note) || /\bstep therapy\b|\bcriteria apply\b|\bdiagnos|\bindication\b|\b(?:RA|psoriasis) notes\b/i.test(affirmativeRestriction(note))) return false
+  const asks = ownRequirementText(note)
+    .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s|\((?=(?:PA|prior auth\w*)\b)/)
+    .filter((clause) => noteRequiresReview(clause))
+  return asks.length > 0 && asks.every((clause) => SOME_PATIENTS.test(clause))
+}
+
+/**
+ * The listing needs PA for some patients only, however the note words it ("no PA at 18 and older (PA under 18)",
+ * "PA only for ages under 6", "PA for more than two", "PA unless previously treated").
+ */
+export const alternativeConditional = (note: string | undefined): boolean =>
+  !!note && alternativeBarrier(note) === 'pa' && (NO_PA_STATED.test(note) || onlySomePatients(note))
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
@@ -105,7 +272,19 @@ export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
 
 /** Both lookup paths must open the same worksheet for the same preferred listing. */
 export function preferredPaItem(record: FormularyRecord): PaItem | undefined {
-  if (!preferredNeedsPa(record)) return undefined
+  return preferredNeedsPa(record) ? pickRequest(record) : undefined
+}
+
+/** The request for a pick that needs sign-off for some patients only (see preferredPaConditional). */
+export function conditionalPaItem(record: FormularyRecord): PaItem | undefined {
+  if (!record.preferredPaConditional || preferredNeedsPa(record)) return undefined
+  if (record.noCoveredAgent || coverageDenied(record) || coverageUnconfirmed(record)) return undefined
+  const item = pickRequest(record)
+  // "Older patients need a formulary exception" is still a sign-off for a listed drug, not an excluded product.
+  return item.outcome === 'nonformulary' ? { ...item, outcome: 'pa' } : item
+}
+
+function pickRequest(record: FormularyRecord): PaItem {
   const outcome = preferredOutcome(record)
   return {
     drug: record.preferredAgent.brand ?? record.preferredAgent.inn,
@@ -136,6 +315,11 @@ export const STEP_OUTCOME_LABEL: Record<Exclude<StepOutcome, ''>, string> = {
 /** A trial needs when it happened; a contraindication needs the reason. */
 export function isTrial(outcome: StepOutcome): boolean {
   return outcome === 'inadequate' || outcome === 'adverse'
+}
+
+/** A named drug the patient has taken: what a "do not repeat a step" law needs. */
+export function hasPriorTrial(steps: StepEntry[]): boolean {
+  return steps.some((s) => isTrial(s.outcome) && s.drug.trim() !== '')
 }
 
 export interface StepEntry {
@@ -241,12 +425,16 @@ export const EMPTY_PRESCRIBER: Prescriber = { name: '', credentials: '', npi: ''
 
 const SAYS_PREFERRED = /\bpreferred\b/i
 const SAYS_NOT_PREFERRED = /\bnon-?\s?preferred\b|\bnot preferred\b/i
+// A paRequired reason often names the preferred drugs to try first, so only its opening counts;
+// a drug whose preferred status is stated elsewhere carries planPreferred instead.
+const OPENS_PREFERRED = /^(?:(?:co-|second-line |pdl |pharmacy )?preferred)\b/i
 
 /**
  * The plan's own preferred agents for this cell, in the order the reviewer will check them:
  * the first-pass pick, then only those alternatives whose coverage note itself says
- * "preferred". `alternatives` also holds higher-tier and non-preferred covered drugs, and
- * presenting those as plan-preferred steps would misstate the plan.
+ * "preferred", and the drugs behind PA marked planPreferred or whose reason opens by saying so. `alternatives` also
+ * holds higher-tier and non-preferred covered drugs, and presenting those as plan-preferred
+ * steps would misstate the plan.
  */
 export function preferredAlternatives(record: FormularyRecord, item: PaItem): string[] {
   const names = [
@@ -255,6 +443,7 @@ export function preferredAlternatives(record: FormularyRecord, item: PaItem): st
     ...(record.alternatives ?? [])
       .filter((a) => SAYS_PREFERRED.test(a.note ?? '') && !SAYS_NOT_PREFERRED.test(a.note ?? ''))
       .map((a) => a.drug),
+    ...record.paRequired.filter((p) => p.planPreferred || OPENS_PREFERRED.test(p.reason)).map((p) => p.drug),
   ]
   const blocked = item.drug.toLowerCase()
   return names.filter(
@@ -709,7 +898,7 @@ export function buildPaRequest(
     opening,
     '',
     ...clinicalBody(item, payer, input),
-    ...withBlank(letterLawLines(rules, item, input.expedited, 'request')),
+    ...withBlank(letterLawLines(rules, item, input.expedited, 'request', hasPriorTrial(input.steps))),
     `Please approve ${item.drug} for ${fill(input.duration, '[duration]')}. ${contactLine(prescriber)}`,
     '',
     enclosures(input),

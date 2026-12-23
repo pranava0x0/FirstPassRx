@@ -555,6 +555,14 @@ describe('PA criteria and submission validation', () => {
     expect(() => buildGuideView(g)).not.toThrow()
   })
 
+  // PR 60 review: five Virginia estrogen picks set the flag on the agent only, so the prescription named the generic.
+  it('rejects a brand-over-generic flag set on the agent but not on the record', () => {
+    const g = base()
+    const r = g.records.find((x) => !x.boglActive)!
+    r.preferredAgent.boglActive = true
+    expect(() => buildGuideView(g)).toThrow(/preferredAgent.boglActive is true but the record's boglActive is not/)
+  })
+
   it('rejects a submission channel with no source', () => {
     const g = base()
     g.payers[0]!.paSubmission = { fax: '555-0100', sourceIds: [] }
@@ -566,6 +574,14 @@ describe('PA criteria and submission validation', () => {
     const r = g.records.find((x) => x.paRequired.length > 0)!
     r.paRequired[0] = { ...r.paRequired[0]!, criteria: ['Something'], criteriaSourceIds: [] }
     expect(() => buildGuideView(g)).toThrow(/criteria have no criteriaSourceIds/)
+  })
+
+  // Codex review, PR 54: a re-cited record kept its old coverage link, so the card pointed at
+  // documents that did not show the row.
+  it('rejects a coverage source the record was not read from', () => {
+    const g = base()
+    g.records[0]!.coverageSourceIds = [g.references.find((x) => !g.records[0]!.sourceIds.includes(x.id))!.id]
+    expect(() => buildGuideView(g)).toThrow(/is not in sourceIds/)
   })
 
   // Codex review, PR 21: a missing/misspelled mode silently became "any".

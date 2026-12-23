@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -217,7 +217,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p. 43 (Antivirals: Hepatitis C agents). The generic sofosbuvir/velpatasvir is PREFERRED, and brand Epclusa is non-preferred, so the plan favors the generic over the brand and BOGL is off. Mavyret is also PREFERRED. Sofosbuvir alone (Sovaldi) is not in the class description. NON_PREFERRED read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+      "verificationNote": "Read PDL p. 43 (Antivirals: Hepatitis C agents). The generic sofosbuvir/velpatasvir is PREFERRED, and brand Epclusa is non-preferred, so the plan favors the generic over the brand and BOGL is off. Mavyret is also PREFERRED. Sofosbuvir alone (Sovaldi) is not in the class description. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
       "sourceIds": [
         "il-medicaid-next11-2026-10"
       ],
@@ -265,7 +265,7 @@
         {
           "drug": "Epclusa (sofosbuvir-velpatasvir) tablets and oral packet",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.108); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 108).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -273,7 +273,7 @@
         {
           "drug": "Harvoni (ledipasvir-sofosbuvir) and generic ledipasvir-sofosbuvir",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.108); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 108).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -281,7 +281,7 @@
         {
           "drug": "Vosevi (sofosbuvir-velpatasvir-voxilaprevir)",
           "outcome": "pa",
-          "reason": "Not preferred (PDF p.108); no PA flag printed (PA per IL HFS convention)",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 108).",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
           ]
@@ -437,52 +437,57 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P (Preferred); specialty pharmacy (SP); QL 3 tablets daily",
-      "alternatives": [
+      "tier": "Preferred (PDL p. 56); specialty pharmacy (SP)",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Epclusa (sofosbuvir-velpatasvir)",
-          "note": "Not preferred (NP), SP, page 57",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 56); specialty pharmacy. Generic sofosbuvir-velpatasvir is preferred (p. 57)",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Harvoni (ledipasvir-sofosbuvir)",
-          "note": "Not preferred (NP), SP, page 57",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 56); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Vosevi (sofosbuvir-velpatasvir-voxilaprevir)",
-          "note": "Not preferred (NP), SP, page 57",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 57); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Zepatier (elbasvir-grazoprevir)",
-          "note": "Listed on page 57; tier not cleanly isolated in layout extraction",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 57); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. HCV rows read on PDF pp. 57 and 248. Mavyret tablets and pack are P with SP and QL 3 per day. Epclusa, Harvoni and Vosevi are NP with SP. The Zepatier tier was not cleanly isolated.",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 56-57). Mavyret no longer prints a quantity limit; the generic sofosbuvir-velpatasvir is preferred (QL 1 per day, p. 57).",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "hcv-daa",
@@ -742,15 +747,6 @@
       "accessed": "2026-10-31"
     },
     {
-      "id": "meridian-next11-2026-10",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-next11-2026-10",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -776,6 +772,14 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-30"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

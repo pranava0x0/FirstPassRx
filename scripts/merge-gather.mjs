@@ -9,8 +9,9 @@
 // from an existing guide for the same state (--payers-from), so the roster stays consistent.
 //
 // A topic is merged only when EVERY payer has a record for EVERY class in it: validate()'s
-// count floor rejects partial guides, and a half-merged guide is worse than none (CLAUDE.md).
+// count floor rejects partial guides, and a half-merged guide is worse than none (docs/lessons/gathering.md).
 // Topics that fall short are reported and skipped. Existing guide ids are never overwritten.
+import './fresh-formulary.mjs'
 import { writeValidatedFormulary } from './write-formulary.mjs'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -95,7 +96,7 @@ for (const [topicId, topic] of Object.entries(taxonomy.topics)) {
     const { paSubmission, ...rest } = p // channels were verified per guide; don't copy unchecked
     void paSubmission
     // Link the payer to the document this gather actually read, not the source guide's (a
-    // per-class table like MassHealth's MHDL differs by topic; CLAUDE.md 2026-07-21 note).
+    // per-class table like MassHealth's MHDL differs by topic; docs/lessons/gathering.md 2026-07-21 note).
     // Use the payer's reference that this topic's own records cite most, so it resolves in-guide.
     const cited = records.filter((r) => r.payerId === p.id).flatMap((r) => r.coverageSourceIds)
     const topId = [...new Set(cited)].sort((a, b) => cited.filter((x) => x === b).length - cited.filter((x) => x === a).length)[0]
@@ -106,7 +107,7 @@ for (const [topicId, topic] of Object.entries(taxonomy.topics)) {
   const verified = records.filter((r) => r.verification === 'verified').length
   data.guides.push({
     id: guideId,
-    label: `${STATE} · ${topic.topic}`,
+    label: `${STATE === 'VA' ? 'Virginia' : STATE} · ${topic.topic}`,
     stateCode: STATE,
     region: source.region,
     topicId,

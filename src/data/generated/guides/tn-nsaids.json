@@ -158,13 +158,6 @@
           ]
         },
         {
-          "drug": "Diclofenac 2% solution",
-          "note": "Preferred, PA required (PDL p.4)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
           "drug": "Ketorolac tablets",
           "note": "Preferred, QL only (PDL p.4)",
           "sourceIds": [
@@ -172,7 +165,21 @@
           ]
         },
         {
-          "drug": "Nabumetone; sulindac; indomethacin (IR and ER)",
+          "drug": "Nabumetone",
+          "note": "Preferred, no marker (PDL p.4)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "sulindac",
+          "note": "Preferred, no marker (PDL p.4)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "indomethacin (IR and ER)",
           "note": "Preferred, no marker (PDL p.4)",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
@@ -211,7 +218,7 @@
           ]
         },
         {
-          "drug": "Coxanto (celecoxib)",
+          "drug": "Coxanto (oxaprozin)",
           "outcome": "pa",
           "reason": "PA required (PDL p.4)",
           "sourceIds": [
@@ -702,11 +709,20 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-nsaids-2026-10"
           ]
+        },
+        {
+          "drug": "Diclofenac 2% solution",
+          "outcome": "pa",
+          "reason": "Preferred, PA required (PDL p.4)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL p.4 (NSAIDs; layout mode). Meloxicam tablets preferred with no marker. Sig and strength are standard label dosing, not printed. Combination NSAID/anti-ulcer products (p.4) excluded.",
+      "verificationNote": "Read PDL p.4 (NSAIDs; layout mode). Meloxicam tablets preferred with no marker. Sig and strength are standard label dosing, not printed. Combination NSAID/anti-ulcer products (p.4) excluded. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -764,7 +780,28 @@
           ]
         },
         {
-          "drug": "Etodolac, nabumetone, oxaprozin, sulindac",
+          "drug": "Etodolac",
+          "note": "Tier 2, MT, no PA (page 15)",
+          "sourceIds": [
+            "bcbst-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "nabumetone",
+          "note": "Tier 2, MT, no PA (page 15)",
+          "sourceIds": [
+            "bcbst-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "oxaprozin",
+          "note": "Tier 2, MT, no PA (page 15)",
+          "sourceIds": [
+            "bcbst-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "sulindac",
           "note": "Tier 2, MT, no PA (page 15)",
           "sourceIds": [
             "bcbst-newtopics-2026-10"
@@ -973,9 +1010,17 @@
           ]
         },
         {
-          "drug": "LODINE / LOFENA (brand etodolac)",
+          "drug": "LODINE (brand etodolac)",
           "outcome": "pa",
-          "reason": "Marked \"E\" (LODINE) or \"E QL\" (LOFENA) -- brand not preferred vs. generic etodolac",
+          "reason": "Marked \"E\" (may be excluded) -- brand not preferred; generic etodolac is the covered form",
+          "sourceIds": [
+            "uhc-md-nsaids-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LOFENA (brand diclofenac potassium)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL\" (may be excluded; quantity limit) -- brand not preferred; diclofenac potassium 50 mg is Tier 2",
           "sourceIds": [
             "uhc-md-nsaids-source-2026-07-07"
           ]

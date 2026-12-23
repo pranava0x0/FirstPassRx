@@ -2,10 +2,10 @@ import { preferredLabel } from '../lib/medicationEntries.mjs'
 import { useState } from 'react'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
 import { useGuide } from '../lib/formulary'
-import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
+import { pickCash } from '../lib/cash'
 import { BoglBanner } from './BoglBanner'
 import { AppealAction, PrescribeOptions } from './PrescribeOptions'
-import { coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
+import { conditionalPaItem, coverageDenied, coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
 import { Citations } from './Citations'
 import { GlossaryTerm } from './GlossaryTerm'
 import { CashPriceBoxes } from './CashPriceBoxes'
@@ -30,13 +30,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
   const sources = resolveSources(record.sourceIds)
   const coverageSources = resolveSources(record.coverageSourceIds)
   const primarySource = coverageSources[0]
-  const preferredRequest = preferredPaItem(record)
+  const preferredRequest = preferredPaItem(record) ?? conditionalPaItem(record)
   const displayName = agent.brand ?? agent.inn
-  // The pick's strength picks the matching price and link (a 60 mg pick never shows a 30 mg price).
-  const costPlusHref = costPlusUrl(agent.inn, agent.strength)
-  const goodRxPoint = goodRxPrice(agent.inn, agent.strength)
-  const costPlusPoint = costPlusPrice(agent.inn, agent.strength)
-  const pricesAsOf = pricesCapturedAt(agent.inn)
+  // The pick's strength picks the matching price and link (a 60 mg pick never shows a 30 mg price),
+  // and a brand-over-generic pick never shows its generic's.
+  const cash = pickCash(record)
   const blocked = (record.paRequired ?? []).map((r) => r.drug)
   const firstRequest = record.paRequired.find((item) => item.outcome !== 'nonformulary')
   // "Request PA" in the header opens the first blocked drug's request in place. Scoped to this
@@ -64,7 +62,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
         {/* The answer — minimal. */}
         <div className="highlights">
           <h2 className="recommendation-label">
-            {record.noCoveredAgent ? '4. Coverage' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
+            {record.noCoveredAgent ? '4. Coverage' : coverageDenied(record) ? '4. Not covered on this plan' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
           </h2>
           {/* Verification describes coverage evidence only; it is not clinical guidance. */}
           <p className={`result__provenance is-${record.verification}`}>
@@ -120,6 +118,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </b>
             </span>
           </div>
+          {conditionalPaItem(record) && (
+            <p className="pa-summary">
+              <b>PA for some patients:</b> {record.preferredRestriction}
+            </p>
+          )}
           {blocked.length > 0 ? (
             <p className="pa-summary">
               <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}
@@ -134,13 +137,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </button>}
             </p>
           ) : null}
-          <CashPriceBoxes
-            goodRxHref={goodRxUrl(agent.inn, agent.strength)}
-            goodRx={goodRxPoint}
-            costPlusHref={costPlusHref}
-            costPlus={costPlusPoint}
-            capturedAt={pricesAsOf}
-          />
+          <CashPriceBoxes {...cash} />
           {onCompare && <button className="desk-action" onClick={()=>onCompare(preferredLabel(agent))}>Compare plans</button>}
           {/* Even the first-pass pick needs plan sign-off here: offer the PA request on it too. */}
           {preferredRequest && drugClass ? (
@@ -184,6 +181,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                     listed as excluded or not listed at all; the note above says which. Confirm
                     with the plan before requesting a formulary exception or using a cash price.
                   </li>
+                ) : coverageDenied(record) ? (
+                  <li>
+                    <b>Doctor:</b> this plan does not cover <strong>{displayName}</strong>.{' '}
+                    {record.preferredRestriction ?? 'Ask the plan about a formulary exception before prescribing.'}
+                  </li>
                 ) : coverageUnconfirmed(record) ? (
                   <li>
                     <b>Doctor:</b> this plan's drug list does not confirm coverage for{' '}
@@ -199,6 +201,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                   <li>
                     <b>Doctor:</b> even this first-pass pick needs plan sign-off here:{' '}
                     {record.preferredRestriction}
+                  </li>
+                ) : record.preferredPaConditional && record.preferredRestriction ? (
+                  <li>
+                    <b>Doctor:</b> <strong>{displayName}</strong> needs approval for some patients on
+                    this plan, not all: {record.preferredRestriction}
                   </li>
                 ) : record.preferredRestriction ? (
                   <li>
@@ -223,6 +230,8 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                 <p className="step__body step__body--none">
                   Not applicable: no drug in this class is covered on this plan's list.
                 </p>
+              ) : coverageDenied(record) ? (
+                <p className="step__body step__body--none">Not applicable: this plan does not cover the drug.</p>
               ) : record.stepTherapy ? (
                 <p className="step__body">{record.stepTherapy}</p>
               ) : (

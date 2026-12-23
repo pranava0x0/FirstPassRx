@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { MedicationLookup, PlanComparison } from './MedicationLookup'
 
 afterEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
   vi.unstubAllGlobals()
 })
 
@@ -71,9 +73,10 @@ it.each([
   expect(within(region).queryByText(absent, { selector: 'strong' })).not.toBeInTheDocument()
   expect(region.querySelectorAll('.med-finding')).toHaveLength(1)
   if (drug.includes('625mg')) {
+    // NY Medicaid prints no dose form on these strengths; the row is the plain tablet, at these strengths only.
     const other = (await screen.findByLabelText('Second plan')).closest('section')!
-    expect(within(other).getByText(/Not listed by this plan.*unknown/)).toBeVisible()
-    expect(other.querySelectorAll('.med-finding')).toHaveLength(0)
+    expect(other.querySelectorAll('.med-finding')).toHaveLength(1)
+    expect(other).toHaveTextContent(/PA required.*Listed as: metformin 625 mg, 750 mg/)
   }
 })
 
@@ -147,4 +150,65 @@ it('retains the low Trulicity concentration in Illinois BCBS’s shared-denomina
   const region = screen.getByLabelText('Second plan').closest('section')!
   expect(within(region).getByText(/Listed as:.*0.75\/3\/4.5 mg\/0.5mL/)).toBeVisible()
   expect(within(region).queryByText(/Not listed by this plan.*unknown/)).not.toBeInTheDocument()
+})
+
+it('beside a barrier, names the plan’s own pick with a link to it, and says nothing when the drug is the pick', async () => {
+  const generic = 'Albuterol HFA inhaler (generic)'
+  const pick = 'Ventolin HFA (Albuterol sulfate HFA)'
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [generic]: ['ma-inhalers/saba'], [pick]: ['ma-inhalers/saba'] }) }),
+  )
+  const user = userEvent.setup()
+  render(<MedicationLookup compare={vi.fn()} />)
+  await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: generic }))
+  await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'masshealth')
+  const card = (await screen.findByText('PA required', { selector: 'strong' })).closest('article')!
+  expect(within(card).getByText(/This plan’s pick in this class:/).parentElement).toHaveTextContent(
+    'Ventolin HFA (Albuterol sulfate HFA) · 90 mcg · Brand Preferred, PA-exempt',
+  )
+  // an HFA inhaler was asked about: the dry-powder inhaler and the nebulizer solution are not offered
+  expect(within(card).getByText(/2 more with no PA or step are listed in another form or device/)).toBeVisible()
+  expect(within(card).queryByText(/Also listed with no PA or step/)).toBeNull()
+  expect(within(card).getByRole('link', { name: /^Open this class in By plan\s*:\s*MassHealth/ })).toHaveAttribute(
+    'href',
+    '?guide=ma-inhalers&plan=masshealth&class=saba',
+  )
+  await user.click(screen.getByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: pick }))
+  await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'masshealth')
+  await screen.findByRole('article')
+  expect(screen.queryByText(/This plan’s pick/)).toBeNull()
+})
+
+it('offers the cash price and copay card below the plan cards', async () => {
+  const drug = 'Dovato (dolutegravir-lamivudine)'
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [drug]: ['va-hiv/hiv-art'] }) }))
+  const user = userEvent.setup()
+  render(<MedicationLookup compare={vi.fn()} />)
+  await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: drug }))
+  await user.selectOptions(await screen.findByLabelText('Insurance plan'), 'va-medicaid-ffs')
+  await screen.findByRole('article')
+  const card = screen.getByText('Cash price and copay card').closest('details')!
+  await user.click(within(card).getByText('Cash price and copay card'))
+  expect(within(card).getByRole('link', { name: /GoodRx: \$3,223 for 30 tablets/ })).toBeVisible()
+  expect(within(card).getByRole('link', { name: /ViiVConnect Copay Program/ })).toBeVisible()
+  expect(within(card).getByText(/no commercial plan among the plans shown/)).toBeVisible()
+})
+
+it('says the cash price once, whatever the number of plan cards', async () => {
+  const drug = 'Albuterol HFA inhaler (generic)'
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ [drug]: ['ma-inhalers/saba'] }) }))
+  const user = userEvent.setup()
+  render(<MedicationLookup compare={vi.fn()} />)
+  await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
+  await user.click(screen.getByRole('option', { name: drug }))
+  expect((await screen.findAllByRole('article')).length).toBeGreaterThan(1)
+  // No copay card on file for generic albuterol, so the section is named for what it holds.
+  const sections = screen.getAllByText('Cash price')
+  expect(sections).toHaveLength(1)
+  expect(screen.queryByText('Cash price and copay card')).toBeNull()
+  expect(sections[0]!.closest('article')).toBeNull()
 })

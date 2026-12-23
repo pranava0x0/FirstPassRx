@@ -87,7 +87,7 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "5 mg tablet",
-        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily (label).",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg two to three times daily (label).",
         "sigShort": "5 mg BID-TID",
         "plainSig": "One pill two or three times a day."
       },
@@ -178,7 +178,24 @@
           ]
         },
         {
-          "drug": "Oxybutynin 2.5 mg tablet; Oxytrol (oxybutynin) patch",
+          "drug": "Oxybutynin 2.5 mg tablet",
+          "outcome": "pa",
+          "reason": "Not preferred; PA required (PDL p.15)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "criteria": [
+            "Non-preferred bladder relaxant: failed, contraindicated, or intolerant to the preferred bladder relaxant preparations.",
+            "Therapeutic duplication with another urinary antispasmodic: titrating or tapering from it, or a literature-supported medical reason for concurrent use.",
+            "Quantity above the quantity limit: Quantity Limits chapter criteria also apply."
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "pa-medicaid-pa-criteria-bladder-relaxant-2026-11"
+          ]
+        },
+        {
+          "drug": "Oxytrol (oxybutynin) patch",
           "outcome": "pa",
           "reason": "Not preferred; PA required (PDL p.15)",
           "sourceIds": [
@@ -424,7 +441,7 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "5 mg tablet",
-        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily (label).",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg two to three times daily (label).",
         "sigShort": "5 mg BID-TID",
         "plainSig": "One pill two or three times a day."
       },
@@ -485,50 +502,127 @@
     {
       "classId": "oab-antimuscarinic",
       "preferredAgent": {
-        "inn": "Solifenacin succinate",
-        "brand": "Vesicare",
+        "inn": "Oxybutynin chloride",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "5 mg tablet",
-        "sig": "5 mg once daily; may increase to 10 mg (label).",
-        "sigShort": "5 mg QD",
-        "plainSig": "One pill a day."
+        "strength": "5 mg immediate-release tablet",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg two to three times daily (label).",
+        "sigShort": "5 mg BID-TID",
+        "plainSig": "One pill two or three times a day."
       },
-      "preferredRestriction": "Solifenacin (generic and Vesicare) is the only antimuscarinic on the pages read, listed Tier 3 with no PA flag. Oxybutynin, tolterodine, trospium, darifenacin and fesoterodine did not appear; absence is not treated as exclusion. Tier 3 non-formulary: covered only on open or 3-tier incentive designs, not closed formularies.",
+      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier 3 / Non-Formulary Drug",
+      "tier": "Tier 1 / Formulary Generic Drug",
       "alternatives": [
         {
-          "drug": "Vesicare Oral Tablet",
-          "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
+          "drug": "Oxybutynin chloride ER tablet",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
           "sourceIds": [
-            "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Tolterodine tablet",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Tolterodine ER capsule",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Fesoterodine ER tablet",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Gelnique (oxybutynin gel)",
+          "note": "Tier 2 / Formulary Brand Drug; quantity limit",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Vesicare Ls Oral Suspension",
-          "outcome": "pa",
-          "reason": "PA required per Highmark drug search (Tier 3 / Non-Formulary Drug); listed forms: Suspension 1 mg/mL; quantity limit also flagged",
+          "drug": "Solifenacin succinate tablet",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+          ]
+        },
+        {
+          "drug": "Vesicare (solifenacin)",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+          ]
+        },
+        {
+          "drug": "Vesicare LS oral suspension",
+          "outcome": "pa",
+          "reason": "Prior authorization and a quantity limit; Tier 3 / Non-Formulary on the Highmark drug search",
+          "sourceIds": [
+            "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+          ]
+        },
+        {
+          "drug": "Trospium tablet",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Toviaz (fesoterodine)",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Oxytrol patch (oxybutynin)",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
+          ]
+        },
+        {
+          "drug": "Ditropan XL (oxybutynin)",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-oab-smooth-muscle-2026-12"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Browse pages read: Urinary antispasmodic (antichol., m3 selective) and Urinary antispasmodic (anticholinergics, non-selective). Hyoscyamine products (Tier 1) are GI/bladder antispasmodics, not in this class, and were excluded. [Sonnet check 2026-10-28: solifenacin succinate 5 mg made the pick (Tier 3, no PA); removed noCoveredAgent; partial because Highmark labels Tier 3 'Non-Formulary Drug' and other antimuscarinics were not found.] [Sonnet cross-check 2026-10-29: closed-formulary caveat added, as on the DORA record]",
+      "verification": "verified",
+      "verificationNote": "Highmark drug search, two class pages: smooth muscle relaxants lists oxybutynin 5 mg tablet, oxybutynin ER, tolterodine and fesoterodine as Tier 1 with no restriction note; the M3-selective page lists solifenacin and Vesicare as Tier 3 / Non-Formulary. [Audit 2026-12-22: the pick was non-formulary; the smooth muscle relaxant class page lists oxybutynin 5 mg as Tier 1] [Audit 2026-12-23: the row carries the Prior Authorization and Quantity Limit icons (Codex review, PR 54)] [Audit 2026-12-23: the Gelnique row carries the Quantity Limit icon]",
       "sourceIds": [
+        "highmark-bcbs-oab-smooth-muscle-2026-12",
         "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
       ],
       "coverageSourceIds": [
-        "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+        "highmark-bcbs-oab-smooth-muscle-2026-12"
       ],
       "restrictionSourceIds": [
-        "highmark-bcbs-next11-2026-10-b-urinary-antispasmodic-antichol-m-3-muscarinic-selective-bladder"
+        "highmark-bcbs-oab-smooth-muscle-2026-12"
       ],
-      "lastReviewed": "2026-10-28",
+      "lastReviewed": "2026-12-22",
       "payerId": "highmark-bcbs"
     },
     {
@@ -642,6 +736,14 @@
       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/providers/pharmacy-services/documents/clinical-guidelines-sw-pdl/Bladder%20Relaxant%20Preparations%2001.03.22.pdf",
       "accessed": "2026-11-02",
       "effectiveDate": "2022-01-03"
+    },
+    {
+      "id": "highmark-bcbs-oab-smooth-muscle-2026-12",
+      "label": "Highmark Drug Search, Genitourinary Therapy > Urinary Antispasmodic - Smooth Muscle Relaxants (class browse page)",
+      "publisher": "Highmark Blue Cross Blue Shield",
+      "type": "payer",
+      "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&drugSortBy=brand&drugSortOrder=asc&targetScreen=3&drugBrandListBaseTC=genitourinary+therapy%7curinary+antispasmodic+-+smooth+muscle+relaxants",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

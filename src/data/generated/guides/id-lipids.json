@@ -300,15 +300,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
-      "alternatives": [
-        {
-          "drug": "REPATHA SureClick, syringe (evolocumab)",
-          "note": "Preferred, no PA, with PC (criteria for a preferred agent, PDL p. 29): chart notes documenting HeFH, HoFH or ASCVD; failure to reach 50% LDL-C reduction or goal after at least 12 weeks of a maximally tolerated high-intensity statin plus ezetimibe; used with other lipid-lowering agents; prescribed by or with a cardiologist, lipidologist or endocrinologist",
-          "sourceIds": [
-            "id-medicaid-pdl-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "LEQVIO (inclisiran)",
@@ -325,11 +317,20 @@
           "sourceIds": [
             "id-medicaid-pdl-2026-07"
           ]
+        },
+        {
+          "drug": "REPATHA SureClick, syringe (evolocumab)",
+          "outcome": "pa",
+          "reason": "Preferred, with criteria for a preferred agent (PC, PDL p. 29): submit chart notes documenting HeFH, HoFH or ASCVD; LDL-C goal or 50% reduction not reached after at least 12 weeks of a maximally tolerated high-intensity statin plus ezetimibe; used with other lipid-lowering agents; prescribed by or with a cardiologist, lipidologist or endocrinologist.",
+          "sourceIds": [
+            "id-medicaid-pdl-2026-07"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 29 (PCSK9 Inhibitors). PRALUENT is preferred with no code; the class-level 'Link to PCSK9 Inhibitors Form' is not a PA on a preferred agent. REPATHA sureclick/syringe is preferred and carries PC (criteria for a preferred agent, p. 1), so it is an alternative with its criteria, not a PA item. LEQVIO is not preferred and coded PAD (medical benefit only); REPATHA pushtronex is not preferred. Praluent's 75 mg/mL pen is the label starting dose. [Review 2026-12-22: Moved Repatha SureClick from paRequired to alternatives with its PC criteria; Praluent carries no PC code.]",
+      "verificationNote": "PDL p. 29 (PCSK9 Inhibitors). PRALUENT is preferred with no code; the class-level 'Link to PCSK9 Inhibitors Form' is not a PA on a preferred agent. REPATHA sureclick/syringe is preferred and carries PC (criteria for a preferred agent, p. 1), so it is listed with the barriers. LEQVIO is not preferred and coded PAD (medical benefit only); REPATHA pushtronex is not preferred. Praluent's 75 mg/mL pen is the label starting dose. [Audit 2026-12-22: Repatha SureClick needs chart notes (PC, p. 29)]",
       "sourceIds": [
         "id-medicaid-pdl-2026-07"
       ],
@@ -549,9 +550,9 @@
         "brand": "Repatha",
         "genericAvailable": false,
         "strength": "140 mg/mL",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -722,10 +723,10 @@
         "inn": "Evolocumab",
         "brand": "Repatha",
         "genericAvailable": false,
-        "strength": "140 mg/mL (SureClick pen, syringe); 420 mg/3.5 mL (Pushtronex wearable injector)",
-        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-        "sigShort": "140 mg SC q2wk or 420 mg qmo",
-        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+        "strength": "140 mg/mL (SureClick pen, syringe)",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+        "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
       "preferredRestriction": "PA required (page 50); QL 3 per 28 days for SureClick and syringe (3.5 per 28 days for Pushtronex)",
       "boglActive": false,

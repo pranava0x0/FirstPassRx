@@ -105,7 +105,7 @@
         "sigShort": "40 mg SC q2wk (per indication)",
         "plainSig": "A shot every 2 weeks; starting doses depend on the condition."
       },
-      "preferredRestriction": "Age limit (AL, PDL p. 35).",
+      "preferredRestriction": "ICD-10 diagnosis code for an FDA-approved indication required (PDL p. 36). Age limit (AL, PDL p. 35).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -255,7 +255,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on PDL pp. 35-36 (CYTOKINE and CAM ANTAGONISTS, TNF-BLOCKERS). Pick is the unbranded adalimumab-adbm 100 mg/mL pen (preferred, AL, p. 35); the ICD-10 documentation criteria printed for preferred TNF agents (p. 36) apply to the pick but are not written into preferredRestriction, since they are not a PA, step, age or quantity edit. Brand Cyltezo is non-preferred while the unbranded adalimumab-adbm is preferred, so no BOGL. The PDL prints SIMLANDI (CF) twice: a preferred PEN KIT line (p. 35) and a non-preferred KIT line (p. 36); the preferred line is listed as an alternative and the non-preferred line is not listed separately. Quallent-labelled adalimumab-adbm lines are non-preferred (p. 35). Infliximab IV is not printed here. The non-preferred list has more than 15 items; 15 are listed; list capped at 15.",
+      "verificationNote": "Read on PDL pp. 35-36 (CYTOKINE and CAM ANTAGONISTS, TNF-BLOCKERS). Pick is the unbranded adalimumab-adbm 100 mg/mL pen (preferred, AL, p. 35); the ICD-10 documentation criteria printed for preferred TNF agents (p. 36) apply to the pick. Brand Cyltezo is non-preferred while the unbranded adalimumab-adbm is preferred, so no BOGL. The PDL prints SIMLANDI (CF) twice: a preferred PEN KIT line (p. 35) and a non-preferred KIT line (p. 36); the preferred line is listed as an alternative and the non-preferred line is not listed separately. Quallent-labelled adalimumab-adbm lines are non-preferred (p. 35). Infliximab IV is not printed here. The non-preferred list has more than 15 items; 15 are listed; list capped at 15. [Audit 2026-12-22: preferred TNF agents need an ICD-10 diagnosis code (p. 36)]",
       "sourceIds": [
         "ne-medicaid-pdl-2026-12"
       ],
@@ -273,7 +273,7 @@
       "preferredAgent": {
         "inn": "Ixekizumab (Taltz)",
         "brand": "Taltz",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "80 mg/mL autoinjector",
         "sig": "Plaque psoriasis: 160 mg subcutaneously once, then 80 mg every 2 weeks through week 12, then 80 mg every 4 weeks. Psoriatic arthritis or ankylosing spondylitis: 160 mg once, then 80 mg every 4 weeks (use the psoriasis schedule if PsA coexists with moderate-to-severe plaque psoriasis) (label).",
         "sigShort": "160 mg, then 80 mg q2wk to wk 12 (PsO) or q4wk (PsA/AS)",
@@ -283,22 +283,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
-      "alternatives": [
-        {
-          "drug": "PYZCHIVA (ustekinumab-ttwe, Stelara biosimilar) syringe",
-          "note": "Preferred, AL,CL (p. 34). Class criteria: trial and failure of a preferred TNF blocker with the same indication",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
-        },
-        {
-          "drug": "STEQEYMA (ustekinumab-stba) syringe",
-          "note": "Preferred, AL,CL (p. 34). Same TNF-blocker trial criteria as Pyzchiva",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "COSENTYX (secukinumab)",
@@ -419,11 +404,29 @@
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ]
+        },
+        {
+          "drug": "PYZCHIVA (ustekinumab-ttwe, Stelara biosimilar) syringe",
+          "outcome": "step",
+          "reason": "Preferred, AL,CL (p. 34). Class criteria: trial and failure of a preferred TNF blocker with the same indication",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "STEQEYMA (ustekinumab-stba) syringe",
+          "outcome": "step",
+          "reason": "Preferred, AL,CL (p. 34). Same TNF-blocker trial criteria as Pyzchiva",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on PDL p. 34 (CYTOKINE and CAM ANTAGONISTS, IL-6/IL-17/IL-23 blocks). Taltz is the only preferred IL-17 agent, carries AL only, and is the lowest-barrier preferred pick. The IL-23 preferred ustekinumab biosimilars carry CL (trial of a TNF blocker first) and are listed as alternatives. Tremfya, Skyrizi and Stelara are non-preferred. The IL-6/IL-23 criteria block on p. 34 prints the ICD-10 requirement for preferred agents; it is not restated on the pick. The ustekinumab vial and syringe rows are listed in one record each; the non-preferred IL-17/IL-23 list has more than 15 printed items; 15 are listed; list capped at 15.",
+      "verificationNote": "Read on PDL p. 34 (CYTOKINE and CAM ANTAGONISTS, IL-6/IL-17/IL-23 blocks). Taltz is the only preferred IL-17 agent, carries AL only, and is the lowest-barrier preferred pick. The IL-23 preferred ustekinumab biosimilars carry CL (trial of a TNF blocker first) and are listed as alternatives. Tremfya, Skyrizi and Stelara are non-preferred. The IL-6/IL-23 criteria block on p. 34 prints the ICD-10 requirement for preferred agents; it is not restated on the pick. The ustekinumab vial and syringe rows are listed in one record each; the non-preferred IL-17/IL-23 list has more than 15 printed items; 15 are listed; list capped at 15. [Audit 2026-12-22: ixekizumab has no generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "ne-medicaid-pdl-2026-12"
       ],
@@ -442,7 +445,7 @@
         "inn": "Tofacitinib",
         "brand": "Xeljanz",
         "genericAvailable": true,
-        "strength": "5 mg",
+        "strength": "5 mg tablet",
         "sig": "RA/PsA: 5 mg twice daily. Ulcerative colitis: 10 mg twice daily for 8 weeks (one 10 mg tablet per dose), then 5 mg twice daily (label).",
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
@@ -532,19 +535,11 @@
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ]
-        },
-        {
-          "drug": "SOTYKTU (deucravacitinib) tablet",
-          "outcome": "pa",
-          "reason": "Not preferred (p. 37); prior authorization required: failed a trial of TWO preferred agents within the entire drug class, or a diagnosis for which no preferred agent has FDA approval",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read p. 35 (JAK-INHIBITORS CL, column positions by x) and p. 37. Every JAK inhibitor is printed in the not-preferred column on p. 35, so no JAK inhibitor is preferred and the pick is tofacitinib (Xeljanz) 5 mg tablet, the lowest-barrier labelled start for RA. Its barrier is the p. 35 JAK criteria. Otezla (apremilast, PDE4) is not a JAK inhibitor and is not used in this class. Leqselvi, Lisraya and Litfulo (alopecia) are printed on p. 35 but are outside the class description. Sotyktu (TYK2) is printed not preferred on p. 37. [Review 2026-12-22: pick changed from Otezla (a PDE4 inhibitor, preferred on p. 37) to tofacitinib; tofacitinib tablet rows removed from the PA list so the pick is not in its own list; Sotyktu (p. 37) added.]",
+      "verificationNote": "Read p. 35 (JAK-INHIBITORS CL, column positions by x) and p. 37. Every JAK inhibitor is printed in the not-preferred column on p. 35, so no JAK inhibitor is preferred and the pick is tofacitinib (Xeljanz) 5 mg tablet, the lowest-barrier labelled start for RA. Its barrier is the p. 35 JAK criteria. Otezla (apremilast, PDE4) is not a JAK inhibitor and is not used in this class. Leqselvi, Lisraya and Litfulo (alopecia) are printed on p. 35 but are outside the class description. Sotyktu (TYK2) is printed not preferred on p. 37. [Review 2026-12-22: pick changed from Otezla (a PDE4 inhibitor, preferred on p. 37) to tofacitinib; tofacitinib tablet rows removed from the PA list so the pick is not in its own list; Sotyktu (p. 37) added.] [Audit 2026-12-23: name the dose form of the tofacitinib pick so it groups with the tablet]",
       "sourceIds": [
         "ne-medicaid-pdl-2026-12"
       ],

@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Formulary: Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
@@ -195,127 +195,188 @@
         "sigShort": "per label, QD-type ER",
         "plainSig": "Once-a-day ER stimulant pill, dosed as the label says."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
-          "drug": "Concerta (methylphenidate ER OSM)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Ritalin (methylphenidate IR tablet)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Methylphenidate IR tablet (generic for Ritalin)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Methylin oral solution (methylphenidate)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Methylphenidate oral solution (generic for Methylin)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Focalin / Focalin XR (dexmethylphenidate)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Dexmethylphenidate HCl tablet and ER capsule (generic Focalin/XR)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Daytrana (methylphenidate transdermal patch)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Daytrana (methylphenidate transdermal patch)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the closed stimulant class (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Concerta (methylphenidate ER brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Ritalin and Ritalin LA (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Methylin oral solution (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Focalin and Focalin XR (brand dexmethylphenidate)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL).",
+      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.37] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: the state PDL prints no quantity limit for stimulants] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "va-medicaid-ffs"
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "stimulant-amph",
       "preferredAgent": {
         "inn": "Amphetamine-dextroamphetamine (mixed amphetamine salts, IR tablet)",
-        "brand": "Adderall",
+        "brand": null,
         "genericAvailable": true,
         "strength": "5 mg tablet (immediate-release)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label, BID-type IR",
         "plainSig": "Mixed amphetamine stimulant tablet, dosed as the label says."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
-          "drug": "Adderall XR (amphetamine-dextroamphetamine ER capsule)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR type)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Dexedrine (dextroamphetamine ER capsule)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Dextroamphetamine sulfate ER (generic for Dexedrine)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Zenzedi (dextroamphetamine sulfate tablet)",
-          "note": "Listed, AL; no PA (PDL p.2)",
+          "drug": "Dextroamphetamine sulfate tablet (generic for Zenzedi)",
+          "note": "Preferred on the Virginia PDL; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Vyvanse (lisdexamfetamine) capsule",
+          "note": "Preferred brand capsule; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Vyvanse (lisdexamfetamine) capsule",
+          "drug": "Zenzedi (dextroamphetamine tablet, brand)",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Adderall XR (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.36).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Dexedrine capsule ER (brand dextroamphetamine)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.36).",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand amphetamine products are non-preferred in a closed class (Virginia PDL p.36); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: brand Adderall IR is not preferred (Virginia PDL p.36); the preferred product is the generic amphetamine salts tablet] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: the state PDL prints no quantity limit for stimulants] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "va-medicaid-ffs"
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -331,39 +392,46 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
-          "drug": "Intuniv (guanfacine hydrochloride ER 24-hour tablet)",
-          "note": "Listed, AL; no PA (PDL p.2)",
+          "drug": "Guanfacine ER tablet (1, 2, 3, 4 mg; generic Intuniv type)",
+          "note": "Preferred generic (Virginia PDL p.37)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Clonidine hydrochloride ER 12-hour tablet (Kapvay type)",
+          "note": "Preferred nonstimulant on the Virginia PDL (10/1/2026, p.38). The 11/1/2026 list differs (p.2); confirm if a claim rejects",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Clonidine hydrochloride ER 12-hour tablet (Kapvay type)",
+          "drug": "Intuniv (guanfacine ER brand)",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.38).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Intuniv is non-preferred (Virginia PDL p.37); generic guanfacine ER is preferred] [Audit 2026-12-23: the Virginia PDL (p.38) lists clonidine ER as preferred, although the 11/1/2026 list prints an authorization flag] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
       "payerId": "va-medicaid-ffs"
     },
@@ -378,99 +446,159 @@
         "sigShort": "per label, QD-type ER",
         "plainSig": "Once-a-day ER stimulant pill, dosed as the label says."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred Drug List; authorization depends on age (PDL states no tiers)",
       "alternatives": [
         {
-          "drug": "Concerta (methylphenidate ER OSM)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Ritalin (methylphenidate IR tablet)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Methylin oral solution (methylphenidate)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Focalin / Focalin XR (dexmethylphenidate)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
-          ]
-        },
-        {
           "drug": "Daytrana (methylphenidate transdermal patch)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "note": "Listed, AL; QL (list p.3); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Methylphenidate IR tablet (generic for Ritalin)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Methylphenidate oral solution (generic for Methylin)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Dexmethylphenidate HCl tablet and ER capsule (generic Focalin/XR)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Concerta (methylphenidate ER brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Ritalin and Ritalin LA (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Methylin oral solution (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Focalin and Focalin XR (brand dexmethylphenidate)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.]",
+      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Daytrana is on page 3 of Anthem's list] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "anthem-healthkeepers-plus"
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "stimulant-amph",
       "preferredAgent": {
         "inn": "Amphetamine-dextroamphetamine (mixed amphetamine salts, IR tablet)",
-        "brand": "Adderall",
+        "brand": null,
         "genericAvailable": true,
         "strength": "5 mg tablet (immediate-release)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label, BID-type IR",
         "plainSig": "Mixed amphetamine stimulant tablet, dosed as the label says."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred Drug List; authorization depends on age (PDL states no tiers)",
       "alternatives": [
         {
-          "drug": "Adderall XR (amphetamine-dextroamphetamine ER capsule)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR type)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
           ]
         },
         {
-          "drug": "Dexedrine (dextroamphetamine ER capsule)",
-          "note": "Listed, AL; QL; no PA (PDL p.2)",
+          "drug": "Dextroamphetamine sulfate ER (generic for Dexedrine)",
+          "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
           ]
         },
         {
-          "drug": "Zenzedi (dextroamphetamine sulfate tablet)",
-          "note": "Listed, AL; no PA (PDL p.2)",
+          "drug": "Dextroamphetamine sulfate tablet (generic for Zenzedi)",
+          "note": "Covered; age limit, no quantity limit on Anthem's list; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Dexedrine ER capsule 15 mg (brand dextroamphetamine)",
+          "note": "Preferred on Anthem's own export with a quantity limit, unlike the state list; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
           ]
         }
       ],
@@ -478,27 +606,65 @@
         {
           "drug": "Vyvanse (lisdexamfetamine) capsule",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "PA on Anthem's own export. The Virginia PDL lists the brand capsule as preferred, with authorization from age 18 and under 4 (p.36-37).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Zenzedi (dextroamphetamine tablet, brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Adderall XR (brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.36).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Dexedrine ER capsule 10 mg (brand dextroamphetamine)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.36; Anthem's own export)",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01",
+            "va-adhd-anthem-healthkeepers-plus-export"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand amphetamine products are non-preferred in a closed class (Virginia PDL p.36); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Anthem's export prefers brand Dexedrine ER 15 mg but not 10 mg] [Audit 2026-12-23: brand Adderall IR is not preferred (Virginia PDL p.36); the preferred product is the generic amphetamine salts tablet] [Audit 2026-12-23: no quantity limit on dextroamphetamine tablets on Anthem's list or export] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01",
+        "va-adhd-anthem-healthkeepers-plus-export"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01",
+        "va-adhd-anthem-healthkeepers-plus-export"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01",
+        "va-adhd-anthem-healthkeepers-plus-export"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "anthem-healthkeepers-plus"
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -517,10 +683,10 @@
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
       "alternatives": [
         {
-          "drug": "Intuniv (guanfacine hydrochloride ER 24-hour tablet)",
-          "note": "Listed, AL; no PA (PDL p.2)",
+          "drug": "Guanfacine ER tablet (1, 2, 3, 4 mg; generic Intuniv type)",
+          "note": "Preferred generic (Virginia PDL p.37)",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         }
       ],
@@ -532,21 +698,33 @@
           "sourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ]
+        },
+        {
+          "drug": "Intuniv (guanfacine ER brand)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.38).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Intuniv is non-preferred (Virginia PDL p.37); generic guanfacine ER is preferred] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
       "payerId": "anthem-healthkeepers-plus"
     },
@@ -730,58 +908,65 @@
         "sigShort": "As directed",
         "plainSig": "Take it the way your prescriber tells you."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 1 (generic)",
       "alternatives": [
         {
           "drug": "Methylphenidate ER (OSM) tablet (generic for Concerta)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Methylphenidate ER tablet (generic)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Methylphenidate ER (diffus) tablet (generic)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Methylphenidate oral solution (generic for Methylin)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Dexmethylphenidate IR (generic for Focalin)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Dexmethylphenidate ER capsule (generic for Focalin XR)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 1; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Daytrana (methylphenidate patch, brand)",
-          "note": "Tier 2; QL; AL, no PA (PDF p.82)",
+          "note": "Tier 2; QL; AL (UHC PDF p.81); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -789,7 +974,7 @@
         {
           "drug": "Concerta (methylphenidate ER-OSM, brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -797,7 +982,7 @@
         {
           "drug": "Cotempla XR-ODT",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -813,7 +998,7 @@
         {
           "drug": "Azstarys",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -821,7 +1006,7 @@
         {
           "drug": "Jornay PM",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -829,7 +1014,7 @@
         {
           "drug": "Focalin and Focalin XR (brand, dexmethylphenidate)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -837,7 +1022,7 @@
         {
           "drug": "Methylin (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -845,7 +1030,7 @@
         {
           "drug": "Methylphenidate patch (generic for Daytrana)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.82)",
+          "reason": "PA required (PDF p.81)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -853,7 +1038,7 @@
         {
           "drug": "Ritalin (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -861,7 +1046,7 @@
         {
           "drug": "Ritalin LA and generic methylphenidate LA",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -869,15 +1054,15 @@
         {
           "drug": "Metadate CD and generic methylphenidate CD",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF pp.81-82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
         },
         {
-          "drug": "Methylphenidate ER (XR) and 24-hour generics",
+          "drug": "Methylphenidate ER (XR) capsule (generic for Aptensio XR)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -885,7 +1070,7 @@
         {
           "drug": "Methylphenidate chewable (generic)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -893,7 +1078,7 @@
         {
           "drug": "Quillichew ER and Quillivant XR",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -901,7 +1086,7 @@
         {
           "drug": "Relexxii 18-72 mg (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required; the 45 mg tablet is listed without it (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -909,18 +1094,23 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF pp.81-83 (printed 59-61). Preferred pick: generic methylphenidate IR tablet (generic for Ritalin), Tier 1, QL and AL flags only, no PA. Tier shown is the generic tier. QL/AL are not PA. AL = age limit per PDL legend; the age threshold is not stated. Strength and sig are not printed in the PDL, so standard label dosing is used. Brands absent from this list are not inferred as excluded because the PDL does not say it is complete.",
+      "verificationNote": "Read PDF pp.81-83 (printed 59-61). Preferred pick: generic methylphenidate IR tablet (generic for Ritalin), Tier 1, QL and AL flags only, no PA. Tier shown is the generic tier. QL/AL are not PA. AL = age limit per PDL legend; the age threshold is not stated. Strength and sig are not printed in the PDL, so standard label dosing is used. Brands absent from this list are not inferred as excluded because the PDL does not say it is complete. [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.81-82: generic methylphenidate ER 24-hour tablets are preferred; only the XR capsule row needs PA] [Audit 2026-12-23: UnitedHealthcare page numbers corrected; Relexxii 45 mg is listed without PA]",
       "sourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "uhc-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "stimulant-amph",
@@ -933,37 +1123,41 @@
         "sigShort": "As directed",
         "plainSig": "Take it the way your prescriber tells you."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Tier 1 (generic)",
       "alternatives": [
         {
           "drug": "Amphetamine-dextroamphetamine ER (generic for Adderall XR)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.81)",
+          "note": "Tier 1; QL; AL (UHC PDF p.80); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Dextroamphetamine sulfate ER (generic for Dexedrine)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.81)",
+          "note": "Tier 1; QL; AL (UHC PDF p.80); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Dextroamphetamine sulfate tablet 15, 2.5, 20, 30, 7.5 mg (generic for Zenzedi)",
-          "note": "Tier 1; QL; AL, no PA (PDF p.81)",
+          "note": "Tier 1; QL; AL (UHC PDF p.80); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Vyvanse capsule (brand, lisdexamfetamine)",
-          "note": "Tier 2; QL; AL, no PA (PDF p.81)",
+          "note": "Tier 2; QL; AL (UHC PDF p.80); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "uhc-community-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -971,7 +1165,7 @@
         {
           "drug": "Adderall (brand) and Adderall XR (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -979,7 +1173,7 @@
         {
           "drug": "Lisdexamfetamine dimesylate (generic for Vyvanse)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -987,7 +1181,7 @@
         {
           "drug": "Vyvanse chewable (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -995,7 +1189,7 @@
         {
           "drug": "Dextroamphetamine tablet 10 and 5 mg (generic for Zenzedi)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1003,7 +1197,7 @@
         {
           "drug": "Zenzedi (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1011,7 +1205,7 @@
         {
           "drug": "Dexedrine (brand, dextroamphetamine ER)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1019,7 +1213,7 @@
         {
           "drug": "Dextroamphetamine oral solution and Procentra (brand/generic)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1027,7 +1221,7 @@
         {
           "drug": "Amphetamine sulfate (generic) and Evekeo (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1035,7 +1229,7 @@
         {
           "drug": "Amphetamine ER ODT (generic) and Adzenys XR-ODT (brand)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1043,15 +1237,31 @@
         {
           "drug": "Mydayis (brand) and amphetamine 3-bead ER (generic)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
         },
         {
-          "drug": "Dyanavel XR, Xelstrym, Methamphetamine (generic)",
+          "drug": "Dyanavel XR",
           "outcome": "pa",
-          "reason": "PA required (PDF p.81)",
+          "reason": "PA required (PDF p.80)",
+          "sourceIds": [
+            "uhc-community-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Xelstrym",
+          "outcome": "pa",
+          "reason": "PA required (PDF p.80)",
+          "sourceIds": [
+            "uhc-community-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Methamphetamine (generic)",
+          "outcome": "pa",
+          "reason": "PA required (PDF p.80)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1059,18 +1269,23 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p.81 (printed 59). Preferred pick: generic mixed amphetamine salts IR (generic for Adderall), Tier 1, QL and AL flags only, no PA. Strength and sig are not printed in the PDL, so standard label dosing is used. AL = age limit per PDL legend; age threshold not stated. Generic lisdexamfetamine carries PA while brand Vyvanse does not; it is listed in paRequired, and the brand is listed as a covered alternative. Brands absent from this list are not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed in PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDF p.81 (printed 59). Preferred pick: generic mixed amphetamine salts IR (generic for Adderall), Tier 1, QL and AL flags only, no PA. Strength and sig are not printed in the PDL, so standard label dosing is used. AL = age limit per PDL legend; age threshold not stated. Generic lisdexamfetamine carries PA while brand Vyvanse does not; it is listed in paRequired, and the brand is listed as a covered alternative. Brands absent from this list are not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed in PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: UnitedHealthcare page numbers corrected]",
       "sourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "uhc-community-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "uhc-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -1147,90 +1362,156 @@
         "sigShort": "5 mg BID, titrate",
         "plainSig": "One pill before breakfast and one before lunch; the dose goes up slowly."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
-          "note": "Preferred; quantity limit flag set",
+          "note": "Preferred; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Methylphenidate HCl oral solution",
-          "note": "Preferred; quantity limit flag set",
+          "note": "Preferred; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Dexmethylphenidate HCl tablet and ER capsule (generic Focalin/XR)",
-          "note": "Preferred; quantity limit flag set",
+          "note": "Preferred; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Methylphenidate HCl ER (OSM) 45 mg, 63 mg and 72 mg tablets",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Concerta (methylphenidate ER brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Ritalin and Ritalin LA (brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Focalin and Focalin XR (brand dexmethylphenidate)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Methylphenidate ER (CD, LA, XR) capsules",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
-          "drug": "Jornay PM, Aptensio XR, Cotempla XR-ODT, QuilliChew ER, Azstarys",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "drug": "Jornay PM",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Aptensio XR",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Cotempla XR-ODT",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "QuilliChew ER",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Azstarys",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Methylphenidate transdermal patch (generic Daytrana type)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. All methylphenidate-family rows show prior_authorization=false and step_therapy=false. Preferred rows are generic methylphenidate IR tablet/solution, methylphenidate ER (OSM), and dexmethylphenidate IR/ER; quantity limit flag set but values not in export. Brand Concerta, Ritalin and Focalin are non-preferred. Sig and strength are standard label dosing, not printed in the export.",
+      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. All methylphenidate-family rows show prior_authorization=false and step_therapy=false. Preferred rows are generic methylphenidate IR tablet/solution, methylphenidate ER (OSM), and dexmethylphenidate IR/ER; quantity limit flag set but values not in export. Brand Concerta, Ritalin and Focalin are non-preferred. Sig and strength are standard label dosing, not printed in the export. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): OSM 45/63/72 mg State PDL Non-Preferred (18/27/36/54 mg preferred)] [Audit 2026-12-23: cited the 10/1/2026 PDL in place of the April edition] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "aetna-better-health"
+      "lastReviewed": "2026-12-23",
+      "payerId": "aetna-better-health",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "stimulant-amph",
@@ -1243,104 +1524,156 @@
         "sigShort": "5 mg QD-BID, titrate",
         "plainSig": "One pill in the morning (and sometimes one more 4 to 6 hours later); the dose goes up slowly."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for age 18 and older and under 4 (Virginia PDL 10/1/2026, p.36).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "Dextroamphetamine sulfate tablet (IR) and ER capsule",
-          "note": "Preferred; quantity limit flag set",
+          "note": "Preferred; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR type)",
-          "note": "Preferred; quantity limit flag set",
+          "note": "Preferred; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Vyvanse (lisdexamfetamine) capsule, brand",
-          "note": "Preferred; quantity limit flag set. The generic lisdexamfetamine capsule is listed Non-Preferred, so the plan prefers the brand over that generic. This is a brand-preferred pattern; AB-rating of the generic is not stated in the export.",
+          "note": "Preferred brand; quantity limit. The generic capsule is not preferred; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Adderall IR and Adderall XR (brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Lisdexamfetamine dimesylate capsule (generic) and chewable tablet",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Vyvanse chewable tablet (brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Evekeo and amphetamine sulfate tablet",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Dexedrine capsule ER (brand dextroamphetamine)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Zenzedi (dextroamphetamine tablet, brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
-          "drug": "Adzenys XR-ODT, Dyanavel XR, Mydayis, Xelstrym patch",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "drug": "Adzenys XR-ODT",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Dyanavel XR",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
+          ]
+        },
+        {
+          "drug": "Mydayis",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Xelstrym patch",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Amphetamine ER dispersible tablet (generic Adzenys type)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Preferred amphetamine rows are generic mixed amphetamine salts IR and ER, dextroamphetamine IR and ER, and brand Vyvanse capsule. All have prior_authorization=false, step_therapy=false; quantity limit flag set on preferred rows only. Class default is the generic (boglActive false). Vyvanse brand-over-generic pattern recorded in alternatives. Sig and strength are standard label dosing. [Sonnet check 2026-10-21: re-queried export: Vyvanse capsule brand is Preferred (8 rows) while generic lisdexamfetamine capsule is State PDL Non-Preferred (141 rows), so the plan does favor the brand there; preferredAgent is generic mixed amphetamine salts (Preferred, no PA), not Vyvanse, so boglActive stays false per rule.] [Audit 2026-11-02: pick strength 10 mg tablet -> 5 mg tablet: the label sig starts at 5 mg and that tablet exists (scripts/check-dose-strength.mjs, reviewed)]",
+      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Preferred amphetamine rows are generic mixed amphetamine salts IR and ER, dextroamphetamine IR and ER, and brand Vyvanse capsule. All have prior_authorization=false, step_therapy=false; quantity limit flag set on preferred rows only. Class default is the generic (boglActive false). Vyvanse brand-over-generic pattern recorded in alternatives. Sig and strength are standard label dosing. [Sonnet check 2026-10-21: re-queried export: Vyvanse capsule brand is Preferred (8 rows) while generic lisdexamfetamine capsule is State PDL Non-Preferred (141 rows), so the plan does favor the brand there; preferredAgent is generic mixed amphetamine salts (Preferred, no PA), not Vyvanse, so boglActive stays false per rule.] [Audit 2026-11-02: pick strength 10 mg tablet -> 5 mg tablet: the label sig starts at 5 mg and that tablet exists (scripts/check-dose-strength.mjs, reviewed)] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: cited the 10/1/2026 PDL in place of the April edition] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "aetna-better-health"
+      "lastReviewed": "2026-12-23",
+      "payerId": "aetna-better-health",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "adhd-nonstimulant",
@@ -1371,49 +1704,61 @@
           "sourceIds": [
             "aetna-better-health-newtopics-2026-10"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Strattera (atomoxetine brand) capsule",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Atomoxetine oral solution",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Intuniv (guanfacine ER brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Clonidine ER 0.17 mg tablet (generic Kapvay type)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "Qelbree (viloxazine ER capsule, brand)",
-          "note": "State PDL Non-Preferred; no PA flag",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.1)",
           "sourceIds": [
-            "aetna-better-health-newtopics-2026-10"
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Only ER guanfacine and ER clonidine rows were counted as ADHD agents. Immediate-release guanfacine and clonidine rows are hypertension products and are excluded. Atomoxetine capsule preferred with quantity limit flag set. Sig is standard label dosing.",
+      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Only ER guanfacine and ER clonidine rows were counted as ADHD agents. Immediate-release guanfacine and clonidine rows are hypertension products and are excluded. Atomoxetine capsule preferred with quantity limit flag set. Sig is standard label dosing. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "aetna-better-health-newtopics-2026-10"
+        "aetna-better-health-newtopics-2026-10",
+        "va-adhd-va-pdl-criteria-2026-04-01"
       ],
       "coverageSourceIds": [
         "aetna-better-health-newtopics-2026-10"
@@ -1421,7 +1766,7 @@
       "restrictionSourceIds": [
         "aetna-better-health-newtopics-2026-10"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "payerId": "aetna-better-health"
     },
     {
@@ -1450,7 +1795,7 @@
           ]
         },
         {
-          "drug": "Methylphenidate HCl ER (LA) capsule, 10-60 mg",
+          "drug": "Methylphenidate HCl ER (LA) capsule, 10-60 mg; Methylphenidate HCl ER tablet, 10 and 20 mg",
           "outcome": "pa",
           "reason": "PA required, Tier 1 (page 8)",
           "sourceIds": [
@@ -1459,14 +1804,6 @@
         },
         {
           "drug": "Methylphenidate HCl ER (OSM) tablet, 18-54 mg",
-          "outcome": "pa",
-          "reason": "PA required, Tier 1 (page 8)",
-          "sourceIds": [
-            "anthem-commercial-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Methylphenidate HCl ER tablet, 10 and 20 mg",
           "outcome": "pa",
           "reason": "PA required, Tier 1 (page 8)",
           "sourceIds": [
@@ -1886,9 +2223,9 @@
           ]
         },
         {
-          "drug": "Lisdexamfetamine (generic), Tier 2",
+          "drug": "Lisdexamfetamine (generic)",
           "outcome": "pa",
-          "reason": "PA for age 19 and older; QL 1 per day (page 42)",
+          "reason": "PA for age 19 and older; QL 1 per day (page 42); Tier 2",
           "sourceIds": [
             "sentara-commercial-newtopics-2026-10"
           ]
@@ -2139,7 +2476,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-newtopics-2026-10",
-      "label": "Virginia Cardinal Care Formulary: Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), via FormularyNavigator",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
@@ -2216,6 +2553,32 @@
       "type": "payer",
       "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/form-doc-drug-list-standard-formulary?v=bc1e43fc",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "va-adhd-va-pdl-criteria-2026-04-01",
+      "label": "Virginia Medicaid PDL / Common Core Formulary with SA criteria (2026-04-01)",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20260401-v1.pdf",
+      "publisher": "Virginia Department of Medical Assistance Services",
+      "accessed": "2026-12-23",
+      "effectiveDate": "2026-04-01"
+    },
+    {
+      "id": "va-adhd-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-adhd-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [

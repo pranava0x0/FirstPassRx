@@ -5,6 +5,7 @@ import {
   contactLine,
   diagnosisPhrase,
   fill,
+  hasPriorTrial,
   letterHeader,
   patientLines,
   preferredAlternatives,
@@ -174,7 +175,7 @@ export function appealWindow(payer: PayerMeta): string {
  * Prescriber-written appeal after a denial, built from the same worksheet as the PA request:
  * it quotes the plan's stated reason, then answers it with the criteria, history and findings
  * already entered. Written fresh rather than resending the original letter, per payer and
- * manufacturer appeal guides (research trail: docs/pa-drafting/letter-quality-2026-12.md).
+ * manufacturer appeal guides (research trail: docs/research/pa-drafting/letter-quality-2026-12.md).
  */
 export function buildPrescriberAppeal(
   item: PaItem,
@@ -204,7 +205,7 @@ export function buildPrescriberAppeal(
     'Response to that reason, point by point:',
     '',
     ...clinicalBody(item, payer, input),
-    ...withBlank(letterLawLines(rules, item, input.expedited, 'appeal')),
+    ...withBlank(letterLawLines(rules, item, input.expedited, 'appeal', hasPriorTrial(input.steps))),
   ]
   if (input.denial.newInfo.trim()) {
     lines.push(`New since the original request: ${input.denial.newInfo.trim()}`, '')

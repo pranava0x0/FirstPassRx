@@ -194,24 +194,7 @@
           ]
         },
         {
-          "drug": "metformin IR 625 mg",
-          "outcome": "pa",
-          "reason": "PA required (not on the preferred list) (page 51)",
-          "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
-          ],
-          "criteria": [
-            "Failed a 30-day treatment trial with at least 1 preferred metformin agent in past medical and/or pharmacy claims history.",
-            "Documented allergy or contraindication to preferred agents in this class (PDL exception; see Document Overview).",
-            "Drug is necessary for treatment of stage-4 advanced metastatic cancer and associated conditions."
-          ],
-          "criteriaMode": "any",
-          "criteriaSourceIds": [
-            "tx-medicaid-pa-criteria-metformin-oral-2026-10"
-          ]
-        },
-        {
-          "drug": "metformin IR 750 mg",
+          "drug": "metformin IR 625, 750 mg",
           "outcome": "pa",
           "reason": "PA required (not on the preferred list) (page 51)",
           "sourceIds": [
@@ -293,29 +276,7 @@
       "boglNote": null,
       "tier": "Preferred",
       "noCoveredAgent": false,
-      "alternatives": [
-        {
-          "drug": "Trulicity (dulaglutide)",
-          "note": "Preferred; class clinical PA applies (page 49)",
-          "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Victoza (liraglutide)",
-          "note": "Preferred; class clinical PA applies (page 49)",
-          "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Byetta (exenatide)",
-          "note": "Preferred; class clinical PA applies (page 49)",
-          "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Bydureon BCise (exenatide ER)",
@@ -401,11 +362,38 @@
           "criteriaSourceIds": [
             "tx-medicaid-pa-criteria-glp1-2026-10"
           ]
+        },
+        {
+          "drug": "Trulicity (dulaglutide)",
+          "outcome": "pa",
+          "reason": "Preferred; class clinical PA applies (page 49)",
+          "sourceIds": [
+            "tx-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Victoza (liraglutide)",
+          "outcome": "pa",
+          "reason": "Preferred; class clinical PA applies (page 49)",
+          "sourceIds": [
+            "tx-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Byetta (exenatide)",
+          "outcome": "pa",
+          "reason": "Preferred; class clinical PA applies (page 49)",
+          "sourceIds": [
+            "tx-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pages 49-50 (Incretin mimetics). Diabetes-labeled products only; no weight-loss GLP-1 (Wegovy, Zepbound, Saxenda) is listed on this PDL. Ozempic is a pen; oral semaglutide (Rybelsus) is non-preferred. Strength and sig are standard starting dose.",
+      "verificationNote": "Read PDL pages 49-50 (Incretin mimetics). Diabetes-labeled products only; no weight-loss GLP-1 (Wegovy, Zepbound, Saxenda) is listed on this PDL. Ozempic is a pen; oral semaglutide (Rybelsus) is non-preferred. Strength and sig are standard starting dose. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
@@ -434,15 +422,7 @@
       "boglNote": "No generic empagliflozin is listed on this PDL. Farxiga (preferred) is compared against generic dapagliflozin (not preferred) in the alternatives; that is a brand-over-generic pattern for Farxiga, not for this pick.",
       "tier": "Preferred",
       "noCoveredAgent": false,
-      "alternatives": [
-        {
-          "drug": "Farxiga (dapagliflozin)",
-          "note": "Preferred; class clinical PA applies (page 52)",
-          "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "dapagliflozin (generic)",
@@ -511,11 +491,20 @@
           "criteriaSourceIds": [
             "tx-medicaid-pa-criteria-sglt2-2026-10"
           ]
+        },
+        {
+          "drug": "Farxiga (dapagliflozin)",
+          "outcome": "pa",
+          "reason": "Preferred; class clinical PA applies (page 52)",
+          "sourceIds": [
+            "tx-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 52 (Hypoglycemics, SGLT2). SGLT2 combination products (Synjardy, Xigduo XR, Invokamet, Segluromet) are separate products and are not used here. Strength and sig are standard label dosing.",
+      "verificationNote": "Read PDL page 52 (Hypoglycemics, SGLT2). SGLT2 combination products (Synjardy, Xigduo XR, Invokamet, Segluromet) are separate products and are not used here. Strength and sig are standard label dosing. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],

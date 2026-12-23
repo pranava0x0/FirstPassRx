@@ -125,6 +125,45 @@ const BPH: Icd10Option[] = [
 ]
 
 export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
+  'constipation-laxative': [
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K59.09', label: 'Other constipation' },
+  ],
+  'constipation-secretagogue': [
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K58.1', label: 'Irritable bowel syndrome with constipation' },
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+  ],
+  'constipation-prokinetic': [
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+  ],
+  'urate-lowering': [
+    { code: 'M10.9', label: 'Gout, unspecified' },
+    { code: 'M1A.9XX0', label: 'Chronic gout, unspecified, without tophus (tophi)' },
+    { code: 'E79.0', label: 'Hyperuricemia without signs of inflammatory arthritis and tophaceous disease' },
+  ],
+  'leukotriene-modifier': [
+    { code: 'J45.30', label: 'Mild persistent asthma, uncomplicated' },
+    { code: 'J45.40', label: 'Moderate persistent asthma, uncomplicated' },
+    { code: 'J30.9', label: 'Allergic rhinitis, unspecified' },
+  ],
+  prostaglandin: [
+    { code: 'H40.1130', label: 'Primary open-angle glaucoma, bilateral, stage unspecified' },
+    { code: 'H40.1110', label: 'Primary open-angle glaucoma, right eye, stage unspecified' },
+    { code: 'H40.1120', label: 'Primary open-angle glaucoma, left eye, stage unspecified' },
+    { code: 'H40.053', label: 'Ocular hypertension, bilateral' },
+  ],
+  'aldosterone-antagonist': [
+    { code: 'I50.22', label: 'Chronic systolic (congestive) heart failure' },
+    { code: 'I10', label: 'Essential (primary) hypertension' },
+    { code: 'E26.9', label: 'Hyperaldosteronism, unspecified' },
+  ],
+  'cholinesterase-inhibitor': [
+    { code: 'G30.9', label: "Alzheimer's disease, unspecified" },
+    { code: 'G30.1', label: "Alzheimer's disease with late onset" },
+  ],
   'potassium-chloride': [{ code: 'E87.6', label: 'Hypokalemia' }],
   // A diagnosis suggestion, not an assumption about the patient's history or indication.
   // Coronary disease first: it is the commonest reason for the 75 mg maintenance dose. The label's

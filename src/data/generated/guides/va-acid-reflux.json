@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List (effective November 1, 2026)",
@@ -47,7 +47,7 @@
       "shortName": "Sentara",
       "aka": "formerly Optima Health / Optima Family Care",
       "pbm": "Express Scripts",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
       "paPolicyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/preferred-drug-list/",
       "productName": "Sentara Community Plan (Cardinal Care Medicaid)",
       "marketSegment": "medicaid-mco",
@@ -62,7 +62,7 @@
       "shortName": "UHC Community Plan",
       "aka": "UHC Community Plan of Virginia (Cardinal Care)",
       "pbm": "OptumRx",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
       "paPolicyUrl": "https://www.uhcprovider.com/en/health-plans-by-state/virginia-health-plans/va-comm-plan-home/va-cp-pharmacy.html",
       "productName": "UnitedHealthcare Community Plan — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
@@ -77,7 +77,7 @@
       "shortName": "Aetna Better Health",
       "aka": "Cardinal Care Medicaid managed care",
       "pbm": "CVS Caremark",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
       "productName": "Aetna Better Health of Virginia (Cardinal Care Medicaid MCO)",
       "marketSegment": "medicaid-mco",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List (effective November 1, 2026)",
@@ -174,59 +174,65 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for use over 90 days (Virginia PDL 10/1/2026, p.59).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, QL (PDL states no tiers)",
+      "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
           "drug": "Pantoprazole sodium (delayed-release tablet; Protonix)",
-          "note": "Listed, QL; no PA (PDL p.164)",
+          "note": "Listed, QL; service authorization required unless use is 90 days or less (Virginia PDL p.59)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.59).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.59).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.59).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.]",
+      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Audit 2026-12-23: non-preferred on the Virginia PDL (p.59), which binds fee-for-service; the 11/1/2026 Cardinal Care list still prints some of them] [Audit 2026-12-23: preferred PPIs need authorization for use over 90 days (Virginia PDL p.59)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "va-medicaid-ffs"
+      "lastReviewed": "2026-12-23",
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "pcab",
@@ -235,29 +241,29 @@
         "brand": "Voquezna",
         "genericAvailable": false,
         "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
       },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
+      "preferredRestriction": "Service authorization required: Voquezna is listed as not preferred, under H. pylori treatment (Virginia PDL 10/1/2026, p.58).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on the Preferred Drug List text",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)]",
+      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.58: Voquezna is in the non-preferred column] [Audit 2026-12-23: cite Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "va-medicaid-ffs"
     },
     {
@@ -271,47 +277,46 @@
         "sigShort": "20 mg BID (GERD)",
         "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
       },
-      "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Not a Virginia PDL class; covered on the Virginia Medicaid formulary",
       "alternatives": [
         {
           "drug": "Famotidine 40 mg tablet (Pepcid)",
-          "note": "Listed, no flags (PDL p.164)",
+          "note": "Not a Virginia PDL class; covered, as the list says other classes will pay, with mandatory generic substitution (10/1/2026 PDL, p.1).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Nizatidine (oral capsule)",
-          "note": "Listed, no flags (PDL p.164)",
+          "note": "Not a Virginia PDL class; covered, as the list says other classes will pay, with mandatory generic substitution (10/1/2026 PDL, p.1).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Famotidine 10 mg tablet (Pepcid AC)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "note": "Not a Virginia PDL class; covered, as the list says other classes will pay, with mandatory generic substitution (10/1/2026 PDL, p.1).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "paRequired": [],
       "stepTherapy": null,
-      "verification": "verified",
-      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it.",
+      "verification": "partial",
+      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.1) says it includes select classes and other classes will pay; the record now states that the class is covered]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "va-medicaid-ffs"
     },
     {
@@ -321,27 +326,21 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for use over 90 days (Virginia PDL 10/1/2026, p.59).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, QL (PDL states no tiers)",
       "alternatives": [
         {
           "drug": "Pantoprazole sodium (delayed-release tablet; Protonix)",
-          "note": "Listed, QL; no PA (PDL p.164)",
+          "note": "Listed, QL; service authorization required unless use is 90 days or less (Virginia PDL p.59)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -353,16 +352,93 @@
         },
         {
           "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "note": "Preferred on Anthem's own list (OTC); no PA",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-anthem-healthkeepers-plus-list",
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Lansoprazole 15 mg delayed-release capsule (store-brand OTC)",
+          "note": "Preferred on Anthem's own list (OTC); quantity limit",
+          "sourceIds": [
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-anthem-healthkeepers-plus-list",
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-anthem-healthkeepers-plus-export"
           ]
         }
       ],
+      "paRequired": [
+        {
+          "drug": "Lansoprazole prescription capsule",
+          "outcome": "pa",
+          "reason": "Service authorization required for prescription lansoprazole (Anthem's own export; Virginia PDL p.59). Prevacid 24HR is not preferred.",
+          "sourceIds": [
+            "va-acid-reflux-anthem-healthkeepers-plus-list",
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01",
+            "va-acid-reflux-anthem-healthkeepers-plus-export"
+          ]
+        },
+        {
+          "drug": "Omeprazole/sodium bicarbonate generic capsule",
+          "outcome": "pa",
+          "reason": "Service authorization required for the generic (Anthem's own export; Virginia PDL p.59)",
+          "sourceIds": [
+            "va-acid-reflux-anthem-healthkeepers-plus-list",
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-anthem-healthkeepers-plus-export",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them] [Audit 2026-12-23: preferred PPIs need authorization for use over 90 days (Virginia PDL p.59)] [Audit 2026-12-23: Anthem's own export lists Zegerid OTC and store-brand OTC lansoprazole 15 mg as preferred; the prescription and generic forms need authorization]",
+      "sourceIds": [
+        "va-medicaid-ffs-common6-2026-11",
+        "va-acid-reflux-anthem-healthkeepers-plus-list",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-anthem-healthkeepers-plus-export"
+      ],
+      "coverageSourceIds": [
+        "va-medicaid-ffs-common6-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-anthem-healthkeepers-plus-export"
+      ],
+      "restrictionSourceIds": [
+        "va-medicaid-ffs-common6-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-anthem-healthkeepers-plus-export"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
+    },
+    {
+      "classId": "pcab",
+      "preferredAgent": {
+        "inn": "Vonoprazan (tablet; Voquezna)",
+        "brand": "Voquezna",
+        "genericAvailable": false,
+        "strength": "20 mg tablet",
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
+      },
+      "preferredRestriction": "Service authorization required: Voquezna is not preferred (Virginia PDL 10/1/2026, p.58). Anthem marks 10 and 20 mg PA.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "State PDL Non-Preferred",
+      "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Virginia PDL 10/1/2026 p.58 lists Voquezna in the non-preferred column (under H. pylori); Anthem Cardinal Care NDC export eff. 10/1/2026 marks Voquezna 10 and 20 mg PA. [Audit 2026-12-23: Anthem Cardinal Care NDC export eff. 10/1/2026: Voquezna 10 and 20 mg PA; Virginia PDL 10/1/2026 v2 p.58 lists Voquezna as non-preferred]",
       "sourceIds": [
         "va-medicaid-ffs-common6-2026-11"
       ],
@@ -376,38 +452,6 @@
       "payerId": "anthem-healthkeepers-plus"
     },
     {
-      "classId": "pcab",
-      "preferredAgent": {
-        "inn": "Vonoprazan (tablet; Voquezna)",
-        "brand": "Voquezna",
-        "genericAvailable": false,
-        "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
-      },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
-      "boglActive": false,
-      "boglNote": null,
-      "tier": "Not listed on the Preferred Drug List text",
-      "alternatives": [],
-      "paRequired": [],
-      "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)]",
-      "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "anthem-healthkeepers-plus"
-    },
-    {
       "classId": "h2ra",
       "preferredAgent": {
         "inn": "Famotidine (tablet)",
@@ -468,59 +512,72 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for use over 90 days (Virginia PDL 10/1/2026, p.59).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, QL (PDL states no tiers)",
+      "tier": "Listed on Sentara's list; no PA",
       "alternatives": [
         {
           "drug": "Pantoprazole sodium (delayed-release tablet; Protonix)",
-          "note": "Listed, QL; no PA (PDL p.164)",
+          "note": "Listed, QL; service authorization required unless use is 90 days or less (Virginia PDL p.59)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "note": "Listed with a quantity limit (Sentara list p.92); service authorization required unless use is 90 days or less (Virginia PDL p.59). The state list does not rank it preferred.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-sentara-community-formulary-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "note": "Listed as OTC with a quantity limit (Sentara list p.92); service authorization required unless use is 90 days or less (Virginia PDL p.59). The state list does not rank it preferred.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-          "note": "Listed as OTC only (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-sentara-community-formulary-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.59); not on Sentara's own list",
+          "sourceIds": [
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-sentara-community-list",
+            "va-acid-reflux-sentara-community-formulary-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them] [Audit 2026-12-23: preferred PPIs need authorization for use over 90 days (Virginia PDL p.59)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.92; Virginia PDL 10/1/2026 v2 pp.58-59: 90-day rule, lansoprazole in the non-preferred column] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.92; Virginia PDL 10/1/2026 v2 pp.58-59: 90-day rule, omeprazole magnesium OTC in the non-preferred column] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-sentara-community-list"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "sentara-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "sentara-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "pcab",
@@ -529,30 +586,34 @@
         "brand": "Voquezna",
         "genericAvailable": false,
         "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
       },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
+      "preferredRestriction": "Service authorization required: Voquezna is not preferred on the Virginia PDL (10/1/2026, p.58, listed with H. pylori treatment) and is not printed on Sentara's 10/26/2026 list.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on the Preferred Drug List text",
+      "tier": "State PDL: not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)]",
+      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.58 lists Voquezna as non-preferred; not on Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "sentara-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "sentara-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "h2ra",
@@ -568,44 +629,46 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Listed on Sentara's list; no PA",
       "alternatives": [
         {
           "drug": "Famotidine 40 mg tablet (Pepcid)",
-          "note": "Listed, no flags (PDL p.164)",
+          "note": "Listed on Sentara's list (10/26/2026, p.92); no PA printed.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Nizatidine (oral capsule)",
-          "note": "Listed, no flags (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-sentara-community-formulary-2026-11"
           ]
         },
         {
           "drug": "Famotidine 10 mg tablet (Pepcid AC)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "note": "Listed on Sentara's list (10/26/2026, p.92); no PA printed.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-sentara-community-formulary-2026-11"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Nizatidine (oral capsule)",
+          "outcome": "pa",
+          "reason": "Not listed; a non-covered drug request goes through prior authorization (p.5)",
+          "sourceIds": [
+            "va-acid-reflux-sentara-community-formulary-2026-11"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: nizatidine appears nowhere in Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-sentara-community-formulary-2026-11"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "sentara-community"
     },
     {
@@ -615,59 +678,72 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Service authorization required for use over 90 days (Virginia PDL 10/1/2026, p.59).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, QL (PDL states no tiers)",
+      "tier": "Preferred on UnitedHealthcare's list; no PA",
       "alternatives": [
         {
           "drug": "Pantoprazole sodium (delayed-release tablet; Protonix)",
-          "note": "Listed, QL; no PA (PDL p.164)",
+          "note": "Listed, QL; service authorization required unless use is 90 days or less (Virginia PDL p.59)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.258).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-uhc-community-list",
+            "va-acid-reflux-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.259).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-uhc-community-list",
+            "va-acid-reflux-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.259).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-uhc-community-list",
+            "va-acid-reflux-uhc-community-pdl-2026-10"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them] [Audit 2026-12-23: preferred PPIs need authorization for use over 90 days (Virginia PDL p.59)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.258: not preferred, PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.259: not preferred, PA] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-uhc-community-list"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "uhc-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "pcab",
@@ -676,30 +752,211 @@
         "brand": "Voquezna",
         "genericAvailable": false,
         "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
       },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
+      "preferredRestriction": "PA required: UHC's 10/1/2026 list prints Voquezna with PA and an age limit (PDF p.259).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on the Preferred Drug List text",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)]",
+      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.259 lists Voquezna as not preferred with PA and AL]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-uhc-community-pdl-2026-10"
       ],
       "lastReviewed": "2026-11-19",
+      "payerId": "uhc-community",
+      "preferredPaRequired": true
+    },
+    {
+      "classId": "h2ra",
+      "preferredAgent": {
+        "inn": "Famotidine (tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mg tablet",
+        "sig": "GERD: 20 mg by mouth twice daily for up to 6 weeks. Duodenal ulcer: 40 mg once daily at bedtime or 20 mg twice daily for up to 8 weeks. Gastric ulcer: 40 mg once daily at bedtime (label).",
+        "sigShort": "20 mg BID (GERD)",
+        "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
+      },
+      "preferredRestriction": "Quantity limit (UHC list PDF p.176).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred on UnitedHealthcare's list; no PA",
+      "alternatives": [
+        {
+          "drug": "Famotidine 40 mg tablet (Pepcid)",
+          "note": "Preferred on UnitedHealthcare's list (10/1/2026, PDF p.176); no PA printed.",
+          "sourceIds": [
+            "va-acid-reflux-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Famotidine 10 mg tablet (Pepcid AC)",
+          "note": "Preferred on UnitedHealthcare's list (10/1/2026, PDF p.176); no PA printed; quantity limit.",
+          "sourceIds": [
+            "va-acid-reflux-uhc-community-pdl-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Nizatidine (oral capsule)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.176)",
+          "sourceIds": [
+            "va-acid-reflux-uhc-community-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: UHC's own list prints PA on nizatidine] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "sourceIds": [
+        "va-acid-reflux-uhc-community-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "va-acid-reflux-uhc-community-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "va-acid-reflux-uhc-community-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
       "payerId": "uhc-community"
+    },
+    {
+      "classId": "ppi",
+      "preferredAgent": {
+        "inn": "Omeprazole (delayed-release capsule)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mg capsule",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
+        "sigShort": "20 mg QD AC",
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
+      },
+      "preferredRestriction": "Service authorization required for use over 90 days (Virginia PDL 10/1/2026, p.59).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred on Aetna's list; no PA",
+      "alternatives": [
+        {
+          "drug": "Pantoprazole sodium (delayed-release tablet, generic)",
+          "note": "Listed, QL; service authorization required unless use is 90 days or less (Virginia PDL p.59)",
+          "sourceIds": [
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Lansoprazole (delayed-release capsule, generic)",
+          "note": "Preferred on Aetna's own list (11/1/2026); the Virginia PDL (10/1/2026, p.59) lists it as non-preferred. No PA for up to 90 days; service authorization required for use over 90 days.",
+          "sourceIds": [
+            "va-acid-reflux-aetna-better-health-export-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
+          "note": "Preferred on Aetna's own list (11/1/2026); the Virginia PDL (10/1/2026, p.59) lists it as non-preferred. No PA for up to 90 days; service authorization required for use over 90 days.",
+          "sourceIds": [
+            "va-acid-reflux-aetna-better-health-export-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Prevacid and Prevacid 24HR (brand lansoprazole)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-acid-reflux-aetna-better-health-list",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Protonix (brand pantoprazole) delayed-release tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-acid-reflux-aetna-better-health-list",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL p.59 and Aetna's own export)",
+          "sourceIds": [
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-aetna-better-health-list",
+            "va-acid-reflux-aetna-better-health-export-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them] [Audit 2026-12-23: preferred PPIs need authorization for use over 90 days (Virginia PDL p.59)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Preferred (brand Prevacid 24HR is not); Virginia PDL 10/1/2026 v2 p.59: preferred PPIs need SA for use over 90 days] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.59] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Protonix brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "sourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01",
+        "va-acid-reflux-aetna-better-health-list"
+      ],
+      "coverageSourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
+      ],
+      "restrictionSourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11",
+        "va-acid-reflux-va-pdl-criteria-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "aetna-better-health",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
+    },
+    {
+      "classId": "pcab",
+      "preferredAgent": {
+        "inn": "Vonoprazan (tablet; Voquezna)",
+        "brand": "Voquezna",
+        "genericAvailable": false,
+        "strength": "20 mg tablet",
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
+      },
+      "preferredRestriction": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "State PDL Non-Preferred",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Voquezna 10 mg and 20 mg tablets listed as State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): it is listed on the plan's own export] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
+      "sourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11"
+      ],
+      "coverageSourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "va-acid-reflux-aetna-better-health-export-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "aetna-better-health"
     },
     {
       "classId": "h2ra",
@@ -715,191 +972,54 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Preferred on Aetna's list; no PA",
       "alternatives": [
         {
-          "drug": "Famotidine 40 mg tablet (Pepcid)",
-          "note": "Listed, no flags (PDL p.164)",
+          "drug": "Famotidine 40 mg tablet (generic)",
+          "note": "Preferred on Aetna's list (11/1/2026); no PA printed.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-aetna-better-health-export-2026-11"
           ]
         },
         {
           "drug": "Nizatidine (oral capsule)",
-          "note": "Listed, no flags (PDL p.164)",
+          "note": "Preferred on Aetna's list (11/1/2026); no PA printed.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-aetna-better-health-export-2026-11"
           ]
         },
         {
           "drug": "Famotidine 10 mg tablet (Pepcid AC)",
-          "note": "Listed as OTC only (PDL p.164)",
+          "note": "Preferred on Aetna's list (11/1/2026); no PA printed.",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-aetna-better-health-export-2026-11"
           ]
         }
       ],
-      "paRequired": [],
-      "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
-      "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "uhc-community"
-    },
-    {
-      "classId": "ppi",
-      "preferredAgent": {
-        "inn": "Omeprazole (delayed-release capsule)",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
-        "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
-      },
-      "preferredRestriction": null,
-      "boglActive": false,
-      "boglNote": null,
-      "tier": "Preferred Drug List, QL (PDL states no tiers)",
-      "alternatives": [
+      "paRequired": [
         {
-          "drug": "Pantoprazole sodium (delayed-release tablet; Protonix)",
-          "note": "Listed, QL; no PA (PDL p.164)",
+          "drug": "Pepcid (brand famotidine) tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-          "note": "Listed as OTC; QL; no PA (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-          "note": "Listed as OTC only (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-acid-reflux-aetna-better-health-list",
+            "va-acid-reflux-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Pepcid brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-aetna-better-health-export-2026-11"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-aetna-better-health-export-2026-11"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-acid-reflux-aetna-better-health-export-2026-11"
       ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "aetna-better-health"
-    },
-    {
-      "classId": "pcab",
-      "preferredAgent": {
-        "inn": "Vonoprazan (tablet; Voquezna)",
-        "brand": "Voquezna",
-        "genericAvailable": false,
-        "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
-      },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. Confirm with the plan before prescribing.",
-      "boglActive": false,
-      "boglNote": null,
-      "tier": "Not listed on the Preferred Drug List text",
-      "alternatives": [],
-      "paRequired": [],
-      "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Searched PDL pp.1-175 for vonoprazan, Voquezna, Voquezna Triple/Dual Pak: no entry. The PDL states no completeness claim and prints no PA or step for this class, so no barrier is recorded and none is inferred. Voquezna is the reference product per the class brief. This is not a PDL class; coverage status is unconfirmed in this document. Verify with DMAS before relying on it. [Sonnet check 2026-11-19: re-searched all 175 pages: no vonoprazan/Voquezna. The PPI class (p.164) is a flat list (omeprazole, pantoprazole, OTC lansoprazole; no esomeprazole or Dexilant either). The PDL has no preferred/non-preferred columns and no front-matter rule for unlisted drugs (p.1 is only a legend: PA, ST, QL...), so no PA or exclusion is quotable and none is inferred. Kept partial, no paRequired. A human should confirm with DMAS how an unlisted brand in a listed class is handled.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-11-22: pick is not listed; without a restriction the card said it is likely covered (Codex P1 on PR #33)]",
-      "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "lastReviewed": "2026-11-19",
-      "payerId": "aetna-better-health"
-    },
-    {
-      "classId": "h2ra",
-      "preferredAgent": {
-        "inn": "Famotidine (tablet)",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "20 mg tablet",
-        "sig": "GERD: 20 mg by mouth twice daily for up to 6 weeks. Duodenal ulcer: 40 mg once daily at bedtime or 20 mg twice daily for up to 8 weeks. Gastric ulcer: 40 mg once daily at bedtime (label).",
-        "sigShort": "20 mg BID (GERD)",
-        "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
-      },
-      "preferredRestriction": null,
-      "boglActive": false,
-      "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [
-        {
-          "drug": "Famotidine 40 mg tablet (Pepcid)",
-          "note": "Listed, no flags (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Nizatidine (oral capsule)",
-          "note": "Listed, no flags (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "Famotidine 10 mg tablet (Pepcid AC)",
-          "note": "Listed as OTC only (PDL p.164)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        }
-      ],
-      "paRequired": [],
-      "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Read PDL p.164 (H-2 antagonists). Famotidine 20 mg oral tablet listed with no notes (no OTC, PA or QL flag). Cimetidine is not on the PDL text; no status is recorded for it. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
-      "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
-      ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "aetna-better-health"
     },
     {
@@ -909,9 +1029,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -987,9 +1107,9 @@
         "brand": "Voquezna",
         "genericAvailable": false,
         "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
       },
       "preferredRestriction": "Voquezna (vonoprazan) does not appear anywhere in the Select Drug List, so no tier, PA or step rule can be quoted. Page 2 says 'Yes, this is a complete listing of all the drugs on the drug list. But, it's possible a drug(s) on this list may not be covered', and page 1 says drugs not on the list 'may not be covered'. Absence is not a confirmed exclusion; the member would pay full cost unless the plan approves it through review (page 3).",
       "boglActive": false,
@@ -1087,9 +1207,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1165,9 +1285,9 @@
         "brand": "VOQUEZNA",
         "genericAvailable": false,
         "strength": "20 mg tablet",
-        "sig": "20 mg by mouth once daily for 8 weeks to heal erosive esophagitis, then 10 mg once daily to maintain; 10 mg once daily for 4 weeks for heartburn from non-erosive GERD (label).",
-        "sigShort": "20 mg QD x8 wk",
-        "plainSig": "One pill a day for 8 weeks."
+        "sig": "Healing erosive esophagitis: 20 mg by mouth once daily for 8 weeks (10 mg if eGFR is below 30 or Child-Pugh B or C), then 10 mg once daily for up to 6 months to maintain. Heartburn from non-erosive GERD: 10 mg once daily for 4 weeks (label).",
+        "sigShort": "Erosive: 20 mg QD x8 wk; non-erosive: 10 mg QD x4 wk",
+        "plainSig": "One pill once a day. The strength and number of weeks depend on why you take it: usually 20 mg for 8 weeks to heal a damaged food pipe, or 10 mg for 4 weeks for heartburn without damage."
       },
       "preferredRestriction": "Voquezna (vonoprazan) is not printed anywhere in this list, so no tier, PA or step rule can be quoted. The list says it is 'not intended to be comprehensive' (PDF p.2) and that new medications 'may be considered excluded until they have been reviewed by the P&T Committee' (PDF p.3). Both are hedged, so absence is not a confirmed exclusion; coverage is unconfirmed and likely needs a plan review.",
       "boglActive": false,
@@ -1251,9 +1371,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mg delayed-release capsule",
-        "sig": "20 mg by mouth once daily before a meal: 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis or ulcer healing (label).",
+        "sig": "20 mg by mouth once daily before a meal: up to 4 weeks for GERD symptoms, 4 to 8 weeks for erosive esophagitis, 4 weeks for active duodenal ulcer (some need 4 more). Active benign gastric ulcer takes 40 mg once daily for 4 to 8 weeks (label).",
         "sigShort": "20 mg QD AC",
-        "plainSig": "One capsule a day before a meal, usually for 4 to 8 weeks."
+        "plainSig": "One capsule a day before a meal, for as many weeks as your prescriber says (up to 4 for heartburn, often 4 to 8 for other problems)."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -1403,7 +1523,15 @@
           ]
         },
         {
-          "drug": "Voquezna Triple Pak / Dual Pak (H. pylori kits)",
+          "drug": "Voquezna Triple Pak (H. pylori kit)",
+          "outcome": "nonformulary",
+          "reason": "Not on formulary: not covered without a formulary exception (p. VII)",
+          "sourceIds": [
+            "wellcare-value-script-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Voquezna Dual Pak (H. pylori kit)",
           "outcome": "nonformulary",
           "reason": "Not on formulary: not covered without a formulary exception (p. VII)",
           "sourceIds": [
@@ -1503,7 +1631,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-common6-2026-11",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective November 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective November 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
@@ -1536,6 +1664,96 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-11-16"
+    },
+    {
+      "id": "va-acid-reflux-va-pdl-criteria-2026-04-01",
+      "label": "Virginia's Medicaid Preferred Drug List (PDL) / Common Core Formulary, effective 4/1/2026 (v1)",
+      "publisher": "Virginia DMAS — Virginia Medicaid Pharmacy Services",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20260401-v1.pdf",
+      "effectiveDate": "2026-04-01",
+      "accessed": "2026-07-01"
+    },
+    {
+      "id": "va-acid-reflux-anthem-healthkeepers-plus-list",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file, linked from the Anthem HealthKeepers Plus FormularyNavigator search page)",
+      "publisher": "Anthem HealthKeepers Plus (HealthKeepers, Inc.) / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-07-21"
+    },
+    {
+      "id": "va-acid-reflux-sentara-community-list",
+      "label": "Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026",
+      "publisher": "Sentara Health Plans",
+      "type": "payer",
+      "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-07-01"
+    },
+    {
+      "id": "va-acid-reflux-uhc-community-list",
+      "label": "UnitedHealthcare Community Plan — Preferred Drug List (PDL), Virginia Cardinal Care, effective 7/1/2026",
+      "publisher": "UnitedHealthcare Community Plan of Virginia (uhcprovider.com)",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "accessed": "2026-07-01",
+      "effectiveDate": "2026-07-01"
+    },
+    {
+      "id": "va-acid-reflux-aetna-better-health-list",
+      "label": "Aetna Better Health of Virginia machine-readable formulary (ABH VA V2, formulary_id 22791, v33, effective 07/01/2026)",
+      "publisher": "Aetna Better Health of Virginia / MMIT Formulary Navigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "accessed": "2026-07-01",
+      "effectiveDate": "2026-07-01"
+    },
+    {
+      "id": "va-acid-reflux-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-acid-reflux-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-acid-reflux-uhc-community-pdl-2026-10",
+      "label": "Preferred Drug List (PDL) - Virginia Cardinal Care, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-acid-reflux-sentara-community-formulary-2026-11",
+      "label": "Sentara Community Plan Prescription Drug Formulary, updated 10/26/2026",
+      "publisher": "Sentara Health Plans",
+      "type": "payer",
+      "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+      "effectiveDate": "2026-10-26",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-acid-reflux-aetna-better-health-export-2026-11",
+      "label": "Aetna Better Health of Virginia formulary (FormularyNavigator export, effective 11/1/2026)",
+      "publisher": "Aetna Better Health of Virginia / CVS Caremark, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

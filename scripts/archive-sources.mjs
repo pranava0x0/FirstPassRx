@@ -3,8 +3,9 @@
 // formulary was scraped — and have a frozen copy to extract from even after the live site changes.
 //
 // For each reference in src/data/formulary.json (+ src/data/state-index.json) it fetches the URL,
-// saves the body to sources/<id>.<ext> (committed -- not under public/ and never imported by app
-// code, so Vite's build never ships these to the deployed site), and records a provenance entry
+// saves the body under sources/ (committed -- not under public/ and never imported by app code, so
+// Vite's build never ships these to the deployed site), one file per content hash (usually
+// sources/<id>.<ext>; see source-store.mjs), and records a provenance entry
 // in sources/manifest.json (also committed): url, final URL, HTTP status, content-type, byte
 // size, sha256, fetch method, first-archived and last-verified timestamps. Signature-keyed: a
 // re-run only bumps last_verified when the bytes are unchanged, and flags a new sha256 as drift.
@@ -18,6 +19,7 @@
 //
 // Usage:  node scripts/archive-sources.mjs [--timeout=30000] [--only=<id-or-url-substring>]
 
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -27,6 +29,7 @@ import { dirname, join } from 'node:path'
 import { stateSourceId, guideSourceTargets, sourceOption } from './source-id.mjs'
 import { hostPolicy } from './source-hosts.mjs'
 import { redactSecrets } from './redact-secrets.mjs'
+import { archivedByHash, storeDownload } from './source-store.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = join(ROOT, 'sources')
@@ -145,6 +148,7 @@ async function mapLimit(items, limit, fn) {
   return out
 }
 
+const byHash = archivedByHash(ROOT)
 const items = [...targets.values()].filter((t) => !ONLY || t.id.includes(ONLY) || t.url.includes(ONLY))
 let saved = 0
 let drifted = 0
@@ -177,9 +181,7 @@ await mapLimit(items, 5, async (t) => {
   if (secretsFound.length) {
     console.warn(`  ⚠ ${t.id} — redacted ${secretsFound.map((f) => `${f.count}× ${f.name}`).join(', ')}`)
   }
-  const sha = createHash('sha256').update(cleanBuf).digest('hex')
-  const rel = `sources/${t.id}.${ext}`
-  writeFileSync(join(SRC_DIR, `${t.id}.${ext}`), cleanBuf)
+  const { sha, path: rel } = storeDownload({ root: ROOT, entries: manifest.entries, byHash, id: t.id, ext, buf: cleanBuf })
   const changed = prev && prev.sha256 && prev.sha256 !== sha
   if (changed) drifted++
   manifest.entries[t.id] = {
@@ -206,7 +208,8 @@ await mapLimit(items, 5, async (t) => {
 manifest.note =
   'Provenance manifest for archived source documents. Both sources/ and this manifest are ' +
   'committed (not under public/, never imported by app code, so Vite never ships them to the ' +
-  'deployed site). Regenerate with `npm run archive-sources`. sha256 is the signature for drift ' +
+  'deployed site). sources/ holds one file per sha256: entries with the same bytes share a ' +
+  'saved_path, which may be named after another id. Regenerate with `npm run archive-sources`. sha256 is the signature for drift ' +
   'detection; first_archived/last_verified track when each was scraped. Every fetch is scanned ' +
   'for common secret patterns (API keys, tokens) before being written to disk -- an entry\'s ' +
   '"redacted" field lists what was found and stripped, if anything.'

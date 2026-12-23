@@ -681,13 +681,6 @@
       "tier": "Preferred Drugs; QL",
       "alternatives": [
         {
-          "drug": "Eucrisa®",
-          "note": "Preferred (PDL p.35): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
           "drug": "pimecrolimus",
           "note": "Preferred (PDL p.35): QL",
           "sourceIds": [
@@ -713,9 +706,9 @@
           ]
         },
         {
-          "drug": "Zoryve® 0.3% cream",
+          "drug": "Zoryve® 0.3%, 0.05% and 0.15% cream",
           "outcome": "pa",
-          "reason": "PA required (PDL p.34); printed flags: PA, QL",
+          "reason": "PA required (PDL p.34); printed flags: PA, QL. Also p. 35.",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
@@ -745,17 +738,18 @@
           ]
         },
         {
-          "drug": "Zoryve® 0.05% and 0.15% cream",
+          "drug": "Eucrisa®",
           "outcome": "pa",
-          "reason": "PA required (PDL p.35); printed flags: PA, QL",
+          "reason": "Preferred (PDL p.35): PA required, QL",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
-          ]
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read from PDL p.35 (Eczema/Topical non-steroid rows) and p.34 (antipsoriatic table). The PDL prints 'tacrolimus QL' without a strength or dosage form; the topical ointment is the only topical tacrolimus product, and 0.03%/0.1% are the labeled strengths (standard label dosing, not printed on PDL). Eucrisa (crisaborole) is preferred but PA-restricted, so it sits in alternatives with the PA note. Zoryve, Opzelura, Vtama and Anzupgo are non-preferred with PA. Criteria-PDL not read.",
+      "verificationNote": "Read from PDL p.35 (Eczema/Topical non-steroid rows) and p.34 (antipsoriatic table). The PDL prints 'tacrolimus QL' without a strength or dosage form; the topical ointment is the only topical tacrolimus product, and 0.03%/0.1% are the labeled strengths (standard label dosing, not printed on PDL). Eucrisa (crisaborole) is preferred but PA-restricted, so it sits in alternatives with the PA note. Zoryve, Opzelura, Vtama and Anzupgo are non-preferred with PA. Criteria-PDL not read. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-next11-2026-10"
       ],
@@ -822,34 +816,6 @@
         {
           "drug": "Finacea® foam",
           "note": "Preferred (PDL p.33): QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "adapalene 0.3% gel (Rx)",
-          "note": "Preferred (PDL p.36): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "adapalene/benzoyl peroxide gel",
-          "note": "Preferred (PDL p.36): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "tazarotene 0.1% cream",
-          "note": "Preferred (PDL p.36): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "tretinoin cream",
-          "note": "Preferred (PDL p.36): PA required, QL",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
@@ -967,11 +933,47 @@
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "adapalene 0.3% gel (Rx)",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.36): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "adapalene/benzoyl peroxide gel",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.36): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "tazarotene 0.1% cream",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.36): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "tretinoin cream",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.36): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Not-preferred agents require trial and failure, contraindication, or intolerance of 2 preferred agents unless otherwise indicated (PDL p.1). Criteria-PDL (PA and step detail) not read.",
       "verification": "verified",
-      "verificationNote": "Read from PDL p.32 (Antibiotics/Anti-acne table), p.33 (azelaic acid gel 15% and Finacea foam) and p.36 (retinoids). Pick: clindamycin/benzoyl peroxide gel, preferred with QL only. The PDL does not print the 1%/5% strength or the sig; those are standard label dosing. Preferred adapalene, adapalene/BPO, tazarotene 0.1% cream and tretinoin cream carry 'PA for age 21 and older' (PDL p.36); they are listed in alternatives with that note. Clascoterone (Winlevi) and dapsone are non-preferred with PA. Trifarotene (Aklief) does not appear on the PDL and is not recorded.",
+      "verificationNote": "Read from PDL p.32 (Antibiotics/Anti-acne table), p.33 (azelaic acid gel 15% and Finacea foam) and p.36 (retinoids). Pick: clindamycin/benzoyl peroxide gel, preferred with QL only. The PDL does not print the 1%/5% strength or the sig; those are standard label dosing. Preferred adapalene, adapalene/BPO, tazarotene 0.1% cream and tretinoin cream carry 'PA for age 21 and older' (PDL p.36); they are listed in alternatives with that note. Clascoterone (Winlevi) and dapsone are non-preferred with PA. Trifarotene (Aklief) does not appear on the PDL and is not recorded. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-next11-2026-10"
       ],
@@ -999,43 +1001,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drugs; PA, QL",
-      "alternatives": [
-        {
-          "drug": "Rinvoq® ER tabs",
-          "note": "Preferred (PDL p.54): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Rinvoq LQ® soln",
-          "note": "Preferred (PDL p.54): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Adbry® injection",
-          "note": "Preferred (PDL p.57): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Ebglyss® injection",
-          "note": "Preferred (PDL p.57): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Nemluvio® injection",
-          "note": "Preferred (PDL p.57): PA required, QL",
-          "sourceIds": [
-            "tn-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Cibinqo® tabs",
@@ -1044,11 +1010,56 @@
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Rinvoq® ER tabs",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.54): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Rinvoq LQ® soln",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.54): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Adbry® injection",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.57): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Ebglyss® injection",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.57): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Nemluvio® injection",
+          "outcome": "pa",
+          "reason": "Preferred (PDL p.57): PA required, QL",
+          "sourceIds": [
+            "tn-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read from PDL p.57 (Interleukin/allergy biologics table) and p.54 (Rinvoq ER and LQ, preferred with PA, listed as an alternative because the taxonomy assigns it to AD; the PDL does not state the AD indication). Every AD systemic agent on the PDL carries PA and QL; PA criteria are in Criteria-PDL, not read. Sig and 600 mg loading dose are standard label dosing, not printed on the PDL. Olumiant and Xeljanz are JAKs without an AD indication on the taxonomy and are excluded here.",
+      "verificationNote": "Read from PDL p.57 (Interleukin/allergy biologics table) and p.54 (Rinvoq ER and LQ, preferred with PA, listed as an alternative because the taxonomy assigns it to AD; the PDL does not state the AD indication). Every AD systemic agent on the PDL carries PA and QL; PA criteria are in Criteria-PDL, not read. Sig and 600 mg loading dose are standard label dosing, not printed on the PDL. Olumiant and Xeljanz are JAKs without an AD indication on the taxonomy and are excluded here. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-next11-2026-10"
       ],

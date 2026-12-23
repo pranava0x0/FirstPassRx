@@ -1,14 +1,27 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { preferredPaItem } from './paRequest'
+import { alternativeBarrier, alternativeConditional, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
   detail: string
   sources: string[]
   item?: PaItem
+  /** The finding is for a listed alternative, so the record's own tier and restriction do not describe it. */
+  listed?: boolean
 }
+/** Finding label for a listed alternative whose own note states PA, step therapy or clinical criteria. */
+export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
+/** Finding label for a listing whose own note says the plan does not cover it (non-formulary, not covered). */
+export const ALTERNATIVE_NOT_COVERED = 'Listed as not covered'
+
+/** Opens the class rule in a finding's detail, after the listing's own note. */
+export const CLASS_RULE_PREFIX = 'Class rule: '
+
+/** The pick needs sign-off for some patients only (record.preferredPaConditional). */
+export const CONDITIONAL_REVIEW = 'Approval for some patients'
+
 export function findings(record: FormularyRecord, label: string): Finding[] {
   const result: Finding[] = []
   for (const entry of medicationEntries(record)) {
@@ -23,12 +36,34 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       })
     } else if (entry.kind === 'alternative') {
       const alt = record.alternatives![entry.index]!
-      result.push({ label: 'Alternative', detail: alt.note ?? 'Listed alternative', sources: alt.sourceIds })
+      // An alternative whose own note asks for sign-off is covered, but not a first-pass option.
+      const barrier = alternativeBarrier(alt.note)
+      // A rule the plan prints for the whole class reaches this listing too, whatever its own note says.
+      const classRule = barrier ? undefined : classWideRule(record)
+      const someRule = barrier || classRule ? undefined : classWideConditionalRule(record)
+      const rule = classRule ?? someRule
+      // PA for some patients: by the listing's own note, or by a class rule that reaches it.
+      const some = someRule ?? (alternativeConditional(alt.note) && !classWideRule(record) ? alt.note : undefined)
+      result.push({
+        label:
+          barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
+          : some ? CONDITIONAL_REVIEW
+          : barrier || classRule ? ALTERNATIVE_WITH_REVIEW
+          : 'Alternative',
+        detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
+        sources: alt.sourceIds,
+        listed: true,
+        // The worksheet is for this listing, under its own note or the class's rule.
+        ...(some ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: some, sourceIds: someRule ? record.restrictionSourceIds : alt.sourceIds } } : {}),
+      })
     } else {
       const item = preferredPaItem(record)
+      const some = item ? undefined : conditionalPaItem(record)
       result.push({
         label: item
           ? 'Plan review required'
+          : some
+          ? CONDITIONAL_REVIEW
           : record.preferredRestriction
             ? 'Plan restriction'
             : 'First-pass option',
@@ -36,7 +71,7 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
           .filter(Boolean)
           .join(' · '),
         sources: [...new Set([...record.coverageSourceIds, ...record.restrictionSourceIds])],
-        item,
+        item: item ?? some,
       })
     }
   }
@@ -93,10 +128,18 @@ function strengths(label: string): Strength[] {
   return out
 }
 
+// The key is regex work and labels repeat across thousands of records, so it is computed once per label.
+const keys = new Map<string, string>()
+export function labelKey(label: string): string {
+  let key = keys.get(label)
+  if (key === undefined) keys.set(label, (key = productKey(label, aliases)))
+  return key
+}
+
 export function productFindings(record: FormularyRecord, label: string): (Finding & { matched: string })[] {
-  const key = productKey(label, aliases)
+  const key = labelKey(label)
   if (!key) return []
-  const labels = [...new Set(medicationEntries(record).map((e) => e.label))].filter((l) => productKey(l, aliases) === key)
+  const labels = [...new Set(medicationEntries(record).map((e) => e.label))].filter((l) => labelKey(l) === key)
   const all = labels.flatMap((matched) => findings(record, matched).map((f) => ({ ...f, matched })))
   // A named strength belongs to that finding in every role and plan. If all of a plan's
   // named strengths differ from the request, return no findings (coverage remains unknown).

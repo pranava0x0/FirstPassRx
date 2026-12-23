@@ -1,0 +1,384 @@
+{
+  "id": "ct-migraine",
+  "label": "CT · Migraine",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "migraine",
+  "topic": "Migraine",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "triptan",
+      "name": "Triptans",
+      "shortName": "TRIPTAN",
+      "plainName": "Triptan (acute)",
+      "description": "Acute migraine 5-HT1B/1D agonists: sumatriptan (tablet, nasal, injection; Imitrex, Tosymra, Zembrace), rizatriptan (Maxalt, MLT), zolmitriptan (Zomig), eletriptan (Relpax), naratriptan, almotriptan, frovatriptan, sumatriptan/naproxen (Treximet).",
+      "plainDescription": "A pill (or spray/shot) taken when a migraine starts.",
+      "indication": "Acute migraine",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "gepant-acute",
+      "name": "Acute CGRP antagonists (gepants) & ditans",
+      "shortName": "GEPANT",
+      "plainName": "Gepant (Nurtec/Ubrelvy)",
+      "description": "Acute CGRP receptor antagonists and ditans: rimegepant (Nurtec ODT, also preventive), ubrogepant (Ubrelvy), zavegepant nasal (Zavzpret), lasmiditan (Reyvow).",
+      "plainDescription": "A newer migraine pill (or nasal spray) for when triptans don't work or aren't safe.",
+      "indication": "Acute migraine",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "cgrp-preventive",
+      "name": "CGRP preventives",
+      "shortName": "CGRP PREV",
+      "plainName": "Migraine preventive (CGRP)",
+      "description": "Migraine-preventive CGRP agents: erenumab (Aimovig), fremanezumab (Ajovy), galcanezumab (Emgality), eptinezumab (Vyepti, IV), atogepant (Qulipta, oral).",
+      "plainDescription": "A monthly shot (or daily pill) that prevents migraines.",
+      "indication": "Migraine prevention",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "triptan",
+      "preferredAgent": {
+        "inn": "Sumatriptan tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg",
+        "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
+        "sigShort": "50 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Rizatriptan tablet",
+          "note": "Preferred, no PA (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Rizatriptan ODT",
+          "note": "Preferred, no PA (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Sumatriptan nasal spray",
+          "note": "Preferred, no PA (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Sumatriptan vial (not autoinject)",
+          "note": "Preferred, no PA (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Relpax (eletriptan) tablet, brand",
+          "note": "Preferred brand (bold). No PA (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Eletriptan tablet (generic of Relpax)",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; the Relpax brand is preferred over its generic (PDL p. 1-2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Naratriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Almotriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Frovatriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan / naproxen",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 2); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
+      "verification": "verified",
+      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, TRIPTANS' is marked with the step therapy symbol and '(STEP THERAPY CATEGORY)'. Relpax is printed in bold, which PDL p. 1 key defines as a preferred brand with a non-preferred generic; the generic eletriptan is therefore recorded as PA. Zolmitriptan, naratriptan, almotriptan, frovatriptan and sumatriptan-naproxen are not on the PDL; the step therapy form lists them as needing step therapy PA. The PDL prints no strength; 50 mg is within the label range (25, 50 or 100 mg) and is the usual starting strength. [Review 2026-12-23: removed the step restriction from preferred triptans; generic eletriptan carries the step.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form. Added the triptans the form lists as non-preferred.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "gepant-acute",
+      "preferredAgent": {
+        "inn": "Ubrogepant",
+        "brand": "Ubrelvy",
+        "genericAvailable": false,
+        "strength": "50 mg",
+        "sig": "50 or 100 mg by mouth at migraine onset; may repeat once after 2 hours; max 200 mg in 24 hours (label).",
+        "sigShort": "50-100 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Rimegepant ODT (Nurtec ODT)",
+          "note": "Preferred; no PA mark (PDL p. 2, 'ANTIMIGRAINE AGENTS, OTHER')",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Lasmiditan (Reyvow)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
+          ]
+        },
+        {
+          "drug": "Zavegepant nasal (Zavzpret)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, OTHER' prints Ubrelvy and Nurtec ODT with no PA mark. PDL p. 1 key says the 'Antimigraine: Other (CGRP targeting therapies, 5-HT1F receptor agonist)' subclass is subject to clinical PA for non-preferred drugs only. Reyvow and Zavzpret are not printed on the PDL; the PA form names them. The PDL prints no strength; 50 mg is the label dose. [Review 2026-12-23: p. 1 key names CGRP and 5-HT1F agents and says preferred/non-preferred status covers drugs in listed classes, so PA for these unprinted agents follows from the legend.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "cgrp-preventive",
+      "preferredAgent": {
+        "inn": "Fremanezumab",
+        "brand": "Ajovy",
+        "genericAvailable": false,
+        "strength": "225 mg/1.5 mL autoinjector",
+        "sig": "225 mg subcutaneously once monthly, or 675 mg every 3 months (label).",
+        "sigShort": "225 mg SC qmo",
+        "plainSig": "One shot under the skin once a month (or a larger dose every 3 months)."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Galcanezumab (Emgality) 120 mg/mL pen",
+          "note": "Preferred; no PA mark (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Atogepant (Qulipta) tablet",
+          "note": "Preferred; no PA mark (PDL p. 2)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Erenumab (Aimovig)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
+          ]
+        },
+        {
+          "drug": "Eptinezumab (Vyepti) IV",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026). Provider-given infusion, which may be billed under the medical benefit",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 2 prints Ajovy autoinjector and syringe, Emgality pen and syringe, and Qulipta tablet under 'ANTIMIGRAINE AGENTS, OTHER' with no PA mark. Erenumab and eptinezumab are not printed on the PDL; the PA form names them. Rimegepant (Nurtec ODT) is printed in the same section but is outside the agents this class covers and is not listed here. The PDL prints no strength; 225 mg monthly is the label dose. [Review 2026-12-23: legend supports PA for unprinted CGRP agents; Vyepti noted as a possible medical-benefit infusion.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-step-pa-form-2026-07",
+      "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-migraine-form-2026-01",
+      "label": "Connecticut Medicaid antimigraine CGRP and 5-HT1F agents clinical PA form, 1/1/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Anti-Migraine_Other_form.pdf&URI=Forms/Anti-Migraine_Other_form.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

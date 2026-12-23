@@ -1,0 +1,285 @@
+{
+  "id": "ct-osteoporosis",
+  "label": "CT · Osteoporosis",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "osteoporosis",
+  "topic": "Osteoporosis",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "oral-bisphosphonate",
+      "name": "Oral bisphosphonates",
+      "shortName": "Oral bisphosphonate",
+      "plainName": "Bone-strengthening pill",
+      "description": "Alendronate, risedronate, ibandronate — first-line oral therapy for osteoporosis.",
+      "plainDescription": "A weekly or monthly pill that slows bone loss.",
+      "indication": "Osteoporosis (first-line)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "iv-bisphosphonate",
+      "name": "IV bisphosphonate",
+      "shortName": "IV bisphosphonate",
+      "plainName": "Once-yearly bone infusion",
+      "description": "Zoledronic acid (Reclast) — for patients who can't tolerate oral bisphosphonates or need stronger therapy.",
+      "plainDescription": "A once-a-year IV infusion that slows bone loss.",
+      "indication": "Osteoporosis (oral-intolerant or higher-risk)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "rankl-inhibitor",
+      "name": "RANKL inhibitor",
+      "shortName": "RANKL inhibitor",
+      "plainName": "Twice-yearly bone injection",
+      "description": "Denosumab (Prolia) — alternative to bisphosphonates, especially with renal impairment.",
+      "plainDescription": "A shot every six months that slows bone loss.",
+      "indication": "Osteoporosis (bisphosphonate alternative)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "anabolic",
+      "name": "Anabolic bone-building agent",
+      "shortName": "Anabolic agent",
+      "plainName": "Daily/monthly bone-building injection",
+      "description": "Teriparatide, abaloparatide, romosozumab — for severe osteoporosis or bisphosphonate failure.",
+      "plainDescription": "An injection that builds new bone rather than just slowing loss.",
+      "indication": "Severe osteoporosis / bisphosphonate failure",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "serm",
+      "name": "SERM",
+      "shortName": "SERM",
+      "plainName": "Bone + breast-cancer-risk pill",
+      "description": "Raloxifene — for postmenopausal women who can't use estrogen or bisphosphonates.",
+      "plainDescription": "A daily pill that helps bones and also lowers breast-cancer risk.",
+      "indication": "Postmenopausal osteoporosis (estrogen/bisphosphonate alternative)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "oral-bisphosphonate",
+      "preferredAgent": {
+        "inn": "Alendronate tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "70 mg",
+        "sig": "70 mg by mouth once weekly, first thing in the morning with 6-8 oz of plain water, at least 30 minutes before food, drink or other medicines; stay upright for 30 minutes (label).",
+        "sigShort": "70 mg PO qwk",
+        "plainSig": "One pill once a week, first thing in the morning with a full glass of water; stay upright for 30 minutes."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Ibandronate tablet",
+          "note": "Preferred, no PA printed (PDL p. 3)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 3 'BONE RESORPTION SUPPRESSION & RELATED AGENTS' lists alendronate tablet and ibandronate tablets with no PA marking. Risedronate is not printed on the PDL. The 70 mg weekly tablet is the marketed osteoporosis strength.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "iv-bisphosphonate",
+      "preferredAgent": {
+        "inn": "Zoledronic acid (Reclast) 5 mg/100 mL infusion",
+        "brand": "Reclast",
+        "genericAvailable": true,
+        "strength": "5 mg/100 mL",
+        "sig": "5 mg by intravenous infusion over at least 15 minutes once a year; drink fluids first (label).",
+        "sigShort": "5 mg IV q12mo",
+        "plainSig": "One IV drip once a year."
+      },
+      "preferredRestriction": "Infusion given by a provider and not printed on this pharmacy PDL; likely billed under the medical benefit. Coverage is not confirmed.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not listed on PDL; coverage is not confirmed",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "PDL p. 3 bone block prints alendronate, calcitonin, Enoby, Forteo, ibandronate and raloxifene; zoledronic acid and Reclast are not printed. The PDL does not state that its bone section is complete, so this is not an uncovered-class finding. Infusion products may sit under the medical benefit; this is not confirmed from the PDL. Strength is the marketed Reclast 5 mg/100 mL. [Review 2026-12-23: zoledronic acid and Reclast are absent from all 8 pages; recorded as likely medical benefit, not as excluded.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "rankl-inhibitor",
+      "preferredAgent": {
+        "inn": "Denosumab (Enoby) 60 mg/mL prefilled syringe",
+        "brand": "Enoby",
+        "genericAvailable": false,
+        "strength": "60 mg/mL prefilled syringe",
+        "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
+        "sigShort": "60 mg SC q6mo",
+        "plainSig": "One shot under the skin every 6 months."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 3 bone block lists ENOBY 60 mg/mL syringe (subcutaneous) with no PA marking. The PDL prints only the brand name Enoby; the INN is not printed on the PDL and is not cited here. Prolia is not printed. The sig is the labeled every-six-months dosing for the 60 mg product. [Review 2026-12-23: Enoby is a denosumab biosimilar (product knowledge; the PDL prints only the brand), so no generic is offered.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "anabolic",
+      "preferredAgent": {
+        "inn": "Teriparatide (Forteo) 600 mcg/2.4 mL pen",
+        "brand": "Forteo",
+        "genericAvailable": true,
+        "strength": "600 mcg/2.4 mL pen (20 mcg per dose)",
+        "sig": "20 mcg subcutaneously once daily into the thigh or abdomen (label).",
+        "sigShort": "20 mcg SC QD",
+        "plainSig": "One shot under the skin each day."
+      },
+      "preferredRestriction": null,
+      "boglActive": true,
+      "boglNote": "Prescribe brand Forteo: the PDL prints it in bold (p. 3), which means the brand is preferred and generic teriparatide is not (p. 1).",
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 3 prints Forteo 600 mcg/2.4 mL pen in BOLD; the p. 1 legend defines BOLD as a preferred brand with non-preferred generic equivalents, so generic teriparatide is non-preferred. Abaloparatide and romosozumab are not printed on the PDL. The pen delivers 20 mcg per dose. [Review 2026-12-23: bold confirmed on the rendered page.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "serm",
+      "preferredAgent": {
+        "inn": "Raloxifene tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "60 mg",
+        "sig": "60 mg by mouth once daily (label).",
+        "sigShort": "60 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 3 'BONE RESORPTION SUPPRESSION & RELATED AGENTS' lists raloxifene tablet with no PA marking. Strength is the marketed 60 mg tablet.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
