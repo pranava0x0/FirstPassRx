@@ -133,6 +133,8 @@ function ownRequirementText(note: string): string {
     .replace(/\bno [\w ]+?(?:, [\w -]+?)*,? (?:or )?(?:prior auth\w*|PA|ST|step therapy)\b[^;.()]*/gi, ' ')
     // a page reference, not a requirement
     .replace(/\bPA criteria (?:on )?p(?:p|age)?\.?\s*\d+/gi, ' ')
+    // Georgia's "PA***" footnote is a dose ceiling, printed on one strength's row
+    .replace(/\bPA\*+ dose footnote\b/gi, ' ')
     .replace(/\bno class criteria\b|\bexcluded from the trial\b/gi, ' ')
     // "no step printed for these forms", "no step barrier between the two"
     .replace(/\b(?:no|without)\s+(?:step|ST)\b[^;.,()]*/gi, ' ')
@@ -216,12 +218,14 @@ export const alternativeNeedsReview = (note: string | undefined): boolean => alt
 
 const QUANTITY_PA = /\bPA only above\b[^;]*?(?:\/day|per day|\/\s*\d+ days)/i
 
-// Who needs the PA, as opposed to a dose or quantity ceiling: an age, a second drug of the kind, a prior course.
+// Who needs the PA, as opposed to a dose or quantity ceiling: an age, a heavy user, a second drug of the kind,
+// a prior course.
 const SOME_PATIENTS = new RegExp(
   [
     String.raw`\b(?:under|younger than|older than|over)\s+(?:age\s+)?\d+\b(?!\s*(?:units?|tablets?|capsules?|mg|mL|days?|fills?|doses?|[/.]))`,
     String.raw`\b(?:ages?|aged)\s+\d+|\bage edit\b.{0,40}\bonly\b`,
     String.raw`\b\d+\s*(?:years?(?: of age| old)?\s*)?(?:and|or) (?:older|younger|over|under)\b|\b(?:age\s*)?\d+\s*\+`,
+    String.raw`\bPA for specified ages\b|\bhigh-(?:use|utilization) members\b`,
     String.raw`\b(?:younger|older) (?:patients|members)\b|\b(?:adults|children)\b.{0,30}\b(?:under|over|\d+)\b`,
     String.raw`\bage\s*[<>]=?\s*\d|\bless than\s+\d+\s+years\b|\bage-(?:related|based) PA\b|\bPA only for\b[^;.]*\bduplicat`,
     String.raw`\bfor more than (?:one|two|three)\b|\bunless\b|\b(?:if|when) (?:used|taken|combined) with\b|\bif age exceeds\b`,
@@ -231,7 +235,8 @@ const SOME_PATIENTS = new RegExp(
 
 /** Every requirement the note states is tied to who is asking, and none is a trial or a criteria set. */
 function onlySomePatients(note: string): boolean {
-  if (stepCoded(note) || ALT_TRIAL.test(note) || /\bstep therapy\b|\bcriteria apply\b|\bdiagnos|\bindication\b/i.test(affirmativeRestriction(note))) return false
+  // "RA notes 1, 2, 7" (Maine) points at the clinical PA printed for that indication, which binds more patients.
+  if (stepCoded(note) || ALT_TRIAL.test(note) || /\bstep therapy\b|\bcriteria apply\b|\bdiagnos|\bindication\b|\b(?:RA|psoriasis) notes\b/i.test(affirmativeRestriction(note))) return false
   const asks = ownRequirementText(note)
     .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s|\((?=(?:PA|prior auth\w*)\b)/)
     .filter((clause) => noteRequiresReview(clause))
