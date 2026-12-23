@@ -108,6 +108,18 @@ class FormularyNavigatorJson(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'conflicting coverage.*00000000001'):
             P.extract_formulary_json(self.payload([first, {**alias, 'prior_authorization': True}]), 'Fixture')
 
+    def test_json_flags_both_readings_of_a_listed_contradictory_export(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        other = {**first, 'drug_tier': 'State PDL Non-Preferred', 'quantity_limit': False}
+        clean = {**first, 'ndc': '00000000002', 'ndc_label_name': 'Untouched Tablet'}
+        rows, stats = P.extract_formulary_json(self.payload([first, other, clean]), 'Fixture', flag_conflicts=True)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual([r.get('requiresPolicyReview', False) for r in rows], [True, True, False])
+        self.assertEqual(stats['conflicting_ndcs'], ['00000000001'])
+        many = [{**item, 'ndc': f'{n:011d}'} for n in range(P.MAX_CONTRADICTORY_NDCS + 1) for item in (first, other)]
+        with self.assertRaisesRegex(ValueError, 'conflicting coverage'):
+            P.extract_formulary_json(self.payload(many), 'Fixture', flag_conflicts=True)
+
     def test_json_rejects_wrong_profile_missing_empty_or_malformed_fields(self) -> None:
         with self.assertRaisesRegex(ValueError, 'profile'):
             P.extract_formulary_json(self.payload(), 'Another plan')
@@ -2283,6 +2295,72 @@ class ConnecticutPdl(unittest.TestCase):
         columns, placed = P.connecticut_columns(cells, spans, [(100.0, 0.0, 200.0, 10.0, P.CT_BLUE)])
         self.assertEqual(columns, [[('A LONG NAME (ORA', False, None)], [('NEXT COLUMN', True, P.CT_BLUE)]])
         self.assertEqual(placed, 2)
+
+
+class NyrxPdl(unittest.TestCase):
+    """Fixture modelled on pp.36, 59 and 60 of the 2026-10 NYRx PDL."""
+
+    def test_columns_wraps_headings_and_marks(self) -> None:
+        def sp(x0: float, y: float, text: str, bold: bool = False, size: float = 11.0, color: int = 0,
+               x1: float = 0.0) -> tuple:
+            return (x0, y, x1 or x0 + 5 * len(text), y + size, text,
+                    'Arial-BoldMT' if bold else 'ArialMT', size, color)
+        spans = [
+            sp(250, 100, 'Corticosteroid/Beta2 Combinations', bold=True, size=12),
+            sp(532, 99, 'CC', bold=True, size=8, color=P.NYRX_RED),
+            sp(40, 122, 'Symbicort'), sp(86, 120, 'BLTG', size=7, color=P.NYRX_RED),
+            sp(222, 122, 'Breo Ellipta'), sp(222, 140, 'budesonide/formoterol (generic'), sp(232, 154, 'Symbicort)'),
+            sp(260, 200, 'Insulin Agents', bold=True, size=12),
+            sp(40, 220, 'insulin lispro'), sp(105, 218, 'CC', size=7, color=P.NYRX_RED),
+        ]
+        state = P.NyrxState()
+        P.parse_nyrx_spans(spans, (38, 220, 400), state, 4)
+        rows = {r['drug']: r for r in P.nyrx_rows(state.items)}
+        self.assertEqual(list(rows), ['Symbicort', 'Breo Ellipta', 'budesonide/formoterol (generic Symbicort)',
+                                      'insulin lispro'])
+        self.assertEqual((rows['Symbicort']['status'], rows['Symbicort']['flags'], rows['Symbicort']['classCriteria']),
+                         ('Preferred', [], True))
+        self.assertEqual(rows['Breo Ellipta']['flags'], ['PA'])
+        self.assertEqual(rows['insulin lispro']['flags'], ['PA'])
+        self.assertNotIn('classCriteria', rows['insulin lispro'])
+        self.assertIn('Preferred; PA condition: clinical criteria', rows['insulin lispro']['notes'])
+
+    def test_unknown_mark_and_orphan_wrap_stop_the_run(self) -> None:
+        item = {'page': 1, 'drug': 'x', 'preferred': True, 'marks': ['ZZ'], 'section': 's', 'class_marks': []}
+        with self.assertRaisesRegex(ValueError, 'Unknown NYRx mark'):
+            P.nyrx_rows([item])
+        with self.assertRaisesRegex(ValueError, 'continuation'):
+            P.parse_nyrx_spans([(60, 100, 90, 111, 'wrapped', 'ArialMT', 11.0, 0)], (38, 220, 400), P.NyrxState(), 1)
+
+
+class PriorityPartnersList(unittest.TestCase):
+    """Fixture modelled on pp.34 and 40 of the 2026-10 Priority Partners formulary."""
+
+    def test_headings_hidden_brand_generic_text_and_restrictions(self) -> None:
+        def row(y: float) -> list:
+            return [(70, y, 100, y + 15), (100, y, 385, y + 15), (385, y, 548, y + 15)]
+
+        def sp(x: float, y: float, text: str, size: float = 11.0) -> tuple:
+            return (x, y + 2, x + 40, y + 2 + size, text, size)
+        cells = [[(70, 0, 548, 15), None, None], row(15), row(30), row(45)]
+        spans = [
+            sp(85, 0, 'ANALGESICS'),
+            sp(106, 15, 'glipizide tab er 5 mg'), sp(234, 15, '(generic of GLUCOTROL XL)'),
+            sp(104, 18, 'Generic drug', 1.0), sp(389, 15, 'SP, PA'),
+            sp(106, 30, 'oxycodone tab 5 mg'), sp(389, 30, 'QL (180 tabs every 30 days); Opioid PA'),
+            sp(106, 45, 'COMBIVENT AER 20-100'), sp(104, 48, 'Brand drug', 1.0),
+        ]
+        rows: list[dict] = []
+        P.parse_ppmco_rows(cells, spans, '', rows, 3)
+        self.assertEqual([r['drug'] for r in rows],
+                         ['glipizide tab er 5 mg', 'oxycodone tab 5 mg', 'COMBIVENT AER 20-100'])
+        self.assertEqual(rows[0]['notes'], 'SP; PA')
+        self.assertEqual((rows[0]['generic'], rows[2]['generic']), (True, False))
+        self.assertIn('GLUCOTROL XL', rows[0]['raw'])
+        self.assertIn('PA above 90 MME', rows[1]['notes'])
+        self.assertEqual((rows[2]['notes'], rows[2]['flags'], rows[2]['section']), ('', [], 'ANALGESICS'))
+        with self.assertRaisesRegex(ValueError, 'without a drug'):
+            P.parse_ppmco_rows([row(0)], [sp(389, 0, 'PA')], '', [], 3)
 
 
 if __name__ == '__main__':

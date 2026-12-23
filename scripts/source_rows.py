@@ -43,6 +43,10 @@ FORMULARYNAV_JSON = {
     "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json": "Aetna_Better_Health_of_Virginia",
     "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json": "VA Anthem Cardinal Care Formulary",
 }
+# Exports known to file one NDC twice with different coverage. Both readings are kept and marked
+# for review; every other export is still refused.
+FORMULARYNAV_CONTRADICTORY = {"https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json"}
+MAX_CONTRADICTORY_NDCS = 10
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -4583,6 +4587,8 @@ AETNA_ACP_PROFILE = RuledProfile(
     tiers={**_listed("PG", "PB", "NP", "CE", "PSP", "NPSP"), "NF": ("Non-formulary", "nonformulary")})
 SENTARA_PROFILE = RuledProfile(
     "sentara-mupdf", tiers={t: (f"Tier {t}", "formulary") for t in "12349"})
+# The Virginia Medicaid edition prints Generic or Brand where the commercial one prints a tier number.
+SENTARA_MEDICAID_PROFILE = RuledProfile("sentara-medicaid-mupdf", tiers=_listed("Generic", "Brand"))
 
 _PRIME = "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/"
 _SENTARA = "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/"
@@ -4595,6 +4601,7 @@ RULED_LIST_PROFILES = {
     "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Advanced_Control_Plan_Aetna_01012026.pdf": AETNA_ACP_PROFILE,
     _SENTARA + "form-doc-drug-list-standard-formulary?v=bc1e43fc": SENTARA_PROFILE,
     _SENTARA + "997ff47b1f3f4230b5cfa61fb88fbb06?v=4a5919a2": SENTARA_PROFILE,
+    _SENTARA + "c578301cc93142fab86c08ba7f99e697?v=aa8c0486": SENTARA_MEDICAID_PROFILE,
 }
 
 
@@ -4735,6 +4742,81 @@ def extract_ruled_list_pdf(path: Path, profile: RuledProfile) -> tuple[list[dict
             stats["layouts"][profile.layout] += 1
     if profile is AETNA_ACP_PROFILE:
         drop_ingredient_aliases(rows)
+    return rows, stats
+
+
+# ---------------------------------------------------------------- Priority Partners (Maryland HealthChoice)
+# Ruled rows of indent | Drug Name | Requirements/Limits; class headings are merged rows. Brand or
+# generic is printed only as 1 pt text, which the page does not show.
+
+PPMCO_URL = "https://www.ppmco.org/wp-content/uploads/2023/03/ppmco_formulary.pdf"
+PPMCO_HEADER = ["Drug Name", "Requirements/Limits"]
+
+
+def parse_ppmco_rows(cells: list[list[Optional[tuple]]], spans: list[tuple], section: str,
+                     rows: list[dict[str, Any]], page: int) -> str:
+    """Append one page's products to `rows`; return the class heading in force afterwards.
+
+    `cells` is each table row's cell boxes after the header, `spans` are (x0, y0, x1, y1, text, size).
+    """
+    def inside(box: tuple) -> list[tuple]:
+        return sorted((s for s in spans if box[0] - 1 <= (s[0] + s[2]) / 2 < box[2] + 1
+                       and box[1] <= (s[1] + s[3]) / 2 < box[3]), key=lambda s: (round(s[1] / 4), s[0]))
+
+    def text(found: list[tuple]) -> str:
+        return norm_space(" ".join(s[4] for s in found if s[5] > 3))
+
+    for row in cells:
+        if row[1] is None:
+            section = text(inside(row[0])) or section
+            continue
+        printed, notes = inside(row[1]), text(inside(row[2]))
+        name = text(printed)
+        if not name:
+            if notes:
+                raise ValueError(f"Priority Partners p.{page}: restrictions without a drug: {notes}")
+            continue
+        # The list separates codes with commas; rows.notes uses ";" so "PA, QL (...)" is not read as
+        # a PA with a condition. "Opioid PA" is, by the legend, PA only above a daily dose.
+        notes = re.sub(r",(?![^()]*\))", ";", notes).replace("Opioid PA", "PA above 90 MME per day, all opioids")
+        kind = [s[4].strip() for s in printed if s[5] <= 3]
+        rows.append({"drug": drop_glosses(norm_space(re.sub(r"\(generic of [^)]*\)", " ", name))), "tier": "",
+                     "status": "Formulary", "formularyStatus": "formulary", "notes": notes,
+                     "flags": extract_flags(notes), "section": section, "page": page,
+                     "generic": kind[:1] == ["Generic drug"], "raw": norm_space(f"{name} | {notes}")})
+    return section
+
+
+def extract_ppmco_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "ppmco-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [],
+                                 "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            found = [t for t in page.find_tables().tables
+                     if t.col_count == 3 and [norm_space(c or "") for c in t.extract()[0][1:]] == PPMCO_HEADER]
+            if not found:
+                if rows and "Requirements/Limits" in page.get_text():
+                    raise ValueError(f"Priority Partners p.{pn}: a drug table that did not read")
+                stats["skipped_pages"].append(pn)
+                continue
+            spans = [(*s["bbox"], s["text"], s["size"]) for b in page.get_text("dict")["blocks"]
+                     for line in b.get("lines", []) for s in line["spans"] if s["text"].strip()]
+            for table in found:
+                body = [row.cells for row in table.rows[1:]]
+                top, bottom = table.rows[0].bbox[3], table.bbox[3]
+                left, right = table.bbox[0], table.bbox[2]
+                boxes = [c for row in body for c in row if c]
+                lost = [s[4] for s in spans if s[5] > 3 and top < (s[1] + s[3]) / 2 < bottom and left < s[0] < right
+                        and not any(b[1] <= (s[1] + s[3]) / 2 < b[3] for b in boxes)]
+                if lost:
+                    raise ValueError(f"Priority Partners p.{pn}: text outside every row: {lost[:3]}")
+                section = parse_ppmco_rows(body, spans, section, rows, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
     return rows, stats
 
 
@@ -5027,11 +5109,170 @@ def extract_aetna_guide_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str,
 
 
 KAISER_WA_URL = "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/wa/largegroup-tier-1-2-formulary-wa-en.pdf"
+NYRX_RED = 16711680  # the PDL prints its program marks as red superscripts
+NYRX_WHITE = 16777215
+NYRX_SECTION_RE = re.compile(r"^[IVX]+\.\s")
+NYRX_MARK_NOTES = {
+    "CC": "clinical criteria apply (Coverage Parameters column)", "ST": "step therapy",
+    "F/Q/D": "frequency, quantity or duration limit", "DO": "dose optimization program",
+    "BLTG": "brand less than generic program", "MR": "cost optimization program",
+    "CDRP": "Clinical Drug Review Program", "1": "newly preferred", "2": "newly non-preferred",
+}
+
+
+class NyrxState:
+    def __init__(self) -> None:
+        self.section = ""
+        self.heading = ""
+        self.subheading = ""
+        self.marks: list[str] = []
+        self.open: list[Optional[dict[str, Any]]] = [None, None]  # last product per column
+        self.items: list[dict[str, Any]] = []
+
+
+def nyrx_join(head: str, tail: str) -> str:
+    return head + tail if head.endswith(("-", "/")) else f"{head} {tail}"
+
+
+def parse_nyrx_spans(spans: list[tuple], cols: tuple[float, float, float], state: NyrxState, page: int) -> None:
+    """Read one page's table body. spans: (x0, y0, x1, y1, text, font, size, color); cols: the left
+    edges of the preferred, non-preferred and coverage-parameter columns."""
+    left, mid, right = cols
+    text_spans = [s for s in spans if s[4].strip() and s[7] != NYRX_WHITE]
+    # A class bar runs across the whole table, so its marks can sit over the coverage-parameter column.
+    bars = [(s[1] + s[3]) / 2 for s in text_spans if "Bold" in s[5] and s[6] >= 10.5 and s[0] < right - 3]
+    body = [s for s in text_spans
+            if s[0] < right - 3 or (s[6] < 9 and any(abs(y - (s[1] + s[3]) / 2) < 8 for y in bars))]
+    lines: list[dict[str, Any]] = []
+    for s in sorted((s for s in body if s[6] >= 9), key=lambda s: ((s[1] + s[3]) / 2, s[0])):
+        centre = (s[1] + s[3]) / 2
+        bold = "Bold" in s[5] and s[6] >= 10.5
+        column = 0 if s[0] < mid - 3 else 1
+        line = next((l for l in reversed(lines) if abs(l["centre"] - centre) < 4 and l["bold"] == bold
+                     and (bold or l["column"] == column)), None)
+        if line is None:
+            line = {"centre": centre, "bold": bold, "column": column, "spans": [], "marks": []}
+            lines.append(line)
+        line["spans"].append(s)
+    # A mark sits just above its line's centre. One further off wraps onto a line of its own.
+    for s in sorted((s for s in body if s[6] < 9), key=lambda s: (s[1], s[0])):
+        centre = (s[1] + s[3]) / 2
+        heading = next((l for l in lines if l["bold"] and abs(l["centre"] - centre) < 8), None)
+        column = 0 if s[0] < mid - 3 else 1
+        near = [l for l in lines if not l["bold"] and l["column"] == column and abs(l["centre"] - centre) < 6.5]
+        line = heading or (min(near, key=lambda l: abs(l["centre"] - centre)) if near else None)
+        mark = s[4].strip() if s[7] == NYRX_RED else ""
+        if line is None:
+            if not mark:
+                continue
+            line = {"centre": centre, "bold": False, "column": column, "spans": [], "marks": [], "x0": s[0]}
+            lines.append(line)
+        line["marks"].extend(m for m in re.split(r"[,\s]+", mark) if m)
+    for line in sorted(lines, key=lambda l: (l["centre"], l["column"])):
+        parts = sorted(line["spans"], key=lambda s: s[0])
+        text = ""
+        for i, s in enumerate(parts):
+            if i and s[0] - parts[i - 1][2] > 1.5 and not text.endswith(" "):
+                text += " "
+            text += s[4]
+        text = norm_space(re.sub(r"[®™]", " ", text))
+        text = norm_space(re.sub(r"\s+([,)])", r"\1", text).replace("( ", "("))
+        if line["bold"]:
+            state.open = [None, None]
+            if NYRX_SECTION_RE.match(text):
+                state.section = text
+            elif text.startswith("**") or text.endswith("**"):
+                continue  # a note set under a class heading
+            elif (parts[0][0] + parts[-1][2]) / 2 < mid + 60:  # a narrow bar over the two drug columns
+                state.subheading = text
+                state.marks = list(dict.fromkeys(state.marks + line["marks"]))
+            else:
+                state.heading, state.subheading, state.marks = text, "", line["marks"]
+            continue
+        column = line["column"]
+        x0 = parts[0][0] if parts else line["x0"]
+        previous = state.open[column]
+        if not parts or x0 > (left if column == 0 else mid) + 6:  # indented: the product above wraps
+            if previous is None:
+                raise ValueError(f"NYRx continuation without a product on page {page}: {text!r}")
+            if text:
+                previous["drug"] = nyrx_join(previous["drug"], text)
+            previous["marks"].extend(line["marks"])
+            continue
+        if not state.heading:
+            raise ValueError(f"NYRx product before any class heading on page {page}: {text!r}")
+        item = {"page": page, "drug": text, "preferred": column == 0, "marks": list(line["marks"]),
+                "section": " – ".join(p for p in (state.heading, state.subheading) if p),
+                "class_marks": list(state.marks)}
+        state.items.append(item)
+        state.open[column] = item
+
+
+def nyrx_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        marks = list(dict.fromkeys(item["marks"]))
+        unknown = [m for m in marks + item["class_marks"] if m not in NYRX_MARK_NOTES]
+        if unknown:
+            raise ValueError(f"Unknown NYRx mark {unknown} at {item['drug']!r}")
+        preferred = item["preferred"]
+        flags = [flag for mark, flag in (("ST", "ST"), ("F/Q/D", "QL")) if mark in marks]
+        notes = [NYRX_MARK_NOTES[m] for m in marks]
+        # A preferred product needs PA only where the list marks it, or its whole class is in the CDRP.
+        conditions = [NYRX_MARK_NOTES[m] for m in ("CC", "MR", "CDRP")
+                      if preferred and (m in marks or (m == "CDRP" and m in item["class_marks"]))]
+        if conditions:
+            flags.append("PA")
+            notes.insert(0, f"PA condition: {', '.join(conditions)}")
+        if item["class_marks"]:
+            notes.append(f"class heading marks: {', '.join(item['class_marks'])}")
+        raw = " | ".join(filter(None, [item["drug"], "Preferred" if preferred else "Non-preferred",
+                                       " ".join(marks)]))
+        # A CC or ST on the class heading has criteria in the right-hand column that the row does not carry.
+        extra = {"classCriteria": True} if {"CC", "ST"} & set(item["class_marks"]) else {}
+        rows.append(pdl_row(item["drug"], preferred, item["section"], notes, flags, raw, page=item["page"], **extra))
+    return rows
+
+
+def extract_nyrx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """NYRx Preferred Drug List: Preferred | Non-Preferred | Coverage Parameters, ruled by class."""
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "nyrx-pdl-mupdf"
+    state = NyrxState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = [(*s["bbox"], s["text"], s["font"], s["size"], s["color"])
+                     for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]
+                     if s["text"].strip()]
+            heads = sorted((s for s in spans if s[4].strip() == "Preferred Drugs" and s[7] == NYRX_WHITE),
+                           key=lambda s: s[1])
+            if not heads:
+                continue
+            tables = [t for t in page.find_tables().tables if (t.extract()[0][0] or "") == "Preferred Drugs"]
+            if len(tables) != len(heads):
+                raise ValueError(f"NYRx page {pn}: {len(heads)} header rows but {len(tables)} tables")
+            footer = min((s[1] for s in spans if s[4].startswith("1 = Preferred as of")), default=page.rect.height)
+            before = len(state.items)
+            for i, table in enumerate(sorted(tables, key=lambda t: t.bbox[1])):
+                cells = table.rows[0].cells
+                end = heads[i + 1][1] - 2 if i + 1 < len(heads) else footer - 2
+                top = cells[0][3]
+                parse_nyrx_spans([s for s in spans if top - 1 < (s[1] + s[3]) / 2 < end],
+                                 (cells[0][0], cells[1][0], cells[2][0]), state, pn)
+            if len(state.items) > before:
+                stats["table_pages"] += 1
+    rows = nyrx_rows(state.items)
+    stats["layouts"][layout] = len(rows)
+    return rows, stats
+
+
 BCBST_URL = "https://www.bcbst.com/docs/providers/2026-essential-formulary.pdf"
 AETNA_STANDARD_URL = "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf"
 
 
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
+    ("NYRx, the Medicaid Drug Program", extract_nyrx_pdf),
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
@@ -5080,7 +5321,8 @@ def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]],
     pure lookup on its three arguments; anything else in its body makes it shared code again.
     """
     if url in FORMULARYNAV_JSON:
-        return extract_formulary_json, {"expected_name": FORMULARYNAV_JSON[url]}
+        conflicting = {"flag_conflicts": True} if url in FORMULARYNAV_CONTRADICTORY else {}
+        return extract_formulary_json, {"expected_name": FORMULARYNAV_JSON[url], **conflicting}
     if kind == "html":
         location = urlsplit(url)
         query = parse_qs(location.query)
@@ -5094,6 +5336,8 @@ def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]],
         return state_reader, {}
     if url in RULED_LIST_PROFILES:
         return extract_ruled_list_pdf, {"profile": RULED_LIST_PROFILES[url]}
+    if url == PPMCO_URL:
+        return extract_ppmco_pdf, {}
     if url == BCBST_URL:
         return extract_bcbst_pdf, {}
     if url == KAISER_WA_URL:
@@ -5717,7 +5961,8 @@ def signatures() -> dict[str, str]:
 
 # ---------------------------------------------------------------- driver
 
-def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def extract_formulary_json(data: bytes, expected_name: str,
+                           flag_conflicts: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Group identical NDC products without merging strengths, tiers or utilization gates."""
     document = json.loads(data)
     profile = document.get("Profile_Information") if isinstance(document, dict) else None
@@ -5730,6 +5975,7 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
     groups: dict[tuple, dict[str, Any]] = {}
     ndc_facts: dict[str, tuple] = {}
     tiers: dict[str, int] = {}
+    conflicts: set[str] = set()
     for record in records:
         if not isinstance(record, dict):
             raise ValueError("Invalid formulary drug record")
@@ -5744,7 +5990,9 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
             raise ValueError(f"Missing or non-boolean utilization flag for NDC {ndc}")
         facts = (tier, *(record[k] for k in gates))
         if ndc in ndc_facts and ndc_facts[ndc] != facts:
-            raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+            if not flag_conflicts or len(conflicts | {ndc}) > MAX_CONTRADICTORY_NDCS:
+                raise ValueError(f"Formulary has conflicting coverage for NDC {ndc}")
+            conflicts.add(ndc)
         ndc_facts[ndc] = facts
         tiers[tier] = tiers.get(tier, 0) + 1
         key = (label, *facts)
@@ -5756,9 +6004,15 @@ def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[s
         groups[key]["ndcs"].add(ndc)
     rows = list(groups.values())
     for row in rows:
+        if conflicts & row["ndcs"]:
+            row["requiresPolicyReview"] = True
+            row["reviewReason"] = "the export files this NDC twice with different coverage"
         row["ndcs"] = sorted(row["ndcs"])
-    return rows, {"layouts": {"formularynavigator-json": 1}, "profile": profile,
-                  "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+    stats = {"layouts": {"formularynavigator-json": 1}, "profile": profile,
+             "input_records": len(records), "unique_ndcs": len(ndc_facts), "input_tiers": tiers}
+    if conflicts:
+        stats["conflicting_ndcs"] = sorted(conflicts)
+    return rows, stats
 
 
 def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live: bool = False) -> None:
