@@ -372,6 +372,14 @@ describe('pa-state-rules.json, every state and segment', () => {
 })
 
 describe('stateProgramLaw', () => {
+  it('says who every verified gold-card law applies to', () => {
+    const laws = Object.keys(real.states).flatMap((code) => {
+      const { goldCard } = stateProgramLaw(real, code)
+      return goldCard?.hasLaw ? [{ code, appliesTo: goldCard.appliesTo }] : []
+    })
+    expect(laws.length).toBeGreaterThanOrEqual(10)
+    expect(laws.filter((l) => !l.appliesTo).map((l) => l.code)).toEqual([])
+  })
   const withPrograms = (goldCard: object, uniformPaForm: object = {}) => {
     const f = file(step(), pa())
     Object.assign(f.states.ZZ!, { goldCard, uniformPaForm })
