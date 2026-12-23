@@ -717,6 +717,20 @@ it('reads a pick off the PDL as covered when the record says so, and Illinois No
   for (const a of pcsk9.alternatives ?? []) expect(alternativeBarrier(a.note), a.drug).toBe('pa')
 })
 
+// "By medication" labels any pick that has a preferredRestriction "Plan restriction", so the sentence saying
+// the class is covered belongs in the tier and the verification note.
+it('keeps coverage statements out of preferredRestriction on Virginia fee-for-service off-PDL picks', () => {
+  const intentional = ['va-sleep-anxiety/va-medicaid-ffs/benzodiazepine']
+  const offPdl = (data as unknown as Formulary).guides.flatMap((g) =>
+    g.stateCode === 'VA'
+      ? g.records
+          .filter((r) => r.payerId === 'va-medicaid-ffs' && r.tier?.startsWith('Not a Virginia PDL class'))
+          .map((r) => ({ key: `${g.id}/${r.payerId}/${r.classId}`, restriction: r.preferredRestriction }))
+      : [])
+  expect(offPdl.length).toBeGreaterThan(intentional.length)
+  expect(offPdl.filter((r) => r.restriction).map((r) => r.key)).toEqual(intentional)
+})
+
 describe('an age or diagnosis approval is never "no PA"', () => {
   const records = (data as unknown as Formulary).guides.flatMap((g) => g.records.map((record) => ({ at: `${g.id}/${record.payerId}/${record.classId}`, record })))
 
