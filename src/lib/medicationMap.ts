@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { KEEP_FORM, medicationEntries, preferredLabel, productKey, rawProductKey } from './medicationEntries.mjs'
 import { requiredBrand } from './requiredBrand'
 import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
@@ -259,13 +259,48 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
   }
 }
 
+const DEVICES = ['~mdi', '~dpi', '~smi', '~neb']
+const ON_SURFACE = /^(?:cream|ointment|lotion|gel|foam|shampoo|topical|external)$/
+
+/**
+ * The route or device a label states ('~po', '~neb', '~td', ...), release forms aside. A cream or gel that
+ * names no route is 'surface': it can be for the skin or vaginal. Empty when the label states none.
+ */
+function statedRoutes(label: string): string[] {
+  // The label's own words only: the generated aliases would give "diclofenac gel" an oral form.
+  // The key reads any "powder" as a dry-powder inhaler and any "syringe" as an injection; an oral powder
+  // and an oral syringe are neither.
+  let said = label.replace(/\boral syringes?\b/gi, 'oral')
+  if (!/inhal/i.test(said)) said = said.replace(/\bpowder\b/gi, ' ')
+  const words = rawProductKey(said).split(' ')
+  const forms = words.filter((w) => w.startsWith('~') && w !== '~er' && w !== '~dr')
+  if (forms.includes('~nasal')) return ['~nasal']
+  const devices = forms.filter((w) => DEVICES.includes(w))
+  // A capsule for a HandiHaler is an inhaler, not an oral capsule.
+  if (devices.length) return devices
+  if (forms.length) return forms
+  if (words.some((w) => ON_SURFACE.test(w))) return ['surface']
+  // The product key drops "oral", so it is read from the label.
+  return /\boral\b|\bchewable\b|\bodt\b/i.test(said) ? ['~po'] : []
+}
+
+const SURFACE_ROUTES = ['surface', '~td', '~vag']
+
+/** False only when both labels state a route or device and they share none. */
+function sameRoute(asked: readonly string[], other: readonly string[]): boolean {
+  if (!asked.length || !other.length) return true
+  return asked.some((a) => other.some((b) => a === b || (a === 'surface' && SURFACE_ROUTES.includes(b)) || (b === 'surface' && SURFACE_ROUTES.includes(a))))
+}
+
 /**
  * The plan's own pick in a class, or why the pick cannot be offered. `alternatives` are the listed drugs
- * with no barrier, in either case.
+ * with no barrier, in either case, less those in another route or device than the one asked about;
+ * `otherForm` counts the ones left out for that.
  */
-export type PlanPick =
-  | { name: string; tier: string | null; restriction: string | null; alternatives: string[] }
-  | { reason: string; alternatives: string[] }
+export type PlanPick = { alternatives: string[]; otherForm?: number } & (
+  | { name: string; tier: string | null; restriction: string | null }
+  | { reason: string }
+)
 
 const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
 
@@ -302,15 +337,19 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     .map((a) => a.drug)
   // A rule printed for the whole class leaves no listed alternative clear of it.
   const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
-  const clear = classWide ? [] : [...new Set(alternatives)]
+  const unbarred = classWide ? [] : [...new Set(alternatives)]
+  const routes = drug ? statedRoutes(drug) : []
+  const clear = unbarred.filter((a) => sameRoute(routes, statedRoutes(a)))
+  const otherForm = unbarred.length - clear.length
+  const listed = { alternatives: clear, ...(otherForm ? { otherForm } : {}) }
   if (review && needsReview)
     return {
       reason:
         `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
         (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
-      alternatives: clear,
+      ...listed,
     }
-  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, alternatives: clear }
+  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, ...listed }
 }
 
 const best = (statuses: MedStatus[]): MedStatus =>
