@@ -4,6 +4,8 @@ A scheduled session runs this file every day at 17:00 local time in the **main c
 (`/Users/pranava/Projects/FirstPassRx`). Read it top to bottom, do one unit from the queue, and
 update the ledger at the bottom before stopping. Created 2026-10-21.
 
+Start a fresh session per batch from `backlog.md`, not one session through many compactions (context averaged over 260K tokens a call).
+
 ## Time box (hard)
 
 - **20 minutes of wall-clock, total.** Note the start time in your first message.
