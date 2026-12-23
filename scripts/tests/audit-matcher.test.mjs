@@ -114,3 +114,47 @@ test('release wording, chewables and insulin letters keep products apart', () =>
   assert.deepEqual(insulinMarks('humulin 70/30'), ['mix7030'])
   assert.deepEqual(strengthsFor(new Set(['novolin', 'nph']), 'Novolin 70/30 and Novolin N', ['70', '30']), [])
 })
+
+test('a salt ester, a combo nickname and a biosimilar note do not hide the product', () => {
+  expect([
+    { drug: 'Fluticasone propionate HFA inhaler', rows: [['fluticasone HFA']], status: 'OK' },
+    // furoate is another product
+    { drug: 'Fluticasone propionate HFA inhaler', note: 'PA required', rows: [['fluticasone furoate', ['PA']]], status: 'AMBIGUOUS' },
+    { drug: 'Amphetamine/dextroamphetamine (mixed amphetamine salts, immediate-release tablet)', rows: [['amphetamine salt combination IR']], status: 'OK' },
+    { drug: 'Mixed amphetamine salts ER', rows: [['amphetamine/dextroamphetamine ER']], status: 'OK' },
+    { drug: 'Enoby (denosumab-qbde) syringe, biosimilar to Prolia', rows: [['ENOBY (denosumab-qbde) syringe']], status: 'OK' },
+  ], 'generic')
+})
+
+test('a claim naming two forms of one drug is checked against both', () => {
+  const rows = [['levalbuterol HFA', ['PA']], ['levalbuterol nebulizer solution']]
+  expect([
+    { drug: 'Levalbuterol HFA and nebulizer solution', note: 'PA required', rows, status: 'FLAG_MISMATCH' },
+    { drug: 'Levalbuterol HFA and nebulizer solution', note: 'PA required', rows: [rows[0], ['levalbuterol nebulizer solution', ['PA']]], status: 'OK' },
+  ], 'generic')
+})
+
+test('a form or route word decides which listing answers', () => {
+  const xopenex = [['XOPENEX HFA']]
+  expect([
+    { drug: 'Xopenex nebulizer solution', note: 'PA required', rows: [['XOPENEX NEBU', ['PA']]], status: 'OK' },
+    { drug: 'Xopenex inhalation solution', note: 'PA required', rows: xopenex, status: 'NOT_FOUND' },
+    { drug: 'Xopenex HFA', rows: [['Xopenex HFA'], ['Xopenex inh soln', ['PA']]], status: 'OK' },
+    { drug: 'Fluticasone Diskus', rows: [['fluticasone Diskus'], ['fluticasone HFA', ['PA']]], status: 'OK' },
+    // the nebulizer heading states the form of a row that names none
+    { drug: 'Levalbuterol inhalation solution', note: 'PA required', rows: [['levalbuterol', ['PA'], { section: 'Inhaled: Nebulizers' }], ['levalbuterol HFA', ['PA']]], status: 'OK' },
+    // known-bad and known-good under one nebulizer heading
+    { drug: 'Albuterol sulfate oral syrup', rows: [['albuterol sulfate', [], { section: 'Inhaled: Nebulizers' }]], status: 'AMBIGUOUS' },
+    { drug: 'Albuterol sulfate nebulizer solution', rows: [['albuterol sulfate', [], { section: 'Inhaled: Nebulizers' }]], status: 'OK' },
+    { drug: 'Budesonide Respules (nebulizer)', rows: [['budesonide Respules']], status: 'OK' },
+    { drug: 'Spiriva HandiHaler', rows: [['SPIRIVA RESPIMAT', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Spiriva HandiHaler', rows: [['SPIRIVA (tiotropium)']], status: 'OK' },
+    { drug: 'Spiriva HandiHaler', rows: [['SPIRIVA HANDIHALER'], ['SPIRIVA RESPIMAT aerosol', ['PA']]], status: 'OK' },
+    { drug: 'Tiotropium HandiHaler', rows: [['tiotropium capsules for inhalation']], status: 'OK' },
+    { drug: 'Spiriva HandiHaler capsule', rows: [['SPIRIVA HANDIHALER inhalation (not RESPIMAT)']], status: 'OK' },
+    { drug: 'Hydrocortisone cream 2.5%', rows: [['ALKINDI (hydrocortisone) GRANULES', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Nitrofurantoin (monohydrate/macrocrystals capsule) 100 mg', rows: [['nitrofurantoin SUSP', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Zolpidem tablet, sublingual', note: 'PA required', rows: [['zolpidem tablets & ER tablets']], status: 'AMBIGUOUS' },
+    { drug: 'Zolpidem tablet, sublingual', note: 'PA required', rows: [['zolpidem SL tablet', ['PA']]], status: 'OK' },
+  ], 'generic')
+})
