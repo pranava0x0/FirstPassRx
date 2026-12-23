@@ -77,14 +77,14 @@
         "sigShort": "40 mg daily",
         "plainSig": "One tablet once a day. Swallow it whole."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "On the state Optimal Dose List: PA only above 1/day may apply.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "Omeprazole capsule (Rx)",
-          "note": "Preferred, no PA printed (PDL p. 7)",
+          "note": "Preferred, no PA printed (PDL p. 7); on the state Optimal Dose List: PA only above 1/day may apply",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
@@ -131,24 +131,28 @@
       ],
       "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 7); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
       "verification": "verified",
-      "verificationNote": "PDL p. 7 lists PROTON PUMP INHIBITORS (STEP THERAPY CATEGORY): esomeprazole 20 and 40 mg capsule, Nexium packet (bold), omeprazole capsule, pantoprazole tablet and Protonix suspension (bold), all preferred-list rows. No strength is printed for pantoprazole; 40 mg is the labeled tablet strength. Vonoprazan is in its own class. [Review 2026-12-23: the green rows are preferred drugs in a step therapy category, not step items] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: Pantoprazole tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA.]",
+      "verificationNote": "PDL p. 7 lists PROTON PUMP INHIBITORS (STEP THERAPY CATEGORY): esomeprazole 20 and 40 mg capsule, Nexium packet (bold), omeprazole capsule, pantoprazole tablet and Protonix suspension (bold), all preferred-list rows. No strength is printed for pantoprazole; 40 mg is the labeled tablet strength. Vonoprazan is in its own class. [Review 2026-12-23: the green rows are preferred drugs in a step therapy category, not step items] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: Pantoprazole tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA.] [Review 2026-12-23: dose limit from the DSS Optimal Dose List (10/2026) and drug search file (10/21/2026).]",
       "sourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-optimal-dose-2026-10"
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-optimal-dose-2026-10"
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
         "ct-medicaid-pdl-2026-11",
         "ct-dss-step-pa-form-2026-07",
-        "ct-dss-optimal-dose-2026-10"
+        "ct-dss-optimal-dose-2026-10",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "payerId": "ct-medicaid"
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "pcab",
@@ -249,6 +253,15 @@
       "type": "gov",
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
       "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
       "accessed": "2026-12-23"
     }
   ],
