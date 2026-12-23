@@ -47,6 +47,8 @@ export function rowFacts(row) {
     nonformulary: row.formularyStatus === 'nonformulary',
     formulary: row.formularyStatus === 'formulary',
     requiresPolicyReview: row.requiresPolicyReview === true,
+    // Criteria printed for the whole class, which the product's own row does not repeat.
+    classCriteria: row.classCriteria === true,
     // A preferred brand whose own generic the list treats as non-preferred (Connecticut's bold rows).
     genericNonPreferred: row.genericNonPreferred === true,
     tier: numericTier,

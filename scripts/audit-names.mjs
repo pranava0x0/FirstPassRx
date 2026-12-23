@@ -35,7 +35,7 @@ export function auditRowNames(row) {
   // MassHealth # describes the named brand's PA rule. Its parenthetical generic must
   // not become an exact alias that contradicts the separately listed generic row.
   const brandPa = ('pa' in row || row.section === 'MassHealth Alphabetic List') && /(^|[\s,])#(\s|,|$)/.test(row.notes ?? '')
-  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
+  const referenceOnly = (['sourcerx-mupdf', 'blueadvantage-mupdf', 'prime-mupdf', 'nyrx-pdl-mupdf'].includes(row.layout) && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'countycare-mupdf' && row.generic === true) ||
     // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
     (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
