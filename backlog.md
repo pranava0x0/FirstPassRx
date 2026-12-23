@@ -10,8 +10,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 ## Now
 
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
-  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME). Scaffolded and ready to
-  gather: CO, AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
+  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME), and Colorado the same
+  day in batch 4. Scaffolded and ready to
+  gather: AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
   generic one reads about 4,500 junk rows of 9,335). Sources found, not scaffolded: UT, NH, ND, DE
   (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
   tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
@@ -21,6 +22,13 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
   payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
+- **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
+  on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
+  Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
+  oral weight-loss coverage outside the PDL; and get PDL Appendix P (injectable bone drugs,
+  PCSK9), which the source file does not include. Three picks start above the sig's dose
+  (`check-dose-strength --state=CO`: levothyroxine 50 mcg vs 12.5, prednisone 10 mg vs 5).
+  **Impact: medium. Effort: low.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in
