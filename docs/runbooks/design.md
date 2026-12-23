@@ -19,22 +19,30 @@ means "the covered path."
     dominates per result.
   - Status pairs color WITH a glyph AND a word so it survives grayscale/color-blindness:
     `--accent` GO · `--status-warn #8A4B00` ⚠ BOGL · `--status-deny #8E1F1A` ✕ reject.
-- **Type — three font lanes mapped to meaning** (one web font, Plus Jakarta Sans, for sans):
-  - **serif** (New York/Iowan/Palatino/Georgia) — the ONE verdict: the drug-name headline + wordmark.
-  - **sans** — every sentence a human reads (plain language, instructions, UI). Weights 400/500 only.
-  - **mono** (SF Mono) — every machine value you transcribe: dose, sig, status stamps, dates, the
-  numbered citations. Mono = "a literal policy value copied verbatim."
-- **Layout — a stacked document, not cards.** Square corners, hairline `--rule` dividers and a 3px
-  ink masthead rule carry all structure; zero shadows/gradients/glassmorphism. Fixed
+- **Type: one scale, two weights, three families with narrow jobs.** Measured on the MassHealth
+  rescue-inhaler page before this rule (2026-12-23): 34 distinct text styles, 16 sizes, 3 families,
+  20 uppercase rules. After: 12 styles, 6 sizes.
+  - **sans** (Plus Jakarta Sans): the whole interface. Labels, buttons, tags, links, body text.
+  - **serif** (New York/Iowan/Palatino/Georgia): the wordmark, headings, and the letter preview.
+  - **mono**: only a value the user types or copies (the sig field, the fax line, the appeal text
+    field). Never a label, a button, a tag or a link.
+  - Sizes are the six tokens `--fs-1` to `--fs-6` (12, 13, 14, 16, 20, 24 px). Do not write a
+    pixel size in a rule. Weights are 400 and 600.
+  - A new heading needs its own size rule. An `<h3>` with none renders at the browser's 18.72px,
+    which the stylesheet test cannot see; measure computed sizes in the browser after adding one.
+  - **No uppercase and no letter-spacing anywhere.** Text shows in the case it was written, in
+    sentence case.
+- **Layout — a stacked document, not cards.** Content boxes have square corners; hairline `--rule` dividers and a 3px
+  ink masthead rule carry all structure; zero shadows/gradients/glassmorphism. Callouts are a plain
+  outlined box, with no coloured side stripe. Fixed
   order: masthead → exact product + class → coverage result → options → barriers → policy detail →
   source byline.
-- **Motion** — one orchestrated page-load (staggered rise of the result sections), nothing else;
-  fully disabled under `prefers-reduced-motion`.
+- **Motion:** none on page load. Fully disabled under `prefers-reduced-motion`.
 
 ## Signature moves
 
-1. **Outlined mono status stamps** ("GO · PREFERRED", "⚠ BOGL · BRAND REQ", "VERIFIED DATA") that
-   read like a regulatory rubber-stamp.
+1. **Status tags** are a small sentence-case label with a glyph ("PA required"). They have square
+   corners because they are not controls.
 2. **The barrier ledger** — PA, step-therapy, and non-formulary outcomes only. Higher tiers stay in
    the covered-options table.
 3. **A numbered source byline closes every result** — the trust mechanism is provenance, not polish.
@@ -57,11 +65,27 @@ text/bg pairs ≥4.5:1 (contrast ratios recorded in the palette comments).
 
 ## Screens and components
 
+**What can be pressed looks pressable, and nothing else does.** Corners carry the signal: rounded
+(`--radius-control`) means a control, square means content.
+
+| Kind | Look | Examples |
+|---|---|---|
+| Main action | filled green button | Request PA, Copy draft, Start PA request |
+| Other action | white button, green outline and green 600 text | Compare plans, Draft appeal letter, Edit text |
+| Choice | rounded chip, grey outline; filled green when chosen | Met / Not met, lane tabs, class tabs |
+| Link | green underlined text | Source, formulary document, GoodRx |
+| Expander | green 600 text with a ▸ that turns to ▾ | every `<summary>` (one shared rule) |
+| Content | square box, hairline border | drug cards, the worksheet, callouts, tags |
+
+A label above a field or a section is 13 or 16 px sans at weight 600 in ink: no mono, no capitals,
+no tracking, no accent colour. It must not look like the small tracked capitals that most generated
+pages use.
+
 **Hard requirement: no eyebrows.** In FirstPassRx screens and mockups, never put a decorative label, kicker, or status badge above a heading. Start with the heading. Put necessary plan context or status in the heading or immediately below it. Keep visible labels for form controls.
 
 Medication lookup must support typing and selection from the same field. Opening the list must work without typing; typing filters exact product choices. Never infer coverage from unmatched free text.
 - **Typography pairing:** Uses *Plus Jakarta Sans* for modern, premium sans-serif UI elements (tabs, inputs) and a traditional *Serif* stack (Charter, Georgia) for all main content titles, step headers, and recommendations.
-- **Section Headers:** Section headers (1, 2, and 3) must be styled identically as uppercase text (`text-transform: uppercase`) in the serif font (`clamp(20px, 5vw, 24px)`) to establish consistent structure.
+- **Section Headers:** Section headers (1, 2, and 3) are styled identically: serif, `--fs-5`, weight 600, sentence case.
 - **Workflow Sectioning:** Sections 1, 2, and 3 are separated by a `<hr className="section-divider" />` to keep spacing and dividers perfectly consistent (24px margins) and avoid browser-specific `<fieldset>` padding bugs.
 - **Recommendation Hero Box:** The first-pass choice is presented in a dedicated `.recommendation-hero` box at the top of Section 3, rather than being nested inside the options table.
 - **Unified Options Table:** All other drug options (alternatives that are covered and coverage barriers/rejects) are rendered in a single, unified prescribing table. Alternatives include pricing links, while barriers/rejects display direct policy/source links.
