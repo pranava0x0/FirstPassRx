@@ -115,3 +115,10 @@ test('Molina Illinois parenthetical ingredients do not independently establish g
   assert.ok(!names.includes('amphetamine-dextroamphetamine'))
   assert.ok(names.some(n => n.trim() === 'ADDERALL ORAL TABLET 10 MG'))
 })
+
+test('New Mexico generic reference brands do not establish brand coverage', () => {
+  const generic = auditRowNames({ drug: 'tretinoin gel (Atralin) (topical)', layout: 'newmexico-pdl-mupdf' })
+  assert.ok(!generic.includes('Atralin'))
+  const brand = auditRowNames({ drug: 'Differin gel OTC (topical)', layout: 'newmexico-pdl-mupdf' })
+  assert.ok(brand.some((name) => name.trim() === 'Differin gel OTC'))
+})
