@@ -18,27 +18,52 @@ if (!SET) { console.error('usage: --set=<name> [--dir=] [--date=] [--fan-out]');
 const DATE = arg('date', new Date().toISOString().slice(0, 10))
 const DIR = arg('dir', `data-gathering/${SET}-${DATE}`)
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
+const UHC_E_CARVE_OUT = new Set(['CT', 'NJ', 'NY'])
 const taxonomy = read(`scripts/data/gather/taxonomy-${SET}.json`)
 
 if (process.argv.includes('--fan-out')) {
   const jobs = read(path.join(DIR, 'jobs.json'))
-  const done = new Map()
+  const data = read('src/data/formulary.json')
+  const regions = new Map(data.guides.map((g) => [g.stateCode, g.region]))
+  const done = new Set()
   const waiting = new Set()
+  const byHand = []
   for (const job of jobs) {
     const file = path.join(DIR, 'docs', `${job.key}.json`)
     if (!fs.existsSync(file)) { job.users.forEach((u) => waiting.add(u.state)); continue }
     const doc = read(file)
+    const prose = JSON.stringify(doc.records)
+    const states = new Set(job.users.map((u) => u.state))
     for (const u of job.users) {
+      // A shared document is re-used only where its reading holds. UnitedHealthcare's "E" code
+      // means PA in CT, NJ and NY and exclusion elsewhere, and prose naming one state is wrong in another.
+      const why = states.size > 1 && /uhc|unitedhealth/i.test(`${u.payerId} ${job.key}`) && UHC_E_CARVE_OUT.has(u.state) && /\bE\b|may be excluded/.test(prose)
+        ? 'UnitedHealthcare "E" carve-out state'
+        : [...regions].find(([code, name]) => states.size > 1 && code !== u.state && new RegExp(`\\b${name}\\b`).test(prose))?.[1]
+      if (why) {
+        byHand.push(`${u.state}:${u.payerId} (${job.key}): ${why === 'UnitedHealthcare "E" carve-out state' ? why : `records name ${why}`}`)
+        fs.rmSync(path.join(DIR, u.state, `${u.payerId}.json`), { force: true })
+        waiting.add(u.state)
+        continue
+      }
       fs.mkdirSync(path.join(DIR, u.state), { recursive: true })
       fs.writeFileSync(path.join(DIR, u.state, `${u.payerId}.json`), JSON.stringify({ payerId: u.payerId, references: doc.references, records: doc.records }, null, 1) + '\n')
-      done.set(u.state, job.from)
+      done.add(u.state)
     }
   }
-  for (const [state, from] of [...done].sort()) {
+  for (const state of [...done].sort()) {
     if (waiting.has(state)) continue
+    // The roster this scaffold read: every payer in any of the state's guides, which is wider
+    // than any one guide's (Maryland's acid-reflux guide has no Cigna).
+    const payers = new Map()
+    for (const g of data.guides.filter((x) => x.stateCode === state)) {
+      for (const p of g.payers) if (jobs.some((j) => j.users.some((u) => u.state === state && u.payerId === p.id)) && !payers.has(p.id)) payers.set(p.id, p)
+    }
+    fs.writeFileSync(path.join(DIR, state, 'payers.json'), JSON.stringify({ region: regions.get(state), payers: [...payers.values()] }, null, 1) + '\n')
     fs.copyFileSync(`scripts/data/gather/taxonomy-${SET}.json`, path.join(DIR, state, 'taxonomy.json'))
-    console.log(`node scripts/merge-gather.mjs --dir=${DIR}/${state} --state=${state} --payers-from=${state.toLowerCase()}-acid-reflux`)
+    console.log(`node scripts/merge-gather.mjs --dir=${DIR}/${state} --state=${state} --payers-file=${DIR}/${state}/payers.json`)
   }
+  if (byHand.length) console.log(`write these by hand, not copied:\n  ${byHand.join('\n  ')}`)
   if (waiting.size) console.log(`still waiting on jobs for: ${[...waiting].sort().join(' ')}`)
   process.exit(0)
 }

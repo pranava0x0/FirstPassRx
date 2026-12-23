@@ -61,5 +61,9 @@ for (const g of data.guides.filter((x) => x.stateCode === 'IL')) {
 // The list prefers the HandiHaler capsule only; the Respimat 2.5 mcg spray is not preferred.
 const lama = data.guides.find((x) => x.id === 'il-inhalers').records.find((x) => x.payerId === 'meridian' && x.classId === 'lama')
 Object.assign(lama.preferredAgent, { brand: 'SPIRIVA HANDIHALER', strength: '18 mcg capsule for inhalation (HandiHaler)' })
+// The pick is the generic; a brand field naming a non-preferred brand reads as the thing to write.
+for (const [guide, cls, brand] of [['il-menopause', 'progestogen', null], ['il-menopause', 'combo', null], ['il-diabetes', 'glp1', 'VICTOZA']]) {
+  data.guides.find((x) => x.id === guide).records.find((x) => x.payerId === 'meridian' && x.classId === cls).preferredAgent.brand = brand
+}
 console.log(`records ${records}, items dropped as no longer printed ${dropped}`)
 writeValidatedFormulary(data)

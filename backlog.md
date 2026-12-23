@@ -63,7 +63,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 - **Meridian Illinois follow-ups** (medium; 2026-12-22). The records now cite the July 1, 2026 list,
   whose legend says non-preferred drugs require PA. Open: (a) `scripts/source_rows.py` has no reader
-  for this list (0 rows), so `audit-cells` skips all 76 records; (b) the new list prints Yeztugo
+  for this list (0 rows), so `audit-cells` skips it. The layout is regular (name lines, then a line
+  that is exactly P, NP or NF, then requirement lines; a wrapped age limit ending "yrs old)" must
+  not start the next name); a review's throwaway parser read 7,504 rows, enough to cover all 80
+  Meridian records; (b) the new list prints Yeztugo
   (preferred), Pivya, Orlynvah and Blujepa (non-preferred), none of them in the guides.
 
 - **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
