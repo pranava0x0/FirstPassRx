@@ -125,6 +125,20 @@ const BPH: Icd10Option[] = [
 ]
 
 export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
+  'constipation-laxative': [
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K59.09', label: 'Other constipation' },
+  ],
+  'constipation-secretagogue': [
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K58.1', label: 'Irritable bowel syndrome with constipation' },
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+  ],
+  'constipation-prokinetic': [
+    { code: 'K59.04', label: 'Chronic idiopathic constipation' },
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+  ],
   'urate-lowering': [
     { code: 'M10.9', label: 'Gout, unspecified' },
     { code: 'M1A.9XX0', label: 'Chronic gout, unspecified, without tophus (tophi)' },

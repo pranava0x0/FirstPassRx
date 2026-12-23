@@ -293,6 +293,9 @@ describe('cash price coverage across the live formulary', () => {
       /albuterol.*\bER\b/i,
       /apidra/i,
       /glulisine/i,
+      // 2026-12-23: constipation topic. Cost Plus's price list carries no linaclotide, plecanatide,
+      // PEG 3350 or brand Amitiza; link only.
+      /linaclotide|linzess|plecanatide|trulance|^\s*amitiza|polyethylene glycol 3350 powder/i,
     ]
     const matched = coveredDrugNames().filter((name) => hasCashLinkRule(name))
     const missingPrice = matched.filter((name) => !goodRxPrice(name) && !costPlusPrice(name))
