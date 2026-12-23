@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates docs/generated/formulary-map.md — the auditable state → plan → PBM → formulary index.
+// Generates docs/formulary-map.md — the auditable state → plan → PBM → formulary index.
 // States in STATE_OF below come from src/data/formulary.json (full drug-level data in the app);
 // every other state comes from src/data/state-index.json (formulary links only, drug-level
 // pending). Run: npm run build:map.
@@ -101,10 +101,10 @@ out.push(
     '`npm run trace:live` re-fetches every cited source and flags any that moved or 404d.\n',
 )
 
-writeFileSync(join(ROOT, 'docs/generated/formulary-map.md'), out.join('\n'))
+writeFileSync(join(ROOT, 'docs/formulary-map.md'), out.join('\n'))
 const planTotal =
   formulary.guides.reduce((n, g) => n + g.payers.length, 0) +
   indexOnlyStates.reduce((n, s) => n + s.plans.length, 0)
 console.log(
-  `docs/generated/formulary-map.md — ${formulary.guides.length} in-app states + ${indexOnlyStates.length} index states, ${planTotal} plans`,
+  `docs/formulary-map.md — ${formulary.guides.length} in-app states + ${indexOnlyStates.length} index states, ${planTotal} plans`,
 )

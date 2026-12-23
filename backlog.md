@@ -187,7 +187,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Recommended-dosage data is unsourced standard-of-care, not cited (flagged in the 2026-07-09 validation run).** Doses are standard-of-care, not read from payer sources. Give the dose its own provenance, capture titration/renal limits and add a "confirm against labeling" note. Medium. *Full text: archive.*
 - **Wire `trace` + `build:map` into CI / a pre-commit.** `npm run trace` (static provenance) should
   gate commits so a line item without a resolvable source fails loud; `build:map` should regenerate
-  and assert `docs/generated/formulary-map.md` matches the data (generated output must commit with its source).
+  and assert `docs/formulary-map.md` matches the data (generated output must commit with its source).
   `trace:live` is too network-flaky for CI — run it on a schedule instead.
 - **Freshness badge** that turns amber when a cell's `lastReviewed` is > 90 days old (formularies
   change quarterly).
