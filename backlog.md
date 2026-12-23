@@ -8,7 +8,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
-- **Finish the constipation GoodRx prices.** (2026-12-23, high) 288 of 390 cells have one; 48 PEG 3350 cells still show none (54 have no covered agent). Unread: the PEG 3350 510 g bottle (the default page prices a 14-packet carton, $46.73), Trulance, Ibsrela, Amitiza, Motegrity and Kristalose. Read them in the Chrome session (`docs/lessons/cash-prices.md`); the extension was disconnected. **Impact: medium. Effort: low.**
 - **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
 - **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
@@ -35,7 +34,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   every note before and after. **Impact: medium. Effort: low.**
 - **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
   `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
-- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Aetna Virginia JSON fails extraction, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
+- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
 - **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
   Virginia 432, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
@@ -61,7 +60,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
   atenolol tablet, and West Virginia's "Estradiol (transdermal patch)"-style spellings (rename or
   add `\W+` rows). `node scripts/apply-label-sigs.mjs --dry-run`. **Impact: medium. Effort: low.**
-- **Aetna VA JSON has contradictory NDC coverage** (high; 2026-11-29) Two dapagliflozin NDCs are listed both Preferred and Non-Preferred; the reader fails closed (v38 too). Blocked on Aetna or the publisher; do not re-gather or choose a variant. See data-sources.md. *Full text: archive.*
 
 ## High
 
@@ -86,6 +84,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   November edition. Check their page numbers against November, then relabel. **Impact: low. Effort: low.**
 - **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
+- **Aetna VA JSON has contradictory NDC coverage** (low; 2026-12-23) Version 38 (effective 2026-12-01) still files NDCs 33342058607 and 33342058507 as Preferred with a quantity limit and as State PDL Non-Preferred without one. The reader reads the rest of the file and sends the rows holding those NDCs to review. Needs an edition from Aetna or Formulary Navigator that gives each NDC one reading. See data-sources.md. *Full text: archive.*
 - **Unsettled barrier notes left as alternatives** (2026-12-23, low). 289 listings whose wording says
   "may apply", "contingent", depends on plan design or is otherwise open; reasons are grouped in
   `src/lib/alternativeBarriers.reviewed.txt`. Settle the Arkansas "may apply" and Washington
@@ -100,12 +99,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   (p.1) asks for an ICD-10 code on record or on the claim. Decide the wording and status. **Impact:
   medium. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
-- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
-  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
-  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
-  because their labels have not been checked against the FY2027 order file. Download
-  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
-  the same test the other codes have.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
 - **UI acceptance gate before further states** (high; 2026-11-29) Most findings are fixed. Open: source review of gated-looking alternatives, other BOGL and quantity-only `pa` items, the all-state audit queues, grouped-label matching and more deterministic UAT ([uat.md](uat.md#2026-11-29-acceptance-audit)). New states were added after this was written. *Full text: archive.*
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
