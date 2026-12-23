@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -472,6 +472,14 @@ describe('preferredNeedsPa', () => {
   })
   it('is false for a no-covered-option record', () => {
     expect(preferredNeedsPa(r('PA required', { noCoveredAgent: true }))).toBe(false)
+  })
+  it('offers a request for a pick that needs approval for some patients only', () => {
+    const some = r('PA required for members 65 years and older', { preferredPaRequired: false, preferredPaConditional: true })
+    expect(preferredNeedsPa(some)).toBe(false)
+    expect(preferredPaItem(some)).toBeUndefined()
+    expect(conditionalPaItem(some)?.reason).toBe('PA required for members 65 years and older')
+    expect(conditionalPaItem(r('QL only', { preferredPaRequired: false }))).toBeUndefined()
+    expect(conditionalPaItem(r('x', { preferredPaConditional: true, noCoveredAgent: true }))).toBeUndefined()
   })
 })
 
