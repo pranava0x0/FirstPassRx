@@ -1812,6 +1812,16 @@ class WisconsinPdl(unittest.TestCase):
         self.assertIn('DR (diagnosis restriction)', amantadine['notes'])
         self.assertIn('monthly change', amantadine['notes'])
 
+    def test_a_starred_age_footnote_makes_the_preferred_row_a_conditional_pa(self) -> None:
+        state = P.WisconsinState()
+        state.footnotes['Antipsychotics'] = ['*PA required for children 8 years of age and younger. Use the form.']
+        state.items = [{'name': 'aripiprazole*', 'status': status, 'marks': [], 'forms': [], 'changed': False,
+                        'section': 'Antipsychotics', 'page': 5} for status in ('P', 'NP')]
+        preferred, nonpreferred = P.wisconsin_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA required for children 8 years of age and younger', preferred['notes'].split('; '))
+        self.assertNotIn('PA required for children 8 years of age and younger', nonpreferred['notes'].split('; '))
+
     def test_a_row_without_a_status_or_an_unknown_colour_fails(self) -> None:
         rects = [(18.0, 20, 204.0, 29, BLACK), (18.0, 39, 204.0, 39.5, BLACK)]
         title = span(20, 20.5, 'Gout Agents', 'Arial-BoldMT', 8)
@@ -1862,6 +1872,18 @@ class WestVirginiaPdl(unittest.TestCase):
         hemangeol = rows['HEMANGEOL (propranolol)']
         self.assertEqual(hemangeol['flags'], ['PA'])
         self.assertTrue(hemangeol['notes'].startswith('Preferred; PA condition: see footnote:'), hemangeol['notes'])
+
+    def test_class_criteria_that_require_pa_by_age_reach_preferred_rows(self) -> None:
+        state = P.WestVirginiaState()
+        section = {'name': 'STIMULANTS', 'codes': [], 'criteria':
+                   'A prior authorization is required for adults 18 years of age or older.'}
+        state.items = [{'text': 'clonidine ER', 'col': col, 'key': (0, ''), 'page': 57, 'sub': None,
+                        'section': section} for col in (0, 1)]
+        preferred, nonpreferred = P.westvirginia_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA condition: A prior authorization is required for adults 18 years of age or older.',
+                      preferred['notes'])
+        self.assertNotIn('PA condition', nonpreferred['notes'])
 
     def test_only_full_width_lines_are_band_colour(self) -> None:
         grey = (0.85, 0.85, 0.85)
@@ -1960,6 +1982,17 @@ class MainePdl(unittest.TestCase):
         self.assertIn('step order 8', rows['BRYNOVIN']['notes'])
         self.assertIn('step order 6', rows['OZEMPIC']['notes'])
         self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
+
+    def test_criteria_column_pa_and_see_criteria_footnotes(self) -> None:
+        box = {'name': 'ATYPICALS', 'notes': [], 'footnotes': {'1': 'PA required for members under the age of 5.',
+                                                              '2': 'See criteria section.'},
+               'criteria': ['Prior Authorization will be required for preferred medication to assure indication.']}
+        item = {'col': 0, 'coverage': 'MC', 'step': '', 'sub': '', 'page': 26, 'section': box}
+        row, = P.maine_rows([{**item, 'text': 'OLANZAPINE {1}'}])
+        self.assertEqual(row['flags'], ['PA'])
+        self.assertNotIn('PA only when', row['notes'])
+        row, = P.maine_rows([{**item, 'text': 'AIMOVIG {2}', 'section': {**box, 'criteria': ['Aimovig: age 18.']}}])
+        self.assertEqual((row['flags'], row['classCriteria']), ([], True))
 
     def test_white_text_without_a_dark_background_is_hidden(self) -> None:
         def span(x, y, text, color):

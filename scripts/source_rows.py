@@ -3734,6 +3734,11 @@ def wisconsin_rows(state: WisconsinState) -> list[dict[str, Any]]:
                 flags.append("PA")
             if starred and WI_AGE_RE.search(footnote) and "AGE" not in flags:
                 flags.append("AGE")
+            aged = re.search(r"\bPA required (for [^.;]*years of age[^.;]*)", footnote) if starred else None
+            if aged and preferred and "PA" not in flags:
+                # A segment that starts "PA ..." is read as a conditional PA by audit-row-facts.
+                flags.append("PA")
+                notes.insert(0, "PA required " + aged.group(1).replace(",", ""))
             # One notes segment per footnote: a comma could start a segment that reads as a PA condition.
             notes.append("class footnote: " + re.sub(r"[;,]", "", footnote))
         if item["changed"]:
@@ -3782,6 +3787,9 @@ WV_SPLIT_BRAND_RE = re.compile(r"(?<=\))(\**)\s+(?=(?!TABLETS\b|CAPSULES\b)[A-Z]
 WV_SPLIT_GENERIC_RE = re.compile(r"(?<=\))\s+(?=(?!tablets\b|capsules\b|suspension\b|solution\b)[a-z]{6,}\b)")
 WV_SPLIT_SALT_RE = re.compile(r"(?<=fumarate)\s+(?=[A-Z]{5,} \()")
 WV_AGE_PA_RE = re.compile(r"(?:\bPA\b|authorization)[^.]*?\byears? of age\b|\byears? of age\b[^.]*?\bPA\b", re.I)
+# A sentence that says PA is required, not one that only mentions both a PA and an age.
+WV_AGE_REQUIRED_RE = re.compile(r"(?:\brequires? prior authorization|\b(?:prior authorization|PA) (?:is )?required)\b"
+                                r"[^.]*\byears? of age\b", re.I)
 WV_COLUMNS = (289.0, 505.0)  # left of the first is preferred, left of the second non-preferred
 WV_FLAG_CODES = {"CL", "CL/PA", "AP"}
 
@@ -3931,6 +3939,7 @@ def westvirginia_rows(state: WestVirginiaState) -> list[dict[str, Any]]:
             flags: list[str] = []
             notes: list[str] = []
             conditions: list[str] = []  # restrictions on a preferred product that are not unconditional
+            aged: list[str] = []  # class or subclass criteria that require PA at some ages
             if component:
                 notes.append("H. pylori regimen: use the individual components")
             for code in codes:
@@ -3961,6 +3970,8 @@ def westvirginia_rows(state: WestVirginiaState) -> list[dict[str, Any]]:
                 if WV_AGE_PA_RE.search(sentence):
                     flags.append("AGE")
                     notes.append("age-limited criteria: " + re.sub(r"[;,]", "", sentence))
+                    if WV_AGE_REQUIRED_RE.search(sentence):
+                        aged.append(sentence.removeprefix("NOTE: "))
             if stars:
                 found = [f for f in state.footnotes if f["stars"] == stars and f["key"] == item["key"]]
                 if not found:
@@ -3979,6 +3990,7 @@ def westvirginia_rows(state: WestVirginiaState) -> list[dict[str, Any]]:
                     elif re.search(r"\bPA\b|authori[sz]|approv|appeal", body):
                         conditions.append(f"see footnote: {body}")
             flags = list(dict.fromkeys(flags))
+            conditions = aged + conditions  # the age is read from the first PA segment
             if preferred and conditions and "PA" not in flags:
                 # A segment that starts "PA ..." is read as a conditional PA by audit-row-facts.
                 flags.append("PA")
@@ -4265,6 +4277,11 @@ ME_STEP_NOTE_RE = re.compile(r"\bpreferred (?:only )?if\b|\bmust (?:first )?(?:f
                              r"\bstep through\b|\bafter (?:a )?single step\b|\bpreferred with (?:a )?trial\b", re.I)
 
 
+# The Criteria column requires PA for a box's preferred drugs (antipsychotics, p.26).
+ME_CLASS_PA_RE = re.compile(r"[^.|]*\bPrior Authorization will be required for (?:the )?preferred medications? to\b[^.|]*", re.I)
+ME_SEE_CRITERIA_RE = re.compile(r"\bsee (?:the )?criteria section\b", re.I)
+
+
 def maine_footnote_step(text: str) -> bool:
     return any(ME_STEP_NOTE_RE.search(sentence) and not re.search(r"before (?:the )?non[- ]*preferred", sentence, re.I)
                for sentence in re.split(r"(?<=\.)\s+(?=[A-Z])", text))
@@ -4380,6 +4397,11 @@ def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         drug = norm_space(NE_BRACE_RE.sub(" ", item["text"]))
         flags: list[str] = []
         notes = [f"coverage: {item['coverage']}"]
+        class_pa = ME_CLASS_PA_RE.search(" | ".join(box["criteria"])) if preferred else None
+        see_criteria = False
+        if class_pa:
+            flags.append("PA")
+            notes.append(f"criteria column: {maine_prose(class_pa.group(0).strip())}")
         if item["step"]:
             flags.append("ST")
             notes.append(f"step order {item['step']}")
@@ -4389,12 +4411,14 @@ def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 continue
             if ME_QL_NOTE_RE.search(text) and "QL" not in flags:
                 flags.append("QL")
+            if preferred and ME_SEE_CRITERIA_RE.search(text):
+                see_criteria = True
             if preferred and "ST" not in flags and maine_footnote_step(text):
                 flags.append("ST")
             pa = maine_footnote_pa(text)
             if pa == "always" and "PA" not in flags:
                 flags.append("PA")
-            elif pa == "conditional" and preferred:  # a non-preferred product needs PA whatever this says
+            elif pa == "conditional" and preferred and not class_pa:  # otherwise PA is needed whatever this says
                 notes.append(f"PA only when: {maine_prose(text)}")
                 continue
             notes.append(f"note {number}: {maine_prose(text)}")
@@ -4405,6 +4429,8 @@ def maine_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         extra: dict[str, Any] = {"subsection": item["sub"]} if item["sub"] else {}
         if box["criteria"]:
             extra["criteria"] = " | ".join(box["criteria"])
+        if see_criteria:
+            extra["classCriteria"] = True  # the footnote sends the reader to that column
         rows.append(pdl_row(drug, preferred, box["name"], notes, flags, raw, page=item["page"], **extra))
     return rows
 
