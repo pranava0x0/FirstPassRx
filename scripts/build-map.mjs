@@ -4,6 +4,7 @@
 // every other state comes from src/data/state-index.json (formulary links only, drug-level
 // pending). Run: npm run build:map.
 
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

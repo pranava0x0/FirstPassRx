@@ -18,6 +18,7 @@
 // Usage:  node scripts/validate-prices.mjs [--live] [--strict] [--timeout=15000]
 // Explicit baseline update: --update-gaps (offline); review names before committing.
 
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

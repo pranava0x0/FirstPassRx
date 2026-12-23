@@ -16,6 +16,7 @@
 //   --state=XX limit the payer cross-check + grid print to one state code
 //   --verbose  print the full per-state grid, not just the summary + gaps
 
+import './fresh-formulary.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

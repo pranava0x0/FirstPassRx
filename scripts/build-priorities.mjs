@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { buildPriorityReport, renderPriorities } from './priorities-lib.mjs'
 

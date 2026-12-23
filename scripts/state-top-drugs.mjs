@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // State view of the pinned priority pipeline. No hidden downloads: priorities:fetch +
 // priorities:extract refresh source data; this command only compares it with the formulary.
+import './fresh-formulary.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'

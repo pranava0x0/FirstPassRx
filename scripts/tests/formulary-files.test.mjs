@@ -44,3 +44,53 @@ test('a guide in two state files is an error', () => {
   const doc = { guides: [guide('ma-a', 'MA')] }
   assert.throws(() => combine({ meta: {}, guideOrder: [] }, [doc, doc]), /two state files/)
 })
+
+// The review's experiments: each of these lost data while exiting 0.
+const fixture = () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-parts-'))
+  mkdirSync(join(root, 'src/data'), { recursive: true })
+  saveFormulary(data, root)
+  const part = (code) => join(root, `src/data/formulary/${code}.json`)
+  return { root, file: join(root, 'src/data/formulary.json'), part }
+}
+
+test('a stale copy is never saved over pulled state files', () => {
+  const { root, part } = fixture()
+  try {
+    const meta = join(root, 'src/data/formulary/meta.json')
+    writeFileSync(part('ZZ'), JSON.stringify({ guides: [guide('zz-a', 'ZZ')] }))
+    writeFileSync(meta, readFileSync(meta, 'utf8').replace('"ma-b"', '"ma-b", "zz-a"'))
+    assert.equal(formularyState(root), 'stale')
+    assert.throws(() => saveFormulary(data, root), /out of date/)
+    assert.equal(existsSync(part('ZZ')), true)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('a hand edit plus a pull is a conflict that nothing overwrites', () => {
+  const { root, file, part } = fixture()
+  try {
+    writeFileSync(file, readFileSync(file, 'utf8').replace('"T"', '"mine"'))
+    const pulled = JSON.stringify({ guides: [{ ...guide('md-a', 'MD'), records: [1] }] })
+    writeFileSync(part('MD'), pulled)
+    assert.equal(formularyState(root), 'conflict')
+    assert.throws(() => assemble(root), /both changed/)
+    assert.throws(() => saveFormulary(data, root), /both changed/)
+    assert.equal(readFileSync(part('MD'), 'utf8'), pulled)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('a listed guide whose state file is missing stops the assembly', () => {
+  const { root, file, part } = fixture()
+  try {
+    rmSync(file)
+    rmSync(part('MD'))
+    assert.throws(() => assemble(root), /no state file holds: md-a/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+

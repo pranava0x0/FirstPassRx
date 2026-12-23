@@ -7,6 +7,7 @@
 // Inputs (edit these, then re-run): docs/research/sources-graph.json (sources + laws, cited),
 // docs/research/states-roster-*.json (latest; uncovered states and territories), and
 // src/data/formulary.json (covered states, cited hosts). No network.
+import './fresh-formulary.mjs'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

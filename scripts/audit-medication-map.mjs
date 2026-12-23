@@ -6,6 +6,7 @@
 // regression tests pin what was fixed).
 //
 //   node scripts/audit-medication-map.mjs [--json=out.json] [--states=IN,MN,...] [--show=N]
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

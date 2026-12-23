@@ -8,6 +8,7 @@
 // leaves the tree as that step left it; merge-gather never writes a partial guide. Does not run
 // `npm test` or commit: read the printed report first (new cash-gap names, unmatched sigs, audit
 // counts), then test and commit.
+import './fresh-formulary.mjs'
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
