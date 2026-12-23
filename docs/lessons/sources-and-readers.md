@@ -72,7 +72,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   keys for the real radio export states — irregular: `/0`…`/5`, `/On` beside `/`, `/True1`/
   `/False1`, `/Sometimes_7`), map name→meaning by position against the page text, fill, then
   render the filled page and LOOK at it. The position-verified field maps for the MA pilot live
-  in `docs/pa-drafting/templates/`; the PDF_Tools `fill_pdf` MCP also misreports every radio
+  in `docs/research/pa-drafting/templates/`; the PDF_Tools `fill_pdf` MCP also misreports every radio
   option as "Yes" — set radios via pypdf (`/V` on the group + `/AS` on the matching kid) instead.
 - **The PDF_Tools MCP is sandboxed to ~/Documents, ~/Downloads, ~/Desktop — repo/worktree paths
   are refused.** Pattern that works: a `~/Downloads/firstpassrx-pa-workbench/` scratch dir, copy
@@ -100,7 +100,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   `mhdl.pharmacy.services.conduent.com/MHDL/pubpa.do?category=Prior+Authorization+Forms+for+Pharmacy+Services`
   (plain curl+browser-UA works); each entry links `pubdownloadpa.do?id=N` with DOC and PDF ids
   paired (PDF usually N+1). The full 77-form registry (class → ids + effective dates) is
-  archived at `docs/pa-drafting/masshealth-pa-form-registry-2026-08-24.json`; the
+  archived at `docs/research/pa-drafting/masshealth-pa-form-registry-2026-08-24.json`; the
   inhaled-respiratory form went Rev. 01/26 → 07/01/26 inside six months, so any template built
   on a form needs `npm run validate-pa-forms:live` (sha256 drift check) in the refresh ritual.
   Note the plan-routing table printed on every MassHealth PA form's page 1 is itself the
@@ -124,7 +124,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   checks every preferred agent, PA item and alternative against those rows; reviewers write a fixes
   file for `node scripts/apply-cell-fixes.mjs` (exact names, audit note, validated write). The first
   MA run passed 1,832 of 2,020 checks and flagged 153 — reviewing 153 rows with the source text in
-  hand is far cheaper than re-gathering 305 cells. See docs/data-audit.md.
+  hand is far cheaper than re-gathering 305 cells. See docs/runbooks/data-audit.md.
 - **Never strip HTML with a regex that treats "<" as a tag start.** The first MassHealth parse
   dropped everything after a bare "<", so "PA - < 6 years" read as plain PA for every adult on
   duloxetine, trazodone, alprazolam and gabapentin. Use html.parser/html.unescape on raw bytes.

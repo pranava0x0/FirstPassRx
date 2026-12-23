@@ -1,6 +1,6 @@
 # Issues
 
-Fixed entries dated before 2026-11-23 are in [docs/issues-archive.md](docs/issues-archive.md).
+Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
 
 - **2026-12-22 · Across-states entry renamed each time a state landed · Fixed.** Code bug.
   `split-formulary.mjs` named a product by its most-listed spelling, counted per record, so every
@@ -491,7 +491,7 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   listing with clinical interchangeability. Removed those products while retaining the separate
   oral hydrocortisone/erythromycin entries. Sweeping all BPH alternatives found and removed an
   NC Adcirca PAH listing too. Official label evidence and exact edits are in
-  [review-corrections-2026-11-28.md](docs/review-corrections-2026-11-28.md); all-guide regression
+  [review-corrections-2026-11-28.md](docs/archive/review-corrections-2026-11-28.md); all-guide regression
   tests protect route/indication without freezing the list of guides.
 - **2026-11-28 · data · clinical review of the AL/DC/MA common-drug cells.** Root cause: **data
   errors**, mostly a correct document read presented as the wrong thing. Fixed: H. pylori kits
@@ -503,7 +503,7 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   alternative (AL, OH); deflazacort both covered and PA (BCBSMA); Prevacid SoluTab filed as a
   barrier though MassHealth prefers the brand. Five picks the plan document does not list now say
   "coverage not confirmed". Status: **Fixed**, with regression tests in `formulary.test.ts`;
-  evidence in [review-corrections-2026-11-28.md](docs/review-corrections-2026-11-28.md).
+  evidence in [review-corrections-2026-11-28.md](docs/archive/review-corrections-2026-11-28.md).
 - **2026-11-28 · cash prices · alternatives lose correct prices when the name is passed as the
   strength.** `PrescribeOptions` now calls `goodRxPrice(row.cashName, row.cashName)`.
   `strengthMismatch` treats "vaginal", "sublingual", "chewable" and "ODT" in that string as a
@@ -613,7 +613,7 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   zero in layout mode. The independent PyMuPDF table reader now yields 3,968 rows on 175 table
   pages; 55 index pages are excluded. DC common-six: CareFirst 87/94 OK, 5 NOT_FOUND, 2 AMBIGUOUS,
   zero skips/mismatches. Seven checks remain unreviewed. No coverage records were changed or flags
-  accepted. Fixtures and reproduction notes: `docs/data-audit.md`.
+  accepted. Fixtures and reproduction notes: `docs/runbooks/data-audit.md`.
 - **KY Medicaid PDL reissued after our archive.** A live fetch on 2026-11-22 returns a different
   sha256 from the 2026-11-03 copy every KY guide cites. Re-archive and re-audit KY.
 - **Humana PDP manifest entry** is labelled v17 10/01 with a drift flag, while guides cite v18

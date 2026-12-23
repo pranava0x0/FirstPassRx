@@ -14,7 +14,7 @@ test('cash behavior selects consumers; unknown code and canonical data choose th
   assert.deepEqual(coverage.tests, ['src/lib/cash.test.ts'])
   assert.deepEqual(coverage.checks, ['test:scripts'])
   for (const path of ['src/components/NewThing.tsx', 'src/data/formulary.json', 'src/data/formulary/meta.json', 'src/data/formulary/ZZ.json', 'src/types/formulary.ts', 'scripts/new-mutator.mjs', 'package-lock.json']) assert.equal(testPlan([path]).full, true, path)
-  assert.equal(testPlan(['docs/priority-lists.md']).tests.length, 0)
+  assert.equal(testPlan(['docs/generated/priority-lists.md']).tests.length, 0)
   assert.deepEqual(testPlan(['scripts/source-registry.mjs']).checks, ['sources:check-cached', 'sources:check-registry', 'test:scripts'])
 })
 
@@ -43,9 +43,9 @@ test('pure audit normalization selects semantic fixtures while the audit CLI kee
 test('archives, generated priority outputs and inventory code select their validation', () => {
   assert.deepEqual(testPlan(['sources/fixture.pdf']).tests, ['src/lib/redactSecrets.test.ts'])
   assert.deepEqual(testPlan(['sources/manifest.json']).tests, ['src/lib/redactSecrets.test.ts'])
-  assert.deepEqual(testPlan(['docs/priority-lists.md']).checks, ['priorities:check'])
-  assert.deepEqual(testPlan(['docs/priority-lists.json']).checks, ['priorities:check'])
-  assert.deepEqual(testPlan(['docs/state-top-drugs.md']).checks, ['priorities:check', 'top-drugs:check'])
+  assert.deepEqual(testPlan(['docs/generated/priority-lists.md']).checks, ['priorities:check'])
+  assert.deepEqual(testPlan(['docs/generated/priority-lists.json']).checks, ['priorities:check'])
+  assert.deepEqual(testPlan(['docs/generated/state-top-drugs.md']).checks, ['priorities:check', 'top-drugs:check'])
   assert.deepEqual(testPlan(['scripts/check-inventory.mjs']).checks, ['check:inventory', 'test:scripts'])
   assert.deepEqual(testPlan(['docs/ordinary-notes.md']).checks, [])
 })

@@ -2,7 +2,7 @@
 // Assembles the payerTasks[] gather-agent arguments for a new (state, class) cell by reusing an
 // EXISTING guide's already-vetted payer roster (name/pbm/formularyUrl/marketSegment) instead of
 // re-discovering it from state-index.json or the web -- see docs/lessons/gathering.md's "check for existing
-// pre-vetted data before spawning a discovery phase" rule and docs/agent-runs.md cost lever #9.
+// pre-vetted data before spawning a discovery phase" rule and docs/logs/agent-runs.md cost lever #9.
 //
 // Usage:
 //   node scripts/build-gather-args.mjs \

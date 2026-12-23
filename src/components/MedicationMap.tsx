@@ -41,7 +41,7 @@ interface TopDrugs {
   states: Record<string, [string, number, string | null][]>
 }
 
-/** Glyph + word, never hue alone (DESIGN.md). */
+/** Glyph + word, never hue alone (docs/runbooks/design.md). */
 export const STATUS_GLYPH: Record<MedStatus, string> = {
   preferred: '✓',
   alternative: '+',
@@ -90,7 +90,7 @@ function StatusWord({ status }: { status: MedStatus }) {
 }
 
 function Confetti() {
-  // 18 bits flung out radially; pure CSS, 300ms (DESIGN.md motion cap). Never rendered under
+  // 18 bits flung out radially; pure CSS, 300ms (docs/runbooks/design.md motion cap). Never rendered under
   // prefers-reduced-motion (and the CSS hides it there too).
   return (
     <div className="confetti" aria-hidden="true">

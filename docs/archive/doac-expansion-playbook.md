@@ -2,13 +2,13 @@
 
 Reference for scaling the `doac-anticoagulant` topic (shipped 2026-08-21 as `al-doac`, the proof
 guide; scaled 2026-09-07 to `ny-doac`) to the remaining states, per the "one proof guide, then
-scale on explicit user approval" gate documented in `docs/RESUME-EXPANSION.md`.
+scale on explicit user approval" gate documented in `docs/logs/RESUME-EXPANSION.md`.
 
 ## Remaining states and their existing payer rosters to reuse
 
 Every one of these states already has a payer roster built for other topics (ACE inhibitors, etc.)
 — per CLAUDE.md's "check `state-index.json`/existing guides before spawning a discovery phase"
-rule and `docs/agent-runs.md` cost lever #9, reuse that roster's payer metadata verbatim rather than
+rule and `docs/logs/agent-runs.md` cost lever #9, reuse that roster's payer metadata verbatim rather than
 re-discovering it. `--reuse-payers-from` below names the anchor guide `build-gather-args.mjs` /
 `merge-doac-guide.mjs` should read from:
 
@@ -43,7 +43,7 @@ first, then "the rest"; no ordering was specified among the last few. Nothing re
 2. **Gather each payer**, chunked to the hard 2-concurrent-agent cap (see CLAUDE.md). One agent per
    payer, covering the single `doac-anticoagulant` class from one fetch — reuse the exact prompt
    shape in `.claude/workflows/formulary-gather.js` (or the NY session's individual Agent-tool
-   prompts, e.g. `ny-doac`'s gather in `docs/RESUME-EXPANSION.md`'s 2026-09-07 entry) if not using
+   prompts, e.g. `ny-doac`'s gather in `docs/logs/RESUME-EXPANSION.md`'s 2026-09-07 entry) if not using
    the Workflow tool. Known fetch-tier gotchas (see CLAUDE.md's "looks blocked but isn't" list —
    check per-host before assuming a source is dead):
    - `fm.formularynavigator.com`, `uhcprovider.com`, `client.formularynavigator.com`: WebFetch
@@ -111,7 +111,7 @@ first, then "the rest"; no ordering was specified among the last few. Nothing re
    genuinely new structural gaps (e.g. a state whose PDL prefers brand Xarelto at a dose GoodRx/
    Cost Plus don't stock — same class of gap as the existing rivaroxaban dose-mismatch trap).
 
-7. **Commit and update `docs/RESUME-EXPANSION.md`** with a dated entry (what shipped, what was
+7. **Commit and update `docs/logs/RESUME-EXPANSION.md`** with a dated entry (what shipped, what was
    confirmed/found, test results) — follow the shape of the 2026-09-07 `ny-doac` entry.
 
 ## Why not the Workflow tool by default

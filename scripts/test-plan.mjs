@@ -73,9 +73,9 @@ export function testPlan(paths, { root = ROOT } = {}) {
     // Read by test:scripts (label-sigs) or by nothing until someone applies it (a reviewed-fixes record).
     if (/^scripts\/data\/(?:label-sigs|review-fixes-[\w-]+)\.json$/.test(path)) { checks.add('test:scripts'); continue }
     if (path.startsWith('sources/')) { tests.add('src/lib/redactSecrets.test.ts'); continue }
-    if (/^docs\/(?:priority-lists\.(?:json|md)|state-top-drugs\.md)$/.test(path)) {
+    if (/^docs\/generated\/(?:priority-lists\.(?:json|md)|state-top-drugs\.md)$/.test(path)) {
       checks.add('priorities:check')
-      if (path === 'docs/state-top-drugs.md') checks.add('top-drugs:check')
+      if (path === 'docs/generated/state-top-drugs.md') checks.add('top-drugs:check')
       continue
     }
     if (/^uat\/.*\.json$/.test(path)) { checks.add('test:scripts'); continue }

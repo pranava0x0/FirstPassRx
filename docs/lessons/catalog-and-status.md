@@ -88,7 +88,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   does not repeat** (Texas Medicaid statins: duplicate-therapy PA on every statin, stated on the pick). By state
   says a product "clears every plan" only when every plan's own pick is clear, and "every plan" only when the
   topic's guide holds all of the state's plans (49 of 910 guides hold fewer); otherwise it gives the number read.
-- **Tab build method that worked (2026-12-22):** a question list per user type first (`docs/pharmacy-questions.md`),
+- **Tab build method that worked (2026-12-22):** a question list per user type first (`docs/research/pharmacy-questions.md`),
   then one agent per disjoint file set in its own worktree (Opus for the new lane and for product keys, Sonnet for
   additions), cherry-picked onto one branch, then two read-only Sonnet reviews: one running the new functions over
   the whole dataset and reading the output, one on UI, URL state and tests. The data-run review found both P1s;

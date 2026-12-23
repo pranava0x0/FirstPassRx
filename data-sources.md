@@ -204,7 +204,7 @@ MHDL alphabetic pp.33/68 and Tables 58/83 distinguish generic listings from cond
 BCBS p.97/115, Tufts p.52/95–96, Harvard Pilgrim p.56/102–103 and MGB p.20–21/73 support
 the exact new products. MassHealth strengths/forms and MGB ER potassium remain partial.
 The source review and two accepted form ambiguities are in
-[the expansion notes](docs/expansion-potassium-clopidogrel.md).
+[the expansion notes](docs/archive/expansion-potassium-clopidogrel.md).
 
 Official DailyMed references `label-potassium-er-2026-11-28` and
 `label-clopidogrel-2026-11-28` were retrieved through the archive redaction path. Their dose
@@ -260,7 +260,7 @@ zero parsed rows is a parser gap, not evidence of no coverage. Full gate: 209 ch
 Eight cells across the existing four-payer roster; three verified, five partial. KY Medicaid
 potassium remains unconfirmed outside the PDL; omitted strength/form stays partial elsewhere.
 Exact pages, plan limits and effective-date correction are in
-`docs/expansion-potassium-clopidogrel.md`. Source audit: seven OK, one known potassium absence,
+`docs/archive/expansion-potassium-clopidogrel.md`. Source audit: seven OK, one known potassium absence,
 zero skips/mismatches/acceptances. All four underlying sources pass reviewed row floors.
 
 ### Florida AHCA / Florida Blue / Texas Performance — 2026-11-28
@@ -287,7 +287,7 @@ strength). AHCA's explicit oral ER-tablet and clopidogrel 75 mg rows say No PA; 
 prints Tier 3 without a utilization marker; Humana retains its exact products and limit.
 All eight new-cell checks match, with zero mismatch/ambiguity/skips/acceptances. Four cited
 sources pass their reviewed floors; source URLs returned HTTP 200. Exact pages and retained
-capture dates are in `docs/expansion-potassium-clopidogrel.md`.
+capture dates are in `docs/archive/expansion-potassium-clopidogrel.md`.
 
 ### Texas potassium / clopidogrel — 2026-11-28
 
@@ -313,7 +313,7 @@ serial CLI with archive preflight, immutable pins and strict post-extraction che
 Ohio potassium/clopidogrel (November 29): eight cells across the existing four-payer roster,
 three verified/five partial. Seven source matches plus the explicitly unconfirmed Medicaid
 potassium product; no mismatch/ambiguity/skip/acceptance. Exact rows and missing form/strength
-qualifications are in `docs/expansion-potassium-clopidogrel.md`; access dates preserved.
+qualifications are in `docs/archive/expansion-potassium-clopidogrel.md`; access dates preserved.
 
 Georgia potassium/clopidogrel (November 29): ten cells across the existing five-payer roster,
 four verified/six partial. All ten source checks match without mismatch/ambiguity/skip/acceptance.
@@ -351,7 +351,7 @@ The pinned November 2026 IL edition now has a physical-row reader: 3,768 product
 136 main-table pages (16–151), independently matching tier and PA/QL/LD/SP counts.
 Reviewed floor 3,015 replaces the one-row presence check. Wrapped names/notes stay in their
 own cells; introductory prose and the index stay excluded. An unreadable main grid fails
-explicitly. No source bytes or capture dates changed. See docs/source-registry.md for counts.
+explicitly. No source bytes or capture dates changed. See docs/generated/source-registry.md for counts.
 BCBS Illinois common-six audit: 84 OK, two absent matches, two thyroid ambiguities, no skips;
 other IL payers remain unsupported (927 skipped checks). No source finding was accepted.
 Anthem CA and Maryland Medicaid/Aetna remain separate closeable reader gaps.
@@ -378,7 +378,7 @@ Full-width physical tier cells now recover all 2,195 rows on 91 pages, matching 
 numeric tier and PA/ST/SP/LD counts. Preserve OC/$0 tier annotations in notes. Reviewed floor
 1,756; exact California header and unknown-tier failures have regression tests. No source bytes,
 capture dates or coverage records changed. Common-six: Anthem 86 OK, one ambiguity, zero skips;
-Kaiser/Medi-Cal remain open (158 skipped checks). See docs/source-registry.md for exact counts.
+Kaiser/Medi-Cal remain open (158 skipped checks). See docs/generated/source-registry.md for exact counts.
 
 
 ### Alabama older cited PDL — 2026-11-29

@@ -57,7 +57,7 @@ Enclosures: [chart notes showing the trials above] · [relevant labs]
 - Best output of the set, because criteria mode "all" maps to the real form logic. Remaining problems:
   - Step-therapy note repeats criterion 2 below the table (duplicate content).
   - Free-text detail is unchecked against its row: I typed "fluticasone HFA" under Pulmicort and nothing noticed.
-  - It is not MassHealth's actual form (Inhaled Respiratory Agents PA Request, 7 pp). MassHealth reviewers work from their own fillable form; the letter does not say "attach to / in place of form X". The docs/pa-drafting research found this form, yet the letter does not mention it.
+  - It is not MassHealth's actual form (Inhaled Respiratory Agents PA Request, 7 pp). MassHealth reviewers work from their own fillable form; the letter does not say "attach to / in place of form X". The docs/research/pa-drafting research found this form, yet the letter does not mention it.
   - "Send to: fax ... (source: https://mhdl...pubpa.do?category=...)": a 140-char URL in a fax header.
 
 ### L4 MGB commercial, expedited, partial (04-...)
@@ -97,7 +97,7 @@ Enclosures: [chart notes showing the trials above] · [relevant labs]
 
 ## 4. UI friction
 - Order is a reviewer's order, not a clinician's: criteria first (a PCP has not read the policy; evidence boxes appear before the drug/dose), routing and a legal paragraph (response clock) before any input.
-- Patient/prescriber/NPI/date not capturable and not persisted; each letter restarts them from brackets. docs/pa-drafting/README.md section 8 designed a "practice profile" (localStorage) that was never built.
+- Patient/prescriber/NPI/date not capturable and not persisted; each letter restarts them from brackets. docs/research/pa-drafting/README.md section 8 designed a "practice profile" (localStorage) that was never built.
 - Preview is collapsed, read-only, 12px mono, max-height 360px, hard to review on a phone. No editable final text. Copy is the only usable output; PDF has brackets and the banner, and cannot be edited.
 - Checklist "N of M things a reviewer checks first" plus meter plus bottom "N/M ready" duplicates the same count three times.
 - Labels: "Strength, form, directions" vs "Quantity" (free text, `inputMode="text"`); "Days supply" numeric; no units, no examples beyond the placeholder, no presets (e.g. Mounjaro 2.5 mg x4 pens/28 d is one click if the app knew titration steps).

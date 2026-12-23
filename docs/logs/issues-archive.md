@@ -1,6 +1,6 @@
 # Issues archive
 
-Fixed entries dated before 2026-11-23, moved unchanged from [issues.md](../issues.md).
+Fixed entries dated before 2026-11-23, moved unchanged from [issues.md](../../issues.md).
 Relative paths in the entries are written from the repository root.
 
 ## Fixed
@@ -142,7 +142,7 @@ Relative paths in the entries are written from the repository root.
   *own* `paRequired` list correctly showed generic tiotropium needs PA (NYRx's BLTG program
   prefers the brand Spiriva HandiHaler) — a genuine self-contradiction, fixed by making the brand
   the preferred agent. Root cause: **process gap**, not a code bug — `validate()` caught every
-  instance; none shipped unnoticed. Given the volume, `docs/agent-runs.md`'s per-run note flags
+  instance; none shipped unnoticed. Given the volume, `docs/logs/agent-runs.md`'s per-run note flags
   this as a candidate for adding worked examples to the gather prompt if it recurs a third time
   at this scale.
 
