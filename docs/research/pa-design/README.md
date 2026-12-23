@@ -17,7 +17,7 @@ Decision proposal · 11 November 2026 · for the prescriber deciding what to ord
 | Copy and PDF are enabled at zero documented items. Sources, intake numbers, response timing, checklist, evidence fields, preview and actions all compete on the open panel. | An exported letter can look finished even when the reviewer still needs chart facts. Intake details appear before there is anything to send. | Put the evidence first and destination last. Allow an explicitly incomplete draft. Carry missing items into the file; a completed worksheet is still a draft until a human submits it. |
 | On the rolling branch, 2,957 of 10,327 entries explicitly labeled PA in the barrier lists have structured criteria (~29%). This count excludes preferred-agent restrictions, step-only and nonformulary entries and repeats plan/class combinations. | A general checklist can easily look like plan-specific approval criteria. | If no criteria were verified, say so; offer a general worksheet and the payer source. Do not score a policy the app has not read. |
 
-Measured with a synthetic entry in local Chrome at 375×812 and 1280×800. The [October interaction baseline](../../uat/interaction_costs.json) measures reaching the panel (one tap + one swipe on mobile), not completing it. No observed completion-time or approval-rate claim follows from that test.
+Measured with a synthetic entry in local Chrome at 375×812 and 1280×800. The [October interaction baseline](../../../uat/interaction_costs.json) measures reaching the panel (one tap + one swipe on mobile), not completing it. No observed completion-time or approval-rate claim follows from that test.
 
 ## What competing tools actually offer
 

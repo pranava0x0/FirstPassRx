@@ -49,8 +49,23 @@ removed state file, other `src/data/` files, `src/types/`, `App`, `main`, `src/t
 config and workflow files, `src/lib` or `src/components` files with no listed association, data
 scripts with no listed association, and any unrecognised path.
 
+The checks run together after `formulary:assemble`, and vitest reads `scripts/vitest-data.config.mjs`,
+which loads `src/data` JSON with `JSON.parse`. The tests, settings and data are those of `npm test`;
+`npm test`, the push check and CI do not use that config.
+
+A state-only run does not cover:
+
+- the typecheck (`tsc -b`);
+- the app tests that never import the formulary (sig, PA rules, letters, clipboard, styles and the like);
+- the script tests (`test:scripts`), the script syntax check, `pa-rules:check` and
+  `sources:check-cached`;
+- the other states in `stateView.test.ts` and `classPeers.data.test.ts`, although regenerated
+  `medication-aliases.json` or `medications.json` can change how another state's drugs group.
+
+Every other data test reads all states. Run `npm test` before committing.
+
 `TEST_STATES=CO,MD` narrows `stateView.test.ts` and `classPeers.data.test.ts`; the other data tests
-read every state and take seconds. The variable is ignored under `npm test`, so the push gate
+read every state. The variable is ignored under `npm test`, so the push gate
 cannot be narrowed by one left in a shell, and a name matching no state fails. A plan that also
 selects either test for a code change leaves them on every state.
 

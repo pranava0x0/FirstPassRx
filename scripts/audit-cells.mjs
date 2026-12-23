@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Deterministic cell audit: re-check every record's preferred agent, paRequired items and
 // alternatives against the rows extracted from its cited source documents (scripts/source_rows.py),
-// so LLM agents only review checks this tool flags. See docs/data-audit.md.
+// so LLM agents only review checks this tool flags. See docs/runbooks/data-audit.md.
 //
 //   node scripts/audit-cells.mjs --state=MA [--guides=ma-lipids,ma-ace] [--out=dir] [--strict] [--no-extract]
 //

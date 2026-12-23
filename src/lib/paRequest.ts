@@ -9,7 +9,7 @@ import { letterLawLines, type PaRules } from './paRules'
  * diagnosis, the plan's own preferred agents answered one by one, then the clinical rationale.
  * A story-first letter makes the reviewer hunt; missing documentation of tried alternatives and
  * missing diagnosis codes are the commonest reasons a request is pended or denied (see
- * docs/pa-drafting/notes and backlog.md, 2026-10-21 PA research).
+ * docs/research/pa-drafting/notes and backlog.md, 2026-10-21 PA research).
  *
  * Nothing here is sent anywhere. Worksheet answers stay in this tab's sessionStorage (paDrafts.tsx);
  * only the prescriber's own details persist on the device (prescriber.ts).

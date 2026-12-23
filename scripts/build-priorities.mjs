@@ -62,8 +62,8 @@ for (const r of curated.rows) {
 }
 const report = buildPriorityReport(aggregate, formulary, { ...signals, curated: curated.rows })
 for (const [path, text] of [
-  ['docs/priority-lists.json', JSON.stringify(report, null, 2) + '\n'],
-  ['docs/priority-lists.md', renderPriorities(report, sources, signalSources)],
+  ['docs/generated/priority-lists.json', JSON.stringify(report, null, 2) + '\n'],
+  ['docs/generated/priority-lists.md', renderPriorities(report, sources, signalSources)],
 ]) {
   const target = new URL(path, root)
   if (check) {

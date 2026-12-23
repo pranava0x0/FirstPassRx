@@ -219,6 +219,22 @@
       "type": "payer",
       "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "il-hfs-pharmacy-handbook-p200",
+      "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "il-hfs-pa-resumption-2025-04",
+      "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -311,56 +327,68 @@
         {
           "drug": "Zestril (brand lisinopril)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; generic Lisinopril tablets are preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Lisinopril tablets are preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Qbrelis (lisinopril oral solution)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Lotensin (brand benazepril)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; generic Benazepril Hydrochloride is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Benazepril Hydrochloride is preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Epaned (enalapril oral solution)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Enalapril Maleate oral solution (generic)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED -- only the tablet form of enalapril is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred -- only the tablet form of enalapril is preferred",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Perindopril Erbumine tablets",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-ace-inhibitors-source-2026-07-07"
+            "il-medicaid-ace-inhibitors-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS NON_PREFERRED', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN NON_PREFERRED' (end of page 44), then page 45: 'EPANED SOLN NON_PREFERRED', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN NON_PREFERRED', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS NON_PREFERRED', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS NON_PREFERRED', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'CARDIOVASCULAR AGENTS - ANTIHYPERTENSIVES: ACE INHIBITORS' section (PDF pages 44-45): 'BENAZEPRIL HYDROCHLORIDE TABS PREFERRED', 'LOTENSIN TABS non-preferred', 'CAPTOPRIL TABS PREFERRED', 'ENALAPRIL MALEATE SOLN non-preferred' (end of page 44), then page 45: 'EPANED SOLN non-preferred', 'ENALAPRIL MALEATE TABS PREFERRED', 'FOSINOPRIL SODIUM TABS PREFERRED', 'QBRELIS SOLN non-preferred', 'LISINOPRIL TABS PREFERRED', 'ZESTRIL TABS non-preferred', 'MOEXIPRIL HYDROCHLORIDE TABS PREFERRED', 'PERINDOPRIL ERBUMINE TABS non-preferred', 'QUINAPRIL HYDROCHLORIDE TABS PREFERRED', 'RAMIPRIL CAPS PREFERRED', 'TRANDOLAPRIL TABS PREFERRED'. All statuses read verbatim -- essentially every generic ACE-inhibitor tablet/capsule is preferred, every corresponding brand name and every oral-solution formulation is non-preferred, and perindopril (no generic-tablet preferred counterpart shown in this excerpt) is non-preferred outright. Lisinopril was selected as the class's representative preferred pick per this app's existing ACE-inhibitor convention (it's the most commonly prescribed agent in the class); Illinois HFS itself does not single out one ACE inhibitor as 'the' preferred agent -- all listed generics are equally preferred. Representative strength/sig/plain-language directions for lisinopril 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
       "sourceIds": [
         "il-medicaid-ace-inhibitors-source-2026-07-07"
       ],

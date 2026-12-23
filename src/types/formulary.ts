@@ -28,7 +28,7 @@ export interface Reference {
   url: string
   /** The document's own effective/revision date, if shown. */
   effectiveDate?: string
-  /** When we captured it (ISO date). Distinct from effectiveDate (CLAUDE.md). */
+  /** When we captured it (ISO date). Distinct from effectiveDate (AGENTS.md). */
   accessed: string
 }
 

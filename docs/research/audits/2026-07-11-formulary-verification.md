@@ -4,7 +4,7 @@ Provenance for every source fetched during the 2026-07-11 correctness/citations 
 (commits `dea277b`, `75547cb`, `816da42`, `7d289b8`). Raw bytes for **cited** sources live in
 `sources/` with metadata in `sources/manifest.json`; **investigation-only** sources (used to reach a
 finding but not cited in `formulary.json`) are recorded here with their extractions in
-`docs/audits/2026-07-11/`.
+`docs/research/audits/2026-07-11/`.
 
 ## Sources fetched
 

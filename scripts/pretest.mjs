@@ -29,6 +29,7 @@ export const checks = () => [
   node('cached source rows', 'scripts/source-registry.mjs', '--cached-regressions'),
   // Expanded here: Node 20, which CI runs, does not expand a glob itself.
   node('script tests (node)', '--test', ...readdirSync(resolve(root, 'scripts/tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => `scripts/tests/${f}`)),
+  { name: 'instruction budget', commands: [['node', 'scripts/check-instruction-budget.mjs']] },
   { name: 'script tests (python)', commands: [['python3', '-m', 'unittest', 'discover', '-s', 'scripts/tests', '-p', 'test_*.py']] },
 ]
 

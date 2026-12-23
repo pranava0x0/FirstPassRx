@@ -45,5 +45,5 @@ After the five tasks: "What would you do next in real life?" and "What would sto
 - **Stop and fix before expanding:** any false yes, any wrong-plan answer, or anyone who believes
   a downloaded draft was submitted.
 
-Put results in `docs/pa-design/sessions/YYYY-MM-DD.md`, one row per person per task. Use initials
+Put results in `docs/research/pa-design/sessions/YYYY-MM-DD.md`, one row per person per task. Use initials
 or "P1" to "P5", never names.

@@ -11,7 +11,7 @@ clinical selection and dosing remain outside the formulary tool.
 PA worksheets keep their answers in this tab while you switch views. Clear the worksheet or reload the page to discard those answers. Copied letters and PDFs identify missing documentation. The app does not submit requests.
 
 Static single-page app — React + Vite, no backend, deploys to GitHub Pages. Design identity is
-"Monograph" (a dated drug-compendium page); see [docs/design.md](docs/design.md).
+"Monograph" (a dated drug-compendium page); see [docs/runbooks/design.md](docs/runbooks/design.md).
 
 > ⚠️ **Reference only.** Data is drawn from real, cited sources (MassHealth MHDL, payer formularies,
 > FDA, NHLBI, GINA) but each cell carries a `verification` state — `verified`, `partial`, or
@@ -105,6 +105,6 @@ and declares a coverage `verification` state.
 The UI renders the citations and the state on each result; `npm test` enforces that every cell
 cites a resolvable source and that the verified MassHealth Ventolin BOGL finding stays intact.
 
-See [CLAUDE.md](CLAUDE.md) for engineering principles, [docs/design.md](docs/design.md) for the visual
+See [AGENTS.md](AGENTS.md) for engineering rules and [docs/lessons/](docs/lessons/) for project lessons, [docs/runbooks/design.md](docs/runbooks/design.md) for the visual
 identity, and [backlog.md](backlog.md) for what's next (omni-search, real sourced data, the
 "Automate PA Appeal" and biologics features that ship disabled today).
