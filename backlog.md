@@ -80,6 +80,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
+- **HFS Perseris is preferred but its criteria mention a non-preferred product.** (2026-12-23, low) `il-antipsychotics` / `il-medicaid` / `antipsychotic-lai`: check the criteria source and drop the sentence if it applies to other products. **Impact: low. Effort: low.**
 - **Some Aetna Illinois references are still labelled July 2026.** (2026-12-23) Menopause, NSAIDs,
   inhalers, ACE, diabetes, SSRI and constipation guides cite the file `sources/` now holds as the
   November edition. Check their page numbers against November, then relabel. **Impact: low. Effort: low.**
