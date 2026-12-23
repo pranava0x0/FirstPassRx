@@ -417,3 +417,26 @@ describe('cashScope', () => {
     expect(cashScope([brandPlan, { name: 'C', listed: [] }])).toEqual({ labels: [], brand: 'Farxiga' })
   })
 })
+
+describe('planPick routes', () => {
+  const view = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'va-hiv')!)
+  const base = view.getRecord('uhc-va', 'hiv-art') ?? (formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'va-hiv')!.records[0]!
+  const offered = (asked: string, ...alternatives: string[]) =>
+    planPick(
+      { ...base, preferredAgent: { ...base.preferredAgent, inn: 'Unrelated', brand: null, strength: '' }, preferredPaRequired: true, alternatives: alternatives.map((drug) => ({ drug, note: 'preferred, no PA', sourceIds: [] })) },
+      asked,
+    )!.alternatives
+  const inhalers = ['Albuterol HFA inhaler', 'Advair Diskus inhalation powder', 'Ipratropium inhalation solution', 'Albuterol syrup']
+
+  it.each([
+    ['fluticasone-salmeterol inhalation aerosol powder breath activated', 'Advair Diskus inhalation powder'],
+    ['tiotropium bromide inhalation capsule', 'Advair Diskus inhalation powder'],
+    ['albuterol sulfate inhalation nebulization solution', 'Ipratropium inhalation solution'],
+    ['metaproterenol syrup 10 mg/5 mL', 'Albuterol syrup'],
+  ])('offers %s only its own route', (asked, only) => {
+    expect(offered(asked, ...inhalers)).toEqual([only])
+  })
+  it('still reads a breath-activated aerosol as a metered-dose inhaler', () => {
+    expect(offered('beclomethasone inhalation aerosol, breath activated', ...inhalers)).toEqual(['Albuterol HFA inhaler'])
+  })
+})

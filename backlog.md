@@ -781,3 +781,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   ("patch/gel/spray", "cream or tablet", methylphenidate IR vs ER, testosterone 1% vs 1.62% gel). Re-read
   each source row; add a form-specific row to scripts/data/label-strengths.json when one is settled. One
   `ics` cell picks fluticasone nasal suspension, which isn't an asthma inhaler; fix the pick itself.
+- **(low, 2026-12-23) A failed lane chunk offers Reload only; no retry, and the drug or comparison in progress is lost.**
+- **(low, 2026-12-23) Compact state rows put strength, tier, restriction, payer type and link behind details; check with a prescriber whether tier or restriction should stay visible.**
+- **(low, 2026-12-23) No reviewed row floor for the Wisconsin, West Virginia and Maine PDLs (`minRows` 1); add them to `scripts/data/source-row-floors.json` after counting distinct rows.**
+- **(low, 2026-12-23) `productKey` still reads "aerosol powder" as both ~mdi and ~dpi, and reads no route from "nebulization solution", so those spellings split catalog entries (route offers in `statedRoutes` are fixed).**
+- **(low, 2026-12-23) Cash: Arizona's "Brand only, Preferred" alternative notes (Farxiga step) are not read as brand-over-generic by `alternativeRequiredBrand`; check the source key first.**
+- **(low, 2026-12-23) Matcher: Connecticut's "Not a PDL class; covered on the state formulary" and "HIV drugs exempt from PA" read as unconfirmed; decide whether either should read as covered.**
+- **(low, 2026-12-23) Illinois Aetna Better Health's PCSK9 "Non-Preferred" row reads as no barrier; the document does not state PA, so confirm the rule before changing the record.**
