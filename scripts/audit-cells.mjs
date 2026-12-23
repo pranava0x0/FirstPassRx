@@ -12,7 +12,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference } from './audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
+  onlyFillerAdded, insulinMarks, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
@@ -47,7 +48,7 @@ const wantGuides = args.guides ? String(args.guides).split(',') : null
 const SALTS = new Set(
   ('calcium sodium potassium hcl hydrochloride hydrobromide besylate maleate fumarate tartrate succinate mesylate ' +
     'phosphate phos sulfate bromide acetate citrate magnesium dihydrate monohydrate anhydrous hemihydrate mal sod ' +
-    'chloride nacl hbr hydrobrom').split(' '),
+    'chloride nacl hbr hydrobrom pot').split(' '),
 )
 const NOISE = new Set(
   ('tablet tablets tab tabs capsule capsules cap caps oral solution soln solr sol susp suspension susr sus injection ' +
@@ -84,11 +85,14 @@ function normText(s) {
   return String(s ?? '')
     .toLowerCase()
     .replace(/\b(?:df|tdf)\b/g, ' disoproxil ')
+    .replace(/plus[\s-]*d\b/g, ' plusd ')
     .replace(/immediate[\s-]*release/g, ' ir ')
     .replace(/extended[\s-]*release|ext[\s-]*rel|extended[\s-]*rel/g, ' er ')
     .replace(/delayed[\s-]*release|delayed[\s-]*rel/g, ' dr ')
     .replace(/sustained[\s-]*release/g, ' er ')
     .replace(/orally[\s-]*disintegrating|dissolving|disintegrating/g, ' odt ')
+    // "tablet dispersible" is an ODT; "chewable dispersible" (lamotrigine) is another product
+    .replace(/(?<!chewable )\b(tablets?) dispersible\b|(?<!chewable )\bdispersible (tablets?)\b/g, ' $1$2 odt ')
     .replace(/[\u2010-\u2015]/g, '-')
 }
 
@@ -97,20 +101,24 @@ function nameKey(text) {
   const core = new Set()
   const mods = new Set()
   const forms = new Set()
-  for (let tok of auditDrugText(normText(text)).split(/[^a-z0-9.]+/)) {
+  const normalized = auditDrugText(normText(text))
+  let ir = false
+  for (let tok of normalized.split(/[^a-z0-9.]+/)) {
     tok = tok.replace(/^\.+|\.+$/g, '')
     if (!tok || /\d/.test(tok)) continue
     if (MOD_MAP[tok]) {
       mods.add(MOD_MAP[tok])
       continue
     }
+    if (tok === 'ir') ir = true
     if (FORM_MAP[tok]) forms.add(FORM_MAP[tok])
     if (NOISE.has(tok) || FORM_MAP[tok] || SALTS.has(tok)) continue
     if (tok.length > 4 && tok.endsWith('s') && !tok.endsWith('ss')) tok = tok.slice(0, -1)
     if (tok.length < 2) continue
     core.add(tok)
   }
-  return { core, mods, forms }
+  for (const mark of insulinMarks(normalized)) core.add(mark)
+  return { core, mods, forms, ir }
 }
 
 function numberTokens(text) {
@@ -127,7 +135,7 @@ const NONSPECIFIC_RE = /\b(all other|any other|other (?:brand|generic|agents?)|r
  * ("Lipitor (brand atorvastatin)": try lipitor, then atorvastatin; "(generic Crestor)" never overrides generic rosuvastatin).
  */
 function parseTargets(text) {
-  const t = String(text ?? '')
+  const t = String(text ?? '').replace(/\bplus[\s-]*d\b/gi, 'PlusD') // Fosamax Plus D is one product, not two
   const parens = [...t.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
   const base = t.replace(/\([^)]*\)/g, ' ')
   const split = (s) =>
@@ -143,12 +151,12 @@ function parseTargets(text) {
       if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
       const k = nameKey(seg)
       if (!k.core.size && k.mods.size && prevCore) {
-        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms })
+        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir })
         continue
       }
       if (!k.core.size) continue
       prevCore = k.core
-      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms })
+      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir })
     }
     return out
   }
@@ -160,6 +168,7 @@ function parseTargets(text) {
     for (const t of primary) {
       if (!t.mods.size) k.mods.forEach((m) => t.mods.add(m))
       if (!t.forms.size) k.forms.forEach((m) => t.forms.add(m))
+      if (k.ir) t.ir = true
     }
   }
   // "emtricitabine and tenofovir DF" is one combination product, not two drugs: try the union first
@@ -172,8 +181,12 @@ function parseTargets(text) {
         core,
         mods: new Set(primary.flatMap((x) => [...x.mods])),
         forms: new Set(primary.flatMap((x) => [...x.forms])),
+        ir: primary.some((x) => x.ir),
       }
   }
+  // A chewable row answers only for a record that names the chewable.
+  const chew = /\bchew/i.test(t)
+  for (const target of [...primary, ...(combined ? [combined] : [])]) target.chew = chew
   return { primary, combined, fallback: build(parens.flatMap((p) => split(p))), nums: numberTokens(t) }
 }
 
@@ -218,7 +231,11 @@ function loadSource(url, index) {
       const rows = d.rows.map((r, i) => {
         const names = auditRowNames({ ...r, layout: d.layout })
         const original = nameKey(r.drug)
-        return { i, row: r, keys: names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size), facts: rowFacts(r) }
+        const genericReference = listedReference({ ...r, layout: d.layout })
+        const heading = headingForm({ ...r, layout: d.layout })
+        const keys = names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size)
+          .map((k) => (heading && !k.forms.size ? { ...k, forms: new Set([heading]) } : k))
+        return { i, row: genericReference ? { ...r, genericReference } : r, keys, irListed: listsImmediate(original.ir, r.drug), chewOnly: chewableOnly(r.drug), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
       for (const r of rows)
@@ -252,8 +269,12 @@ function matchTarget(src, target) {
     const r = src.rows[i]
     let best = 0
     for (const k of r.keys) {
-      if (!auditFormsCompatible(target.forms, k.forms)) continue
-      if (eqSet(k.core, target.core)) best = Math.max(best, eqSet(k.mods, target.mods) ? 3 : 2)
+      if (!auditFormsCompatible(target.forms, k.forms) && !(target.mods.has('er') && openExtendedRelease(target.forms, k.mods, r.row.drug))) continue
+      // "X IR & ER" lists both releases; an ER-only row cannot answer for an immediate-release claim.
+      const ir = k.ir || r.irListed // of the row as written
+      if (target.ir && !target.mods.size && !ir && (k.mods.has('er') || k.mods.has('dr'))) continue
+      const release = (eqSet(k.mods, target.mods) || (ir && k.mods.has('er') && [...target.mods].every((m) => m === 'er'))) && !(r.chewOnly && !target.chew)
+      if (eqSet(k.core, target.core) || onlyFillerAdded(target.core, k.core)) best = Math.max(best, release ? 3 : 2)
       else if (subSet(target.core, k.core) && k.core.size - target.core.size <= 3) best = Math.max(best, 1)
     }
     if (best === 3) exact.push(r)
@@ -396,17 +417,24 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
       let tier = null
       let miss = false
       let formMiss = false
+      let formless = false
+      let formNamed = false
       for (const src of sources) {
         const m = narrowByReference(matchTarget(src, target), references)
         const pick = m.exact.length ? ['exact', m.exact] : m.form.length ? ['form', m.form] : m.partial.length ? ['partial', m.partial] : null
         if (pick) {
-          const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), nums)
+          const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), strengthsFor(target.core, drug, nums))
           if (narrowed.strengthMiss) miss = true
-          if (target.forms.size && narrowed.some(r => r.keys.every(k => !k.forms.size))) formMiss = true
+          if (target.forms.size) {
+            if (narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row))) formless = true
+            // the same product in the claimed form, listed by name, on any cited list
+            if (pick[0] === 'exact' && !narrowed.strengthMiss && narrowed.some(r => r.keys.some(k => k.forms.size))) formNamed = true
+          }
           rows.push(...narrowed.map((r) => ({ r, src })))
           if (!tier || ['exact', 'form', 'partial'].indexOf(pick[0]) < ['exact', 'form', 'partial'].indexOf(tier)) tier = pick[0]
         }
       }
+      formMiss = formless && !formNamed
       conf = auditMatchConfidence({ match: tier, strengthMiss: miss, formMiss, via, brandish, claim: claim.expect })
       const seen = new Set()
       rows = rows.filter(({ r, src }) => !seen.has(src.url + r.i) && seen.add(src.url + r.i))

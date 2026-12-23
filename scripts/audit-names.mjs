@@ -27,8 +27,35 @@ function connecticutNames(drug) {
 const VA_WORDS = [[/\bcr\b/g, 'cream'], [/\bconc\b/g, 'concentrate'], [/\bchew\b/g, 'chewable'], [/\bpk\b/gi, 'pack'], [/\blot\b/g, 'lotion'],
   [/\bamphetamine salts combo\b/g, 'amphetamine-dextroamphetamine']]
 
+// A column-style PDL writes the listing as "NAME (brand for x) - Tier 2; PA; QL". The tier and limit
+// codes are not part of the name, and the parenthesis names another product with a row of its own.
+const REFERENCE_PAREN = /\((?:brand|generic) for\b[^()]*(?:\([^()]*\)[^()]*)*\)?/gi
+function columnListNames(drug) {
+  // The tail of a wrapped parenthesis ("olanzapine) - Tier 2") is no product's name.
+  const close = drug.indexOf(')')
+  if (close >= 0 && (drug.indexOf('(') < 0 || close < drug.indexOf('('))) return []
+  const listing = drug.replace(/\s+-\s+Tier\b.*$/i, '')
+  const name = listing.replace(REFERENCE_PAREN, ' ')
+  const bare = name.replace(/\([^)]*\)/g, ' ')
+  const names = bare === name ? [name] : [name, bare]
+  // A record may name a brand row by brand and ingredient together ("Cyltezo adalimumab-adbm").
+  const ingredient = /\(brand for\s+([^()]+)/i.exec(listing)?.[1]
+  if (ingredient) names.push(`${bare} ${ingredient}`)
+  return names
+}
+
+const REFERENCE_LAYOUTS = ['pdlcols', 'virginia-pdl-criteria-mupdf']
+
+/** The brand a row says it is the generic of, for layouts that write it into the name. */
+export function listedReference(listed) {
+  if (listed.genericReference) return listed.genericReference
+  if (!REFERENCE_LAYOUTS.includes(listed.layout)) return undefined
+  return [...String(listed.drug ?? '').matchAll(/\((?:generic|gen)\s+(?:(?:for|of)\s+)?([^()]+)/gi)].map((m) => m[1]).join('; ') || undefined
+}
+
 export function auditRowNames(listed) {
   if (listed.layout === 'connecticut-pdl-mupdf') return connecticutNames(listed.drug ?? '')
+  if (listed.layout === 'pdlcols') return columnListNames(listed.drug ?? '')
   const row = listed.layout === 'virginia-pdl-criteria-mupdf'
     ? { ...listed, drug: VA_WORDS.reduce((text, [re, full]) => text.replace(re, full), listed.drug ?? '') }
     : listed
@@ -118,3 +145,58 @@ export function narrowByReference(match, claimed) {
 export function auditMatchConfidence({ match, strengthMiss, formMiss, via, brandish, claim }) {
   return match === 'exact' && !strengthMiss && !formMiss && !(via === 'alias' && (brandish || claim === 'absent' || claim === 'nonformulary')) ? 'high' : 'low'
 }
+
+// Words a list adds after a product's name that do not make it another product (devices and delivery
+// wording). "Weekly", "XR" and ratios are not here: those tell products apart.
+const ROW_FILLER = new Set('kwikpen flexpen flextouch solostar penfill sensoready sureclick breath activated metered pump particles gram insulin insuln'.split(' '))
+/** True when every word the row adds to the claimed name is filler. */
+export const onlyFillerAdded = (claimed, row) => [...claimed].every((t) => row.has(t)) && [...row].every((t) => claimed.has(t) || ROW_FILLER.has(t))
+
+// Humulin and Novolin tell their products apart by a letter or a ratio, which name matching drops.
+export function insulinMarks(text) {
+  // U-500 is a separate concentrated product under the same name.
+  const marks = /\bu-?500\b/.test(text) ? ['u500'] : []
+  if (!/\b(?:humulin|novolin)\b/.test(text)) return marks
+  return [...marks, ...[/\b(?:humulin|novolin)\s+n\b/.test(text) && 'nph', /\b(?:humulin|novolin)\s+r\b/.test(text) && 'regular',
+    /\b70\s*\/\s*30\b/.test(text) && 'mix7030'].filter(Boolean)]
+}
+
+const NON_ORAL_RE = /topical|dermatolog|vaginal|nasal|inhal|nebuli|metered dose|ophthalmic|\botic\b|injectable|injection|transdermal|rectal/i
+const ORAL_SOLID = new Set(['tablet', 'capsule', 'oral'])
+/**
+ * A row that names no form is a list's ordinary listing of the drug. It can answer for a tablet or
+ * capsule, unless its heading is another route or it prints a liquid or percent strength.
+ */
+export function formlessRowAnswers(claimedForms, row) {
+  const solid = [...claimedForms].every((f) => ORAL_SOLID.has(f)) && (claimedForms.has('tablet') || claimedForms.has('capsule'))
+  return solid && !NON_ORAL_RE.test(`${row.section ?? ''} ${row.drug ?? ''}`) && !/%|\/\s*\d*\s*ml\b/i.test(row.drug ?? '')
+}
+
+// The route a row's own wording or Virginia's heading gives, for a row that names no form.
+export function headingForm(row) {
+  // "methylphenidate transdermal" names no form word, and is not a tablet.
+  if (/\btransdermal\b/i.test(row.drug ?? '')) return 'patch'
+  if (row.layout !== 'virginia-pdl-criteria-mupdf') return undefined
+  const section = String(row.section ?? '')
+  if (/^Ophthalmic\b/.test(section)) return 'eye'
+  // "Immunomodulators, Atopic Dermatitis" holds injections too, so only a heading that says Topical.
+  if (/^Dermatologic\b.*\bTopical\b/.test(section)) return 'topical'
+  return /> (?:Vaginal(?: Antibiotics)?)$/.test(section) ? 'vaginal' : undefined
+}
+
+/** A premix ratio ("Novolin 70/30") is not a strength of the other insulins named beside it. */
+export function strengthsFor(core, text, numbers) {
+  const ratio = /\b(70|75|50)\s*\/\s*(30|25|50)\b/.exec(text)
+  return !ratio || core.has('mix7030') ? numbers : numbers.filter((n) => n !== ratio[1] && n !== ratio[2])
+}
+
+/** "X IR & ER", or "X tab & ER": the row lists the immediate release beside the extended one. */
+export const listsImmediate = (ir, drug) => ir || /\b(?:tab|cap|soln|susp|tablet|capsule)s?\s*(?:&|\/|,|and)\s*ER\b/i.test(drug ?? '')
+
+/** "X tab & ER/soln": the extended-release half names no form, so it can be the capsule or the tablet. */
+export const openExtendedRelease = (claimedForms, mods, drug) => mods.has('er') && /(?:&|,|\band\b)\s*ER\b(?!\s*(?:tab|cap))/i.test(drug ?? '') &&
+  [...claimedForms].every((f) => ORAL_SOLID.has(f))
+
+/** A row for the chewable tablet alone. "tablet, chewable tablet" and "tabs/chewable tabs" list both. */
+export const chewableOnly = (drug) => /\bchew/i.test(drug ?? '') &&
+  !/(?:tab(?:let)?s?|cap)\s*(?:,\s|\/|&|\band\b)\s*chew|chew\w*(?:\s+tab(?:let)?s?)?\s*(?:\/|&|\band\b|,\s)\s*(?:tab|cap)/i.test(drug)
