@@ -212,7 +212,16 @@ export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {
 
 /** Both lookup paths must open the same worksheet for the same preferred listing. */
 export function preferredPaItem(record: FormularyRecord): PaItem | undefined {
-  if (!preferredNeedsPa(record)) return undefined
+  return preferredNeedsPa(record) ? pickRequest(record) : undefined
+}
+
+/** The request for a pick that needs sign-off for some patients only (see preferredPaConditional). */
+export function conditionalPaItem(record: FormularyRecord): PaItem | undefined {
+  if (!record.preferredPaConditional || preferredNeedsPa(record)) return undefined
+  return record.noCoveredAgent || coverageDenied(record) || coverageUnconfirmed(record) ? undefined : pickRequest(record)
+}
+
+function pickRequest(record: FormularyRecord): PaItem {
   const outcome = preferredOutcome(record)
   return {
     drug: record.preferredAgent.brand ?? record.preferredAgent.inn,

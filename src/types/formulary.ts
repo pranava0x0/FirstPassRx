@@ -157,6 +157,12 @@ export interface FormularyRecord {
    */
   preferredPaRequired?: boolean
   /**
+   * The pick needs sign-off for some patients only (an age group, an indication, later refills, an
+   * interaction). preferredNeedsPa() stays false; the card says so and offers the request. A dose
+   * or quantity ceiling alone is not this. preferredRestriction states the condition.
+   */
+  preferredPaConditional?: boolean
+  /**
    * True when NO drug in this class appears on the plan's list: either a documented exclusion
    * (e.g. weight-loss drugs) or a class the list doesn't manage (some Medicaid PDLs). preferredAgent
    * is then only the class's reference drug; the UI must not recommend it, and must not claim

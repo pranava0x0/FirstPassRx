@@ -29,6 +29,11 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   PCSK9), which the source file does not include. Three picks start above the sig's dose
   (`check-dose-strength --state=CO`: levothyroxine 50 mcg vs 12.5, prednisone 10 mg vs 5).
   **Impact: medium. Effort: low.**
+- **Show "approval for some patients" outside the pick card.** (2026-12-22) `preferredPaConditional`
+  drives the result card's note and request. `medicationMap.ts` and `medicationLookup.ts` still show
+  these picks as covered with no PA; give them the same third state. Also audit the ~450 records
+  whose `stepTherapy` text is set while the pick reads as needing no approval (most describe other
+  products). **Impact: medium. Effort: low to medium.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in
