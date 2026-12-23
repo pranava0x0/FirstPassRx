@@ -43,6 +43,7 @@ test('pure audit normalization selects semantic fixtures while the audit CLI kee
 test('archives, generated priority outputs and inventory code select their validation', () => {
   assert.deepEqual(testPlan(['sources/fixture.pdf']).tests, ['src/lib/redactSecrets.test.ts'])
   assert.deepEqual(testPlan(['sources/manifest.json']).tests, ['src/lib/redactSecrets.test.ts'])
+  assert.deepEqual(testPlan(['sources/manifest.json']).nodeChecks, ['--test scripts/tests/source-store.test.mjs'])
   assert.deepEqual(testPlan(['docs/generated/priority-lists.md']).checks, ['priorities:check'])
   assert.deepEqual(testPlan(['docs/generated/priority-lists.json']).checks, ['priorities:check'])
   assert.deepEqual(testPlan(['docs/generated/state-top-drugs.md']).checks, ['priorities:check', 'top-drugs:check'])
