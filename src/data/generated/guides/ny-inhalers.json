@@ -1255,24 +1255,17 @@
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide-formoterol fumarate",
-        "brand": "generic Symbicort",
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160/4.5 mcg/actuation inhaler",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": "PA required even though it is the generic form -- marked 'E' in the PDL, meaning it may be excluded from coverage or subject to Prior Authorization in New York specifically",
+      "preferredRestriction": "No PA. Quantity limit; Refill and Save (p.49). The generic is marked \"E\" in New York (p.48).",
       "boglActive": true,
-      "boglNote": "The PDL's own NY/CT/NJ-specific exclusion symbol ('E') is applied to the generic budesonide-formoterol, while the brand SYMBICORT sits at Tier 3 with no PA flag -- effectively steering NY members toward paying for the brand-tier product over its own generic, the reverse of typical generic preference and a brand-over-generic-like pattern documented directly in the source.",
+      "boglNote": "UnitedHealthcare marks generic budesonide-formoterol \"E\" (may be excluded or need PA) in New York, while brand Symbicort is Tier 3 (PDL pp.48-49).",
       "alternatives": [
-        {
-          "drug": "SYMBICORT",
-          "note": "Tier 3, QL, Refill and Save -- brand, higher tier but covered without PA",
-          "sourceIds": [
-            "ny-uhc-commercial-inhalers-source-2026-07"
-          ]
-        },
         {
           "drug": "ADVAIR HFA",
           "note": "Tier 3, QL, Refill and Save -- brand fluticasone-salmeterol, higher tier but covered",
@@ -1310,6 +1303,14 @@
         }
       ],
       "paRequired": [
+        {
+          "drug": "budesonide-formoterol (generic Symbicort)",
+          "outcome": "pa",
+          "reason": "Marked \"E QL, RS\": may be excluded from coverage or need prior authorization in New York (p.48)",
+          "sourceIds": [
+            "ny-uhc-commercial-inhalers-source-2026-07"
+          ]
+        },
         {
           "drug": "ADVAIR DISKUS",
           "outcome": "pa",
@@ -1352,9 +1353,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Formulary tier not clearly assigned to preferred generic (see restriction note); Tier 3 (highest cost) for the brand SYMBICORT alternative",
+      "tier": "Tier 3",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed] [Review 2026-12-23: pick moved from the excluded generic to brand Symbicort, pp.48-49.]",
       "sourceIds": [
         "ny-uhc-commercial-inhalers-source-2026-07"
       ],
@@ -1364,7 +1365,8 @@
       "restrictionSourceIds": [
         "ny-uhc-commercial-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-07-06",
+      "preferredPaRequired": false
     },
     {
       "payerId": "ny-uhc-commercial",
