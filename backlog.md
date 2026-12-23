@@ -8,7 +8,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
-- **Constipation has no GoodRx price in any of its 390 cells.** (2026-12-23, high) The ten GoodRx slugs are link-only and unopened; 52 cells (49 PEG 3350, 3 linaclotide) show no cash price at all. Read them in the Chrome session (`docs/lessons/cash-prices.md`). **Impact: high. Effort: low.**
+- **Finish the constipation GoodRx prices.** (2026-12-23, high) 288 of 390 cells have one; 48 PEG 3350 cells still show none (54 have no covered agent). Unread: the PEG 3350 510 g bottle (the default page prices a 14-packet carton, $46.73), Trulance, Ibsrela, Amitiza, Motegrity and Kristalose. Read them in the Chrome session (`docs/lessons/cash-prices.md`); the extension was disconnected. **Impact: medium. Effort: low.**
 - **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
 - **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
@@ -213,3 +213,5 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 ## Low
 
 Parked Low entries are in [the archive](docs/logs/backlog-archive.md). Add new ones here.
+
+- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Four exist: `fda-breyna.html`, `meridian-ace-inhibitors-source-2026-07-07.pdf`, `nm-medicaid-pdl-2026-07.pdf`, `state-ca-fc007fe870ad6572.html`. Add a check that lists files no id names. **Impact: low. Effort: low.**
