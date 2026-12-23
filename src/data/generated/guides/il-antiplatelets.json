@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid), updated December 1, 2024",
       "sourceIds": [
-        "meridian-nsaids-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -299,34 +299,36 @@
         "sigShort": "75 mg QD (recent MI/stroke or PAD)",
         "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
       },
-      "preferredRestriction": "Quantity limit: 1 tablet per day (QL, PDF p. 90)",
+      "preferredRestriction": "Quantity limit: 1 tablet per day (PDL p. 93)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred",
-      "alternatives": [
+      "tier": "Preferred (PDL p. 93)",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "PLAVIX (clopidogrel) 75 mg",
-          "note": "Not preferred (PDL p. 90); quantity limit 1 tablet a day; no PA printed",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 93); QL 1 per day",
           "sourceIds": [
-            "meridian-nsaids-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDF p. 90 (Platelet aggregation inhibitors): clopidogrel 75 mg is Preferred with a quantity limit of 1 per day; Plavix 75 mg is Non-Preferred with the same limit and 'Use clopidogrel bisulfate'. The Plavix line prints no PA code; prior authorization is recorded because a non-preferred drug on this Medicaid PDL needs it. The 300 mg line prints no limit. List updated December 1, 2024. [Audit 2026-12-23: the Plavix row prints non-preferred and a quantity limit but no PA mark, and the PDL marks PA separately (p. 3)]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 93). Plavix is NP, which the July 2026 legend says requires PA.",
       "sourceIds": [
-        "meridian-nsaids-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-nsaids-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-nsaids-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "meridian"
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "clopidogrel",
@@ -472,15 +474,6 @@
       "accessed": "2026-09-24"
     },
     {
-      "id": "meridian-nsaids-source-2026-07-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid), updated December 1, 2024",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-nsaids-source-2026-07-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), October-December 2026",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -506,6 +499,14 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-11-01",
       "accessed": "2026-07-07"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

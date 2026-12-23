@@ -77,9 +77,9 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
@@ -226,15 +226,6 @@
       "accessed": "2026-07-07"
     },
     {
-      "id": "meridian-menopause-ht-source-2026-07-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-menopause-ht-source-2026-07-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -268,6 +259,14 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [
@@ -2002,98 +2001,99 @@
         "sigShort": "1 patch per product schedule",
         "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Preferred; weekly (PTWK) and twice-weekly (PTTW) generic patches, no quantity limit printed (PDL p. 87)",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [],
+      "alternatives": [
+        {
+          "drug": "COMBIPATCH (estradiol-norethindrone patch)",
+          "note": "Preferred; no PA or quantity limit printed (PDL p. 87)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        }
+      ],
       "paRequired": [
         {
           "drug": "CLIMARA (estradiol patch, weekly)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "VIVELLE-DOT (estradiol patch, twice-weekly)",
-          "outcome": "nonformulary",
-          "reason": "Listed Non-Formulary (NF) on two of three NDC entries, restricted (NP) on the third; routes to generic estradiol; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 88)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "MINIVELLE (estradiol patch)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 88)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "MENOSTAR (estradiol patch, low-dose)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "DIVIGEL (estradiol gel)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol (gel form not separately listed as Preferred); PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ELESTRIN GEL (estradiol gel)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "EVAMIST (estradiol transdermal spray)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "CLIMARA PRO (estradiol-levonorgestrel patch)",
-          "outcome": "nonformulary",
-          "reason": "Combination patch; PA required.",
-          "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "COMBIPATCH (estradiol-norethindrone patch)",
           "outcome": "pa",
-          "reason": "Listed 'P' (Preferred) with no other restriction code shown in the extracted text for the combination patch entry -- flagged here for caller verification since it appeared under Estrogen Combinations rather than plain estrogens",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred generic (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ESTROGENS - Hormone Replacement/Modifying Drugs' section, 'Estrogens' subsection, page 85 of the PDF (internal page label 81), effective/updated December 1, 2024. Confirmed generic 'estradiol PTTW' and 'estradiol PTWK' (transdermal patch forms) marked 'P' (Preferred) with no PA/QL/age-limit codes shown. Climara, Vivelle-Dot, Minivelle, Menostar (all patches), Divigel, Elestrin Gel, and Evamist (gel/spray forms) are all marked NP or NF (Non-Preferred/Non-Formulary), routed to the generic estradiol. No brand-name transdermal estradiol product is Preferred in this PDL -- only the generic. [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 87-88). CombiPatch is printed Preferred with no restriction.",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2107,22 +2107,15 @@
         "sigShort": "1-2 mg QD",
         "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Preferred; no quantity limit printed (PDL p. 87)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "PREMARIN TABS (conjugated estrogens)",
-          "note": "Preferred; QL 1 EA/day",
+          "note": "Preferred; QL 1 per day (PDL p. 88)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "MENEST (esterified estrogens)",
-          "note": "Preferred, no restriction code shown",
-          "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
@@ -2130,50 +2123,51 @@
         {
           "drug": "ESTRACE TABS (estradiol brand)",
           "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol; PA required.",
+          "reason": "Non-formulary: benefit exception required (PDL p. 87); generic estradiol tablets are Preferred",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "estradiol valerate",
-          "outcome": "nonformulary",
-          "reason": "(this is the injectable/oil ester form, not the standard oral tablet); PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87); injectable",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "DELESTROGEN (estradiol valerate)",
-          "outcome": "nonformulary",
-          "reason": "Injectable ester routed to estradiol valerate; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87); the 40 mg/mL strength is Non-formulary",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "DEPO-ESTRADIOL (estradiol cypionate injectable)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred generic (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ESTROGENS - Hormone Replacement/Modifying Drugs' section, 'Estrogens' subsection, page 85 of the PDF (internal page label 81), effective/updated December 1, 2024. Confirmed generic 'estradiol TABS PO' marked 'P' (Preferred) with no restriction codes; Premarin Tabs (conjugated estrogens) marked P with QL 1 EA/day; Menest (esterified estrogens) marked P. Estrace Tabs (brand estradiol) is marked NP, routed to the generic. Estradiol valerate and its injectable brand forms (Delestrogen, Depo-Estradiol) are listed Non-Preferred but are not oral tablets in the sense of once-daily oral HRT -- included here as PA-required class members per the source, though clinically distinct route/form.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 87-88). Menest is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2187,73 +2181,66 @@
         "sigShort": "200 mg QHS x12d/cycle",
         "plainSig": "Take at bedtime for 12 days each month along with your estrogen."
       },
-      "preferredRestriction": "Quantity limit (2 EA/day)",
+      "preferredRestriction": "Preferred; QL 2 per day (PDL p. 219)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "medroxyprogesterone acetate PO (2.5mg, 5mg, 10mg)",
-          "note": "Preferred, no restriction code shown -- synthetic progestin alternative to micronized progesterone",
+          "note": "Preferred; no restriction printed (PDL p. 219)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "progesterone OIL (injectable)",
-          "note": "Preferred; QL 0.67 mL/day -- injectable route, not typically first-line for endometrial protection",
+          "note": "Preferred; QL 0.67 mL per day; injectable (PDL p. 219)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "PROMETRIUM CAPS (100 MG specific NDC)",
-          "outcome": "nonformulary",
-          "reason": "One specific Prometrium 100mg NDC is marked Non-Formulary (NF); the general Prometrium Caps entry is restricted (NP), both routed to generic progesterone; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 219); generic progesterone capsules are Preferred",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "PROVERA (medroxyprogesterone acetate brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic medroxyprogesterone acetate; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 219)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "AYGESTIN (norethindrone acetate brand)",
-          "outcome": "nonformulary",
-          "reason": "QL 1 EA/day; PA required.",
-          "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "norethindrone acetate TABS (generic)",
-          "outcome": "nonformulary",
-          "reason": "QL 1 EA/day -- generic itself is not preferred in this class; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 219)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred generic (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'PROGESTINS - Hormone Replacement/Modifying Drugs' section, page 179 of the PDF (internal page label 175), effective/updated December 1, 2024. Confirmed generic 'progesterone CAPS PO' marked 'P' (Preferred) with QL 2 EA/day, and 'medroxyprogesterone acetate PO' (2.5/5/10mg) marked P with no restriction code. Prometrium Caps (brand, both the general entry and the 100mg-specific NDC) are marked NP/NF respectively; Provera (brand medroxyprogesterone) is marked NP; Aygestin (brand norethindrone acetate) and generic norethindrone acetate tablets are both marked NP. This confirms micronized progesterone generic is the preferred agent for endometrial protection in this PDL, consistent with clinical guidance preferring micronized progesterone.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 219). Aygestin is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2267,90 +2254,91 @@
         "sigShort": "2-4 g PV QD x1-2wk, then taper",
         "plainSig": "Use the cream in the vagina each day for 1-2 weeks, then less often."
       },
-      "preferredRestriction": "Maintenance Product (MP) designation",
+      "preferredRestriction": "Preferred maintenance product (PDL p. 229)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "PREMARIN (vaginal cream, conjugated estrogens)",
-          "note": "Preferred, Maintenance Product; no PA/QL code shown",
+          "note": "Preferred; no PA or quantity limit printed (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "ESTRACE CREA (estradiol vaginal cream, brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol vaginal cream; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "estradiol vaginal TABS (generic vaginal insert tablet)",
-          "outcome": "nonformulary",
-          "reason": "The cream form of estradiol vaginal is preferred, not the tablet insert; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "VAGIFEM TABS (estradiol vaginal insert brand)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol vaginal (tablet form, also restricted); PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ESTRING (estradiol vaginal ring, 2mg or 7.5mcg/24hr)",
-          "outcome": "nonformulary",
-          "reason": "Both ring NDCs listed restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229); only the 7.5 mcg/24 hr ring is printed",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "FEMRING (estradiol acetate vaginal ring)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "IMVEXXY (estradiol vaginal insert, maintenance pack and starter pack)",
-          "outcome": "nonformulary",
-          "reason": "Both maintenance and starter pack NDCs listed restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "INTRAROSA (prasterone vaginal insert)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 229)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, page 190 of the PDF (internal page label 186), 'Vaginal Estrogens' subsection (found under a genitourinary/vaginal agents section, not the main Estrogens hormone-replacement section), effective/updated December 1, 2024. Confirmed generic 'estradiol vaginal CREA' marked 'P' (Preferred) with Maintenance Product flag, and 'PREMARIN' (vaginal cream) marked P. Estrace Crea (brand), estradiol vaginal TABS (generic insert), Vagifem, Estring (both ring strengths), Femring, Imvexxy (both pack types), and Intrarosa are all marked NP (Non-Preferred). Only the cream dosage form is preferred; ring and insert-tablet forms are all non-preferred in this PDL.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 229).",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2364,104 +2352,90 @@
         "sigShort": "1 tab PO daily",
         "plainSig": "Take one tablet by mouth every day, at the same time each day."
       },
-      "preferredRestriction": "Quantity limit (1 EA/day)",
+      "preferredRestriction": "Preferred; QL 1 per day (PDL p. 87)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "PREMPRO (conjugated estrogens-medroxyprogesterone)",
-          "note": "Preferred; QL 1 EA/day",
+          "note": "Preferred; QL 1 per day (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "PREMPHASE (conjugated estrogens-medroxyprogesterone, cyclic)",
-          "note": "Preferred; QL 1 EA/day",
+          "note": "Preferred; QL 1 per day (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "esterified estrogens & methyltestosterone",
-          "note": "Preferred, no restriction code shown -- combination product, different mechanism (includes androgen, not a progestin)",
-          "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "ACTIVELLA TABS (brand, 1mg-0.5mg specific NDC)",
-          "outcome": "nonformulary",
-          "reason": "Routes to generic estradiol & norethindrone acetate; QL 1 EA/day; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87); generic estradiol and norethindrone acetate is Preferred",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ANGELIQ (estradiol-drospirenone)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BIJUVA (estradiol-progesterone)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "norethindrone acetate-ethinyl estradiol PO (generic)",
-          "outcome": "nonformulary",
-          "reason": "QL 1 EA/day -- this is a different estrogen-progestin combo (uses ethinyl estradiol, a synthetic/contraceptive-strength estrogen) than the preferred estradiol-based combo; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 87)",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "PREFEST (estradiol-norgestimate, cyclic)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
-          "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "MYFEMBREE (relugolix-estradiol-norethindrone)",
           "outcome": "pa",
-          "reason": "Listed Preferred but with PA required -- this is a GnRH antagonist combination for uterine fibroids/endometriosis, not general menopausal HRT, so it is flagged separately",
+          "reason": "Prior authorization required (PDL p. 87); for uterine fibroids or endometriosis, not menopause therapy",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ORIAHNN (elagolix-estradiol-norethindrone)",
           "outcome": "pa",
-          "reason": "Listed Preferred but with PA required -- also a GnRH antagonist combination for uterine fibroids, not general menopausal HRT",
+          "reason": "Prior authorization required (PDL p. 87); for uterine fibroids, not menopause therapy",
           "sourceIds": [
-            "meridian-menopause-ht-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred generic (P)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ESTROGENS - Hormone Replacement/Modifying Drugs' section, 'Estrogen Combinations' subsection, pages 84-85 of the PDF (internal page labels 80-81), effective/updated December 1, 2024. Confirmed generic 'estradiol & norethindrone acetate TABS PO' marked 'P' (Preferred) with QL 1 EA/day, and Premarin-based Prempro/Premphase both marked P with QL 1 EA/day. Activella Tabs (brand) is marked NP, routed to the generic. Angeliq, Bijuva, generic norethindrone acetate-ethinyl estradiol, and Prefest are marked NP. Myfembree and Oriahnn are marked P but require PA -- these are GnRH-antagonist fibroid/endometriosis combination products that happen to contain estradiol/norethindrone and are listed in the same PDL subsection, not standard menopausal HRT combos, so noted separately from the main pick.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 87). Prefest and esterified estrogens with methyltestosterone are not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-menopause-ht-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "molina-il",

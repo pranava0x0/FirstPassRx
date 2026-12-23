@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -507,73 +507,78 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred (PDF p.81)",
+      "tier": "Preferred (PDL p. 83)",
       "alternatives": [
         {
           "drug": "Furosemide oral solution 8 mg/mL and 10 mg/mL",
-          "note": "Preferred (PDF p.81)",
+          "note": "Preferred (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Torsemide tablet 5, 10, 20 and 100 mg",
-          "note": "Preferred (PDF p.81)",
+          "note": "Preferred; QL 1 per day on 5, 10 and 100 mg (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Bumetanide tablet",
-          "note": "Preferred, MP (PDF p.81)",
+          "note": "Preferred (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Ethacrynic acid tablet",
-          "note": "Preferred, MP (PDF p.81)",
+          "note": "Preferred (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Lasix (furosemide) tablet, brand",
-          "note": "Not preferred (PDF p.81)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Bumex (bumetanide) tablet, brand",
-          "note": "Not preferred (PDF p.81)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Edecrin (ethacrynic acid), brand",
-          "note": "Not preferred (PDF p.81)",
+          "outcome": "nonformulary",
+          "reason": "Non-formulary; benefit exception needed (PDL p. 83)",
           "sourceIds": [
-            "meridian-common6-2026-11"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read Loop Diuretics section PDF p.81 (printed p.77). Furosemide TABS Preferred (MP); the PDL prints no strengths for generic rows, so 20 mg is from the label starting dose. Furoscix, Soaanz and Lasix ONYU are not printed on this PDL and are not recorded.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 83). NP brands now require PA and Edecrin is non-formulary.",
       "sourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-common6-2026-11"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-11-16",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": false
     },
     {
       "classId": "loop-diuretic",
@@ -904,15 +909,6 @@
       "accessed": "2026-11-16"
     },
     {
-      "id": "meridian-common6-2026-11",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-11-16"
-    },
-    {
       "id": "molina-il-common6-2026-11",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -938,6 +934,14 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-11-16"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

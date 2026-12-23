@@ -80,12 +80,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian PDL",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07",
+        "meridian-pdl-2026-07",
         "meridian-osteoporosis-iv-bisphosphonate-source-2026-07",
         "meridian-osteoporosis-rankl-inhibitor-source-2026-07",
         "meridian-osteoporosis-anabolic-source-2026-07"
@@ -260,15 +260,6 @@
       "accessed": "2026-07-22"
     },
     {
-      "id": "meridian-osteoporosis-source-2026-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-22"
-    },
-    {
       "id": "meridian-osteoporosis-iv-bisphosphonate-source-2026-07",
       "label": "Clinical Policy: Zoledronic Acid (Reclast) — CP.PHAR.59",
       "publisher": "Centene Corporation (hosted on Meridian Health Plan of Illinois's provider policy library)",
@@ -338,6 +329,14 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/pharmacy/drugpriorapprovalinformation.html",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [
@@ -491,7 +490,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -623,7 +622,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass.",
+      "verificationNote": "Read directly from the Illinois Medicaid Preferred Drug List, 'Effective July 1, 2026', pages 70-71 of 150 (Endocrine and Metabolic Agents: Bone Density Regulators). Every denosumab-containing product printed in the table — PROLIA (SOSY), XGEVA (SOLN), and thirteen recently-approved biosimilars (Wyost, Jubbonti, Osenvelt, Stoboclo, Bomyntra x2 forms, Conexxence, Bilprevda, Bildyos, Jubereq, Osvyrti, Xtrenbo, Enoby, Aukelso, Bosaya) — carries status NON_PREFERRED; none is PREFERRED or PREFERRED_WITH_PA. This is a genuine, verbatim-confirmed finding: the RANKL-inhibitor class has no clean-covered agent on this PDL at all, brand or biosimilar. Prolia is used as the nominal 'preferredAgent' record per the class definition (Denosumab/Prolia is the class's defining/reference agent) with its PA restriction captured explicitly in preferredRestriction, per the task's own convention for a class where the top-line agent itself carries a restriction. The exact clinical PA criteria (e.g., required trial of bisphosphonates first) are not published in this PDL document — only the Preferred/Non-Preferred status codes are shown — so no specific step-therapy criterion is asserted; that would require a separate IL HFS PA-criteria bulletin not fetched in this pass. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "il-medicaid-osteoporosis-source-2026-07"
       ],
@@ -1278,7 +1277,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe, subcutaneous",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -1289,7 +1288,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Confirmed by full-text scan of all 117 pages of the CountyCare Health Plan Medicaid Formulary PDF (effective January 1, 2026, updated 01/25/2026) plus its alphabetical drug index (pages 89-117): neither 'denosumab' nor 'Prolia' (nor 'Xgeva', the oncology-dose brand of the same molecule) appear anywhere in the document. The absence is directly verified against the source; genericAvailable is set true reflecting FDA-approved denosumab biosimilars (e.g., Wyost, Jubbonti, Osenvelt, Conexxence) that entered the US market starting 2024, which is general drug-market knowledge rather than something stated in this formulary. A supplementary WebSearch of CountyCare's own provider page confirmed pharmacy prior authorizations for non-PDL drugs route through CVS Caremark, consistent with denosumab being handled outside this printed PDL.",
+      "verificationNote": "Confirmed by full-text scan of all 117 pages of the CountyCare Health Plan Medicaid Formulary PDF (effective January 1, 2026, updated 01/25/2026) plus its alphabetical drug index (pages 89-117): neither 'denosumab' nor 'Prolia' (nor 'Xgeva', the oncology-dose brand of the same molecule) appear anywhere in the document. The absence is directly verified against the source; genericAvailable is set true reflecting FDA-approved denosumab biosimilars (e.g., Wyost, Jubbonti, Osenvelt, Conexxence) that entered the US market starting 2024, which is general drug-market knowledge rather than something stated in this formulary. A supplementary WebSearch of CountyCare's own provider page confirmed pharmacy prior authorizations for non-PDL drugs route through CVS Caremark, consistent with denosumab being handled outside this printed PDL. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "countycare-osteoporosis-source-2026-07"
       ],
@@ -1397,83 +1396,85 @@
         {
           "drug": "Actonel (risedronate sodium, brand tablet 35 mg/150 mg)",
           "outcome": "pa",
-          "reason": "Restricted ('Use risedronate sodium') on the Meridian PDL; alendronate sodium is the Preferred oral bisphosphonate in this class.",
+          "reason": "Not preferred: PA required (PDL p. 83); a second Actonel row is Non-formulary",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Atelvia (risedronate sodium delayed-release tablet)",
           "outcome": "pa",
-          "reason": "Restricted ('Use risedronate sodium') on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "risedronate sodium (generic tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL despite being a generic — alendronate sodium remains the Preferred agent in this class.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "risedronate sodium (generic delayed-release tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Binosto (alendronate effervescent tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 83)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fosamax (alendronate, brand tablet 70 mg)",
           "outcome": "pa",
-          "reason": "Restricted ('Use alendronate sodium') on the Meridian PDL; generic alendronate sodium is Preferred.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Fosamax Plus D (alendronate/cholecalciferol combination)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "ibandronate sodium (generic tablet)",
           "outcome": "pa",
-          "reason": "Restricted on the Meridian PDL; alendronate sodium is Preferred in class.",
+          "reason": "Not preferred: PA required (PDL p. 84)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": false,
       "verification": "verified",
-      "verificationNote": "Read directly from Meridian Health Plan of Illinois's own 'Preferred Drug List,' footer-dated 'IL MHP Medicaid Updated December 1, 2024' on every content page. WebFetch's AI-summarization step misreported this PDF as 'corrupted/binary'; the raw bytes it had already saved locally were read directly and parsed cleanly (full 104-page document, including the complete alphabetical index). The 'Bone Density Regulators' table lists 'alendronate sodium' (SOLN and both TABS strengths) as the only Preferred (P) entries; ACTONEL, ATELVIA, BINOSTO, FOSAMAX, FOSAMAX PLUS D, ibandronate sodium, and risedronate sodium (both TABS and TBEC forms) are all explicitly Non-Preferred (NP) in the same table. No explicit 'PA' flag character is printed next to these NP rows in this particular table (only NP + QL/MP codes) — the pa outcome above is a standard-convention inference (Non-Preferred status under this state's Medicaid PDL structure functions as the PA/redirect trigger, consistent with the sibling il-medicaid and molina-il PDL checkpoints gathered the same day for the same state), not a verbatim printed PA flag on this specific document.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 83-84).",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Quantity limit: 0.143 EA/day (i.e., 1 tablet per week) for the 35 mg/70 mg strengths, or 1 EA/day for the 10 mg strength; otherwise no PA flag shown for the Preferred agent itself.",
-      "tier": "Preferred (P) — no PA flag shown for alendronate sodium itself"
+      "lastReviewed": "2026-12-22",
+      "preferredRestriction": "Preferred; QL 1 tablet per week (35 and 70 mg) or 1 per day (10 mg) (PDL p. 83)",
+      "tier": "Preferred generic (P)",
+      "preferredPaRequired": false,
+      "alternatives": []
     },
     {
       "payerId": "meridian",
@@ -1616,40 +1617,42 @@
         "plainSig": "One pill a day."
       },
       "boglActive": false,
-      "boglNote": "Preferred agent (raloxifene hcl) is already the generic molecule; brand Evista is separately listed Non-Preferred/Non-Formulary with no AB-substitution action needed since the generic is what's actually dispensed.",
+      "boglNote": "Preferred agent (raloxifene hcl) is already the generic; brand Evista is also listed as not preferred, so there is no brand-over-generic switch.",
       "paRequired": [
         {
           "drug": "Evista (raloxifene, brand tablet)",
-          "outcome": "nonformulary",
-          "reason": "Listed as both restricted and excluded (two separate line entries, likely reflecting different NDC/pack-size statuses) on the Meridian PDL — generic raloxifene hcl is the agent actually dispensed under this plan's mandatory-generic policy.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 85)",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Osphena (ospemifene, brand tablet)",
-          "outcome": "nonformulary",
-          "reason": "Restricted on the Meridian PDL. Ospemifene is a related estrogen-agonist/antagonist used for dyspareunia, not indicated for osteoporosis, and has no generic on this PDL.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 85); used for dyspareunia, not osteoporosis",
           "sourceIds": [
-            "meridian-osteoporosis-source-2026-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": false,
       "verification": "verified",
-      "verificationNote": "Read directly from Meridian Health Plan of Illinois's own 'Preferred Drug List,' footer-dated 'IL MHP Medicaid Updated December 1, 2024' on every content page (raw bytes read directly from the local path WebFetch had saved after its own AI-summarization step falsely reported the file as 'corrupted/binary'). The 'Hormone Receptor Modulators' table lists 'raloxifene hcl' (two entries) as Non-Preferred (NP), 'EVISTA' as both Non-Preferred and Non-Formulary (two separate entries), and 'OSPHENA' as Non-Preferred — there is no Preferred entry anywhere in this table, meaning raloxifene hcl (as the only true SERM, generic, dispensed under Meridian's mandatory-generic-substitution policy) is the de facto preferred/only real option for this class despite its NP tier label. No 'PA' flag character appears printed next to any row in this table (only NP/NF/MP codes), consistent with this being a cost-tier distinction rather than a hard PA gate for raloxifene specifically. [Audit 2026-12-22: the pick is the generic; naming the brand, which the record restricts, read as a contradiction]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 85). The legend says not preferred drugs require PA, so raloxifene is now marked PA required; no preferred SERM exists.",
       "sourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-osteoporosis-source-2026-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-22",
-      "preferredRestriction": "Listed Non-Preferred (NP) on Meridian's PDL, but no PA flag is shown next to either raloxifene hcl entry — raloxifene is the only SERM on the PDL (there is no Preferred alternative in this class), so the Non-Preferred tag functions as a cost-tier label rather than a documented access barrier for this drug.",
-      "tier": "Non-Preferred (NP) — only SERM on the PDL, no PA flag shown"
+      "lastReviewed": "2026-12-22",
+      "preferredRestriction": "Not preferred: PA required (PDL p. 85). Raloxifene is the only osteoporosis SERM on the PDL and no SERM is Preferred.",
+      "tier": "Not preferred (NP): PA required",
+      "preferredPaRequired": true,
+      "alternatives": []
     },
     {
       "payerId": "molina-il",
@@ -1810,7 +1813,7 @@
       "preferredAgent": {
         "inn": "denosumab",
         "brand": "Prolia",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
@@ -1918,7 +1921,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), July 2026 - September 2026 edition, pages 216-217 (PDF pages 216-217 of 444; printed page numbers 208-209), under the header '*RANK LIGAND (RANKL) INHIBITORS***'. Confirmed verbatim: Prolia (denosumab) and every listed biosimilar (Aukelso, Bildyos, Bilprevda, Bomyntra, Bosaya, Conexxence, Enoby, Jubbonti, Jubereq, Osenvelt, Osvyrti, Stoboclo, Wyost, Xtrenbo) plus Xgeva all carry 'Non-Preferred' status, each with 'PA' and (for most) 'SP' (Specialty Pharmacy) requirement flags — no entry in this class is PA-free, so the 'preferred agent' selected here (Prolia, the reference brand, chosen as the clinically standard first-choice) still carries the same restriction as every alternative. Standard 60 mg/6-month osteoporosis dosing and sig are inferred from FDA labeling, not verbatim from the PDL (which lists only drug name/strength/status/requirement codes, not prescribing directions) — marked partial for the sig fields only; formulary status and restriction flags for every named product are directly verified against the source document, dated July 2026 on its cover and page footers.",
+      "verificationNote": "Read directly from the Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary), July 2026 - September 2026 edition, pages 216-217 (PDF pages 216-217 of 444; printed page numbers 208-209), under the header '*RANK LIGAND (RANKL) INHIBITORS***'. Confirmed verbatim: Prolia (denosumab) and every listed biosimilar (Aukelso, Bildyos, Bilprevda, Bomyntra, Bosaya, Conexxence, Enoby, Jubbonti, Jubereq, Osenvelt, Osvyrti, Stoboclo, Wyost, Xtrenbo) plus Xgeva all carry 'Non-Preferred' status, each with 'PA' and (for most) 'SP' (Specialty Pharmacy) requirement flags — no entry in this class is PA-free, so the 'preferred agent' selected here (Prolia, the reference brand, chosen as the clinically standard first-choice) still carries the same restriction as every alternative. Standard 60 mg/6-month osteoporosis dosing and sig are inferred from FDA labeling, not verbatim from the PDL (which lists only drug name/strength/status/requirement codes, not prescribing directions) — marked partial for the sig fields only; formulary status and restriction flags for every named product are directly verified against the source document, dated July 2026 on its cover and page footers. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
       "sourceIds": [
         "molina-il-osteoporosis-source-2026-07"
       ],

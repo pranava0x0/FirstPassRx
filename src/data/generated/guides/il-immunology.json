@@ -69,12 +69,12 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
       "formularyId": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ]
     },
     {
@@ -1754,59 +1754,68 @@
     {
       "classId": "tnf-inhibitor",
       "preferredAgent": {
-        "inn": "Adalimumab (Humira) pen",
-        "brand": "Humira",
+        "inn": "Adalimumab-ryvk",
+        "brand": "Simlandi",
         "genericAvailable": false,
-        "strength": "40 mg/0.4 mL (standard strength; PDL line 'HUMIRA (2 PEN)' prints no strength)",
+        "strength": "40 mg prefilled pen",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
         "sigShort": "40 mg SC q2wk (per indication)",
         "plainSig": "A shot every 2 weeks; starting doses depend on the condition."
       },
-      "preferredRestriction": "PA required (page 8); specialty pharmacy (SP)",
+      "preferredRestriction": "PA required (PDL p. 9); specialty pharmacy (SP)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P with PA (SP; PA)",
-      "alternatives": [
+      "tier": "Preferred with PA (PDL p. 9); specialty pharmacy",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Adalimumab biosimilars (Hadlima, Hyrimoz, Cyltezo, Yusimry, Idacio, Yuflyma, Amjevita, Hulio, unbranded adalimumab-adaz/-aacf/-fkjp/-adbm)",
-          "note": "Not preferred (NP), SP, no PA printed, pages 3-4 and 7-8",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL pp. 8-9); unbranded adalimumab-adbm is preferred but also needs PA",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Enbrel (etanercept) SureClick/SOLN/SOSY",
           "outcome": "pa",
-          "reason": "PA required (SP; MP; PA) (page 10)",
+          "reason": "PA required (PDL p. 11); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Cimzia (certolizumab) 2 syringe",
           "outcome": "pa",
-          "reason": "PA required (SP; PA) (page 86)",
+          "reason": "PA required (PDL p. 89); specialty pharmacy; the Cimzia kit row is not preferred",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Humira (adalimumab) pen",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 8); specialty pharmacy",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. TNF rows on PDF pp. 7-8, 10 and 86. Humira pen/syringe and starter packs are P with PA. Simponi (golimumab) NP SP; MP on p. 8. Infliximab (Inflectra, Remicade, Entyvio) is NP on p. 86-87 and is likely medical benefit; not cited as covered. Strength not printed for Humira; the 40 mg dose is the standard adult product. [Sonnet check 2026-10-31: barrier rule applied to both Meridian files. PDL legend: 'NP Non-Preferred: Drug is not preferred'; 'PA Prior Authorization: required before prescription can be filled'; 'NF Non-formulary: Drug is not included on the formulary'. So NP without a PA/ST flag goes in alternatives; paRequired holds only rows printing PA/ST or NF (quoted).]",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 8-11 and 89). Repicked from Humira (now NP) to Simlandi, preferred with PA; unbranded adalimumab-adbm is also preferred with PA.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "il17-il23",
@@ -1819,76 +1828,84 @@
         "sigShort": "300 mg SC wk 0-4, then q4wk (PsO)",
         "plainSig": "A shot under the skin once a week for the first 5 weeks, then once a month."
       },
-      "preferredRestriction": "PA required (SP; MP; PA) (page 70)",
+      "preferredRestriction": "PA required (PDL p. 70); specialty pharmacy (SP)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P with PA (SP; MP; PA)",
-      "alternatives": [
+      "tier": "Preferred with PA (PDL p. 70); specialty pharmacy",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Taltz (ixekizumab)",
-          "note": "Not preferred (NP), SP; MP, no PA printed, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Bimzelx (bimekizumab)",
-          "note": "Not preferred (NP), SP, no PA printed, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Siliq (brodalumab)",
-          "note": "Not preferred (NP), SP; MP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Tremfya (guselkumab)",
-          "note": "Not preferred (NP), SP; MP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Skyrizi (risankizumab)",
-          "note": "Not preferred (NP), SP; MP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Ilumya (tildrakizumab)",
-          "note": "Not preferred (NP), SP; MP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Stelara (ustekinumab)",
-          "note": "Not preferred (NP), SP; MP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. IL-17/IL-23 rows on PDF pp. 70, 87, 213 and 277. Cosentyx is P with PA. All other listed brands are NP. Ustekinumab biosimilars (Wezlana, Selarsdi, Pyzchiva, Otulfi, Imuldosa, Yesintek, Steqeyma) do not appear in the PDL text. Absence is not treated as an exclusion here. Sotyktu (deucravacitinib) NP on p. 70.",
+      "verification": "verified",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 70-71). Cosentyx is preferred with PA; ustekinumab biosimilars now print as NP rows.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "jak-inhibitor",
@@ -1896,76 +1913,81 @@
         "inn": "Tofacitinib (Xeljanz) tablets",
         "brand": "Xeljanz",
         "genericAvailable": false,
-        "strength": "5 mg (standard strength; PDL line does not print strength)",
+        "strength": "5 mg",
         "sig": "RA/PsA: 5 mg twice daily. Ulcerative colitis: 10 mg twice daily for 8 weeks (one 10 mg tablet per dose), then 5 mg twice daily (label).",
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "PA required (SP; PA) (page 7)",
+      "preferredRestriction": "PA required (PDL p. 7); specialty pharmacy (SP)",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier P with PA (SP; PA)",
-      "alternatives": [
+      "tier": "Preferred with PA (PDL p. 7); specialty pharmacy",
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Xeljanz oral solution",
-          "note": "Not preferred (NP), SP; MP, page 7",
+          "outcome": "pa",
+          "reason": "PA required (PDL p. 7); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Rinvoq (upadacitinib) extended-release tablets",
-          "note": "Not preferred (NP), SP, no PA printed, page 7",
+          "outcome": "pa",
+          "reason": "PA required (PDL p. 7); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Olumiant (baricitinib)",
-          "note": "Not preferred (NP), SP, no PA printed, page 7",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 7); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Otezla (apremilast) tablets",
-          "note": "Not preferred (NP), SP, page 10",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 11); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "Sotyktu (deucravacitinib)",
-          "note": "Not preferred (NP), SP, page 70",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 70); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Xeljanz XR (tofacitinib extended-release)",
           "outcome": "pa",
-          "reason": "PA required (SP; PA) (page 7)",
+          "reason": "PA required (PDL p. 7); specialty pharmacy",
           "sourceIds": [
-            "meridian-next11-2026-10"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Document footer reads 'Updated December 1, 2024' (about 23 months old at review, known stale); statuses reflect that version and may have changed. JAK rows read from PDF pp. 7, 10, 70 and 292-293. Xeljanz tablets and Xeljanz XR are P with PA; Xeljanz oral solution is NP. Rinvoq, Olumiant, Sotyktu and Otezla are NP. Tofacitinib strength is standard label dosing, not printed. [Sonnet check 2026-10-31: barrier rule applied to both Meridian files. PDL legend: 'NP Non-Preferred: Drug is not preferred'; 'PA Prior Authorization: required before prescription can be filled'; 'NF Non-formulary: Drug is not included on the formulary'. So NP without a PA/ST flag goes in alternatives; paRequired holds only rows printing PA/ST or NF (quoted).]",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 7, 11 and 70). Xeljanz tablets, XR and solution and Rinvoq are preferred with PA; Olumiant, Otezla and Sotyktu are NP.",
       "sourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-next11-2026-10"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-10-31",
-      "payerId": "meridian"
+      "lastReviewed": "2026-12-22",
+      "payerId": "meridian",
+      "preferredPaRequired": true
     },
     {
       "classId": "tnf-inhibitor",
@@ -2870,15 +2892,6 @@
       "accessed": "2026-10-31"
     },
     {
-      "id": "meridian-next11-2026-10",
-      "label": "Meridian Medicaid Preferred Drug List (Illinois IL MHP Medicaid PDL)",
-      "publisher": "Meridian Health Plan of Illinois (Centene)",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-next11-2026-10",
       "label": "Molina Healthcare of Illinois Preferred Drug List (Formulary), October 2026 - December 2026",
       "publisher": "Molina Healthcare of Illinois",
@@ -2967,6 +2980,14 @@
       "url": "https://www.aetnabetterhealth.com/content/dam/aetna/medicaid/pdfs/formulary/guidelines/Olumiant-Aetna-IL-Medicaid-Policy-ua.pdf",
       "accessed": "2026-11-05",
       "effectiveDate": "2025-05-23"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

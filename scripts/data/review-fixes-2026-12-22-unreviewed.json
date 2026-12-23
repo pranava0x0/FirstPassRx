@@ -1,0 +1,404 @@
+[
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "setAgentField",
+  "field": "brand",
+  "value": "Vivelle-Dot",
+  "why": "MassHealth marks Vivelle-Dot and Minivelle \"brand preferred\", so the brand is covered ahead of the generic twice-weekly patch"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "setField",
+  "field": "boglActive",
+  "value": true,
+  "why": "MassHealth marks Vivelle-Dot and Minivelle \"brand preferred\", so the brand is covered ahead of the generic twice-weekly patch"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "setField",
+  "field": "boglNote",
+  "value": "MassHealth prefers the brand (Vivelle-Dot or Minivelle) over the generic twice-weekly patch. The generic needs a trial of the brand or a clinical reason.",
+  "why": "MassHealth marks Vivelle-Dot and Minivelle \"brand preferred\", so the brand is covered ahead of the generic twice-weekly patch"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "setField",
+  "field": "tier",
+  "value": "Vivelle-Dot and Minivelle are brand preferred over their generics, with a 90-day supply required after the first fill. The generic weekly (Climara-type) patch is covered without PA.",
+  "why": "MassHealth marks Vivelle-Dot and Minivelle \"brand preferred\", so the brand is covered ahead of the generic twice-weekly patch"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "removeItem",
+  "drug": "Vivelle-Dot (brand estradiol patch)",
+  "collection": "alternatives",
+  "why": "Vivelle-Dot is now the pick"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "editItem",
+  "drug": "Minivelle (estradiol)",
+  "collection": "alternatives",
+  "patch": {
+   "note": "Covered without PA; brand preferred over its generic (BP), 90-day supply (M90)"
+  },
+  "why": "Minivelle is also marked brand preferred"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "editItem",
+  "drug": "estradiol-Divigel (gel)",
+  "collection": "alternatives",
+  "patch": {
+   "note": "Covered without PA; the Divigel brand is preferred over its generic (BP)"
+  },
+  "why": "Divigel is marked brand preferred"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "addAlternative",
+  "item": {
+   "drug": "estradiol weekly patch (generic Climara)",
+   "note": "Covered without PA; 90-day supply (M90)",
+   "sourceIds": [
+    "masshealth-menopause-ht-source-2026-07-07"
+   ]
+  },
+  "why": "The generic weekly patch is listed with no PA; only brand Climara needs it"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "est-td",
+  "op": "editItem",
+  "drug": "estradiol-Climara patch",
+  "collection": "paRequired",
+  "patch": {
+   "drug": "Climara (brand estradiol weekly patch)",
+   "reason": "Brand Climara needs prior authorization; the generic weekly patch does not"
+  },
+  "why": "The PA applies to the Climara brand, not the generic weekly patch"
+ },
+ {
+  "guideId": "ma-menopause",
+  "payerId": "masshealth",
+  "classId": "combo",
+  "op": "setField",
+  "field": "tier",
+  "value": "The generic estradiol/norethindrone acetate tablet, Combipatch, Prefest, Angeliq, Premphase and Prempro are covered without PA. Brand Activella, brand Femhrt and Bijuva need PA.",
+  "why": "Brand Femhrt is also marked as needing PA, so Activella and Bijuva are not the only ones"
+ },
+ {
+  "guideId": "ma-doac",
+  "payerId": "masshealth",
+  "classId": "doac-anticoagulant",
+  "op": "editItem",
+  "drug": "rivaroxaban 10/15/20 mg tablet / starter pack (Xarelto)",
+  "collection": "alternatives",
+  "patch": {
+   "note": "no PA, brand preferred (BP) over the generic"
+  },
+  "why": "Table 58 marks the 10, 15 and 20 mg tablets brand preferred only, with no 90-day code"
+ },
+ {
+  "guideId": "ma-doac",
+  "payerId": "masshealth",
+  "classId": "doac-anticoagulant",
+  "op": "editItem",
+  "drug": "dabigatran oral pellet (Pradaxa)",
+  "collection": "paRequired",
+  "patch": {
+   "reason": "For ages 3 months to under 12 years, after at least 5 days of injectable anticoagulation, with a failed trial of or reason against rivaroxaban suspension or Xarelto tablets. From age 8, also a failed trial of dabigatran capsules or a swallowing problem."
+  },
+  "why": "The Table 58 criteria also limit the pellets by age, which was left out"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "metformin-oral",
+  "op": "setAgentField",
+  "field": "sig",
+  "value": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+  "why": "The pick is an immediate-release tablet, but the directions were those for extended release"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "metformin-oral",
+  "op": "setAgentField",
+  "field": "sigShort",
+  "value": "500 mg BID with meals",
+  "why": "The pick is an immediate-release tablet, but the directions were those for extended release"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "metformin-oral",
+  "op": "setAgentField",
+  "field": "plainSig",
+  "value": "One pill twice a day with meals; your dose goes up slowly.",
+  "why": "The pick is an immediate-release tablet, but the directions were those for extended release"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "inn",
+  "value": "Dulaglutide",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "brand",
+  "value": "Trulicity",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "strength",
+  "value": "0.75 mg/0.5 mL single-dose pen",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "sig",
+  "value": "Inject 0.75 mg subcutaneously once weekly; may increase to 1.5 mg once weekly after at least 4 weeks if additional glycemic control is needed.",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "sigShort",
+  "value": "0.75 mg SC weekly",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setAgentField",
+  "field": "plainSig",
+  "value": "One shot under the skin once a week; your dose may go up after a month or more.",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setField",
+  "field": "preferredRestriction",
+  "value": "No PA printed. The pharmacy claim needs a diagnosis code (Smart Edit). The 0.75 to 3 mg pens are limited to 2 mL per 28 days.",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setField",
+  "field": "tier",
+  "value": "Preferred brand; diagnosis checked when the claim is filled",
+  "why": "The list shows Trulicity as preferred with only a diagnosis check, while semaglutide tablets need prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "removeItem",
+  "drug": "TRULICITY subcutaneous solution auto-injector (dulaglutide) 0.75/1.5/3/4.5 mg/0.5ml",
+  "collection": "alternatives",
+  "why": "Trulicity is now the pick"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "editItem",
+  "drug": "VICTOZA subcutaneous solution pen-injector (liraglutide) 18 mg/3ml",
+  "collection": "alternatives",
+  "patch": {
+   "note": "Preferred, no PA printed; diagnosis code checked on the claim (Smart Edit). Daily injection."
+  },
+  "why": "The list asks for a diagnosis code, not prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "editItem",
+  "drug": "liraglutide subcutaneous solution pen-injector 18 mg/3ml (generic)",
+  "collection": "alternatives",
+  "patch": {
+   "note": "Preferred, no PA printed; diagnosis code checked on the claim (Smart Edit). Daily generic injection."
+  },
+  "why": "The list asks for a diagnosis code, not prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "RYBELSUS oral tablet (semaglutide)",
+   "outcome": "pa",
+   "reason": "Listed as preferred, but needs prior authorization",
+   "sourceIds": [
+    "molina-il-diabetes-source-2026-07-07"
+   ]
+  },
+  "why": "The list marks Rybelsus preferred with prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "addPaRequired",
+  "item": {
+   "drug": "OZEMPIC oral tablet (semaglutide) 1.5/4/9 mg",
+   "outcome": "pa",
+   "reason": "Listed as preferred, but needs prior authorization",
+   "sourceIds": [
+    "molina-il-diabetes-source-2026-07-07"
+   ]
+  },
+  "why": "The list marks Ozempic tablets preferred with prior authorization"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "glp1",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Read from the Molina Illinois drug list, October to December 2026 edition, PDF p.75. Liraglutide, Victoza and Trulicity are preferred with a diagnosis check (Smart Edit). Rybelsus and Ozempic tablets are preferred with PA. Ozempic pens, Mounjaro, exenatide, Byetta, Soliqua and Xultophy need PA.",
+  "why": "The earlier note said oral semaglutide is sold only as Rybelsus, which is out of date"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "sglt2",
+  "op": "editItem",
+  "drug": "dapagliflozin propanediol oral tablet (generic) 5/10 mg",
+  "collection": "paRequired",
+  "patch": {
+   "reason": "Generic dapagliflozin needs prior authorization; brand Farxiga is preferred without it"
+  },
+  "why": "The reason guessed at why the list does this"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "setField",
+  "field": "boglActive",
+  "value": false,
+  "why": "The October 2026 list has no plain unbranded glargine line; its unbranded choice is the glargine-yfgn pen, so Lantus is not preferred over a generic"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "setField",
+  "field": "boglNote",
+  "value": null,
+  "why": "The October 2026 list has no plain unbranded glargine line; its unbranded choice is the glargine-yfgn pen, so Lantus is not preferred over a generic"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "setField",
+  "field": "preferredRestriction",
+  "value": "Up to a 90-day supply per fill; the Lantus pen is also limited to 1.34 mL per day. The unbranded glargine-yfgn pen is also preferred.",
+  "why": "The October 2026 list has no plain unbranded glargine line; its unbranded choice is the glargine-yfgn pen, so Lantus is not preferred over a generic"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "setField",
+  "field": "tier",
+  "value": "Preferred; no PA for Lantus, the unbranded glargine-yfgn pen or the other preferred insulins",
+  "why": "The October 2026 list has no plain unbranded glargine line; its unbranded choice is the glargine-yfgn pen, so Lantus is not preferred over a generic"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "addAlternative",
+  "item": {
+   "drug": "insulin glargine-yfgn pen (unbranded)",
+   "note": "Preferred, no PA; basal insulin",
+   "sourceIds": [
+    "molina-il-diabetes-source-2026-07-07"
+   ]
+  },
+  "why": "The list marks this pen preferred"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "editItem",
+  "drug": "insulin glargine-yfgn (biosimilar) subcutaneous solution",
+  "collection": "paRequired",
+  "patch": {
+   "drug": "insulin glargine-yfgn vial (biosimilar)",
+   "reason": "The vial needs prior authorization; the unbranded pen does not"
+  },
+  "why": "Only the vial is restricted; the unbranded pen is preferred"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "removeItem",
+  "drug": "insulin detemir / LEVEMIR (brand, flexpen and vial) 100 unit/ml",
+  "collection": "alternatives",
+  "why": "The list still prints Levemir, but its maker stopped selling it in the US in 2024"
+ },
+ {
+  "guideId": "il-diabetes",
+  "payerId": "molina-il",
+  "classId": "insulin",
+  "op": "setField",
+  "field": "verificationNote",
+  "value": "Read from the Molina Illinois drug list, October to December 2026 edition, PDF pp.71-74. Lantus, the unbranded glargine-yfgn pen, insulin degludec, insulin aspart, insulin lispro, Humalog and Humulin are preferred. Basaglar, Toujeo, Tresiba, Novolog, the glargine-yfgn vial and Novolin need PA.",
+  "why": "The earlier note named an unbranded glargine line the current list does not print"
+ },
+ {
+  "guideId": "ca-acid-reflux",
+  "payerId": "kaiser-permanente-ca",
+  "classId": "h2ra",
+  "op": "setAgentField",
+  "field": "sig",
+  "value": "40 mg by mouth once daily at bedtime for active duodenal ulcer (label). For GERD the label dose is 20 mg twice daily, which the listed 40 mg/5 mL suspension gives as 2.5 mL.",
+  "why": "The list also prints a famotidine 40 mg/5 mL suspension, which can give the 20 mg GERD dose"
+ }
+]

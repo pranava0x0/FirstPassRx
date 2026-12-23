@@ -2640,6 +2640,14 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   // Cost Plus price-list API only (no GoodRx read this run): the GoodRx link is the bare slug.
   // Clopidogrel has no fixed-dose combination on the US market.
   {
+    // Extended-release tablets only: capsules, packets and liquids are other products at other prices.
+    matches: /\bpotassium chloride\b(?!.*\b(solution|packet|capsule|liquid|effervescent)\b).*\btablet\b/i,
+    goodRxSlug: 'potassium-chloride',
+    costPlusPath: 'potassiumchlorideextendedreleaseer-20meq-tablet',
+    costPlusPrice: { price: 7.76, quantity: '30 tablets, 20mEq' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
     matches: /\bclopidogrel\b|\bplavix\b/i,
     goodRxSlug: 'clopidogrel',
     costPlusPath: 'clopidogrel-75mg-tablet',
