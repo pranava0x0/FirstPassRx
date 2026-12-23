@@ -20,24 +20,24 @@ afterEach(() => {
 
 const generic = () => new RegExp(`GoodRx: \\${money(goodRxPrice('Farxiga (dapagliflozin)')!.price)} `)
 
-// Maryland Medicaid takes brand Farxiga; other Maryland plans list Farxiga with no such rule.
+// North Carolina Medicaid takes brand Farxiga; other North Carolina plans list Farxiga with no such rule.
 it('keeps the generic cash price for other plans and names the plan that requires the brand', async () => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ 'Farxiga (dapagliflozin)': ['md-diabetes/sglt2'] }) }))
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ 'Farxiga (dapagliflozin)': ['nc-diabetes/sglt2'] }) }))
   const user = userEvent.setup()
   render(<MedicationLookup compare={() => {}} />)
   await user.click(await screen.findByRole('button', { name: 'Browse medications' }))
   await user.click(screen.getByRole('option', { name: 'Farxiga (dapagliflozin)' }))
   expect(await screen.findByText(/requires brand Farxiga, not its generic/)).toBeInTheDocument()
   expect(screen.getAllByRole('link', { name: generic() }).length).toBeGreaterThan(0)
-  await user.selectOptions(screen.getByLabelText('Insurance plan'), 'aetna')
+  await user.selectOptions(screen.getByLabelText('Insurance plan'), 'bcbs-nc')
   expect(screen.queryByText(/requires brand Farxiga/)).toBeNull()
-  await user.selectOptions(screen.getByLabelText('Insurance plan'), 'mdmedicaid')
+  await user.selectOptions(screen.getByLabelText('Insurance plan'), 'nc-medicaid')
   expect(screen.queryByRole('link', { name: generic() })).toBeNull()
 })
 
 it('says the same on the state panel of the map', async () => {
-  window.history.replaceState({}, '', `/?med=${encodeURIComponent('Farxiga (dapagliflozin)')}&state=MD`)
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ 'Farxiga (dapagliflozin)': ['md-diabetes/sglt2'] }) }))
+  window.history.replaceState({}, '', `/?med=${encodeURIComponent('Farxiga (dapagliflozin)')}&state=NC`)
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ 'Farxiga (dapagliflozin)': ['nc-diabetes/sglt2'] }) }))
   render(<MedicationMap />)
   expect(await screen.findByText(/requires brand Farxiga, not its generic/, {}, { timeout: 30000 })).toBeInTheDocument()
   expect(screen.getAllByRole('link', { name: generic() }).length).toBeGreaterThan(0)
