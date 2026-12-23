@@ -64,6 +64,10 @@ export function auditRowNames(listed) {
     // "(authorized generic only)" limits the listing to that version.
     if (bare !== name && !/\(authorized generic only\)/i.test(name)) names.push(bare)
   }
+  // Nebraska prints a row's forms after its name ("adapalene GEL (OTC/Rx), GEL PUMP"), and "pump"
+  // would otherwise read as part of the name.
+  if (row.layout === 'nebraska-pdl-mupdf' && /,\s*GEL[- ]PUMP\b/.test(row.drug ?? ''))
+    names.push(row.drug.replace(/\([^)]*\)/g, ' ').replace(/,\s*GEL[- ]PUMP\b/, ''))
   return names
 }
 

@@ -155,3 +155,8 @@ test('the "(generic X)" brand tells apart rows that share a molecule', () => {
   // "Ventolin" is not the listed "Ventolin HFA", so nothing is dropped.
   assert.deepEqual(narrowByReference(match, ['ventolin']), match)
 })
+
+test('a Nebraska form list ending in "GEL PUMP" still names the plain gel', () => {
+  const names = auditRowNames({ drug: 'adapalene GEL (OTC/Rx), GEL PUMP', layout: 'nebraska-pdl-mupdf' })
+  assert.ok(names.some((name) => name.replace(/\s+/g, ' ').trim() === 'adapalene GEL'))
+})
