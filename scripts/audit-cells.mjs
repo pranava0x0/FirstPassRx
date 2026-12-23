@@ -150,13 +150,15 @@ function parseTargets(text) {
       // a bare restriction code ("Latuda (lurasidone brand), QL") annotates the drug before it
       if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
       const k = nameKey(seg)
-      if (!k.core.size && k.mods.size && prevCore) {
-        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir })
+      const own = deliveryOf(seg)
+      // "nebulizer solution" after "levalbuterol HFA and" is that drug in another form
+      if (!k.core.size && (k.mods.size || own) && prevCore) {
+        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir, own })
         continue
       }
       if (!k.core.size) continue
       prevCore = k.core
-      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir })
+      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir, own })
     }
     return out
   }
@@ -190,8 +192,10 @@ function parseTargets(text) {
   const sublingual = /\bsublingual\b/i.test(t)
   const delivery = deliveryOf(t)
   const fallback = build(parens.flatMap((p) => split(p)))
+  // A claim naming two devices or routes is checked form by form; otherwise the one it names applies to all.
+  const perForm = new Set(primary.map((x) => x.own).filter(Boolean)).size > 1
   for (const target of [...primary, ...(combined ? [combined] : []), ...fallback]) {
-    Object.assign(target, { chew, sublingual, delivery })
+    Object.assign(target, { chew, sublingual, delivery: perForm ? (target.own ?? null) : delivery })
     // a HandiHaler capsule is inhaled, so an inhalation listing answers it
     if (delivery === 'handihaler' && target.forms.has('capsule')) target.forms = new Set([...target.forms, 'inhal'])
   }
