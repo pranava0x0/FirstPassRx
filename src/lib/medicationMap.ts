@@ -184,7 +184,9 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
       }
     }
     if (f.label === CONDITIONAL_REVIEW)
-      return { status: 'conditional' as MedStatus, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
+      return f.listed
+        ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
+        : { status: 'conditional' as MedStatus, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that

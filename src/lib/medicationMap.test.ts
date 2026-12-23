@@ -164,6 +164,16 @@ describe('status of one plan', () => {
     expect(plan.cells[0]!.item?.reason).toBe(rule)
     expect(planPick(g.getRecord('uhc-tn', 'hiv-art')!, 'Some other drug')!.alternatives).toEqual([])
   })
+  it('an alternative needing PA only for some patients reads that way, with its own note', () => {
+    const note = 'Preferred; no PA at age 18 and older (PA under age 18)'
+    const g = tnWith((r) => {
+      r.paRequired = []
+      r.alternatives = [{ drug: 'Zaleplon capsule', note, sourceIds: r.coverageSourceIds }]
+    })
+    const plan = uhc(g, 'Zaleplon capsule')
+    expect(plan.status).toBe('conditional')
+    expect(plan.cells[0]).toMatchObject({ tier: null, restriction: note, item: expect.objectContaining({ reason: note }) })
+  })
   it('a denied pick carries a formulary-exception item, so the state exception clock can show', () => {
     const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = 'the pick is not covered under this plan' })
     expect(uhc(g).cells[0]!.item?.outcome).toBe('nonformulary')

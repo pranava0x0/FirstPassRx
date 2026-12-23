@@ -181,7 +181,7 @@ const OTHER_LISTING = /\b(?:suspension|solution|capsules?|brand|generic)\b[^;]*?
 /** The clauses of a "no PA" note that still state a PA or step requirement under a condition. */
 function conditionalClauses(note: string): string {
   return ownRequirementText(note)
-    .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s/)
+    .split(/[;.](?:\s|$)|\s[—–-]{1,2}\s|\((?=(?:PA|prior auth\w*)\b)/)
     .filter((clause) => !NO_PA_STATED.test(clause) && !OTHER_LISTING.test(clause) && CONDITIONAL.test(clause) && noteRequiresReview(clause))
     .join('; ')
 }
@@ -206,6 +206,10 @@ export function alternativeBarrier(note: string | undefined): PaItem['outcome'] 
 }
 
 export const alternativeNeedsReview = (note: string | undefined): boolean => alternativeBarrier(note) !== undefined
+
+/** The note says this listing needs no PA, then states one for some patients ("no PA at 18 and older (PA under 18)"). */
+export const alternativeConditional = (note: string | undefined): boolean =>
+  !!note && NO_PA_STATED.test(note) && alternativeBarrier(note) === 'pa'
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {

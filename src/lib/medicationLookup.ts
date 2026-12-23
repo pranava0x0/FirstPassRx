@@ -1,13 +1,15 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
+import { alternativeBarrier, alternativeConditional, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
   detail: string
   sources: string[]
   item?: PaItem
+  /** The finding is for a listed alternative, so the record's own tier and restriction do not describe it. */
+  listed?: boolean
 }
 /** Finding label for a listed alternative whose own note states PA, step therapy or clinical criteria. */
 export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
@@ -40,16 +42,19 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       const classRule = barrier ? undefined : classWideRule(record)
       const someRule = barrier || classRule ? undefined : classWideConditionalRule(record)
       const rule = classRule ?? someRule
+      // PA for some patients: by the listing's own note, or by a class rule that reaches it.
+      const some = someRule ?? (alternativeConditional(alt.note) && !classWideRule(record) ? alt.note : undefined)
       result.push({
         label:
           barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
+          : some ? CONDITIONAL_REVIEW
           : barrier || classRule ? ALTERNATIVE_WITH_REVIEW
-          : someRule ? CONDITIONAL_REVIEW
           : 'Alternative',
         detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
-        // The worksheet is for this listing, under the class's rule.
-        ...(someRule ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: someRule, sourceIds: record.restrictionSourceIds } } : {}),
+        listed: true,
+        // The worksheet is for this listing, under its own note or the class's rule.
+        ...(some ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: some, sourceIds: someRule ? record.restrictionSourceIds : alt.sourceIds } } : {}),
       })
     } else {
       const item = preferredPaItem(record)
