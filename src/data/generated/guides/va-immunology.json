@@ -171,7 +171,7 @@
       "classId": "tnf-inhibitor",
       "preferredAgent": {
         "inn": "Adalimumab-adbm",
-        "brand": "Cyltezo (2 pen)",
+        "brand": null,
         "genericAvailable": false,
         "strength": "40 mg/0.4 mL pen",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
@@ -207,11 +207,19 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Cyltezo (brand adalimumab-adbm)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.62).",
+          "sourceIds": [
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing.",
+      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.62: unbranded adalimumab-adbm is preferred and brand Cyltezo is not]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -297,23 +305,43 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor or apremilast appears on this PDL. The PDL does not say it is complete, so coverage is not confirmed; confirm with the MCO or the Common Core Formulary.",
+      "preferredRestriction": "Service authorization required: Xeljanz and tofacitinib are not preferred in the closed cytokine class (Virginia PDL 10/1/2026, p.63).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pages 1-173 searched)",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Rinvoq (upadacitinib)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.63).",
+          "sourceIds": [
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Otezla (apremilast)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.63).",
+          "sourceIds": [
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing.",
+      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.63: Xeljanz and tofacitinib are in the non-preferred column] [Audit 2026-12-23: cite Virginia PDL 10/1/2026 v2]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-11-02",
       "payerId": "va-medicaid-ffs"
@@ -322,7 +350,7 @@
       "classId": "tnf-inhibitor",
       "preferredAgent": {
         "inn": "Adalimumab-adbm",
-        "brand": "Cyltezo (2 pen)",
+        "brand": null,
         "genericAvailable": false,
         "strength": "40 mg/0.4 mL pen",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
@@ -362,7 +390,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.62: unbranded adalimumab-adbm preferred, Cyltezo brand non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026 agrees]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -452,15 +480,15 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor or apremilast appears on this PDL. The PDL does not say it is complete, so coverage is not confirmed; confirm with the MCO or the Common Core Formulary.",
+      "preferredRestriction": "Service authorization required: tofacitinib and Xeljanz are not preferred (Virginia PDL 10/1/2026, p.63). Anthem marks both PA.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pages 1-173 searched)",
+      "tier": "State PDL Non-Preferred",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Virginia PDL 10/1/2026 p.63 lists tofacitinib and Xeljanz in the non-preferred column; Anthem Cardinal Care NDC export eff. 10/1/2026 marks both PA. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.63 lists tofacitinib and Xeljanz as non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: both PA]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -607,15 +635,15 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor or apremilast appears on this PDL. The PDL does not say it is complete, so coverage is not confirmed; confirm with the MCO or the Common Core Formulary.",
+      "preferredRestriction": "Service authorization required: tofacitinib and Xeljanz are not preferred in this closed class (Virginia PDL 10/1/2026, pp.62-63); neither is printed on Sentara's 10/26/2026 list.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pages 1-173 searched)",
+      "tier": "State PDL: not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 pp.62-63 (closed cytokine class) lists Xeljanz and tofacitinib as non-preferred; not on Sentara Community formulary updated 10/26/2026]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -626,13 +654,14 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "tnf-inhibitor",
       "preferredAgent": {
         "inn": "Adalimumab-adbm",
-        "brand": "Cyltezo (2 pen)",
+        "brand": null,
         "genericAvailable": false,
         "strength": "40 mg/0.4 mL pen",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
@@ -643,7 +672,16 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "PDL: PA; QL (page 4)",
-      "alternatives": [],
+      "alternatives": [
+        {
+          "drug": "Enbrel (etanercept) prefilled syringe, pen and mini",
+          "note": "Preferred; specialty pharmacy, quantity and age limits (UHC list 10/1/2026, PDF p.185). The FDA-approved age and diagnosis must be met (Virginia PDL p.62).",
+          "sourceIds": [
+            "va-immunology-uhc-community-pdl-2026-10",
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "paRequired": [
         {
           "drug": "Hadlima (adalimumab-bwwd) pen and syringe",
@@ -660,19 +698,11 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
-        },
-        {
-          "drug": "Enbrel (etanercept) prefilled syringe, pen and mini",
-          "outcome": "pa",
-          "reason": "PA; SP; AL; QL (page 6)",
-          "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
-          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.185: Enbrel is preferred with SP, QL, AL and no PA; Virginia PDL 10/1/2026 v2 p.62 lists it as preferred] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.185-186: unbranded adalimumab-adbm is preferred; the Cyltezo brand is not preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -762,32 +792,55 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor or apremilast appears on this PDL. The PDL does not say it is complete, so coverage is not confirmed; confirm with the MCO or the Common Core Formulary.",
+      "preferredRestriction": "PA required: UHC's 10/1/2026 list prints Xeljanz and generic tofacitinib with PA (PDF p.189), and the Virginia PDL lists both as not preferred (p.63).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pages 1-173 searched)",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Rinvoq and Rinvoq LQ (upadacitinib)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.193).",
+          "sourceIds": [
+            "va-immunology-uhc-community-pdl-2026-10",
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Otezla and Otezla XR (apremilast)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF pp.192-193).",
+          "sourceIds": [
+            "va-immunology-uhc-community-pdl-2026-10",
+            "va-immunology-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.189 prints Xeljanz and tofacitinib with PA; Virginia PDL 10/1/2026 v2 pp.62-63 list them as not preferred] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.193: Rinvoq and Rinvoq LQ printed with PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.192-193: Otezla and Otezla XR printed with PA]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-immunology-uhc-community-pdl-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-immunology-uhc-community-pdl-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-immunology-uhc-community-pdl-2026-10",
+        "va-immunology-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "uhc-community"
+      "payerId": "uhc-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "tnf-inhibitor",
       "preferredAgent": {
         "inn": "Adalimumab-adbm",
-        "brand": "Cyltezo (2 pen)",
+        "brand": null,
         "genericAvailable": false,
         "strength": "40 mg/0.4 mL pen",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
@@ -809,7 +862,7 @@
           ]
         },
         {
-          "drug": "Cyltezo (2 syringe) adalimumab-adbm",
+          "drug": "Adalimumab-adbm prefilled syringe (unbranded)",
           "outcome": "pa",
           "reason": "PA (page 4)",
           "sourceIds": [
@@ -827,7 +880,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL pp. 4 and 6 (TNF blockers). Cyltezo is the only adalimumab product with a QL-only flag, so it is picked (all TNF options need PA). Humira, Yusimry, Amjevita, Simlandi, Erelzi, Eticovo, Cimzia and Simponi are not in the PDL text. Infliximab is a clinic-infused medical-benefit product and is not on this PDL; that is not a coverage denial. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'adalimumab-adbm' Preferred; Virginia PDL 10/1/2026 v2 p.62 prefers the unbranded adalimumab-adbm and lists Cyltezo itself as non-preferred] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.62: preferred cytokine agents must meet FDA-approved age and indication, checked electronically (AutoPA); brand Cyltezo is not the preferred product]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -917,15 +970,15 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor or apremilast appears on this PDL. The PDL does not say it is complete, so coverage is not confirmed; confirm with the MCO or the Common Core Formulary.",
+      "preferredRestriction": "Service authorization required: not a preferred product (Virginia PDL 10/1/2026, p.63).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pages 1-173 searched)",
+      "tier": "State PDL Non-Preferred",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Searched the full cached PDL (173 pages) for tofacitinib/Xeljanz, upadacitinib/Rinvoq, baricitinib/Olumiant, deucravacitinib/Sotyktu and apremilast/Otezla: none found. Per the TASK rule, classes absent from this PDL may be covered without PDL management, so the standard regimen is picked and marked partial. Common Core Formulary not in the cached copy. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Xeljanz and tofacitinib State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.63] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026); Virginia PDL 10/1/2026 v2 p.63 (the earlier search missed it)]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],

@@ -240,10 +240,19 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Tramadol 25 mg, 75 mg and 100 mg tablets",
+          "outcome": "pa",
+          "reason": "Service authorization required: the preferred tramadol tablet is 50 mg (Virginia PDL 10/1/2026, p.3).",
+          "sourceIds": [
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pp.11-12. QL position checked by row coordinates: the QL belongs to the 5-325 mg tablet line; the 2.5-325 mg tablet has none. No PA on any short-acting opioid in this class. Tapentadol IR (Nucynta) is not on the PDL text. Combination products (tramadol-acetaminophen PA; QL; hydrocodone-ibuprofen QL) and ER/transdermal items (MS Contin PA; QL, fentanyl patch PA; QL) are outside this class and are not listed. Quantity limits are not printed as numbers. [Audit 2026-12-23: every short-acting opioid needs authorization beyond 7 days or beyond two 7-day supplies in 60 days (Virginia PDL p.3)]",
+      "verificationNote": "Read PDL pp.11-12. QL position checked by row coordinates: the QL belongs to the 5-325 mg tablet line; the 2.5-325 mg tablet has none. No PA on any short-acting opioid in this class. Tapentadol IR (Nucynta) is not on the PDL text. Combination products (tramadol-acetaminophen PA; QL; hydrocodone-ibuprofen QL) and ER/transdermal items (MS Contin PA; QL, fentanyl patch PA; QL) are outside this class and are not listed. Quantity limits are not printed as numbers. [Audit 2026-12-23: every short-acting opioid needs authorization beyond 7 days or beyond two 7-day supplies in 60 days (Virginia PDL p.3)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.3]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10",
         "va-pain-va-pdl-criteria-2026-10-01"
@@ -692,21 +701,21 @@
         "sigShort": "300 mg d1 to TID by d3",
         "plainSig": "One capsule the first day, two the second, three the third; your prescriber may go higher."
       },
-      "preferredRestriction": "Age limit printed (AL) on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": "PA only for age under 3 (Sentara list p.24).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Generic",
       "alternatives": [
         {
           "drug": "Gabapentin oral tablet (Neurontin)",
-          "note": "Listed, AL; no PA (PDL p.21)",
+          "note": "PA only for age under 3 (Sentara list p.24).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Gabapentin oral solution (Neurontin)",
-          "note": "Listed, AL; no PA (PDL p.21)",
+          "note": "PA only for age under 3 (Sentara list p.24).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -722,7 +731,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.21 (anticonvulsants). Preferred gabapentin capsule listed with AL only, no PA. Gralise, Horizant and Lyrica CR are not on the PDL text; absence not treated as exclusion. Pregabalin is listed as a capsule with no flags. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.21 (anticonvulsants). Preferred gabapentin capsule listed with AL only, no PA. Gralise, Horizant and Lyrica CR are not on the PDL text; absence not treated as exclusion. Pregabalin is listed as a capsule with no flags. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.24] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.24: age limit under 3]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -733,7 +742,9 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "muscle-relaxant",
@@ -746,14 +757,14 @@
         "sigShort": "5-10 mg TID x2-3 wk",
         "plainSig": "One 5 mg pill three times a day for a few weeks."
       },
-      "preferredRestriction": "Age limit (AL) and quantity limit (QL) printed; the limits are not stated in the PDL text. No PA.",
+      "preferredRestriction": "PA only for age under 15 (Sentara list p.27).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
+      "tier": "Generic",
       "alternatives": [
         {
           "drug": "Methocarbamol 500 mg/750 mg tablet",
-          "note": "Listed, AL; no PA (PDL p.147)",
+          "note": "Listed with no requirements (Sentara list p.27).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -767,14 +778,14 @@
         },
         {
           "drug": "Baclofen tablet (5/10/20 mg: AL; QL; 15 mg: AL)",
-          "note": "Listed; no PA (PDL p.147)",
+          "note": "PA only for age under 12 (Sentara list p.27).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Tizanidine HCl tablet (Zanaflex)",
-          "note": "Listed, AL; QL; no PA (PDL p.147)",
+          "note": "PA only for age under 18 (Sentara list p.27).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -783,7 +794,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.147 (central muscle relaxants). Preferred cyclobenzaprine tablet (Fexmid line) listed with AL; QL and no PA. Amrix (ER capsule), metaxalone, carisoprodol, orphenadrine and chlorzoxazone are not on the PDL text; absence not treated as exclusion. Strength not printed on the PDL. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.147 (central muscle relaxants). Preferred cyclobenzaprine tablet (Fexmid line) listed with AL; QL and no PA. Amrix (ER capsule), metaxalone, carisoprodol, orphenadrine and chlorzoxazone are not on the PDL text; absence not treated as exclusion. Strength not printed on the PDL. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.27] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.27 prints no requirement] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.27: PA for age less than 12 years; the note said no PA] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.27: PA for age less than 18 years; the note said no PA]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -794,7 +805,9 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "opioid-ir",
@@ -1078,10 +1091,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Tramadol 25 mg, 75 mg and 100 mg tablets",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-pain-aetna-better-health-export",
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.11-12. QL position checked by row coordinates: the QL belongs to the 5-325 mg tablet line; the 2.5-325 mg tablet has none. No PA on any short-acting opioid in this class. Tapentadol IR (Nucynta) is not on the PDL text. Combination products (tramadol-acetaminophen PA; QL; hydrocodone-ibuprofen QL) and ER/transdermal items (MS Contin PA; QL, fentanyl patch PA; QL) are outside this class and are not listed. Quantity limits are not printed as numbers. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: every short-acting opioid needs authorization beyond 7 days or beyond two 7-day supplies in 60 days (Virginia PDL p.3)]",
+      "verificationNote": "Read PDL pp.11-12. QL position checked by row coordinates: the QL belongs to the 5-325 mg tablet line; the 2.5-325 mg tablet has none. No PA on any short-acting opioid in this class. Tapentadol IR (Nucynta) is not on the PDL text. Combination products (tramadol-acetaminophen PA; QL; hydrocodone-ibuprofen QL) and ER/transdermal items (MS Contin PA; QL, fentanyl patch PA; QL) are outside this class and are not listed. Quantity limits are not printed as numbers. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: every short-acting opioid needs authorization beyond 7 days or beyond two 7-day supplies in 60 days (Virginia PDL p.3)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred (50 mg preferred); Virginia PDL 10/1/2026 v2 p.3]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10",
         "va-pain-va-pdl-criteria-2026-10-01"
@@ -1116,31 +1139,59 @@
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
       "alternatives": [
         {
-          "drug": "Gabapentin oral tablet (Neurontin)",
+          "drug": "Gabapentin oral tablet (generic)",
           "note": "Listed, AL; no PA (PDL p.21)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
-          "drug": "Gabapentin oral solution (Neurontin)",
+          "drug": "Gabapentin oral solution (generic)",
           "note": "Listed, AL; no PA (PDL p.21)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
-          "drug": "Pregabalin oral capsule (Lyrica)",
+          "drug": "Pregabalin oral capsule (generic)",
           "note": "Listed, no flags (PDL p.21)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Gabapentin 200 mg capsule",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-pain-aetna-better-health-export",
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Neurontin (brand gabapentin)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-pain-aetna-better-health-export",
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Lyrica (brand pregabalin) capsule",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-pain-aetna-better-health-export",
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.21 (anticonvulsants). Preferred gabapentin capsule listed with AL only, no PA. Gralise, Horizant and Lyrica CR are not on the PDL text; absence not treated as exclusion. Pregabalin is listed as a capsule with no flags. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.21 (anticonvulsants). Preferred gabapentin capsule listed with AL only, no PA. Gralise, Horizant and Lyrica CR are not on the PDL text; absence not treated as exclusion. Pregabalin is listed as a capsule with no flags. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.34] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Neurontin brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Lyrica brand listed as State PDL Non-Preferred; the generic is Preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -1184,7 +1235,7 @@
           ]
         },
         {
-          "drug": "Tizanidine HCl tablet (Zanaflex)",
+          "drug": "Tizanidine HCl tablet (generic)",
           "note": "Listed, AL; QL; no PA (PDL p.147)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
@@ -1200,11 +1251,20 @@
             "va-medicaid-ffs-next11-2026-10",
             "va-pain-aetna-better-health-export"
           ]
+        },
+        {
+          "drug": "Zanaflex (brand tizanidine)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-pain-aetna-better-health-export",
+            "va-pain-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.147 (central muscle relaxants). Preferred cyclobenzaprine tablet (Fexmid line) listed with AL; QL and no PA. Amrix (ER capsule), metaxalone, carisoprodol, orphenadrine and chlorzoxazone are not on the PDL text; absence not treated as exclusion. Strength not printed on the PDL. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna's export lists methocarbamol 1000 mg and Tanlor as not preferred]",
+      "verificationNote": "Read PDL p.147 (central muscle relaxants). Preferred cyclobenzaprine tablet (Fexmid line) listed with AL; QL and no PA. Amrix (ER capsule), metaxalone, carisoprodol, orphenadrine and chlorzoxazone are not on the PDL text; absence not treated as exclusion. Strength not printed on the PDL. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna's export lists methocarbamol 1000 mg and Tanlor as not preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Zanaflex brand listed as State PDL Non-Preferred; the generic is Preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10",
         "va-pain-aetna-better-health-export"

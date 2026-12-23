@@ -355,7 +355,7 @@
       "classId": "statin",
       "preferredAgent": {
         "inn": "Atorvastatin calcium",
-        "brand": "Lipitor",
+        "brand": null,
         "genericAvailable": true,
         "strength": "10 mg tablet",
         "sig": "Start 10 or 20 mg by mouth once daily (40 mg if LDL-C must fall more than 45%); range 10-80 mg once daily (label).",
@@ -415,7 +415,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred]",
+      "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.23: Lipitor non-preferred, atorvastatin preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: Lipitor PA]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10",
         "va-lipids-va-pdl-criteria-2026-10-01"
@@ -436,7 +436,7 @@
       "classId": "ezetimibe",
       "preferredAgent": {
         "inn": "Ezetimibe",
-        "brand": "Zetia",
+        "brand": null,
         "genericAvailable": true,
         "strength": "10 mg tablet",
         "sig": "10 mg by mouth once daily, alone or with a statin (label).",
@@ -451,7 +451,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.31 (Intestinal cholesterol absorption inhibitors). Ezetimibe (Zetia) is listed with no PA. Bempedoic acid (Nexletol, Nexlizet) is not on this PDL and is not inferred as excluded. Niacin (Niacor, PA) is a nicotinic acid product, not part of this class, and is not listed here. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.31 (Intestinal cholesterol absorption inhibitors). Ezetimibe (Zetia) is listed with no PA. Bempedoic acid (Nexletol, Nexlizet) is not on this PDL and is not inferred as excluded. Niacin (Niacor, PA) is a nicotinic acid product, not part of this class, and is not listed here. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.22: Zetia non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: Zetia PA]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10"
       ],
@@ -613,7 +613,7 @@
     },
     {
       "classId": "pcsk9",
-      "noCoveredAgent": true,
+      "noCoveredAgent": false,
       "preferredAgent": {
         "inn": "Evolocumab",
         "brand": "Repatha",
@@ -623,15 +623,15 @@
         "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
         "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
       },
-      "preferredRestriction": "No PCSK9 inhibitor (Repatha, Praluent, Leqvio) appears on this plan's July-September 2026 list; coverage likely excluded (confirm with plan)",
+      "preferredRestriction": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24). None is printed on Sentara's 10/26/2026 list.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on plan document",
+      "tier": "State PDL: clinical service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched all 160 PDF pages for evolocumab/Repatha, alirocumab/Praluent and inclisiran/Leqvio: none appear. The document does not state that it is a complete list, so absence is recorded as a coverage gap, not as nonformulary. Repatha is used only as a reference drug in preferredAgent.",
+      "verificationNote": "Searched all 160 PDF pages for evolocumab/Repatha, alirocumab/Praluent and inclisiran/Leqvio: none appear. The document does not state that it is a complete list, so absence is recorded as a coverage gap, not as nonformulary. Repatha is used only as a reference drug in preferredAgent. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.24: every PCSK9 inhibitor takes a clinical SA, so the class is covered with sign-off, not excluded; none is printed on Sentara Community formulary updated 10/26/2026]",
       "sourceIds": [
         "sentara-community-newtopics-2026-10"
       ],
@@ -642,7 +642,8 @@
         "sentara-community-newtopics-2026-10"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "statin",

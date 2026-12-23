@@ -574,7 +574,7 @@
         {
           "drug": "estradiol vaginal ring (Estring)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the Vaginal Estrogens section or elsewhere in the 153-page PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.52).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -582,7 +582,7 @@
         {
           "drug": "estradiol vaginal insert (Imvexxy)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.52).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -590,7 +590,7 @@
         {
           "drug": "generic estradiol vaginal cream or tablet",
           "outcome": "nonformulary",
-          "reason": "No generic vaginal estradiol product appears anywhere in the Vaginal Estrogens subsection; only the two brand-name products (Premarin cream, Vagifem tablet) are listed",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.52).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -599,7 +599,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*VAGINAL ANTI-INFECTIVES***' heading's neighboring '*VAGINAL ESTROGENS***' subsection, lists exactly two entries, both with blank Notes columns (clean covered): PREMARIN VAGINAL CREAM and VAGIFEM VAGINAL TABLET. A full-document case-insensitive search for 'estring' and 'imvexxy' returned zero matches anywhere in the 153 pages, and no generic estradiol vaginal cream/tablet/insert line item appears under this heading - only the two named brands are listed, confirming this is a real coverage gap (brand-name-only class) rather than an extraction miss (the immediately surrounding Vaginal Anti-Infectives and Spermicides subsections both render correctly with populated entries). boglActive is true because both covered products are brand-name with no generic alternative on this PDL. Vagifem (estradiol vaginal tablet/insert) was selected as preferredAgent as the lower-systemic-absorption, most commonly prescribed option per current guideline preference for genitourinary syndrome of menopause; Premarin cream is captured as the clean alternative. No class-wide step-therapy criterion appears near this section.",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 148, under '*VAGINAL ANTI-INFECTIVES***' heading's neighboring '*VAGINAL ESTROGENS***' subsection, lists exactly two entries, both with blank Notes columns (clean covered): PREMARIN VAGINAL CREAM and VAGIFEM VAGINAL TABLET. A full-document case-insensitive search for 'estring' and 'imvexxy' returned zero matches anywhere in the 153 pages, and no generic estradiol vaginal cream/tablet/insert line item appears under this heading - only the two named brands are listed, confirming this is a real coverage gap (brand-name-only class) rather than an extraction miss (the immediately surrounding Vaginal Anti-Infectives and Spermicides subsections both render correctly with populated entries). boglActive is true because both covered products are brand-name with no generic alternative on this PDL. Vagifem (estradiol vaginal tablet/insert) was selected as preferredAgent as the lower-systemic-absorption, most commonly prescribed option per current guideline preference for genitourinary syndrome of menopause; Premarin cream is captured as the clean alternative. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.52 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-menopause-ht-source-2026-07-07"
       ],
@@ -805,7 +805,7 @@
       "classId": "progestogen",
       "preferredAgent": {
         "inn": "progesterone (micronized)",
-        "brand": "Prometrium",
+        "brand": null,
         "genericAvailable": true,
         "strength": "100 mg oral capsule",
         "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
@@ -831,20 +831,11 @@
           ]
         }
       ],
-      "paRequired": [
-        {
-          "drug": "progesterone intramuscular oil",
-          "outcome": "nonformulary",
-          "reason": "Not applicable to standard oral endometrial-protection dosing -- listed as an injectable formulation in the same PROGESTINS section, included for completeness but not a substitute route for oral therapy",
-          "sourceIds": [
-            "va-medicaid-ffs-menopause-ht-source-2026-07-07"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 138 'PROGESTINS' subsection (a standalone top-level class header, separate from the contraceptive-specific 'PROGESTIN CONTRACEPTIVES' subsections on page 51). Full list: GALLIFREY ORAL TABLET (brand, no notes), medroxyprogesterone acetate oral tablet / Provera (generic, no notes), norethindrone acetate oral tablet / Gallifrey (generic, no notes), progesterone intramuscular oil (generic, no notes), progesterone oral capsule / Prometrium (generic, no notes). All five entries carry no PA/QL/AL/ST restriction codes -- confirmed directly from the page text, not inferred. Micronized progesterone oral capsule (Prometrium, generic) was selected as the preferred agent per this project's clinical convention (micronized progesterone is the guideline-preferred progestogen for endometrial protection due to its more favorable safety profile vs. synthetic progestins), consistent with it being unrestricted on this PDL alongside the synthetic alternatives. Strength (100 mg, the standard once-daily continuous-combined dose) and sig are standard clinical convention, not stated in this PDL (drug/tier notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 138 'PROGESTINS' subsection (a standalone top-level class header, separate from the contraceptive-specific 'PROGESTIN CONTRACEPTIVES' subsections on page 51). Full list: GALLIFREY ORAL TABLET (brand, no notes), medroxyprogesterone acetate oral tablet / Provera (generic, no notes), norethindrone acetate oral tablet / Gallifrey (generic, no notes), progesterone intramuscular oil (generic, no notes), progesterone oral capsule / Prometrium (generic, no notes). All five entries carry no PA/QL/AL/ST restriction codes -- confirmed directly from the page text, not inferred. Micronized progesterone oral capsule (Prometrium, generic) was selected as the preferred agent per this project's clinical convention (micronized progesterone is the guideline-preferred progestogen for endometrial protection due to its more favorable safety profile vs. synthetic progestins), consistent with it being unrestricted on this PDL alongside the synthetic alternatives. Strength (100 mg, the standard once-daily continuous-combined dose) and sig are standard clinical convention, not stated in this PDL (drug/tier notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.54: Prometrium non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: Prometrium PA, generic progesterone capsule preferred] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.159: progesterone oil injection is listed with no flag, so the not-covered claim is wrong; it is also not an oral option]",
       "sourceIds": [
         "va-medicaid-ffs-menopause-ht-source-2026-07-07"
       ],
@@ -920,46 +911,41 @@
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "ABIGALE LO ORAL TABLET",
-          "outcome": "nonformulary",
-          "reason": "Brand-only lower-dose line item without a stated generic in this section; not flagged with a restriction code but distinct from the generic-available Abigale-equivalent product, so listed separately rather than folded into the preferred agent",
+          "note": "Listed with no flags on Anthem's list (pp.84-85).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "FYAVOLV ORAL TABLET (brand)",
-          "outcome": "nonformulary",
-          "reason": "Brand name for the same combination covered generically as norethindrone-eth estradiol -- brand listed without notes but the generic equivalent is preferred per standard practice",
+          "note": "Listed with no flags on Anthem's list (pp.84-85).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "JINTELI ORAL TABLET (brand)",
-          "outcome": "nonformulary",
-          "reason": "Brand-name estradiol/norethindrone combination with no generic named in this line of the PDL",
+          "note": "Listed with no flags on Anthem's list (pp.84-85).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "MIMVEY ORAL TABLET (brand)",
-          "outcome": "nonformulary",
-          "reason": "Brand-name estradiol/norethindrone acetate combination with no generic named in this line of the PDL",
+          "note": "Listed with no flags on Anthem's list (pp.84-85).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 83 'ESTROGEN & PROGESTIN' subsection under the top-level 'ESTROGENS' class header (immediately preceding the single-ingredient 'ESTROGENS' subsection also on page 83). Full list: ABIGALE LO ORAL TABLET (brand, no notes), ABIGALE ORAL TABLET (brand, no notes), estradiol-norethindrone acet oral tablet / Abigale (generic, no notes), FYAVOLV ORAL TABLET (brand, no notes), JINTELI ORAL TABLET (brand, no notes), MIMVEY ORAL TABLET (brand, no notes), norethindrone-eth estradiol oral tablet / Fyavolv (generic, no notes). None of the seven entries carry a PA/QL/AL/ST restriction code in this PDL -- confirmed directly from the page text -- meaning every listed brand and generic combination product is technically unrestricted (no true paRequired items exist per the document's own notes column). The four brand-only line items (Abigale Lo, Fyavolv, Jinteli, Mimvey) are reported under paRequired/nonformulary here per this project's convention of listing brand-preferred-over-generic items separately from the generic preferred pick, even though the PDL itself applies no PA/step/non-formulary flag to them -- this is a labeling choice for the app's UI (brand not preferred vs. its generic-available equivalent), not a literal restriction stated in the source; flagged as such so a future reviewer does not mistake this for a verbatim PA requirement. estradiol-norethindrone acetate (generic Abigale) was selected as the preferred agent because it is generic-available and is the most commonly prescribed continuous-combined oral HT product per current guidelines. Strength (1 mg-0.5 mg, Abigale's standard/most common dose) and sig are standard clinical convention, not stated in this PDL (drug/tier notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion is stated for this section.",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 83 'ESTROGEN & PROGESTIN' subsection under the top-level 'ESTROGENS' class header (immediately preceding the single-ingredient 'ESTROGENS' subsection also on page 83). Full list: ABIGALE LO ORAL TABLET (brand, no notes), ABIGALE ORAL TABLET (brand, no notes), estradiol-norethindrone acet oral tablet / Abigale (generic, no notes), FYAVOLV ORAL TABLET (brand, no notes), JINTELI ORAL TABLET (brand, no notes), MIMVEY ORAL TABLET (brand, no notes), norethindrone-eth estradiol oral tablet / Fyavolv (generic, no notes). None of the seven entries carry a PA/QL/AL/ST restriction code in this PDL -- confirmed directly from the page text -- meaning every listed brand and generic combination product is technically unrestricted (no true paRequired items exist per the document's own notes column). The four brand-only line items (Abigale Lo, Fyavolv, Jinteli, Mimvey) are reported under paRequired/nonformulary here per this project's convention of listing brand-preferred-over-generic items separately from the generic preferred pick, even though the PDL itself applies no PA/step/non-formulary flag to them -- this is a labeling choice for the app's UI (brand not preferred vs. its generic-available equivalent), not a literal restriction stated in the source; flagged as such so a future reviewer does not mistake this for a verbatim PA requirement. estradiol-norethindrone acetate (generic Abigale) was selected as the preferred agent because it is generic-available and is the most commonly prescribed continuous-combined oral HT product per current guidelines. Strength (1 mg-0.5 mg, Abigale's standard/most common dose) and sig are standard clinical convention, not stated in this PDL (drug/tier notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion is stated for this section. [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 pp.84-85: listed with no flags; Anthem Cardinal Care NDC export eff. 10/1/2026: preferred]",
       "sourceIds": [
         "va-medicaid-ffs-menopause-ht-source-2026-07-07"
       ],
@@ -1072,7 +1058,7 @@
         "sigShort": "1-2 mg QD",
         "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA only for age under 18 (Sentara list p.96).",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
@@ -1095,7 +1081,7 @@
       "stepTherapy": null,
       "tier": "Generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96: PA for age less than 18 years on estradiol oral]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],
@@ -1105,7 +1091,9 @@
       "restrictionSourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "payerId": "sentara-community",
@@ -1197,30 +1185,27 @@
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "VAGIFEM (estradiol vaginal tablet/insert, brand)",
-          "outcome": "pa",
-          "reason": "PA required for age less than 18 years; brand-tier alternative to generic estradiol vaginal tablet",
+          "note": "PA only for age under 18 (Sentara list p.97). Preferred on the Virginia PDL (p.52).",
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "yuvafem (estradiol vaginal tablet, generic-labeled brand-name product)",
-          "outcome": "pa",
-          "reason": "PA required for age less than 18 years, same restriction code as generic estradiol vaginal tablet",
+          "note": "PA only for age under 18 (Sentara list p.97). The state list does not rank it preferred (p.52).",
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "tier": "Generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 96-97 (printed pages 90-91), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Lines found: 'estradiol vaginal cream' (Generic, no restriction), 'estradiol vaginal tablet' (Generic, 'PA for Age less than 18 year(s)'), 'PREMARIN VAGINAL' (Brand, no restriction note shown in the table), 'VAGIFEM' (Brand, 'PA for Age less than 18 year(s)'), and 'yuvafem' (Generic, 'PA for Age less than 18 year(s)'). Estradiol vaginal cream is the only line with zero restriction of any kind and is selected as the preferred agent. PREMARIN VAGINAL carries no printed PA/QL/ST code, so per this project's rule that 'higher tier but still covered' belongs in alternatives, not paRequired, it is listed as an alternative. The PA notation on the vaginal tablet forms (estradiol vaginal tablet, VAGIFEM, yuvafem) is age-banded only (pediatric restriction) and does not functionally block adult GSM patients -- estradiol vaginal tablet is listed as an alternative here (its PA is a minors-only gate, not a true adult barrier), while VAGIFEM and yuvafem carry the identical age-banded PA code and are listed under paRequired per the literal PA flag printed, with the caveat that the PA reason is age-based, not clinical-criteria-based. No dosing strength/sig is stated verbatim in this table (drug/tier/requirements only); the strength and taper sig given are standard clinical convention for estradiol vaginal cream. No class-wide step-therapy criterion or BOGL statement appears in or near this section.",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 96-97 (printed pages 90-91), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Lines found: 'estradiol vaginal cream' (Generic, no restriction), 'estradiol vaginal tablet' (Generic, 'PA for Age less than 18 year(s)'), 'PREMARIN VAGINAL' (Brand, no restriction note shown in the table), 'VAGIFEM' (Brand, 'PA for Age less than 18 year(s)'), and 'yuvafem' (Generic, 'PA for Age less than 18 year(s)'). Estradiol vaginal cream is the only line with zero restriction of any kind and is selected as the preferred agent. PREMARIN VAGINAL carries no printed PA/QL/ST code, so per this project's rule that 'higher tier but still covered' belongs in alternatives, not paRequired, it is listed as an alternative. The PA notation on the vaginal tablet forms (estradiol vaginal tablet, VAGIFEM, yuvafem) is age-banded only (pediatric restriction) and does not functionally block adult GSM patients -- estradiol vaginal tablet is listed as an alternative here (its PA is a minors-only gate, not a true adult barrier), while VAGIFEM and yuvafem carry the identical age-banded PA code and are listed under paRequired per the literal PA flag printed, with the caveat that the PA reason is age-based, not clinical-criteria-based. No dosing strength/sig is stated verbatim in this table (drug/tier/requirements only); the strength and taper sig given are standard clinical convention for estradiol vaginal cream. No class-wide step-therapy criterion or BOGL statement appears in or near this section. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.97: age limit under 18 only; Virginia PDL 10/1/2026 v2 p.52 preferred] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.97: age limit under 18 only, same as estradiol vaginal tablet]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],
@@ -1249,8 +1234,8 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "fyavolv oral tablet (estradiol-progesterone 1-5 mg-mcg formulation family)",
-          "note": "Generic, listed with no PA/QL/ST notes -- covered, no restriction (bioidentical combo alternative)",
+          "drug": "fyavolv oral tablet (norethindrone acetate-ethinyl estradiol 1 mg-5 mcg)",
+          "note": "Generic; no requirements printed (Sentara list p.96).",
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ]
@@ -1274,7 +1259,7 @@
       "stepTherapy": null,
       "tier": "Generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 96-97 (printed pages 90-91), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. The line 'estradiol-norethindrone acet' appears as Generic with no restriction note -- matching this project's stated first-pass convention ('generic estradiol/norethindrone acetate is the usual first-pass'). A second generic combo line, 'fyavolv oral tablet 1-5 mg-mcg', also appears unrestricted. Two brand-name combo products, PREMPHASE and PREMPRO (both conjugated-estrogens/medroxyprogesterone), appear as Brand tier with no PA/QL/ST text following them in the table -- both are still clean-covered at brand cost-sharing, so per this project's rule that 'higher tier but still covered' belongs in alternatives, not paRequired, they are listed as alternatives here rather than PA items. Strength/sig for the generic estradiol-norethindrone acetate tablet (1mg-0.5mg, once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 96-97 (printed pages 90-91), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. The line 'estradiol-norethindrone acet' appears as Generic with no restriction note -- matching this project's stated first-pass convention ('generic estradiol/norethindrone acetate is the usual first-pass'). A second generic combo line, 'fyavolv oral tablet 1-5 mg-mcg', also appears unrestricted. Two brand-name combo products, PREMPHASE and PREMPRO (both conjugated-estrogens/medroxyprogesterone), appear as Brand tier with no PA/QL/ST text following them in the table -- both are still clean-covered at brand cost-sharing, so per this project's rule that 'higher tier but still covered' belongs in alternatives, not paRequired, they are listed as alternatives here rather than PA items. Strength/sig for the generic estradiol-norethindrone acetate tablet (1mg-0.5mg, once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96 prints fyavolv 1-5 mg-mcg: it is norethindrone acetate-ethinyl estradiol, not estradiol-progesterone or bioidentical]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],
@@ -1303,48 +1288,6 @@
       "boglActive": true,
       "boglNote": "Virginia Medicaid prefers brand Climara (or Vivelle-Dot); the generic patch needs service authorization (10/1/2026 PDL, p.52).",
       "alternatives": [
-        {
-          "drug": "estradiol transdermal patch twice weekly (generic for Dotti)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "dotti (generic for Dotti brand)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "ALORA (brand estradiol patch)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "MINIVELLE (brand estradiol patch)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "lyllana (generic for Dotti)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
         {
           "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
           "note": "In UHC's preferred column (pp.150-155); limits may apply",
@@ -1378,7 +1321,7 @@
         {
           "drug": "estradiol transdermal gel (generic for Divigel)",
           "outcome": "pa",
-          "reason": "Tier 1 generic gel form, PA and QL required",
+          "reason": "PA required: the Virginia PDL lists the generic estradiol gel packet as not preferred (p.52); UHC's list prefers brand Divigel (PDF p.150).",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
@@ -1406,12 +1349,60 @@
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "estradiol transdermal patch twice weekly (generic for Dotti)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "dotti (generic for Dotti brand)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ALORA (brand estradiol patch)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.149).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "MINIVELLE (brand estradiol patch)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.152).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "lyllana (generic for Dotti)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.152).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2 · preferred brand (quantity and age edits only)",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). All estrogen/progestin/combo hormone products are grouped under a single section header 'Estrogens - Hormone Replacement/Modifying Drugs' spanning PDF pages 151-157 (printed pages 129-135), confirmed via layout-mode extraction of all 7 pages. This section is dominated by oral contraceptive pills (the large majority of line items, tagged GE for gender-limit) interleaved with true menopausal HRT products (patches, gels, oral estradiol, vaginal products, combination products). For transdermal estradiol specifically: preferred column (no PA) includes estradiol transdermal patch weekly (generic for Climara, Tier 1, QL) and estradiol transdermal patch twice weekly (generic for Dotti, Tier 1, QL), plus brand patches ALORA, CLIMARA, MINIVELLE, and generic 'dotti'/'lyllana' -- all Tier with QL, no PA. Non-preferred/PA column includes all gel formulations (Divigel brand and generic, Estrogel, Elestrin), the transdermal spray Evamist, brand patch Vivelle-Dot, low-dose patch Menostar, and the contraceptive patch Twirla (a different indication entirely, not menopausal HRT). Chose the weekly 0.05mg/day estradiol patch as 'the' single preferred agent (standard first-line transdermal estrogen dose and dosing interval for menopausal hormone therapy) since gel/spray forms all require PA in this formulary; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96); the earlier read of UHC's two-column pages had preferred and non-preferred swapped] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch]",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). All estrogen/progestin/combo hormone products are grouped under a single section header 'Estrogens - Hormone Replacement/Modifying Drugs' spanning PDF pages 151-157 (printed pages 129-135), confirmed via layout-mode extraction of all 7 pages. This section is dominated by oral contraceptive pills (the large majority of line items, tagged GE for gender-limit) interleaved with true menopausal HRT products (patches, gels, oral estradiol, vaginal products, combination products). For transdermal estradiol specifically: preferred column (no PA) includes estradiol transdermal patch weekly (generic for Climara, Tier 1, QL) and estradiol transdermal patch twice weekly (generic for Dotti, Tier 1, QL), plus brand patches ALORA, CLIMARA, MINIVELLE, and generic 'dotti'/'lyllana' -- all Tier with QL, no PA. Non-preferred/PA column includes all gel formulations (Divigel brand and generic, Estrogel, Elestrin), the transdermal spray Evamist, brand patch Vivelle-Dot, low-dose patch Menostar, and the contraceptive patch Twirla (a different indication entirely, not menopausal HRT). Chose the weekly 0.05mg/day estradiol patch as 'the' single preferred agent (standard first-line transdermal estrogen dose and dosing interval for menopausal hormone therapy) since gel/spray forms all require PA in this formulary; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96); the earlier read of UHC's two-column pages had preferred and non-preferred swapped] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.150: not preferred, PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.149: not preferred, PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.152: not preferred, PA] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.52 lists the estradiol gel packet as not preferred; UHC Virginia Cardinal Care list 10/1/2026 PDF p.150 prints brand Divigel as preferred and no generic packet row]",
       "sourceIds": [
         "uhc-community-menopause-ht-source-2026-07-07",
         "va-menopause-va-pdl-criteria-2026-10-01",
@@ -1447,22 +1438,8 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "estrogens conjugated (generic for Premarin oral)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "DEPO-ESTRADIOL (injectable estradiol)",
           "note": "Preferred column, Tier 2, QL, no PA -- injectable, not oral, but listed in same section",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
@@ -1499,12 +1476,28 @@
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "estrogens conjugated (generic for Premarin oral)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.151).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section header 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135), same section as est-td/vaginal/combo classes. Confirmed via layout-mode extraction: preferred column (no PA) for plain oral estrogen includes 'estradiol oral' (Tier 1, QL) and 'estrogens conjugated' (generic for Premarin, Tier 1, QL); DEPO-ESTRADIOL (an injectable, not oral) also appears in the preferred column with no PA but is a different route of administration. Non-preferred/PA column includes brand ESTRACE and brand PREMARIN ORAL (both Tier 2, PA required), plus the injectable estradiol valerate products (Delestrogen brand and generic). DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex) appears in the preferred column at Tier 2 with QL and no PA, but is flagged as nonformulary-equivalent here since it is a distinct dual-mechanism product rather than a plain oral estrogen substitute at generic cost. Chose estradiol oral 1mg as 'the' single preferred agent (standard first-line oral estradiol dose for menopausal hormone therapy) over conjugated estrogens; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section header 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135), same section as est-td/vaginal/combo classes. Confirmed via layout-mode extraction: preferred column (no PA) for plain oral estrogen includes 'estradiol oral' (Tier 1, QL) and 'estrogens conjugated' (generic for Premarin, Tier 1, QL); DEPO-ESTRADIOL (an injectable, not oral) also appears in the preferred column with no PA but is a different route of administration. Non-preferred/PA column includes brand ESTRACE and brand PREMARIN ORAL (both Tier 2, PA required), plus the injectable estradiol valerate products (Delestrogen brand and generic). DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex) appears in the preferred column at Tier 2 with QL and no PA, but is flagged as nonformulary-equivalent here since it is a distinct dual-mechanism product rather than a plain oral estrogen substitute at generic cost. Chose estradiol oral 1mg as 'the' single preferred agent (standard first-line oral estradiol dose for menopausal hormone therapy) over conjugated estrogens; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.151: not preferred, PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.150: not preferred, PA]",
       "sourceIds": [
         "uhc-community-menopause-ht-source-2026-07-07"
       ],
@@ -1630,27 +1623,20 @@
         "sigShort": "2-4 g PV QD x1-2wk, then taper",
         "plainSig": "Use the cream in the vagina each day for 1-2 weeks, then less often."
       },
-      "preferredRestriction": "PA (prior authorization) required even for this preferred agent",
+      "preferredRestriction": "PA required: UHC's 10/1/2026 list prints generic estradiol vaginal cream with PA (PDF p.150), and the Virginia PDL lists it as not preferred (p.52). Premarin vaginal cream and Vagifem tablets are preferred.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "estradiol vaginal tablet (generic for Yuvafem)",
-          "note": "Preferred column, Tier 1, PA and age-limit required -- still covered, but with PA",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "yuvafem (generic)",
-          "note": "Preferred column, Tier 1, PA and age-limit required",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "PREMARIN VAGINAL (brand conjugated estrogens cream)",
           "note": "Preferred column, Tier 2, QL, no PA listed on this line",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "VAGIFEM (brand estradiol vaginal tablet)",
+          "note": "Listed as preferred by UHC with an age limit (PDF p.155) and by the Virginia PDL (p.52).",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
@@ -1682,26 +1668,34 @@
           ]
         },
         {
-          "drug": "VAGIFEM (brand estradiol vaginal tablet)",
-          "outcome": "pa",
-          "reason": "Brand; age-limit applies; listed outside the preferred column.",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "FEMLYV",
           "outcome": "pa",
           "reason": "Brand; PA required.",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "estradiol vaginal tablet (generic for Yuvafem)",
+          "outcome": "pa",
+          "reason": "PA required, with an age limit, on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "yuvafem (generic)",
+          "outcome": "pa",
+          "reason": "PA required, with an age limit, on UnitedHealthcare's list (10/1/2026, PDF p.154).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Tier 1 - preferred generic (PA required)",
+      "tier": "Not preferred; service authorization required",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction: 'estradiol vaginal cream' (generic for Estrace, Tier 1) and 'estradiol vaginal tablet' (generic for Yuvafem, Tier 1) both appear in the preferred column but both carry a PA tag directly on their line ('estradiol vaginal cream - Tier 1; PA' and 'estradiol vaginal tablet (generic for YUVAFEM) - Tier 1; PA; AL') -- meaning even the top preferred vaginal estrogen products require prior authorization in this formulary, unlike most other preferred/Tier-1 agents in this document which carry only QL. PREMARIN VAGINAL (brand) also appears in the preferred column at Tier 2 with QL and no PA noted on that specific line. Non-preferred/PA column includes ESTRING (vaginal ring), FEMRING (higher systemic-dose ring), the IMVEXXY family (starter and maintenance packs at both 4mcg and 10mcg), FEMLYV, and brand VAGIFEM (age-limited). Chose estradiol vaginal cream 0.01% as 'the' single preferred agent (most commonly prescribed local vaginal estrogen for genitourinary syndrome of menopause) despite its PA requirement, since it is the lowest-cost/most-standard option still in the preferred column; captured its PA requirement explicitly in preferredRestriction per the task instructions. Sig/dosing reflects standard local vaginal estrogen dosing convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document.",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction: 'estradiol vaginal cream' (generic for Estrace, Tier 1) and 'estradiol vaginal tablet' (generic for Yuvafem, Tier 1) both appear in the preferred column but both carry a PA tag directly on their line ('estradiol vaginal cream - Tier 1; PA' and 'estradiol vaginal tablet (generic for YUVAFEM) - Tier 1; PA; AL') -- meaning even the top preferred vaginal estrogen products require prior authorization in this formulary, unlike most other preferred/Tier-1 agents in this document which carry only QL. PREMARIN VAGINAL (brand) also appears in the preferred column at Tier 2 with QL and no PA noted on that specific line. Non-preferred/PA column includes ESTRING (vaginal ring), FEMRING (higher systemic-dose ring), the IMVEXXY family (starter and maintenance packs at both 4mcg and 10mcg), FEMLYV, and brand VAGIFEM (age-limited). Chose estradiol vaginal cream 0.01% as 'the' single preferred agent (most commonly prescribed local vaginal estrogen for genitourinary syndrome of menopause) despite its PA requirement, since it is the lowest-cost/most-standard option still in the preferred column; captured its PA requirement explicitly in preferredRestriction per the task instructions. Sig/dosing reflects standard local vaginal estrogen dosing convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.150 prints generic estradiol vaginal cream as not preferred with PA; Virginia PDL 10/1/2026 v2 p.52 lists it as not preferred; Premarin vaginal cream and Vagifem are preferred (PDF pp.154-155)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.155: Vagifem is preferred with an age limit and no PA; Virginia PDL 10/1/2026 v2 p.52 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.150: not preferred, PA and AL] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.154: not preferred, PA and AL]",
       "sourceIds": [
         "uhc-community-menopause-ht-source-2026-07-07"
       ],
@@ -1711,7 +1705,8 @@
       "restrictionSourceIds": [
         "uhc-community-menopause-ht-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-07-07",
+      "preferredPaRequired": true
     },
     {
       "payerId": "uhc-community",
@@ -1732,13 +1727,6 @@
         {
           "drug": "PREMPHASE (cyclic conjugated estrogens/medroxyprogesterone)",
           "note": "Preferred, Tier 2, QL, no PA",
-          "sourceIds": [
-            "uhc-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
-          "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
@@ -1832,12 +1820,20 @@
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.150).",
+          "sourceIds": [
+            "uhc-community-menopause-ht-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2 - preferred brand",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction across all 7 pages: PREMPHASE and PREMPRO (both brand oral conjugated-estrogens/medroxyprogesterone combination tablets, no generic exists for these specific NDCs in this PDL) appear in the preferred column at Tier 2 with QL and no PA -- these are the clean-covered oral estrogen-progestin combo option. By contrast, the estradiol/norethindrone acetate combination (both the generic 'estradiol-norethindrone acet' and its brand-name equivalents ABIGALE, ABIGALE LO, MIMVEY, ACTIVELLA) -- the combo the task description calls the 'usual first-pass' generic oral combo -- is PA-required across every listing found (Tier 1 generic still carries PA). Other combo products (ANGELIQ, BIJUVA, COMBIPATCH transdermal, CLIMARA PRO transdermal, FYAVOLV/norethindrone-ethinyl estradiol) are all non-preferred/PA in this formulary. DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex rather than a true progestin combo) also appears preferred/no-PA but works by a different mechanism (SERM co-therapy rather than progestin). Chose PREMPRO as 'the' single preferred agent since it is the only oral estrogen-progestin combo confirmed clean-covered (Tier 2, QL, no PA) in this document; flagged boglActive=true because the formulary effectively favors this specific brand combination over the generic estradiol/norethindrone acetate combo that would otherwise be the standard first-line choice. Sig/dosing reflects standard once-daily oral combined HRT dosing, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No formally-named BOGL policy statement exists in the document; the boglActive flag here reflects an observed brand-preferred pattern in the data itself, not a stated policy. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction across all 7 pages: PREMPHASE and PREMPRO (both brand oral conjugated-estrogens/medroxyprogesterone combination tablets, no generic exists for these specific NDCs in this PDL) appear in the preferred column at Tier 2 with QL and no PA -- these are the clean-covered oral estrogen-progestin combo option. By contrast, the estradiol/norethindrone acetate combination (both the generic 'estradiol-norethindrone acet' and its brand-name equivalents ABIGALE, ABIGALE LO, MIMVEY, ACTIVELLA) -- the combo the task description calls the 'usual first-pass' generic oral combo -- is PA-required across every listing found (Tier 1 generic still carries PA). Other combo products (ANGELIQ, BIJUVA, COMBIPATCH transdermal, CLIMARA PRO transdermal, FYAVOLV/norethindrone-ethinyl estradiol) are all non-preferred/PA in this formulary. DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex rather than a true progestin combo) also appears preferred/no-PA but works by a different mechanism (SERM co-therapy rather than progestin). Chose PREMPRO as 'the' single preferred agent since it is the only oral estrogen-progestin combo confirmed clean-covered (Tier 2, QL, no PA) in this document; flagged boglActive=true because the formulary effectively favors this specific brand combination over the generic estradiol/norethindrone acetate combo that would otherwise be the standard first-line choice. Sig/dosing reflects standard once-daily oral combined HRT dosing, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No formally-named BOGL policy statement exists in the document; the boglActive flag here reflects an observed brand-preferred pattern in the data itself, not a stated policy. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.150: not preferred, PA]",
       "sourceIds": [
         "uhc-community-menopause-ht-source-2026-07-07"
       ],
@@ -1972,8 +1968,8 @@
       "paRequired": [
         {
           "drug": "esterified estrogens",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -1982,7 +1978,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "partial",
-      "verificationNote": "Aetna Better Health of Virginia is a Cardinal Care Medicaid MCO and is contractually required by Virginia DMAS to follow the single statewide Common Core Formulary / Preferred Drug List for this class rather than an MCO-specific formulary. Read directly from the VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, fetched via curl with a browser User-Agent, 200 OK, confirmed real 153-page PDF, text extracted with PyPDF2). Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under 'ESTROGENS' > 'ESTROGENS', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. This record is cross-verified identical to this project's own va-medicaid-ffs and anthem-healthkeepers-plus checkpoints for this class (data-gathering/va-multitopic-gather-2026-07-07/) against the same PDL. Marked partial for two reasons: (1) this checkpoint reads the shared statewide PDL rather than an Aetna-branded document (this project's prior aetna-better-health ACE-inhibitor checkpoint used the payer-specific FormularyNavigator NDC export directly instead), and (2) no specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) -- the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
+      "verificationNote": "Aetna Better Health of Virginia is a Cardinal Care Medicaid MCO and is contractually required by Virginia DMAS to follow the single statewide Common Core Formulary / Preferred Drug List for this class rather than an MCO-specific formulary. Read directly from the VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, fetched via curl with a browser User-Agent, 200 OK, confirmed real 153-page PDF, text extracted with PyPDF2). Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under 'ESTROGENS' > 'ESTROGENS', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. This record is cross-verified identical to this project's own va-medicaid-ffs and anthem-healthkeepers-plus checkpoints for this class (data-gathering/va-multitopic-gather-2026-07-07/) against the same PDL. Marked partial for two reasons: (1) this checkpoint reads the shared statewide PDL rather than an Aetna-branded document (this project's prior aetna-better-health ACE-inhibitor checkpoint used the payer-specific FormularyNavigator NDC export directly instead), and (2) no specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) -- the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Menest State PDL Non-Preferred]",
       "sourceIds": [
         "va-medicaid-ffs-menopause-ht-source-2026-07-07",
         "aetna-better-health-va-pdl-2026"
@@ -2000,7 +1996,7 @@
       "classId": "progestogen",
       "preferredAgent": {
         "inn": "progesterone",
-        "brand": "Prometrium",
+        "brand": null,
         "genericAvailable": true,
         "strength": "oral capsule, 100mg or 200mg",
         "sig": "With estrogen, uterus intact: 200 mg by mouth at bedtime for 12 days of each 28-day cycle (label). Contains peanut oil.",
@@ -2012,7 +2008,7 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "medroxyprogesterone acetate oral tablet (Provera)",
+          "drug": "medroxyprogesterone acetate oral tablet (generic)",
           "note": "no notes column entry - clean covered, synthetic progestin alternative when micronized progesterone is not preferred",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
@@ -2033,11 +2029,30 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Prometrium (brand progesterone) capsule",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-menopause-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Provera (brand medroxyprogesterone) tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-menopause-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (generic preferred; brand Prometrium is non-preferred)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic micronized progesterone capsule is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read).",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic micronized progesterone capsule is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Prometrium capsules State PDL Non-Preferred; generic progesterone capsules Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Provera brand listed as State PDL Non-Preferred; the generic is Preferred]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-menopause-ht-source-2026-07-07"
@@ -2064,12 +2079,19 @@
         "plainSig": "One vaginal insert each day for 2 weeks, then twice a week."
       },
       "preferredRestriction": null,
-      "boglActive": true,
-      "boglNote": "No generic vaginal estradiol tablet or cream is listed on this PDL under its own line; both listed products (Premarin cream, Vagifem tablet) appear as brand names with no restriction, so brand is effectively the covered path.",
+      "boglActive": false,
+      "boglNote": null,
       "alternatives": [
         {
           "drug": "PREMARIN VAGINAL CREAM (conjugated estrogens)",
           "note": "no notes column entry - clean covered brand alternative, cream delivery form",
+          "sourceIds": [
+            "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "generic estradiol vaginal cream or tablet",
+          "note": "Preferred on Aetna's own list (11/1/2026). The Virginia PDL (10/1/2026, p.52) lists them as non-preferred; this is an open class, so Aetna's listing applies to its members.",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -2078,24 +2100,16 @@
       "paRequired": [
         {
           "drug": "estradiol vaginal ring (Estring)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the Vaginal Estrogens section or elsewhere in the 153-page PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "estradiol vaginal insert (Imvexxy)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
-          "sourceIds": [
-            "va-medicaid-ffs-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "generic estradiol vaginal cream or tablet",
-          "outcome": "nonformulary",
-          "reason": "No generic vaginal estradiol product appears anywhere in the Vaginal Estrogens subsection; only the two brand-name products (Premarin cream, Vagifem tablet) are listed",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -2104,7 +2118,7 @@
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The estradiol vaginal cream & tablet (Vagifem/Yuvafem generic) is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read).",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The estradiol vaginal cream & tablet (Vagifem/Yuvafem generic) is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): estradiol cream 0.01% and estradiol vaginal tablet 10 mcg Preferred; Virginia PDL 10/1/2026 v2 p.52 Vaginal section is not marked closed] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): generic estradiol vaginal tablet 10 mcg is Preferred, so the brand is not preferred over the generic] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Estring State PDL Non-Preferred, not absent] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Imvexxy State PDL Non-Preferred, not absent] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): generic estradiol vaginal tablet 10 mcg, Yuvafem and Vagifem are all Preferred]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-menopause-ht-source-2026-07-07"

@@ -233,14 +233,6 @@
           ]
         },
         {
-          "drug": "Daytrana (methylphenidate transdermal patch)",
-          "note": "Listed, AL; QL (list p.2); service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
-          "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10",
-            "va-adhd-va-pdl-criteria-2026-10-01"
-          ]
-        },
-        {
           "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
           "note": "Covered; quantity limit; service authorization required for age 18 and older and under 4 (Virginia PDL p.36)",
           "sourceIds": [
@@ -269,10 +261,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Daytrana (methylphenidate transdermal patch)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the closed stimulant class (Virginia PDL 10/1/2026, p.37).",
+          "sourceIds": [
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)]",
+      "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.37]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10",
         "va-adhd-va-pdl-criteria-2026-10-01"
@@ -1051,9 +1053,9 @@
           ]
         },
         {
-          "drug": "Methylphenidate ER (XR) and 24-hour generics",
+          "drug": "Methylphenidate ER (XR) capsule (generic for Aptensio XR)",
           "outcome": "pa",
-          "reason": "PA required (PDF p.83)",
+          "reason": "PA required (PDF p.82)",
           "sourceIds": [
             "uhc-community-newtopics-2026-10"
           ]
@@ -1085,7 +1087,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF pp.81-83 (printed 59-61). Preferred pick: generic methylphenidate IR tablet (generic for Ritalin), Tier 1, QL and AL flags only, no PA. Tier shown is the generic tier. QL/AL are not PA. AL = age limit per PDL legend; the age threshold is not stated. Strength and sig are not printed in the PDL, so standard label dosing is used. Brands absent from this list are not inferred as excluded because the PDL does not say it is complete. [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)]",
+      "verificationNote": "Read PDF pp.81-83 (printed 59-61). Preferred pick: generic methylphenidate IR tablet (generic for Ritalin), Tier 1, QL and AL flags only, no PA. Tier shown is the generic tier. QL/AL are not PA. AL = age limit per PDL legend; the age threshold is not stated. Strength and sig are not printed in the PDL, so standard label dosing is used. Brands absent from this list are not inferred as excluded because the PDL does not say it is complete. [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.81-82: generic methylphenidate ER 24-hour tablets are preferred; only the XR capsule row needs PA]",
       "sourceIds": [
         "uhc-community-newtopics-2026-10",
         "va-adhd-va-pdl-criteria-2026-10-01"
@@ -1463,10 +1465,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Methylphenidate HCl ER (OSM) 45 mg, 63 mg and 72 mg tablets",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "aetna-better-health-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. All methylphenidate-family rows show prior_authorization=false and step_therapy=false. Preferred rows are generic methylphenidate IR tablet/solution, methylphenidate ER (OSM), and dexmethylphenidate IR/ER; quantity limit flag set but values not in export. Brand Concerta, Ritalin and Focalin are non-preferred. Sig and strength are standard label dosing, not printed in the export. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)]",
+      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. All methylphenidate-family rows show prior_authorization=false and step_therapy=false. Preferred rows are generic methylphenidate IR tablet/solution, methylphenidate ER (OSM), and dexmethylphenidate IR/ER; quantity limit flag set but values not in export. Brand Concerta, Ritalin and Focalin are non-preferred. Sig and strength are standard label dosing, not printed in the export. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: every stimulant needs authorization under age 4 and from age 18 (Virginia PDL p.36, closed class)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): OSM 45/63/72 mg State PDL Non-Preferred (18/27/36/54 mg preferred)]",
       "sourceIds": [
         "aetna-better-health-newtopics-2026-10",
         "va-adhd-va-pdl-criteria-2026-10-01"

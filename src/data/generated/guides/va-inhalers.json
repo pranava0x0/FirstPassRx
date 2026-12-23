@@ -373,25 +373,16 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "VENTOLIN HFA inhalation aerosol",
+          "note": "Preferred brand; the generic of Ventolin HFA is not preferred (Virginia PDL 10/1/2026, p.69).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
-        {
-          "drug": "VENTOLIN HFA inhalation aerosol",
-          "outcome": "pa",
-          "reason": "Notes column shows 'PA' - brand albuterol HFA requires prior authorization; generic albuterol sulfate HFA is the covered equivalent",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "SEREVENT DISKUS",
-          "outcome": "nonformulary",
-          "reason": "This is salmeterol, a LABA not a rescue SABA - listed under the same Beta Adrenergics heading with 'AL; QL' notes but is not a substitute for rescue therapy",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
         {
           "drug": "ProAir HFA / ProAir RespiClick (brand albuterol)",
           "outcome": "nonformulary",
@@ -403,7 +394,7 @@
         {
           "drug": "Xopenex/levalbuterol (all forms)",
           "outcome": "nonformulary",
-          "reason": "Levalbuterol (brand or generic, any form) does not appear anywhere in the PDL's Beta Adrenergics section or elsewhere in the document",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.69).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -412,7 +403,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF via `file`) and extracted full text with PyPDF2. Page 1 caption confirms: 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026' - matches the requested payer and document exactly, and matches this repo's prior verified fetch of the same document (data-gathering/va-ace-gather-2026-07-06/va-medicaid-ffs-ace-inhibitor.json, same effective date). Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BETA ADRENERGICS***', lists albuterol sulfate inhalation nebulization solution, albuterol sulfate oral syrup, albuterol sulfate oral tablet, and terbutaline sulfate oral tablet all with blank Notes columns (clean covered per the document's own legend on page 1, which defines AL/DO/GR/OTC/PA/QL/SP/ST as the only restriction codes - blank means none apply). SEREVENT DISKUS (salmeterol, a LABA) and VENTOLIN HFA (brand albuterol, PA) appear in the same subsection with notes 'AL; QL' and 'PA' respectively. Albuterol sulfate HFA inhalation aerosol itself (the standard rescue inhaler form) is not explicitly itemized as a separate PDL line in this class the way the nebulizer/syrup/tablet forms are - it is the presumed default/preferred generic inhaler form per the class structure and absence of any HFA-specific brand-vs-generic split other than the flagged Ventolin HFA PA entry; this inference (that generic albuterol sulfate HFA aerosol is covered without PA, mirroring the nebulizer/oral forms' blank notes) is the one non-verbatim element in this record. Searched the full document for levalbuterol/Xopenex and ProAir/Proventil brand names: neither appears anywhere. No class-wide step-therapy criterion or BOGL note appears near this section.",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF via `file`) and extracted full text with PyPDF2. Page 1 caption confirms: 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026' - matches the requested payer and document exactly, and matches this repo's prior verified fetch of the same document (data-gathering/va-ace-gather-2026-07-06/va-medicaid-ffs-ace-inhibitor.json, same effective date). Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BETA ADRENERGICS***', lists albuterol sulfate inhalation nebulization solution, albuterol sulfate oral syrup, albuterol sulfate oral tablet, and terbutaline sulfate oral tablet all with blank Notes columns (clean covered per the document's own legend on page 1, which defines AL/DO/GR/OTC/PA/QL/SP/ST as the only restriction codes - blank means none apply). SEREVENT DISKUS (salmeterol, a LABA) and VENTOLIN HFA (brand albuterol, PA) appear in the same subsection with notes 'AL; QL' and 'PA' respectively. Albuterol sulfate HFA inhalation aerosol itself (the standard rescue inhaler form) is not explicitly itemized as a separate PDL line in this class the way the nebulizer/syrup/tablet forms are - it is the presumed default/preferred generic inhaler form per the class structure and absence of any HFA-specific brand-vs-generic split other than the flagged Ventolin HFA PA entry; this inference (that generic albuterol sulfate HFA aerosol is covered without PA, mirroring the nebulizer/oral forms' blank notes) is the one non-verbatim element in this record. Searched the full document for levalbuterol/Xopenex and ProAir/Proventil brand names: neither appears anywhere. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.69 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.69: Serevent is a preferred long-acting beta agonist, not a rescue inhaler; listing it as non-formulary is false] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.69 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -441,13 +432,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "PULMICORT FLEXHALER (budesonide dry powder inhaler)",
-          "note": "no notes column entry - clean covered brand device, alternative delivery form",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "QVAR REDIHALER (beclomethasone)",
           "note": "no notes column entry - clean covered brand inhaler",
           "sourceIds": [
@@ -460,29 +444,27 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "ASMANEX HFA 50 mcg/act",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' for this specific strength, indicating an age-limit restriction not shared by the other Asmanex strengths/devices",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.71); age limit.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' - age-limit restriction applies",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.71); age limit.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "FLOVENT / fluticasone propionate HFA or Diskus (standalone ICS)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the Steroid Inhalants subsection or elsewhere in the 153-page PDL as a standalone ICS product",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -490,7 +472,15 @@
         {
           "drug": "ALVESCO (ciclesonide)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "PULMICORT FLEXHALER (budesonide dry powder inhaler)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the closed inhaled corticosteroid class (Virginia PDL 10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -499,7 +489,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 19, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*STEROID INHALANTS***', lists (with notes read verbatim from the Notes column): ARNUITY ELLIPTA (AL), ASMANEX 120/14/30/60 metered-dose dry powder devices (no note), ASMANEX HFA 100/200 mcg (no note), ASMANEX HFA 50 mcg/act (AL), budesonide inhalation suspension/Pulmicort (AL), PULMICORT FLEXHALER (no note), QVAR REDIHALER (no note). Budesonide nebulizer suspension was selected as the 'preferredAgent' because it is the only generic (non-brand-only) product in this subsection, even though it carries an AL note in the document (captured in preferredRestriction, per the instructions to record a restriction on the top pick itself); Pulmicort Flexhaler and QVAR Redihaler are brand-only entries with no restriction and are captured as alternatives since they are not the generic pick. No standalone fluticasone (Flovent) or ciclesonide (Alvescent/Alvesco) product appears anywhere in this subsection or in a full-document search - both are absent from the PDL entirely, hence flagged nonformulary. No class-wide step-therapy criterion or BOGL note appears near this section. [Strength 2026-11-04: list names no strength (\"inhalation suspension for nebulization\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 19, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*STEROID INHALANTS***', lists (with notes read verbatim from the Notes column): ARNUITY ELLIPTA (AL), ASMANEX 120/14/30/60 metered-dose dry powder devices (no note), ASMANEX HFA 100/200 mcg (no note), ASMANEX HFA 50 mcg/act (AL), budesonide inhalation suspension/Pulmicort (AL), PULMICORT FLEXHALER (no note), QVAR REDIHALER (no note). Budesonide nebulizer suspension was selected as the 'preferredAgent' because it is the only generic (non-brand-only) product in this subsection, even though it carries an AL note in the document (captured in preferredRestriction, per the instructions to record a restriction on the top pick itself); Pulmicort Flexhaler and QVAR Redihaler are brand-only entries with no restriction and are captured as alternatives since they are not the generic pick. No standalone fluticasone (Flovent) or ciclesonide (Alvescent/Alvesco) product appears anywhere in this subsection or in a full-document search - both are absent from the PDL entirely, hence flagged nonformulary. No class-wide step-therapy criterion or BOGL note appears near this section. [Strength 2026-11-04: list names no strength (\"inhalation suspension for nebulization\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -558,21 +548,20 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "DULERA 50-5 mcg/act",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.71); age limit.",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "DULERA 50-5 mcg/act",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' for this specific low-dose strength, unlike the two higher Dulera strengths which are clean",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
           "outcome": "nonformulary",
-          "reason": "No generic ICS/LABA combination product appears anywhere in the Adrenergic Combinations subsection; only brand-name combination inhalers are listed",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -588,7 +577,7 @@
         {
           "drug": "Breo Ellipta (fluticasone furoate-vilanterol)",
           "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -596,7 +585,7 @@
         {
           "drug": "Wixela Inhub (fluticasone-salmeterol, generic Advair substitute)",
           "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -614,7 +603,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07",
         "aetna-better-health-va-pdl-2026",
@@ -672,21 +661,20 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "SPIRIVA HANDIHALER (tiotropium dry powder capsule)",
+          "note": "Preferred brand (Virginia PDL 10/1/2026, p.70); generic tiotropium is not preferred.",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "SPIRIVA HANDIHALER (tiotropium dry powder capsule)",
-          "outcome": "pa",
-          "reason": "Notes column shows 'PA' for the HandiHaler device/capsule form, unlike Spiriva Respimat which is clean",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "generic tiotropium (any manufacturer)",
           "outcome": "nonformulary",
-          "reason": "No generic tiotropium product appears anywhere in the Bronchodilators - Anticholinergics subsection or elsewhere in the 153-page PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.70).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -694,7 +682,7 @@
         {
           "drug": "INCRUSE ELLIPTA (umeclidinium monotherapy)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.70).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -702,7 +690,7 @@
         {
           "drug": "TUDORZA PRESSAIR (aclidinium)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.70).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -710,7 +698,7 @@
         {
           "drug": "YUPELRI (revefenacin nebulizer solution)",
           "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.70).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -728,7 +716,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it in the right-hand column; the stored reason said it was absent from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07",
         "aetna-better-health-va-pdl-2026",
@@ -800,20 +788,12 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        },
-        {
-          "drug": "SEREVENT DISKUS (salmeterol, LABA)",
-          "outcome": "pa",
-          "reason": "Long-acting beta-agonist (LABA), not a rescue SABA -- listed under the same BETA ADRENERGICS heading but carries AL (age limit) and QL (quantity limit) restrictions; not a substitute for rescue use",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
         }
       ],
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 1 legend and page 18 'BETA ADRENERGICS' subsection under the 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' class header. The section lists exactly five agents: albuterol sulfate inhalation nebulization solution, albuterol sulfate oral syrup, albuterol sulfate oral tablet, SEREVENT DISKUS (salmeterol, brand, with 'AL; QL' notes), terbutaline sulfate oral tablet, and VENTOLIN HFA INHALATION AEROSOL SOLUTION (brand albuterol, with 'PA' note). Notably, generic albuterol sulfate HFA inhaler (the standard rescue inhaler form) does not appear as its own line item in this PDL section -- only the brand VENTOLIN HFA is listed, carrying PA. Per this project's Anthem HealthKeepers Plus Cardinal Care PDL-following convention (confirmed for the ACE-inhibitor and diabetes classes already in formulary.json), and per the PDL legend (page 1: 'Brand name drug: Uppercase in bold type; Generic drug: Lowercase in plain type'), a generic albuterol sulfate HFA inhaler is the de facto covered/preferred rescue inhaler in Virginia Medicaid formularies generally, but this specific PDL page does not print a bare 'albuterol sulfate inhalation aerosol HFA' line -- so the exact preferred-agent restriction status (PA yes/no on generic HFA specifically) is inferred from the absence of a PA note on the other albuterol dosage forms listed (nebulization solution, oral syrup, oral tablet all carry no restriction codes), not read verbatim for the HFA inhaler form itself. Strength/sig for albuterol HFA (90 mcg/actuation, 2 puffs q4-6h PRN) is standard clinical dosing convention, not stated in this PDL (which lists drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 1 legend and page 18 'BETA ADRENERGICS' subsection under the 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS' class header. The section lists exactly five agents: albuterol sulfate inhalation nebulization solution, albuterol sulfate oral syrup, albuterol sulfate oral tablet, SEREVENT DISKUS (salmeterol, brand, with 'AL; QL' notes), terbutaline sulfate oral tablet, and VENTOLIN HFA INHALATION AEROSOL SOLUTION (brand albuterol, with 'PA' note). Notably, generic albuterol sulfate HFA inhaler (the standard rescue inhaler form) does not appear as its own line item in this PDL section -- only the brand VENTOLIN HFA is listed, carrying PA. Per this project's Anthem HealthKeepers Plus Cardinal Care PDL-following convention (confirmed for the ACE-inhibitor and diabetes classes already in formulary.json), and per the PDL legend (page 1: 'Brand name drug: Uppercase in bold type; Generic drug: Lowercase in plain type'), a generic albuterol sulfate HFA inhaler is the de facto covered/preferred rescue inhaler in Virginia Medicaid formularies generally, but this specific PDL page does not print a bare 'albuterol sulfate inhalation aerosol HFA' line -- so the exact preferred-agent restriction status (PA yes/no on generic HFA specifically) is inferred from the absence of a PA note on the other albuterol dosage forms listed (nebulization solution, oral syrup, oral tablet all carry no restriction codes), not read verbatim for the HFA inhaler form itself. Strength/sig for albuterol HFA (90 mcg/actuation, 2 puffs q4-6h PRN) is standard clinical dosing convention, not stated in this PDL (which lists drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.18: Serevent is AL; QL with no PA, and it is a LABA, not a rescue inhaler]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -830,7 +810,7 @@
       "classId": "ics",
       "preferredAgent": {
         "inn": "budesonide",
-        "brand": "Pulmicort",
+        "brand": null,
         "genericAvailable": true,
         "strength": "0.25 mg/2mL, 0.5 mg/2mL inhalation suspension (nebulizer)",
         "sig": "Inhale contents of one ampule via nebulizer 1-2 times daily as directed",
@@ -854,22 +834,29 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
+          "note": "Age limit applies. On Anthem's list (p.19) and preferred on the state PDL (p.71).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
+          "drug": "PULMICORT RESPULES (brand budesonide suspension)",
           "outcome": "pa",
-          "reason": "Carries AL (age limit) note, but is otherwise covered; brand device inhalers ASMANEX and ASMANEX HFA carry AL restriction as well -- grouped here as most-restricted since all require the age-limit criterion to be met, distinguishing them from unrestricted QVAR/Pulmicort Flexhaler entries",
+          "reason": "Service authorization required for the brand (Virginia PDL p.71); generic budesonide 0.25 mg and 0.5 mg is preferred.",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "va-inhalers-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 19 'STEROID INHALANTS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. Full list: ARNUITY ELLIPTA (AL), ASMANEX (120/14/30/60 metered doses, no notes), ASMANEX HFA 100/200 mcg (no notes), ASMANEX HFA 50 mcg (AL), budesonide inhalation suspension / Pulmicort (AL), PULMICORT FLEXHALER (no notes), QVAR REDIHALER (no notes). The nebulized generic budesonide suspension is the only true generic (non-branded, lowercase-listed per the document's own legend) ICS-only agent in this section, so it is selected as the representative preferred agent per this project's convention of favoring the generic where one exists in the class, even though it carries an AL note in this PDL (confirmed verbatim, not inferred) while some brand-only inhaler devices (QVAR Redihaler, Pulmicort Flexhaler) carry no restriction at all. This is a genuine class quirk: the branded dry-powder/HFA devices are unrestricted while the generic nebulized suspension form carries an age limit, most plausibly because nebulized budesonide is primarily used in young children -- read verbatim from the PDL, not inferred. Strength and sig for nebulized budesonide are standard clinical convention, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 19 'STEROID INHALANTS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. Full list: ARNUITY ELLIPTA (AL), ASMANEX (120/14/30/60 metered doses, no notes), ASMANEX HFA 100/200 mcg (no notes), ASMANEX HFA 50 mcg (AL), budesonide inhalation suspension / Pulmicort (AL), PULMICORT FLEXHALER (no notes), QVAR REDIHALER (no notes). The nebulized generic budesonide suspension is the only true generic (non-branded, lowercase-listed per the document's own legend) ICS-only agent in this section, so it is selected as the representative preferred agent per this project's convention of favoring the generic where one exists in the class, even though it carries an AL note in this PDL (confirmed verbatim, not inferred) while some brand-only inhaler devices (QVAR Redihaler, Pulmicort Flexhaler) carry no restriction at all. This is a genuine class quirk: the branded dry-powder/HFA devices are unrestricted while the generic nebulized suspension form carries an age limit, most plausibly because nebulized budesonide is primarily used in young children -- read verbatim from the PDL, not inferred. Strength and sig for nebulized budesonide are standard clinical convention, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71: Pulmicort Respules non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: brand suspension PA, generic budesonide 0.25 and 0.5 mg preferred] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.19: Arnuity Ellipta is AL only; Virginia PDL 10/1/2026 v2 p.71 preferred]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -897,40 +884,37 @@
       "preferredRestriction": null,
       "boglActive": true,
       "boglNote": "Virginia's statewide Cardinal Care PDL lists brand Symbicort as clean-covered/preferred while generic budesonide-formoterol fumarate (AB-rated generic Breyna, same MDI device) is non-preferred; cross-confirmed by Aetna Better Health of VA's NDC export, which labels generic budesonide-formoterol 'State PDL Non-Preferred'. The plan steers to the brand — write Symbicort, dispense as written.",
-      "alternatives": [],
-      "paRequired": [
+      "alternatives": [
         {
           "drug": "ADVAIR DISKUS (fluticasone-salmeterol)",
-          "outcome": "pa",
-          "reason": "Listed with AL (age limit) restriction in the ADRENERGIC COMBINATIONS section",
+          "note": "Brand Advair Diskus is on Anthem's list (p.17) and preferred on the state PDL (pp.70-71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ADVAIR HFA (fluticasone-salmeterol)",
-          "outcome": "pa",
-          "reason": "Listed with AL (age limit) restriction",
+          "note": "Brand Advair HFA is on Anthem's list (p.17) and preferred on the state PDL (pp.70-71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "DULERA (mometasone-formoterol) 100-5, 200-5 mcg/act",
-          "outcome": "pa",
-          "reason": "Listed with AL (age limit) restriction",
+          "note": "On Anthem's list (p.17) and preferred on the state PDL (pp.70-71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "DULERA (mometasone-formoterol) 50-5 mcg/act",
-          "outcome": "pa",
-          "reason": "Listed with AL (age limit) restriction",
+          "note": "Age limit applies. On Anthem's list (p.17) and preferred on the state PDL.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "BREZTRI AEROSPHERE (budesonide-glycopyrrolate-formoterol triple combo)",
           "outcome": "step",
@@ -944,7 +928,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.17: no PA flag; Virginia PDL 10/1/2026 v2 pp.70-71 preferred]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07",
         "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -989,8 +973,8 @@
         },
         {
           "drug": "ATROVENT HFA (ipratropium, short-acting)",
-          "outcome": "nonformulary",
-          "reason": "This is a short-acting muscarinic antagonist (SAMA), not a LAMA -- listed in the same 'BRONCHODILATORS - ANTICHOLINERGICS' section with a PA note; included for completeness but does not compete in the LAMA class",
+          "outcome": "pa",
+          "reason": "PA flag on Anthem's list (p.18). Short-acting, not a LAMA.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -999,7 +983,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 18 'BRONCHODILATORS - ANTICHOLINERGICS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection lists exactly three agents: ATROVENT HFA (ipratropium, brand, PA), ipratropium bromide inhalation solution (generic, no notes -- but this is a short-acting agent, nebulized ipratropium, not a LAMA), SPIRIVA HANDIHALER (PA), and SPIRIVA RESPIMAT (no notes). No other long-acting muscarinic antagonist (umeclidinium/Incruse Ellipta, glycopyrrolate/Seebri, revefenacin/Yupelri, aclidinium/Tudorza) appears anywhere in this document -- confirmed via targeted searches for 'tiotropium' and 'umeclidinium' returning only the Spiriva entries above. Searched separately for other LAMA-only brand names not found in this PDL at all, meaning Virginia's Cardinal Care PDL covers only tiotropium (as Spiriva, both device forms) for standalone LAMA therapy; other LAMAs would only be reachable via the LAMA/LABA combination products in the ADRENERGIC COMBINATIONS section (Anoro Ellipta, Stiolto Respimat, Combivent Respimat), which are out of scope for this pure-LAMA class per the task definition. SPIRIVA RESPIMAT was selected as the preferred agent because it is the only unrestricted (no PA note) LAMA entry -- a direct read of the notes column. Strength and sig are standard clinical convention for Spiriva Respimat, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 18 'BRONCHODILATORS - ANTICHOLINERGICS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection lists exactly three agents: ATROVENT HFA (ipratropium, brand, PA), ipratropium bromide inhalation solution (generic, no notes -- but this is a short-acting agent, nebulized ipratropium, not a LAMA), SPIRIVA HANDIHALER (PA), and SPIRIVA RESPIMAT (no notes). No other long-acting muscarinic antagonist (umeclidinium/Incruse Ellipta, glycopyrrolate/Seebri, revefenacin/Yupelri, aclidinium/Tudorza) appears anywhere in this document -- confirmed via targeted searches for 'tiotropium' and 'umeclidinium' returning only the Spiriva entries above. Searched separately for other LAMA-only brand names not found in this PDL at all, meaning Virginia's Cardinal Care PDL covers only tiotropium (as Spiriva, both device forms) for standalone LAMA therapy; other LAMAs would only be reachable via the LAMA/LABA combination products in the ADRENERGIC COMBINATIONS section (Anoro Ellipta, Stiolto Respimat, Combivent Respimat), which are out of scope for this pure-LAMA class per the task definition. SPIRIVA RESPIMAT was selected as the preferred agent because it is the only unrestricted (no PA note) LAMA entry -- a direct read of the notes column. Strength and sig are standard clinical convention for Spiriva Respimat, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.18: Atrovent HFA is listed with a PA flag, so it is not nonformulary]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -1392,14 +1376,6 @@
           ]
         },
         {
-          "drug": "ALBUTEROL SULFATE NEBULIZATION SOLUTION (5 MG/ML) 0.5% INHALATION (brand-tier listing)",
-          "outcome": "pa",
-          "reason": "Tier 2 duplicate listing of the nebulizer solution",
-          "sourceIds": [
-            "uhc-community-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "arformoterol tartrate",
           "outcome": "pa",
           "reason": "Long-acting beta-agonist (LABA), Tier 1 generic, PA required",
@@ -1475,7 +1451,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF, downloaded via curl (200 OK, 370 pages, 4.4MB) and extracted with pypdf using layout-preserving text extraction. Cover page confirms 'Preferred Drug List (PDL) - Virginia - Cardinal Care - Effective Date: 7/1/2026', publisher UnitedHealthcare Community Plan. Section header 'Bronchodilators, Sympathomimetic - Asthma/Lung Drugs' appears on PDF page 90 (printed page 68), two-column 'Preferred Agents' | 'Non-Preferred Agents' table format, verified via layout-mode text extraction which preserves left/right column alignment. Preferred column lists albuterol sulfate HFA aerosol (generic Ventolin HFA, Tier 1, QL, no PA) as the standard rescue inhaler, plus nebulizer solutions, oral syrup, epinephrine auto-injectors, PROAIR RESPICLICK brand, SEREVENT DISKUS, and VENTOLIN HFA brand -- all Tier with QL but no PA tag in the preferred column. Non-preferred/PA column (PDF pages 90-91) lists a second listing of the same HFA aerosol strength with PA added (likely a different NDC/package size), oral tablet forms, LABA agents (arformoterol, formoterol, levalbuterol, STRIVERDI, XOPENEX), terbutaline oral, and OHTUVAYRE (a newer COPD nebulized agent). Chose albuterol sulfate HFA 90mcg/act as 'the' preferred rescue SABA per standard clinical convention (most commonly prescribed rescue inhaler); sig/dosing details are standard clinical practice, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in or near this section. No BOGL (brand-over-generic) policy statement found anywhere in the document -- confirmed via full-text search for 'BOGL'/'brand over generic'/'dispense as written', which returned zero relevant hits.",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF, downloaded via curl (200 OK, 370 pages, 4.4MB) and extracted with pypdf using layout-preserving text extraction. Cover page confirms 'Preferred Drug List (PDL) - Virginia - Cardinal Care - Effective Date: 7/1/2026', publisher UnitedHealthcare Community Plan. Section header 'Bronchodilators, Sympathomimetic - Asthma/Lung Drugs' appears on PDF page 90 (printed page 68), two-column 'Preferred Agents' | 'Non-Preferred Agents' table format, verified via layout-mode text extraction which preserves left/right column alignment. Preferred column lists albuterol sulfate HFA aerosol (generic Ventolin HFA, Tier 1, QL, no PA) as the standard rescue inhaler, plus nebulizer solutions, oral syrup, epinephrine auto-injectors, PROAIR RESPICLICK brand, SEREVENT DISKUS, and VENTOLIN HFA brand -- all Tier with QL but no PA tag in the preferred column. Non-preferred/PA column (PDF pages 90-91) lists a second listing of the same HFA aerosol strength with PA added (likely a different NDC/package size), oral tablet forms, LABA agents (arformoterol, formoterol, levalbuterol, STRIVERDI, XOPENEX), terbutaline oral, and OHTUVAYRE (a newer COPD nebulized agent). Chose albuterol sulfate HFA 90mcg/act as 'the' preferred rescue SABA per standard clinical convention (most commonly prescribed rescue inhaler); sig/dosing details are standard clinical practice, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in or near this section. No BOGL (brand-over-generic) policy statement found anywhere in the document -- confirmed via full-text search for 'BOGL'/'brand over generic'/'dispense as written', which returned zero relevant hits. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.89: both albuterol 0.5% nebulizer rows are preferred with no flags]",
       "sourceIds": [
         "uhc-community-inhalers-source-2026-07-07"
       ],
@@ -1537,25 +1513,23 @@
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "ARNUITY ELLIPTA (brand for fluticasone furoate ellipta)",
-          "outcome": "pa",
-          "reason": "QL and age-limit apply to one listing; a second, higher-strength listing requires PA.",
+          "note": "Preferred, all three strengths; quantity and age limits (UHC list 10/1/2026, PDF p.69; Virginia PDL p.71).",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ASMANEX (all pack sizes/strengths)",
-          "outcome": "pa",
-          "reason": "Brand mometasone inhaler; PA required, no clean-covered path shown.",
+          "note": "Twisthaler and HFA are preferred; some have quantity or age limits (UHC list 10/1/2026, PDF p.69; Virginia PDL p.71).",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "fluticasone propionate hfa aerosol 44 mcg/act inhalation (second listing)",
           "outcome": "pa",
@@ -1608,7 +1582,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document.",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Arnuity 50, 100 and 200 mcg are preferred with QL and AL only; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Asmanex Twisthaler and HFA are preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees]",
       "sourceIds": [
         "uhc-community-inhalers-source-2026-07-07"
       ],
@@ -1663,6 +1637,21 @@
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "DULERA (mometasone-formoterol)",
+          "note": "Preferred; some strengths have a quantity limit (UHC list 10/1/2026, PDF p.265; Virginia PDL p.71).",
+          "sourceIds": [
+            "uhc-community-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SYMBICORT (brand budesonide-formoterol)",
+          "note": "Preferred; quantity limit (UHC list 10/1/2026, PDF p.270). The Virginia PDL lists the brand, not the generic, as preferred (p.71).",
+          "sourceIds": [
+            "uhc-community-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "paRequired": [
@@ -1702,14 +1691,6 @@
           "drug": "BREZTRI AEROSPHERE (budesonide-glycopyrrolate-formoterol triple combo)",
           "outcome": "pa",
           "reason": "PA required.",
-          "sourceIds": [
-            "uhc-community-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "DULERA (mometasone-formoterol)",
-          "outcome": "nonformulary",
-          "reason": "Listed without preferred designation and no generic exists; not in preferred column",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
@@ -1766,7 +1747,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). Section header 'Respiratory Tract Agents, Other - Asthma/Lung Drugs' appears on PDF pages 263-266 (printed pages 241-244), which is the PDL's catch-all respiratory category combining ICS/LABA combination inhalers with cough/cold/decongestant OTC-style products and other COPD/LAMA-LABA combos -- confirmed via layout-mode extraction across all 4 pages. Preferred column (no PA) for ICS/LABA specifically: budesonide-formoterol fumarate aerosol both strengths (generic for Breyna, Tier 1, QL), ADVAIR DISKUS and ADVAIR HFA brand fluticasone-salmeterol (Tier 2, QL), and ANORO ELLIPTA (a LAMA/LABA combo, not ICS/LABA, but grouped in the same preferred column of this PDL section). Non-preferred/PA column lists a duplicate listing of the same budesonide-formoterol generic and brand Breyna now tagged PA (different package/quantity than the base preferred listing), BREO ELLIPTA in multiple strengths, BREZTRI AEROSPHERE (triple combo), DULERA (mometasone-formoterol, no clear preferred designation found for it in this document), generic and brand fluticasone-salmeterol variants (Wixela Inhub generic carries PA despite being Tier 1), and UMECLIDINIUM-VILANTEROL brand. Chose budesonide-formoterol 160-4.5mcg/act as 'the' single preferred agent (most commonly prescribed ICS/LABA combination, higher strength for maintenance dosing) over the ADVAIR products; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only). No ST tag or class-wide step-therapy criterion found. No BOGL policy found in the document.",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). Section header 'Respiratory Tract Agents, Other - Asthma/Lung Drugs' appears on PDF pages 263-266 (printed pages 241-244), which is the PDL's catch-all respiratory category combining ICS/LABA combination inhalers with cough/cold/decongestant OTC-style products and other COPD/LAMA-LABA combos -- confirmed via layout-mode extraction across all 4 pages. Preferred column (no PA) for ICS/LABA specifically: budesonide-formoterol fumarate aerosol both strengths (generic for Breyna, Tier 1, QL), ADVAIR DISKUS and ADVAIR HFA brand fluticasone-salmeterol (Tier 2, QL), and ANORO ELLIPTA (a LAMA/LABA combo, not ICS/LABA, but grouped in the same preferred column of this PDL section). Non-preferred/PA column lists a duplicate listing of the same budesonide-formoterol generic and brand Breyna now tagged PA (different package/quantity than the base preferred listing), BREO ELLIPTA in multiple strengths, BREZTRI AEROSPHERE (triple combo), DULERA (mometasone-formoterol, no clear preferred designation found for it in this document), generic and brand fluticasone-salmeterol variants (Wixela Inhub generic carries PA despite being Tier 1), and UMECLIDINIUM-VILANTEROL brand. Chose budesonide-formoterol 160-4.5mcg/act as 'the' single preferred agent (most commonly prescribed ICS/LABA combination, higher strength for maintenance dosing) over the ADVAIR products; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only). No ST tag or class-wide step-therapy criterion found. No BOGL policy found in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.265: Dulera is preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.270: brand Symbicort is preferred with QL; Virginia PDL 10/1/2026 v2 p.71 lists brand Symbicort, not the generic, as preferred]",
       "sourceIds": [
         "uhc-community-inhalers-source-2026-07-07"
       ],
@@ -1939,46 +1920,46 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "VENTOLIN HFA inhalation aerosol",
+          "note": "Preferred on Aetna's own list (11/1/2026) and on the Virginia PDL (10/1/2026, p.69).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Levalbuterol tartrate HFA 45 mcg/actuation",
+          "note": "Preferred on Aetna's own list (11/1/2026). The Virginia PDL (10/1/2026, p.69) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "VENTOLIN HFA inhalation aerosol",
-          "outcome": "pa",
-          "reason": "Notes column shows 'PA' - brand albuterol HFA requires prior authorization; generic albuterol sulfate HFA is the covered equivalent",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "SEREVENT DISKUS",
-          "outcome": "nonformulary",
-          "reason": "This is salmeterol, a LABA not a rescue SABA - listed under the same Beta Adrenergics heading with 'AL; QL' notes but is not a substitute for rescue therapy",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "ProAir HFA / ProAir RespiClick (brand albuterol)",
-          "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the 153-page PDL; generic albuterol sulfate HFA is the covered equivalent",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
-          "drug": "Xopenex/levalbuterol (all forms)",
-          "outcome": "nonformulary",
-          "reason": "Levalbuterol (brand or generic, any form) does not appear anywhere in the PDL's Beta Adrenergics section or elsewhere in the document",
+          "drug": "Levalbuterol nebulization solution and Xopenex (brand levalbuterol)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (Aetna Better Health of VA formulary)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic albuterol sulfate HFA aerosol is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read).",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic albuterol sulfate HFA aerosol is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Ventolin HFA Aerosol Solution 108 (90 Base) MCG/ACT' Preferred, no flag; Virginia PDL 10/1/2026 v2 p.69 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Serevent Diskus is Preferred; Virginia PDL 10/1/2026 v2 p.69 preferred LABA. It is not a rescue inhaler, so it is neither a barrier nor a SABA alternative] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'levalbuterol tartrate aerosol 45 mcg/act' is Preferred; the all-forms claim is wrong] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Preferred; Virginia PDL 10/1/2026 v2 p.69 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): levalbuterol HCl nebulization and Xopenex HFA/nebulization are State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): ProAir RespiClick and Digihaler State PDL Non-Preferred]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -1997,7 +1978,7 @@
       "classId": "ics",
       "preferredAgent": {
         "inn": "budesonide",
-        "brand": "Pulmicort",
+        "brand": null,
         "genericAvailable": true,
         "strength": "0.25 mg/2 mL inhalation suspension",
         "sig": "Inhale contents of 1 ampule via nebulizer twice daily",
@@ -2028,46 +2009,53 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "ASMANEX HFA 50 mcg/act",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' for this specific strength, indicating an age-limit restriction not shared by the other Asmanex strengths/devices",
+          "note": "Preferred on Aetna's own list (11/1/2026) with no notes flag; on the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ARNUITY ELLIPTA (fluticasone furoate)",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' - age-limit restriction applies",
+          "note": "Preferred on Aetna's own list (11/1/2026); on the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "FLOVENT / fluticasone propionate HFA or Diskus (standalone ICS)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the Steroid Inhalants subsection or elsewhere in the 153-page PDL as a standalone ICS product",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ALVESCO (ciclesonide)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Pulmicort Respules (brand budesonide suspension)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (budesonide inhalation suspension)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026). Budesonide inhalation suspension is drug_tier 'Preferred', PA=false. Among ICS inhalers Aetna also lists Arnuity Ellipta, Asmanex/Asmanex HFA, and QVAR RediHaler as Preferred (no PA), while fluticasone propionate HFA/Diskus, beclomethasone HFA, and fluticasone furoate Ellipta are State PDL Non-Preferred. Payer-branded confirmation replacing the prior statewide-PDL-only read. [Strength 2026-11-04: list names no strength (\"inhalation suspension for nebulization\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026). Budesonide inhalation suspension is drug_tier 'Preferred', PA=false. Among ICS inhalers Aetna also lists Arnuity Ellipta, Asmanex/Asmanex HFA, and QVAR RediHaler as Preferred (no PA), while fluticasone propionate HFA/Diskus, beclomethasone HFA, and fluticasone furoate Ellipta are State PDL Non-Preferred. Payer-branded confirmation replacing the prior statewide-PDL-only read. [Strength 2026-11-04: list names no strength (\"inhalation suspension for nebulization\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Asmanex HFA Aerosol 50 MCG/ACT' Preferred; Virginia PDL 10/1/2026 v2 p.71 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Arnuity Ellipta 50/100/200 Preferred; Virginia PDL 10/1/2026 v2 p.71 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Pulmicort Suspension' is State PDL Non-Preferred; 'budesonide suspension' is Preferred; Virginia PDL 10/1/2026 v2 p.71 lists Pulmicort Respules as non-preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.71] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): fluticasone propionate HFA/Diskus listed as State PDL Non-Preferred, so it is listed, with service authorization] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Alvesco State PDL Non-Preferred]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -2128,45 +2116,44 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "DULERA 50-5 mcg/act",
+          "note": "Preferred on Aetna's own list (11/1/2026); on the Virginia PDL (10/1/2026, p.71).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "DULERA 50-5 mcg/act",
-          "outcome": "pa",
-          "reason": "Notes column shows 'AL' for this specific low-dose strength, unlike the two higher Dulera strengths which are clean",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
-          "outcome": "nonformulary",
-          "reason": "No generic ICS/LABA combination product appears anywhere in the Adrenergic Combinations subsection; only brand-name combination inhalers are listed",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "AirDuo Digihaler / AirDuo RespiClick (fluticasone-salmeterol)",
-          "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the 153-page PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "Breo Ellipta (fluticasone furoate-vilanterol)",
-          "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "Wixela Inhub (fluticasone-salmeterol, generic Advair substitute)",
-          "outcome": "nonformulary",
-          "reason": "Brand name does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -2184,7 +2171,7 @@
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Dulera Aerosol 50-5 MCG/ACT' Preferred; Virginia PDL 10/1/2026 v2 p.71] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.71 non-preferred]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07",
@@ -2243,45 +2230,44 @@
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "SPIRIVA HANDIHALER (tiotropium dry powder capsule)",
+          "note": "Preferred on Aetna's own list (11/1/2026); Spiriva is preferred on the Virginia PDL (10/1/2026, p.70).",
+          "sourceIds": [
+            "va-medicaid-ffs-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
         {
-          "drug": "SPIRIVA HANDIHALER (tiotropium dry powder capsule)",
-          "outcome": "pa",
-          "reason": "Notes column shows 'PA' for the HandiHaler device/capsule form, unlike Spiriva Respimat which is clean",
-          "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "generic tiotropium (any manufacturer)",
-          "outcome": "nonformulary",
-          "reason": "No generic tiotropium product appears anywhere in the Bronchodilators - Anticholinergics subsection or elsewhere in the 153-page PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "INCRUSE ELLIPTA (umeclidinium monotherapy)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "TUDORZA PRESSAIR (aclidinium)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "YUPELRI (revefenacin nebulizer solution)",
-          "outcome": "nonformulary",
-          "reason": "Does not appear anywhere in the PDL",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
@@ -2299,7 +2285,7 @@
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Spiriva HandiHaler Capsule 18 MCG' Preferred, no flag; Virginia PDL 10/1/2026 v2 p.70 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.70]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07",
