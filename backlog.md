@@ -62,6 +62,13 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   every note before and after. **Impact: medium. Effort: low.**
 - **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
   `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
+- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed: 11 BCBS Illinois
+  commercial flags (the Biktarvy pick says Tier 2, the list shows 3) and 3 Sentara community (the
+  adapalene and tadalafil picks show PA). Aetna Better Health of Virginia's JSON fails extraction
+  (conflicting NDC). Highmark still skips 162 checks, mostly an empty search form. 21 known
+  reader/matcher faults. Aetna Better Health of Illinois's legend does not say a not-preferred drug
+  needs PA: its PA items rest on the list's column and say no PA code is printed; cite an HFS or plan
+  rule if one exists. **Impact: medium. Effort: medium.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

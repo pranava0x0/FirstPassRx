@@ -6650,15 +6650,15 @@
             {
               "drug": "ibuprofen 300mg tablet or naproxen suspension",
               "outcome": "pa",
-              "reason": "Tier 3/non-formulary, QL, and PA required despite being generic — an uncommon strength/form",
+              "reason": "Ibuprofen 300 mg is Tier 3/non-formulary with PA and a quantity limit; naproxen suspension is Tier 1 and also requires PA",
               "sourceIds": [
                 "highmark-bcbs-nsaids-nsaid-oral-source-2026-07"
               ]
             },
             {
               "drug": "naproxen/naproxen-sodium extended-release or delayed-release formulations",
-              "outcome": "pa",
-              "reason": "Tier 3/non-formulary and PA required",
+              "outcome": "nonformulary",
+              "reason": "Tier 3/non-formulary. PA is printed on naproxen sodium ER 375, 500 and 750 mg; the naproxen DR 375 and 500 mg rows print no PA",
               "sourceIds": [
                 "highmark-bcbs-nsaids-nsaid-oral-source-2026-07"
               ]
@@ -6681,8 +6681,8 @@
             },
             {
               "drug": "flurbiprofen (generic)",
-              "outcome": "pa",
-              "reason": "Tier 3/non-formulary and PA required despite being generic",
+              "outcome": "nonformulary",
+              "reason": "Tier 3/non-formulary despite being generic; the 100 mg row prints no PA",
               "sourceIds": [
                 "highmark-bcbs-nsaids-nsaid-oral-source-2026-07"
               ]
@@ -6755,7 +6755,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 / Formulary Generic Drug",
           "verification": "verified",
-          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Confirmed Tier 1/no-PA status directly from the 'Analgesic, Anti-Inflammatory or Antipyretic | NSAID Analgesics (COX Non-Specific) - Propionic Acid Derivatives' class listing (42 rows, naproxen/naproxen sodium/ibuprofen/ketoprofen/oxaprozin tablet all Tier 1) and by individually opening the Oxicam Derivatives class (meloxicam 15mg tablet, Tier 1/Low-Cost Generic Rx), the COX-2 Selective Inhibitors class (celecoxib 200mg capsule, Tier 1), and the Acetic Acid Derivatives class (diclofenac sodium DR 50mg tablet, Tier 1). Uncommon strengths/forms of otherwise-Tier-1 generics (e.g. ibuprofen 300mg, naproxen suspension, oxaprozin capsule) and combination/ER/DR products fall to Tier 3 with PA; all named brand products (Naprosyn family, Anaprox DS, Daypro, Nalfon, Orudis) are Tier 3/non-formulary with no PA icon. Confirmed vs inferred: all tiers/PA icons directly read across the four classes checked.",
+          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Confirmed Tier 1/no-PA status directly from the 'Analgesic, Anti-Inflammatory or Antipyretic | NSAID Analgesics (COX Non-Specific) - Propionic Acid Derivatives' class listing (42 rows, naproxen/naproxen sodium/ibuprofen/ketoprofen/oxaprozin tablet all Tier 1) and by individually opening the Oxicam Derivatives class (meloxicam 15mg tablet, Tier 1/Low-Cost Generic Rx), the COX-2 Selective Inhibitors class (celecoxib 200mg capsule, Tier 1), and the Acetic Acid Derivatives class (diclofenac sodium DR 50mg tablet, Tier 1). Uncommon strengths/forms of otherwise-Tier-1 generics (e.g. ibuprofen 300mg, naproxen suspension, oxaprozin capsule) and combination/ER/DR products fall to Tier 3 with PA; all named brand products (Naprosyn family, Anaprox DS, Daypro, Nalfon, Orudis) are Tier 3/non-formulary with no PA icon. Confirmed vs inferred: all tiers/PA icons directly read across the four classes checked. [Audit 2026-12-23: Highmark search list, NSAID propionic acid class: PA flags differ by row (naproxen DR and flurbiprofen rows print none).] [Audit 2026-12-23: Highmark search list, NSAID propionic acid class: ibuprofen 300 mg is Tier 3 with PA; naproxen suspension is Tier 1 with PA.]",
           "sourceIds": [
             "highmark-bcbs-nsaids-nsaid-oral-source-2026-07"
           ],
@@ -23419,8 +23419,8 @@
             },
             {
               "drug": "Zanaflex tablet and capsule (brand tizanidine)",
-              "outcome": "pa",
-              "reason": "PA required per Highmark listing (Tier 3 non-formulary); Market Watch, quantity limit, specialty tier",
+              "outcome": "nonformulary",
+              "reason": "Tier 3/non-formulary. Only the 8 mg capsule row prints PA, quantity limit, Market Watch and specialty tier; the 4 mg tablet and 2, 4 and 6 mg capsule rows print none",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-loco-010"
               ]
@@ -23484,7 +23484,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark Locomotor System > Skeletal Muscle Relaxant - Central Muscle Relaxants (cls-loco-010) and the combination classes (cls-loco-009, -012, -013). Generic cyclobenzaprine 5 mg is Tier 1 with no PA or QL (low-cost generic flag only). Carisoprodol 350 mg generic is Tier 1 with no flags. Several generic and brand products (Amrix, Fexmid, Lorzone, Soma, metaxalone 800, cyclobenzaprine ER and 7.5 mg, chlorzoxazone 250/375/750) carry PA. The plan page does not print a sig.",
+          "verificationNote": "Read Highmark Locomotor System > Skeletal Muscle Relaxant - Central Muscle Relaxants (cls-loco-010) and the combination classes (cls-loco-009, -012, -013). Generic cyclobenzaprine 5 mg is Tier 1 with no PA or QL (low-cost generic flag only). Carisoprodol 350 mg generic is Tier 1 with no flags. Several generic and brand products (Amrix, Fexmid, Lorzone, Soma, metaxalone 800, cyclobenzaprine ER and 7.5 mg, chlorzoxazone 250/375/750) carry PA. The plan page does not print a sig. [Audit 2026-12-23: Highmark search list, central muscle relaxants class: only the Zanaflex 8 mg capsule row carries PA.]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-loco-010"
           ],
