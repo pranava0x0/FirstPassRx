@@ -264,6 +264,22 @@
       "type": "payer",
       "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "il-hfs-pharmacy-handbook-p200",
+      "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "il-hfs-pa-resumption-2025-04",
+      "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -307,40 +323,48 @@
         {
           "drug": "Metformin Hydrochloride oral solution",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; immediate-release tablet form is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; immediate-release tablet form is preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Metformin Hydrochloride tablets (unspecified/other strengths outside the named 500/750/850/1000mg preferred set)",
           "outcome": "pa",
-          "reason": "PDL lists a separate 'METFORMIN HYDROCHLORIDE TABS' entry as NON_PREFERRED distinct from the specifically named 500MG/750MG/850MG/1000MG preferred listing -- likely a strength or NDC-level distinction",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): PDL lists a separate 'METFORMIN HYDROCHLORIDE TABS' entry as not preferred distinct from the specifically named 500MG/750MG/850MG/1000MG preferred listing -- likely a strength or NDC-level distinction",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Metformin Hydrochloride ER Modified Release tablets",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; the specifically named ER 500mg/750mg preferred product uses a different (osmotic-alternative) release technology",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; the specifically named ER 500mg/750mg preferred product uses a different (osmotic-alternative) release technology",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Metformin Hydrochloride ER Osmotic tablets",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: MISC' section (PDF page 27): 'METFORMIN HYDROCHLORIDE SOLN NON_PREFERRED', 'METFORMIN HYDROCHLORIDE TABS NON_PREFERRED', 'METFORMIN HYDROCHLORIDE 500MG, 750MG, 850MG, 1000MG TABS PREFERRED', 'METFORMIN HYDROCHLORIDE ER MODIFIED RELEASE TB24 NON_PREFERRED', 'METFORMIN HYDROCHLORIDE ER OSMOTIC TB24 NON_PREFERRED', 'METFORMIN HYDROCHLORIDE ER 500MG, 750MG TB24 PREFERRED'. All statuses read verbatim. The PDL's own list format has two separate 'METFORMIN HYDROCHLORIDE TABS' line items with different PDL status -- one generic non_preferred entry and one specifically-dosed (500/750/850/1000mg) preferred entry -- suggesting the distinction is by strength or manufacturer NDC rather than by brand/generic; this nuance is flagged as an open question rather than resolved, since the PDL format doesn't provide enough detail to say definitively which specific NDCs fall in the non-preferred bucket. Representative sig/plain-language directions for standard metformin dosing are standard FDA label guidance, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: MISC' section (PDF page 27): 'METFORMIN HYDROCHLORIDE SOLN non-preferred', 'METFORMIN HYDROCHLORIDE TABS non-preferred', 'METFORMIN HYDROCHLORIDE 500MG, 750MG, 850MG, 1000MG TABS PREFERRED', 'METFORMIN HYDROCHLORIDE ER MODIFIED RELEASE TB24 non-preferred', 'METFORMIN HYDROCHLORIDE ER OSMOTIC TB24 non-preferred', 'METFORMIN HYDROCHLORIDE ER 500MG, 750MG TB24 PREFERRED'. All statuses read verbatim. The PDL's own list format has two separate 'METFORMIN HYDROCHLORIDE TABS' line items with different PDL status -- one generic non_preferred entry and one specifically-dosed (500/750/850/1000mg) preferred entry -- suggesting the distinction is by strength or manufacturer NDC rather than by brand/generic; this nuance is flagged as an open question rather than resolved, since the PDL format doesn't provide enough detail to say definitively which specific NDCs fall in the non-preferred bucket. Representative sig/plain-language directions for standard metformin dosing are standard FDA label guidance, inferred (the PDL lists only drug/form/status, not dosing).",
       "sourceIds": [
         "il-medicaid-diabetes-source-2026-07-07"
       ],
@@ -387,7 +411,7 @@
         {
           "drug": "Rybelsus (oral semaglutide)",
           "outcome": "pa",
-          "reason": "listed PREFERRED_WITH_PA on the PDL -- covered as an oral option but requires prior authorization even though it is the preferred oral agent",
+          "reason": "Requires prior authorization even though it is the preferred oral agent on the PDL; covered as an oral option",
           "sourceIds": [
             "il-medicaid-diabetes-source-2026-07-07"
           ],
@@ -405,40 +429,48 @@
         {
           "drug": "Ozempic (semaglutide injectable solution)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; Trulicity/Liraglutide are the preferred injectables",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Trulicity/Liraglutide are the preferred injectables",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Mounjaro (tirzepatide)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Byetta (exenatide, brand)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Exenatide (generic)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (brand, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)' section (PDF page 24): 'TRULICITY SOAJ PREFERRED', 'BYETTA SOPN NON_PREFERRED', 'EXENATIDE SOPN NON_PREFERRED', 'LIRAGLUTIDE SOPN PREFERRED', 'VICTOZA SOPN PREFERRED', 'OZEMPIC SOPN NON_PREFERRED', 'OZEMPIC TABS PREFERRED_WITH_PA', 'RYBELSUS TABS PREFERRED_WITH_PA', 'MOUNJARO SOAJ NON_PREFERRED'. All statuses read verbatim from the raw PDF text extraction. IMPORTANT CAVEAT: the line 'OZEMPIC TABS PREFERRED_WITH_PA' is almost certainly a text-extraction artifact -- Ozempic (semaglutide) is FDA-approved only as an injectable solution/pen, not a tablet; this is very likely the extractor concatenating adjacent list rows rather than a real distinct PDL line item, with the genuine oral semaglutide entry being 'RYBELSUS TABS PREFERRED_WITH_PA' immediately following it. Both are reported here as-extracted rather than silently corrected, since a direct re-read of the raw text confirms the string appears exactly this way in the source; treat the 'OZEMPIC TABS' line with caution and prefer the Rybelsus entry as authoritative for oral semaglutide. No weight-management-labeled GLP-1s (Wegovy, Zepbound) appear anywhere in the 150-page document -- confirmed by a full-document search for both terms returning zero matches, consistent with a Medicaid FFS PDL scoped to diabetes indications. Representative strength/sig/plain-language directions for Trulicity are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)' section (PDF page 24): 'TRULICITY SOAJ PREFERRED', 'BYETTA SOPN non-preferred', 'EXENATIDE SOPN non-preferred', 'LIRAGLUTIDE SOPN PREFERRED', 'VICTOZA SOPN PREFERRED', 'OZEMPIC SOPN non-preferred', 'OZEMPIC TABS preferred with PA', 'RYBELSUS TABS preferred with PA', 'MOUNJARO SOAJ non-preferred'. All statuses read verbatim from the raw PDF text extraction. IMPORTANT CAVEAT: the line 'OZEMPIC TABS preferred with PA' is almost certainly a text-extraction artifact -- Ozempic (semaglutide) is FDA-approved only as an injectable solution/pen, not a tablet; this is very likely the extractor concatenating adjacent list rows rather than a real distinct PDL line item, with the genuine oral semaglutide entry being 'RYBELSUS TABS preferred with PA' immediately following it. Both are reported here as-extracted rather than silently corrected, since a direct re-read of the raw text confirms the string appears exactly this way in the source; treat the 'OZEMPIC TABS' line with caution and prefer the Rybelsus entry as authoritative for oral semaglutide. No weight-management-labeled GLP-1s (Wegovy, Zepbound) appear anywhere in the 150-page document -- confirmed by a full-document search for both terms returning zero matches, consistent with a Medicaid FFS PDL scoped to diabetes indications. Representative strength/sig/plain-language directions for Trulicity are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
       "sourceIds": [
         "il-medicaid-diabetes-source-2026-07-07"
       ],
@@ -485,24 +517,28 @@
         {
           "drug": "Dapagliflozin (generic)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; brand Farxiga is the preferred dapagliflozin product",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Farxiga is the preferred dapagliflozin product",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Steglatro (ertugliflozin)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (brand, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' section (PDF pages 27-28): 'INVOKANA TABS PREFERRED', 'DAPAGLIFLOZIN TABS NON_PREFERRED' (end of page 27), then page 28: 'FARXIGA TABS PREFERRED', 'JARDIANCE TABS PREFERRED', 'STEGLATRO TABS NON_PREFERRED'. All statuses read verbatim -- all three major brand SGLT2 inhibitors (Jardiance, Farxiga, Invokana) are clean-preferred while the generic dapagliflozin and Steglatro are non-preferred. Jardiance (empagliflozin) was selected as the representative preferred pick since it has the broadest cardiorenal-outcomes labeling among the three preferred agents per the class definition's cardiorenal-benefit framing; Illinois HFS itself does not single out one of the three as 'the' top pick -- all three brands are equally preferred. Representative strength/sig/plain-language directions for Jardiance 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' section (PDF pages 27-28): 'INVOKANA TABS PREFERRED', 'DAPAGLIFLOZIN TABS non-preferred' (end of page 27), then page 28: 'FARXIGA TABS PREFERRED', 'JARDIANCE TABS PREFERRED', 'STEGLATRO TABS non-preferred'. All statuses read verbatim -- all three major brand SGLT2 inhibitors (Jardiance, Farxiga, Invokana) are clean-preferred while the generic dapagliflozin and Steglatro are non-preferred. Jardiance (empagliflozin) was selected as the representative preferred pick since it has the broadest cardiorenal-outcomes labeling among the three preferred agents per the class definition's cardiorenal-benefit framing; Illinois HFS itself does not single out one of the three as 'the' top pick -- all three brands are equally preferred. Representative strength/sig/plain-language directions for Jardiance 10mg are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
       "sourceIds": [
         "il-medicaid-diabetes-source-2026-07-07"
       ],
@@ -528,7 +564,7 @@
       },
       "preferredRestriction": null,
       "boglActive": true,
-      "boglNote": "For basal insulin, brand Lantus (vial and Solostar pen) is PREFERRED while its own biosimilar/follow-on competitors (Basaglar, Semglee, Rezvoglar, Toujeo) are NON_PREFERRED -- an inverted BOGL favoring the original brand over biosimilars. For rapid-acting, Humalog (brand) and generic Insulin Lispro/Insulin Aspart are PREFERRED while Novolog (brand) and several of its own follow-on products (Admelog, Fiasp, Lyumjev, Merilog, Kirsty) are NON_PREFERRED.",
+      "boglNote": "For basal insulin, brand Lantus (vial and Solostar pen) is preferred while its own biosimilar/follow-on competitors (Basaglar, Semglee, Rezvoglar, Toujeo) are non-preferred -- an inverted BOGL favoring the original brand over biosimilars. For rapid-acting, Humalog (brand) and generic Insulin Lispro/Insulin Aspart are preferred while Novolog (brand) and several of its own follow-on products (Admelog, Fiasp, Lyumjev, Merilog, Kirsty) are non-preferred.",
       "alternatives": [
         {
           "drug": "Insulin Degludec (generic and FlexTouch brand-name device)",
@@ -605,136 +641,168 @@
         {
           "drug": "Basaglar (insulin glargine biosimilar, KwikPen/Tempo Pen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; brand Lantus is the preferred glargine product",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Lantus is the preferred glargine product",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Semglee / Insulin Glargine-yfgn (biosimilar, Soln and pen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Rezvoglar (insulin glargine biosimilar KwikPen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Toujeo / Toujeo Max Solostar (insulin glargine U-300)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Tresiba (brand insulin degludec, Soln and FlexTouch)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; generic Insulin Degludec is preferred instead",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Insulin Degludec is preferred instead",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Novolog (brand insulin aspart, Soln/FlexPen/PenFill, incl. Relion versions)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; generic Insulin Aspart is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Insulin Aspart is preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Merilog (insulin aspart biosimilar/follow-on, Soln and pen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Kirsty (insulin aspart biosimilar/follow-on, Soln and pen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Fiasp (faster-acting insulin aspart, PenFill/PumpCart/Soln/FlexTouch)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Admelog (insulin lispro follow-on, Soln and Solostar)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; brand Humalog/generic Insulin Lispro are preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Humalog/generic Insulin Lispro are preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Lyumjev (faster-acting insulin lispro, Soln/KwikPen/Tempo Pen)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Apidra (insulin glulisine, Soln and Solostar)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Novolin R / Novolin N / Novolin 70/30 (brand and ReliOn versions)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; Humulin equivalents are preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Humulin equivalents are preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Novolog Mix 70/30 (premixed, brand and ReliOn)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Afrezza (inhaled insulin powder)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Humalog Tempo Pen",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED despite Humalog KwikPen/Soln being preferred -- device-specific restriction",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred despite Humalog KwikPen/Soln being preferred -- device-specific restriction",
           "sourceIds": [
-            "il-medicaid-diabetes-source-2026-07-07"
+            "il-medicaid-diabetes-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (brand, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INSULIN' section (PDF pages 24-26, spanning the tail of page 24 through page 26): basal glargine block -- 'LANTUS SOLN PREFERRED', 'BASAGLAR KWIKPEN SOPN NON_PREFERRED', 'BASAGLAR TEMPO PEN SOPN NON_PREFERRED', 'INSULIN GLARGINE MAX SOLOSTAR SOPN NON_PREFERRED', 'INSULIN GLARGINE SOLOSTAR SOPN NON_PREFERRED', 'LANTUS SOLOSTAR SOPN PREFERRED', 'TOUJEO MAX SOLOSTAR SOPN NON_PREFERRED', 'TOUJEO SOLOSTAR SOPN NON_PREFERRED', 'REZVOGLAR KWIKPEN SOPN NON_PREFERRED', 'INSULIN GLARGINE-YFGN SOLN NON_PREFERRED', 'SEMGLEE SOLN NON_PREFERRED', 'INSULIN GLARGINE-YFGN SOPN NON_PREFERRED', 'SEMGLEE SOPN NON_PREFERRED'; degludec block -- 'INSULIN DEGLUDEC SOLN PREFERRED', 'TRESIBA SOLN NON_PREFERRED', 'INSULIN DEGLUDEC FLEXTOUCH SOPN PREFERRED', 'TRESIBA FLEXTOUCH SOPN NON_PREFERRED'; detemir -- 'LEVEMIR SOLN PREFERRED', 'LEVEMIR FLEXPEN SOPN PREFERRED'; rapid-acting aspart -- 'INSULIN ASPART SOLN PREFERRED', 'NOVOLOG SOLN NON_PREFERRED', 'INSULIN ASPART FLEXPEN SOPN PREFERRED', 'NOVOLOG FLEXPEN SOPN NON_PREFERRED', 'MERILOG SOLN NON_PREFERRED', 'KIRSTY SOLN/SOPN NON_PREFERRED', 'FIASP [all forms] NON_PREFERRED'; rapid-acting lispro -- 'HUMALOG SOCT PREFERRED', 'ADMELOG SOLN NON_PREFERRED', 'HUMALOG SOLN PREFERRED', 'INSULIN LISPRO SOLN PREFERRED', 'HUMALOG JUNIOR KWIKPEN SOPN PREFERRED', 'HUMALOG KWIKPEN [100u and 200u] SOPN PREFERRED', 'HUMALOG TEMPO PEN SOPN NON_PREFERRED', 'INSULIN LISPRO JUNIOR/KWIKPEN SOPN PREFERRED', 'LYUMJEV [all forms] NON_PREFERRED'; glulisine -- 'APIDRA SOLN/SOLOSTAR NON_PREFERRED' (no preferred glulisine alternative found); short-acting human -- 'HUMULIN R SOLN PREFERRED', 'HUMULIN R U-500 (CONCENTRATED) SOLN PREFERRED', 'NOVOLIN R [Soln, ReliOn] NON_PREFERRED', 'HUMULIN R U-500 KWIKPEN SOPN PREFERRED', 'NOVOLIN R FLEXPEN [and ReliOn] SOPN NON_PREFERRED'; NPH/intermediate -- 'HUMULIN N KWIKPEN SUPN PREFERRED', 'NOVOLIN N [FlexPen, ReliOn] SUPN NON_PREFERRED', 'HUMULIN N SUSP PREFERRED', 'NOVOLIN N [Susp, ReliOn] NON_PREFERRED'; premixed -- 'HUMALOG MIX 50/50 KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 KWIKPEN SUPN PREFERRED', 'INSULIN LISPRO PROTAMINE/INSULIN LISPRO KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 SUSP PREFERRED', 'HUMULIN 70/30 KWIKPEN SUPN PREFERRED', 'HUMULIN 70/30 SUSP PREFERRED', 'NOVOLIN 70/30 [FlexPen, Susp, ReliOn] NON_PREFERRED', 'INSULIN ASPART PROTAMINE/INSULIN ASPART [FlexPen, Susp] NON_PREFERRED', 'NOVOLOG MIX 70/30 [FlexPen, Susp, ReliOn] NON_PREFERRED'; and inhaled -- 'AFREZZA POWD NON_PREFERRED'. All statuses read verbatim off the PDL across this multi-page insulin section. Lantus was selected as the representative preferred basal agent since it is the most commonly cited long-acting basal insulin and is unambiguously the top brand-preferred pick with its own biosimilars restricted; Illinois HFS covers multiple additional preferred basal/rapid families (Degludec, Levemir, Humalog/Lispro, Humulin) as clean alternatives. Representative strength/sig/plain-language directions for Lantus Solostar are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIDIABETICS: INSULIN' section (PDF pages 24-26, spanning the tail of page 24 through page 26): basal glargine block -- 'LANTUS SOLN PREFERRED', 'BASAGLAR KWIKPEN SOPN non-preferred', 'BASAGLAR TEMPO PEN SOPN non-preferred', 'INSULIN GLARGINE MAX SOLOSTAR SOPN non-preferred', 'INSULIN GLARGINE SOLOSTAR SOPN non-preferred', 'LANTUS SOLOSTAR SOPN PREFERRED', 'TOUJEO MAX SOLOSTAR SOPN non-preferred', 'TOUJEO SOLOSTAR SOPN non-preferred', 'REZVOGLAR KWIKPEN SOPN non-preferred', 'INSULIN GLARGINE-YFGN SOLN non-preferred', 'SEMGLEE SOLN non-preferred', 'INSULIN GLARGINE-YFGN SOPN non-preferred', 'SEMGLEE SOPN non-preferred'; degludec block -- 'INSULIN DEGLUDEC SOLN PREFERRED', 'TRESIBA SOLN non-preferred', 'INSULIN DEGLUDEC FLEXTOUCH SOPN PREFERRED', 'TRESIBA FLEXTOUCH SOPN non-preferred'; detemir -- 'LEVEMIR SOLN PREFERRED', 'LEVEMIR FLEXPEN SOPN PREFERRED'; rapid-acting aspart -- 'INSULIN ASPART SOLN PREFERRED', 'NOVOLOG SOLN non-preferred', 'INSULIN ASPART FLEXPEN SOPN PREFERRED', 'NOVOLOG FLEXPEN SOPN non-preferred', 'MERILOG SOLN non-preferred', 'KIRSTY SOLN/SOPN non-preferred', 'FIASP [all forms] non-preferred'; rapid-acting lispro -- 'HUMALOG SOCT PREFERRED', 'ADMELOG SOLN non-preferred', 'HUMALOG SOLN PREFERRED', 'INSULIN LISPRO SOLN PREFERRED', 'HUMALOG JUNIOR KWIKPEN SOPN PREFERRED', 'HUMALOG KWIKPEN [100u and 200u] SOPN PREFERRED', 'HUMALOG TEMPO PEN SOPN non-preferred', 'INSULIN LISPRO JUNIOR/KWIKPEN SOPN PREFERRED', 'LYUMJEV [all forms] non-preferred'; glulisine -- 'APIDRA SOLN/SOLOSTAR non-preferred' (no preferred glulisine alternative found); short-acting human -- 'HUMULIN R SOLN PREFERRED', 'HUMULIN R U-500 (CONCENTRATED) SOLN PREFERRED', 'NOVOLIN R [Soln, ReliOn] non-preferred', 'HUMULIN R U-500 KWIKPEN SOPN PREFERRED', 'NOVOLIN R FLEXPEN [and ReliOn] SOPN non-preferred'; NPH/intermediate -- 'HUMULIN N KWIKPEN SUPN PREFERRED', 'NOVOLIN N [FlexPen, ReliOn] SUPN non-preferred', 'HUMULIN N SUSP PREFERRED', 'NOVOLIN N [Susp, ReliOn] non-preferred'; premixed -- 'HUMALOG MIX 50/50 KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 KWIKPEN SUPN PREFERRED', 'INSULIN LISPRO PROTAMINE/INSULIN LISPRO KWIKPEN SUPN PREFERRED', 'HUMALOG MIX 75/25 SUSP PREFERRED', 'HUMULIN 70/30 KWIKPEN SUPN PREFERRED', 'HUMULIN 70/30 SUSP PREFERRED', 'NOVOLIN 70/30 [FlexPen, Susp, ReliOn] non-preferred', 'INSULIN ASPART PROTAMINE/INSULIN ASPART [FlexPen, Susp] non-preferred', 'NOVOLOG MIX 70/30 [FlexPen, Susp, ReliOn] non-preferred'; and inhaled -- 'AFREZZA POWD non-preferred'. All statuses read verbatim off the PDL across this multi-page insulin section. Lantus was selected as the representative preferred basal agent since it is the most commonly cited long-acting basal insulin and is unambiguously the top brand-preferred pick with its own biosimilars restricted; Illinois HFS covers multiple additional preferred basal/rapid families (Degludec, Levemir, Humalog/Lispro, Humulin) as clean alternatives. Representative strength/sig/plain-language directions for Lantus Solostar are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
       "sourceIds": [
         "il-medicaid-diabetes-source-2026-07-07"
       ],

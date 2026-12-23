@@ -268,6 +268,22 @@
       "type": "payer",
       "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "il-hfs-pharmacy-handbook-p200",
+      "label": "Handbook for Providers of Pharmacy Services, Chapter P-200 (issued March 2016), topic P-204.2 Preferred Drug List",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/p200.pdf",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "il-hfs-pa-resumption-2025-04",
+      "label": "Provider notice: Resuming Pharmacy Prior Authorization System April 29, 2025",
+      "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
+      "type": "gov",
+      "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -311,48 +327,58 @@
         {
           "drug": "ProAir RespiClick (albuterol, breath-actuated)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL; generic Albuterol Sulfate HFA is the preferred rescue inhaler",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL; generic Albuterol Sulfate HFA is the preferred rescue inhaler",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Ventolin HFA",
           "outcome": "pa",
-          "reason": "brand-name albuterol HFA listed NON_PREFERRED; generic Albuterol Sulfate HFA is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand-name albuterol HFA listed as not preferred; generic Albuterol Sulfate HFA is preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Albuterol Sulfate syrup",
           "outcome": "pa",
-          "reason": "oral syrup form listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): oral syrup form listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Albuterol Sulfate tablets",
           "outcome": "pa",
-          "reason": "oral tablet form listed NON_PREFERRED; inhaled route is standard for rescue use",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): oral tablet form listed as not preferred; inhaled route is standard for rescue use",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Levalbuterol (all forms: nebulizer, HCl nebulizer, tartrate HFA, Xopenex HFA)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED across every form on the PDL; single-isomer albuterol offers no proven clinical advantage over racemic albuterol for this payer's coverage purposes",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred across every form on the PDL; single-isomer albuterol offers no proven clinical advantage over racemic albuterol for this payer's coverage purposes",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS Preferred Drug List effective July 1, 2026 (fetched PDF, 150 pages). The 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: BETA ADRENERGICS' section spans PDF pages 10-11: 'ALBUTEROL SULFATE HFA AERS PREFERRED', 'VENTOLIN HFA AERS NON_PREFERRED', 'ALBUTEROL SULFATE NEBU PREFERRED', 'ALBUTEROL SULFATE SYRP NON_PREFERRED', 'ALBUTEROL SULFATE TABS NON_PREFERRED', 'PROAIR RESPICLICK AEPB NON_PREFERRED' (start of page 11), plus all Levalbuterol entries (nebu, HCl nebu, tartrate HFA, Xopenex HFA) marked NON_PREFERRED. Preferred/non-preferred status is confirmed verbatim from the PDL. The representative strength (90 mcg/actuation), sig, and plain-language directions are standard FDA-labeled albuterol HFA dosing, not stated in the PDL itself (the PDL lists only drug name/form/PDL status, no dosing detail) -- so those specific fields are inferred from standard prescribing information, while the preferred/non-preferred determination itself is verified.",
+      "verificationNote": "Read directly from the Illinois HFS Preferred Drug List effective July 1, 2026 (fetched PDF, 150 pages). The 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: BETA ADRENERGICS' section spans PDF pages 10-11: 'ALBUTEROL SULFATE HFA AERS PREFERRED', 'VENTOLIN HFA AERS non-preferred', 'ALBUTEROL SULFATE NEBU PREFERRED', 'ALBUTEROL SULFATE SYRP non-preferred', 'ALBUTEROL SULFATE TABS non-preferred', 'PROAIR RESPICLICK AEPB non-preferred' (start of page 11), plus all Levalbuterol entries (nebu, HCl nebu, tartrate HFA, Xopenex HFA) marked non-preferred. Preferred/non-preferred status is confirmed verbatim from the PDL. The representative strength (90 mcg/actuation), sig, and plain-language directions are standard FDA-labeled albuterol HFA dosing, not stated in the PDL itself (the PDL lists only drug name/form/PDL status, no dosing detail) -- so those specific fields are inferred from standard prescribing information, while the preferred/non-preferred determination itself is verified.",
       "sourceIds": [
         "il-medicaid-inhalers-source-2026-07-07"
       ],
@@ -427,40 +453,48 @@
         {
           "drug": "QVAR RediHaler",
           "outcome": "pa",
-          "reason": "brand beclomethasone HFA listed NON_PREFERRED; generic Beclomethasone Dipropionate HFA is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): brand beclomethasone HFA listed as not preferred; generic Beclomethasone Dipropionate HFA is preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Pulmicort suspension (brand budesonide nebulizer)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; generic Budesonide suspension is preferred",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; generic Budesonide suspension is preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Alvesco (ciclesonide)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Asmanex HFA aerosol",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; Asmanex Twisthaler (dry powder) is the preferred mometasone formulation",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; Asmanex Twisthaler (dry powder) is the preferred mometasone formulation",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (brand, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: STEROID INHALANTS' section (PDF pages 12-13, labeled at end of page 12): 'PULMICORT FLEXHALER AEPB PREFERRED', 'BUDESONIDE SUSP PREFERRED', 'PULMICORT SUSP NON_PREFERRED', 'ALVESCO AERS NON_PREFERRED', 'ARNUITY ELLIPTA AEPB PREFERRED', 'FLUTICASONE FUROATE ELLIPTA AEPB PREFERRED', 'FLUTICASONE PROPIONATE DISKUS AEPB PREFERRED', 'FLUTICASONE PROPIONATE HFA AERO PREFERRED', 'ASMANEX TWISTHALER [120/14/30/60 METERED DOSES] AEPB PREFERRED', 'ASMANEX HFA AERO NON_PREFERRED', and on page 10 'BECLOMETHASONE DIPROPIONATE HFA AERS PREFERRED' / 'QVAR REDIHALER AERB NON_PREFERRED'. All preferred/non-preferred determinations are verbatim from the PDL. Representative strength/sig/plain-language directions are standard FDA-labeled Pulmicort Flexhaler dosing, inferred since the PDL itself lists only drug/form/status, not dosing.",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: STEROID INHALANTS' section (PDF pages 12-13, labeled at end of page 12): 'PULMICORT FLEXHALER AEPB PREFERRED', 'BUDESONIDE SUSP PREFERRED', 'PULMICORT SUSP non-preferred', 'ALVESCO AERS non-preferred', 'ARNUITY ELLIPTA AEPB PREFERRED', 'FLUTICASONE FUROATE ELLIPTA AEPB PREFERRED', 'FLUTICASONE PROPIONATE DISKUS AEPB PREFERRED', 'FLUTICASONE PROPIONATE HFA AERO PREFERRED', 'ASMANEX TWISTHALER [120/14/30/60 METERED DOSES] AEPB PREFERRED', 'ASMANEX HFA AERO non-preferred', and on page 10 'BECLOMETHASONE DIPROPIONATE HFA AERS PREFERRED' / 'QVAR REDIHALER AERB non-preferred'. All preferred/non-preferred determinations are verbatim from the PDL. Representative strength/sig/plain-language directions are standard FDA-labeled Pulmicort Flexhaler dosing, inferred since the PDL itself lists only drug/form/status, not dosing.",
       "sourceIds": [
         "il-medicaid-inhalers-source-2026-07-07"
       ],
@@ -486,7 +520,7 @@
       },
       "preferredRestriction": null,
       "boglActive": true,
-      "boglNote": "Symbicort (brand) is PREFERRED while the generic Budesonide/Formoterol Fumarate Dihydrate aerosol is listed NON_PREFERRED -- an inverted BOGL pattern for this specific combination. Similarly Advair Diskus and Advair HFA (brand fluticasone/salmeterol) are PREFERRED while generic Fluticasone Propionate/Salmeterol (both Diskus and HFA forms) and authorized-generic Wixela Inhub are NON_PREFERRED.",
+      "boglNote": "Symbicort (brand) is preferred while the generic Budesonide/Formoterol Fumarate Dihydrate aerosol is listed non-preferred -- an inverted BOGL pattern for this specific combination. Similarly Advair Diskus and Advair HFA (brand fluticasone/salmeterol) are preferred while generic Fluticasone Propionate/Salmeterol (both Diskus and HFA forms) and authorized-generic Wixela Inhub are non-preferred.",
       "alternatives": [
         {
           "drug": "AirDuo RespiClick 55/14, 113/14, 232/14 (fluticasone/salmeterol)",
@@ -528,73 +562,91 @@
         {
           "drug": "Fluticasone Propionate/Salmeterol (generic Diskus and HFA)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; brand Advair is the preferred agent under this payer's inverted BOGL for this molecule",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Advair is the preferred agent under this payer's inverted BOGL for this molecule",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Wixela Inhub (fluticasone/salmeterol authorized generic)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Breo Ellipta / Fluticasone Furoate-Vilanterol Ellipta",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Stiolto Respimat (tiotropium/olodaterol, LAMA/LABA)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Breztri Aerosphere (budesonide/glycopyrrolate/formoterol triple therapy)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol triple therapy)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Bevespi Aerosphere",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Duaklir Pressair",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Breyna (budesonide/formoterol generic aerosol)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
@@ -609,7 +661,7 @@
       "stepTherapy": null,
       "tier": "PDL-preferred (brand, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ADRENERGIC COMBINATIONS' section (PDF page 10): 'BUDESONIDE/FORMOTEROL FUMARATE DIHYDRATE AERO NON_PREFERRED', 'SYMBICORT AERO PREFERRED', 'BEVESPI AEROSPHERE AERO NON_PREFERRED', 'ADVAIR DISKUS AEPB PREFERRED', 'AIRDUO RESPICLICK 113/14, 232/14, 55/14 AEPB PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL AEPB NON_PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL DISKUS AEPB NON_PREFERRED', 'WIXELA INHUB AEPB NON_PREFERRED', 'ADVAIR HFA AERO PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL HFA AERO NON_PREFERRED', 'BREO ELLIPTA AEPB NON_PREFERRED', 'FLUTICASONE FUROATE/VILANTEROL ELLIPTA AEPB NON_PREFERRED', 'AIRSUPRA AERO PREFERRED', 'DULERA AERO PREFERRED', 'STIOLTO RESPIMAT AERS NON_PREFERRED', 'ANORO ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM/VILANTEROL ELLIPTA AEPB PREFERRED', 'BREZTRI AEROSPHERE AERO NON_PREFERRED', 'TRELEGY ELLIPTA AEPB NON_PREFERRED', and (page 10-11 boundary) 'DUAKLIR PRESSAIR AEPB NON_PREFERRED', 'BREYNA AERO NON_PREFERRED'. All preferred/non-preferred statuses read verbatim. The inverted brand-preferred pattern (Symbicort, Advair brand over their own generics) is unusual but explicitly what the PDL states -- confirmed twice by re-reading the raw text. Strength/sig/plain-language directions for Symbicort 160/4.5 are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: PDL p.10 lists budesonide/formoterol aerosol NON_PREFERRED and Symbicort PREFERRED]",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ADRENERGIC COMBINATIONS' section (PDF page 10): 'BUDESONIDE/FORMOTEROL FUMARATE DIHYDRATE AERO non-preferred', 'SYMBICORT AERO PREFERRED', 'BEVESPI AEROSPHERE AERO non-preferred', 'ADVAIR DISKUS AEPB PREFERRED', 'AIRDUO RESPICLICK 113/14, 232/14, 55/14 AEPB PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL AEPB non-preferred', 'FLUTICASONE PROPIONATE/SALMETEROL DISKUS AEPB non-preferred', 'WIXELA INHUB AEPB non-preferred', 'ADVAIR HFA AERO PREFERRED', 'FLUTICASONE PROPIONATE/SALMETEROL HFA AERO non-preferred', 'BREO ELLIPTA AEPB non-preferred', 'FLUTICASONE FUROATE/VILANTEROL ELLIPTA AEPB non-preferred', 'AIRSUPRA AERO PREFERRED', 'DULERA AERO PREFERRED', 'STIOLTO RESPIMAT AERS non-preferred', 'ANORO ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM/VILANTEROL ELLIPTA AEPB PREFERRED', 'BREZTRI AEROSPHERE AERO non-preferred', 'TRELEGY ELLIPTA AEPB non-preferred', and (page 10-11 boundary) 'DUAKLIR PRESSAIR AEPB non-preferred', 'BREYNA AERO non-preferred'. All preferred/non-preferred statuses read verbatim. The inverted brand-preferred pattern (Symbicort, Advair brand over their own generics) is unusual but explicitly what the PDL states -- confirmed twice by re-reading the raw text. Strength/sig/plain-language directions for Symbicort 160/4.5 are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: PDL p.10 lists budesonide/formoterol aerosol non-preferred and Symbicort PREFERRED]",
       "sourceIds": [
         "il-medicaid-inhalers-source-2026-07-07"
       ],
@@ -663,64 +715,78 @@
         {
           "drug": "Umeclidinium Ellipta (generic monotherapy form)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED; brand Incruse Ellipta is the preferred umeclidinium monotherapy product",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred; brand Incruse Ellipta is the preferred umeclidinium monotherapy product",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Yupelri (revefenacin nebulizer solution)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED on the PDL",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred on the PDL",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Tudorza Pressair (aclidinium)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Duaklir Pressair (aclidinium/formoterol)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Stiolto Respimat (tiotropium/olodaterol)",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Breztri Aerosphere",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         },
         {
           "drug": "Trelegy Ellipta",
           "outcome": "pa",
-          "reason": "listed NON_PREFERRED",
+          "reason": "Prior approval required (HFS pharmacy handbook P-204.2): listed as not preferred",
           "sourceIds": [
-            "il-medicaid-inhalers-source-2026-07-07"
+            "il-medicaid-inhalers-source-2026-07-07",
+            "il-hfs-pharmacy-handbook-p200",
+            "il-hfs-pa-resumption-2025-04"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "PDL-preferred (brand or generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ANTICHOLINERGICS' section (PDF page 10): 'TUDORZA PRESSAIR AEPB NON_PREFERRED', 'IPRATROPIUM BROMIDE SOLN PREFERRED', 'ATROVENT HFA AERS PREFERRED', 'IPRATROPIUM BROMIDE HFA AERS PREFERRED' (these last three are short-acting, not LAMA), 'YUPELRI NEBU NON_PREFERRED', 'SPIRIVA RESPIMAT AERS PREFERRED', 'SPIRIVA HANDIHALER CAPS PREFERRED', 'TIOTROPIUM BROMIDE CAPS PREFERRED', 'INCRUSE ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM ELLIPTA AEPB NON_PREFERRED', plus Anoro Ellipta/Umeclidinium-Vilanterol PREFERRED and Duaklir/Stiolto/Breztri/Trelegy NON_PREFERRED from the adjacent combinations section (page 10). All statuses read verbatim off the PDL. This class is FDA-indicated for COPD maintenance (per the class definition provided), not asthma monotherapy -- the PDL does not separately flag indication-based restrictions for LAMA agents, so no class-wide step therapy beyond the preferred/non-preferred split is noted. Strength/sig/plain-language directions for Spiriva Respimat 2.5mcg are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: the generic tiotropium is the HandiHaler capsule, which cannot be swapped for Respimat]",
+      "verificationNote": "Read directly from the Illinois HFS PDL effective July 1, 2026, 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS: ANTICHOLINERGICS' section (PDF page 10): 'TUDORZA PRESSAIR AEPB non-preferred', 'IPRATROPIUM BROMIDE SOLN PREFERRED', 'ATROVENT HFA AERS PREFERRED', 'IPRATROPIUM BROMIDE HFA AERS PREFERRED' (these last three are short-acting, not LAMA), 'YUPELRI NEBU non-preferred', 'SPIRIVA RESPIMAT AERS PREFERRED', 'SPIRIVA HANDIHALER CAPS PREFERRED', 'TIOTROPIUM BROMIDE CAPS PREFERRED', 'INCRUSE ELLIPTA AEPB PREFERRED', 'UMECLIDINIUM ELLIPTA AEPB non-preferred', plus Anoro Ellipta/Umeclidinium-Vilanterol PREFERRED and Duaklir/Stiolto/Breztri/Trelegy non-preferred from the adjacent combinations section (page 10). All statuses read verbatim off the PDL. This class is FDA-indicated for COPD maintenance (per the class definition provided), not asthma monotherapy -- the PDL does not separately flag indication-based restrictions for LAMA agents, so no class-wide step therapy beyond the preferred/non-preferred split is noted. Strength/sig/plain-language directions for Spiriva Respimat 2.5mcg are standard FDA label dosing, inferred (not stated in the PDL). [Audit 2026-12-23: the generic tiotropium is the HandiHaler capsule, which cannot be swapped for Respimat]",
       "sourceIds": [
         "il-medicaid-inhalers-source-2026-07-07"
       ],
