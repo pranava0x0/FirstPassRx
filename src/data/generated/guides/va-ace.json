@@ -732,16 +732,18 @@
         },
         {
           "drug": "fosinopril sodium (generic)",
-          "note": "Preferred tier, no PA, no step therapy",
+          "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
           "sourceIds": [
-            "aetna-better-health-ace-source-2026-07"
+            "aetna-better-health-ace-source-2026-07",
+            "va-ace-va-pdl-criteria-2026-04-01"
           ]
         },
         {
           "drug": "quinapril HCl (generic)",
-          "note": "Preferred tier, no PA, no step therapy",
+          "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
           "sourceIds": [
-            "aetna-better-health-ace-source-2026-07"
+            "aetna-better-health-ace-source-2026-07",
+            "va-ace-va-pdl-criteria-2026-04-01"
           ]
         },
         {
@@ -753,9 +755,10 @@
         },
         {
           "drug": "trandolapril (generic)",
-          "note": "Preferred tier, no PA, no step therapy",
+          "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
           "sourceIds": [
-            "aetna-better-health-ace-source-2026-07"
+            "aetna-better-health-ace-source-2026-07",
+            "va-ace-va-pdl-criteria-2026-04-01"
           ]
         },
         {
@@ -819,7 +822,7 @@
       "stepTherapy": null,
       "tier": "Preferred",
       "verification": "verified",
-      "verificationNote": "Fetched the exact known source URL (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json) directly via curl with a browser user-agent; returned HTTP 200 with a 27 MB NDC-level JSON payload. The Profile_Information block confirms this is the correct, current document: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026 -- matching the known source description exactly. This is a flat NDC-level PDL export (no drug-class section headers), so the class was reconstructed by filtering all 102,529 Drug_Information records whose ndc_label_name starts with each ACE-inhibitor generic stem (lisinopril, enalapril, benazepril, ramipril, captopril, fosinopril, quinapril, trandolapril, moexipril, perindopril), excluding combination products (e.g. amlodipine-benazepril, benazepril-HCTZ). Verified directly from the data: lisinopril (670 NDCs), benazepril (171), fosinopril (72), quinapril (32), ramipril (122), trandolapril (21) tablets/capsules all carry drug_tier='Preferred' with prior_authorization=false and step_therapy=false across every matching NDC. Enalapril tablets are Preferred; the oral solution form is separately tagged State PDL Non-Preferred (formulation-specific, not a restriction on the standard tablet). Captopril, moexipril, and perindopril are 100% State PDL Non-Preferred across all matching NDCs, as are the checked brand names (Zestril, Altace, Accupril, Lotensin HCT) -- all with prior_authorization=false and step_therapy=false, confirming this PDL uses only two tiers (Preferred / State PDL Non-Preferred) with no PA or step-therapy flags anywhere in the ACE-inhibitor class. The formulary contains no separate 'tier level' label beyond these two literal strings, so the preferred-agent tier is reported verbatim as 'Preferred'. Sig/dosing text (10 mg once daily) is standard clinical dosing for lisinopril, not sourced from this document (the PDL lists NDC/tier/PA/step/quantity-limit flags only, no dosing instructions) -- marked partial for that field within an otherwise verified class read. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)]",
+      "verificationNote": "Fetched the exact known source URL (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json) directly via curl with a browser user-agent; returned HTTP 200 with a 27 MB NDC-level JSON payload. The Profile_Information block confirms this is the correct, current document: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026 -- matching the known source description exactly. This is a flat NDC-level PDL export (no drug-class section headers), so the class was reconstructed by filtering all 102,529 Drug_Information records whose ndc_label_name starts with each ACE-inhibitor generic stem (lisinopril, enalapril, benazepril, ramipril, captopril, fosinopril, quinapril, trandolapril, moexipril, perindopril), excluding combination products (e.g. amlodipine-benazepril, benazepril-HCTZ). Verified directly from the data: lisinopril (670 NDCs), benazepril (171), fosinopril (72), quinapril (32), ramipril (122), trandolapril (21) tablets/capsules all carry drug_tier='Preferred' with prior_authorization=false and step_therapy=false across every matching NDC. Enalapril tablets are Preferred; the oral solution form is separately tagged State PDL Non-Preferred (formulation-specific, not a restriction on the standard tablet). Captopril, moexipril, and perindopril are 100% State PDL Non-Preferred across all matching NDCs, as are the checked brand names (Zestril, Altace, Accupril, Lotensin HCT) -- all with prior_authorization=false and step_therapy=false, confirming this PDL uses only two tiers (Preferred / State PDL Non-Preferred) with no PA or step-therapy flags anywhere in the ACE-inhibitor class. The formulary contains no separate 'tier level' label beyond these two literal strings, so the preferred-agent tier is reported verbatim as 'Preferred'. Sig/dosing text (10 mg once daily) is standard clinical dosing for lisinopril, not sourced from this document (the PDL lists NDC/tier/PA/step/quantity-limit flags only, no dosing instructions) -- marked partial for that field within an otherwise verified class read. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: fosinopril, quinapril and trandolapril: Aetna's 11/1/2026 export says Preferred, the April PDL (p.18) says non-preferred. ACE inhibitors are an open class, where a plan may add preferred drugs (DMAS Pharmacy Manual Ch. IV p.12), so Aetna members are bound by Aetna's listing]",
       "sourceIds": [
         "aetna-better-health-ace-source-2026-07",
         "va-ace-va-pdl-criteria-2026-04-01"

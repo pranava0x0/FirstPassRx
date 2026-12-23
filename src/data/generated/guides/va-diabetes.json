@@ -436,6 +436,15 @@
       "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_VA_IND.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "va-diabetes-anthem-healthkeepers-plus-list",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file, linked from the Anthem HealthKeepers Plus FormularyNavigator search page)",
+      "publisher": "Anthem HealthKeepers Plus (HealthKeepers, Inc.) / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-07-21"
     }
   ],
   "glossary": [
@@ -644,21 +653,22 @@
       "alternatives": [
         {
           "drug": "Farxiga (dapagliflozin)",
+          "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
+          "sourceIds": [
+            "va-medicaid-ffs-pdl-2026",
+            "aetna-better-health-formulary-json-2026"
+          ]
+        },
+        {
+          "drug": "Generic dapagliflozin",
           "note": "On PDL, no PA; age limit and quantity limit apply",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-medicaid-ffs-pdl-2026",
+            "aetna-better-health-formulary-json-2026"
           ]
         }
       ],
       "paRequired": [
-        {
-          "drug": "Generic dapagliflozin",
-          "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
-          ],
-          "outcome": "pa",
-          "reason": "Service authorization required"
-        },
         {
           "drug": "Invokana (canagliflozin)",
           "sourceIds": [
@@ -687,9 +697,10 @@
       "stepTherapy": null,
       "tier": "PDL preferred brand, no PA · flat Medicaid copay",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document.",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026"
+        "va-medicaid-ffs-pdl-2026",
+        "aetna-better-health-formulary-json-2026"
       ],
       "coverageSourceIds": [
         "va-medicaid-ffs-pdl-2026"
@@ -697,7 +708,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -730,8 +741,9 @@
         },
         {
           "drug": "NovoLog / NovoLog ReliOn (brand)",
-          "note": "Brand also listed; no PA",
+          "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.50).",
           "sourceIds": [
+            "anthem-healthkeepers-plus-dmas-pdl-2026",
             "va-medicaid-ffs-pdl-2026"
           ]
         },
@@ -841,9 +853,10 @@
       "stepTherapy": null,
       "tier": "PDL preferred brand · flat Medicaid copay",
       "verification": "verified",
-      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA.",
+      "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA. [Audit 2026-12-23: brand NovoLog is non-preferred on the Virginia PDL (p.50); the 11/1/2026 Cardinal Care list and plan exports print it, so plans are left as their own lists say]",
       "sourceIds": [
-        "va-medicaid-ffs-pdl-2026"
+        "va-medicaid-ffs-pdl-2026",
+        "anthem-healthkeepers-plus-dmas-pdl-2026"
       ],
       "coverageSourceIds": [
         "va-medicaid-ffs-pdl-2026"
@@ -851,7 +864,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -1038,8 +1051,9 @@
       "alternatives": [
         {
           "drug": "Farxiga (dapagliflozin, brand)",
-          "note": "Preferred on PDL — brand only; generic dapagliflozin is non-preferred",
+          "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
           "sourceIds": [
+            "va-diabetes-anthem-healthkeepers-plus-list",
             "anthem-healthkeepers-plus-dmas-pdl-2026",
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026"
           ]
@@ -1064,17 +1078,17 @@
           "sourceIds": [
             "anthem-healthkeepers-plus-dmas-pdl-2026"
           ]
+        },
+        {
+          "drug": "Generic dapagliflozin",
+          "note": "On PDL, no PA; age limit and quantity limit apply",
+          "sourceIds": [
+            "va-diabetes-anthem-healthkeepers-plus-list",
+            "anthem-healthkeepers-plus-dmas-pdl-2026"
+          ]
         }
       ],
       "paRequired": [
-        {
-          "drug": "Generic dapagliflozin",
-          "sourceIds": [
-            "anthem-healthkeepers-plus-dmas-pdl-2026"
-          ],
-          "outcome": "pa",
-          "reason": "PA required"
-        },
         {
           "drug": "Invokana (canagliflozin)",
           "sourceIds": [
@@ -1103,10 +1117,11 @@
       "stepTherapy": "Closed class — any non-preferred SGLT2 inhibitor requires a service authorization documenting failure or intolerance of a preferred agent (routine PDL edits).",
       "tier": "PDL preferred brand · age edit 18+ and quantity limit; no tier system",
       "verification": "verified",
-      "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Oral Hypoglycemics Sodium Glucose Co-Transporter 2 Inhibitor — CLOSED CLASS' (p. 51): preferred Farxiga, Jardiance, Synjardy, Synjardy XR, Xigduo XR; non-preferred generic dapagliflozin, dapagliflozin-metformin ER, Inpefa, Invokana, Invokamet, Segluromet, Steglatro. Bexagliflozin (Brenzavvy) is not listed anywhere in the closed class. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, SGLT2 section, p. 26) matches: Farxiga and Jardiance listed with AL; QL only.",
+      "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Oral Hypoglycemics Sodium Glucose Co-Transporter 2 Inhibitor — CLOSED CLASS' (p. 51): preferred Farxiga, Jardiance, Synjardy, Synjardy XR, Xigduo XR; non-preferred generic dapagliflozin, dapagliflozin-metformin ER, Inpefa, Invokana, Invokamet, Segluromet, Steglatro. Bexagliflozin (Brenzavvy) is not listed anywhere in the closed class. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, SGLT2 section, p. 26) matches: Farxiga and Jardiance listed with AL; QL only. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
       "sourceIds": [
         "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
-        "anthem-healthkeepers-plus-dmas-pdl-2026"
+        "anthem-healthkeepers-plus-dmas-pdl-2026",
+        "va-diabetes-anthem-healthkeepers-plus-list"
       ],
       "coverageSourceIds": [
         "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
@@ -1115,7 +1130,7 @@
       "restrictionSourceIds": [
         "anthem-healthkeepers-plus-dmas-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -1446,7 +1461,7 @@
       "alternatives": [
         {
           "drug": "Farxiga (dapagliflozin)",
-          "note": "Covered brand; QL, PA only if age <18",
+          "note": "Service authorization required: brand Farxiga is not on Sentara's 10/26/2026 formulary; generic dapagliflozin is.",
           "sourceIds": [
             "sentara-community-formulary-2026q3",
             "sentara-community-va-cardinal-care-pdl-2026"
@@ -1503,7 +1518,7 @@
       "stepTherapy": null,
       "tier": "Brand tier · Medicaid formulary, no PA for adults (QL applies)",
       "verification": "verified",
-      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence]",
+      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence] [Audit 2026-12-23: Sentara's 10/26/2026 formulary (p.66) lists generic dapagliflozin only; SGLT2 is a closed class]",
       "sourceIds": [
         "sentara-community-formulary-2026q3",
         "sentara-community-va-cardinal-care-pdl-2026"
@@ -1515,7 +1530,7 @@
       "restrictionSourceIds": [
         "sentara-community-formulary-2026q3"
       ],
-      "lastReviewed": "2026-07-02",
+      "lastReviewed": "2026-12-23",
       "preferredPaRequired": false,
       "preferredPaConditional": true,
       "preferredRestriction": "PA for members under 10 years; quantity limit applies (Jardiance row, July-September 2026 formulary)."
@@ -1880,7 +1895,7 @@
       "alternatives": [
         {
           "drug": "Farxiga (dapagliflozin, brand)",
-          "note": "Preferred Tier 2, no PA — brand only; generic dapagliflozin carries PA",
+          "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
           "sourceIds": [
             "uhc-community-pdl-2026",
             "uhc-community-dmas-pdl-2026"
@@ -1909,18 +1924,17 @@
             "uhc-community-pdl-2026",
             "uhc-community-dmas-pdl-2026"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Generic dapagliflozin",
+          "note": "On PDL, no PA; age limit and quantity limit apply",
           "sourceIds": [
             "uhc-community-pdl-2026",
             "uhc-community-dmas-pdl-2026"
-          ],
-          "outcome": "pa",
-          "reason": "PA required (brand Farxiga preferred)"
-        },
+          ]
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Invokana (canagliflozin)",
           "sourceIds": [
@@ -1952,7 +1966,7 @@
       "stepTherapy": "The state PDL runs SGLT2 inhibitors as a closed class — any non-preferred agent requires a service authorization documenting failure or intolerance of a preferred agent.",
       "tier": "Tier 2 · preferred brand (quantity and age edits only)",
       "verification": "verified",
-      "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro.",
+      "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
       "sourceIds": [
         "uhc-community-dmas-pdl-2026",
         "uhc-community-pdl-2026"
@@ -1965,7 +1979,7 @@
         "uhc-community-dmas-pdl-2026",
         "uhc-community-pdl-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "uhc-community",
@@ -2324,7 +2338,7 @@
       "alternatives": [
         {
           "drug": "Farxiga (dapagliflozin)",
-          "note": "Preferred on PDL; quantity limit; no SA",
+          "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
           "sourceIds": [
             "aetna-better-health-formulary-json-2026",
             "aetna-better-health-dmas-pdl-2026"
@@ -2343,17 +2357,16 @@
           "sourceIds": [
             "aetna-better-health-dmas-pdl-2026"
           ]
+        },
+        {
+          "drug": "dapagliflozin (generic)",
+          "note": "On PDL, no PA; age limit and quantity limit apply",
+          "sourceIds": [
+            "aetna-better-health-formulary-json-2026"
+          ]
         }
       ],
       "paRequired": [
-        {
-          "drug": "dapagliflozin (generic)",
-          "sourceIds": [
-            "aetna-better-health-formulary-json-2026"
-          ],
-          "outcome": "pa",
-          "reason": "PA required"
-        },
         {
           "drug": "Invokana (canagliflozin)",
           "sourceIds": [
@@ -2383,7 +2396,7 @@
       "stepTherapy": null,
       "tier": "Preferred (state PDL) · quantity limit, no service authorization",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 (page 10). Jardiance and Farxiga are Preferred (both with quantity limits), as are the combos Synjardy/Synjardy XR and Xigduo XR on the state PDL; generic dapagliflozin, Invokana, and Steglatro are 'State PDL Non-Preferred'. Brenzavvy appears on neither document.",
+      "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 (page 10). Jardiance and Farxiga are Preferred (both with quantity limits), as are the combos Synjardy/Synjardy XR and Xigduo XR on the state PDL; generic dapagliflozin, Invokana, and Steglatro are 'State PDL Non-Preferred'. Brenzavvy appears on neither document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
       "sourceIds": [
         "aetna-better-health-dmas-pdl-2026",
         "aetna-better-health-formulary-json-2026"
@@ -2396,7 +2409,7 @@
         "aetna-better-health-dmas-pdl-2026",
         "aetna-better-health-formulary-json-2026"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "aetna-better-health",
