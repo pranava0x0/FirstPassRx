@@ -2,7 +2,7 @@ import { preferredLabel } from '../lib/medicationEntries.mjs'
 import { useState } from 'react'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
 import { useGuide } from '../lib/formulary'
-import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
+import { pickCash } from '../lib/cash'
 import { BoglBanner } from './BoglBanner'
 import { AppealAction, PrescribeOptions } from './PrescribeOptions'
 import { conditionalPaItem, coverageDenied, coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
@@ -32,11 +32,9 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
   const primarySource = coverageSources[0]
   const preferredRequest = preferredPaItem(record) ?? conditionalPaItem(record)
   const displayName = agent.brand ?? agent.inn
-  // The pick's strength picks the matching price and link (a 60 mg pick never shows a 30 mg price).
-  const costPlusHref = costPlusUrl(agent.inn, agent.strength)
-  const goodRxPoint = goodRxPrice(agent.inn, agent.strength)
-  const costPlusPoint = costPlusPrice(agent.inn, agent.strength)
-  const pricesAsOf = pricesCapturedAt(agent.inn)
+  // The pick's strength picks the matching price and link (a 60 mg pick never shows a 30 mg price),
+  // and a brand-over-generic pick never shows its generic's.
+  const cash = pickCash(record)
   const blocked = (record.paRequired ?? []).map((r) => r.drug)
   const firstRequest = record.paRequired.find((item) => item.outcome !== 'nonformulary')
   // "Request PA" in the header opens the first blocked drug's request in place. Scoped to this
@@ -139,13 +137,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </button>}
             </p>
           ) : null}
-          <CashPriceBoxes
-            goodRxHref={goodRxUrl(agent.inn, agent.strength)}
-            goodRx={goodRxPoint}
-            costPlusHref={costPlusHref}
-            costPlus={costPlusPoint}
-            capturedAt={pricesAsOf}
-          />
+          <CashPriceBoxes {...cash} />
           {onCompare && <button className="desk-action" onClick={()=>onCompare(preferredLabel(agent))}>Compare plans</button>}
           {/* Even the first-pass pick needs plan sign-off here: offer the PA request on it too. */}
           {preferredRequest && drugClass ? (

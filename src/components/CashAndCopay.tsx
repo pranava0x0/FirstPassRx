@@ -1,13 +1,16 @@
-import { cashNote, costPlusPrice, costPlusUrl, goodRxPrice, goodRxUrl, hasCashLinkRule, pricesCapturedAt } from '../lib/cash'
+import { brandCash, cashNote, costPlusPrice, costPlusUrl, goodRxPrice, goodRxUrl, hasCashLinkRule, pricesCapturedAt } from '../lib/cash'
 import { copayProgramFor } from '../lib/copayPrograms'
 
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
 
-export function CashBlock({ labels }: { labels: string[] }) {
+/** `brand`: a plan requires this product as the brand, so only the brand's own price may show. */
+export function CashBlock({ labels, brand }: { labels: string[]; brand?: string }) {
   // Cash prices key on the drug name; different labels can resolve to the same rule, so
   // de-duplicate by what is shown.
   const rows = new Map<string, { vendor: string; price: string; quantity: string; date: string | null; url: string; note?: string | null }>()
-  for (const label of labels) {
+  const brandOnly = brand ? brandCash(brand) : null
+  if (brand && brandOnly?.goodRx) rows.set('g', { vendor: 'GoodRx', price: money(brandOnly.goodRx.price), quantity: brandOnly.goodRx.quantity, date: brandOnly.goodRx.capturedAt ?? brandOnly.capturedAt, url: brandOnly.goodRxHref, note: cashNote(brand) })
+  for (const label of brand ? [] : labels) {
     if (!hasCashLinkRule(label)) continue
     // The label is also the strength: one that names another strength gets that strength's price or none.
     const g = goodRxPrice(label, label)
@@ -31,6 +34,13 @@ export function CashBlock({ labels }: { labels: string[] }) {
             </li>
           ))}
         </ul>
+      ) : brandOnly ? (
+        <p className="med-note">
+          No captured cash price for brand {brand}.{' '}
+          <a href={brandOnly.goodRxHref} target="_blank" rel="noopener noreferrer">
+            Check the brand on GoodRx ↗
+          </a>
+        </p>
       ) : (
         <p className="med-note">No captured cash price for these listings.</p>
       )}

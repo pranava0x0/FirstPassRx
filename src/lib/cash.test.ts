@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CASH_LINK_RULES, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
+import { CASH_LINK_RULES, brandCash, pickCash, cashNote, costPlusUrl, goodRxUrl, hasCashLinkRule, goodRxPrice, costPlusPrice, pricesCapturedAt, priceSuppressedByForm, strengthMismatch } from './cash'
+import { requiredBrand } from './requiredBrand'
 import { coveredCashNames, cashGapChanges } from './cashCoverage.mjs'
 import knownCashGaps from '../../scripts/data/cash-gaps.json'
 import costPlusSnapshot from '../data/costplus-prices.json'
@@ -886,5 +887,56 @@ describe('link-only glaucoma, finerenone and Exelon rules', () => {
     expect(costPlusUrl(name, name)).toBeNull()
     expect(goodRxPrice(name, name)).toBeNull()
     expect(costPlusPrice(name, name)).toBeNull()
+  })
+})
+
+describe('a brand-over-generic pick never shows its generic price', () => {
+  it('links Vivelle-Dot to the brand with no price (it showed the generic estradiol patch)', () => {
+    const inn = 'Estradiol transdermal patch (twice-weekly)'
+    const strength = '0.05 mg/day (twice-weekly patch)'
+    expect(goodRxPrice(inn, strength)?.price).toBeGreaterThan(0)
+    expect(pickCash({ boglActive: true, preferredAgent: { inn, brand: 'Vivelle-Dot', strength } })).toEqual({
+      goodRxHref: 'https://www.goodrx.com/vivelle-dot', goodRx: null, costPlusHref: null, costPlus: null, capturedAt: null,
+    })
+  })
+
+  it('keeps the generic price when the plan does not require the brand', () => {
+    const cash = pickCash({ boglActive: false, preferredAgent: { inn: 'Dapagliflozin', brand: 'Farxiga', strength: '10 mg' } })
+    expect(cash.goodRx).toEqual(goodRxPrice('Dapagliflozin', '10 mg'))
+  })
+
+  it.each(['Lantus', 'Prolia'])('shows the price captured for the %s brand itself', (brand) => {
+    expect(brandCash(brand).goodRx?.price).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ['Concerta', 'concerta'], ['Vyvanse', 'vyvanse'], ['Symbicort', 'symbicort'], ['Spiriva (HandiHaler / Respimat)', 'spiriva'],
+    ['VENTOLIN HFA', 'ventolin'], ['ADVAIR DISKUS / ADVAIR HFA', 'advair'], ['Xeljanz', 'xeljanz'], ['Climara', 'climara'],
+  ])('links %s to the brand page', (brand, slug) => {
+    const cash = brandCash(brand)
+    expect(cash.goodRxHref).toBe(`https://www.goodrx.com/${slug}`)
+    expect([cash.goodRx, cash.costPlus, cash.costPlusHref]).toEqual([null, null, null])
+  })
+
+  it('holds for every brand-over-generic pick in the dataset', () => {
+    // The only brands whose own price has been captured. Adding one means reading the vendor page.
+    const brandPriced = /\b(lantus|prolia)\b/i
+    const wrong: string[] = []
+    let checked = 0
+    for (const guide of guides) for (const record of guide.records) {
+      const brand = requiredBrand(record)
+      if (!record.boglActive) continue
+      if (!brand) {
+        expect(record.preferredAgent.brand).toMatch(/^generic\b/i)
+        continue
+      }
+      checked++
+      const cash = pickCash(record)
+      const page = new URL(cash.goodRxHref).pathname.slice(1).split('-')[0]!
+      if (cash.costPlus || cash.costPlusHref || (cash.goodRx && !brandPriced.test(brand)) || !brand.toLowerCase().includes(page))
+        wrong.push(`${guide.id}:${record.payerId}:${brand} -> ${cash.goodRxHref}`)
+    }
+    expect(checked).toBeGreaterThan(150)
+    expect(wrong).toEqual([])
   })
 })

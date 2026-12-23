@@ -170,3 +170,30 @@ describe('a pick some patients need approval for', () => {
     expect(line.closest('details')).toBeNull()
   })
 })
+
+describe('ResultCard cash on a brand-over-generic pick', () => {
+  it('shows the Vivelle-Dot brand link and none of the generic patch prices', () => {
+    const { container } = render(
+      <ResultCard
+        record={record({
+          classId: 'est-td',
+          boglActive: true,
+          boglNote: 'Brand preferred; the generic needs authorization.',
+          preferredAgent: {
+            ...record().preferredAgent,
+            inn: 'Estradiol transdermal patch (twice-weekly)',
+            brand: 'Vivelle-Dot',
+            genericAvailable: true,
+            strength: '0.05 mg/day (twice-weekly patch)',
+          },
+        })}
+        payer={payer}
+        panelId="panel"
+        labelId="label"
+      />,
+    )
+    expect(screen.getByRole('link', { name: /GoodRx/ })).toHaveAttribute('href', 'https://www.goodrx.com/vivelle-dot')
+    expect(screen.queryByRole('link', { name: /Cost\+/ })).toBeNull()
+    expect(container.querySelector('.price-box__amount')).toBeNull()
+  })
+})

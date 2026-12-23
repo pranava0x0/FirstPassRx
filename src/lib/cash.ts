@@ -1,3 +1,4 @@
+import { requiredBrand } from './requiredBrand.ts'
 import costPlusSnapshot from '../data/costplus-prices.json' with { type: 'json' }
 
 // Vendor URLs must use canonical medication names, not the clinical labels shown in the UI.
@@ -426,6 +427,10 @@ const COST_PLUS: { fetchedAt: string; paths: Record<string, CostPlusSnapshotEntr
 export interface CashLinkRule {
   matches: RegExp
   goodRxSlug: string
+  /** The brand whose OWN product this rule prices or links to. Set only when the captured price is
+   * the brand's (or the rule is a link-only brand page); every other price here is a generic's. A
+   * brand-over-generic pick reads cash from such a rule or shows a brand link with no price. */
+  brand?: RegExp
   /** Captured product form when the quantity label omits it. */
   capturedForm?: 'vaginal' | 'sublingual' | 'odt' | 'chewable'
   /** Equivalent labeled mass spellings, scoped to this captured product. */
@@ -740,6 +745,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /sofosbuvir.*velpatasvir(?!.*voxilaprevir)|epclusa/i,
     goodRxSlug: 'epclusa',
+    brand: /\bepclusa\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -787,6 +793,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // Uzedy, Perseris and Rykindo are other products: this rule is Risperdal Consta's price.
     matches: /^(?!.*(uzedy|perseris|rykindo)).*(risperidone.*(microsphere|extended-release injectable)|risperdal consta)/i,
     goodRxSlug: 'risperdal-consta',
+    brand: /\brisperdal consta\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -859,6 +866,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /ustekinumab-ttwe|pyzchiva/i,
     goodRxSlug: 'pyzchiva',
+    brand: /\bpyzchiva\b/i,
     pricesCapturedAt: '2026-10-22',
   },
   {
@@ -1427,6 +1435,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /climara/i,
     goodRxSlug: 'climara',
+    brand: /\bclimara\b/i,
     pricesCapturedAt: '2026-10-21',
   },
   {
@@ -2068,6 +2077,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     // fixed-dose combo (a GLP-1/insulin combo ~$600+, a different product) per code review.
     matches: /^(?!.*(lixisenatide|soliqua)).*(insulin glargine|glargin|lantus|basaglar|semglee|toujeo)/i,
     goodRxSlug: 'lantus',
+    brand: /\blantus\b/i,
     goodRxPrice: { price: 35.0, quantity: '30-day supply, 100 units/mL (Sanofi $35 program / GoodRx)' },
     pricesCapturedAt: '2026-07-09',
   },
@@ -2436,6 +2446,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches:
       /^(?!.*\bxgeva\b).*(?:\bdenosumab\b|\bprolia\b|\bjubbonti\b|\bwyost\b|\bstoboclo\b|\bosenvelt\b|\bconexxence\b|\bbomyntra\b|\bbildyos\b|\bbosaya\b|\benoby\b|\bospomyv\b|\bosvyrti\b|\bxbryk\b|\bjubereq\b|\bponlimsi\b|\bxtrenbo\b|\bbilprevda\b)/i,
     goodRxSlug: 'prolia',
+    brand: /\bprolia\b/i,
     goodRxPrice: { price: 1832.87, quantity: '1 syringe, 60mg/mL (osteoporosis dose; standard GoodRx price)' },
     pricesCapturedAt: '2026-08-02',
   },
@@ -3431,4 +3442,46 @@ export function cashNote(name: string): string | null {
 /** Whether this drug resolves to an explicit rule, vs. the generic fallback-slug guesser. */
 export function hasCashLinkRule(name: string): boolean {
   return cashLinkRule(name) !== undefined
+}
+
+/** What a preferred pick shows for cash: the two vendor links and whatever prices belong to them. */
+export interface PickCash {
+  goodRxHref: string
+  goodRx: PricePoint | null
+  costPlusHref: string | null
+  costPlus: PricePoint | null
+  capturedAt: string | null
+}
+
+// GoodRx pages sit at the brand's own name: the first of several listed, without device words.
+function brandSlug(brand: string): string {
+  const first = brand.split(/[/(]/)[0] ?? brand
+  return fallbackSlug(first.replace(/\b(diskus|hfa|handihaler|respimat|solostar)\b/gi, ''))
+}
+
+/** Cash for a product that must be bought as this brand: a price captured for the brand itself, or
+ * a link to the brand with no price. Never a generic's price, page or Cost Plus product. */
+export function brandCash(brand: string, strength?: string): PickCash {
+  if (cashLinkRule(brand)?.brand?.test(brand)) return nameCash(brand, strength)
+  return { goodRxHref: `https://www.goodrx.com/${brandSlug(brand)}`, goodRx: null, costPlusHref: null, costPlus: null, capturedAt: null }
+}
+
+function nameCash(name: string, strength?: string): PickCash {
+  return {
+    goodRxHref: goodRxUrl(name, strength),
+    goodRx: goodRxPrice(name, strength),
+    costPlusHref: costPlusUrl(name, strength),
+    costPlus: costPlusPrice(name, strength),
+    capturedAt: pricesCapturedAt(name),
+  }
+}
+
+/** Cash for a record's preferred pick. */
+export function pickCash(record: {
+  boglActive: boolean
+  preferredAgent: { inn: string; brand?: string | null; strength?: string }
+}): PickCash {
+  const { inn, strength } = record.preferredAgent
+  const brand = requiredBrand(record)
+  return brand ? brandCash(brand, strength) : nameCash(inn, strength)
 }
