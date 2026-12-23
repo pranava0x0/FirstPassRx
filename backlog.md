@@ -58,38 +58,20 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
-- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](docs/generic-switch-audit.md):
-  (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
-  1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
-  say "a generic is fine". Needs either a note per record or a card change (the card is in the
-  component owned by the tab session). (b) 27 records list generic rivaroxaban as covered with no
-  strength; only 2.5 mg and the suspension are sold. (c) The two Kaiser rivaroxaban picks stay
-  partial: the list prints one "rivaroxaban 1, 2" line with no strength or brand.
+- **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
+  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
 
-- **PR 54 review leftovers** (medium; 2026-12-22). Not fixed in that PR:
-  (a) 10 Meridian records outside the review say non-preferred needs PA (and il-doac says the
-  PDL legend says so; the legend does not). Meridian marks PA separately and no HFS page found
-  states the rule. Either source it or reword them as the other 223 Meridian lines read.
-  (b) NY, IL and PA Medicaid potassium cells stay "coverage not confirmed": no page says unlisted
-  classes are covered (Maryland's does). Pennsylvania's p.1 only says MCOs set PA for non-PDL drugs.
-  (c) Picks named "Spiriva (HandiHaler / Respimat)" carry `boglActive`; only the HandiHaler has a
-  generic. Split the device or drop the flag (also check il-inhalers aetna-better-health-il lama).
-  (d) va-potassium/uhc-community omits Pokonza (PA; QL, p.140); va-potassium/va-medicaid-ffs notes
-  cite p.111 for rows on p.112; UHC commercial antiplatelet cells omit Plavix (E, p.17).
-  (e) No cash rule matches potassium chloride, so no price shows.
-  (f) Sigs: tiotropium asthma dose does not name the 1.25 mcg inhaler; oxybutynin IR omits the
-  frail-elderly 2.5 mg start; omeprazole plain text says 4 to 8 weeks for heartburn (label: 4);
-  potassium ER says "swallow whole" though some labels allow splitting, and omits the
-  potassium-sparing diuretic contraindication; ciprofloxacin lacks the renal and tizanidine lines;
-  liothyronine 5 mcg covers only older or cardiac adults. About 130 distinct "standard label
-  dosing" sigs remain elsewhere.
-  (g) Prolia is `genericAvailable` on 38 picks; the products are biosimilars.
-  (h) The review did not reach ma-menopause/masshealth, ma-doac/masshealth, il-diabetes/molina-il
-  or ca-acid-reflux/kaiser-permanente-ca.
-  (i) PA guidance: aom-oral, ezetimibe, gepant-acute, serm, statin and stimulant-mph still say
-  "Commonly" on one source; a few entries still say "some plans" for one plan's rule; the
-  potassium-chloride sample asks for a packet other plans restrict; the liothyronine label gives no
-  combination dosing for the thyroid-t3-ndt sample; nizatidine supply is unchecked.
+- **Meridian Illinois follow-ups** (medium; 2026-12-22). The records now cite the July 1, 2026 list,
+  whose legend says non-preferred drugs require PA. Open: (a) `scripts/source_rows.py` has no reader
+  for this list (0 rows), so `audit-cells` skips all 76 records; (b) the new list prints Yeztugo
+  (preferred), Pivya, Orlynvah and Blujepa (non-preferred), none of them in the guides.
+
+- **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
+  `statin` entries cite a document that does not support them; the Washington bone-density link is
+  dead (404). Not verified: the CGRP neurologist claim, the GLP-1 A1c 7.0-7.5 claim, the weight-loss
+  comorbidity and 5/10/15% claims, and the nizatidine supply remark.
+
+- **Medicaid potassium in NY, IL and PA stays unconfirmed** (low). Their PDLs do not list the class.
 
 - **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
   jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,

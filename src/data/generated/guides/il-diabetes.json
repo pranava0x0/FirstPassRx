@@ -77,9 +77,9 @@
       "name": "Meridian Health Plan (Illinois Medicaid MCO)",
       "shortName": "Meridian",
       "pbm": "Envolve Pharmacy Solutions (Centene)",
-      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
+      "formularyUrl": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
       "sourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "productName": "Meridian Health Plan of Illinois Preferred Drug List",
       "marketSegment": "medicaid-mco",
@@ -214,15 +214,6 @@
       "accessed": "2026-07-07"
     },
     {
-      "id": "meridian-diabetes-source-2026-07-07",
-      "label": "Meridian Health Plan of Illinois Preferred Drug List (Medicaid)",
-      "publisher": "Meridian Health Plan of Illinois (Centene) / Envolve Pharmacy Solutions",
-      "type": "payer",
-      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/Meridian_PDL_Dec24.pdf",
-      "effectiveDate": "2024-12-01",
-      "accessed": "2026-07-07"
-    },
-    {
       "id": "molina-il-diabetes-source-2026-07-07",
       "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
       "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
@@ -265,6 +256,14 @@
       "url": "https://uofi.box.com/s/bnr41bhwex0wl1nyytyr8t04843q9a8u",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-10-01"
+    },
+    {
+      "id": "meridian-pdl-2026-07",
+      "label": "Meridian Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "Meridian Health Plan of Illinois",
+      "type": "payer",
+      "url": "https://www.ilmeridian.com/content/dam/centene/meridian/il/pdf/IL_Meridian_Preferred_Drug_List_20260701.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [
@@ -1914,22 +1913,22 @@
         "sigShort": "500 mg QPM with meal",
         "plainSig": "One pill with your evening meal; your dose goes up slowly."
       },
-      "preferredRestriction": "Quantity limit (varies by strength: 2-5 EA/day for IR; 2-4 EA/day for ER)",
+      "preferredRestriction": "Preferred; QL 5, 3 and 2 per day for 500, 850 and 1000 mg IR; 4 and 2 per day for 500 and 750 mg ER. A separate 500/1000 mg ER row is listed as not preferred (PDL p. 31)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "glipizide-metformin hcl (combination)",
-          "note": "Preferred combination product; QL 3-4 EA/day depending on strength",
+          "note": "Preferred; QL 3 to 4 per day by strength (PDL p. 30)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "glyburide-metformin (combination)",
-          "note": "Preferred combination product; QL 3-4 EA/day depending on strength",
+          "note": "Preferred; QL 3 to 4 per day by strength (PDL p. 30)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
@@ -1937,58 +1936,59 @@
         {
           "drug": "GLUMETZA TB24 (metformin ER brand)",
           "outcome": "nonformulary",
-          "reason": "Routes to generic metformin hcl; PA required.",
+          "reason": "Non-formulary: benefit exception required (PDL p. 31)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "RIOMET SOLN (metformin oral solution brand)",
           "outcome": "nonformulary",
-          "reason": "Listed Non-Formulary (NF); QL 3 mL/day -- only tablet forms are preferred",
+          "reason": "Non-formulary: benefit exception required (PDL p. 31)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "metformin hcl SOLN PO (generic oral solution)",
-          "outcome": "nonformulary",
-          "reason": "QL 3 mL/day -- liquid form not preferred; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 31)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "metformin hcl TABS PO 625 MG",
-          "outcome": "nonformulary",
-          "reason": "(no restriction code shown) -- this specific strength/NDC is not preferred while 500/850/1000mg are; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 31)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "metformin hcl TB24 PO 500 MG / 1000 MG (certain NDCs)",
-          "outcome": "nonformulary",
-          "reason": "Two ER NDC entries at 500mg/1000mg are marked restricted while other 750mg and 500mg ER NDCs are Preferred -- reflects manufacturer/NDC-specific PDL entries rather than a strength-based rule; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 31)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIDIABETICS - Drugs to Regulate Blood Sugar' section, 'Biguanides' subsection, page 30 of the PDF (internal page label 26), effective/updated December 1, 2024. Confirmed metformin hcl immediate-release tablets (500mg, 850mg, 1000mg) and extended-release tablets (750mg, and one 500mg NDC) marked 'P' (Preferred) with quantity limits and Maintenance Product flag. Metformin 625mg tablets and certain other 500mg/1000mg ER NDCs are marked NP without further explanation in the source (likely different manufacturer NDCs). Glumetza (brand ER) and Riomet (brand oral solution) are marked NP/NF respectively, and generic metformin oral solution is also Non-Preferred. No PA is required for the preferred core metformin tablet strengths.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 30-31).",
       "sourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2002,81 +2002,75 @@
         "sigShort": "0.6 mg SC QD x1wk, then 1.2 mg",
         "plainSig": "One shot under the skin each day; the dose goes up after a week."
       },
-      "preferredRestriction": "Quantity limit on Victoza brand (0.3 mL/day); no restriction code shown on generic liraglutide entry",
+      "preferredRestriction": "Preferred; liraglutide and Victoza QL 0.3 mL per day (PDL p. 32)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "TRULICITY (dulaglutide, weekly injectable)",
-          "note": "Preferred, Maintenance Product; QL 0.072 mL/day across all pen strengths (0.75/1.5/3/4.5 mg)",
+          "note": "Preferred; QL 0.072 mL per day (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "RYBELSUS (oral semaglutide)",
-          "note": "Preferred but requires PA (3mg/14mg strength explicitly marked PA; a second Rybelsus entry shown P with no code)",
-          "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "OZEMPIC (injectable semaglutide, all dose strengths)",
-          "outcome": "nonformulary",
-          "reason": "All four Ozempic dose-strength NDCs (0.25/0.5mg, 1mg, 2mg) are listed restricted; PA required.",
+          "drug": "RYBELSUS (oral semaglutide)",
+          "outcome": "pa",
+          "reason": "Prior authorization required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "OZEMPIC (injectable semaglutide, all dose strengths)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "MOUNJARO (tirzepatide)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "BYDUREON BCISE (exenatide extended-release)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
-          "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BYETTA (exenatide immediate-release, both pen sizes)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "RYBELSUS (oral semaglutide) 3mg/14mg",
           "outcome": "pa",
-          "reason": "Preferred but explicitly flagged with PA requirement in the source",
+          "reason": "Prior authorization required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred generic/brand (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred generic/brand (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIDIABETICS' section, 'Incretin Mimetic Agents' subsection, pages 31-32 of the PDF (internal page labels 27-28), effective/updated December 1, 2024. Confirmed generic 'liraglutide' marked 'P' (Preferred, Maintenance Product) and brand VICTOZA also marked P with QL 0.3 mL/day. Trulicity (dulaglutide) marked P across all pen strengths with QL 0.072 mL/day. Rybelsus (oral semaglutide) 3mg/14mg strength explicitly marked 'P PA' (Preferred with PA required); a second Rybelsus line item is marked P with no code, which may reflect a different NDC/quantity not requiring PA -- flagged as PA-required overall out of caution since the more specific line item carries the PA code. Ozempic (all four dose NDCs), Mounjaro, Bydureon Bcise, and Byetta (both pen sizes) are all marked NP (Non-Preferred) with no PA-approval pathway noted in the extracted PDL text -- this is a real and notable coverage gap given Ozempic's market prominence.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 32). Rybelsus now has a single row marked PA, so both Rybelsus items are PA; Bydureon BCise is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2090,65 +2084,58 @@
         "sigShort": "10 mg QAM",
         "plainSig": "One pill each morning."
       },
-      "preferredRestriction": "Quantity limit (1 EA/day); Maintenance Product designation",
+      "preferredRestriction": "Preferred; QL 1 per day (PDL p. 34)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "INVOKANA (canagliflozin)",
-          "note": "Preferred; QL 1 EA/day, Maintenance Product",
+          "note": "Preferred; QL 1 per day (PDL p. 34)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "FARXIGA (dapagliflozin propanediol brand, one specific NDC)",
-          "note": "Preferred; QL 1 EA/day -- a second Farxiga NDC entry is listed Non-Formulary, so coverage is NDC-specific",
+          "note": "Preferred brand; QL 1 per day (PDL p. 34)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
           "drug": "dapagliflozin propanediol (generic)",
-          "outcome": "nonformulary",
-          "reason": "QL 1 EA/day -- unusually, the brand Farxiga (one NDC) is preferred over its own generic in this PDL; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34); brand Farxiga is Preferred",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "FARXIGA (second NDC entry)",
-          "outcome": "nonformulary",
-          "reason": "Listed Non-Formulary (NF); QL 1 EA/day -- inconsistent with the other Farxiga NDC entry marked Preferred, reflecting NDC-level distinctions in the source",
-          "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "STEGLATRO (ertugliflozin)",
-          "outcome": "nonformulary",
-          "reason": "QL 1 EA/day; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred brand (P); Maintenance Product (MP) designation applied",
+      "tier": "Preferred brand (P); maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIDIABETICS' section, 'Sodium-Glucose Co-Transporter 2 (SGLT2) Inhibitors' subsection, page 34 of the PDF (internal page label 30), effective/updated December 1, 2024. Confirmed JARDIANCE (brand empagliflozin, no generic exists) marked 'P' (Preferred) with QL 1 EA/day and Maintenance Product flag; INVOKANA (brand canagliflozin) also marked P; one FARXIGA NDC entry marked P while a second FARXIGA NDC entry and the generic dapagliflozin propanediol are both marked NF/NP respectively. This is a genuine brand-over-generic pattern (BOGL) for the Farxiga/dapagliflozin case since no generic empagliflozin or canagliflozin exists industry-wide, and the specific dapagliflozin generic is de-preferred relative to one brand NDC. Steglatro (ertugliflozin) is Non-Preferred.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (p. 34). The second Farxiga (Non-formulary) row is not printed in the July 2026 PDL.",
       "sourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "meridian",
@@ -2162,149 +2149,163 @@
         "sigShort": "SC inject per regimen (basal QD/BID; rapid-acting with meals)",
         "plainSig": "Give yourself the injection under the skin exactly as your doctor schedules it -- long-acting insulin usually once a day, fast-acting insulin usually at mealtimes."
       },
-      "preferredRestriction": "Quantity limit (typically 1-2 mL/day depending on product/vial vs pen)",
+      "preferredRestriction": "Preferred; QL 2 mL per day (lispro vial and 100 unit/mL pen, Lantus SoloStar) or 1 mL per day (Humulin vials); no limit printed for some other rows (PDL pp. 32-33)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "HUMALOG SOCT / SOLN IJ (vial, insulin lispro)",
-          "note": "Preferred; QL 2 mL/day for solution",
+          "note": "Preferred; QL 2 mL per day for the vial (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "HUMALOG MIX 50/50 and 75/25 SUSP (vial)",
-          "note": "Preferred; QL 1 mL/day -- vial forms preferred, KwikPen versions of the same mixes are Non-Preferred",
+          "note": "Preferred: Mix 75/25 vial (QL 1 mL per day) and both Mix KwikPens; a Mix 50/50 vial is not printed (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "HUMULIN 70/30 SUSP / HUMULIN N SUSP / HUMULIN R SOLN IJ (vials)",
-          "note": "Preferred; QL 1 mL/day -- vial forms preferred, KwikPen versions Non-Preferred",
+          "note": "Preferred vials, QL 1 mL per day; the 70/30 and N KwikPens are also Preferred (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "HUMULIN R U-500 (concentrated, vial and KwikPen)",
-          "note": "Preferred, Specialty Product designation, no PA",
+          "note": "Preferred KwikPen; a U-500 vial is not printed (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "LEVEMIR SOLN (vial, insulin detemir)",
-          "note": "Preferred; vial form preferred, FlexPen/FlexTouch pen versions Non-Preferred",
+          "note": "Preferred, vial and FlexPen (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "insulin lispro SOLN IJ (generic vial)",
-          "note": "Preferred; QL 2 mL/day",
+          "note": "Preferred; QL 2 mL per day (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "LANTUS SOLOSTAR (pen)",
+          "note": "Preferred; QL 2 mL per day (PDL p. 33)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "insulin aspart (unbranded FlexPen and vial)",
+          "note": "Preferred (PDL p. 33)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "insulin degludec (unbranded FlexTouch and vial)",
+          "note": "Preferred (PDL p. 33)",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "LANTUS SOLOSTAR (pen)",
-          "outcome": "nonformulary",
-          "reason": "Pen form listed restricted; QL 2 mL/day -- only the LANTUS SOLN vial form is Preferred; PA required.",
-          "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "TOUJEO SOLOSTAR / TOUJEO MAX SOLOSTAR (glargine U-300, pen)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "TRESIBA FLEXTOUCH / TRESIBA SOLN (degludec)",
-          "outcome": "nonformulary",
-          "reason": "Both pen and vial forms listed restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34); unbranded insulin degludec is Preferred (p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "NOVOLOG (all forms: FlexPen, PenFill, vial, Mix 70/30)",
-          "outcome": "nonformulary",
-          "reason": "Across all formulations -- generic insulin aspart is not preferred in this PDL; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34); unbranded insulin aspart FlexPen and vial are Preferred (p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "FIASP (all forms: FlexTouch, PenFill, PumpCart, vial)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "APIDRA (glulisine, SoloStar pen and vial)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "BASAGLAR KWIKPEN (glargine biosimilar, pen)",
-          "outcome": "nonformulary",
-          "reason": "QL 2 mL/day; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "SEMGLEE (YFGN) (glargine biosimilar, all forms)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 34)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "LYUMJEV (ultra-rapid lispro, all forms)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 33)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         },
         {
           "drug": "AFREZZA (inhaled insulin powder)",
-          "outcome": "nonformulary",
-          "reason": "Restricted; PA required.",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 32)",
           "sourceIds": [
-            "meridian-diabetes-source-2026-07-07"
+            "meridian-pdl-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred (P), predominantly vial forms; Maintenance Product (MP) designation applied",
+      "tier": "Preferred (P), vials and pens; maintenance product (MP)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Meridian Health Plan of Illinois PDL, 'ANTIDIABETICS' section, 'Insulin' subsection, pages 32-34 of the PDF (internal page labels 28-30), effective/updated December 1, 2024. Confirmed a clear pattern: vial forms of Humalog, Humulin (70/30, N, R, and U-500 concentrated), Lantus, and Levemir are marked 'P' (Preferred), while the corresponding pen/KwikPen/FlexPen/FlexTouch/SoloStar delivery-device versions of the SAME insulins are marked NP (Non-Preferred) -- e.g. LANTUS SOLN (vial) is P but LANTUS SOLOSTAR (pen) is NP. Generic insulin lispro solution is Preferred. Novolog, Fiasp, Apidra, Basaglar, Semglee, Lyumjev, Toujeo, Tresiba, and Afrezza are Non-Preferred across all delivery forms (no vial-preference exception). This vial-over-pen distinction is an important nuance for patient counseling: preferred coverage often requires using a vial + syringe rather than a pen device.",
+      "verificationNote": "Re-read against the 7/1/2026 PDL (pp. 32-34). Lantus SoloStar is now Preferred; unbranded insulin aspart and degludec, not preferred in the 2024 edition, are now Preferred and were added.",
       "sourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "coverageSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
       "restrictionSourceIds": [
-        "meridian-diabetes-source-2026-07-07"
+        "meridian-pdl-2026-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-22",
+      "preferredPaRequired": false
     },
     {
       "payerId": "molina-il",
@@ -2314,9 +2315,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "oral tablet 500 mg (also 850/1000 mg immediate release; 500/750 mg extended release 24hr)",
-        "sig": "Start 500 mg by mouth once daily with the evening meal; increase by 500 mg weekly; max 2,000 mg once daily (label).",
-        "sigShort": "500 mg QPM with meal",
-        "plainSig": "One pill with your evening meal; your dose goes up slowly."
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
       },
       "preferredRestriction": "Quantity limit of 5 EA per 1 day (500 mg IR); varies by strength",
       "boglActive": false,
@@ -2404,7 +2405,7 @@
       "stepTherapy": null,
       "tier": "Preferred generic - standard Medicaid formulary tier, no PA",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIDIABETICS section, 'BIGUANIDES' subclass, PDF page 67 (printed page 59) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed generic metformin hcl immediate-release tablets (500/750/850/1000 mg) and extended-release tablets (500/750 mg) listed Preferred with QL and max 90-day supply, no PA. Confirmed modified/osmotic ER formulations, oral solution, and the 625 mg strength Non-Preferred requiring PA. Combo products (sitagliptin-metformin, glipizide-metformin, glyburide-metformin) generic forms confirmed Preferred; brand JANUMET/JANUMET XR confirmed Non-Preferred/PA. All read verbatim.",
+      "verificationNote": "Read directly from the ANTIDIABETICS section, 'BIGUANIDES' subclass, PDF page 67 (printed page 59) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed generic metformin hcl immediate-release tablets (500/750/850/1000 mg) and extended-release tablets (500/750 mg) listed Preferred with QL and max 90-day supply, no PA. Confirmed modified/osmotic ER formulations, oral solution, and the 625 mg strength Non-Preferred requiring PA. Combo products (sitagliptin-metformin, glipizide-metformin, glyburide-metformin) generic forms confirmed Preferred; brand JANUMET/JANUMET XR confirmed Non-Preferred/PA. All read verbatim. [Audit 2026-12-23: The pick is an immediate-release tablet, but the directions were those for extended release]",
       "sourceIds": [
         "molina-il-diabetes-source-2026-07-07"
       ],
@@ -2420,35 +2421,28 @@
       "payerId": "molina-il",
       "classId": "glp1",
       "preferredAgent": {
-        "inn": "semaglutide (oral)",
-        "brand": "RYBELSUS",
+        "inn": "Dulaglutide",
+        "brand": "Trulicity",
         "genericAvailable": false,
-        "strength": "oral tablet 3 mg, 7 mg, or 14 mg",
-        "sig": "Take 1 tablet by mouth once daily on an empty stomach, at least 30 minutes before the first food, beverage, or other medication of the day, with no more than 4 oz of water",
-        "sigShort": "1 tab PO daily, empty stomach, 30min before food",
-        "plainSig": "Take one tablet first thing in the morning on an empty stomach, with a small sip of water, and wait at least 30 minutes before eating, drinking, or taking other pills."
+        "strength": "0.75 mg/0.5 mL single-dose pen",
+        "sig": "Inject 0.75 mg subcutaneously once weekly; may increase to 1.5 mg once weekly after at least 4 weeks if additional glycemic control is needed.",
+        "sigShort": "0.75 mg SC weekly",
+        "plainSig": "One shot under the skin once a week; your dose may go up after a month or more."
       },
-      "preferredRestriction": "PA required (documentation of diagnosis)",
+      "preferredRestriction": "No PA printed. The pharmacy claim needs a diagnosis code (Smart Edit). The 0.75 to 3 mg pens are limited to 2 mL per 28 days.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "TRULICITY subcutaneous solution auto-injector (dulaglutide) 0.75/1.5/3/4.5 mg/0.5ml",
-          "note": "Preferred, PA (diagnosis required with Smart Edit) - injectable weekly GLP-1",
-          "sourceIds": [
-            "molina-il-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "VICTOZA subcutaneous solution pen-injector (liraglutide) 18 mg/3ml",
-          "note": "Preferred, PA (diagnosis required with Smart Edit) - injectable daily GLP-1 brand",
+          "note": "Preferred, no PA printed; diagnosis code checked on the claim (Smart Edit). Daily injection.",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
         },
         {
           "drug": "liraglutide subcutaneous solution pen-injector 18 mg/3ml (generic)",
-          "note": "Preferred, PA (diagnosis required with Smart Edit) - generic daily injectable GLP-1",
+          "note": "Preferred, no PA printed; diagnosis code checked on the claim (Smart Edit). Daily generic injection.",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
@@ -2502,12 +2496,28 @@
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "RYBELSUS oral tablet (semaglutide)",
+          "outcome": "pa",
+          "reason": "Listed as preferred, but needs prior authorization",
+          "sourceIds": [
+            "molina-il-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "OZEMPIC oral tablet (semaglutide) 1.5/4/9 mg",
+          "outcome": "pa",
+          "reason": "Listed as preferred, but needs prior authorization",
+          "sourceIds": [
+            "molina-il-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred brand (no generic exists) - requires PA with diagnosis documentation",
+      "tier": "Preferred brand; diagnosis checked when the claim is filled",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIDIABETICS section, 'INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)' subclass, PDF page 73 (printed page 65) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. The source lists 'OZEMPIC ORAL TABLET 1.5 MG, 4 MG, 9 MG (semaglutide) Preferred PA' and 'RYBELSUS ORAL TABLET 14 MG, 3 MG, 7 MG (semaglutide) Preferred PA' as separate line items with identical Preferred/PA status - this is the source's own (likely mislabeled) entry conflating the Ozempic brand name with the oral tablet dosage form; oral semaglutide tablets are marketed exclusively as Rybelsus, so both entries are treated here as referring to oral semaglutide (Rybelsus), which requires PA. Injectable semaglutide (true Ozempic pen) is separately listed Non-Preferred/PA. Trulicity (dulaglutide) and Victoza/generic liraglutide confirmed Preferred with PA (diagnosis required via Smart Edit). Mounjaro, exenatide/Byetta, Soliqua, and Xultophy confirmed Non-Preferred requiring PA. The preferred agent itself (oral semaglutide) requires PA - captured in preferredRestriction.",
+      "verificationNote": "Read from the Molina Illinois drug list, October to December 2026 edition, PDF p.75. Liraglutide, Victoza and Trulicity are preferred with a diagnosis check (Smart Edit). Rybelsus and Ozempic tablets are preferred with PA. Ozempic pens, Mounjaro, exenatide, Byetta, Soliqua and Xultophy need PA. [Audit 2026-12-23: The earlier note said oral semaglutide is sold only as Rybelsus, which is out of date]",
       "sourceIds": [
         "molina-il-diabetes-source-2026-07-07"
       ],
@@ -2554,7 +2564,7 @@
         {
           "drug": "dapagliflozin propanediol oral tablet (generic) 5/10 mg",
           "outcome": "pa",
-          "reason": "The generic form is restricted while the brand Farxiga is preferred (unusual reverse-BOGL scenario, likely a formulary-file lag on a newly available generic); PA required.",
+          "reason": "Generic dapagliflozin needs prior authorization; brand Farxiga is preferred without it",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
@@ -2627,7 +2637,7 @@
       "stepTherapy": null,
       "tier": "Preferred brand - no PA required for single-agent Jardiance, Farxiga or Invokana",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIDIABETICS section, 'SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' subclass, PDF page 74 (printed page 66) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed FARXIGA, INVOKANA, and JARDIANCE (all brand, single-agent) listed Preferred with no PA and no other restriction. Confirmed generic dapagliflozin propanediol and STEGLATRO (ertugliflozin) Non-Preferred requiring PA, and all SGLT2 combination products (with DPP-4 inhibitors or metformin) Non-Preferred requiring PA regardless of brand. All read verbatim. [Audit 2026-12-22: generic dapagliflozin is sold since April 2026]",
+      "verificationNote": "Read directly from the ANTIDIABETICS section, 'SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS' subclass, PDF page 74 (printed page 66) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed FARXIGA, INVOKANA, and JARDIANCE (all brand, single-agent) listed Preferred with no PA and no other restriction. Confirmed generic dapagliflozin propanediol and STEGLATRO (ertugliflozin) Non-Preferred requiring PA, and all SGLT2 combination products (with DPP-4 inhibitors or metformin) Non-Preferred requiring PA regardless of brand. All read verbatim. [Audit 2026-12-22: generic dapagliflozin is sold since April 2026] [Audit 2026-12-23: The reason guessed at why the list does this]",
       "sourceIds": [
         "molina-il-diabetes-source-2026-07-07"
       ],
@@ -2651,9 +2661,9 @@
         "sigShort": "up to 10 units SC QD, titrate",
         "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
       },
-      "preferredRestriction": "Max 90-day supply per fill; pen form additionally QL 1.34 ML per day",
-      "boglActive": true,
-      "boglNote": "Both generic insulin glargine and brand LANTUS/LANTUS SOLOSTAR are listed Preferred with no PA for this specific product, while nearly every other brand basal/rapid insulin (Basaglar, Toujeo, Tresiba, Novolog, Humalog brand pens, Apidra, Fiasp, Lyumjev) requires PA - Lantus is the carved-out preferred basal brand rather than a class-wide BOGL policy.",
+      "preferredRestriction": "Up to a 90-day supply per fill; the Lantus pen is also limited to 1.34 mL per day. The unbranded glargine-yfgn pen is also preferred.",
+      "boglActive": false,
+      "boglNote": null,
       "alternatives": [
         {
           "drug": "insulin lispro injection solution / HUMALOG (brand, various pen forms) 100/200 unit/ml",
@@ -2665,13 +2675,6 @@
         {
           "drug": "insulin aspart injection solution / flexpen / penfill 100 unit/ml",
           "note": "Preferred, no PA - alternate rapid-acting insulin",
-          "sourceIds": [
-            "molina-il-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "insulin detemir / LEVEMIR (brand, flexpen and vial) 100 unit/ml",
-          "note": "Preferred, no PA - alternate basal insulin",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
@@ -2693,6 +2696,13 @@
         {
           "drug": "insulin lispro prot & lispro (75-25 / 50-50 mix) / HUMALOG MIX",
           "note": "Preferred, no PA - premixed rapid/intermediate insulin",
+          "sourceIds": [
+            "molina-il-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "insulin glargine-yfgn pen (unbranded)",
+          "note": "Preferred, no PA; basal insulin",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
@@ -2772,9 +2782,9 @@
           ]
         },
         {
-          "drug": "insulin glargine-yfgn (biosimilar) subcutaneous solution",
+          "drug": "insulin glargine-yfgn vial (biosimilar)",
           "outcome": "pa",
-          "reason": "Glargine biosimilar; PA required.",
+          "reason": "The vial needs prior authorization; the unbranded pen does not",
           "sourceIds": [
             "molina-il-diabetes-source-2026-07-07"
           ]
@@ -2813,9 +2823,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred brand/generic - standard Medicaid formulary tier, no PA for Lantus/generic glargine and the other listed preferred insulins",
+      "tier": "Preferred; no PA for Lantus, the unbranded glargine-yfgn pen or the other preferred insulins",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIDIABETICS section, 'HUMAN INSULIN' subclass, PDF pages 69-73 (printed pages 61-65) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed generic insulin glargine, LANTUS, LANTUS SOLOSTAR, generic/brand insulin lispro (Humalog family), generic/brand insulin aspart, generic/brand insulin detemir (Levemir), generic insulin degludec, and the Humulin N/70-30/R human insulin family all listed Preferred with max-90-day-supply limits and no PA. Confirmed Basaglar, Toujeo, Tresiba brand, Novolog family, Admelog, Apidra, Fiasp family, Lyumjev family, insulin glargine-yfgn biosimilar, Afrezza, Kirsty, Merilog, and the Novolin/RELION human insulin brand family all Non-Preferred requiring PA. All read verbatim across the full multi-page insulin listing.",
+      "verificationNote": "Read from the Molina Illinois drug list, October to December 2026 edition, PDF pp.71-74. Lantus, the unbranded glargine-yfgn pen, insulin degludec, insulin aspart, insulin lispro, Humalog and Humulin are preferred. Basaglar, Toujeo, Tresiba, Novolog, the glargine-yfgn vial and Novolin need PA. [Audit 2026-12-23: The earlier note named an unbranded glargine line the current list does not print]",
       "sourceIds": [
         "molina-il-diabetes-source-2026-07-07"
       ],
