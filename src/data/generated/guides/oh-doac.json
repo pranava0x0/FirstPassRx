@@ -201,26 +201,19 @@
     {
       "classId": "doac-anticoagulant",
       "preferredAgent": {
-        "inn": "rivaroxaban",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "20 mg oral tablet (standard label dosing for atrial fibrillation; strength not printed on list)",
-        "sig": "Atrial fibrillation: 20 mg by mouth once daily with the evening meal (15 mg if CrCl 15-50 mL/min). DVT/PE treatment: 15 mg twice daily with food for 21 days, then 20 mg once daily (label).",
-        "sigShort": "20 mg QPM with meal",
-        "plainSig": "One pill a day with your evening meal."
+        "inn": "apixaban",
+        "brand": "Eliquis",
+        "genericAvailable": false,
+        "strength": "5 mg",
+        "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID",
+        "plainSig": "One pill twice a day; do not skip doses."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Quantity limit applies",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier 2 QL",
+      "tier": "Tier 3",
       "alternatives": [
-        {
-          "drug": "ELIQUIS (apixaban) oral tablet",
-          "note": "Tier 3 QL, no PA (page 17); no generic apixaban listed",
-          "sourceIds": [
-            "anthem-oh-newtopics-2026-10"
-          ]
-        },
         {
           "drug": "ELIQUIS oral tablet soluble / sprinkle / starter pack",
           "note": "Tier 3 QL, no PA (page 17)",
@@ -248,12 +241,19 @@
           "sourceIds": [
             "anthem-oh-newtopics-2026-10"
           ]
+        },
+        {
+          "drug": "rivaroxaban tablet 2.5 mg (generic)",
+          "note": "Tier 2; the only strength sold as a generic as of December 2026, so it does not cover a 10, 15 or 20 mg prescription",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
         }
       ],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read page 17 (Direct Factor Xa Inhibitors). Generic rivaroxaban oral tablet is Tier 2 QL, no PA; the lowest DOAC tier listed. Eliquis and Xarelto brands are Tier 3 QL with no PA. Dabigatran (Pradaxa) and edoxaban (Savaysa) do not appear. Strength and sig are standard label dosing for AF.",
+      "verificationNote": "Read page 17 (Direct Factor Xa Inhibitors). Generic rivaroxaban oral tablet is Tier 2 QL, no PA; the lowest DOAC tier listed. Eliquis and Xarelto brands are Tier 3 QL with no PA. Dabigatran (Pradaxa) and edoxaban (Savaysa) do not appear. Strength and sig are standard label dosing for AF. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: only the 2.5 mg rivaroxaban tablet is sold as a generic, and the generic row is not the 20 mg brand row, so the pick is Eliquis]",
       "sourceIds": [
         "anthem-oh-newtopics-2026-10"
       ],

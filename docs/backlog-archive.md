@@ -4,6 +4,17 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
 
 ## Closed in the 2026-12-22 burndown
 
+- **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
+  (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
+  (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity
+  requirement: `ak-sleep-anxiety` and `ak-bph` (AK Medicaid dora, bph-pde5), `nc-sleep-anxiety` and
+  `tn-sleep-anxiety` (Medicaid dora), `id-immunology` Medicaid il17-il23, `pa-osteoporosis` Highmark
+  iv-bisphosphonate. (2) `pa-oab` Highmark oxybutynin pick is "Tier 3 / Non-Formulary Drug" yet shows
+  no barrier. (3) Fourteen picks name a brand their own `paRequired` restricts; check VA Medicaid
+  metformin 500 mg and VA UHC ipratropium HFA first. Check each against its source.
+  **Impact: high. Effort: medium.**
+  *Closed 2026-12-22:* four picks flagged PA (the two Alaska ones already were); Highmark PA now picks oxybutynin 5 mg (Tier 1) from the smooth muscle relaxant class page; 14 picks corrected from their sources, except Washington Lantus, where the pen pick and the vial PA item are both right.
+
 - **Review leftovers from PR #49, round 1.** (2026-12-22) (1) Idaho Mavyret is recorded with no PA,
   but the only criteria text beside the two preferred hepatitis C drugs is a link to the HCV PA
   form (PDL p. 22): read the form and decide. (2) North Dakota, Montana and Wyoming step-therapy
@@ -41,6 +52,83 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   prescriber must write) were blocked to scripts and need the in-app browser.
   **Impact: medium. Effort: low.**
   **Closed 2026-12-22:** (1) Wisconsin Praluent and Repatha need PA even when preferred (ForwardHealth Update 2024-16 p.26). (2) Nebraska's key reads "CL - Prior Authorization / Class Criteria apply" (PDL p.2); no official text says whether every CL drug needs a submitted request, so the recorded reading (PA only where criteria ask for a trial or form) stands. (3) Alaska's adopted 7 AAC 120.112(7)(B) was read on akleg.gov: it speaks of brands with a generic equivalent and does not spell out what an off-list generic needs (a05bf5c).
+
+- **Review NC common-six findings before further expansion** (high; 2026-11-29).
+  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
+  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
+  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
+  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
+  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
+  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
+  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
+  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
+  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
+  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
+  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
+  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
+  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
+  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
+  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
+  arguments fail before extraction/output. Reviewed removals now require an explicit collection
+  for ambiguous labels; bad batches fail without partial writes.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* Blue Cross NC prednisone 5 mg/5 mL moved to step therapy (Restricted Access, PDF p.23). Re-run: 325 OK, 4 mismatches, 9 not found, 89 ambiguous, 0 skipped. All four mismatches are audit matching faults (capsule vs tablet, Cardura brand vs generic, tadalafil vs the pulmonary-hypertension product); UHC NC azithromycin tablet and Voquezna are already partial.
+
+- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
+  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
+  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
+  keeping sibling-product statements separate; no clinical claim was changed. Review exact
+  products/policies rather than accepting all.
+  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
+  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
+  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
+  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
+  **Closed 2026-12-22:** *Closed 2026-12-22:* MassHealth doxycycline rows split as the list prints them; Tirosint-SOL is no longer flagged. Re-run: MA 24 not found and 1 mismatch, AL 16 and 0, DC 13 and 0. The five CareFirst misses are printed in the list and already recorded correctly; the Alabama ones are non-PDL picks or the PDL's 'Voquenza' spelling; the Massachusetts ones are unlisted brands covered by the List's page 2 rule. Ambiguous matches were read by row text only, not each against its page.
+
+- **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
+  2026-11-29). From the PR #38 clinical review: omeprazole 40 mg for gastric ulcer, furosemide
+  patient text, "do not stop suddenly" on oral steroids, levothyroxine spacing from calcium and
+  iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
+  spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
+  nothing wrong is on screen; they must be right before the copy-sig control returns.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* rows rewritten from current labels and applied in all 30 states (895 records).
+
+- **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
+  These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
+  and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
+  them: omeprazole 20 mg is given for "ulcer healing" (label gastric ulcer dose is 40 mg);
+  furosemide's patient text says "one pill in the morning" against a 20 to 80 mg sig; steroid
+  patient text has no "do not stop suddenly"; levothyroxine has no 4-hour spacing from calcium,
+  iron and antacids; vonoprazan's short text gives 20 mg for 8 weeks to everyone; liothyronine
+  reads as a 25 mcg monotherapy start; doxycycline and ciprofloxacin omit cation spacing;
+  doxycycline tablet picks say "capsule" in nine cells.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* same change: gastric ulcer 40 mg, furosemide patient text, steroid taper warning, levothyroxine spacing, vonoprazan by indication, liothyronine as sole therapy only, cation spacing for doxycycline, ciprofloxacin and levofloxacin, 'pill' instead of 'capsule' for doxycycline. 25 picks in these topics still match no row and keep the gatherer's sig.
+
+- **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
+  `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
+  DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
+  re-check the thresholds. **Impact: medium. Effort: medium.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 19 sourced; progestogen stays a class-level summary (the only policy found covers a combination product). Sample-patient doses were not re-checked against labels.
+
+- **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
+  triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
+  Effort: medium.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 34 classes added (80 in all); pcab and potassium-chloride have no policy source. Many rest on one plan (mostly Ohio and Pennsylvania); sample-patient doses were not re-checked against labels.
+
+- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
+  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
+  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
+  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
+  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
+  and state requirements; do not treat approval as immediate substitutability or savings.
+  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
+  brands or other-molecule switches require clinician review and separate sourced criteria.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/generic-switch-audit.md](generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
+
+- **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
+  NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
+  clopidogrel classes for each (one small batch per state from the documents already archived),
+  so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 20 guides added. Highmark, and Medicaid plans whose PDL has no potassium class, are partial. Aetna Virginia prints no PA on Plavix while the state PDL lists it as not preferred.
 
 ## Archived 2026-12-22 (54 entries)
 

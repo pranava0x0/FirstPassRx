@@ -58,56 +58,39 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
-- **Tab-review data fixes, first batch after PR 52.** (2026-12-22) Evidence: `review-tabs/logic.md`
-  (P1-2, P2-3) under `data-gathering/overnight-2026-12-22/` in the other session's worktree.
-  (1) Set `preferredPaRequired: true` where the restriction is a trial or medical-necessity
-  requirement: `ak-sleep-anxiety` and `ak-bph` (AK Medicaid dora, bph-pde5), `nc-sleep-anxiety` and
-  `tn-sleep-anxiety` (Medicaid dora), `id-immunology` Medicaid il17-il23, `pa-osteoporosis` Highmark
-  iv-bisphosphonate. (2) `pa-oab` Highmark oxybutynin pick is "Tier 3 / Non-Formulary Drug" yet shows
-  no barrier. (3) Fourteen picks name a brand their own `paRequired` restricts; check VA Medicaid
-  metformin 500 mg and VA UHC ipratropium HFA first. Check each against its source.
-  **Impact: high. Effort: medium.**
+- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](docs/generic-switch-audit.md):
+  (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
+  1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
+  say "a generic is fine". Needs either a note per record or a card change (the card is in the
+  component owned by the tab session). (b) 27 records list generic rivaroxaban as covered with no
+  strength; only 2.5 mg and the suspension are sold. (c) The two Kaiser rivaroxaban picks stay
+  partial: the list prints one "rivaroxaban 1, 2" line with no strength or brand.
 
-- **PA guidance: cite a plan policy for the 20 class-level entries.** (2026-12-14) 
-  `src/data/pa-guidance.json` classes with `sources: []` (SSRIs, SNRIs, OAB, menopause HT,
-  DORA/z-drugs and others) show as "class-level summary". Find one real payer policy each and
-  re-check the thresholds. **Impact: medium. Effort: medium.**
-- **PA guidance for the other 34 classes.** (2026-12-14) Antibiotics, PPIs, thyroid, SABA,
-  triptans and the rest have no "what reviewers look for" entry yet. **Impact: low-medium.
-  Effort: medium.**
-- **Label-sig rows still to write, each needing a Sonnet fact-check before it ships** (high;
-  2026-11-29). From the PR #38 clinical review: omeprazole 40 mg for gastric ulcer, furosemide
-  patient text, "do not stop suddenly" on oral steroids, levothyroxine spacing from calcium and
-  iron, vonoprazan NERD dose, liothyronine starting dose, doxycycline/ciprofloxacin cation
-  spacing, doxycycline capsule vs tablet. Sigs are stored but not shown on the card today, so
-  nothing wrong is on screen; they must be right before the copy-sig control returns.
-- **Review NC common-six findings before further expansion** (high; 2026-11-29).
-  **DONE:** generic levothyroxine corrected to printed Tier 1 (PDF p.28); brand Synthroid
-  remains Tier 2. Removed the duplicate fidaxomicin alternative while retaining its existing
-  PA/ST/QL barrier (p.10). The same exact-label duplicate pattern in four VA NSAIDs and TN
-  adalimumab-adbm is also removed; all six barriers/citations remain. A dataset-wide duplicate
-  role guard replaces those six resolved exceptions; seven source-specific pick/barrier splits
-  still need review. [Edits and evidence](docs/review-corrections-2026-11-28.md).
-  **Open:** PREDNISONE solution 5 mg/5 mL has a step indicator on p.23; confirm exact
-  brand/generic mapping before reclassification. Voquezna is already partial/unconfirmed,
-  so its lookup gap is not a newly discovered verified-coverage claim. The 2.5 mg tadalafil
-  BPH alternative was deliberately retained for renal-adjusted starting dosing (label §2.6);
-  do not use PAH tadalafil 20 mg as its evidence. Separate UHC E-tier exclusions from true
-  “not printed” contradictions. Medicaid extraction gaps remain explicit. Corrected six-guide
-  audit: 261 OK, zero acceptances, four NOT_FOUND, 31 mismatches, nine ambiguous, 122 skipped.
-  Reproduce with `node scripts/audit-cells.mjs --state=NC --guides=nc-acid-reflux,nc-thyroid,nc-oral-steroids,nc-antibiotics,nc-bph,nc-loop-diuretics --no-extract`.
-  **Audit scope CLI DONE:** every requested guide must exist in the selected state; malformed
-  arguments fail before extraction/output. Reviewed removals now require an explicit collection
-  for ambiguous labels; bad batches fail without partial writes.
-- **Directions from the shared label table** (high; found in PR #38 clinical review 2026-11-28).
-  These come from `scripts/data/label-sigs.json`, so they affect every state, not only AL/DC/MA,
-  and no card renders `sig`/`plainSig` today. Fix the table rows and re-apply before any UI shows
-  them: omeprazole 20 mg is given for "ulcer healing" (label gastric ulcer dose is 40 mg);
-  furosemide's patient text says "one pill in the morning" against a 20 to 80 mg sig; steroid
-  patient text has no "do not stop suddenly"; levothyroxine has no 4-hour spacing from calcium,
-  iron and antacids; vonoprazan's short text gives 20 mg for 8 weeks to everyone; liothyronine
-  reads as a 25 mcg monotherapy start; doxycycline and ciprofloxacin omit cation spacing;
-  doxycycline tablet picks say "capsule" in nine cells.
+- **PR 54 review leftovers** (medium; 2026-12-22). Not fixed in that PR:
+  (a) 10 Meridian records outside the review say non-preferred needs PA (and il-doac says the
+  PDL legend says so; the legend does not). Meridian marks PA separately and no HFS page found
+  states the rule. Either source it or reword them as the other 223 Meridian lines read.
+  (b) NY, IL and PA Medicaid potassium cells stay "coverage not confirmed": no page says unlisted
+  classes are covered (Maryland's does). Pennsylvania's p.1 only says MCOs set PA for non-PDL drugs.
+  (c) Picks named "Spiriva (HandiHaler / Respimat)" carry `boglActive`; only the HandiHaler has a
+  generic. Split the device or drop the flag (also check il-inhalers aetna-better-health-il lama).
+  (d) va-potassium/uhc-community omits Pokonza (PA; QL, p.140); va-potassium/va-medicaid-ffs notes
+  cite p.111 for rows on p.112; UHC commercial antiplatelet cells omit Plavix (E, p.17).
+  (e) No cash rule matches potassium chloride, so no price shows.
+  (f) Sigs: tiotropium asthma dose does not name the 1.25 mcg inhaler; oxybutynin IR omits the
+  frail-elderly 2.5 mg start; omeprazole plain text says 4 to 8 weeks for heartburn (label: 4);
+  potassium ER says "swallow whole" though some labels allow splitting, and omits the
+  potassium-sparing diuretic contraindication; ciprofloxacin lacks the renal and tizanidine lines;
+  liothyronine 5 mcg covers only older or cardiac adults. About 130 distinct "standard label
+  dosing" sigs remain elsewhere.
+  (g) Prolia is `genericAvailable` on 38 picks; the products are biosimilars.
+  (h) The review did not reach ma-menopause/masshealth, ma-doac/masshealth, il-diabetes/molina-il
+  or ca-acid-reflux/kaiser-permanente-ca.
+  (i) PA guidance: aom-oral, ezetimibe, gepant-acute, serm, statin and stimulant-mph still say
+  "Commonly" on one source; a few entries still say "some plans" for one plan's rule; the
+  potassium-chloride sample asks for a packet other plans restrict; the liothyronine label gives no
+  combination dosing for the thyroid-t3-ndt sample; nizatidine supply is unchecked.
+
 - **Expand the measured common-drug gaps** (high; requested 2026-11-28). In the existing 18
   jurisdictions' top 50: potassium chloride and clopidogrel missing in 18, allopurinol in 17,
   montelukast and latanoprost in 16, spironolactone in 13, donepezil in 7. Add potassium
@@ -120,14 +103,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   Eight exact product names remain unpriced; no cash amounts invented.
   [Scope and source review](docs/expansion-potassium-clopidogrel.md).
   [Generated state-by-state gaps](docs/priority-lists.md#existing-state-top-50-ingredient-gaps).
-- **Audit the top generic-switch candidates against exact plan products** (high; 2026-11-28).
-  Ranked source-brand claims: Eliquis, Jardiance, Xarelto, Farxiga, Januvia, Entresto, Myrbetriq,
-  Linzess, Ventolin HFA, Symbicort. FDA matched-strength evidence is in
-  [the generated shortlist](docs/priority-lists.md#top-10-fda-generic-approval-research-candidates).
-  Confirm actual launch/supply, exact strength/form/route/device, current plan/BOGL preferences
-  and state requirements; do not treat approval as immediate substitutability or savings.
-  Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
-  brands or other-molecule switches require clinician review and separate sourced criteria.
 - **All 50 states, then territories, in waves** (high). **Progress 2026-12-22:** 30 jurisdictions
   have guides; the 21 left and their state (scaffolded, scouted, blocked, not scouted) are in the
   first item of this section. Original plan: Wave A (single Medicaid PDL): MN, LA, IN, MS,
@@ -136,21 +111,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   then PR via Part D PUF, and GU/VI/AS/MP as Part D-only with an explicit "no published Medicaid
   formulary" state. [Plan §2](docs/expansion-plan-2026-11.md),
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
-- **Finish the repaired-source audit review** (high; 2026-11-28). Existing MA common-six:
-  10 NOT_FOUND, two mismatches, 19 ambiguities after concurrent clinical edits; AL common-six: 12 NOT_FOUND, five ambiguities.
-  Both now have zero skipped checks. AL's ReadyFlow false PA mismatch is also fixed by
-  keeping sibling-product statements separate; no clinical claim was changed. Review exact
-  products/policies rather than accepting all.
-  Start with MA Tirosint-SOL's brand-only absence policy and split the grouped doxycycline
-  strengths before narrowing matches. Seven earlier CareFirst findings also remain open.
-  The new MA/AL/DC potassium/clopidogrel guides have only the known Medicaid potassium gaps
-  and two separately reviewed MA form ambiguities. Reproduction: [audit notes](docs/data-audit.md).
-- **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
-  NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
-  clopidogrel classes for each (one small batch per state from the documents already archived),
-  so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
-
 ## Medium
+
+- **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 
 - **(medium, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in
   `data-gathering/overnight-2026-12-22/review-tabs/`). (1) By state runs very long for a nine-plan state (Virginia,
