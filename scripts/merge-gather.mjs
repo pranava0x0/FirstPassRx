@@ -106,7 +106,7 @@ for (const [topicId, topic] of Object.entries(taxonomy.topics)) {
   const verified = records.filter((r) => r.verification === 'verified').length
   data.guides.push({
     id: guideId,
-    label: `${STATE} · ${topic.topic}`,
+    label: `${STATE === 'VA' ? 'Virginia' : STATE} · ${topic.topic}`,
     stateCode: STATE,
     region: source.region,
     topicId,

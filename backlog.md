@@ -86,11 +86,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   then PR via Part D PUF, and GU/VI/AS/MP as Part D-only with an explicit "no published Medicaid
   formulary" state. [Plan §2](docs/expansion-plan-2026-11.md),
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
-- **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
-  NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
-  clopidogrel classes for each (one small batch per state from the documents already archived),
-  so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
-
 ## Medium
 
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.

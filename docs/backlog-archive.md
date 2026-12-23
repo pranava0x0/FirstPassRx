@@ -124,6 +124,12 @@ Finished and superseded backlog entries, moved here unchanged. Newest batch firs
   brands or other-molecule switches require clinician review and separate sourced criteria.
   **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/generic-switch-audit.md](generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
 
+- **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
+  NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and
+  clopidogrel classes for each (one small batch per state from the documents already archived),
+  so "By medication" and the topic picker stop showing a gap. **Impact: medium. Effort: low.**
+  **Closed 2026-12-22:** *Closed 2026-12-22:* 20 guides added. Highmark, and Medicaid plans whose PDL has no potassium class, are partial. Aetna Virginia prints no PA on Plavix while the state PDL lists it as not preferred.
+
 ## Archived 2026-12-22 (54 entries)
 
 - **Across-states ("By medication") view: audit against 30 states, then extend.** (2026-12-22,
