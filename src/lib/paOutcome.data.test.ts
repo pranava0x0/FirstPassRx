@@ -19,15 +19,16 @@ const NONE_ASKED = /\b(?:no|not require[sd]?) (?:separate )?(?:PA|prior auth\w*|
 // Authorization does not get an excluded drug, whatever the list prints beside it.
 const EXCLUDED = /\bexclu(?:ded|sion|des)\b|\bnon-?covered\b|\bnon-benefit\b/i
 
-// Plans whose own document says a request gets a drug it lists as non-preferred, non-formulary or not at
-// all, so their reasons need not mention authorization:
-// IL HFS PDL p.1 (exempts only named groups of non-preferred drugs from prior authorization), CountyCare
-// p.16 (formulary exception for unlisted drugs), Meridian p.3 (exception on the PA form), Medi-Cal CDL p.4
-// (unlisted drugs on a consultant's authorization), AmeriHealth Caritas DC p.2 (NF tier means PA).
-const REQUEST_ROUTE = new Set(['il-medicaid', 'countycare', 'meridian', 'medi-cal-rx', 'amerihealth-caritas-dc'])
+// A Medicaid plan has a way to request almost any drug, so "nonformulary" is left for what a rule excludes and
+// for what the plan's document leaves unsettled.
 const NO_ROUTE = /\bexclu(?:ded|sion|des)\b|\bnon-?covered\b|\bnon-benefit\b|\bcoverage (?:of the brand )?is not confirmed\b/i
 
 const guides = (data as unknown as { guides: Guide[] }).guides
+
+const medicaidRecords = guides.flatMap((g) => {
+  const medicaid = new Set(g.payers.filter((p) => p.marketSegment.startsWith('medicaid')).map((p) => p.id))
+  return g.records.filter((r) => medicaid.has(r.payerId)).map((r) => ({ g, r }))
+})
 
 /** Whether a reason tells the reader that authorization gets the drug. */
 function promisesAuthorization(reason: string, medicaid: boolean): boolean {
@@ -54,26 +55,20 @@ describe('nonformulary outcomes', () => {
     expect(wrong).toEqual([])
   })
 
-  it('gives the reason wherever a plan with a request route files a drug as nonformulary', () => {
-    const wrong = guides.flatMap((g) =>
-      g.records
-        .filter((r) => REQUEST_ROUTE.has(r.payerId))
-        .flatMap((r) =>
-          (r.paRequired ?? [])
-            .filter((a) => a.outcome === 'nonformulary' && !NO_ROUTE.test(a.reason))
-            .map((a) => `${g.id}/${r.payerId}/${r.classId}: ${a.drug} | ${a.reason}`),
-        ),
+  it('says every Medicaid nonformulary drug is excluded or unconfirmed', () => {
+    const wrong = medicaidRecords.flatMap(({ g, r }) =>
+      (r.paRequired ?? [])
+        .filter((a) => a.outcome === 'nonformulary' && !NO_ROUTE.test(a.reason))
+        .map((a) => `${g.id}/${r.payerId}/${r.classId}: ${a.drug} | ${a.reason}`),
     )
     expect(wrong).toEqual([])
   })
 
   // A restriction worded "non-formulary" turns the pick's request into an exception, hidden for Medicaid.
-  it('asks those plans for PA, not an exception, on their own picks', () => {
-    const wrong = guides.flatMap((g) =>
-      g.records
-        .filter((r) => REQUEST_ROUTE.has(r.payerId) && preferredPaItem(r)?.outcome === 'nonformulary')
-        .map((r) => `${g.id}/${r.payerId}/${r.classId}: ${r.preferredRestriction}`),
-    )
+  it('asks Medicaid plans for PA, not an exception, on their own picks', () => {
+    const wrong = medicaidRecords
+      .filter(({ r }) => preferredPaItem(r)?.outcome === 'nonformulary')
+      .map(({ g, r }) => `${g.id}/${r.payerId}/${r.classId}: ${r.preferredRestriction}`)
     expect(wrong).toEqual([])
   })
 
