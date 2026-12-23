@@ -3,7 +3,7 @@ import { readerNote } from '../lib/readerNote'
 import { GuideProvider, guideOptions, loadGuideView, type GuideView } from '../lib/formulary'
 import { productFindings } from '../lib/medicationLookup'
 import type { FormularyRecord } from '../types/formulary'
-import { cellFor, payerType } from '../lib/medicationMap'
+import { cashScope, cellFor, payerType } from '../lib/medicationMap'
 import { CashBlock, CopayBlock } from './CashAndCopay'
 import { PlanPickLine } from './PlanPick'
 import catalogUrl from '../data/generated/medications.json?url'
@@ -337,8 +337,15 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
       return r && productFindings(r, drug).length > 0
     }) ?? []
   const shown = plan ? (guide?.payers.filter((p) => p.id === plan) ?? []) : matched
-  // Any plan that requires the brand makes this product the brand, whichever plan is shown.
-  const brand = guide?.payers.map((p) => cellFor(guide, guide.getRecord(p.id, classId), classId, drug).requiredBrand).find(Boolean)
+  // A brand rule binds the plans that state it, so the cash block reads the plans shown.
+  const cash = cashScope(
+    guide
+      ? shown.map((p) => {
+          const record = guide.getRecord(p.id, classId)
+          return { name: p.name, listed: planListings(record, drug), brand: cellFor(guide, record, classId, drug).requiredBrand }
+        })
+      : [],
+  )
   const scopeLabel = (s: string) => {
     const [g, c] = s.split('/')
     const summary = guideOptions.find((x) => x.id === g)
@@ -421,10 +428,10 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
                   />
                 </article>
               ))}
-              {/* A cash price does not depend on the plan, so it is said once for the whole lookup. */}
+              {/* A cash price is said once for the whole lookup; a plan's brand rule is named beside it. */}
               <details className="med-price" key={drug}>
                 <summary>{copayProgramFor(drug) ? 'Cash price and copay card' : 'Cash price'}</summary>
-                <CashBlock labels={[drug, ...shown.flatMap((p) => planListings(guide.getRecord(p.id, classId), drug))]} brand={brand} />
+                <CashBlock {...cash} labels={[drug, ...cash.labels]} />
                 <CopayBlock
                   label={drug}
                   note={shown.some((p) => payerType(p.marketSegment) === 'commercial') ? '' : ' (no commercial plan among the plans shown)'}

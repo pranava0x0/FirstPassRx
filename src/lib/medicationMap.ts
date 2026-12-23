@@ -2,7 +2,7 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { KEEP_FORM, medicationEntries, preferredLabel, productKey, rawProductKey } from './medicationEntries.mjs'
-import { requiredBrand } from './requiredBrand'
+import { alternativeRequiredBrand, requiredBrand } from './requiredBrand'
 import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
@@ -63,7 +63,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
-  /** Set when the plan's brand-over-generic pick is this product: the brand it must be bought as. */
+  /** Set when the plan takes this product's brand over its generic (the pick, or a listed alternative's own
+   * note says so): the brand it must be bought as. */
   requiredBrand?: string
   /** A conditional cell where the product is the plan's own pick, not just a listed alternative. */
   ownPick?: boolean
@@ -175,8 +176,43 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
 export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const cell = statusCell(guide, record, classId, label)
   const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
-  const brand = record && cell.labels.includes(preferredLabel(record.preferredAgent)) ? requiredBrand(record) : undefined
+  const brand = record && listedBrand(record, cell.labels)
   return { ...cell, pick: record && barred ? planPick(record, label) : null, ...(brand ? { requiredBrand: brand } : {}) }
+}
+
+/** The brand one of these listings must be filled as, if the record says so. */
+function listedBrand(record: FormularyRecord, labels: readonly string[]): string | undefined {
+  const pick = labels.includes(preferredLabel(record.preferredAgent)) ? requiredBrand(record) : undefined
+  if (pick) return pick
+  for (const a of record.alternatives ?? []) {
+    const brand = labels.includes(a.drug) ? alternativeRequiredBrand(a.drug, a.note) : undefined
+    if (brand) return brand
+  }
+  return undefined
+}
+
+/** What one cash block over several plans may price (see cashScope). */
+export interface CashScope {
+  /** Listings whose own price may show. */
+  labels: string[]
+  /** Set when a plan requires the brand: the brand's own price or link shows. */
+  brand?: string
+  /** The plans that require it, when other plans list the product without that requirement. */
+  brandPlans?: string[]
+}
+
+/**
+ * A plan that takes the brand over the generic says so about its own fills. The generic's price stays for the
+ * plans that list the product without that rule; only when every plan listing it requires the brand does the
+ * block show the brand alone. A plan that does not list the product says nothing either way.
+ */
+export function cashScope(plans: readonly { name: string; listed: readonly string[]; brand?: string }[]): CashScope {
+  const requiring = plans.filter((p) => p.brand)
+  const open = requiring.length ? plans.filter((p) => !p.brand && p.listed.length) : plans
+  const labels = [...new Set(open.flatMap((p) => p.listed))]
+  const brand = requiring[0]?.brand
+  if (!brand) return { labels }
+  return open.length ? { labels, brand, brandPlans: requiring.map((p) => p.name) } : { labels: [], brand }
 }
 
 /** What one finding (one row of a record) says on its own. */

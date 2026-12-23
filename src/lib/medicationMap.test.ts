@@ -9,7 +9,7 @@ import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from
 import { statesPaRequired } from './paRequest'
 import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { OUTCOME_ORDER, buildMedMap, cellFor, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, cashScope, cellFor, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -391,4 +391,29 @@ describe('requiredBrand on a cell', () => {
     }
     expect(missed).toEqual([])
   }, 60_000)
+})
+
+describe('requiredBrand from an alternative', () => {
+  it('is set when the listed alternative says the plan takes the brand over its generic', () => {
+    const view = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'md-diabetes')!)
+    const record = view.getRecord('mdmedicaid', 'sglt2')!
+    const brandOnly = { ...record, boglActive: false, alternatives: [{ drug: 'Farxiga (dapagliflozin)', note: 'Preferred, BvG (brand over generic dapagliflozin)', sourceIds: [] }] }
+    expect(cellFor(view, brandOnly, 'sglt2', 'Farxiga (dapagliflozin)').requiredBrand).toBe('Farxiga')
+    const plain = { ...brandOnly, alternatives: [{ drug: 'Farxiga (dapagliflozin)', note: 'Preferred, no PA', sourceIds: [] }] }
+    expect(cellFor(view, plain, 'sglt2', 'Farxiga (dapagliflozin)').requiredBrand).toBeUndefined()
+  })
+})
+
+describe('cashScope', () => {
+  const brandPlan = { name: 'A', listed: ['Farxiga (dapagliflozin)'], brand: 'Farxiga' }
+  const open = { name: 'B', listed: ['dapagliflozin'] }
+  it('prices the listings when no plan requires the brand', () => {
+    expect(cashScope([open, { name: 'C', listed: ['dapagliflozin'] }])).toEqual({ labels: ['dapagliflozin'] })
+  })
+  it('keeps the generic for the plans that do not require the brand, and names those that do', () => {
+    expect(cashScope([brandPlan, open])).toEqual({ labels: ['dapagliflozin'], brand: 'Farxiga', brandPlans: ['A'] })
+  })
+  it('shows the brand alone when every plan listing the product requires it', () => {
+    expect(cashScope([brandPlan, { name: 'C', listed: [] }])).toEqual({ labels: [], brand: 'Farxiga' })
+  })
 })
