@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
@@ -384,6 +384,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   }
   const { primary: splitPrimary, combined, fallback, nums } = parseTargets(drug)
   let primary = splitPrimary
+  const references = claimedReferences(drug)
   const brandish = /\bbrand\b/i.test(drug) && !/\bgeneric\b/i.test(drug)
   if (!primary.length && !fallback.length) return { ...check, reason: 'no drug name parsed' }
 
@@ -396,7 +397,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
       let miss = false
       let formMiss = false
       for (const src of sources) {
-        const m = matchTarget(src, target)
+        const m = narrowByReference(matchTarget(src, target), references)
         const pick = m.exact.length ? ['exact', m.exact] : m.form.length ? ['form', m.form] : m.partial.length ? ['partial', m.partial] : null
         if (pick) {
           const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), nums)

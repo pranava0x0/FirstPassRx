@@ -212,10 +212,6 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   PA belongs in `paRequired`. Move the unconditional ones with `apply-cell-fixes` (`moveToPaRequired`).
   **Impact: medium. Effort: medium.**
 
-- **Nebraska audit ignores the generic reference.** (2026-12-22) `source_rows.py` puts "(generic X)"
-  in `genericReference`, so 13 pairs share a name with opposite status and `audit-cells` reports
-  AMBIGUOUS. Use it as a discriminator. **Impact: low. Effort: low.**
-
 - **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
   HIV picks, vancomycin capsule, tamsulosin, finasteride) carry CL, whose PDL key reads "Prior
   Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
