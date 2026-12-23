@@ -221,26 +221,19 @@
     {
       "classId": "doac-anticoagulant",
       "preferredAgent": {
-        "inn": "rivaroxaban",
-        "brand": null,
+        "inn": "apixaban",
+        "brand": "Eliquis",
         "genericAvailable": false,
-        "strength": "20 mg tablet",
-        "sig": "Atrial fibrillation: 20 mg by mouth once daily with the evening meal (15 mg if CrCl 15-50 mL/min). DVT/PE treatment: 15 mg twice daily with food for 21 days, then 20 mg once daily (label).",
-        "sigShort": "20 mg QPM with meal",
-        "plainSig": "One pill a day with your evening meal."
+        "strength": "5 mg",
+        "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID",
+        "plainSig": "One pill twice a day; do not skip doses."
       },
-      "preferredRestriction": "No generic of the 10, 15 or 20 mg tablet is sold as of December 2026, so expect this to fill as brand Xarelto at its cost share.",
+      "preferredRestriction": "Quantity limit applies",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Generic",
+      "tier": "Preferred brand",
       "alternatives": [
-        {
-          "drug": "ELIQUIS (apixaban)",
-          "note": "Preferred brand, QL (p58)",
-          "sourceIds": [
-            "bcbsm-newtopics-2026-10"
-          ]
-        },
         {
           "drug": "XARELTO (rivaroxaban)",
           "note": "Preferred brand, QL (p58)",
@@ -268,12 +261,19 @@
           "sourceIds": [
             "bcbsm-newtopics-2026-10"
           ]
+        },
+        {
+          "drug": "rivaroxaban tablet 2.5 mg (generic)",
+          "note": "Generic; the only strength sold as a generic as of December 2026, so it does not cover a 10, 15 or 20 mg prescription",
+          "sourceIds": [
+            "bcbsm-newtopics-2026-10"
+          ]
         }
       ],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "p58: 'rivaroxaban Generic QL' (no PA/ST). Apixaban generic not on the list; ELIQUIS is Preferred brand, QL. Dabigatran generic also Generic QL; rivaroxaban picked over it as the more commonly prescribed generic DOAC (judgment, not stated on list). No PA or ST flag appears on any DOAC row (p58). [Strength 2026-11-04: list names no strength (\"tablet (strength not stated on list)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)]",
+      "verificationNote": "p58: 'rivaroxaban Generic QL' (no PA/ST). Apixaban generic not on the list; ELIQUIS is Preferred brand, QL. Dabigatran generic also Generic QL; rivaroxaban picked over it as the more commonly prescribed generic DOAC (judgment, not stated on list). No PA or ST flag appears on any DOAC row (p58). [Strength 2026-11-04: list names no strength (\"tablet (strength not stated on list)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: only the 2.5 mg rivaroxaban tablet is sold as a generic, and the generic row is not the 20 mg brand row, so the pick is Eliquis]",
       "sourceIds": [
         "bcbsm-newtopics-2026-10"
       ],

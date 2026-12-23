@@ -159,7 +159,7 @@
     {
       "classId": "potassium-chloride",
       "preferredAgent": {
-        "inn": "Potassium chloride extended-release tablet",
+        "inn": "Potassium chloride crystalline extended-release tablet (generic Klor-Con M20)",
         "brand": null,
         "genericAvailable": true,
         "strength": "20 mEq",
@@ -170,31 +170,46 @@
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Named as a preferred alternative (April 2026 update); tier not printed",
+      "tier": "Tier 1 / Formulary Generic Drug",
       "alternatives": [
         {
-          "drug": "Potassium chloride ER capsule",
-          "note": "Printed as a preferred alternative to Pokonza in the April 2026 update; tier not printed",
+          "drug": "Potassium chloride ER capsule 8 mEq and 10 mEq",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
           "sourceIds": [
-            "highmark-bcbs-newtopics-2026-10-update"
+            "highmark-bcbs-potassium-2026-12"
+          ]
+        },
+        {
+          "drug": "Potassium chloride ER tablet 8 mEq and 10 mEq",
+          "note": "Tier 1 / Formulary Generic Drug; no restriction note",
+          "sourceIds": [
+            "highmark-bcbs-potassium-2026-12"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Pokonza (potassium chloride oral solution)",
-          "outcome": "nonformulary",
-          "reason": "Not added to the formulary (April 2026 update, PDF pp. 4, 6, 8, 9)",
+          "drug": "Pokonza (potassium chloride oral liquid and packet)",
+          "outcome": "pa",
+          "reason": "Prior authorization and a day supply limit; Tier 3 / Non-Formulary on the Highmark drug search",
           "sourceIds": [
-            "highmark-bcbs-newtopics-2026-10-update"
+            "highmark-bcbs-potassium-2026-12"
+          ]
+        },
+        {
+          "drug": "Potassium chloride oral liquid and packet",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-potassium-2026-12"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "April 2026 Highmark update (PDF pp. 4, 6, 8, 9): Pokonza (potassium chloride oral solution) was not added, and potassium chloride 20 mEq ER tablets and ER capsules are printed as its preferred alternatives. The update prints no tier for the generics and the full drug list was not read, so the record is partial.",
+      "verification": "verified",
+      "verificationNote": "April 2026 Highmark update (PDF pp. 4, 6, 8, 9): Pokonza (potassium chloride oral solution) was not added, and potassium chloride 20 mEq ER tablets and ER capsules are printed as its preferred alternatives. The update prints no tier for the generics and the full drug list was not read, so the record is partial. [Audit 2026-12-22: the Highmark drug search lists the 20 mEq particle tablet as Tier 1; no other 20 mEq generic tablet is listed]",
       "sourceIds": [
-        "highmark-bcbs-newtopics-2026-10-update"
+        "highmark-bcbs-potassium-2026-12"
       ],
       "coverageSourceIds": [
         "highmark-bcbs-newtopics-2026-10-update"
@@ -233,6 +248,15 @@
       "url": "https://providers.highmark.com/content/dam/highmark/en/providerresourcecenter/pdfs/all/documents/pdfs/policies-and-programs/formulary-updates/2026/drug-formulary-update-april-2026.pdf",
       "effectiveDate": null,
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "highmark-bcbs-potassium-2026-12",
+      "label": "Highmark drug search: oral potassium",
+      "publisher": "Highmark Blue Cross Blue Shield",
+      "type": "payer",
+      "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&drugSortBy=brand&drugSortOrder=asc&targetScreen=3&drugBrandListBaseTC=electrolyte+balance-nutritional+products%7cminerals+and+electrolytes+-+potassium%2c+oral",
+      "effectiveDate": null,
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

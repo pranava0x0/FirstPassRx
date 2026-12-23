@@ -75,9 +75,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "75 mg",
-        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
         "sigShort": "75 mg QD (recent MI/stroke or PAD)",
-        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
       },
       "preferredRestriction": "Quantity limit (QL) on FFS claims; no PA on the generic.",
       "boglActive": false,
@@ -116,9 +116,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "75 mg",
-        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
         "sigShort": "75 mg QD (recent MI/stroke or PAD)",
-        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -157,22 +157,30 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "75 mg",
-        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen.",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
         "sigShort": "75 mg QD (recent MI/stroke or PAD)",
-        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different."
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
       },
       "preferredRestriction": null,
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed in cited Highmark sources; coverage not confirmed",
+      "tier": "Tier 1 / Formulary Generic Drug",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Plavix (clopidogrel) 75 mg",
+          "outcome": "nonformulary",
+          "reason": "Tier 3 / Non-Formulary Drug on the Highmark drug search: not covered on a closed formulary",
+          "sourceIds": [
+            "highmark-bcbs-clopidogrel-2026-12"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Clopidogrel and Plavix do not appear in the April 2026 Highmark update (text search of all 48 pages) and the archived Highmark drug-search pages are category indexes only. No barrier inferred. Strength is the label 75 mg.",
+      "verification": "verified",
+      "verificationNote": "Clopidogrel and Plavix do not appear in the April 2026 Highmark update (text search of all 48 pages) and the archived Highmark drug-search pages are category indexes only. No barrier inferred. Strength is the label 75 mg. [Audit 2026-12-22: the Highmark drug search lists clopidogrel 75 mg as Tier 1]",
       "sourceIds": [
-        "highmark-bcbs-newtopics-2026-10",
-        "highmark-bcbs-newtopics-2026-10-update"
+        "highmark-bcbs-clopidogrel-2026-12"
       ],
       "coverageSourceIds": [
         "highmark-bcbs-newtopics-2026-10",
@@ -222,6 +230,15 @@
       "url": "https://providers.highmark.com/content/dam/highmark/en/providerresourcecenter/pdfs/all/documents/pdfs/policies-and-programs/formulary-updates/2026/drug-formulary-update-april-2026.pdf",
       "effectiveDate": null,
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "highmark-bcbs-clopidogrel-2026-12",
+      "label": "Highmark drug search: thienopyridine platelet inhibitors",
+      "publisher": "Highmark Blue Cross Blue Shield",
+      "type": "payer",
+      "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&drugSortBy=brand&drugSortOrder=asc&targetScreen=3&drugBrandListBaseTC=hematological+agents%7cplatelet+aggregation+inhibitors+-+thienopyridine+agents",
+      "effectiveDate": "2026-10-16",
+      "accessed": "2026-12-22"
     }
   ],
   "glossary": [

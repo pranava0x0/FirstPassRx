@@ -45,7 +45,7 @@ One record is one guide x payer x class cell, so a national list counts once per
 
 ## Records that look wrong: 45
 
-Proposed only; `formulary.json` was not edited.
+Proposed by the audit. Group A was applied in the same commit, and the PR 54 review then moved seven of the rivaroxaban picks to Eliquis; the two Kaiser picks stay on rivaroxaban as partial cells.
 
 ### A. The app points at a generic that is not sold (11)
 
