@@ -187,3 +187,20 @@ test('a form or route word decides which listing answers', () => {
     { drug: 'Zolpidem tablet, sublingual', note: 'PA required', rows: [['zolpidem SL tablet', ['PA']]], status: 'OK' },
   ], 'generic')
 })
+
+test('an authorization asked only under an age agrees with a row that prints an age limit', () => {
+  const note = 'Listed, age limit; service authorization required under age 18 only'
+  expect([
+    { drug: 'Olanzapine tablet', note, rows: [['olanzapine oral tablet', ['AL']]], status: 'OK' },
+    // no age limit on the row, and an adult authorization beside the age one, are both still flagged
+    { drug: 'Olanzapine tablet', note, rows: [['olanzapine oral tablet']], status: 'FLAG_MISMATCH' },
+    { drug: 'Olanzapine tablet', note: `${note}; adults need prior authorization`, rows: [['olanzapine oral tablet', ['AL']]], status: 'FLAG_MISMATCH' },
+  ], 'generic')
+})
+
+test('a name carrying the only ester a molecule is sold as finds the row without it', () => {
+  expect([
+    { drug: 'Olmesartan medoxomil', rows: [['olmesartan']], status: 'OK' },
+    { drug: 'Dabigatran etexilate capsules', note: 'PA required', rows: [['dabigatran', ['PA']]], status: 'OK' },
+  ], 'generic')
+})

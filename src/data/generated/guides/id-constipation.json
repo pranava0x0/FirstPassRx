@@ -139,20 +139,20 @@
         "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
         "plainSig": "One capsule twice a day with food and water."
       },
-      "preferredRestriction": "Clinical criteria: constipation diagnosis (ICD-10) required (PC, PDF p.20)",
+      "preferredRestriction": "Diagnosis code required (PC, PDL p. 1 and p. 20): an ICD-10 code for constipation (lubiprostone 8 mcg: irritable bowel syndrome) in the member's Idaho Medicaid record or on the pharmacy claim.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
-      "alternatives": [],
-      "paRequired": [
+      "alternatives": [
         {
           "drug": "Linzess (linaclotide)",
-          "outcome": "pa",
-          "reason": "Clinical criteria: constipation diagnosis (ICD-10) required (PC, PDF p.20)",
+          "note": "Preferred; diagnosis code required: ICD-10 constipation diagnosis in the member's record or on the pharmacy claim (PDL p. 20)",
           "sourceIds": [
             "id-medicaid-pdl-2026-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Ibsrela (tenapanor)",
           "outcome": "pa",
@@ -164,7 +164,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p.20: Linzess and lubiprostone are preferred and marked PC (diagnosis on record or on the claim). Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+      "verificationNote": "Read PDF p.20: Linzess and lubiprostone are preferred and marked PC (diagnosis on record or on the claim). Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4). [Audit 2026-12-23: Linzess and lubiprostone are preferred with a diagnosis code only (PDL p. 1, p. 20); Linzess moved from the PA list to the alternatives]",
       "sourceIds": [
         "id-medicaid-pdl-2026-07",
         "dailymed-amitiza"
