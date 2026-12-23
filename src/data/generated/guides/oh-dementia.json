@@ -1,0 +1,437 @@
+{
+  "id": "oh-dementia",
+  "label": "OH · Dementia medicines",
+  "stateCode": "OH",
+  "region": "Ohio",
+  "topicId": "dementia",
+  "topic": "Dementia medicines",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "oh-medicaid",
+      "name": "Ohio Medicaid",
+      "shortName": "OH Medicaid",
+      "aka": "Ohio Department of Medicaid Unified Preferred Drug List: fee-for-service and every Medicaid managed care plan statewide (single PBM)",
+      "productName": "Ohio Medicaid Unified Preferred Drug List",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Unified Preferred Drug List (UPDL), Medicaid Fee-for-Service and Managed Care Plans, effective July 1, 2026",
+      "formularyUrl": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "anthem-oh",
+      "name": "Anthem Blue Cross and Blue Shield (Ohio)",
+      "shortName": "Anthem OH",
+      "pbm": "CarelonRx",
+      "productName": "Anthem 2026 Select Drug List — Four Tier (Ohio individual)",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "Anthem Blue Cross and Blue Shield Select Drug List, Four Tier Drug Plan (Ohio, individual), current as of 10/1/2026",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_OH_IND.pdf",
+      "sourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "uhc-oh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cholinesterase-inhibitor",
+      "name": "Cholinesterase inhibitors",
+      "shortName": "Cholinesterase inhibitor",
+      "plainName": "Memory medicine",
+      "description": "Cholinesterase inhibitors: donepezil (Aricept, Adlarity patch), galantamine, rivastigmine (Exelon patch and capsules). Memantine is a different class and is not the pick.",
+      "plainDescription": "A medicine that may ease memory and thinking symptoms for a while. It does not stop the disease.",
+      "indication": "Dementia due to Alzheimer's disease",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": "Age edit: patients younger than 40 need the plan's approval; none needed for age at 40 and older (AR, UPDL p. 40)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Galantamine capsule and tablet",
+          "note": "Preferred; age edit, approval needed only for patients younger than 40 (AR, UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rivastigmine",
+          "note": "Preferred; age edit, approval needed only for patients younger than 40 (AR, UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Galantamine solution",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zunveyl (benzgalantamine)",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Memantine/donepezil AR 14-10, 21-10, 28-10 mg",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required; combination with memantine (UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Namzaric (memantine/donepezil)",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required; combination with memantine (UPDL p. 40)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read UPDL p. 40 (CNS Agents: Alzheimer's Agents, marked LEGACY CATEGORY) by column position. Preferred: donepezil AR, galantamine AR cap/tab, memantine AR cap/tab, rivastigmine AR. Footer: AR means PA is required for patients younger than 40 years, which the pick carries as its restriction. Memantine alone is a different class and is not an alternative here; memantine/donepezil combinations are listed as PA barriers because they contain donepezil. Leqembi IQLIK is outside the class and is not listed. Adlarity and the Exelon patch are not printed on p. 40.",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "oh-medicaid"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": "Dose optimization (DO) note on donepezil 5 mg tablet (drug list p. 72)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2",
+      "alternatives": [
+        {
+          "drug": "Donepezil 10 mg and 23 mg tablet",
+          "note": "Tier 2, QL (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Donepezil orally disintegrating tablet (dispersible)",
+          "note": "Tier 2, QL (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine extended-release capsule",
+          "note": "Tier 2; QL on 16 and 24 mg, dose optimization (DO) on 8 mg (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine tablet",
+          "note": "Tier 2; QL on 8 and 12 mg, DO on 4 mg (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine oral solution",
+          "note": "Tier 2, QL (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rivastigmine capsule",
+          "note": "Tier 2; DO on 1.5 and 3 mg, QL on 4.5 and 6 mg (drug list p. 72)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read drug list p. 72 (Cholinesterase inhibitors), right column rows. Donepezil 5 mg tablet is Tier 2 with DO (dose optimization) printed on the row; no PA, step or QL is printed. The DO note is recorded as the restriction; it is a dose-frequency program, not PA or step therapy. Anthem's key defines DO as Dose Optimization. Rivastigmine patch and Adlarity are not printed. Memantine is a different class and is not listed.",
+      "sourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "anthem-oh"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "Tier 1, no PA printed (PDL p. 12)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine (dosage form not printed)",
+          "note": "Tier 3, no PA printed (PDL p. 12)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "ARICEPT (donepezil)",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 12): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "EXELON (rivastigmine)",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 12): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Antidementia Agents table, PDL p. 12 (rendered). donepezil hcl oral tablet is Tier 1 with no requirement printed, so the 5 mg pick is covered without PA. Galantamine and the donepezil patch (Adlarity) are not printed on this PDL. Memantine appears on the same table but is a different class and is not a record here.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "uhc-oh"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Donepezil 10 mg, 5 mg tablet, disintegrating",
+          "note": "Tier 1, no requirement printed (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Donepezil 23 mg tablet",
+          "note": "Tier 3, QL(30 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine 12 mg, 4 mg, 8 mg tablet",
+          "note": "Tier 4, QL(60 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine 16 mg, 24 mg, 8 mg ER capsule pellets",
+          "note": "Tier 4, QL(30 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Galantamine 4 mg/mL solution",
+          "note": "Tier 4, QL(200 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate 1.5 mg, 3 mg capsule",
+          "note": "Tier 4, QL(90 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate 4.5 mg, 6 mg capsule",
+          "note": "Tier 4, QL(60 per 30 days) (PDL p. 21)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Antidementia Agents table, PDL p. 21 (rendered). donepezil 10 mg and 5 mg tablet is Tier 1 with no requirement printed, so the 5 mg pick needs no PA or QL. ARICEPT, EXELON, Adlarity and any rivastigmine patch are not printed on this Drug List. Memantine is on the same table but is a different class.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "oh-medicaid-newtopics-2026-10",
+      "label": "Unified Preferred Drug List (UPDL), Medicaid Fee-for-Service and Managed Care Plans, effective July 1, 2026",
+      "publisher": "Ohio Department of Medicaid",
+      "type": "gov",
+      "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "anthem-oh-newtopics-2026-10",
+      "label": "Anthem Blue Cross and Blue Shield Select Drug List, Four Tier Drug Plan (Ohio, individual), current as of 10/1/2026",
+      "publisher": "Anthem Blue Cross and Blue Shield",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_OH_IND.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

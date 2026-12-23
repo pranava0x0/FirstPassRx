@@ -389,7 +389,7 @@ describe('ICD-10 suggestions', () => {
   })
   it('lists only well-formed, complete-looking codes', () => {
     for (const opts of Object.values(ICD10_BY_CLASS))
-      for (const o of opts) expect(o.code).toMatch(/^[A-TV-Z]\d{2}(\.[0-9A-Z]{1,4})?$/)
+      for (const o of opts) expect(o.code).toMatch(/^[A-TV-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/)
     // N18.3 is a non-billable category since FY2021 (Sonnet review); stage-specific codes only.
     expect(Object.values(ICD10_BY_CLASS).flat().some((o) => o.code === 'N18.3')).toBe(false)
     // E78.01 is a non-billable header in FY2027 (split into E78.010/.011/.019).

@@ -29,11 +29,18 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   PCSK9), which the source file does not include. Three picks start above the sig's dose
   (`check-dose-strength --state=CO`: levothyroxine 50 mcg vs 12.5, prednisone 10 mg vs 5).
   **Impact: medium. Effort: low.**
-- **Show "approval for some patients" outside the pick card.** (2026-12-22) `preferredPaConditional`
-  drives the result card's note and request. `medicationMap.ts` and `medicationLookup.ts` still show
-  these picks as covered with no PA; give them the same third state. Also audit the ~450 records
-  whose `stepTherapy` text is set while the pick reads as needing no approval (most describe other
-  products). **Impact: medium. Effort: low to medium.**
+- **Records whose step text the app reads as no approval.** (2026-12-22) About 450 records set
+  `stepTherapy` while the pick reads as needing no approval; most describe other products. Read
+  them and set `preferredPaRequired` or `preferredPaConditional` where the step binds the pick.
+  **Impact: medium. Effort: medium.**
+- **Gap-topic review leftovers.** (2026-12-22) Kentucky Medicaid's PDL lists latanoprost as
+  preferred while its criteria book says preferred with PA; Cigna's list is effective 2027-01-01;
+  confirm BCBSMA's Commercial Guide is a different plan; Anthem California's list omits donepezil,
+  so its dementia pick is galantamine ER; Highmark has no document that prints these classes (all
+  five partial); Montana's PA rule is quoted from the administrative code, not the PDL; Illinois
+  Medicaid's PA rule is inferred from page 1 exemptions; generic bimatoprost 0.03% is printed on
+  some lists and was left out of the glaucoma picks.
+  **Impact: low to medium. Effort: low each.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in

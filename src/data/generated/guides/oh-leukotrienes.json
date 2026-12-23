@@ -1,0 +1,381 @@
+{
+  "id": "oh-leukotrienes",
+  "label": "OH · Montelukast (asthma and allergy pills)",
+  "stateCode": "OH",
+  "region": "Ohio",
+  "topicId": "leukotrienes",
+  "topic": "Montelukast (asthma and allergy pills)",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "oh-medicaid",
+      "name": "Ohio Medicaid",
+      "shortName": "OH Medicaid",
+      "aka": "Ohio Department of Medicaid Unified Preferred Drug List: fee-for-service and every Medicaid managed care plan statewide (single PBM)",
+      "productName": "Ohio Medicaid Unified Preferred Drug List",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Unified Preferred Drug List (UPDL), Medicaid Fee-for-Service and Managed Care Plans, effective July 1, 2026",
+      "formularyUrl": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "anthem-oh",
+      "name": "Anthem Blue Cross and Blue Shield (Ohio)",
+      "shortName": "Anthem OH",
+      "pbm": "CarelonRx",
+      "productName": "Anthem 2026 Select Drug List — Four Tier (Ohio individual)",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "Anthem Blue Cross and Blue Shield Select Drug List, Four Tier Drug Plan (Ohio, individual), current as of 10/1/2026",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_OH_IND.pdf",
+      "sourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "uhc-oh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "leukotriene-modifier",
+      "name": "Leukotriene modifiers",
+      "shortName": "Leukotriene",
+      "plainName": "Asthma and allergy pill (montelukast)",
+      "description": "Leukotriene modifiers: montelukast (Singulair), zafirlukast (Accolate), zileuton (Zyflo). Montelukast carries a boxed warning for neuropsychiatric events. Not inhalers or antihistamines.",
+      "plainDescription": "A once-a-day pill that helps control asthma and allergies. It is not a rescue medicine.",
+      "indication": "Asthma, exercise-induced bronchoconstriction, allergic rhinitis",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Zafirlukast",
+          "outcome": "step",
+          "reason": "Preferred column with step therapy (ST): inadequate clinical response of at least 30 days with 1 preferred drug in this category (UPDL p. 140)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zileuton ER",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required; not preferred criteria need an inadequate response of at least 30 days with 2 preferred drugs in this category (UPDL p. 140)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zyflo (zileuton)",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required; not preferred criteria need an inadequate response of at least 30 days with 2 preferred drugs in this category (UPDL p. 140)",
+          "sourceIds": [
+            "oh-medicaid-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read UPDL p. 140 (Respiratory Agents: Leukotriene Receptor Modifiers and Inhibitors) by column position. Montelukast is the only preferred agent without a barrier; zafirlukast is preferred but carries step therapy, so it is listed as a barrier rather than an alternative. Zileuton is non-preferred with PA. The page prints no age restriction for montelukast, so the pick has no restriction. The printed strength for montelukast is not shown; the pick strength 10 mg is kept (standard pick). Montelukast boxed warning is not printed on the UPDL; the standard sig carries it.",
+      "sourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "oh-medicaid-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "oh-medicaid"
+    },
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": "Quantity limit (QL) (drug list p. 16)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Zafirlukast tablet",
+          "note": "Tier 1, QL (drug list p. 16)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Montelukast chewable tablet",
+          "note": "Tier 1, QL (drug list p. 16)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Zileuton ER tablet",
+          "outcome": "pa",
+          "reason": "Tier 2 with PA required and quantity limit (QL) (drug list p. 15)",
+          "sourceIds": [
+            "anthem-oh-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read drug list p. 16 (Respiratory agents, leukotriene modifiers) and p. 15 (zileuton). Montelukast tablet is Tier 1 with QL; montelukast packet and chewable tablet are also Tier 1 with QL but are different forms, not the pick. Zafirlukast tablet is Tier 1 with QL. Zileuton ER tablet is Tier 2 with PA and QL. Zyflo is not printed. The printed strength for montelukast is not shown; the standard pick 10 mg is kept.",
+      "sourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "anthem-oh-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "anthem-oh"
+    },
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Montelukast sodium oral tablet chewable",
+          "note": "Tier 1, no PA printed (PDL p. 49)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Zafirlukast",
+          "note": "Tier 1, no PA printed (PDL p. 49)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Montelukast sodium oral packet",
+          "note": "Tier 2, no PA printed (PDL p. 48)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SINGULAIR oral packet",
+          "note": "Tier 3, no PA printed (PDL p. 49)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "SINGULAIR oral tablet",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 49): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SINGULAIR oral tablet chewable",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 49): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Drugs for Asthma and COPD table, PDL p. 48-49 (rendered). Montelukast sodium oral tablet is Tier 1 with no requirement printed; no strength is printed on that row, so the 10 mg pick is the taxonomy's pick. Zileuton (Zyflo) does not appear anywhere in this PDL. The boxed neuropsychiatric warning and the allergic rhinitis restriction come from the pick sig, not from this document.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "uhc-oh"
+    },
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": "Quantity limit: 30 per 30 days (PDL p. 81)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Montelukast 4 mg, 5 mg chewable tablet",
+          "note": "Tier 1, QL(30 per 30 days) (PDL p. 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Montelukast 4 mg granules in packet",
+          "note": "Tier 4, QL(30 per 30 days) (PDL p. 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zafirlukast 10 mg, 20 mg tablet",
+          "note": "Tier 4, QL(60 per 30 days) (PDL p. 82)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Drugs for Asthma and COPD table, PDL p. 81-82 (text layer, row format confirmed). montelukast 10 mg tablet is Tier 1 with QL(30 per 30 days), which is a quantity limit, not PA, so it is recorded as the pick restriction. Singulair and zileuton are not printed on this Drug List. The boxed neuropsychiatric warning and rhinitis restriction come from the pick sig.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "oh-medicaid-newtopics-2026-10",
+      "label": "Unified Preferred Drug List (UPDL), Medicaid Fee-for-Service and Managed Care Plans, effective July 1, 2026",
+      "publisher": "Ohio Department of Medicaid",
+      "type": "gov",
+      "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "anthem-oh-newtopics-2026-10",
+      "label": "Anthem Blue Cross and Blue Shield Select Drug List, Four Tier Drug Plan (Ohio, individual), current as of 10/1/2026",
+      "publisher": "Anthem Blue Cross and Blue Shield",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_OH_IND.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

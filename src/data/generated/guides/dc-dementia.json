@@ -1,0 +1,431 @@
+{
+  "id": "dc-dementia",
+  "label": "DC · Dementia medicines",
+  "stateCode": "DC",
+  "region": "District of Columbia",
+  "topicId": "dementia",
+  "topic": "Dementia medicines",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "dc-medicaid",
+      "name": "DC Medicaid",
+      "shortName": "DC Medicaid",
+      "aka": "DC Medicaid fee-for-service and DC Healthcare Alliance (DHCF); DC Healthy Families MCOs run their own formularies",
+      "pbm": "Prime Therapeutics",
+      "productName": "DC Medicaid / DC Healthcare Alliance Preferred Drug List",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "District of Columbia Pharmacy Preferred Drug List (PDL), effective September 18, 2026",
+      "formularyUrl": "https://dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf",
+      "sourceIds": [
+        "dc-medicaid-common6-2026-11"
+      ]
+    },
+    {
+      "id": "amerihealth-caritas-dc",
+      "name": "AmeriHealth Caritas District of Columbia",
+      "shortName": "AmeriHealth Caritas DC",
+      "aka": "DC Healthy Families Medicaid MCO",
+      "pbm": "PerformRx",
+      "productName": "AmeriHealth Caritas DC drug formulary",
+      "marketSegment": "medicaid-mco",
+      "formularyId": "Drug Formulary (June 1, 2026 edition)",
+      "formularyUrl": "https://www.amerihealthcaritasdc.com/pdf/member/drug-formulary.pdf",
+      "sourceIds": [
+        "amerihealth-caritas-dc-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "carefirst",
+      "name": "CareFirst BlueCross BlueShield",
+      "shortName": "CareFirst",
+      "pbm": "CVS Caremark",
+      "formularyUrl": "https://member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf",
+      "paPolicyUrl": "https://member.carefirst.com/carefirst-resources/pdf/drugs-requiring-prior-authorization-formulary-2.pdf",
+      "productName": "CareFirst individual and family Exchange Formulary 2",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "CareFirst Exchange Formulary 2026 (last updated 10/01/26)",
+      "sourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "kpmidatlantic",
+      "name": "Kaiser Permanente Mid-Atlantic",
+      "shortName": "Kaiser MAS",
+      "pbm": "Kaiser Permanente (in-house)",
+      "formularyUrl": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
+      "productName": "Kaiser Mid-Atlantic Marketplace formulary",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "District of Columbia, Maryland, and Virginia Marketplace Formulary (last update 10/06/2026)",
+      "sourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "cholinesterase-inhibitor",
+      "name": "Cholinesterase inhibitors",
+      "shortName": "Cholinesterase inhibitor",
+      "plainName": "Memory medicine",
+      "description": "Cholinesterase inhibitors: donepezil (Aricept, Adlarity patch), galantamine, rivastigmine (Exelon patch and capsules). Memantine is a different class and is not the pick.",
+      "plainDescription": "A medicine that may ease memory and thinking symptoms for a while. It does not stop the disease.",
+      "indication": "Dementia due to Alzheimer's disease",
+      "sourceIds": [
+        "dc-medicaid-common6-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Donepezil ODT",
+          "note": "Preferred, no PA (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Exelon patch (rivastigmine transdermal)",
+          "note": "Preferred, no PA (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Rivastigmine capsules",
+          "note": "Preferred, no PA (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Aricept (donepezil)",
+          "outcome": "pa",
+          "reason": "Requires Prior Authorization (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Aricept 23 mg and donepezil 23 mg",
+          "outcome": "pa",
+          "reason": "Requires Prior Authorization (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Galantamine IR, ER and oral solution",
+          "outcome": "pa",
+          "reason": "Requires Prior Authorization (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Rivastigmine patch (generic)",
+          "outcome": "pa",
+          "reason": "Requires Prior Authorization (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "drug": "Zunveyl DR tabs (benzgalantamine)",
+          "outcome": "pa",
+          "reason": "Requires Prior Authorization (PDF p. 23)",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 23 (Alzheimer's Agents: Cholinesterase Inhibitors). Donepezil tabs (5 and 10 mg) is in the Preferred column with no PA; the PDL does not split tabs by strength. Aricept (brand) is in the PA column, so it is not preferred. Memantine is a different class and is not listed. Edition read: effective September 18, 2026. Left column is Preferred, right column Requires Prior Authorization; the PDL prints no tiers.",
+      "sourceIds": [
+        "dc-medicaid-common6-2026-11"
+      ],
+      "coverageSourceIds": [
+        "dc-medicaid-common6-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "dc-medicaid-common6-2026-11"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "dc-medicaid"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "F (Formulary Drug)",
+      "alternatives": [
+        {
+          "drug": "Donepezil HCl oral tablet 10 mg",
+          "note": "F, QL (30 EA per 30 days); AL (Min 18 Years) (PDF p. 26)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Donepezil HCl oral tablet dispersible 5 mg",
+          "note": "F, AL (Min 18 Years) (PDF p. 27)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Donepezil HCl oral tablet dispersible 10 mg",
+          "note": "F, QL (30 EA per 30 days); AL (Min 18 Years) (PDF p. 27)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "F, AL (Min 18 Years) (PDF p. 27)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Donepezil HCl oral tablet 23 mg",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL 30 EA per 30 days (PDF p. 27)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 26-27 (Parasympathomimetic agents, printed p. 25-26): donepezil HCl oral tablet 5 mg is F with AL (Min 18 Years); 10 mg, 23 mg, dispersible 5 mg and dispersible 10 mg are listed as above. Legend PDF p. 2: ST = Step Therapy, AL = Age Restriction, QL = Quantity Limit. Galantamine, Adlarity and Exelon do not appear anywhere in this document (full-text search). Memantine (PDF p. 75) is a different class and is not used. Strength of the pick is as printed. The 5 mg row carries AL (Min 18 Years) only, which does not restrict an adult.",
+      "sourceIds": [
+        "amerihealth-caritas-dc-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "amerihealth-caritas-dc-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "amerihealth-caritas-dc-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "amerihealth-caritas-dc"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Donepezil HCl orally disintegrating tablet 5 mg, 10 mg",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Donepezil HCl tablet 10 mg, 23 mg",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Galantamine ER capsule 8 mg, 16 mg, 24 mg",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral solution 4 mg/mL",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Galantamine tablet 4 mg, 8 mg, 12 mg",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate capsule 1.5 mg, 3 mg, 4.5 mg, 6 mg",
+          "note": "Tier 1, no notes (PDF p. 63)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine transdermal patch 4.6, 9.5, 13.3 mg/24 hr",
+          "note": "Tier 1, no notes (PDF p. 63-64)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 63-64 (dementia agents, cholinesterase inhibitors): donepezil tab 5 mg is Tier 1 with no notes, and so are donepezil ODT 5 and 10 mg, donepezil tab 10 and 23 mg, galantamine (ER capsule, solution, tablet) and rivastigmine (capsule and patch). No age, QL or PA notes print on these rows. Memantine (PDF p. 63) is a different class and is not used. Adlarity is not printed in this document (full-text search).",
+      "sourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "carefirst"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1, 3 (drug-level; strengths not split)",
+      "alternatives": [
+        {
+          "drug": "Galantamine",
+          "note": "Tier 1, 3 (drug-level), no restriction printed (PDF p. 14)",
+          "sourceIds": [
+            "kpmidatlantic-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "Tier 3 (non-preferred), no restriction printed (PDF p. 14)",
+          "sourceIds": [
+            "kpmidatlantic-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read PDF p. 14 (cholinesterase inhibitors): donepezil hydrochloride is printed 'Tier 1, 3' with no restriction, galantamine 'Tier 1, 3', rivastigmine and rivastigmine tartrate 'Tier 3'. The table lists tiers by drug, not by form or strength, so the tier for the 5 mg tablet pick cannot be pinned and the record stays partial. No age, PA, ST or QL limit is printed for these drugs. Adlarity and Exelon do not appear in this document. Memantine is a different class and is not used. Legend PDF p. 2-4: Tier 1 = most preferred generic, Tier 3 = non-preferred.",
+      "sourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "kpmidatlantic"
+    }
+  ],
+  "references": [
+    {
+      "id": "dc-medicaid-common6-2026-11",
+      "label": "District of Columbia Pharmacy Preferred Drug List (PDL), effective September 18, 2026",
+      "publisher": "District of Columbia Department of Health Care Finance",
+      "type": "gov",
+      "url": "https://dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf",
+      "effectiveDate": "2026-09-18",
+      "accessed": "2026-11-24"
+    },
+    {
+      "id": "amerihealth-caritas-dc-newtopics-2026-10",
+      "label": "Drug Formulary (June 1, 2026 edition)",
+      "publisher": "AmeriHealth Caritas District of Columbia",
+      "type": "payer",
+      "url": "https://www.amerihealthcaritasdc.com/pdf/member/drug-formulary.pdf",
+      "effectiveDate": "2026-06-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "carefirst-inhalers-source-2026-07-07",
+      "label": "CareFirst Exchange Formulary 2026 (last updated 10/01/26)",
+      "publisher": "CareFirst BlueCross BlueShield",
+      "type": "payer",
+      "url": "https://member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "kpmidatlantic-inhalers-source-2026-07-07",
+      "label": "District of Columbia, Maryland, and Virginia Marketplace Formulary (last update 10/06/2026)",
+      "publisher": "Kaiser Permanente Mid-Atlantic States",
+      "type": "payer",
+      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
+      "effectiveDate": "2026-10-06",
+      "accessed": "2026-07-07"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

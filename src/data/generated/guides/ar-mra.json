@@ -1,0 +1,332 @@
+{
+  "id": "ar-mra",
+  "label": "AR · Spironolactone and eplerenone",
+  "stateCode": "AR",
+  "region": "Arkansas",
+  "topicId": "mra",
+  "topic": "Spironolactone and eplerenone",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "id": "ar-medicaid",
+      "name": "Arkansas Medicaid",
+      "shortName": "AR Medicaid",
+      "aka": "Arkansas Medicaid Preferred Drug List: fee-for-service and PASSE plans; Prime Therapeutics administers the pharmacy program",
+      "pbm": "Prime Therapeutics",
+      "productName": "Arkansas Medicaid Preferred Drug List",
+      "formularyId": "Arkansas Medicaid Preferred Drug List (PDL), revised October 1, 2026",
+      "formularyUrl": "https://ar.primetherapeutics.com/documents/d/arkansas/crm-attachment_pdl-document"
+    },
+    {
+      "id": "uhc-ar",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "aldosterone-antagonist",
+      "name": "Mineralocorticoid receptor antagonists",
+      "shortName": "MRA",
+      "plainName": "Potassium-sparing water pill",
+      "description": "Steroidal mineralocorticoid receptor antagonists: spironolactone (Aldactone, CaroSpir suspension) and eplerenone (Inspra). Finerenone (Kerendia) may be listed as an alternative only. Needs potassium and kidney monitoring.",
+      "plainDescription": "A water pill that keeps potassium in the body. Used for the heart, blood pressure and fluid.",
+      "indication": "Heart failure, resistant hypertension, edema, primary hyperaldosteronism",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "eplerenone (generic for INSPRA)",
+          "note": "Preferred (printed p. 32)",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "spironolactone/HCTZ (generic for ALDACTAZIDE)",
+          "note": "Preferred (printed p. 33)",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "ALDACTONE (spironolactone)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "CAROSPIR (spironolactone)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy (starred: clinical criteria may also apply)",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "spironolactone oral suspension (generic for CAROSPIR)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy (starred: clinical criteria may also apply)",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "INSPRA (eplerenone)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "KERENDIA (finerenone)",
+          "outcome": "pa",
+          "reason": "Not preferred (printed p. 33); prior authorization required under Arkansas Medicaid policy (starred: clinical criteria may also apply)",
+          "sourceIds": [
+            "ar-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Diuretics, printed p. 32-33: spironolactone tablet, eplerenone and spironolactone/HCTZ preferred with no star; Aldactone, CaroSpir, spironolactone suspension, Inspra and Kerendia not preferred. The 25 mg strength is not printed. Page cites use printed footer numbers (PDF page = printed + 1). Items not on the preferred list need PA per the Arkansas Medicaid General Pharmacy Medication Policy (January 15, 2025); a star means clinical criteria may apply.",
+      "sourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ar-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ar-medicaid"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Spironolactone-hydrochlorothiazide tablet",
+          "note": "Tier 1, no PA printed (PDL p. 21)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Eplerenone tablet",
+          "note": "Tier 2, no PA printed (PDL p. 19)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "ALDACTONE (spironolactone)",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 18): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INSPRA (eplerenone)",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 20): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "KERENDIA (finerenone) 10 mg, 20 mg",
+          "outcome": "pa",
+          "reason": "Tier 4; PA and QL required (PDL p. 20)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Cardiovascular Agents table: spironolactone oral tablet and spironolactone-HCTZ at Tier 1 with no requirement (PDL p. 21), eplerenone at Tier 2 with no requirement (PDL p. 19), ALDACTONE and INSPRA marked E (PDL p. 18, 20), KERENDIA Tier 4 with PA, QL (PDL p. 20). The 25 mg strength is not printed on the spironolactone row; the taxonomy's 25 mg pick is kept. Potassium and kidney monitoring and the hyperkalemia contraindication come from the pick sig.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "uhc-ar"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Spironolactone 100 mg tablet",
+          "note": "Tier 1, no requirement printed (PDL p. 50)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "KERENDIA (finerenone) 10 mg, 20 mg tablet",
+          "outcome": "pa",
+          "reason": "Tier 3; PA and QL(30 per 30 days) (PDL p. 48)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "KERENDIA (finerenone) 40 mg tablet",
+          "outcome": "pa",
+          "reason": "Tier 3; PA and QL(30 per 30 days) (PDL p. 48)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly: spironolactone 25 mg, 50 mg and 100 mg tablets are Tier 1 with no requirement printed (PDL p. 50). KERENDIA is Tier 3 with PA and QL (PDL p. 48). Eplerenone, INSPRA and ALDACTONE are not printed on this Drug List. Potassium and kidney monitoring come from the pick sig.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "ar-medicaid-pdl-2026-10",
+      "label": "Arkansas Medicaid Preferred Drug List (PDL), revised October 1, 2026",
+      "publisher": "Arkansas Department of Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://ar.primetherapeutics.com/documents/d/arkansas/crm-attachment_pdl-document",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
