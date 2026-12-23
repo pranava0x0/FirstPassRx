@@ -36,6 +36,7 @@ export const PICK_STATUS_MARK: Record<PickStatus, MedStatus> = {
 const PICK_STATUS: Record<MedStatus, PickStatus> = {
   preferred: 'clear',
   alternative: 'clear',
+  conditional: 'pa',
   pa: 'pa',
   nonformulary: 'notCovered',
   notListed: 'unconfirmed',

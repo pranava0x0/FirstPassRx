@@ -10,8 +10,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 ## Now
 
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
-  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME). Scaffolded and ready to
-  gather: CO, AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
+  landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME), and Colorado the same
+  and Arizona the same
+  day in batch 4. Scaffolded and ready to
+  gather: NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
   generic one reads about 4,500 junk rows of 9,335). Sources found, not scaffolded: UT, NH, ND, DE
   (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
   tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
@@ -21,6 +23,68 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
   payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
+- **Arizona open questions.** (2026-12-22) The Drug List has no legend for a blank status cell
+  (read as covered without PA); antipsychotic PA for adults seen by non-psychiatrists is not stated;
+  pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
+  of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
+  **Impact: low to medium. Effort: low.**
+- **`formulary.json` is past GitHub's 50 MB warning.** (2026-12-22) 50.8 MB after batch 4; pushes
+  are refused at 100 MB, about 20 more states. Split the canonical file by state (the app already
+  loads chunks) or move it to a compact serialization, keeping one source of truth.
+  **Impact: high before the next several states. Effort: medium.**
+- **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Colorado's 15 "not a PDL class;
+  covered" tiers read as unconfirmed in the app while `co-mra` says "coverage not confirmed": use
+  one wording. Opioid restrictions omit the dental limits and the opioid plus benzodiazepine PA
+  (p. 6); `co-ssris` citalopram omits the PA above 40 mg/day (p. 33); the TNF note still mentions
+  0.4 mL; the muscle-relaxant note says Tonmya is not on the column list (it is, p. 50); Arizona's
+  progestogen and topical-nonsteroid notes contradict their records; brand names sit on the generic
+  Flomax, Proscar and Cytomel picks; `az-testosterone` says "all ages" where the list says "PA
+  REQUIRED". By state folds "PA for some patients" into "PA or step".
+  **Impact: low. Effort: low each.**
+- **Cash rules for the five newest topics.** (2026-12-22, PR 56 review) Allopurinol, latanoprost,
+  spironolactone, donepezil, galantamine and the other new picks have no cash rule: 504 records show
+  no price though Cost Plus sells each at that strength. Their GoodRx links use guessed slugs
+  (`/allopurinol-tablet`) that may be dead; check them with the cash tooling.
+  **Impact: medium. Effort: medium.**
+- **Audit gaps in the five newest topics.** (2026-12-22) Ten payers were skipped for lack of a
+  reader: Aetna VA and MD, Kaiser WA, Sentara commercial, BCBSM, BCBST, Highmark, Aetna Better
+  Health IL, BCBS Community IL, Meridian. **Impact: medium. Effort: medium.**
+- **Five-topic omissions and wording.** (2026-12-22) Missing rows: Zunveyl (KY p. 11, MD p. 24),
+  Zolymbus (NY p. 52, SC p. 49, ME p. 44, NE p. 80), zileuton ER (AK), Accolate Tier 4 (UHC p. 47),
+  montelukast chewable and granules (SC p. 52), donepezil 23 mg (MassHealth). UnitedHealthcare
+  Travatan Z and Vyzulta read as step where code E may mean excluded. Spironolactone-HCTZ is an
+  alternative in some MRA records and "outside the class" in others. The allopurinol sig omits
+  dividing doses over 300 mg; spironolactone omits the eGFR 30-50 schedule.
+  **Impact: low. Effort: low each.**
+- **An age-only coverage limit reads as no barrier.** (2026-12-22) "Approved only for ages ...",
+  "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
+  MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
+  every note before and after. **Impact: medium. Effort: low.**
+- **Two "no PA for adults" notes with nothing said about children.** (2026-12-22) Sentara Community
+  SGLT2 (Virginia) and Priority Partners insulin read as no barrier. Check whether the list asks
+  for approval under 18. Medi-Cal "Code I" labeler conditions (Symbicort, Jardiance, Lantus) also
+  read as no barrier. **Impact: low. Effort: low.**
+- **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
+  `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
+- **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
+  on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
+  Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
+  oral weight-loss coverage outside the PDL; and get PDL Appendix P (injectable bone drugs,
+  PCSK9), which the source file does not include. Three picks start above the sig's dose
+  (`check-dose-strength --state=CO`: levothyroxine 50 mcg vs 12.5, prednisone 10 mg vs 5).
+  **Impact: medium. Effort: low.**
+- **Records whose step text the app reads as no approval.** (2026-12-22) About 450 records set
+  `stepTherapy` while the pick reads as needing no approval; most describe other products. Read
+  them and set `preferredPaRequired` or `preferredPaConditional` where the step binds the pick.
+  **Impact: medium. Effort: medium.**
+- **Gap-topic review leftovers.** (2026-12-22) Kentucky Medicaid's PDL lists latanoprost as
+  preferred while its criteria book says preferred with PA; Cigna's list is effective 2027-01-01;
+  confirm BCBSMA's Commercial Guide is a different plan; Anthem California's list omits donepezil,
+  so its dementia pick is galantamine ER; Highmark has no document that prints these classes (all
+  five partial); Montana's PA rule is quoted from the administrative code, not the PDL; Illinois
+  Medicaid's PA rule is inferred from page 1 exemptions; generic bimatoprost 0.03% is printed on
+  some lists and was left out of the glaucoma picks.
+  **Impact: low to medium. Effort: low each.**
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** The app now supports plan-first lookup, exact-label medication search, two-plan comparison, in-memory worksheets and incomplete exports. Measure time to find a correctly sourced product and prepare a reviewed draft, including when a plan has no exact listing. [Tasks and acceptance gates](docs/pa-design/README.md).
   **Open, needs the owner (2026-12-22):** five real prescribing staff are required. The
   20-minute session script and record sheet are ready in

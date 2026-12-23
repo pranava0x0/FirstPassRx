@@ -161,3 +161,12 @@ describe('coverage barrier summary', () => {
     expect(document.querySelector('.pa-summary')).toHaveTextContent('Coverage barriers: Unlisted product')
   })
 })
+
+describe('a pick some patients need approval for', () => {
+  it('says so under "In plan", outside the collapsed coverage detail', () => {
+    render(<ResultCard record={record({ preferredRestriction: 'PA required for members under 18', preferredPaRequired: false, preferredPaConditional: true })} payer={payer} panelId="p" labelId="l" />)
+    const line = screen.getByText('PA for some patients:').closest('p')!
+    expect(line).toHaveTextContent('PA for some patients: PA required for members under 18')
+    expect(line.closest('details')).toBeNull()
+  })
+})

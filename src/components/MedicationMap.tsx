@@ -43,6 +43,7 @@ interface TopDrugs {
 export const STATUS_GLYPH: Record<MedStatus, string> = {
   preferred: '✓',
   alternative: '+',
+  conditional: '◐',
   pa: '!',
   nonformulary: '✕',
   notListed: '–',
@@ -72,7 +73,9 @@ const reducedMotion = () =>
 export function stateLine(s: MedState): string {
   const n = s.plans.length
   const clean = s.counts.preferred + s.counts.alternative
-  const pick = s.counts.preferred === n ? 'preferred pick on every plan' : s.counts.preferred ? `preferred pick on ${s.counts.preferred}` : 'not the preferred pick'
+  const picks = s.counts.preferred + s.conditionalPicks
+  const some = s.conditionalPicks ? ` (PA for some patients on ${s.conditionalPicks})` : ''
+  const pick = picks === n ? `preferred pick on every plan${some}` : picks ? `preferred pick on ${picks}${some}` : 'not the preferred pick'
   return `Covered, no PA on ${clean} of ${n} · ${pick}`
 }
 
@@ -144,7 +147,7 @@ function StatStrip({ map }: { map: MedMap }) {
         <strong>
           {map.label}: covered without PA on {map.totals.preferred + map.totals.alternative} of {n} plans
         </strong>{' '}
-        in {map.states.length} states · preferred pick on {map.totals.preferred}
+        in {map.states.length} states · preferred pick on {map.totals.preferred + map.conditionalPicks}
         {parts.map((s) => (
           <span key={s}>
             {' '}
@@ -296,7 +299,7 @@ function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: 
  */
 function CellLaw({ stateCode, plan, cell }: { stateCode: string; plan: MedPlan; cell: MedCell }) {
   const rules = usePaRules(stateCode, plan.payer.marketSegment)
-  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'nonformulary')) return null
+  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'conditional' && cell.status !== 'nonformulary')) return null
   // No worksheet on this page, so the default hint ("answer in the drugs-tried rows below") would point at nothing.
   return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} groundsHint="Exception grounds the law lists:" />
 }

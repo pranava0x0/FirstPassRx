@@ -1,0 +1,549 @@
+{
+  "id": "ny-dementia",
+  "label": "NY · Dementia medicines",
+  "stateCode": "NY",
+  "region": "New York",
+  "topicId": "dementia",
+  "topic": "Dementia medicines",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "ny-medicaid",
+      "name": "New York Medicaid (NYRx)",
+      "shortName": "NY Medicaid",
+      "aka": "NYRx — NYS Medicaid Pharmacy Program (Fee-for-Service); covers every NY Medicaid Managed Care plan's pharmacy benefit statewide since the April 1, 2023 pharmacy carve-out",
+      "pbm": "Prime Therapeutics / FHSC (NYRx fiscal agent)",
+      "formularyUrl": "https://newyork.fhsc.com/downloads/providers/NYRx_PDP_PDL.pdf",
+      "paPolicyUrl": "https://www.health.ny.gov/health_care/medicaid/program/pharmacy/program_info.htm",
+      "sourceIds": [
+        "ny-medicaid-nyrx-pdl-2026-06"
+      ],
+      "productName": "NYRx — NY Medicaid Pharmacy Program (Fee-for-Service, statewide)",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "NYRx, the Medicaid Pharmacy Program Preferred Drug List (PDL), revised October 22, 2026"
+    },
+    {
+      "id": "ny-excellus-bcbs",
+      "name": "Excellus BlueCross BlueShield (Commercial / Individual & Family)",
+      "shortName": "Excellus BCBS",
+      "pbm": "Express Scripts (ESI)",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/251/Excellus_2026_Metal_Plans_Base___Simply_Blue_Plus___College_Blue_Plans_Formulary_Guide_2981_v26.pdf",
+      "sourceIds": [
+        "ny-excellus-bcbs-formulary-2026-07"
+      ],
+      "productName": "Excellus BlueCross BlueShield 2026 Individual & Family Metal Plans (Base / Simply Blue Plus / College Blue) -- Commercial Exchange",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "2026 Individual & Family Metal Plans, Base, Simply Blue Plus and College Blue Plans Formulary Guide (2981), current as of November 1, 2026"
+    },
+    {
+      "id": "ny-uhc-commercial",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UHC Commercial",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "productName": "UnitedHealthcare 2026 Commercial Prescription Drug List (CT/NJ/NY footprint)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)"
+    },
+    {
+      "id": "ny-anthem-bcbs",
+      "name": "Anthem Blue Cross and Blue Shield of New York (Commercial)",
+      "shortName": "Anthem BCBS NY",
+      "pbm": "CarelonRx",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/143/2026_Select_3_Tier_NY_ABS_IND.pdf",
+      "sourceIds": [
+        "ny-anthem-bcbs-select-drug-list-2026-07"
+      ],
+      "productName": "Anthem BCBS New York 2026 Select Drug List -- Three-Tier (Individual/HIX Marketplace)",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "Select Drug List -- Three Tier Drug Plan (Anthem Blue Cross and Blue Shield New York, Individual/HIX Marketplace), current as of October 1, 2026"
+    },
+    {
+      "id": "ny-excellus-medicare",
+      "name": "Excellus Medicare BlueActive (PPO)",
+      "shortName": "Excellus Medicare",
+      "pbm": "Express Scripts (Medicare Part D)",
+      "formularyUrl": "https://fm.formularynavigator.com/FBO/251/Excellus_Medicare_5T_DP_even.pdf",
+      "sourceIds": [
+        "ny-excellus-medicare-formulary-2026-07"
+      ],
+      "productName": "Excellus Medicare BlueActive (PPO) 2026 Medicare Advantage Part D Formulary",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) -- Medicare BlueActive (PPO) and other Medicare plans, 5-tier MAPD, updated 11/01/2026"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cholinesterase-inhibitor",
+      "name": "Cholinesterase inhibitors",
+      "shortName": "Cholinesterase inhibitor",
+      "plainName": "Memory medicine",
+      "description": "Cholinesterase inhibitors: donepezil (Aricept, Adlarity patch), galantamine, rivastigmine (Exelon patch and capsules). Memantine is a different class and is not the pick.",
+      "plainDescription": "A medicine that may ease memory and thinking symptoms for a while. It does not stop the disease.",
+      "indication": "Dementia due to Alzheimer's disease",
+      "sourceIds": [
+        "ny-medicaid-nyrx-pdl-2026-06"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Donepezil ODT",
+          "note": "Preferred; no PA mark on PDL p. 14",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Galantamine (generic)",
+          "note": "Preferred; no PA mark on PDL p. 14",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Galantamine ER",
+          "note": "Preferred; no PA mark on PDL p. 14",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Rivastigmine capsule",
+          "note": "Preferred; no PA mark on PDL p. 14",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Rivastigmine patch (generic)",
+          "note": "Preferred; no PA mark on PDL p. 14",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Aricept (donepezil)",
+          "outcome": "pa",
+          "reason": "Not preferred brand or strength: PA required under the PDL's not preferred rule (PDL p. 14)",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Donepezil 23 mg",
+          "outcome": "pa",
+          "reason": "Not preferred brand or strength: PA required under the PDL's not preferred rule (PDL p. 14)",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Adlarity (donepezil) patch",
+          "outcome": "pa",
+          "reason": "Not preferred brand or strength: PA required under the PDL's not preferred rule (PDL p. 14)",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Exelon (rivastigmine) patch",
+          "outcome": "pa",
+          "reason": "Not preferred brand or strength: PA required under the PDL's not preferred rule (PDL p. 14)",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "drug": "Zunveyl (benzgalantamine)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required under the PDL's not preferred rule (PDL p. 14)",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Document is revised October 22, 2026 (cover and every page header). Read PDL p. 14 (IV Central Nervous System, Alzheimer's Agents). Donepezil 5 mg and 10 mg tablets and ODT are Preferred with no marks; picked 5 mg tablet. Galantamine, galantamine ER, rivastigmine capsule and patch are Preferred. The Aricept and Exelon patch brands, donepezil 23 mg and Adlarity are Non-Preferred. Memantine products are a different class and are not recorded.",
+      "sourceIds": [
+        "ny-medicaid-nyrx-pdl-2026-06"
+      ],
+      "coverageSourceIds": [
+        "ny-medicaid-nyrx-pdl-2026-06"
+      ],
+      "restrictionSourceIds": [
+        "ny-medicaid-nyrx-pdl-2026-06"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ny-medicaid"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Galantamine",
+          "note": "Tier 1, no PA, ST or QL (PDF p. 45)",
+          "sourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine",
+          "note": "Tier 1, no PA, ST or QL (PDF p. 45)",
+          "sourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "Tier 1, no PA, ST or QL (PDF p. 45)",
+          "sourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "The document prints 'CURRENT AS OF 11/1/2026' (PDF p. 5). Key on the legend (PDF p. 4): PA = prior authorization, ST = step therapy, QL = quantity limit, PV = preventive drug list. PV alone is not a barrier and is not recorded as one. Read PDF p. 45 (Alzheimer's disease therapy, cholinesterase inhibitors). Donepezil is Tier 1 with no marks; picked the 5 mg tablet. Galantamine and rivastigmine are Tier 1 with no marks. The row names do not state the rivastigmine form; the patch and capsule are not separately distinguished in the row text. Leqembi (PA, QL) is an amyloid antibody outside the class. Memantine is a different class.",
+      "sourceIds": [
+        "ny-excellus-bcbs-formulary-2026-07"
+      ],
+      "coverageSourceIds": [
+        "ny-excellus-bcbs-formulary-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "ny-excellus-bcbs-formulary-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ny-excellus-bcbs"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "Tier 1, no PA printed (PDL p. 12)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine (dosage form not printed)",
+          "note": "Tier 3, no PA printed (PDL p. 12)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "ARICEPT (donepezil)",
+          "outcome": "pa",
+          "reason": "Coded E: the PDL key (p. 5) says an E drug may be excluded or need PA in New York (PDL p. 12).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "EXELON (rivastigmine)",
+          "outcome": "pa",
+          "reason": "Coded E: the PDL key (p. 5) says an E drug may be excluded or need PA in New York (PDL p. 12).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Antidementia Agents table, PDL p. 12 (rendered). donepezil hcl oral tablet is Tier 1 with no requirement printed, so the 5 mg pick is covered without PA. Galantamine and the donepezil patch (Adlarity) are not printed on this PDL. Memantine appears on the same table but is a different class and is not a record here.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ny-uhc-commercial"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": "Dose optimization (DO) on donepezil 5 mg tablet (PDF p. 72); DO is a dose-frequency program, not PA, ST or QL",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2",
+      "alternatives": [
+        {
+          "drug": "Donepezil 10 mg and 23 mg tablet",
+          "note": "Tier 2, QL (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Donepezil dispersible tablet",
+          "note": "Tier 2, QL (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine ER capsule 8 mg, 16 mg, 24 mg",
+          "note": "Tier 2; QL on 16 mg and 24 mg, DO on 8 mg (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral solution",
+          "note": "Tier 2, QL (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral tablet 4 mg, 8 mg, 12 mg",
+          "note": "Tier 2; DO on 4 mg, QL on 8 mg and 12 mg (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate capsule 1.5 mg, 3 mg",
+          "note": "Tier 2, DO (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate capsule 4.5 mg, 6 mg",
+          "note": "Tier 2, QL (PDF p. 72)",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "The document prints 'CURRENT AS OF 10/1/2026' and 'Effective 10012026' (PDF p. 7). Codes (legend, PDF p. 7): PA = prior authorization, QL = quantity limit, DO = dose optimization, ST = step therapy, $0 = preventive. Read PDF p. 72 (Cholinesterase inhibitors). Donepezil hcl oral tablet 5 mg is Tier 2 with DO; no Tier 1 donepezil is printed. Picked 5 mg tablet. DO is recorded as the preferred restriction because the plan may require a once-daily switch, but it is a dose-frequency program rather than PA, ST or QL; this is a judgment call. No PA item in the class. Memantine is a different class and is not recorded. Patch products are not printed.",
+      "sourceIds": [
+        "ny-anthem-bcbs-select-drug-list-2026-07"
+      ],
+      "coverageSourceIds": [
+        "ny-anthem-bcbs-select-drug-list-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "ny-anthem-bcbs-select-drug-list-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ny-anthem-bcbs"
+    },
+    {
+      "classId": "cholinesterase-inhibitor",
+      "preferredAgent": {
+        "inn": "Donepezil tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg by mouth once daily in the evening before bed; after 4 to 6 weeks may increase to 10 mg once daily.",
+        "sigShort": "5 mg QHS; 10 mg after 4-6 wk",
+        "plainSig": "One pill in the evening before bed."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Donepezil oral tablet,disintegrating",
+          "note": "Tier 2, no marks (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Donepezil oral tablet 23 mg",
+          "note": "Tier 3, QL (30 EA per 30 days) (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral capsule, extended-release pellets 24 hr",
+          "note": "Tier 4, QL (30 EA per 30 days) (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral solution",
+          "note": "Tier 4, no marks (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Galantamine oral tablet",
+          "note": "Tier 4, QL (60 EA per 30 days) (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine tartrate",
+          "note": "Tier 4, QL (60 EA per 30 days) (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        },
+        {
+          "drug": "Rivastigmine transdermal patch",
+          "note": "Tier 4; the 4.6 mg/24 hour row prints QL (30 EA per 30 days) (PDF p. 24)",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "The document prints 'This formulary was updated on 11/01/2026' and 'current as of 11/01/2026' (PDF p. 1, p. 4). Codes (legend, PDF p. 10): PA = prior authorization, QL = quantity limit, ST = step therapy, B/D PA = Part B vs D determination. Read PDF p. 24 (Antidementia agents, cholinesterase inhibitors). Donepezil oral tablet 10 mg and 5 mg is Tier 1 with no marks; picked 5 mg. Rivastigmine transdermal patches are Tier 4; the 4.6 mg row carries a quantity limit and the 9.5/13.3 mg row prints none (PDF p. 24). PA on memantine-donepezil belongs to that product, not donepezil.",
+      "sourceIds": [
+        "ny-excellus-medicare-formulary-2026-07"
+      ],
+      "coverageSourceIds": [
+        "ny-excellus-medicare-formulary-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "ny-excellus-medicare-formulary-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ny-excellus-medicare"
+    }
+  ],
+  "references": [
+    {
+      "id": "ny-medicaid-nyrx-pdl-2026-06",
+      "label": "NYRx, the Medicaid Pharmacy Program Preferred Drug List (PDL), revised October 22, 2026",
+      "publisher": "New York State Department of Health / NYRx (administered via FHSC/Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://newyork.fhsc.com/downloads/providers/NYRx_PDP_PDL.pdf",
+      "effectiveDate": "2026-10-22",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ny-excellus-bcbs-formulary-2026-07",
+      "label": "2026 Individual & Family Metal Plans, Base, Simply Blue Plus and College Blue Plans Formulary Guide (2981), current as of November 1, 2026",
+      "publisher": "Excellus BlueCross BlueShield (Lifetime Healthcare Companies)",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/251/Excellus_2026_Metal_Plans_Base___Simply_Blue_Plus___College_Blue_Plans_Formulary_Guide_2981_v26.pdf",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "ny-anthem-bcbs-select-drug-list-2026-07",
+      "label": "Select Drug List -- Three Tier Drug Plan (Anthem Blue Cross and Blue Shield New York, Individual/HIX Marketplace), current as of October 1, 2026",
+      "publisher": "Anthem Blue Cross and Blue Shield of New York",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_3_Tier_NY_ABS_IND.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ny-excellus-medicare-formulary-2026-07",
+      "label": "Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) -- Medicare BlueActive (PPO) and other Medicare plans, 5-tier MAPD, updated 11/01/2026",
+      "publisher": "Excellus BlueCross BlueShield",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/251/Excellus_Medicare_5T_DP_even.pdf",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

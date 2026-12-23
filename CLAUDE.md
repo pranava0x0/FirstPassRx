@@ -1033,3 +1033,10 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   (`docs/generic-switch-audit.md`).
 - **`merge-gather.mjs` labels a guide from the state code**; Virginia is now spelled out there.
   A new label path needs the same.
+- **"PA for some patients" has many wordings (2026-12-22).** "no PA at 6+ (PA under age 6)", "PA only
+  for ages under 6", "(PA for more than two)", "no PA unless previously treated". A matcher change
+  in `paRequest.ts` needs the before/after dump of every distinct alternative note (about 9,200), and
+  both lists read: the changed ones and the age notes that still read as full or no PA.
+- **A ruled drug list reads with PyMuPDF's `page.find_tables()`** (Arizona AHCCCS: 1,488 rows, 30
+  lines of reader). Try it before writing an x-position reader. After editing `source_rows.py`, run
+  `sources:build`, then `sources:replay`, then `sources:build` again.

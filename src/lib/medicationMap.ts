@@ -2,11 +2,12 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
-import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings } from './medicationLookup'
+import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
   alternativeBarrier,
+  classWideConditionalRule,
   classWideRule,
   alternativeNeedsReview,
   preferredPaItem,
@@ -23,13 +24,14 @@ import {
  *  - unknown:      we hold no confirmed answer (illustrative/partial pick, or the document
  *                  itself says coverage is not confirmed)
  */
-export type MedStatus = 'preferred' | 'alternative' | 'pa' | 'nonformulary' | 'notListed' | 'unknown'
+export type MedStatus = 'preferred' | 'alternative' | 'conditional' | 'pa' | 'nonformulary' | 'notListed' | 'unknown'
 
-export const STATUS_ORDER: readonly MedStatus[] = ['preferred', 'alternative', 'pa', 'nonformulary', 'notListed', 'unknown']
+export const STATUS_ORDER: readonly MedStatus[] = ['preferred', 'alternative', 'conditional', 'pa', 'nonformulary', 'notListed', 'unknown']
 
 export const STATUS_LABEL: Record<MedStatus, string> = {
   preferred: 'Preferred, no PA',
   alternative: 'Covered alternative',
+  conditional: 'PA for some patients',
   pa: 'PA or step',
   nonformulary: 'Not covered',
   notListed: 'Not listed in our data',
@@ -60,6 +62,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** A conditional cell where the product is the plan's own pick, not just a listed alternative. */
+  ownPick?: boolean
   /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
   item: PaItem | null
   verification: FormularyRecord['verification'] | null
@@ -89,12 +93,15 @@ export interface MedState {
   /** Every plan is preferred with no PA. Needs at least one plan. */
   allPreferred: boolean
   counts: Record<MedStatus, number>
+  /** Plans where this is the pick but some patients need approval (counted under 'conditional'). */
+  conditionalPicks: number
 }
 
 export interface MedMap {
   label: string
   states: MedState[]
   totals: Record<MedStatus, number>
+  conditionalPicks: number
   plans: number
   byType: Record<PayerType, { plans: number; counts: Record<MedStatus, number> }>
 }
@@ -181,6 +188,10 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
         item: { drug: f.matched, outcome, reason: f.detail, sourceIds: f.sources },
       }
     }
+    if (f.label === CONDITIONAL_REVIEW)
+      return f.listed
+        ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
+        : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
@@ -254,7 +265,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     )
     .map((a) => a.drug)
   // A rule printed for the whole class leaves no listed alternative clear of it.
-  const classWide = !!classWideRule(record)
+  const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
   const clear = classWide ? [] : [...new Set(alternatives)]
   if (review && needsReview)
     return {
@@ -269,7 +280,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
 const best = (statuses: MedStatus[]): MedStatus =>
   statuses.reduce<MedStatus>((a, b) => (STATUS_ORDER.indexOf(b) < STATUS_ORDER.indexOf(a) ? b : a), 'unknown')
 
-const zero = (): Record<MedStatus, number> => ({ preferred: 0, alternative: 0, pa: 0, nonformulary: 0, notListed: 0, unknown: 0 })
+const zero = (): Record<MedStatus, number> => ({ preferred: 0, alternative: 0, conditional: 0, pa: 0, nonformulary: 0, notListed: 0, unknown: 0 })
 
 /** The classes a product sits in, by topic, so every guide on that topic is read for the same ones. */
 function scopeClasses(scopes: readonly string[], guides: readonly GuideView[]): Map<string, Set<string>> {
@@ -282,6 +293,8 @@ function scopeClasses(scopes: readonly string[], guides: readonly GuideView[]): 
   }
   return out
 }
+
+const isConditionalPick = (p: MedPlan) => p.status === 'conditional' && p.cells.some((c) => c.status === 'conditional' && c.ownPick)
 
 /**
  * Pure: the drug's status on every plan of every loaded guide. A plan is one payer in one state;
@@ -328,10 +341,11 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
         best: best(plans.map((p) => p.status)),
         allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred' && p.cells.some((c) => c.status === 'preferred' && c.verification === 'verified')),
         counts,
+        conditionalPicks: plans.filter(isConditionalPick).length,
       }
     })
     .sort((a, b) => a.region.localeCompare(b.region))
-  return { label, states, totals, plans: planMap.size, byType }
+  return { label, states, totals, conditionalPicks: [...planMap.values()].filter(isConditionalPick).length, plans: planMap.size, byType }
 }
 
 /**
@@ -351,7 +365,8 @@ export const OUTCOME_LABEL: Record<Outcome, string> = {
 
 export function outcomeOf(status: MedStatus): Outcome {
   if (status === 'preferred' || status === 'alternative') return 'clear'
-  if (status === 'pa') return 'pa'
+  // A pick some patients need approval for is counted with the barriers: "no barrier" would be false for them.
+  if (status === 'pa' || status === 'conditional') return 'pa'
   if (status === 'nonformulary') return 'no'
   return 'unconfirmed'
 }

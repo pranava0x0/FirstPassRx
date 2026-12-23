@@ -127,6 +127,8 @@ function validate(data: Formulary): void {
       }
       if (r.noCoveredAgent && !r.preferredRestriction?.trim())
         problems.push(`${G} ${at}: noCoveredAgent needs a preferredRestriction saying why`)
+      if (r.preferredPaConditional && (r.preferredPaRequired !== false || !r.preferredRestriction?.trim()))
+        problems.push(`${G} ${at}: preferredPaConditional needs preferredPaRequired false and a preferredRestriction naming the condition`)
       if (r.noCoveredAgent && r.boglActive) problems.push(`${G} ${at}: noCoveredAgent cannot be boglActive`)
       if (!Array.isArray(r.paRequired)) problems.push(`${G} ${at}: paRequired is not an array`)
       else
@@ -135,7 +137,7 @@ function validate(data: Formulary): void {
             problems.push(`${G} ${at}: paRequired[${j}] missing drug/reason`)
           else if (!BARRIER_OUTCOMES.has(p.outcome))
             problems.push(`${G} ${at}: paRequired[${j}] invalid barrier outcome "${p.outcome}"`)
-          else if (/higher tier|non-preferred/i.test(p.reason))
+          else if (/higher tier|non[- ]?preferred/i.test(p.reason))
             problems.push(`${G} ${at}: paRequired[${j}] is covered/cost-sharing, not a barrier`)
           checkSources(p.sourceIds || [], `${at} paRequired[${j}]`)
           if (!p.sourceIds?.length) problems.push(`${G} ${at}: paRequired[${j}] has no sourceIds`)

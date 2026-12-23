@@ -1,0 +1,250 @@
+{
+  "id": "tx-mra",
+  "label": "TX · Spironolactone and eplerenone",
+  "stateCode": "TX",
+  "region": "Texas",
+  "topicId": "mra",
+  "topic": "Spironolactone and eplerenone",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "tx-medicaid",
+      "name": "Texas Medicaid Vendor Drug Program (Fee-for-Service, statewide PDL binding on all MCOs)",
+      "shortName": "TX Medicaid FFS",
+      "pbm": "Texas Health and Human Services Commission (HHSC) Vendor Drug Program",
+      "formularyUrl": "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "productName": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria"
+    },
+    {
+      "id": "bcbs-tx-commercial",
+      "name": "Blue Cross and Blue Shield of Texas (Commercial)",
+      "shortName": "BCBS Texas",
+      "pbm": "Prime Therapeutics",
+      "formularyUrl": "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
+      "sourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "productName": "Performance Drug List, July 2026",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Blue Cross and Blue Shield of Texas Performance Drug List, October 2026"
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "aldosterone-antagonist",
+      "name": "Mineralocorticoid receptor antagonists",
+      "shortName": "MRA",
+      "plainName": "Potassium-sparing water pill",
+      "description": "Steroidal mineralocorticoid receptor antagonists: spironolactone (Aldactone, CaroSpir suspension) and eplerenone (Inspra). Finerenone (Kerendia) may be listed as an alternative only. Needs potassium and kidney monitoring.",
+      "plainDescription": "A water pill that keeps potassium in the body. Used for the heart, blood pressure and fluid.",
+      "indication": "Heart failure, resistant hypertension, edema, primary hyperaldosteronism",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Covered (not a PDL class; Texas Medicaid formulary)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Searched the Texas PDL (effective July 24, 2026) for spironolactone, Aldactone, CaroSpir, eplerenone, Inspra, Kerendia, finerenone and any diuretic or aldosterone-antagonist heading. None is printed, so the Medicaid PDL does not cover this class. Pick is the standard generic spironolactone 25 mg; no barrier recorded. Coverage on the state formulary is not confirmed by this document. [Audit 2026-12-23: an old generic the Medicaid PDL leaves out is covered on the state formulary, worded as the state's other such cells]",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "tx-medicaid"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1 (Preferred Generic)",
+      "alternatives": [
+        {
+          "drug": "Eplerenone tablet 25 mg, 50 mg (Inspra reference)",
+          "note": "Tier 2 (Non-Preferred Generic), no PA or QL (p. 42)",
+          "sourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Kerendia (finerenone) tablet",
+          "outcome": "step",
+          "reason": "Preferred brand, but step therapy applies: QL (30 tablets/30 days) and ST (Drug List p. 38)",
+          "sourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read p. 38 (Kerendia), p. 42 (eplerenone) and p. 44 (spironolactone). Spironolactone 25, 50 and 100 mg tablets are marked p (Tier 1). Eplerenone is np (Tier 2) with no PA or QL. Kerendia is marked P with ST and QL, so it is listed as a step barrier and not as an alternative with no restriction. Spironolactone and hydrochlorothiazide is a combination outside the class.",
+      "sourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "bcbs-tx-commercial"
+    },
+    {
+      "classId": "aldosterone-antagonist",
+      "preferredAgent": {
+        "inn": "Spironolactone tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+        "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+        "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Spironolactone 100 mg tablet",
+          "note": "Tier 1, no requirement printed (PDL p. 50)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "KERENDIA (finerenone) 10 mg, 20 mg tablet",
+          "outcome": "pa",
+          "reason": "Tier 3; PA and QL(30 per 30 days) (PDL p. 48)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "KERENDIA (finerenone) 40 mg tablet",
+          "outcome": "pa",
+          "reason": "Tier 3; PA and QL(30 per 30 days) (PDL p. 48)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly: spironolactone 25 mg, 50 mg and 100 mg tablets are Tier 1 with no requirement printed (PDL p. 50). KERENDIA is Tier 3 with PA and QL (PDL p. 48). Eplerenone, INSPRA and ALDACTONE are not printed on this Drug List. Potassium and kidney monitoring come from the pick sig.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "tx-medicaid-ssris-source-2026-08",
+      "label": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria",
+      "publisher": "Texas Health and Human Services Commission (HHSC) Vendor Drug Program",
+      "type": "gov",
+      "url": "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf",
+      "effectiveDate": "2026-07-24",
+      "accessed": "2026-08-28"
+    },
+    {
+      "id": "bcbs-tx-commercial-ssris-source-2026-08",
+      "label": "Blue Cross and Blue Shield of Texas Performance Drug List, October 2026",
+      "publisher": "Blue Cross and Blue Shield of Texas / Prime Therapeutics LLC",
+      "type": "payer",
+      "url": "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
