@@ -784,7 +784,8 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-10-22',
   },
   {
-    matches: /risperidone.*(microsphere|extended-release injectable)|risperdal consta/i,
+    // Uzedy, Perseris and Rykindo are other products: this rule is Risperdal Consta's price.
+    matches: /^(?!.*(uzedy|perseris|rykindo)).*(risperidone.*(microsphere|extended-release injectable)|risperdal consta)/i,
     goodRxSlug: 'risperdal-consta',
     pricesCapturedAt: '2026-10-22',
   },
