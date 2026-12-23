@@ -32,6 +32,15 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   are refused at 100 MB, about 20 more states. Split the canonical file by state (the app already
   loads chunks) or move it to a compact serialization, keeping one source of truth.
   **Impact: high before the next several states. Effort: medium.**
+- **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Colorado's 15 "not a PDL class;
+  covered" tiers read as unconfirmed in the app while `co-mra` says "coverage not confirmed": use
+  one wording. Opioid restrictions omit the dental limits and the opioid plus benzodiazepine PA
+  (p. 6); `co-ssris` citalopram omits the PA above 40 mg/day (p. 33); the TNF note still mentions
+  0.4 mL; the muscle-relaxant note says Tonmya is not on the column list (it is, p. 50); Arizona's
+  progestogen and topical-nonsteroid notes contradict their records; brand names sit on the generic
+  Flomax, Proscar and Cytomel picks; `az-testosterone` says "all ages" where the list says "PA
+  REQUIRED". By state folds "PA for some patients" into "PA or step".
+  **Impact: low. Effort: low each.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

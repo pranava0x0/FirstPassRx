@@ -120,6 +120,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </b>
             </span>
           </div>
+          {conditionalPaItem(record) && (
+            <p className="pa-summary">
+              <b>PA for some patients:</b> {record.preferredRestriction}
+            </p>
+          )}
           {blocked.length > 0 ? (
             <p className="pa-summary">
               <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}

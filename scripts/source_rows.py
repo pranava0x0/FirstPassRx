@@ -4227,6 +4227,42 @@ def extract_maine_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return maine_rows(state.items), stats
 
 
+def extract_ahcccs_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Arizona AHCCCS Drug List: a ruled table, one product per row. Section headings are rows with no
+    reference brand. A blank status or PA cell means the list prints none for that product."""
+    import fitz  # type: ignore
+    layout = "ahcccs-ruled-mupdf"
+    rows: list[dict[str, Any]] = []
+    section = ""
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            tables = page.find_tables().tables
+            if not tables:
+                stats["skipped_pages"].append(pn)
+                continue
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+            for table in tables:
+                for line in table.extract():
+                    cells = [norm_space(c or "") for c in line]
+                    if len(cells) != 8 or cells[0].startswith("Drug Class"):
+                        continue
+                    name, brand, brand_note, pref, pa, step, ql, days = cells
+                    if not name:
+                        continue
+                    if not brand:
+                        section = name
+                        continue
+                    # A PA with a condition ("for Ages < 6 years") is left in the notes without the flag.
+                    flags = (["PA"] if re.fullmatch(r"PA REQUIRED", pa, re.I) else []) + (["ST"] if step else []) + (["QL"] if ql else [])
+                    notes = "; ".join(t for t in (pref, brand_note, pa, step) if t)
+                    rows.append({"drug": f"{name} ({brand})", "tier": None, "status": "Preferred" if pref else "Listed",
+                                 "notes": notes, "flags": flags, "section": section,
+                                 "raw": " | ".join(cells), "page": pn})
+    return rows, stats
+
+
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
@@ -4240,6 +4276,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("The West Virginia Bureau for Medical Services", extract_westvirginia_pdf),
     ("Nebraska Medicaid Preferred Drug List", extract_nebraska_pdf),
     ("MaineCare PDL", extract_maine_pdf),
+    ("ACUTE - LONG TERM CARE DRUG LIST", extract_ahcccs_pdf),
 ]
 
 

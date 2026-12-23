@@ -151,6 +151,8 @@ describe('status of one plan', () => {
     expect(uhc(g).status).toBe('conditional')
     expect(uhc(g).cells[0]!.item?.reason).toBe('PA required for members 65 years and older')
     expect(outcomeOf(uhc(g).status)).toBe('pa')
+    const map = buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [g])
+    expect(map.conditionalPicks).toBeGreaterThan(0)
   })
   it('a class-wide rule for some patients reaches the listed alternatives, and none reads as clear of it', () => {
     const rule = 'PA required for members under 18 (all agents)'

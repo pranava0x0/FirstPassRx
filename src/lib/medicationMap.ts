@@ -62,6 +62,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** A conditional cell where the product is the plan's own pick, not just a listed alternative. */
+  ownPick?: boolean
   /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
   item: PaItem | null
   verification: FormularyRecord['verification'] | null
@@ -91,12 +93,15 @@ export interface MedState {
   /** Every plan is preferred with no PA. Needs at least one plan. */
   allPreferred: boolean
   counts: Record<MedStatus, number>
+  /** Plans where this is the pick but some patients need approval (counted under 'conditional'). */
+  conditionalPicks: number
 }
 
 export interface MedMap {
   label: string
   states: MedState[]
   totals: Record<MedStatus, number>
+  conditionalPicks: number
   plans: number
   byType: Record<PayerType, { plans: number; counts: Record<MedStatus, number> }>
 }
@@ -186,7 +191,7 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
     if (f.label === CONDITIONAL_REVIEW)
       return f.listed
         ? { status: 'conditional' as MedStatus, tier: null, restriction: f.detail, item: f.item ?? null }
-        : { status: 'conditional' as MedStatus, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
+        : { status: 'conditional' as MedStatus, ownPick: true, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, item: f.item ?? null }
     if (f.label !== 'Plan review required' && f.item)
       return { status: (f.item.outcome === 'nonformulary' ? 'nonformulary' : 'pa') as MedStatus, tier: null, restriction: f.item.reason, item: f.item }
     // A partly verified pick the plan lists (strength or form not printed, say) is still that
@@ -289,6 +294,8 @@ function scopeClasses(scopes: readonly string[], guides: readonly GuideView[]): 
   return out
 }
 
+const isConditionalPick = (p: MedPlan) => p.status === 'conditional' && p.cells.some((c) => c.status === 'conditional' && c.ownPick)
+
 /**
  * Pure: the drug's status on every plan of every loaded guide. A plan is one payer in one state;
  * a payer that appears in two guides (two topics) is still one plan, at its best status.
@@ -334,10 +341,11 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
         best: best(plans.map((p) => p.status)),
         allPreferred: plans.length > 0 && plans.every((p) => p.status === 'preferred' && p.cells.some((c) => c.status === 'preferred' && c.verification === 'verified')),
         counts,
+        conditionalPicks: plans.filter(isConditionalPick).length,
       }
     })
     .sort((a, b) => a.region.localeCompare(b.region))
-  return { label, states, totals, plans: planMap.size, byType }
+  return { label, states, totals, conditionalPicks: [...planMap.values()].filter(isConditionalPick).length, plans: planMap.size, byType }
 }
 
 /**
