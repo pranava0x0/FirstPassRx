@@ -16,7 +16,10 @@ state file is now 3.4 MB, and a commit rewrites only the states it touched.
 - Edit data with the existing scripts; they save to both.
 - `git pull` or a branch switch changes the state files only. Run `npm run formulary:assemble` before
   reading `formulary.json` outside the npm scripts.
-- Assembling refuses to overwrite a `formulary.json` with unsaved edits.
+- Assembling refuses to overwrite a `formulary.json` with unsaved edits, and saving refuses a stale copy.
+  When both sides changed, both refuse: keep a copy, delete `formulary.json`, assemble, re-apply.
+- A guide listed in `meta.json` with no state file stops the assembly, and the push check refuses an
+  untracked state file.
 - Merge conflicts are settled in the state files, then `npm run formulary:assemble`.
 - A new state adds its own file; no existing state file changes.
 

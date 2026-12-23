@@ -75,6 +75,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
   Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
   to check in a browser are listed in the review. **Impact: medium. Effort: low.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: Virginia 834, Washington
+  896, Michigan 656. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
+  the brand row, a matcher fault. **Impact: medium. Effort: medium.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

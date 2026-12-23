@@ -117,7 +117,7 @@ Low-confidence name matches can never produce FLAG_MISMATCH (they degrade to AMB
 
 Open only checks that are not OK/SKIPPED. For each, the report carries `matched[].raw` (the source row),
 `page`/`table` and the source URL. The agent decides: tool false positive (note why), record wrong (fix
-via the merge/apply scripts, never hand-edit `formulary.json`), or source unreadable (log in `issues.md`).
+via the merge/apply scripts, never hand-edit the dataset), or source unreadable (log in `issues.md`).
 Then re-run the audit; the check should flip to OK. Track the false-positive rate per payer in the
 summary you hand back.
 
