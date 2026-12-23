@@ -9,6 +9,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## Now
 
+- **"Nonformulary" rows whose reason says PA is required, outside Virginia.** (2026-12-23, medium)
+  About 73 rows (DC 56, IL 10, NY 5, MD 1, PA 1) read as not covered and, for Medicaid, offer no PA
+  request. Virginia's were set to `pa` in PR 61; check each reason before changing the rest.
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
   landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME), and Colorado the same
   and Arizona the same
