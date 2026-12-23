@@ -57,6 +57,20 @@ describe('preferredAlternatives', () => {
   })
 })
 
+describe('preferredAlternatives behind PA', () => {
+  it('lists a preferred drug that needs PA, not one whose reason only names a preferred drug', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Behind PA', outcome: 'pa', reason: 'Preferred, but PA required', sourceIds: ['x'] },
+      { drug: 'After a trial', outcome: 'step', reason: 'Trial of a preferred agent required', sourceIds: ['x'] },
+      { drug: 'Off list', outcome: 'pa', reason: 'Not preferred: PA required', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Behind PA')
+    expect(names).not.toContain('After a trial')
+    expect(names).not.toContain('Off list')
+  })
+})
+
 describe('preferredAlternatives on a no-covered-option record', () => {
   // Codex review, PR 22: the reference drug was listed as a plan-preferred prerequisite.
   it('omits the reference-only agent', () => {
