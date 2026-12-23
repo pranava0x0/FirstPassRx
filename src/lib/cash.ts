@@ -3226,7 +3226,9 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /\bkristalose\b|\blactulose\b.*packet/i,
     goodRxSlug: 'kristalose',
     brand: /\bkristalose\b/i,
-    goodRxPrice: { price: 185.3, quantity: '30 packets, 20g' },
+    // GoodRx counts cartons: quantity=1 is 30 packets.
+    goodRxParams: 'label_override=kristalose&form=carton&dosage=20g&quantity=1',
+    goodRxPrice: { price: 185.3, quantity: '1 carton of 30 packets, 20g' },
     pricesCapturedAt: '2026-12-23',
   },
   {
@@ -3255,8 +3257,9 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     matches: /\b(trulance|plecanatide)\b/i,
     goodRxSlug: 'trulance',
     brand: /\btrulance\b/i,
+    // GoodRx counts Trulance in dose packs: quantity=1 is 30 tablets, quantity=30 is 30 packs.
     goodRxParams: 'label_override=trulance&form=tablet&dosage=3mg&quantity=1',
-    goodRxPrice: { price: 638.63, quantity: '30 tablets, 3mg' },
+    goodRxPrice: { price: 638.63, quantity: '1 dose pack of 30 tablets, 3mg' },
     pricesCapturedAt: '2026-12-23',
   },
   { matches: /^(?!.*xphozah).*\b(ibsrela|tenapanor)\b/i, goodRxSlug: 'ibsrela', pricesCapturedAt: '2026-12-23' },
