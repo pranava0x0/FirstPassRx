@@ -792,7 +792,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 | Folic | N/A | 22 | N/A |
 | Docusate | N/A | 23 | N/A |
 | Lidocaine | N/A | 24 | N/A |
-| Polyethylene | N/A | 25 | N/A |
 | Cyclosporine (ophthalmic) | N/A | N/A | 7 |
 
 ### OH

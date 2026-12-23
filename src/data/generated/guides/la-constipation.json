@@ -1,0 +1,531 @@
+{
+  "id": "la-constipation",
+  "label": "LA · Constipation and IBS-C",
+  "stateCode": "LA",
+  "region": "Louisiana",
+  "topicId": "constipation",
+  "topic": "Constipation and IBS-C",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "id": "la-medicaid",
+      "name": "Louisiana Medicaid",
+      "shortName": "LA Medicaid",
+      "aka": "Louisiana Medicaid single Preferred Drug List: fee-for-service and every Healthy Louisiana managed care plan",
+      "pbm": "Louisiana Department of Health (single PDL)",
+      "productName": "Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL)",
+      "formularyId": "Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL), effective July 1, 2026 (updated October 23, 2026)",
+      "formularyUrl": "https://www.ldh.la.gov/assets/HealthyLa/Pharmacy/PDL.pdf"
+    },
+    {
+      "id": "uhc-la",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "constipation-laxative",
+      "name": "Osmotic laxatives",
+      "shortName": "Osmotic laxative",
+      "plainName": "Laxative powder or liquid",
+      "description": "Osmotic laxatives used long term: polyethylene glycol 3350 powder and lactulose solution. Not bowel preparations with electrolytes, stimulant laxatives or stool softeners.",
+      "plainDescription": "A powder or liquid that draws water into the bowel so stool is softer and easier to pass.",
+      "indication": "Chronic constipation",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "constipation-secretagogue",
+      "name": "Secretagogues for CIC and IBS-C",
+      "shortName": "Secretagogue",
+      "plainName": "Prescription constipation pill",
+      "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+      "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
+      "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "constipation-prokinetic",
+      "name": "Prokinetic (prucalopride)",
+      "shortName": "Prucalopride",
+      "plainName": "Pill that helps the bowel push",
+      "description": "Prucalopride (Motegrity), a serotonin 5-HT4 agonist approved for chronic idiopathic constipation in adults. Not approved for IBS-C.",
+      "plainDescription": "A once-a-day pill that makes the bowel muscles move stool along.",
+      "indication": "Chronic idiopathic constipation",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "constipation-laxative",
+      "preferredAgent": {
+        "inn": "Polyethylene glycol 3350 powder",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "17 g",
+        "sig": "17 g (one capful) dissolved in 4 to 8 oz of a beverage by mouth once daily. The over-the-counter label covers age 17 and older and says not to use it longer than 1 week without a doctor; longer use is the prescriber's decision. Not for people with kidney disease unless a doctor advises it.",
+        "sigShort": "17 g in 4-8 oz once daily",
+        "plainSig": "Stir one capful into a drink once a day. It can take 1 to 3 days to work."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not a PDL class; coverage not confirmed",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "The Louisiana PDL has no osmotic laxative class. Dosing from the MiraLAX OTC label (DailyMed set 0a5b2121-928f-8f49-e063-6394a90a8aaf).",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "coverageSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "la-medicaid"
+    },
+    {
+      "classId": "constipation-secretagogue",
+      "preferredAgent": {
+        "inn": "Lubiprostone capsule",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "24 mcg",
+        "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+        "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+        "plainSig": "One capsule twice a day with food and water."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Linzess (linaclotide)",
+          "note": "Preferred (PDF p.25)",
+          "sourceIds": [
+            "la-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Ibsrela (tenapanor)",
+          "outcome": "pa",
+          "reason": "PA required (NPDL column, PDF p.25)",
+          "sourceIds": [
+            "la-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Amitiza (brand lubiprostone)",
+          "outcome": "pa",
+          "reason": "PA required (NPDL column, PDF p.25)",
+          "sourceIds": [
+            "la-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.25: Linzess and generic lubiprostone are preferred. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "coverageSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "la-medicaid"
+    },
+    {
+      "classId": "constipation-prokinetic",
+      "preferredAgent": {
+        "inn": "Prucalopride tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "2 mg",
+        "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+        "sigShort": "2 mg daily (1 mg if CrCl <30)",
+        "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Motegrity (brand prucalopride)",
+          "outcome": "pa",
+          "reason": "PA required (NPDL column, PDF p.25)",
+          "sourceIds": [
+            "la-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.25: generic prucalopride is preferred. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+      "sourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "coverageSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "la-medicaid-pdl-2026-07"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "la-medicaid"
+    },
+    {
+      "classId": "constipation-laxative",
+      "preferredAgent": {
+        "inn": "Lactulose solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 g/15 mL",
+        "sig": "15 to 30 mL (10 to 20 g) by mouth once daily; may increase to 60 mL daily. It can take 24 to 48 hours to work. Contraindicated in patients who need a low-galactose diet.",
+        "sigShort": "15-30 mL once daily (max 60 mL)",
+        "plainSig": "Take the liquid once a day. It can take a day or two to work."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.34-35 (Amitiza row on p.34, the other rows on p.35) and the symbol legend on PDF p.5. Lactulose oral solution is Tier 1 with no code. No plain PEG 3350 is listed. Dosing from the lactulose solution label (DailyMed set 0f19e4ed-c90a-4330-a7fa-bf911aa98f09).",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-la"
+    },
+    {
+      "classId": "constipation-secretagogue",
+      "preferredAgent": {
+        "inn": "Lubiprostone capsule",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "24 mcg",
+        "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+        "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+        "plainSig": "One capsule twice a day with food and water."
+      },
+      "preferredRestriction": "Prior authorization and quantity limit required (PDF p.35)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Linzess (linaclotide)",
+          "outcome": "pa",
+          "reason": "PA and quantity limit on the list, Tier 2 (PDF p.35)",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Trulance (plecanatide)",
+          "outcome": "nonformulary",
+          "reason": "Marked E: may be excluded from coverage; also marked PA, step therapy and QL (PDF p.35)",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Ibsrela (tenapanor)",
+          "outcome": "nonformulary",
+          "reason": "Marked E: may be excluded from coverage; also marked PA, step therapy and QL (PDF p.35)",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Amitiza (brand lubiprostone)",
+          "outcome": "nonformulary",
+          "reason": "Marked E: may be excluded from coverage (PDF p.34)",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.34-35 (Amitiza row on p.34, the other rows on p.35) and the symbol legend on PDF p.5. Lubiprostone and Linzess are both Tier 2 with PA and QL; the generic is the pick. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-la"
+    },
+    {
+      "classId": "constipation-prokinetic",
+      "preferredAgent": {
+        "inn": "Prucalopride tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "2 mg",
+        "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+        "sigShort": "2 mg daily (1 mg if CrCl <30)",
+        "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+      },
+      "preferredRestriction": "Prior authorization and quantity limit required (PDF p.35)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Motegrity (brand prucalopride)",
+          "outcome": "nonformulary",
+          "reason": "Marked E: may be excluded from coverage (PDF p.35)",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.34-35 (Amitiza row on p.34, the other rows on p.35) and the symbol legend on PDF p.5. Prucalopride is Tier 3 with PA and QL. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-la"
+    },
+    {
+      "classId": "constipation-laxative",
+      "preferredAgent": {
+        "inn": "Lactulose solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 g/15 mL",
+        "sig": "15 to 30 mL (10 to 20 g) by mouth once daily; may increase to 60 mL daily. It can take 24 to 48 hours to work. Contraindicated in patients who need a low-galactose diet.",
+        "sigShort": "15-30 mL once daily (max 60 mL)",
+        "plainSig": "Take the liquid once a day. It can take a day or two to work."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.59: lactulose is Tier 2. No PEG 3350 laxative is printed. Dosing from the lactulose solution label (DailyMed set 0f19e4ed-c90a-4330-a7fa-bf911aa98f09).",
+      "sourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "constipation-secretagogue",
+      "preferredAgent": {
+        "inn": "Lubiprostone capsule",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "24 mcg",
+        "sig": "Chronic idiopathic constipation: 24 mcg by mouth twice daily. IBS-C (women 18 and older): 8 mcg twice daily. Take with food and water and swallow whole. Lower the dose for moderate or severe liver impairment. Contraindicated with known or suspected bowel obstruction.",
+        "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
+        "plainSig": "One capsule twice a day with food and water."
+      },
+      "preferredRestriction": "Quantity limit: 60 capsules per 30 days (PDF p.59)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3",
+      "alternatives": [
+        {
+          "drug": "Linzess (linaclotide)",
+          "note": "Tier 3, 30 per 30 days (PDF p.59)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p.59: lubiprostone and Linzess are Tier 3 with quantity limits. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+      "sourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "constipation-prokinetic",
+      "preferredAgent": {
+        "inn": "Prucalopride tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "2 mg",
+        "sig": "Adults with chronic idiopathic constipation: 2 mg by mouth once daily, with or without food; 1 mg once daily if creatinine clearance is under 30 mL/min. Watch for new or worsening depression or suicidal thoughts and stop if they appear. Contraindicated with bowel perforation or obstruction or severe inflammatory bowel disease.",
+        "sigShort": "2 mg daily (1 mg if CrCl <30)",
+        "plainSig": "One pill a day. Stop and call right away if you notice mood changes or thoughts of self-harm."
+      },
+      "preferredRestriction": "Prucalopride is not on this formulary; ask the plan for a formulary exception (PDF p.7).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not on formulary list",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Prucalopride",
+          "outcome": "nonformulary",
+          "reason": "Not listed; a formulary exception is needed (PDF p.7)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Prucalopride and Motegrity are not printed; PDF p.7 describes the exception route. Dosing from the Motegrity label (DailyMed set bca1e4c6-4b2b-4876-8ab3-654629c4ff1b).",
+      "sourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-23",
+      "noCoveredAgent": true,
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "la-medicaid-pdl-2026-07",
+      "label": "Louisiana Medicaid Preferred Drug List (PDL)/Non-Preferred Drug List (NPDL), effective July 1, 2026 (updated October 23, 2026)",
+      "publisher": "Louisiana Department of Health",
+      "type": "gov",
+      "url": "https://www.ldh.la.gov/assets/HealthyLa/Pharmacy/PDL.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "uhc-commercial-pdl-2026",
+      "label": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "accessed": "2026-06-27",
+      "effectiveDate": "2026-01-01"
+    },
+    {
+      "id": "humana-premier-rx-pdp-ssris-source-2026-08",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana Inc.",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-08-01",
+      "accessed": "2026-08-28"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    },
+    {
+      "term": "Chronic idiopathic constipation (CIC)",
+      "short": "Long-term constipation with no found cause",
+      "definition": "Constipation that keeps going and is not explained by another illness or a medicine."
+    },
+    {
+      "term": "IBS-C",
+      "short": "Irritable bowel syndrome with constipation",
+      "definition": "Belly pain that comes with hard or infrequent stools."
+    }
+  ]
+}

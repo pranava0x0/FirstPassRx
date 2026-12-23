@@ -79,7 +79,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 - **Illinois Aetna `paRequired` rows still cite the "HFS convention".** (2026-12-23) Suvorexant and testosterone among them; cite the plan PDL page instead. Their page numbers follow October's PDL and `sources/` now holds November's. **Impact: low. Effort: low.**
 - **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
-- **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
+- **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes; capture GoodRx prices and open its link-only slugs; archive the five DailyMed labels the sigs name.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
 - **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
   carry such a note; the site reads them with `alternativeBarrier()` (tab PR), but a drug that needs
