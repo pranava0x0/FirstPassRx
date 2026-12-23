@@ -17,7 +17,7 @@ test('inventory catches a committed removal and fails closed without baseline hi
   try {
     mkdirSync(join(root, 'scripts'))
     mkdirSync(join(root, 'src/data'), { recursive: true })
-    for (const file of ['check-inventory.mjs', 'inventory-lib.mjs']) copyFileSync(new URL(`../${file}`, import.meta.url), join(root, 'scripts', file))
+    for (const file of ['check-inventory.mjs', 'inventory-lib.mjs', 'formulary-files.mjs']) copyFileSync(new URL(`../${file}`, import.meta.url), join(root, 'scripts', file))
     git('init', '-q')
     git('config', 'user.name', 'Inventory fixture')
     git('config', 'user.email', 'fixture@example.invalid')

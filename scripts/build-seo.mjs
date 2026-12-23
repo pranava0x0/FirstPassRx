@@ -1,3 +1,4 @@
+import './fresh-formulary.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -78,7 +79,7 @@ payer's own source document for every claim.
 ## Data and provenance
 
 - [State · plan · PBM · formulary map](${REPO_URL}/blob/main/docs/formulary-map.md): every plan's published formulary source.
-- [Formulary data (formulary.json)](${REPO_URL}/blob/main/src/data/formulary.json): one record per plan × class, each with sources and a verification state.
+- [Formulary data, one file per state](${REPO_URL}/tree/main/src/data/formulary): one record per plan × class, each with sources and a verification state.
 - [Data sources and verification states](${REPO_URL}/blob/main/data-sources.md)
 - [Source code](${REPO_URL})
 - [Sitemap](${SITE_URL}/sitemap.xml) — every guide as a direct \`?guide=<id>\` link.

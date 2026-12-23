@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { runnerEnv, selectStates } from '../test/testStates'
 import tnHiv from '../data/generated/guides/tn-hiv.json'
 import catalog from '../data/generated/medications.json'
 import topFile from '../data/generated/state-top-drugs.json'
@@ -179,11 +180,30 @@ describe('summaryLine', () => {
   })
 })
 
-it('builds every state from the real data without an unsafe line', { timeout: 120_000 }, async () => {
+describe('selectStates', () => {
+  const all = ['CO', 'MA', 'MD']
+  it('builds every state without a filter, and always under npm test', () => {
+    expect(selectStates(all, {})).toEqual(all)
+    expect(selectStates(all, { TEST_STATES: '' })).toEqual(all)
+    expect(selectStates(all, { TEST_STATES: 'CO', npm_lifecycle_event: 'test' })).toEqual(all)
+  })
+  it('narrows to the named states and fails on one it does not know', () => {
+    expect(selectStates(all, { TEST_STATES: 'md, co' })).toEqual(['CO', 'MD'])
+    for (const TEST_STATES of ['ZZ', 'CO,ZZ', ','])
+      expect(() => selectStates(all, { TEST_STATES }), TEST_STATES).toThrow(/TEST_STATES/)
+  })
+})
+
+const builtStates = selectStates(stateOptions.map((s) => s.code))
+const allStates = builtStates.length === stateOptions.length
+
+it(`builds every state from the real data without an unsafe line${allStates ? '' : ` [TEST_STATES: ${builtStates.join(',')}]`}`, { timeout: 120_000 }, async () => {
   const top = topFile.states as unknown as Record<string, [string, number, string | null][]>
   expect(stateOptions.length).toBeGreaterThanOrEqual(30)
   let subsets = 0
-  for (const { code } of stateOptions) {
+  let built = 0
+  for (const code of builtStates) {
+    built++
     const guides = await Promise.all(guideOptions.filter((g) => g.stateCode === code).map((g) => loadGuideView(g.id)))
     const rows = planRows(guides)
     expect(rows.length, code).toBeGreaterThan(0)
@@ -224,5 +244,7 @@ it('builds every state from the real data without an unsafe line', { timeout: 12
     }
   }
   // guides that hold fewer plans than their state do exist, so the rule above was exercised
-  expect(subsets).toBeGreaterThan(0)
+  // one state may hold every plan in each of its guides
+  if (allStates) expect(subsets).toBeGreaterThan(0)
+  expect(built).toBe(runnerEnv.TEST_STATES ? builtStates.length : stateOptions.length)
 })

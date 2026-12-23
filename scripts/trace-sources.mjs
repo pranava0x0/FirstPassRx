@@ -18,6 +18,7 @@
 //
 // Usage:  node scripts/trace-sources.mjs [--live] [--strict] [--timeout=15000]
 
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

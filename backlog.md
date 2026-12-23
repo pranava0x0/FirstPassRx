@@ -60,12 +60,24 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
   MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
   every note before and after. **Impact: medium. Effort: low.**
-- **Two "no PA for adults" notes with nothing said about children.** (2026-12-22) Sentara Community
-  SGLT2 (Virginia) and Priority Partners insulin read as no barrier. Check whether the list asks
-  for approval under 18. Medi-Cal "Code I" labeler conditions (Symbicort, Jardiance, Lantus) also
-  read as no barrier. **Impact: low. Effort: low.**
 - **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
   `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
+- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed: 11 BCBS Illinois
+  commercial flags (the Biktarvy pick says Tier 2, the list shows 3) and 3 Sentara community (the
+  adapalene and tadalafil picks show PA). Aetna Better Health of Virginia's JSON fails extraction
+  (conflicting NDC). Highmark still skips 162 checks, mostly an empty search form. 21 known
+  reader/matcher faults. Aetna Better Health of Illinois's legend does not say a not-preferred drug
+  needs PA: its PA items rest on the list's column and say no PA code is printed; cite an HFS or plan
+  rule if one exists. **Impact: medium. Effort: medium.**
+- **Cash leftovers from the PR 57 review.** (2026-12-22) `CashBlock` asks for a price with no
+  strength, so 37 names show the captured strength's price under other strengths (pass the label as
+  the strength). 63 alternative names with no rule get guessed GoodRx links
+  (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
+  Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
+  to check in a browser are listed in the review. **Impact: medium. Effort: low.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: Virginia 834, Washington
+  896, Michigan 656. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
+  the brand row, a matcher fault. **Impact: medium. Effort: medium.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

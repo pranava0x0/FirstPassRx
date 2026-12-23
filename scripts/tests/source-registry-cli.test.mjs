@@ -16,10 +16,17 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
   const bytes = Buffer.from('pinned source fixture')
   const sha256 = hash(bytes)
   const cache = `data-gathering/rows/${sha256}.json`
+  // A stand-in extractor: it reports one signature per reader, as scripts/source_rows.py --signatures does.
+  const extractorWith = (signature, body = '') => `import json, sys
+if '--signatures' in sys.argv:
+    print(json.dumps({'extract_fixture_pdf': '${signature}', 'extract_other_pdf': 'other'}))
+    sys.exit(0)
+${body}
+`
   try {
     for (const path of ['scripts/data', 'src/data', 'sources', 'data-gathering/rows']) mkdirSync(join(root, path), { recursive: true })
     for (const file of ['source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs']) copyFileSync(new URL(`../${file}`, import.meta.url), join(root, 'scripts', file))
-    writeFileSync(join(root, 'scripts/source_rows.py'), 'fixture extractor')
+    writeFileSync(join(root, 'scripts/source_rows.py'), extractorWith('v1'))
     writeFileSync(join(root, 'sources/reviewed.pdf'), bytes)
     write('sources/manifest.json', { entries: { reviewed: { ok: true, url, saved_path: 'sources/reviewed.pdf', sha256, bytes: bytes.length } } })
     write('scripts/data/source-row-floors.json', { [url]: 2 })
@@ -36,7 +43,7 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     assert.equal(report.results[0].cacheValidated, false)
     assert.equal(report.results[0].unvalidatedReason, 'MISSING_EXTRACTION')
 
-    const rows = { sha256, script_signature: hash('fixture extractor').slice(0, 12), layout: 'tiered', rows: [{}, {}], stats: {} }
+    const rows = { sha256, reader: 'extract_fixture_pdf', script_signature: 'v1', layout: 'tiered', rows: [{}, {}], stats: {} }
     write(cache, rows)
     assert.equal(run('--cached-regressions').status, 0)
     assert.equal(run('--cached-regressions', '--require-rows').status, 0)
@@ -75,46 +82,63 @@ test('cached gate distinguishes unavailable rows, real regressions and the full 
     for (const flag of ['--live', '--build', '--archive-only', '--check-registry', '--cached-regressions'])
       assert.notEqual(run('--replay-reviewed', flag).status, 0)
     assert.notEqual(run('--replay-reviewed', '--only=legacy').status, 0)
-    writeFileSync(join(root, 'scripts/source_rows.py'), 'raise SystemExit(7)\n')
-    assert.notEqual(run('--replay-reviewed').status, 0)
     rmSync(join(root, cache))
-    writeFileSync(join(root, 'scripts/source_rows.py'), 'pass\n')
+    writeFileSync(join(root, 'scripts/source_rows.py'), extractorWith('v1', 'raise SystemExit(7)'))
+    assert.match(run('--replay-reviewed').stderr, /Source replay failed/)
+    writeFileSync(join(root, 'scripts/source_rows.py'), extractorWith('v1'))
     assert.notEqual(run('--replay-reviewed').status, 0) // success without output is a failure
-    writeFileSync(join(root, 'scripts/source_rows.py'), `import hashlib, json, pathlib, sys
-pathlib.Path('replay-called').touch()
-registry = json.loads(pathlib.Path('scripts/data/source-registry.json').read_text())
-signature = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
+    const working = (signature) => extractorWith(signature, `import pathlib
+calls = pathlib.Path('replay-calls')
 assert '--refresh' in sys.argv, 'a replay must re-extract, not reuse cached rows'
+registry = json.loads(pathlib.Path('scripts/data/source-registry.json').read_text())
 for url in [a for a in sys.argv[1:] if not a.startswith('--')]:
+    with calls.open('a') as log: log.write(url + '\\n')
     entry = next(r for r in registry if r['url'] == url)
-    output = dict(sha256=entry['sha256'], script_signature=signature, layout='fixture', rows=[{}, {}], stats={})
+    output = dict(sha256=entry['sha256'], reader='extract_fixture_pdf', script_signature='${signature}', layout='fixture', rows=[{}, {}], stats={})
     pathlib.Path('data-gathering/rows/' + entry['sha256'] + '.json').write_text(json.dumps(output))
-`)
+    pathlib.Path('data-gathering/rows/index.json').write_text(json.dumps({url: {'sha256': entry['sha256']}}))`)
+    const calls = () => readFileSync(join(root, 'replay-calls'), 'utf8').trim().split('\n').length
+    writeFileSync(join(root, 'scripts/source_rows.py'), working('v1'))
     writeFileSync(join(root, 'sources/reviewed.pdf'), 'drift')
     assert.notEqual(run('--replay-reviewed').status, 0)
-    assert.throws(() => readFileSync(join(root, 'replay-called')))
+    assert.throws(() => readFileSync(join(root, 'replay-calls')))
     writeFileSync(join(root, 'sources/reviewed.pdf'), bytes)
     assert.equal(run('--replay-reviewed').status, 0)
+    assert.equal(calls(), 1)
     const replayed = readFileSync(join(root, cache), 'utf8')
-    assert.equal(run('--replay-reviewed').status, 0)
+    const again = run('--replay-reviewed')
+    assert.equal(again.status, 0, again.stderr)
+    assert.match(again.stdout, /Re-extracting 0 of 1 documents/)
+    assert.equal(calls(), 1, 'unchanged code must not be replayed')
     assert.equal(readFileSync(join(root, cache), 'utf8'), replayed)
+    assert.equal(run('--replay-reviewed', '--all').status, 0)
+    assert.equal(calls(), 2)
+    assert.notEqual(run('--cached-regressions', '--all').status, 0)
+    writeFileSync(join(root, cache), '{')
+    assert.equal(run('--replay-reviewed').status, 0, 'an unreadable cache is rebuilt')
+    assert.equal(calls(), 3)
+    writeFileSync(join(root, 'scripts/source_rows.py'), working('v2'))
+    assert.match(run('--cached-regressions').stdout, /STALE_EXTRACTOR/)
+    assert.match(run('--replay-reviewed').stdout, /Re-extracting 1 of 1 documents/)
+    assert.equal(calls(), 4)
     assert.equal(readFileSync(join(root, 'scripts/data/source-registry.json'), 'utf8'), pins)
     const extractor = readFileSync(join(root, 'scripts/source_rows.py'), 'utf8')
     writeFileSync(join(root, 'scripts/source_rows.py'), extractor + "\npathlib.Path(__file__).write_text('pass')\n")
-    const changedDuringReplay = run('--replay-reviewed')
+    const changedDuringReplay = run('--replay-reviewed', '--all')
     assert.notEqual(changedDuringReplay.status, 0)
     assert.match(changedDuringReplay.stderr, /Extractor changed during replay/)
+    writeFileSync(join(root, 'scripts/source_rows.py'), extractor)
     // An explicitly reviewed singleton must be checked; a default legacy floor of one
     // must remain outside this command until its source has actually been reviewed.
     write('scripts/data/source-row-floors.json', { [url]: 1 })
     assert.equal(run('--build').status, 0)
-    const signature = hash(readFileSync(join(root, 'scripts/source_rows.py'))).slice(0, 12)
-    write(cache, { sha256, script_signature: signature, layout: 'fixture', rows: [{ drug: 'one reviewed row' }], stats: {} })
+    const stamp = { sha256, reader: 'extract_fixture_pdf', script_signature: 'v2', layout: 'fixture', stats: {} }
+    write(cache, { ...stamp, rows: [{ drug: 'one reviewed row' }] })
     const singleton = run('--cached-regressions', '--require-rows')
     assert.equal(singleton.status, 0, singleton.stderr)
     assert.match(singleton.stdout, /1 documents: 1 pass.*1 other row-requiring/)
     assert.notEqual(run('--cached-regressions', '--only=legacy').status, 0)
-    write(cache, { sha256, script_signature: signature, layout: 'fixture', rows: [], stats: {} })
+    write(cache, { ...stamp, rows: [] })
     assert.notEqual(run('--cached-regressions', '--require-rows').status, 0, 'a collapsed reviewed singleton is a regression')
   } finally {
     rmSync(root, { recursive: true, force: true })

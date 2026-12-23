@@ -370,7 +370,7 @@ function CoverageDesk() {
                 <div className="highlights">
                   <p className="agent__plain">
                     No record exists for this plan and class yet. Add one in{' '}
-                    <code>src/data/formulary.json</code>.
+                    <code>src/data/formulary/</code>.
                   </p>
                 </div>
               </div>
@@ -404,7 +404,7 @@ function CoverageDesk() {
             </a>{' '}
             ·{' '}
             <a
-              href="https://github.com/pranava0x0/FirstPassRx/blob/main/src/data/formulary.json"
+              href="https://github.com/pranava0x0/FirstPassRx/tree/main/src/data/formulary"
               target="_blank"
               rel="noopener noreferrer"
             >

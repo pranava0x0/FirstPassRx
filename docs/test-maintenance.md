@@ -27,11 +27,32 @@ Reducing the test count is not the goal; reducing duplicated expectations and da
   branch changes. Explicit paths override discovery, e.g.
   `npm run test:changed -- src/lib/cash.ts src/components/PrescribeOptions.tsx`.
 
-The fast runner selects affected consumers, not just the same-basename test. Canonical data,
-types, app wiring, dependencies/config and unclassified code fall back to the full suite.
+The fast runner selects affected consumers, not just the same-basename test; the table below says
+which paths are scoped. It is never a ship gate.
 Script changes select script fixtures and applicable drift checks. Docs-only changes select no
 tests. New associations belong in `scripts/test-plan.mjs` with a fixture proving the selection.
 This is conservative assistance; `npm test` is still the final gate.
+
+## What `test:changed` runs
+
+| Changed path | Plan |
+|---|---|
+| `src/data/formulary/<ST>.json` | Assemble; split `--check`, inventory, medication catalog, priorities, top drugs, SEO and source-registry checks; every test file that imports the formulary. No typecheck. The two per-state tests build only the changed states |
+| `src/data/generated/**` | Assemble and split `--check` |
+| `src/data/pa-guidance.json`, `src/lib/cash.ts`, `src/lib/paRequest.ts` | Typecheck and every test file whose imports reach the file (read from the source, so no list to maintain); `cash.ts` also runs `validate-prices` |
+| `scripts/data/label-sigs.json`, `scripts/data/review-fixes-*.json` | Script tests. Neither changes data until applied, and applying edits state files |
+| `scripts/data/cash-gaps.json` | `cash.test.ts` |
+
+Still the full suite, because what depends on them cannot be bounded: `src/data/formulary/meta.json`
+(guide order, default guide, app copy), `src/data/formulary.json` named directly (assembled), a
+removed state file, other `src/data/` files, `src/types/`, `App`, `main`, `src/test/`, package,
+config and workflow files, `src/lib` or `src/components` files with no listed association, data
+scripts with no listed association, and any unrecognised path.
+
+`TEST_STATES=CO,MD` narrows `stateView.test.ts` and `classPeers.data.test.ts`; the other data tests
+read every state and take seconds. The variable is ignored under `npm test`, so the push gate
+cannot be narrowed by one left in a shell, and a name matching no state fails. A plan that also
+selects either test for a code change leaves them on every state.
 
 ## Keep
 
