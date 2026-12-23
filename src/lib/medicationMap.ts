@@ -308,7 +308,13 @@ function statedRoutes(label: string): string[] {
   // The label's own words only: the generated aliases would give "diclofenac gel" an oral form.
   // The key reads any "powder" as a dry-powder inhaler and any "syringe" as an injection; an oral powder
   // and an oral syringe are neither.
-  let said = label.replace(/\boral syringes?\b/gi, 'oral')
+  let said = label
+    .replace(/\boral syringes?\b/gi, 'oral')
+    // "Inhalation aerosol powder, breath activated" ("aero powd") is a dry-powder inhaler, not a metered-dose
+    // one. "Breath activated" alone is not: Qvar RediHaler is a breath-activated aerosol.
+    .replace(/\baero(?:sol)?\.?,?\s+powd\w*/gi, 'dpi')
+  // An inhaled capsule (tiotropium for a HandiHaler) is not an oral capsule.
+  if (/inhal|handihaler/i.test(said)) said = said.replace(/\bcap(?:sule)?s?\b/gi, 'dpi')
   if (!/inhal/i.test(said)) said = said.replace(/\bpowder\b/gi, ' ')
   const words = rawProductKey(said).split(' ')
   const forms = words.filter((w) => w.startsWith('~') && w !== '~er' && w !== '~dr')
@@ -316,10 +322,14 @@ function statedRoutes(label: string): string[] {
   const devices = forms.filter((w) => DEVICES.includes(w))
   // A capsule for a HandiHaler is an inhaler, not an oral capsule.
   if (devices.length) return devices
+  // A nebulizer liquid that names no device: "solution for nebulization", "inhal soln".
+  if (/nebuli[sz]|\binhal(?:ation|\.)?\)?\s+\(?(?:soln|solution|susp)/i.test(said))
+    // one label can list the liquid with tablets, or with the levalbuterol tartrate inhaler
+    return ['~neb', ...(forms.includes('~po') ? ['~po'] : []), ...(/levalbuterol tartrate/i.test(said) ? ['~mdi'] : [])]
   if (forms.length) return forms
   if (words.some((w) => ON_SURFACE.test(w))) return ['surface']
   // The product key drops "oral", so it is read from the label.
-  return /\boral\b|\bchewable\b|\bodt\b/i.test(said) ? ['~po'] : []
+  return /\boral\b|\bchewable\b|\bodt\b|\bsyrup\b|\belixir\b/i.test(said) ? ['~po'] : []
 }
 
 const SURFACE_ROUTES = ['surface', '~td', '~vag']

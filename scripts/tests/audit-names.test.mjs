@@ -154,6 +154,8 @@ test('the "(generic X)" brand tells apart rows that share a molecule', () => {
   assert.deepEqual(narrowByReference(match, claimedReferences('albuterol HFA (generic of Ventolin HFA)')).exact, [match.exact[1]])
   // "Ventolin" is not the listed "Ventolin HFA", so nothing is dropped.
   assert.deepEqual(narrowByReference(match, ['ventolin']), match)
+  const onlyPartial = { exact: [row('Proventil HFA')], form: [], partial: [row('Ventolin HFA')] }
+  assert.deepEqual(narrowByReference(onlyPartial, ['ventolin hfa']), onlyPartial)
 })
 
 test('a Nebraska form list ending in "GEL PUMP" still names the plain gel', () => {

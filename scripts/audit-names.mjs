@@ -109,6 +109,8 @@ export function claimedReferences(drug) {
 export function narrowByReference(match, claimed) {
   const agrees = (entry) => referenceList(entry.row.genericReference).some((name) => claimed.includes(name))
   if (!claimed.length || !Object.values(match).some((rows) => rows.some(agrees))) return match
+  // An exact row is never dropped because only a weaker match names the claimed brand.
+  if (match.exact?.length && !match.exact.some(agrees)) return match
   return Object.fromEntries(Object.entries(match).map(([tier, rows]) => [tier, rows.filter(agrees)]))
 }
 
