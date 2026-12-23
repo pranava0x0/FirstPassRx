@@ -699,10 +699,10 @@
         "sigShort": "1 tab QD",
         "plainSig": "One pill a day."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "PA required on UnitedHealthcare's list for the 50/200/25 mg tablet (UHC PDL 10/1/2026, p.66); quantity limit.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "PDL: QL only, no PA (page 40)",
+      "tier": "Tier 2; PA; QL (UHC PDL)",
       "alternatives": [
         {
           "drug": "Triumeq (dolutegravir/abacavir/lamivudine)",
@@ -734,16 +734,18 @@
         },
         {
           "drug": "Genvoya (elvitegravir/cobicistat/FTC/TAF)",
-          "note": "QL only (page 40)",
+          "note": "PA required; QL (UHC PDL p.66)",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-medicaid-ffs-next11-2026-10",
+            "va-hiv-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Odefsey (rilpivirine/FTC/TAF)",
-          "note": "QL only (page 40)",
+          "note": "QL; diagnosis code required (UHC PDL p.66)",
           "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
+            "va-medicaid-ffs-next11-2026-10",
+            "va-hiv-uhc-community-pdl-2026-10"
           ]
         },
         {
@@ -764,18 +766,22 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p40 by coordinates. Biktarvy 30/120/15 mg carries AL (pediatric) and is not picked; the 50/200/25 mg adult tablet is QL only. Complera, Stribild, Delstrigo, Symfi and Cimduo are on the PDL but not in the class list. QL amounts are not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p40 by coordinates. Biktarvy 30/120/15 mg carries AL (pediatric) and is not picked; the 50/200/25 mg adult tablet is QL only. Complera, Stribild, Delstrigo, Symfi and Cimduo are on the PDL but not in the class list. QL amounts are not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: UHC's own list prints PA on Biktarvy 50/200/25 mg and Genvoya]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-hiv-uhc-community-pdl-2026-10"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-hiv-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-hiv-uhc-community-pdl-2026-10"
       ],
-      "lastReviewed": "2026-11-02",
-      "payerId": "uhc-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "hiv-prep",
@@ -1535,6 +1541,15 @@
       "type": "payer",
       "url": "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026-exclusions-drug-list-advanced-control-aetna-plan.pdf",
       "accessed": "2026-11-23"
+    },
+    {
+      "id": "va-hiv-uhc-community-pdl-2026-10",
+      "label": "Preferred Drug List (PDL) - Virginia Cardinal Care, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [

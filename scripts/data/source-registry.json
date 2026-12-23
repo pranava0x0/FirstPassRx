@@ -3839,7 +3839,13 @@
       "aetna-better-health-osteoporosis-source-2026-07",
       "aetna-better-health-ssris-source-2026-07",
       "aetna-better-health-va-pdl-2026",
-      "va-acid-reflux-aetna-better-health-list"
+      "va-acid-reflux-aetna-better-health-list",
+      "va-antibiotics-aetna-better-health-export",
+      "va-diabetes-aetna-better-health-export",
+      "va-immunology-aetna-better-health-export",
+      "va-menopause-aetna-better-health-export",
+      "va-osteoporosis-aetna-better-health-export",
+      "va-pain-aetna-better-health-export"
     ],
     "states": [
       "VA"
@@ -4137,9 +4143,18 @@
     "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
     "ids": [
       "anthem-healthkeepers-plus-osteoporosis-source-2026-07",
+      "va-acid-reflux-anthem-healthkeepers-plus-export",
       "va-acid-reflux-anthem-healthkeepers-plus-list",
+      "va-adhd-anthem-healthkeepers-plus-export",
+      "va-antibiotics-anthem-healthkeepers-plus-export",
+      "va-dermatology-anthem-healthkeepers-plus-export",
+      "va-diabetes-anthem-healthkeepers-plus-export",
       "va-diabetes-anthem-healthkeepers-plus-list",
-      "va-menopause-anthem-healthkeepers-plus-list"
+      "va-immunology-anthem-healthkeepers-plus-export",
+      "va-menopause-anthem-healthkeepers-plus-export",
+      "va-menopause-anthem-healthkeepers-plus-list",
+      "va-osteoporosis-anthem-healthkeepers-plus-export",
+      "va-testosterone-anthem-healthkeepers-plus-export"
     ],
     "states": [
       "VA"
@@ -7387,7 +7402,12 @@
       "sentara-community-nsaids-source-2026-07-07",
       "sentara-community-osteoporosis-source-2026-07",
       "sentara-community-ssris-source-2026-07",
-      "va-acid-reflux-sentara-community-list"
+      "va-acid-reflux-sentara-community-list",
+      "va-dermatology-sentara-community-formulary-2026-11",
+      "va-immunology-sentara-community-formulary-2026-11",
+      "va-menopause-sentara-community-formulary-2026-11",
+      "va-osteoporosis-sentara-community-formulary-2026-11",
+      "va-pain-sentara-community-formulary-2026-11"
     ],
     "states": [
       "VA"
@@ -7572,6 +7592,52 @@
     "reader": "extract_mhdl_html",
     "readerSignature": "517ee57f1c13",
     "minRows": 0
+  },
+  {
+    "url": "https://vamedicaid.dmas.virginia.gov/bulletin/physician-administered-drug-program-updates-virginia-medicaid-drug-utilization-review",
+    "ids": [
+      "va-inhalers-dmas-bulletin-2026-10",
+      "va-menopause-dmas-bulletin-2026-10"
+    ],
+    "states": [
+      "VA"
+    ],
+    "payers": [
+      "VA/aetna-better-health",
+      "VA/anthem-healthkeepers-plus",
+      "VA/sentara-community",
+      "VA/uhc-community",
+      "VA/va-medicaid-ffs"
+    ],
+    "fetchTier": "node/curl",
+    "savedPath": "sources/va-inhalers-dmas-bulletin-2026-10.html",
+    "sha256": "8b847e0a159aed83834a935528517e0ea6c33f6d5f79d776115745fcd85374ad",
+    "bytes": 101778,
+    "layout": "unknown",
+    "minRows": 1
+  },
+  {
+    "url": "https://vamedicaid.dmas.virginia.gov/bulletin/virginia-medicaid-drug-utilization-review-board-approved-updates-and-preferred-drug-list",
+    "ids": [
+      "va-doac-dmas-bulletin-2026-07",
+      "va-osteoporosis-dmas-bulletin-2026-07"
+    ],
+    "states": [
+      "VA"
+    ],
+    "payers": [
+      "VA/aetna-better-health",
+      "VA/anthem-healthkeepers-plus",
+      "VA/sentara-community",
+      "VA/uhc-community",
+      "VA/va-medicaid-ffs"
+    ],
+    "fetchTier": "node/curl",
+    "savedPath": "sources/va-doac-dmas-bulletin-2026-07.html",
+    "sha256": "7f46d651337af89890be559cc3fabfb33eeb522c67bb69430a982d4916fdae72",
+    "bytes": 93639,
+    "layout": "unknown",
+    "minRows": 1
   },
   {
     "url": "https://vamedicaid.dmas.virginia.gov/bulletin/virginia-medicaid-preferred-drug-list-common-core-formulary-and-new-drug-utilization-1",
@@ -10357,7 +10423,14 @@
       "uhc-community-osteoporosis-source-2026-07",
       "uhc-community-pdl-2026",
       "uhc-community-ssris-source-2026-07",
-      "va-acid-reflux-uhc-community-list"
+      "va-acid-reflux-uhc-community-list",
+      "va-acid-reflux-uhc-community-pdl-2026-10",
+      "va-antibiotics-uhc-community-pdl-2026-10",
+      "va-antipsychotics-uhc-community-pdl-2026-10",
+      "va-dermatology-uhc-community-pdl-2026-10",
+      "va-hiv-uhc-community-pdl-2026-10",
+      "va-immunology-uhc-community-pdl-2026-10",
+      "va-osteoporosis-uhc-community-pdl-2026-10"
     ],
     "states": [
       "VA"
@@ -11823,6 +11896,41 @@
     "layout": "none",
     "reader": "extract_generic_pdf",
     "readerSignature": "991261e7cfbc",
+    "minRows": 1
+  },
+  {
+    "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+    "ids": [
+      "va-ace-va-pdl-criteria-2026-10-01",
+      "va-acid-reflux-va-pdl-criteria-2026-10-01",
+      "va-adhd-va-pdl-criteria-2026-10-01",
+      "va-dermatology-va-pdl-criteria-2026-10-01",
+      "va-diabetes-va-pdl-criteria-2026-10-01",
+      "va-doac-va-pdl-criteria-2026-10-01",
+      "va-immunology-va-pdl-criteria-2026-10-01",
+      "va-inhalers-va-pdl-criteria-2026-10-01",
+      "va-lipids-va-pdl-criteria-2026-10-01",
+      "va-menopause-va-pdl-criteria-2026-10-01",
+      "va-migraine-va-pdl-criteria-2026-10-01",
+      "va-osteoporosis-va-pdl-criteria-2026-10-01",
+      "va-pain-va-pdl-criteria-2026-10-01",
+      "va-weight-va-pdl-criteria-2026-10-01"
+    ],
+    "states": [
+      "VA"
+    ],
+    "payers": [
+      "VA/aetna-better-health",
+      "VA/anthem-healthkeepers-plus",
+      "VA/sentara-community",
+      "VA/uhc-community",
+      "VA/va-medicaid-ffs"
+    ],
+    "fetchTier": "node/curl",
+    "savedPath": "sources/va-acid-reflux-va-pdl-criteria-2026-10-01.pdf",
+    "sha256": "c31980bb856b27da5a893a89f727cae033f2be110b1b66fa5ca0714e49d0de98",
+    "bytes": 1419521,
+    "layout": "unknown",
     "minRows": 1
   },
   {

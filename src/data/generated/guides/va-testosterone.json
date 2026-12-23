@@ -196,14 +196,14 @@
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "Standard label dosing (strength not printed on PDL)",
+        "strength": "1.62% pump (20.25 mg per actuation)",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label",
-        "plainSig": "Pill dosed the way the label says."
+        "plainSig": "Gel put on the skin, dosed the way the label says."
       },
-      "preferredRestriction": "Age limit (AL) printed on the listing; the age range is not stated in the PDL text. No PA.",
+      "preferredRestriction": "The generic 1.62% pump (20.25 mg per actuation) is preferred on Anthem's own export; no PA.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
@@ -224,22 +224,34 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Testosterone 1% gel packet (50 mg/5 g)",
+          "outcome": "pa",
+          "reason": "PA required on Anthem's own export; the 1.62% pump is the product without it",
+          "sourceIds": [
+            "va-testosterone-anthem-healthkeepers-plus-export"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Anthem's own export lists the generic testosterone 1.62% pump (20.25 mg per actuation) as preferred with no PA, the brand AndroGel Pump as non-preferred with PA, and 1% 50 mg packets with PA. The other products are carried from the state PDL and were not re-read on this plan's list, so this stays partial. [Audit 2026-12-23: the pick names the generic pump]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-testosterone-anthem-healthkeepers-plus-export"
       ],
-      "lastReviewed": "2026-11-02",
-      "payerId": "anthem-healthkeepers-plus"
+      "lastReviewed": "2026-12-23",
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": false
     },
     {
       "classId": "testosterone",
@@ -587,6 +599,15 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-30"
+    },
+    {
+      "id": "va-testosterone-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [

@@ -17,7 +17,8 @@ vi.mock('../lib/formulary', async (importOriginal) => {
       const guide = await actual.loadGuideView(id)
       return statusFixture.verification ? actual.buildGuideView({
         ...guide,
-        records: guide.records.map((r) => ({ ...r, verification: statusFixture.verification! })),
+        // The star tests need every pick barrier-free; UnitedHealthcare's real Biktarvy pick needs PA.
+        records: guide.records.map((r) => ({ ...r, verification: statusFixture.verification!, preferredPaRequired: false, preferredRestriction: '' })),
       }) : guide
     },
   }
