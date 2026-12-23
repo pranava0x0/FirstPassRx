@@ -3309,50 +3309,7 @@
           "preferredRestriction": "Preferred with clinical criteria (\"cc\") -- a prior authorization request must still be submitted and approved even though the agent is on the preferred list.",
           "boglActive": false,
           "boglNote": "Brand semaglutide, dulaglutide, and tirzepatide products have no generic competitor; for liraglutide and exenatide, brand (Victoza*/Byetta*, both \"cc\") is preferred while the bare generic sits in the Non-Preferred/PA column -- but both routes still require the same clinical-criteria PA, so this isn't a true no-PA-vs-PA BOGL split.",
-          "alternatives": [
-            {
-              "drug": "dulaglutide (Trulicity)",
-              "note": "preferred with clinical criteria, PA required",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "semaglutide oral (Rybelsus)",
-              "note": "preferred with clinical criteria, PA required",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "tirzepatide (Mounjaro)",
-              "note": "preferred with clinical criteria, PA required, T2D indication",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "liraglutide (Victoza, brand or generic)",
-              "note": "preferred with clinical criteria, PA required",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "exenatide (Byetta, brand or generic)",
-              "note": "preferred with clinical criteria, PA required",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "semaglutide (Wegovy)",
-              "note": "preferred with clinical criteria for cardiovascular risk reduction and MASH indications only; PA required; non-covered for weight reduction",
-              "sourceIds": [
-                "al-medicaid-diabetes-source-202607"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "tirzepatide (Zepbound)",
@@ -3371,12 +3328,60 @@
               "criteriaSourceIds": [
                 "al-medicaid-pa-criteria-incretin-nondiabetes-2026-10"
               ]
+            },
+            {
+              "drug": "semaglutide (Wegovy)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria for cardiovascular risk reduction and MASH indications only; PA required; non-covered for weight reduction",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "dulaglutide (Trulicity)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria, PA required",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "semaglutide oral (Rybelsus)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria, PA required",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "liraglutide (Victoza, brand or generic)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria, PA required",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "exenatide (Byetta, brand or generic)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria, PA required",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "tirzepatide (Mounjaro)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria, PA required, T2D indication",
+              "sourceIds": [
+                "al-medicaid-diabetes-source-202607"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Preferred with clinical criteria (PA required)",
           "verification": "verified",
-          "verificationNote": "Read directly from the 'Incretin Mimetics' subsection (page 15 of the PDF) of Alabama Medicaid's PDL Reference Tool, effective 07/01/2026, plus the document's own footnote legend defining 'cc' ('preferred with clinical criteria in place... will also require a prior authorization request') on page 1. Byetta, Mounjaro, Ozempic, Rybelsus, Trulicity, Victoza, Wegovy, and Zepbound are all marked cc in the Preferred Brand column; generic exenatide and liraglutide sit in the Non-Preferred/PA column. Wegovy and Zepbound both carry explicit indication-restriction footnotes read verbatim from the source.",
+          "verificationNote": "Read directly from the 'Incretin Mimetics' subsection (page 15 of the PDF) of Alabama Medicaid's PDL Reference Tool, effective 07/01/2026, plus the document's own footnote legend defining 'cc' ('preferred with clinical criteria in place... will also require a prior authorization request') on page 1. Byetta, Mounjaro, Ozempic, Rybelsus, Trulicity, Victoza, Wegovy, and Zepbound are all marked cc in the Preferred Brand column; generic exenatide and liraglutide sit in the Non-Preferred/PA column. Wegovy and Zepbound both carry explicit indication-restriction footnotes read verbatim from the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-diabetes-source-202607"
           ],
@@ -4122,27 +4127,6 @@
           "boglNote": "No generic GLP-1 receptor agonist exists on this formulary; all covered agents are brand-only.",
           "alternatives": [
             {
-              "drug": "RYBELSUS (oral semaglutide)",
-              "note": "Tier 3, PA + QL (30 tabs/30 days), oral alternative to the injectable",
-              "sourceIds": [
-                "bcbs-al-medicare-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "TRULICITY (dulaglutide)",
-              "note": "Tier 3, PA + QL (4 pens/28 days)",
-              "sourceIds": [
-                "bcbs-al-medicare-diabetes-source-202607"
-              ]
-            },
-            {
-              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
-              "note": "Tier 3, PA + QL (4 pens/28 days)",
-              "sourceIds": [
-                "bcbs-al-medicare-diabetes-source-202607"
-              ]
-            },
-            {
               "drug": "SOLIQUA 100/33 (insulin glargine-lixisenatide)",
               "note": "Tier 3, QL only (6 pens/30 days) — no PA; combination basal insulin + GLP-1 product",
               "sourceIds": [
@@ -4166,12 +4150,36 @@
               "sourceIds": [
                 "bcbs-al-medicare-diabetes-source-202607"
               ]
+            },
+            {
+              "drug": "TRULICITY (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA + QL (4 pens/28 days)",
+              "sourceIds": [
+                "bcbs-al-medicare-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA + QL (4 pens/28 days)",
+              "sourceIds": [
+                "bcbs-al-medicare-diabetes-source-202607"
+              ]
+            },
+            {
+              "drug": "RYBELSUS (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA + QL (30 tabs/30 days)",
+              "sourceIds": [
+                "bcbs-al-medicare-diabetes-source-202607"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 3, PA + QL (1 pen/28 days)",
           "verification": "verified",
-          "verificationNote": "Read verbatim from the 'Diabetic Therapy' section (pdf pages 48-49, printed pages 33-34). Confirmed Ozempic, Rybelsus, Trulicity, and Mounjaro all at Tier 3 with 'PA, QL' in the Requirements/Limits column, and Soliqua 100/33 at Tier 3 with QL only (no PA). Searched the full document for 'liraglutide', 'Victoza', 'Byetta', 'Bydureon', 'exenatide' — none appear, confirming the nonformulary gap. Weight-loss-labeled brands (Wegovy, Zepbound) were not searched since they are outside this diabetes-focused class and are statutorily excluded from Part D regardless.",
+          "verificationNote": "Read verbatim from the 'Diabetic Therapy' section (pdf pages 48-49, printed pages 33-34). Confirmed Ozempic, Rybelsus, Trulicity, and Mounjaro all at Tier 3 with 'PA, QL' in the Requirements/Limits column, and Soliqua 100/33 at Tier 3 with QL only (no PA). Searched the full document for 'liraglutide', 'Victoza', 'Byetta', 'Bydureon', 'exenatide' — none appear, confirming the nonformulary gap. Weight-loss-labeled brands (Wegovy, Zepbound) were not searched since they are outside this diabetes-focused class and are statutorily excluded from Part D regardless. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "bcbs-al-medicare-diabetes-source-202607"
           ],
@@ -5324,15 +5332,7 @@
           "preferredRestriction": "PA required",
           "boglActive": false,
           "boglNote": "Reference brand Prolia itself is not listed as covered in this formulary — only its FDA-licensed biosimilars (denosumab-bbdz as Jubbonti/Wyost, denosumab-bmwo as Stoboclo/Osenvelt) are on the drug list, and all require PA.",
-          "alternatives": [
-            {
-              "drug": "STOBOCLO (denosumab-bmwo) 60 mg/mL, osteoporosis dose",
-              "note": "Tier 4, PA required, alternative biosimilar at the same 60 mg/mL osteoporosis-indicated strength",
-              "sourceIds": [
-                "bcbs-al-medicare-osteoporosis-source-202607"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "PROLIA (denosumab, reference brand)",
@@ -5341,12 +5341,20 @@
               "sourceIds": [
                 "bcbs-al-medicare-osteoporosis-source-202607"
               ]
+            },
+            {
+              "drug": "STOBOCLO (denosumab-bmwo) 60 mg/mL, osteoporosis dose",
+              "outcome": "pa",
+              "reason": "Tier 4, PA required",
+              "sourceIds": [
+                "bcbs-al-medicare-osteoporosis-source-202607"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 4, PA required",
           "verification": "verified",
-          "verificationNote": "Read verbatim from 'Metabolic Bone Disease Agents' (pdf pages 80-81, printed pages 66-67). Confirmed Jubbonti (denosumab-bbdz, 60 mg/mL) and Stoboclo (denosumab-bmwo, 60 mg/mL) at Tier 4 with PA required — both match Prolia's osteoporosis dose/strength. Wyost (denosumab-bbdz) and Osenvelt (denosumab-bmwo) are also listed but at 120 mg/1.7mL, the Xgeva (oncology bone-metastasis) dose/indication, not the osteoporosis dose, so they were excluded from this class's preferred/alternatives despite being the 'same' molecule pairing. Searched for 'PROLIA' specifically — the reference brand itself does not appear anywhere in the document. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "Read verbatim from 'Metabolic Bone Disease Agents' (pdf pages 80-81, printed pages 66-67). Confirmed Jubbonti (denosumab-bbdz, 60 mg/mL) and Stoboclo (denosumab-bmwo, 60 mg/mL) at Tier 4 with PA required — both match Prolia's osteoporosis dose/strength. Wyost (denosumab-bbdz) and Osenvelt (denosumab-bmwo) are also listed but at 120 mg/1.7mL, the Xgeva (oncology bone-metastasis) dose/indication, not the osteoporosis dose, so they were excluded from this class's preferred/alternatives despite being the 'same' molecule pairing. Searched for 'PROLIA' specifically — the reference brand itself does not appear anywhere in the document. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "bcbs-al-medicare-osteoporosis-source-202607"
           ],
@@ -5373,22 +5381,7 @@
           "preferredRestriction": "PA required",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "BONSITY (teriparatide, brand pen)",
-              "note": "Tier 5, PA required, brand-name teriparatide pen at the same strength",
-              "sourceIds": [
-                "bcbs-al-medicare-osteoporosis-source-202607"
-              ]
-            },
-            {
-              "drug": "TYMLOS (abaloparatide)",
-              "note": "Tier 5, PA required, alternative anabolic agent (different molecule)",
-              "sourceIds": [
-                "bcbs-al-medicare-osteoporosis-source-202607"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "romosozumab (Evenity)",
@@ -5397,12 +5390,28 @@
               "sourceIds": [
                 "bcbs-al-medicare-osteoporosis-source-202607"
               ]
+            },
+            {
+              "drug": "TYMLOS (abaloparatide)",
+              "outcome": "pa",
+              "reason": "Tier 5, PA required",
+              "sourceIds": [
+                "bcbs-al-medicare-osteoporosis-source-202607"
+              ]
+            },
+            {
+              "drug": "BONSITY (teriparatide, brand pen)",
+              "outcome": "pa",
+              "reason": "Tier 5, PA required",
+              "sourceIds": [
+                "bcbs-al-medicare-osteoporosis-source-202607"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 5 (Specialty), PA required",
           "verification": "verified",
-          "verificationNote": "Read verbatim from 'Metabolic Bone Disease Agents' (pdf pages 80-81, printed pages 66-67): 'TERIPARATIDE - teriparatide soln pen-inj 560 mcg/2.24ml 5 PA (Alvogen)' is a true generic (lower-case active-ingredient labeling with manufacturer name in parentheses) at Tier 5 with PA required. Bonsity (brand) and Tymlos (abaloparatide) also confirmed at Tier 5, PA required. Searched for 'romosozumab'/'Evenity' — neither appears anywhere in the document.",
+          "verificationNote": "Read verbatim from 'Metabolic Bone Disease Agents' (pdf pages 80-81, printed pages 66-67): 'TERIPARATIDE - teriparatide soln pen-inj 560 mcg/2.24ml 5 PA (Alvogen)' is a true generic (lower-case active-ingredient labeling with manufacturer name in parentheses) at Tier 5 with PA required. Bonsity (brand) and Tymlos (abaloparatide) also confirmed at Tier 5, PA required. Searched for 'romosozumab'/'Evenity' — neither appears anywhere in the document. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "bcbs-al-medicare-osteoporosis-source-202607"
           ],
@@ -11386,15 +11395,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred generic (no PA)",
-          "alternatives": [
-            {
-              "drug": "Crisaborole (Eucrisa)",
-              "note": "Preferred brand with clinical criteria (CC), so PA required (p.26)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Pimecrolimus (generic)",
@@ -11446,11 +11447,19 @@
               "criteriaSourceIds": [
                 "al-medicaid-pa-criteria-topical-nonsteroid-2026-11"
               ]
+            },
+            {
+              "drug": "Crisaborole (Eucrisa)",
+              "outcome": "pa",
+              "reason": "Preferred brand with clinical criteria (CC), so PA required (p.26)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Reference tool p.26 lists tacrolimus under Immunomodulatory Agents in the Preferred Generic column, no PA. Pimecrolimus generic is PA; Elidel brand is absent from the 07/01/2026 tool (it appears in the 04/01/2026 thera doc, which the newer tool supersedes). Eucrisa is preferred with clinical criteria. Strength and sig are label dosing, not printed.",
+          "verificationNote": "Reference tool p.26 lists tacrolimus under Immunomodulatory Agents in the Preferred Generic column, no PA. Pimecrolimus generic is PA; Elidel brand is absent from the 07/01/2026 tool (it appears in the 04/01/2026 thera doc, which the newer tool supersedes). Eucrisa is preferred with clinical criteria. Strength and sig are label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],
@@ -11510,36 +11519,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred brand with clinical criteria (PA)",
-          "alternatives": [
-            {
-              "drug": "Adbry (tralokinumab)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Ebglyss (lebrikizumab)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Nemluvio (nemolizumab)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Rinvoq (upadacitinib)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required; Agents are preferred across PDL classes for all FDA-approved indications (p.16, footnote p.1)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Cibinqo (abrocitinib)",
@@ -11548,11 +11528,43 @@
               "sourceIds": [
                 "al-medicaid-next11-2026-10-ref"
               ]
+            },
+            {
+              "drug": "Adbry (tralokinumab)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Ebglyss (lebrikizumab)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Nemluvio (nemolizumab)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.26)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Rinvoq (upadacitinib)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required; Agents are preferred across PDL classes for all FDA-approved indications (p.16, footnote p.1)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Dupixent, Adbry, Ebglyss and Nemluvio are all preferred with clinical criteria plus TIM management (p.26); none is no-PA, so Dupixent is picked as the most commonly written. Rinvoq covers AD under the PDL's all-indications footnote. Oral JAK Cibinqo is PA. Sig is label dosing, not printed.",
+          "verificationNote": "Dupixent, Adbry, Ebglyss and Nemluvio are all preferred with clinical criteria plus TIM management (p.26); none is no-PA, so Dupixent is picked as the most commonly written. Rinvoq covers AD under the PDL's all-indications footnote. Oral JAK Cibinqo is PA. Sig is label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],
@@ -13241,22 +13253,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred brand with clinical criteria (PA)",
-          "alternatives": [
-            {
-              "drug": "Enbrel (etanercept)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required (p.16)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Infliximab (generic)",
-              "note": "Preferred generic with TIM criteria, PA required; infusion, usually medical benefit (p.17)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Amjevita (adalimumab-atto)",
@@ -13361,11 +13358,27 @@
               "sourceIds": [
                 "al-medicaid-next11-2026-10-ref"
               ]
+            },
+            {
+              "drug": "Infliximab (generic)",
+              "outcome": "pa",
+              "reason": "Preferred generic with TIM criteria, PA required; infusion, usually medical benefit (p.17)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Enbrel (etanercept)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.16)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from Reference tool pp.16-17 (07/01/2026). Enbrel and Humira are the two preferred brands with clinical criteria; Humira picked as the reference adalimumab. All adalimumab biosimilars, certolizumab and golimumab are PA-managed. Erelzi and Eticovo (etanercept biosimilars) are absent from the list; not inferred as excluded because the document does not say it is complete. Infliximab is in the Preferred Generic column with TIM criteria; the class description puts infliximab on the medical benefit, so it is listed as an alternative only.",
+          "verificationNote": "Read from Reference tool pp.16-17 (07/01/2026). Enbrel and Humira are the two preferred brands with clinical criteria; Humira picked as the reference adalimumab. All adalimumab biosimilars, certolizumab and golimumab are PA-managed. Erelzi and Eticovo (etanercept biosimilars) are absent from the list; not inferred as excluded because the document does not say it is complete. Infliximab is in the Preferred Generic column with TIM criteria; the class description puts infliximab on the medical benefit, so it is listed as an alternative only. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],
@@ -13393,15 +13406,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred brand with clinical criteria (PA)",
-          "alternatives": [
-            {
-              "drug": "Starjemza (ustekinumab-hmny)",
-              "note": "Preferred with clinical criteria (CC, TIM), PA required (p.16)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Cosentyx (secukinumab)",
@@ -13466,11 +13471,19 @@
               "sourceIds": [
                 "al-medicaid-next11-2026-10-ref"
               ]
+            },
+            {
+              "drug": "Starjemza (ustekinumab-hmny)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.16)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from Reference tool pp.16, 17, 26 (07/01/2026). Yesintek (ustekinumab-kfce) and Starjemza (ustekinumab-hmny) are the two preferred ustekinumab biosimilars with clinical criteria; Yesintek picked. Brand Stelara is PA. Other biosimilars named in the class (Wezlana, Selarsdi, Pyzchiva, Otulfi, Imuldosa, Steqeyma) do not appear. INN suffixes come from the product labels, not the PDL. Strength and sig are label dosing, not printed.",
+          "verificationNote": "Read from Reference tool pp.16, 17, 26 (07/01/2026). Yesintek (ustekinumab-kfce) and Starjemza (ustekinumab-hmny) are the two preferred ustekinumab biosimilars with clinical criteria; Yesintek picked. Brand Stelara is PA. Other biosimilars named in the class (Wezlana, Selarsdi, Pyzchiva, Otulfi, Imuldosa, Steqeyma) do not appear. INN suffixes come from the product labels, not the PDL. Strength and sig are label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],
@@ -13498,15 +13511,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred brand with clinical criteria (PA)",
-          "alternatives": [
-            {
-              "drug": "Otezla (apremilast)",
-              "note": "PDE4 inhibitor, not a JAK; preferred with clinical criteria (CC, TIM), PA required (p.16)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Xeljanz (tofacitinib)",
@@ -13539,11 +13544,19 @@
               "sourceIds": [
                 "al-medicaid-next11-2026-10-ref"
               ]
+            },
+            {
+              "drug": "Otezla (apremilast)",
+              "outcome": "pa",
+              "reason": "Preferred with clinical criteria (CC, TIM), PA required (p.16); a PDE4 inhibitor, not a JAK",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Rinvoq and Otezla are the two preferred oral agents with clinical criteria (p.16). Rinvoq picked because the class is JAK inhibitors; Otezla is listed as the non-JAK alternative the class description names. Tofacitinib, baricitinib and deucravacitinib are PA. Sig is label dosing, not printed.",
+          "verificationNote": "Rinvoq and Otezla are the two preferred oral agents with clinical criteria (p.16). Rinvoq picked because the class is JAK inhibitors; Otezla is listed as the non-JAK alternative the class description names. Tofacitinib, baricitinib and deucravacitinib are PA. Sig is label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],
@@ -17945,29 +17958,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred generic with clinical criteria (PA)",
-          "alternatives": [
-            {
-              "drug": "Ledipasvir/sofosbuvir (generic, Harvoni AG)",
-              "note": "Preferred generic with clinical criteria (CC), PA required (p.4)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Mavyret (glecaprevir/pibrentasvir)",
-              "note": "Preferred brand with clinical criteria (CC), PA required (p.4)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            },
-            {
-              "drug": "Zepatier (elbasvir/grazoprevir)",
-              "note": "Preferred brand with clinical criteria (CC), PA required (p.4)",
-              "sourceIds": [
-                "al-medicaid-next11-2026-10-ref"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Epclusa (sofosbuvir/velpatasvir brand)",
@@ -18000,11 +17991,35 @@
               "sourceIds": [
                 "al-medicaid-next11-2026-10-ref"
               ]
+            },
+            {
+              "drug": "Mavyret (glecaprevir/pibrentasvir)",
+              "outcome": "pa",
+              "reason": "Preferred brand with clinical criteria (CC), PA required (p.4)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Zepatier (elbasvir/grazoprevir)",
+              "outcome": "pa",
+              "reason": "Preferred brand with clinical criteria (CC), PA required (p.4)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
+            },
+            {
+              "drug": "Ledipasvir/sofosbuvir (generic, Harvoni AG)",
+              "outcome": "pa",
+              "reason": "Preferred generic with clinical criteria (CC), PA required (p.4)",
+              "sourceIds": [
+                "al-medicaid-next11-2026-10-ref"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from Reference tool p.4 (07/01/2026), positions checked by x-coordinate. CC marks preferred with clinical criteria, so the generic sofosbuvir/velpatasvir is the lowest-barrier preferred pick but still needs PA. The 04/01/2026 thera doc lists only Mavyret and Zepatier as preferred; the newer tool adds the two generics, so the newer tool is used. 400/100 mg daily x 12 weeks is label dosing, not printed.",
+          "verificationNote": "Read from Reference tool p.4 (07/01/2026), positions checked by x-coordinate. CC marks preferred with clinical criteria, so the generic sofosbuvir/velpatasvir is the lowest-barrier preferred pick but still needs PA. The 04/01/2026 thera doc lists only Mavyret and Zepatier as preferred; the newer tool adds the two generics, so the newer tool is used. 400/100 mg daily x 12 weeks is label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "al-medicaid-next11-2026-10-ref"
           ],

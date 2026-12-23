@@ -590,34 +590,37 @@
       "preferredRestriction": "PA required for all anabolic bone-building agents (teriparatide/Forteo/Bonsity, abaloparatide/Tymlos, romosozumab/Evenity). Documentation required: appropriate diagnosis; bone mineral density indicating osteoporosis; AND one of -- inadequate response to an adequate trial of, or adverse reaction to, an oral bisphosphonate; OR member at very high risk for fracture (specified fracture-history/T-score/fall-risk criteria); OR contraindication to all oral bisphosphonates; AND additionally one of -- diagnosis of severe osteoporosis (per specified criteria); OR inadequate response, adverse reaction, or contraindication to all of: denosumab, ibandronate injection, and zoledronic acid 5 mg. This is a two-tier step: bisphosphonate failure/contraindication first, then either severe-osteoporosis criteria or denosumab/ibandronate-injection/zoledronic-acid failure on top.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "Abaloparatide (Tymlos)",
-          "note": "Same two-tier PA criteria as teriparatide; equally covered once the documentation requirements are met.",
-          "sourceIds": [
-            "masshealth-osteoporosis-source-2026-07"
-          ]
-        },
+      "alternatives": [],
+      "paRequired": [
         {
           "drug": "Teriparatide (Bonsity)",
-          "note": "Interchangeable teriparatide product named alongside Forteo; same PA criteria apply.",
+          "outcome": "pa",
+          "reason": "Interchangeable teriparatide product named alongside Forteo; same PA criteria apply.",
           "sourceIds": [
             "masshealth-osteoporosis-source-2026-07"
           ]
         },
         {
           "drug": "Romosozumab (Evenity)",
-          "note": "Same two-tier PA criteria as teriparatide/abaloparatide; equally covered once the documentation requirements are met.",
+          "outcome": "pa",
+          "reason": "Same two-tier PA criteria as teriparatide and abaloparatide",
+          "sourceIds": [
+            "masshealth-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Abaloparatide (Tymlos)",
+          "outcome": "pa",
+          "reason": "Same two-tier PA criteria as teriparatide",
           "sourceIds": [
             "masshealth-osteoporosis-source-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": "Class-wide: all three anabolic agents require a documented trial/failure/contraindication of an oral bisphosphonate first, PLUS either meeting defined 'severe osteoporosis' criteria or documented failure/contraindication to denosumab, ibandronate injection, and zoledronic acid 5 mg (Reclast) on top -- effectively a second-line-after-second-line step above the RANKL-inhibitor class's own bisphosphonate-first step.",
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from 'Table 49: Osteoporosis and Bone Metabolism Agents' (MassHealth Drug List, MHDL, last revised 05/2026), 'Not Otherwise Classified' subsection: 'Abaloparatide (Tymlos) - PA Required', 'Forteo (teriparatide) - PA Required', 'Bonsity (teriparatide) - PA Required', 'Evenity (romosozumab) - PA Required'. PA-criteria text for teriparatide and for abaloparatide/romosozumab was read verbatim and confirmed near-identical in structure (bisphosphonate-failure-or-very-high-risk-or-contraindication, PLUS severe-osteoporosis-or-denosumab/ibandronate-injection/zoledronic-acid-failure); the exact numeric thresholds defining 'severe osteoporosis' and 'very high risk for fracture' were seen in the source but not fully transcribed digit-for-digit in this pass, so the stepTherapy/preferredRestriction text summarizes the structure rather than quoting every criterion verbatim -- flagged as the one inferred/summarized element. Deliberately excluded 'Palopegteriparatide (Yorvipath)' from this record even though it appears PA-Required on the same MHDL table: Yorvipath is FDA-indicated for chronic hypoparathyroidism, not osteoporosis, so its presence on this general 'Bone Metabolism Agents' table appears to be a table-scope artifact (the table covers bone metabolism broadly, not only osteoporosis) rather than a genuine osteoporosis anabolic-agent option -- flagging this rather than silently including a non-osteoporosis drug as an 'alternative,' per this project's standing instinct to sanity-check extracted entries against real drug-indication facts. Choosing teriparatide/Forteo as the single 'preferred' pick (all three require identical-structure PA, none is open) follows this project's existing NY-medicaid-anabolic convention.",
+      "verificationNote": "Read directly from 'Table 49: Osteoporosis and Bone Metabolism Agents' (MassHealth Drug List, MHDL, last revised 05/2026), 'Not Otherwise Classified' subsection: 'Abaloparatide (Tymlos) - PA Required', 'Forteo (teriparatide) - PA Required', 'Bonsity (teriparatide) - PA Required', 'Evenity (romosozumab) - PA Required'. PA-criteria text for teriparatide and for abaloparatide/romosozumab was read verbatim and confirmed near-identical in structure (bisphosphonate-failure-or-very-high-risk-or-contraindication, PLUS severe-osteoporosis-or-denosumab/ibandronate-injection/zoledronic-acid-failure); the exact numeric thresholds defining 'severe osteoporosis' and 'very high risk for fracture' were seen in the source but not fully transcribed digit-for-digit in this pass, so the stepTherapy/preferredRestriction text summarizes the structure rather than quoting every criterion verbatim -- flagged as the one inferred/summarized element. Deliberately excluded 'Palopegteriparatide (Yorvipath)' from this record even though it appears PA-Required on the same MHDL table: Yorvipath is FDA-indicated for chronic hypoparathyroidism, not osteoporosis, so its presence on this general 'Bone Metabolism Agents' table appears to be a table-scope artifact (the table covers bone metabolism broadly, not only osteoporosis) rather than a genuine osteoporosis anabolic-agent option -- flagging this rather than silently including a non-osteoporosis drug as an 'alternative,' per this project's standing instinct to sanity-check extracted entries against real drug-indication facts. Choosing teriparatide/Forteo as the single 'preferred' pick (all three require identical-structure PA, none is open) follows this project's existing NY-medicaid-anabolic convention. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-osteoporosis-source-2026-07"
       ],
@@ -802,15 +805,7 @@
       "preferredRestriction": "Prior authorization required; quantity limit of 0.006 syringes per day (approximately 1 syringe every ~6 months, matching the twice-yearly dosing schedule).",
       "boglActive": false,
       "boglNote": "Not a brand-over-generic case in the usual small-molecule sense: no unbranded generic 'denosumab' exists. The reference brand Prolia is NOT listed anywhere in this 172-page formulary (confirmed by full-text search) -- only two denosumab biosimilars, both labeled as 'Brand drug' line items (Ospomyv and Stoboclo), are covered, both at Tier 2 with identical PA + QL restrictions. This reads as the plan excluding reference-brand Prolia from the pharmacy formulary in favor of AB-rated biosimilars, not a brand-preference override.",
-      "alternatives": [
-        {
-          "drug": "STOBOCLO (denosumab biosimilar, SOSY 60mg/mL)",
-          "note": "Tier 2, PA, QL (0.006 syringes/day) -- equivalent alternative biosimilar to the preferred Ospomyv, same restrictions",
-          "sourceIds": [
-            "bcbsma-osteoporosis-source-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Prolia (reference-brand denosumab, 60mg/mL)",
@@ -819,12 +814,20 @@
           "sourceIds": [
             "bcbsma-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "STOBOCLO (denosumab biosimilar, SOSY 60mg/mL)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA, QL (0.006 syringes/day)",
+          "sourceIds": [
+            "bcbsma-osteoporosis-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2",
       "verification": "partial",
-      "verificationNote": "Read directly off the BCBSMA 'Standard Control with Advanced Control Specialty Formulary,' Effective 07/01/2026, PDF page 88, section 'BONE DENSITY REGULATORS - DRUGS TO TREAT BONE LOSS.' Verbatim entries: 'OSPOMYV SOSY 60MG/ML -- Tier 2 -- PA, QL (0.006 syringes every 1 day)' and 'STOBOCLO SOSY 60MG/ML -- Tier 2 -- PA, QL (0.006 syringes every 1 day)', both labeled 'Brand drug' in the source. Cross-checked the 60mg/mL strength against known denosumab products: this matches Prolia's osteoporosis dosing strength (as opposed to Xgeva's 120mg/1.7mL oncology strength -- a third formulary line, 'OSENVELT SOLN 120MG/1.7ML,' matches Xgeva's strength/monthly QL and was excluded from this class as it is the oncology-indicated Xgeva biosimilar, not an osteoporosis agent). The reference brand Prolia's absence from the full 172-page document was confirmed by exhaustive case-insensitive text search (no 'Prolia' hit anywhere), and its presence on the separate Specialty Pharmacy Medication List (which only lists dispensing-channel availability, not tier/PA) plus a WebSearch of BCBSMA's public medical-policy/prior-authorization pages (bluecrossma.org/medical-policies/prior-authorization) confirming PA is required for Prolia/biosimilars. Marked 'partial' because the exact PA criteria document for Prolia itself was not fetched in full (only a search-result summary), and because choosing Ospomyv over Stoboclo as 'preferred' is an arbitrary tie-break between two formulary-equivalent biosimilars, not something the source itself designates. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+      "verificationNote": "Read directly off the BCBSMA 'Standard Control with Advanced Control Specialty Formulary,' Effective 07/01/2026, PDF page 88, section 'BONE DENSITY REGULATORS - DRUGS TO TREAT BONE LOSS.' Verbatim entries: 'OSPOMYV SOSY 60MG/ML -- Tier 2 -- PA, QL (0.006 syringes every 1 day)' and 'STOBOCLO SOSY 60MG/ML -- Tier 2 -- PA, QL (0.006 syringes every 1 day)', both labeled 'Brand drug' in the source. Cross-checked the 60mg/mL strength against known denosumab products: this matches Prolia's osteoporosis dosing strength (as opposed to Xgeva's 120mg/1.7mL oncology strength -- a third formulary line, 'OSENVELT SOLN 120MG/1.7ML,' matches Xgeva's strength/monthly QL and was excluded from this class as it is the oncology-indicated Xgeva biosimilar, not an osteoporosis agent). The reference brand Prolia's absence from the full 172-page document was confirmed by exhaustive case-insensitive text search (no 'Prolia' hit anywhere), and its presence on the separate Specialty Pharmacy Medication List (which only lists dispensing-channel availability, not tier/PA) plus a WebSearch of BCBSMA's public medical-policy/prior-authorization pages (bluecrossma.org/medical-policies/prior-authorization) confirming PA is required for Prolia/biosimilars. Marked 'partial' because the exact PA criteria document for Prolia itself was not fetched in full (only a search-result summary), and because choosing Ospomyv over Stoboclo as 'preferred' is an arbitrary tie-break between two formulary-equivalent biosimilars, not something the source itself designates. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbsma-osteoporosis-source-2026-07"
       ],
@@ -851,29 +854,7 @@
       "preferredRestriction": "Prior authorization required; quantity limit of 0.04 pens per day (approximately 1 pen every 28 days, matching once-daily dosing from a 28-day pen).",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "BONSITY (brand teriparatide, SOPN 560mcg/2.24mL)",
-          "note": "Tier 2, PA, QL (0.04 pens/day) -- brand alternative to preferred generic teriparatide, same dosing/restrictions, higher cost-share",
-          "sourceIds": [
-            "bcbsma-osteoporosis-source-2026-07"
-          ]
-        },
-        {
-          "drug": "TERIPARATIDE (listed as brand line item, SOPN 560mcg/2.24mL -- likely the Forteo reference brand)",
-          "note": "Tier 2, PA, QL (0.04 pens/day) -- brand-tier alternative, same restrictions as generic",
-          "sourceIds": [
-            "bcbsma-osteoporosis-source-2026-07"
-          ]
-        },
-        {
-          "drug": "abaloparatide / TYMLOS (brand, SOPN 3120mcg/1.56mL)",
-          "note": "Tier 2, PA, QL (0.038 pens every 1 day, i.e. ~1 pen per 26 days) -- no generic exists; covered brand-only alternative",
-          "sourceIds": [
-            "bcbsma-osteoporosis-source-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "romosozumab (Evenity)",
@@ -882,12 +863,36 @@
           "sourceIds": [
             "bcbsma-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "abaloparatide / TYMLOS (brand, SOPN 3120mcg/1.56mL)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA, QL (0.038 pens every 1 day, i.e. ~1 pen per 26 days)",
+          "sourceIds": [
+            "bcbsma-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "BONSITY (brand teriparatide, SOPN 560mcg/2.24mL)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA, QL (0.04 pens/day)",
+          "sourceIds": [
+            "bcbsma-osteoporosis-source-2026-07"
+          ]
+        },
+        {
+          "drug": "TERIPARATIDE (listed as brand line item, SOPN 560mcg/2.24mL -- likely the Forteo reference brand)",
+          "outcome": "pa",
+          "reason": "Tier 2, PA, QL (0.04 pens/day)",
+          "sourceIds": [
+            "bcbsma-osteoporosis-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 1 - preferred generic",
       "verification": "verified",
-      "verificationNote": "Read directly off the BCBSMA 'Standard Control with Advanced Control Specialty Formulary,' Effective 07/01/2026, PDF page 88, section 'BONE DENSITY REGULATORS - DRUGS TO TREAT BONE LOSS.' Verbatim entries: 'teriparatide (generic) SOPN 560MCG/2.24ML -- Tier 1 -- PA, QL (0.04 pens every 1 day)'; 'TERIPARATIDE (brand) SOPN 560MCG/2.24ML -- Tier 2 -- PA, QL (0.04 pens every 1 day)'; 'BONSITY (brand) SOPN 560MCG/2.24ML -- Tier 2 -- PA, QL (0.04 pens every 1 day)'; 'TYMLOS (brand) SOPN 3120MCG/1.56ML -- Tier 2 -- PA, QL (0.038 pens every 1 day)'. No abaloparatide generic or biosimilar is listed (Tymlos remains brand-only, consistent with current market status). Romosozumab/Evenity's absence from this pharmacy formulary was confirmed by exhaustive case-insensitive text search across all 172 pages (no hit for 'Evenity' or 'romosozumab'); it does appear by name on BCBSMA's separate Specialty Pharmacy Medication List (dispensing-channel list only, no tier/PA detail given there), consistent with the same medical-benefit/specialty-administered pattern seen for denosumab/Prolia in the rankl-inhibitor class. Tier language ('Tier 1 - preferred generic') is inferred from the plan's standard tier-numbering convention corresponding to the numeral '1' shown in the Drug Tier column; everything else is verbatim from the source.",
+      "verificationNote": "Read directly off the BCBSMA 'Standard Control with Advanced Control Specialty Formulary,' Effective 07/01/2026, PDF page 88, section 'BONE DENSITY REGULATORS - DRUGS TO TREAT BONE LOSS.' Verbatim entries: 'teriparatide (generic) SOPN 560MCG/2.24ML -- Tier 1 -- PA, QL (0.04 pens every 1 day)'; 'TERIPARATIDE (brand) SOPN 560MCG/2.24ML -- Tier 2 -- PA, QL (0.04 pens every 1 day)'; 'BONSITY (brand) SOPN 560MCG/2.24ML -- Tier 2 -- PA, QL (0.04 pens every 1 day)'; 'TYMLOS (brand) SOPN 3120MCG/1.56ML -- Tier 2 -- PA, QL (0.038 pens every 1 day)'. No abaloparatide generic or biosimilar is listed (Tymlos remains brand-only, consistent with current market status). Romosozumab/Evenity's absence from this pharmacy formulary was confirmed by exhaustive case-insensitive text search across all 172 pages (no hit for 'Evenity' or 'romosozumab'); it does appear by name on BCBSMA's separate Specialty Pharmacy Medication List (dispensing-channel list only, no tier/PA detail given there), consistent with the same medical-benefit/specialty-administered pattern seen for denosumab/Prolia in the rankl-inhibitor class. Tier language ('Tier 1 - preferred generic') is inferred from the plan's standard tier-numbering convention corresponding to the numeral '1' shown in the Drug Tier column; everything else is verbatim from the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbsma-osteoporosis-source-2026-07"
       ],
@@ -1441,27 +1446,29 @@
       "preferredRestriction": "Prior authorization (PA) required plus Specialty (SP) designation; quantity limit of 1 syringe per 6 months.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
-          "drug": "Conexxence (denosumab-bnht, Prolia biosimilar)",
-          "note": "Tier 6, PA + SP, QL 1 syringe/6 months -- same restrictions as Prolia",
+          "drug": "Jubbonti (denosumab-bbdz, Prolia biosimilar)",
+          "outcome": "pa",
+          "reason": "Tier 5, PA required; specialty pharmacy",
           "sourceIds": [
             "mgb-osteoporosis-source-2026-07"
           ]
         },
         {
-          "drug": "Jubbonti (denosumab-bbdz, Prolia biosimilar)",
-          "note": "Tier 5, PA + SP -- covered biosimilar; formulary's own quantity-limit note for this line reads '1 SYR per 28 days', which does not match Prolia's twice-yearly dosing and looks like a data-entry artifact in the source PDF (see verificationNote)",
+          "drug": "Conexxence (denosumab-bnht, Prolia biosimilar)",
+          "outcome": "pa",
+          "reason": "Tier 6, PA + SP, QL 1 syringe/6 months",
           "sourceIds": [
             "mgb-osteoporosis-source-2026-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "tier": "Tier 6 (Prolia)",
       "verification": "verified",
-      "verificationNote": "Read directly off Mass General Brigham Health Plan's 2026 6-Tier Pharmacy Formulary (FBO 192 / 20266T.pdf), 'CURRENT AS OF 7/1/2026', PDF page ~96 (Prolia) and pages ~27/57/79/118 (biosimilars, alphabetical). 'Prolia Subcutaneous Solution Prefilled Syringe' -> Tier 6, PA; SP; QL (1 SYR per 6 Months) -- confirmed verbatim. Xgeva (denosumab at the oncology 120mg/28-day dose) appears separately at Tier 6, PA; SP; QL (1 VIAL per 28 days) and is a different indication/dose, correctly excluded from this osteoporosis class. Four denosumab biosimilar brand names appear in the document: Conexxence (Tier 6, PA; SP; QL 1 SYR/6 months -- matches Prolia's osteoporosis schedule, listed as an alternative), Bomyntra (Tier 6, PA; SP; QL 1 VIAL or 1 SYR per 28 days -- this dosing interval matches the Xgeva/oncology schedule, not osteoporosis, so it was excluded here), Jubbonti (Tier 5, PA; SP; QL 1 SYR per 28 days -- flagged as an anomaly: Jubbonti is FDA-approved as the Prolia-reference biosimilar and should dose q6months like Prolia/Conexxence, but this PDF's QL note reads 28 days, which matches the Xgeva schedule instead; included as an alternative but the QL text should not be trusted without a follow-up read against the live formulary), and Wyost (Tier 5, PA; SP; QL 1 VIAL per 28 days -- consistent with the Xgeva/oncology reference product, excluded here). Preferred agent, tier, and PA/SP/QL for Prolia itself are verified verbatim; the biosimilar QL inconsistency (Jubbonti) is flagged rather than silently resolved, per this project's convention for PDF table-extraction anomalies. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+      "verificationNote": "Read directly off Mass General Brigham Health Plan's 2026 6-Tier Pharmacy Formulary (FBO 192 / 20266T.pdf), 'CURRENT AS OF 7/1/2026', PDF page ~96 (Prolia) and pages ~27/57/79/118 (biosimilars, alphabetical). 'Prolia Subcutaneous Solution Prefilled Syringe' -> Tier 6, PA; SP; QL (1 SYR per 6 Months) -- confirmed verbatim. Xgeva (denosumab at the oncology 120mg/28-day dose) appears separately at Tier 6, PA; SP; QL (1 VIAL per 28 days) and is a different indication/dose, correctly excluded from this osteoporosis class. Four denosumab biosimilar brand names appear in the document: Conexxence (Tier 6, PA; SP; QL 1 SYR/6 months -- matches Prolia's osteoporosis schedule, listed as an alternative), Bomyntra (Tier 6, PA; SP; QL 1 VIAL or 1 SYR per 28 days -- this dosing interval matches the Xgeva/oncology schedule, not osteoporosis, so it was excluded here), Jubbonti (Tier 5, PA; SP; QL 1 SYR per 28 days -- flagged as an anomaly: Jubbonti is FDA-approved as the Prolia-reference biosimilar and should dose q6months like Prolia/Conexxence, but this PDF's QL note reads 28 days, which matches the Xgeva schedule instead; included as an alternative but the QL text should not be trusted without a follow-up read against the live formulary), and Wyost (Tier 5, PA; SP; QL 1 VIAL per 28 days -- consistent with the Xgeva/oncology reference product, excluded here). Preferred agent, tier, and PA/SP/QL for Prolia itself are verified verbatim; the biosimilar QL inconsistency (Jubbonti) is flagged rather than silently resolved, per this project's convention for PDF table-extraction anomalies. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "mgb-osteoporosis-source-2026-07"
       ],
@@ -1488,15 +1495,7 @@
       "preferredRestriction": "Prior authorization (PA) required plus Specialty (SP) designation; quantity limit of 1 pen per 28 days; formulary notes flag a specific required manufacturer (Alvogen).",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "abaloparatide (Tymlos)",
-          "note": "Tier 6, PA + SP, QL 1 pen/30 days -- covered, no generic available",
-          "sourceIds": [
-            "mgb-osteoporosis-source-2026-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "romosozumab (Evenity)",
@@ -1505,12 +1504,20 @@
           "sourceIds": [
             "mgb-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "abaloparatide (Tymlos)",
+          "outcome": "pa",
+          "reason": "Tier 6, PA + SP, QL 1 pen/30 days",
+          "sourceIds": [
+            "mgb-osteoporosis-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 6 (Bonsity/teriparatide)",
       "verification": "verified",
-      "verificationNote": "Read directly off Mass General Brigham Health Plan's 2026 6-Tier Pharmacy Formulary (FBO 192 / 20266T.pdf), 'CURRENT AS OF 7/1/2026', PDF page ~111 (teriparatide) and ~117 (Tymlos). Two teriparatide lines both reference brand 'Bonsity': 'Teriparatide Solution Pen-Injector 560 MCG/2.24ML Subcutaneous' and 'Teriparatide Subcutaneous Solution Pen-Injector 560 MCG/2.24ML' -- both Tier 6, PA; SP; ALVOGEN; QL (1 PEN per 28 days), confirmed verbatim (the 'ALVOGEN' note appears to flag a required-manufacturer restriction, i.e., only the Alvogen-manufactured product is covered at this line). 'Bonsity' also appears as its own standalone drug-name entry (PDF page ~16, alphabetical B section) with identical Tier 6, PA; SP; QL (1 PEN per 28 Days). No separate 'Forteo' (the original teriparatide brand) line exists anywhere in the document -- confirmed via full-text search -- meaning Forteo itself is not separately listed/covered; Bonsity (the FDA-approved substitutable teriparatide product) is the only teriparatide formulation on this formulary. 'Tymlos' (abaloparatide) appears once at Tier 6, PA; SP; QL (1 PEN per 30 days), confirmed verbatim, no generic exists for abaloparatide. A full-text search of the entire 135-page document for 'Evenity' and 'romosozumab' (and partial-string variants) returned zero matches -- confirmed via a flattened whitespace-normalized regex search, not just a plain grep, to rule out a mid-word PDF line break. This is treated as a genuine coverage gap (nonformulary) rather than an extraction failure, consistent with the document's exhaustive alphabetical drug-list format where every other osteoporosis anabolic agent (teriparatide, Tymlos) was found without difficulty. Preferred-vs-alternative ordering between teriparatide and Tymlos is inferred (teriparatide chosen as preferred because it has an available generic-equivalent product, Bonsity, while Tymlos has none) since both sit at the identical Tier 6/PA/SP combination with no explicit step-therapy ordering stated in the source.",
+      "verificationNote": "Read directly off Mass General Brigham Health Plan's 2026 6-Tier Pharmacy Formulary (FBO 192 / 20266T.pdf), 'CURRENT AS OF 7/1/2026', PDF page ~111 (teriparatide) and ~117 (Tymlos). Two teriparatide lines both reference brand 'Bonsity': 'Teriparatide Solution Pen-Injector 560 MCG/2.24ML Subcutaneous' and 'Teriparatide Subcutaneous Solution Pen-Injector 560 MCG/2.24ML' -- both Tier 6, PA; SP; ALVOGEN; QL (1 PEN per 28 days), confirmed verbatim (the 'ALVOGEN' note appears to flag a required-manufacturer restriction, i.e., only the Alvogen-manufactured product is covered at this line). 'Bonsity' also appears as its own standalone drug-name entry (PDF page ~16, alphabetical B section) with identical Tier 6, PA; SP; QL (1 PEN per 28 Days). No separate 'Forteo' (the original teriparatide brand) line exists anywhere in the document -- confirmed via full-text search -- meaning Forteo itself is not separately listed/covered; Bonsity (the FDA-approved substitutable teriparatide product) is the only teriparatide formulation on this formulary. 'Tymlos' (abaloparatide) appears once at Tier 6, PA; SP; QL (1 PEN per 30 days), confirmed verbatim, no generic exists for abaloparatide. A full-text search of the entire 135-page document for 'Evenity' and 'romosozumab' (and partial-string variants) returned zero matches -- confirmed via a flattened whitespace-normalized regex search, not just a plain grep, to rule out a mid-word PDF line break. This is treated as a genuine coverage gap (nonformulary) rather than an extraction failure, consistent with the document's exhaustive alphabetical drug-list format where every other osteoporosis anabolic agent (teriparatide, Tymlos) was found without difficulty. Preferred-vs-alternative ordering between teriparatide and Tymlos is inferred (teriparatide chosen as preferred because it has an available generic-equivalent product, Bonsity, while Tymlos has none) since both sit at the identical Tier 6/PA/SP combination with no explicit step-therapy ordering stated in the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "mgb-osteoporosis-source-2026-07"
       ],

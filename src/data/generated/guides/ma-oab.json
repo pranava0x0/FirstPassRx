@@ -251,15 +251,7 @@
       "boglActive": true,
       "boglNote": "MHDL marks Myrbetriq 'BP' (brand preferred over generic equivalents). The BP footnote says a generic needs a trial of the brand or a clinical rationale in general; the generic is listed with no PA on the MHDL row.",
       "tier": "MHDL: BP (brand preferred), no PA, A90",
-      "alternatives": [
-        {
-          "drug": "Mirabegron extended-release (generic)",
-          "note": "PA required: generic of the preferred brand (BP): in general MassHealth asks for a trial of the brand or a clinical rationale; the MHDL row itself prints no code.",
-          "sourceIds": [
-            "masshealth-next11-2026-10-t46"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Vibegron (Gemtesa)",
@@ -276,11 +268,19 @@
           "criteriaSourceIds": [
             "masshealth-pa-criteria-urinary-2026-10"
           ]
+        },
+        {
+          "drug": "Mirabegron extended-release (generic)",
+          "outcome": "pa",
+          "reason": "PA required: generic of the preferred brand (BP): in general MassHealth asks for a trial of the brand or a clinical rationale; the MHDL row itself prints no code.",
+          "sourceIds": [
+            "masshealth-next11-2026-10-t46"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read MHDL Table 46 directly. Myrbetriq row is BP with blank PA. Vibegron is the only other beta-3 agent in the table and needs PA (form 21). Strength and sig are not printed in MHDL; standard starting dose used. [Sonnet check 2026-10-22: Table 46 prints 'mirabegron extended-release | Myrbetriq | blank PA | BP, A90'. BOGL kept: generic mirabegron ER (AB-rated to Myrbetriq) has been marketed since 2024; same ER tablet form.] [2026-10-22 review: sig replaced with label dosing by indication/titration.] [Audit 2026-12-23: the BP footnote puts a brand trial ahead of the generic] [Audit 2026-12-22: brand-preferred generics need PA]",
+      "verificationNote": "Read MHDL Table 46 directly. Myrbetriq row is BP with blank PA. Vibegron is the only other beta-3 agent in the table and needs PA (form 21). Strength and sig are not printed in MHDL; standard starting dose used. [Sonnet check 2026-10-22: Table 46 prints 'mirabegron extended-release | Myrbetriq | blank PA | BP, A90'. BOGL kept: generic mirabegron ER (AB-rated to Myrbetriq) has been marketed since 2024; same ER tablet form.] [2026-10-22 review: sig replaced with label dosing by indication/titration.] [Audit 2026-12-23: the BP footnote puts a brand trial ahead of the generic] [Audit 2026-12-22: brand-preferred generics need PA] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-next11-2026-10-t46"
       ],

@@ -999,20 +999,6 @@
       "boglNote": "Virginia Medicaid prefers brand Vivelle-Dot (or Climara); the generic patch needs service authorization (10/1/2026 PDL, p.52).",
       "alternatives": [
         {
-          "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
-          "note": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
-          "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "estradiol transdermal patch twice-weekly (generic)",
-          "note": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
-          "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "Climara (estradiol once-weekly patch, brand)",
           "note": "Covered; age edit (p.96)",
           "sourceIds": [
@@ -1044,11 +1030,28 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+          "sourceIds": [
+            "sentara-community-menopause-ht-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "estradiol transdermal patch twice-weekly (generic)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+          "sourceIds": [
+            "sentara-community-menopause-ht-source-2026-07-07"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "tier": "Covered; age edit (p.97)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07",
         "va-menopause-va-pdl-criteria-2026-10-01",
@@ -1087,13 +1090,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "conjugated estrogens",
-          "note": "Service authorization required: generic conjugated estrogens are not on Sentara's 10/26/2026 formulary; brand Premarin is.",
-          "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "Premarin oral (conjugated estrogens, brand)",
           "note": "Covered; age edit (p.97)",
           "sourceIds": [
@@ -1101,11 +1097,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "conjugated estrogens",
+          "outcome": "pa",
+          "reason": "Service authorization required: generic conjugated estrogens are not on Sentara's 10/26/2026 formulary; brand Premarin is.",
+          "sourceIds": [
+            "sentara-community-menopause-ht-source-2026-07-07"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "tier": "Generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96: PA for age less than 18 years on estradiol oral]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96: PA for age less than 18 years on estradiol oral] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],

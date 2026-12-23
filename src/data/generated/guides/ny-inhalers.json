@@ -1789,13 +1789,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "levalbuterol inhalation solution for nebulization",
-          "note": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
-          "sourceIds": [
-            "ny-excellus-medicare-inhalers-source-2026-07"
-          ]
-        },
-        {
           "drug": "VENTOLIN HFA (brand albuterol)",
           "note": "Tier 3, QL (36 GM per 30 days), covered but non-preferred vs generic",
           "sourceIds": [
@@ -1848,12 +1841,20 @@
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
+        },
+        {
+          "drug": "levalbuterol inhalation solution for nebulization",
+          "outcome": "pa",
+          "reason": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
+          "sourceIds": [
+            "ny-excellus-medicare-inhalers-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 3 - Preferred Brand (formulary lists the generic HFA inhaler under this tier; the plan's tier schedule has no distinct 'preferred generic inhaler' carve-out for this item)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so]",
+      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "ny-excellus-medicare-inhalers-source-2026-07"
       ],
@@ -1884,13 +1885,6 @@
         {
           "drug": "QVAR REDIHALER (beclomethasone)",
           "note": "Tier 3, QL by strength (10.6 GM or 21.2 GM per 30 days) — covered brand ICS inhaler, no PA",
-          "sourceIds": [
-            "ny-excellus-medicare-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
-          "note": "Tier 3, requires B/D PA but still covered once approved",
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
@@ -1933,12 +1927,20 @@
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ]
+        },
+        {
+          "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
+          "outcome": "pa",
+          "reason": "Tier 3, requires B/D PA but still covered once approved",
+          "sourceIds": [
+            "ny-excellus-medicare-inhalers-source-2026-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 4 - Non-Preferred Drug (the generic fluticasone HFA inhaler lands on Tier 4 in this plan's tier structure, not a lower generic tier)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "ny-excellus-medicare-inhalers-source-2026-07"
       ],

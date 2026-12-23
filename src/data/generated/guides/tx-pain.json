@@ -543,34 +543,6 @@
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
           ]
-        },
-        {
-          "drug": "Cyclobenzaprine (generic)",
-          "note": "Preferred generic, asterisk: clinical PA applies (p.78)",
-          "sourceIds": [
-            "tx-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "AMRIX (cyclobenzaprine ER)",
-          "note": "Preferred brand, asterisk: clinical PA applies (p.78)",
-          "sourceIds": [
-            "tx-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Methocarbamol (generic)",
-          "note": "Preferred generic, asterisk: clinical PA applies (p.78)",
-          "sourceIds": [
-            "tx-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Carisoprodol (generic, except 250 mg)",
-          "note": "Preferred generic, asterisk: clinical PA applies (p.78)",
-          "sourceIds": [
-            "tx-medicaid-next11-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -825,11 +797,43 @@
           "criteriaSourceIds": [
             "tx-medicaid-pa-criteria-muscle-relaxant-2026-11"
           ]
+        },
+        {
+          "drug": "AMRIX (cyclobenzaprine ER)",
+          "outcome": "pa",
+          "reason": "Preferred brand, asterisk: clinical PA applies (p.78)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Cyclobenzaprine (generic)",
+          "outcome": "pa",
+          "reason": "Preferred generic, asterisk: clinical PA applies (p.78)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Methocarbamol (generic)",
+          "outcome": "pa",
+          "reason": "Preferred generic, asterisk: clinical PA applies (p.78)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Carisoprodol (generic, except 250 mg)",
+          "outcome": "pa",
+          "reason": "Preferred generic, asterisk: clinical PA applies (p.78)",
+          "sourceIds": [
+            "tx-medicaid-next11-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Pick read directly from the Skeletal Muscle Relaxants table (p.78): baclofen tablets are preferred and carry no asterisk. The PDL states that its clinical PA applies to drugs marked with an asterisk (p.77), so baclofen has no printed PA. Baclofen is labeled mainly for spasticity, not acute musculoskeletal spasm; cyclobenzaprine, the usual acute-spasm choice, is preferred but asterisk-marked, so it is listed as an alternative with PA rather than picked. Strength and sig are standard label dosing. Metaxalone, orphenadrine, chlorzoxazone, carisoprodol and methocarbamol are all named in the class description. [Sonnet check 2026-10-27: pick kept as baclofen tablets: the only preferred oral relaxant with no asterisk, so no clinical PA, but it is a spasticity drug. For acute musculoskeletal spasm a prescriber writes cyclobenzaprine (preferred, asterisk = Opiate/Benzodiazepine/Muscle Relaxant clinical PA, p.77-78). If the taxonomy wants the acute-spasm pick, cyclobenzaprine 5-10 mg TID with that PA is the swap; tizanidine (preferred, no PA) is the other no-barrier option. Choice to confirm.] [Audit 2026-11-02: pick strength 10 mg (standard label strength; PDL does not print strength) -> 5 mg (standard label strength; PDL does not print strength): the sig starts at 5 mg (scripts/check-dose-strength.mjs)]",
+      "verificationNote": "Pick read directly from the Skeletal Muscle Relaxants table (p.78): baclofen tablets are preferred and carry no asterisk. The PDL states that its clinical PA applies to drugs marked with an asterisk (p.77), so baclofen has no printed PA. Baclofen is labeled mainly for spasticity, not acute musculoskeletal spasm; cyclobenzaprine, the usual acute-spasm choice, is preferred but asterisk-marked, so it is listed as an alternative with PA rather than picked. Strength and sig are standard label dosing. Metaxalone, orphenadrine, chlorzoxazone, carisoprodol and methocarbamol are all named in the class description. [Sonnet check 2026-10-27: pick kept as baclofen tablets: the only preferred oral relaxant with no asterisk, so no clinical PA, but it is a spasticity drug. For acute musculoskeletal spasm a prescriber writes cyclobenzaprine (preferred, asterisk = Opiate/Benzodiazepine/Muscle Relaxant clinical PA, p.77-78). If the taxonomy wants the acute-spasm pick, cyclobenzaprine 5-10 mg TID with that PA is the swap; tizanidine (preferred, no PA) is the other no-barrier option. Choice to confirm.] [Audit 2026-11-02: pick strength 10 mg (standard label strength; PDL does not print strength) -> 5 mg (standard label strength; PDL does not print strength): the sig starts at 5 mg (scripts/check-dose-strength.mjs)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "tx-medicaid-next11-2026-10"
       ],
