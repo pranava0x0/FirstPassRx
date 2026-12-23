@@ -213,3 +213,5 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 ## Low
 
 Parked Low entries are in [the archive](docs/logs/backlog-archive.md). Add new ones here.
+
+- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Four exist: `fda-breyna.html`, `meridian-ace-inhibitors-source-2026-07-07.pdf`, `nm-medicaid-pdl-2026-07.pdf`, `state-ca-fc007fe870ad6572.html`. Add a check that lists files no id names. **Impact: low. Effort: low.**
