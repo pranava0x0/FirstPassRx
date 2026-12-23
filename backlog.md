@@ -88,12 +88,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
   administrator to say whether a diagnosis, sex or dose limit needs a submitted request.
   **Impact: low. Effort: low.**
-- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22, WI, WV, ME and NE
-  adapalene done 2026-12-23) ID flags CC/PC codes as PA where the criteria apply only to
-  non-preferred drugs; MT misses age-conditional PA in the Limitations column. In
-  `audit-cells.mjs` matching: form and route words are ignored, "propionate", "HandiHaler" vs
-  "capsules" and "mixed amphetamine salts" miss, and "(..., biosimilar to X)" splits into a fake
-  name. **Impact: low. Effort: medium.**
+- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22; most fixed 2026-12-23)
+  A brand row that states no route (ONZETRA XSAIL, a nasal powder) still answers a tablet claim,
+  and an ID preferred row with its own superscript PC reads as PA even where the criteria may ask
+  only for a diagnosis code (tadalafil). **Impact: low. Effort: medium.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior

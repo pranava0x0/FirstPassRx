@@ -1,9 +1,51 @@
 // Protect mineral products before the audit drops counterions from ordinary drug names.
 export function auditDrugText(text) {
-  const normalized = text.replace(/\bpotassium cl\b/g, 'potassium chloride')
+  const normalized = text
+    // The product a biosimilar copies is not a product the claim names.
+    .replace(/\b(?:interchangeable )?biosimilar (?:to|for|of) [^,;()+/]+/g, ' ')
+    .replace(/\b(?:nebulizers?|nebulized|nebulization|nebu|nebs?)\b/g, ' inhalation solution ')
+    .replace(/\brespules?\b/g, '$& inhalation suspension')
+    .replace(/\bpotassium cl\b/g, 'potassium chloride')
     .replace(/\bk[- ]?tab\b/g, 'ktab').replace(/\bcpcr\b/g, 'capsule er')
     .replace(/\b(potassium|sodium|calcium|magnesium)[ -]+(chloride|citrate|bicarbonate|carbonate|phosphate|sulfate|oxide)\b/g, '$1$2')
   return /\bpotassiumchloride\b/.test(normalized) ? normalized.replace(/\bpack\b/g, 'packet') : normalized
+}
+
+const DELIVERIES = [['handihaler', /\bhandihaler\b/i], ['respimat', /\brespimat\b/i], ['hfa', /\b(?:hfa|mdi)\b|\baerosol\b(?![ -]*powder)/i],
+  ['dry-powder', /\b(?:diskus|ellipta|respiclick|flexhaler|digihaler)\b|\bpowder[ -]+breath/i],
+  ['nebulizer', /\b(?:nebulizers?|nebulized|nebulization|nebu|nebs?|respules?)\b|\binh(?:alation)? sol(?:ution|n)?\b/i]]
+
+/** The inhaled device a name states; null when it states none, or more than one. */
+export function deliveryOf(text) {
+  const stated = String(text ?? '').replace(/\(not [^)]*\)/gi, ' ') // Connecticut: "HANDIHALER (not RESPIMAT)"
+  const named = DELIVERIES.filter(([, re]) => re.test(stated)).map(([name]) => name)
+  // A branded device outranks the form words beside it ("Respimat aerosol"), and "HFA aerosol
+  // solution" is an inhaler, not a nebulizer solution.
+  const branded = named.filter((name) => name === 'handihaler' || name === 'respimat')
+  const inhalers = named.filter((name) => name !== 'nebulizer')
+  const devices = branded.length ? branded : inhalers.length ? inhalers : named
+  return devices.length === 1 ? devices[0] : null
+}
+
+/** A sublingual claim is not answered by a row that lists tablets and never says sublingual. */
+export const swallowedTabletOnly = (drug) => /\btab(?:let)?s?\b/i.test(drug ?? '') && !/sublingual|\b(?:sl|subl?)\b/i.test(drug ?? '')
+
+/** Oral granules are no answer for a cream or ointment. */
+export const oralGranules = (drug) => /\bgranules?\b/i.test(drug ?? '') && !/\b(?:cream|gel|ointment|lotion|foam|topical)\b/i.test(drug ?? '')
+
+/**
+ * Spellings tried only when the names as written find no row at all: propionate is the fluticasone or
+ * clobetasol a list means when it names no ester (furoate stays), and "mixed amphetamine salts" is
+ * amphetamine-dextroamphetamine.
+ */
+export function looseCore(core) {
+  const out = new Set(core)
+  if (out.has('fluticasone') || out.has('clobetasol')) out.delete('propionate')
+  if (out.has('amphetamine') && (out.has('salt') || out.has('mixed'))) {
+    for (const word of ['salt', 'mixed']) out.delete(word)
+    out.add('dextroamphetamine')
+  }
+  return out
 }
 
 // Connecticut prints the route in brackets, abbreviated, beside reference brands and OTC marks. The
@@ -168,6 +210,7 @@ const ORAL_SOLID = new Set(['tablet', 'capsule', 'oral'])
  * capsule, unless its heading is another route or it prints a liquid or percent strength.
  */
 export function formlessRowAnswers(claimedForms, row) {
+  if (claimedForms.has('liquid') && deliveryOf(`${row.section ?? ''} ${row.subsection ?? ''} ${row.raw ?? ''}`) === 'nebulizer') return true
   const solid = [...claimedForms].every((f) => ORAL_SOLID.has(f)) && (claimedForms.has('tablet') || claimedForms.has('capsule'))
   return solid && !NON_ORAL_RE.test(`${row.section ?? ''} ${row.drug ?? ''}`) && !/%|\/\s*\d*\s*ml\b/i.test(row.drug ?? '')
 }

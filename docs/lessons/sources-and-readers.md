@@ -184,3 +184,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
 - **A ruled drug list reads with PyMuPDF's `page.find_tables()`** (Arizona AHCCCS: 1,488 rows, 30
   lines of reader). Try it before writing an x-position reader. After editing `source_rows.py`, run
   `sources:build`, then `sources:replay`, then `sources:build` again.
+- **Diff audit verdicts check by check around any matcher change (2026-12-23).** Dropping
+  "propionate" everywhere and adding "SL" to the noise words passed every test and moved dozens of
+  OK checks across states to AMBIGUOUS. Run every state into two folders, compare each check, and
+  make a looser spelling a fallback for names that find no row at all.
