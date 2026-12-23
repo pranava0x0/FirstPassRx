@@ -2226,5 +2226,64 @@ class NewMexicoPdl(unittest.TestCase):
                 P.newmexico_rows(bad, section, 26)
 
 
+class ConnecticutPdl(unittest.TestCase):
+    """Cells of one column as (text, bold, fill), in the 2026-11-11 Connecticut Medicaid PDL's shapes."""
+
+    def column(self, *cells: tuple) -> 'P.ConnecticutState':
+        state = P.ConnecticutState()
+        P.parse_connecticut_cells(list(cells), state, 1)
+        return state
+
+    def test_every_listed_product_is_preferred_and_bold_marks_a_non_preferred_generic(self) -> None:
+        state = self.column(
+            ('COPD AGENTS', True, P.CT_GREY),
+            ('SPIRIVA HANDIHALER (INHALATION) (not RESPIMAT)', True, None),
+            ('STIOLTO RESPIMAT (INHALATION)*', False, None),
+            ('EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA) (ORA', False, None))
+        spiriva, stiolto, cut = state.rows
+        self.assertEqual(spiriva['drug'], 'SPIRIVA HANDIHALER (INHALATION)')
+        self.assertIn('not RESPIMAT', spiriva['notes'])
+        self.assertTrue(spiriva['genericNonPreferred'])
+        self.assertNotIn('genericNonPreferred', stiolto)
+        self.assertEqual(stiolto['drug'], 'STIOLTO RESPIMAT (INHALATION)')
+        self.assertEqual(cut['drug'], 'EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA)')
+        self.assertEqual({r['status'] for r in state.rows}, {'Preferred'})
+        self.assertEqual([r['flags'] for r in state.rows], [[], [], []])
+
+    def test_headings_span_cells_and_notices_reach_only_their_rows(self) -> None:
+        state = self.column(
+            ('CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST', True, P.CT_GREY),
+            ('AGENTS', True, P.CT_GREY),
+            ('All agents require Clinical PA', False, P.CT_BLUE),
+            ('LIPOTROPICS, OTHER', True, P.CT_GREY),
+            ('*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('***PCSK9i MEDICALLY NECESSARY PA FORM***', True, None),
+            ('PRALUENT PEN (SUBCUTANE.)', False, None),
+            ('REPATHA SYRINGE (SUBCUTANE.)', False, None),
+            ('ANALGESICS, NARCOTICS SHORT', True, P.CT_GREY),
+            ('*** OPIOIDS MAY REQUIRE MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('TRAMADOL 50 MG TABLET (ORAL)', False, None))
+        self.assertEqual(state.empty_classes,
+                         ['CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST AGENTS: All agents require Clinical PA'])
+        praluent, repatha, tramadol = state.rows
+        self.assertEqual((praluent['section'], praluent['flags'], praluent['notes']), ('LIPOTROPICS, OTHER', [], 'Preferred'))
+        self.assertEqual(repatha['flags'], ['PA'])
+        self.assertEqual(tramadol['flags'], [])
+        self.assertIn('; PA may be required above', tramadol['notes'])
+
+    def test_unknown_colour_and_a_product_above_any_heading_stop_the_run(self) -> None:
+        for cell in (('LISINOPRIL TABLET (ORAL)', False, None), ('ACE', True, (0.1, 0.2, 0.3))):
+            with self.assertRaisesRegex(ValueError, 'Connecticut PDL p.1'):
+                self.column(cell)
+
+    def test_a_span_belongs_to_the_cell_it_starts_in(self) -> None:
+        cells = [[(0.0, 0.0, 100.0, 10.0), (100.0, 0.0, 200.0, 10.0)]]
+        spans = [(2.0, 1.0, 130.0, 9.0, 'A LONG NAME (ORA', 'Arial', 7.0),
+                 (102.0, 1.0, 150.0, 9.0, 'NEXT COLUMN', 'Arial-BoldMT', 7.0)]
+        columns, placed = P.connecticut_columns(cells, spans, [(100.0, 0.0, 200.0, 10.0, P.CT_BLUE)])
+        self.assertEqual(columns, [[('A LONG NAME (ORA', False, None)], [('NEXT COLUMN', True, P.CT_BLUE)]])
+        self.assertEqual(placed, 2)
+
+
 if __name__ == '__main__':
     unittest.main()

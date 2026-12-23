@@ -122,3 +122,13 @@ test('New Mexico generic reference brands do not establish brand coverage', () =
   const brand = auditRowNames({ drug: 'Differin gel OTC (topical)', layout: 'newmexico-pdl-mupdf' })
   assert.ok(brand.some((name) => name.trim() === 'Differin gel OTC'))
 })
+
+test('Connecticut bracketed routes stay on the name; reference brands do not', () => {
+  const names = (drug) => auditRowNames({ drug, layout: 'connecticut-pdl-mupdf' }).map((n) => n.replace(/\s+/g, ' ').trim())
+  assert.deepEqual(names('CIPROFLOXACIN 0.3% SOLUTION (OPHTHALMIC)'), ['CIPROFLOXACIN 0.3% SOLUTION ophthalmic'])
+  assert.deepEqual(names('METHYLPHENIDATE ER TABLET (CONCERTA) (ORAL)'), ['METHYLPHENIDATE ER TABLET oral'])
+  assert.deepEqual(names('MAVYRET TABLET (28 count bottle) (ORAL)'), ['MAVYRET TABLET 28 count bottle oral'])
+  assert.ok(names('HYDROCODONE / APAP TABLET (ORAL)').includes('HYDROCODONE BITARTRATE / ACETAMINOPHEN TABLET oral'))
+  assert.ok(names('FLUTICASONE HFA (INHALATION)').includes('FLUTICASONE PROPIONATE HFA inhalation'))
+  assert.ok(names('SELARSDI 130 MG/26 ML VIAL (INTRAVENOUS)').some((n) => n.endsWith(' IV')))
+})
