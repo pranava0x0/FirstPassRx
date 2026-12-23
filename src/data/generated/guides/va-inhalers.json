@@ -503,7 +503,8 @@
         "strength": "inhalation aerosol, 80-4.5 mcg/actuation or 160-4.5 mcg/actuation",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
-        "plainSig": "Two puffs twice a day; rinse your mouth after."
+        "plainSig": "Two puffs twice a day; rinse your mouth after.",
+        "boglActive": true
       },
       "preferredRestriction": null,
       "boglActive": true,
@@ -532,8 +533,9 @@
         },
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-          "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA, an option for COPD or severe asthma beyond dual ICS/LABA",
+          "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
           "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         }
@@ -583,9 +585,10 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section.",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
       "sourceIds": [
-        "va-medicaid-ffs-inhalers-source-2026-07-07"
+        "va-medicaid-ffs-inhalers-source-2026-07-07",
+        "aetna-better-health-va-pdl-2026"
       ],
       "coverageSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -593,7 +596,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -613,8 +616,9 @@
       "alternatives": [
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-          "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA therapy, an option when a LAMA is needed alongside ICS/LABA rather than as monotherapy",
+          "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
           "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
@@ -678,9 +682,10 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
       "sourceIds": [
-        "va-medicaid-ffs-inhalers-source-2026-07-07"
+        "va-medicaid-ffs-inhalers-source-2026-07-07",
+        "aetna-better-health-va-pdl-2026"
       ],
       "coverageSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -688,7 +693,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -834,7 +839,8 @@
         "strength": "160-4.5 mcg/actuation inhalation aerosol",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
-        "plainSig": "Two puffs twice a day; rinse your mouth after."
+        "plainSig": "Two puffs twice a day; rinse your mouth after.",
+        "boglActive": true
       },
       "preferredRestriction": null,
       "boglActive": true,
@@ -877,7 +883,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class.",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -887,7 +893,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -1088,7 +1094,8 @@
         "strength": "160 mcg-4.5 mcg/actuation HFA inhalation aerosol",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
-        "plainSig": "Two puffs twice a day; rinse your mouth after."
+        "plainSig": "Two puffs twice a day; rinse your mouth after.",
+        "boglActive": true
       },
       "preferredRestriction": null,
       "boglActive": true,
@@ -1120,7 +1127,7 @@
       "stepTherapy": null,
       "tier": "Brand",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-113 (printed pages 105-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. All four ICS/LABA combination inhalers found in this section (ADVAIR DISKUS, ADVAIR HFA, DULERA, SYMBICORT) are listed as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic ICS/LABA combination product appears anywhere in this section (consistent with the fact that fluticasone-salmeterol and budesonide-formoterol generic inhalers were largely unavailable/newly-launching as of this document's effective date, or simply not separately listed by Express Scripts in this table format). SYMBICORT is selected as the representative preferred pick because budesonide-formoterol is a standard, commonly-prescribed first-line ICS/LABA combination; the source table itself does not designate any one product as more 'preferred' than another (no distinguishing tier/restriction difference exists among the four). Strength/sig for Symbicort (160/4.5 mcg per actuation, 2 puffs BID) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section.",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-113 (printed pages 105-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. All four ICS/LABA combination inhalers found in this section (ADVAIR DISKUS, ADVAIR HFA, DULERA, SYMBICORT) are listed as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic ICS/LABA combination product appears anywhere in this section (consistent with the fact that fluticasone-salmeterol and budesonide-formoterol generic inhalers were largely unavailable/newly-launching as of this document's effective date, or simply not separately listed by Express Scripts in this table format). SYMBICORT is selected as the representative preferred pick because budesonide-formoterol is a standard, commonly-prescribed first-line ICS/LABA combination; the source table itself does not designate any one product as more 'preferred' than another (no distinguishing tier/restriction difference exists among the four). Strength/sig for Symbicort (160/4.5 mcg per actuation, 2 puffs BID) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
       "sourceIds": [
         "sentara-community-inhalers-source-2026-07-07"
       ],
@@ -1130,7 +1137,7 @@
       "restrictionSourceIds": [
         "sentara-community-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "sentara-community",
@@ -1171,7 +1178,7 @@
         },
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol, ICS/LAMA/LABA triple combo)",
-          "note": "Brand, listed with no PA/QL/ST notes -- covered, no restriction",
+          "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
           "sourceIds": [
             "sentara-community-inhalers-source-2026-07-07"
           ]
@@ -1188,7 +1195,7 @@
       "stepTherapy": null,
       "tier": "Brand",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
       "sourceIds": [
         "sentara-community-inhalers-source-2026-07-07"
       ],
@@ -1198,7 +1205,7 @@
       "restrictionSourceIds": [
         "sentara-community-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "uhc-community",
@@ -1983,7 +1990,8 @@
         "strength": "inhalation aerosol, 80-4.5 mcg/actuation or 160-4.5 mcg/actuation",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
-        "plainSig": "Two puffs twice a day; rinse your mouth after."
+        "plainSig": "Two puffs twice a day; rinse your mouth after.",
+        "boglActive": true
       },
       "preferredRestriction": null,
       "boglActive": true,
@@ -2012,8 +2020,9 @@
         },
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-          "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA, an option for COPD or severe asthma beyond dual ICS/LABA",
+          "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
           "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         }
@@ -2063,7 +2072,7 @@
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false.",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -2075,7 +2084,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-11"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "aetna-better-health",
@@ -2095,8 +2104,9 @@
       "alternatives": [
         {
           "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-          "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA therapy, an option when a LAMA is needed alongside ICS/LABA rather than as monotherapy",
+          "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
           "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ]
         },
@@ -2160,7 +2170,7 @@
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -2172,7 +2182,7 @@
       "restrictionSourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-11"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-commercial",

@@ -438,6 +438,15 @@
           "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_VA_IND.pdf",
           "effectiveDate": "2026-10-01",
           "accessed": "2026-10-21"
+        },
+        {
+          "id": "va-diabetes-anthem-healthkeepers-plus-list",
+          "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file, linked from the Anthem HealthKeepers Plus FormularyNavigator search page)",
+          "publisher": "Anthem HealthKeepers Plus (HealthKeepers, Inc.) / CarelonRx, via FormularyNavigator",
+          "type": "payer",
+          "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-07-21"
         }
       ],
       "glossary": [
@@ -646,21 +655,22 @@
           "alternatives": [
             {
               "drug": "Farxiga (dapagliflozin)",
+              "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
+              "sourceIds": [
+                "va-medicaid-ffs-pdl-2026",
+                "aetna-better-health-formulary-json-2026"
+              ]
+            },
+            {
+              "drug": "Generic dapagliflozin",
               "note": "On PDL, no PA; age limit and quantity limit apply",
               "sourceIds": [
-                "va-medicaid-ffs-pdl-2026"
+                "va-medicaid-ffs-pdl-2026",
+                "aetna-better-health-formulary-json-2026"
               ]
             }
           ],
           "paRequired": [
-            {
-              "drug": "Generic dapagliflozin",
-              "sourceIds": [
-                "va-medicaid-ffs-pdl-2026"
-              ],
-              "outcome": "pa",
-              "reason": "Service authorization required"
-            },
             {
               "drug": "Invokana (canagliflozin)",
               "sourceIds": [
@@ -689,9 +699,10 @@
           "stepTherapy": null,
           "tier": "PDL preferred brand, no PA · flat Medicaid copay",
           "verification": "verified",
-          "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document.",
+          "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *SODIUM-GLUCOSE CO-TRANSPORTER 2 (SGLT2) INHIBITORS* section, p. 26: Jardiance and Farxiga are listed with AL; QL flags only — no PA. Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin do not appear anywhere in the document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-medicaid-ffs-pdl-2026",
+            "aetna-better-health-formulary-json-2026"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-pdl-2026"
@@ -699,7 +710,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-pdl-2026"
           ],
-          "lastReviewed": "2026-07-02"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "va-medicaid-ffs",
@@ -732,8 +743,9 @@
             },
             {
               "drug": "NovoLog / NovoLog ReliOn (brand)",
-              "note": "Brand also listed; no PA",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.50).",
               "sourceIds": [
+                "anthem-healthkeepers-plus-dmas-pdl-2026",
                 "va-medicaid-ffs-pdl-2026"
               ]
             },
@@ -843,9 +855,10 @@
           "stepTherapy": null,
           "tier": "PDL preferred brand · flat Medicaid copay",
           "verification": "verified",
-          "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA.",
+          "verificationNote": "Read directly from the VA Cardinal Care Formulary PDF (effective May 1, 2026), *HUMAN INSULIN* section, p. 25: brand Lantus (vial and SoloStar) and Toujeo SoloStar are listed with no restriction flags; generic insulin aspart (reference NovoLog), brand NovoLog (incl. ReliOn), and generic insulin lispro (reference Admelog) are listed no-PA (Admelog SoloStar pen has QL). Basaglar, Semglee, Rezvoglar, Tresiba, Levemir, brand Humalog, and Fiasp do not appear anywhere in the document. Humalog Junior KwikPen and Humalog Mix 75/25 equivalents carry PA. [Audit 2026-12-23: brand NovoLog is non-preferred on the Virginia PDL (p.50); the 11/1/2026 Cardinal Care list and plan exports print it, so plans are left as their own lists say]",
           "sourceIds": [
-            "va-medicaid-ffs-pdl-2026"
+            "va-medicaid-ffs-pdl-2026",
+            "anthem-healthkeepers-plus-dmas-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-pdl-2026"
@@ -853,7 +866,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-pdl-2026"
           ],
-          "lastReviewed": "2026-07-02"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-healthkeepers-plus",
@@ -1040,8 +1053,9 @@
           "alternatives": [
             {
               "drug": "Farxiga (dapagliflozin, brand)",
-              "note": "Preferred on PDL — brand only; generic dapagliflozin is non-preferred",
+              "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
               "sourceIds": [
+                "va-diabetes-anthem-healthkeepers-plus-list",
                 "anthem-healthkeepers-plus-dmas-pdl-2026",
                 "anthem-healthkeepers-plus-cardinal-care-formulary-2026"
               ]
@@ -1066,17 +1080,17 @@
               "sourceIds": [
                 "anthem-healthkeepers-plus-dmas-pdl-2026"
               ]
+            },
+            {
+              "drug": "Generic dapagliflozin",
+              "note": "On PDL, no PA; age limit and quantity limit apply",
+              "sourceIds": [
+                "va-diabetes-anthem-healthkeepers-plus-list",
+                "anthem-healthkeepers-plus-dmas-pdl-2026"
+              ]
             }
           ],
           "paRequired": [
-            {
-              "drug": "Generic dapagliflozin",
-              "sourceIds": [
-                "anthem-healthkeepers-plus-dmas-pdl-2026"
-              ],
-              "outcome": "pa",
-              "reason": "PA required"
-            },
             {
               "drug": "Invokana (canagliflozin)",
               "sourceIds": [
@@ -1105,10 +1119,11 @@
           "stepTherapy": "Closed class — any non-preferred SGLT2 inhibitor requires a service authorization documenting failure or intolerance of a preferred agent (routine PDL edits).",
           "tier": "PDL preferred brand · age edit 18+ and quantity limit; no tier system",
           "verification": "verified",
-          "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Oral Hypoglycemics Sodium Glucose Co-Transporter 2 Inhibitor — CLOSED CLASS' (p. 51): preferred Farxiga, Jardiance, Synjardy, Synjardy XR, Xigduo XR; non-preferred generic dapagliflozin, dapagliflozin-metformin ER, Inpefa, Invokana, Invokamet, Segluromet, Steglatro. Bexagliflozin (Brenzavvy) is not listed anywhere in the closed class. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, SGLT2 section, p. 26) matches: Farxiga and Jardiance listed with AL; QL only.",
+          "verificationNote": "Read directly from the 4/1/2026 state PDL, 'Oral Hypoglycemics Sodium Glucose Co-Transporter 2 Inhibitor — CLOSED CLASS' (p. 51): preferred Farxiga, Jardiance, Synjardy, Synjardy XR, Xigduo XR; non-preferred generic dapagliflozin, dapagliflozin-metformin ER, Inpefa, Invokana, Invokamet, Segluromet, Steglatro. Bexagliflozin (Brenzavvy) is not listed anywhere in the closed class. Anthem's Cardinal Care formulary printout (eff. 5/1/2026, SGLT2 section, p. 26) matches: Farxiga and Jardiance listed with AL; QL only. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
           "sourceIds": [
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
-            "anthem-healthkeepers-plus-dmas-pdl-2026"
+            "anthem-healthkeepers-plus-dmas-pdl-2026",
+            "va-diabetes-anthem-healthkeepers-plus-list"
           ],
           "coverageSourceIds": [
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
@@ -1117,7 +1132,7 @@
           "restrictionSourceIds": [
             "anthem-healthkeepers-plus-dmas-pdl-2026"
           ],
-          "lastReviewed": "2026-07-02"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-healthkeepers-plus",
@@ -1448,7 +1463,7 @@
           "alternatives": [
             {
               "drug": "Farxiga (dapagliflozin)",
-              "note": "Covered brand; QL, PA only if age <18",
+              "note": "Service authorization required: brand Farxiga is not on Sentara's 10/26/2026 formulary; generic dapagliflozin is.",
               "sourceIds": [
                 "sentara-community-formulary-2026q3",
                 "sentara-community-va-cardinal-care-pdl-2026"
@@ -1505,7 +1520,7 @@
           "stepTherapy": null,
           "tier": "Brand tier · Medicaid formulary, no PA for adults (QL applies)",
           "verification": "verified",
-          "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence]",
+          "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10] [Audit 2026-12-23: the formulary edition updated 2026-10-26 lists generic dapagliflozin (PA under 18, QL; printed p.60, page read), which replaces the July edition's absence] [Audit 2026-12-23: Sentara's 10/26/2026 formulary (p.66) lists generic dapagliflozin only; SGLT2 is a closed class]",
           "sourceIds": [
             "sentara-community-formulary-2026q3",
             "sentara-community-va-cardinal-care-pdl-2026"
@@ -1517,7 +1532,7 @@
           "restrictionSourceIds": [
             "sentara-community-formulary-2026q3"
           ],
-          "lastReviewed": "2026-07-02",
+          "lastReviewed": "2026-12-23",
           "preferredPaRequired": false,
           "preferredPaConditional": true,
           "preferredRestriction": "PA for members under 10 years; quantity limit applies (Jardiance row, July-September 2026 formulary)."
@@ -1882,7 +1897,7 @@
           "alternatives": [
             {
               "drug": "Farxiga (dapagliflozin, brand)",
-              "note": "Preferred Tier 2, no PA — brand only; generic dapagliflozin carries PA",
+              "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
               "sourceIds": [
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
@@ -1911,18 +1926,17 @@
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
               ]
-            }
-          ],
-          "paRequired": [
+            },
             {
               "drug": "Generic dapagliflozin",
+              "note": "On PDL, no PA; age limit and quantity limit apply",
               "sourceIds": [
                 "uhc-community-pdl-2026",
                 "uhc-community-dmas-pdl-2026"
-              ],
-              "outcome": "pa",
-              "reason": "PA required (brand Farxiga preferred)"
-            },
+              ]
+            }
+          ],
+          "paRequired": [
             {
               "drug": "Invokana (canagliflozin)",
               "sourceIds": [
@@ -1954,7 +1968,7 @@
           "stepTherapy": "The state PDL runs SGLT2 inhibitors as a closed class — any non-preferred agent requires a service authorization documenting failure or intolerance of a preferred agent.",
           "tier": "Tier 2 · preferred brand (quantity and age edits only)",
           "verification": "verified",
-          "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro.",
+          "verificationNote": "Read directly from the UHC VA Cardinal Care PDL PDF eff. 7/1/2026 (Antidiabetic Agents section, printed p. 29): JARDIANCE and FARXIGA both Tier 2; QL; AL with no PA (preferred); generic dapagliflozin is Tier 1; PA; QL; AL (non-preferred); INVOKANA and STEGLATRO Tier 2; PA. Brenzavvy/bexagliflozin appears nowhere in the document. Matches the DMAS state PDL eff. 4/1/2026 (SGLT2 Inhibitor CLOSED CLASS, pp. 51-52): preferred Farxiga, Jardiance, Synjardy/XR, Xigduo XR; non-preferred dapagliflozin, Invokana, Steglatro. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
           "sourceIds": [
             "uhc-community-dmas-pdl-2026",
             "uhc-community-pdl-2026"
@@ -1967,7 +1981,7 @@
             "uhc-community-dmas-pdl-2026",
             "uhc-community-pdl-2026"
           ],
-          "lastReviewed": "2026-07-02"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "uhc-community",
@@ -2326,7 +2340,7 @@
           "alternatives": [
             {
               "drug": "Farxiga (dapagliflozin)",
-              "note": "Preferred on PDL; quantity limit; no SA",
+              "note": "Service authorization required: brand Farxiga is off the preferred list in the current editions; generic dapagliflozin is the preferred product.",
               "sourceIds": [
                 "aetna-better-health-formulary-json-2026",
                 "aetna-better-health-dmas-pdl-2026"
@@ -2345,17 +2359,16 @@
               "sourceIds": [
                 "aetna-better-health-dmas-pdl-2026"
               ]
+            },
+            {
+              "drug": "dapagliflozin (generic)",
+              "note": "On PDL, no PA; age limit and quantity limit apply",
+              "sourceIds": [
+                "aetna-better-health-formulary-json-2026"
+              ]
             }
           ],
           "paRequired": [
-            {
-              "drug": "dapagliflozin (generic)",
-              "sourceIds": [
-                "aetna-better-health-formulary-json-2026"
-              ],
-              "outcome": "pa",
-              "reason": "PA required"
-            },
             {
               "drug": "Invokana (canagliflozin)",
               "sourceIds": [
@@ -2385,7 +2398,7 @@
           "stepTherapy": null,
           "tier": "Preferred (state PDL) · quantity limit, no service authorization",
           "verification": "verified",
-          "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 (page 10). Jardiance and Farxiga are Preferred (both with quantity limits), as are the combos Synjardy/Synjardy XR and Xigduo XR on the state PDL; generic dapagliflozin, Invokana, and Steglatro are 'State PDL Non-Preferred'. Brenzavvy appears on neither document.",
+          "verificationNote": "Read directly from Aetna's machine-readable formulary (ABH VA V2, effective 07/01/2026) and the Virginia Medicaid PDL QuickList effective April 1, 2026 (page 10). Jardiance and Farxiga are Preferred (both with quantity limits), as are the combos Synjardy/Synjardy XR and Xigduo XR on the state PDL; generic dapagliflozin, Invokana, and Steglatro are 'State PDL Non-Preferred'. Brenzavvy appears on neither document. [Audit 2026-12-23: current lists (UHC 10/1/2026 p.50, Aetna 11/1/2026, Anthem export) prefer generic dapagliflozin and put brand Farxiga behind authorization; the April PDL had it the other way round]",
           "sourceIds": [
             "aetna-better-health-dmas-pdl-2026",
             "aetna-better-health-formulary-json-2026"
@@ -2398,7 +2411,7 @@
             "aetna-better-health-dmas-pdl-2026",
             "aetna-better-health-formulary-json-2026"
           ],
-          "lastReviewed": "2026-07-02"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "aetna-better-health",
@@ -4315,16 +4328,18 @@
             },
             {
               "drug": "fosinopril sodium (generic)",
-              "note": "Preferred tier, no PA, no step therapy",
+              "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
               "sourceIds": [
-                "aetna-better-health-ace-source-2026-07"
+                "aetna-better-health-ace-source-2026-07",
+                "va-ace-va-pdl-criteria-2026-04-01"
               ]
             },
             {
               "drug": "quinapril HCl (generic)",
-              "note": "Preferred tier, no PA, no step therapy",
+              "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
               "sourceIds": [
-                "aetna-better-health-ace-source-2026-07"
+                "aetna-better-health-ace-source-2026-07",
+                "va-ace-va-pdl-criteria-2026-04-01"
               ]
             },
             {
@@ -4336,9 +4351,10 @@
             },
             {
               "drug": "trandolapril (generic)",
-              "note": "Preferred tier, no PA, no step therapy",
+              "note": "Preferred on Aetna's own list (11/1/2026). The April 2026 Virginia PDL (p.18) lists it as non-preferred; this is an open class, so Aetna's listing applies to its members.",
               "sourceIds": [
-                "aetna-better-health-ace-source-2026-07"
+                "aetna-better-health-ace-source-2026-07",
+                "va-ace-va-pdl-criteria-2026-04-01"
               ]
             },
             {
@@ -4402,7 +4418,7 @@
           "stepTherapy": null,
           "tier": "Preferred",
           "verification": "verified",
-          "verificationNote": "Fetched the exact known source URL (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json) directly via curl with a browser user-agent; returned HTTP 200 with a 27 MB NDC-level JSON payload. The Profile_Information block confirms this is the correct, current document: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026 -- matching the known source description exactly. This is a flat NDC-level PDL export (no drug-class section headers), so the class was reconstructed by filtering all 102,529 Drug_Information records whose ndc_label_name starts with each ACE-inhibitor generic stem (lisinopril, enalapril, benazepril, ramipril, captopril, fosinopril, quinapril, trandolapril, moexipril, perindopril), excluding combination products (e.g. amlodipine-benazepril, benazepril-HCTZ). Verified directly from the data: lisinopril (670 NDCs), benazepril (171), fosinopril (72), quinapril (32), ramipril (122), trandolapril (21) tablets/capsules all carry drug_tier='Preferred' with prior_authorization=false and step_therapy=false across every matching NDC. Enalapril tablets are Preferred; the oral solution form is separately tagged State PDL Non-Preferred (formulation-specific, not a restriction on the standard tablet). Captopril, moexipril, and perindopril are 100% State PDL Non-Preferred across all matching NDCs, as are the checked brand names (Zestril, Altace, Accupril, Lotensin HCT) -- all with prior_authorization=false and step_therapy=false, confirming this PDL uses only two tiers (Preferred / State PDL Non-Preferred) with no PA or step-therapy flags anywhere in the ACE-inhibitor class. The formulary contains no separate 'tier level' label beyond these two literal strings, so the preferred-agent tier is reported verbatim as 'Preferred'. Sig/dosing text (10 mg once daily) is standard clinical dosing for lisinopril, not sourced from this document (the PDL lists NDC/tier/PA/step/quantity-limit flags only, no dosing instructions) -- marked partial for that field within an otherwise verified class read. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)]",
+          "verificationNote": "Fetched the exact known source URL (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json) directly via curl with a browser user-agent; returned HTTP 200 with a 27 MB NDC-level JSON payload. The Profile_Information block confirms this is the correct, current document: public_name 'Aetna_Better_Health_of_Virginia', state VIRGINIA, formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026 -- matching the known source description exactly. This is a flat NDC-level PDL export (no drug-class section headers), so the class was reconstructed by filtering all 102,529 Drug_Information records whose ndc_label_name starts with each ACE-inhibitor generic stem (lisinopril, enalapril, benazepril, ramipril, captopril, fosinopril, quinapril, trandolapril, moexipril, perindopril), excluding combination products (e.g. amlodipine-benazepril, benazepril-HCTZ). Verified directly from the data: lisinopril (670 NDCs), benazepril (171), fosinopril (72), quinapril (32), ramipril (122), trandolapril (21) tablets/capsules all carry drug_tier='Preferred' with prior_authorization=false and step_therapy=false across every matching NDC. Enalapril tablets are Preferred; the oral solution form is separately tagged State PDL Non-Preferred (formulation-specific, not a restriction on the standard tablet). Captopril, moexipril, and perindopril are 100% State PDL Non-Preferred across all matching NDCs, as are the checked brand names (Zestril, Altace, Accupril, Lotensin HCT) -- all with prior_authorization=false and step_therapy=false, confirming this PDL uses only two tiers (Preferred / State PDL Non-Preferred) with no PA or step-therapy flags anywhere in the ACE-inhibitor class. The formulary contains no separate 'tier level' label beyond these two literal strings, so the preferred-agent tier is reported verbatim as 'Preferred'. Sig/dosing text (10 mg once daily) is standard clinical dosing for lisinopril, not sourced from this document (the PDL lists NDC/tier/PA/step/quantity-limit flags only, no dosing instructions) -- marked partial for that field within an otherwise verified class read. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: fosinopril, quinapril and trandolapril: Aetna's 11/1/2026 export says Preferred, the April PDL (p.18) says non-preferred. ACE inhibitors are an open class, where a plan may add preferred drugs (DMAS Pharmacy Manual Ch. IV p.12), so Aetna members are bound by Aetna's listing]",
           "sourceIds": [
             "aetna-better-health-ace-source-2026-07",
             "va-ace-va-pdl-criteria-2026-04-01"
@@ -5259,7 +5275,8 @@
             "strength": "inhalation aerosol, 80-4.5 mcg/actuation or 160-4.5 mcg/actuation",
             "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
             "sigShort": "2 puffs BID",
-            "plainSig": "Two puffs twice a day; rinse your mouth after."
+            "plainSig": "Two puffs twice a day; rinse your mouth after.",
+            "boglActive": true
           },
           "preferredRestriction": null,
           "boglActive": true,
@@ -5288,8 +5305,9 @@
             },
             {
               "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-              "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA, an option for COPD or severe asthma beyond dual ICS/LABA",
+              "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-inhalers-source-2026-07-07"
               ]
             }
@@ -5339,9 +5357,10 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
           "verification": "verified",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section.",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "va-medicaid-ffs-inhalers-source-2026-07-07",
+            "aetna-better-health-va-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -5349,7 +5368,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "va-medicaid-ffs",
@@ -5369,8 +5388,9 @@
           "alternatives": [
             {
               "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-              "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA therapy, an option when a LAMA is needed alongside ICS/LABA rather than as monotherapy",
+              "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-inhalers-source-2026-07-07"
               ]
             },
@@ -5434,9 +5454,10 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List (PDL) - no PA required for clean-listed agents; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
           "verification": "verified",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "va-medicaid-ffs-inhalers-source-2026-07-07",
+            "aetna-better-health-va-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -5444,7 +5465,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-healthkeepers-plus",
@@ -5590,7 +5611,8 @@
             "strength": "160-4.5 mcg/actuation inhalation aerosol",
             "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
             "sigShort": "2 puffs BID",
-            "plainSig": "Two puffs twice a day; rinse your mouth after."
+            "plainSig": "Two puffs twice a day; rinse your mouth after.",
+            "boglActive": true
           },
           "preferredRestriction": null,
           "boglActive": true,
@@ -5633,7 +5655,7 @@
           "stepTherapy": null,
           "tier": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class.",
+          "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
@@ -5643,7 +5665,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-healthkeepers-plus",
@@ -5844,7 +5866,8 @@
             "strength": "160 mcg-4.5 mcg/actuation HFA inhalation aerosol",
             "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
             "sigShort": "2 puffs BID",
-            "plainSig": "Two puffs twice a day; rinse your mouth after."
+            "plainSig": "Two puffs twice a day; rinse your mouth after.",
+            "boglActive": true
           },
           "preferredRestriction": null,
           "boglActive": true,
@@ -5876,7 +5899,7 @@
           "stepTherapy": null,
           "tier": "Brand",
           "verification": "verified",
-          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-113 (printed pages 105-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. All four ICS/LABA combination inhalers found in this section (ADVAIR DISKUS, ADVAIR HFA, DULERA, SYMBICORT) are listed as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic ICS/LABA combination product appears anywhere in this section (consistent with the fact that fluticasone-salmeterol and budesonide-formoterol generic inhalers were largely unavailable/newly-launching as of this document's effective date, or simply not separately listed by Express Scripts in this table format). SYMBICORT is selected as the representative preferred pick because budesonide-formoterol is a standard, commonly-prescribed first-line ICS/LABA combination; the source table itself does not designate any one product as more 'preferred' than another (no distinguishing tier/restriction difference exists among the four). Strength/sig for Symbicort (160/4.5 mcg per actuation, 2 puffs BID) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section.",
+          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-113 (printed pages 105-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. All four ICS/LABA combination inhalers found in this section (ADVAIR DISKUS, ADVAIR HFA, DULERA, SYMBICORT) are listed as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic ICS/LABA combination product appears anywhere in this section (consistent with the fact that fluticasone-salmeterol and budesonide-formoterol generic inhalers were largely unavailable/newly-launching as of this document's effective date, or simply not separately listed by Express Scripts in this table format). SYMBICORT is selected as the representative preferred pick because budesonide-formoterol is a standard, commonly-prescribed first-line ICS/LABA combination; the source table itself does not designate any one product as more 'preferred' than another (no distinguishing tier/restriction difference exists among the four). Strength/sig for Symbicort (160/4.5 mcg per actuation, 2 puffs BID) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
           "sourceIds": [
             "sentara-community-inhalers-source-2026-07-07"
           ],
@@ -5886,7 +5909,7 @@
           "restrictionSourceIds": [
             "sentara-community-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "sentara-community",
@@ -5927,7 +5950,7 @@
             },
             {
               "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol, ICS/LAMA/LABA triple combo)",
-              "note": "Brand, listed with no PA/QL/ST notes -- covered, no restriction",
+              "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
               "sourceIds": [
                 "sentara-community-inhalers-source-2026-07-07"
               ]
@@ -5944,7 +5967,7 @@
           "stepTherapy": null,
           "tier": "Brand",
           "verification": "verified",
-          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
           "sourceIds": [
             "sentara-community-inhalers-source-2026-07-07"
           ],
@@ -5954,7 +5977,7 @@
           "restrictionSourceIds": [
             "sentara-community-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "uhc-community",
@@ -6739,7 +6762,8 @@
             "strength": "inhalation aerosol, 80-4.5 mcg/actuation or 160-4.5 mcg/actuation",
             "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
             "sigShort": "2 puffs BID",
-            "plainSig": "Two puffs twice a day; rinse your mouth after."
+            "plainSig": "Two puffs twice a day; rinse your mouth after.",
+            "boglActive": true
           },
           "preferredRestriction": null,
           "boglActive": true,
@@ -6768,8 +6792,9 @@
             },
             {
               "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-              "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA, an option for COPD or severe asthma beyond dual ICS/LABA",
+              "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-inhalers-source-2026-07-07"
               ]
             }
@@ -6819,7 +6844,7 @@
           "stepTherapy": null,
           "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
           "verification": "verified",
-          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false.",
+          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand]",
           "sourceIds": [
             "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -6831,7 +6856,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-11"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "aetna-better-health",
@@ -6851,8 +6876,9 @@
           "alternatives": [
             {
               "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-              "note": "no notes column entry - clean covered; triple ICS/LAMA/LABA therapy, an option when a LAMA is needed alongside ICS/LABA rather than as monotherapy",
+              "note": "Service authorization required: Trelegy is off the Virginia preferred list in the current editions.",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-inhalers-source-2026-07-07"
               ]
             },
@@ -6916,7 +6942,7 @@
           "stepTherapy": null,
           "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
           "verification": "verified",
-          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.]",
+          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri]",
           "sourceIds": [
             "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-inhalers-source-2026-07-07"
@@ -6928,7 +6954,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-11"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-commercial",
@@ -7967,6 +7993,15 @@
           "type": "payer",
           "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/form-doc-drug-list-standard-formulary?v=bc1e43fc",
           "accessed": "2026-10-21"
+        },
+        {
+          "id": "va-menopause-anthem-healthkeepers-plus-list",
+          "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file, linked from the Anthem HealthKeepers Plus FormularyNavigator search page)",
+          "publisher": "Anthem HealthKeepers Plus (HealthKeepers, Inc.) / CarelonRx, via FormularyNavigator",
+          "type": "payer",
+          "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-07-21"
         }
       ],
       "glossary": [
@@ -7992,33 +8027,48 @@
             "strength": "transdermal patch, once-weekly, 0.025mg/day-0.1mg/day range",
             "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
             "sigShort": "1 patch per product schedule",
-            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
+            "boglActive": true
           },
           "preferredRestriction": "QL (quantity limit)",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [],
+          "alternatives": [
+            {
+              "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "Divigel (estradiol gel packet, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "Evamist (estradiol transdermal spray)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+              ]
+            }
+          ],
           "paRequired": [
             {
-              "drug": "estradiol transdermal gel (Divigel, Elestrin, EstroGel)",
+              "drug": "estradiol gel pump and generic gel packets (including EstroGel)",
               "outcome": "nonformulary",
-              "reason": "No transdermal gel product appears anywhere in the Estrogens section or elsewhere in the 153-page PDL; only the once-weekly patch is listed",
+              "reason": "Service authorization required: not a preferred product since the October 1, 2026 estrogen class update.",
               "sourceIds": [
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
             },
             {
-              "drug": "estradiol transdermal spray (Evamist)",
+              "drug": "estradiol transdermal patch twice-weekly (Minivelle, Dotti, Lyllana, generic)",
               "outcome": "nonformulary",
-              "reason": "Does not appear anywhere in the PDL",
-              "sourceIds": [
-                "va-medicaid-ffs-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "estradiol transdermal patch twice-weekly (Vivelle-Dot, Minivelle, generic)",
-              "outcome": "nonformulary",
-              "reason": "Only the once-weekly patch form is listed in the Estrogens section; no twice-weekly patch product (brand or generic) appears anywhere in the document",
+              "reason": "Service authorization required: not a preferred product since the October 1, 2026 estrogen class update.",
               "sourceIds": [
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
@@ -8027,7 +8077,7 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
           "verification": "verified",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83-84, under '*ESTROGENS*' > '*ESTROGENS***' (the subsection immediately after Estrogen & Progestin), lists exactly two entries: 'estradiol oral tablet' (no note - captured separately as est-oral) and 'estradiol transdermal patch weekly Climara QL' (the only transdermal product on the entire PDL). A full-document case-insensitive search for 'divigel', 'elestrin', 'estrogel', 'evamist', 'vivelle', and 'minivelle' returned zero matches anywhere in the 153 pages, confirming no gel, spray, or twice-weekly patch product is on this formulary at all - this is a real coverage gap, not an extraction miss (the surrounding Estrogens and Estrogen & Progestin subsections both render correctly with populated brand names and Notes columns for other entries, proving the parser captured the section completely). Per this project's own documented rule (never attach a brand price/product as a substitute for a missing exact-match item), no gel/spray/twice-weekly alternative is listed as an 'alternative' since none exists on this PDL - all are tagged nonformulary/absent. QL is the only restriction on the sole covered transdermal product. [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83-84, under '*ESTROGENS*' > '*ESTROGENS***' (the subsection immediately after Estrogen & Progestin), lists exactly two entries: 'estradiol oral tablet' (no note - captured separately as est-oral) and 'estradiol transdermal patch weekly Climara QL' (the only transdermal product on the entire PDL). A full-document case-insensitive search for 'divigel', 'elestrin', 'estrogel', 'evamist', 'vivelle', and 'minivelle' returned zero matches anywhere in the 153 pages, confirming no gel, spray, or twice-weekly patch product is on this formulary at all - this is a real coverage gap, not an extraction miss (the surrounding Estrogens and Estrogen & Progestin subsections both render correctly with populated brand names and Notes columns for other entries, proving the parser captured the section completely). Per this project's own documented rule (never attach a brand price/product as a substitute for a missing exact-match item), no gel/spray/twice-weekly alternative is listed as an 'alternative' since none exists on this PDL - all are tagged nonformulary/absent. QL is the only restriction on the sole covered transdermal product. [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
@@ -8037,7 +8087,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "va-medicaid-ffs",
@@ -8054,16 +8104,16 @@
           "preferredRestriction": null,
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [],
-          "paRequired": [
+          "alternatives": [
             {
-              "drug": "conjugated estrogens (Premarin oral tablet)",
-              "outcome": "nonformulary",
-              "reason": "Does not appear anywhere in the Estrogens section or elsewhere in the 153-page PDL; only generic estradiol oral tablet is listed",
+              "drug": "Premarin oral (conjugated estrogens, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
               "sourceIds": [
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
-            },
+            }
+          ],
+          "paRequired": [
             {
               "drug": "esterified estrogens",
               "outcome": "nonformulary",
@@ -8076,7 +8126,7 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
           "verification": "partial",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGENS***', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document case-insensitive search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. No specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) - the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim, since the PDL line item does not itemize by strength for this product. No class-wide step-therapy criterion or BOGL note appears near this section.",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGENS***', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document case-insensitive search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. No specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) - the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim, since the PDL line item does not itemize by strength for this product. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
@@ -8086,7 +8136,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "va-medicaid-ffs",
@@ -8301,19 +8351,43 @@
             "strength": "0.05 mg/day transdermal patch, weekly",
             "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
             "sigShort": "1 patch per product schedule",
-            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
+            "boglActive": true
           },
           "preferredRestriction": "QL (Quantity Limit)",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [],
+          "alternatives": [
+            {
+              "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-menopause-anthem-healthkeepers-plus-list"
+              ]
+            },
+            {
+              "drug": "Divigel (estradiol gel packet, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-menopause-anthem-healthkeepers-plus-list"
+              ]
+            },
+            {
+              "drug": "Evamist (estradiol transdermal spray)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "va-menopause-anthem-healthkeepers-plus-list"
+              ]
+            }
+          ],
           "paRequired": [],
           "stepTherapy": null,
           "tier": null,
           "verification": "verified",
-          "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 84 'ESTROGENS' subsection (immediately following 'ESTROGEN & PROGESTIN' on page 83, under the top-level '*ESTROGENS**' class header). The transdermal entry is the single line 'estradiol transdermal patch weekly Climara QL' -- lowercase generic name per the document's own legend (page 1: lowercase = generic), with Climara given as the reference brand and a QL (quantity limit) note. No other transdermal estrogen product (gel, spray, or other patch brand/strength such as Vivelle-Dot, Divigel, Estrogel, Minivelle) appears anywhere in this PDL -- confirmed via targeted searches for 'divigel', 'vivelle', and 'estrogel' all returning zero matches. This means the weekly 0.05 mg/day estradiol patch is the only transdermal estrogen product on Virginia's Medicaid PDL, so it is both the preferred and sole covered agent in this class -- verified, not inferred, that no alternatives or PA-restricted transdermal products exist in this document. Strength (0.05 mg/day, the most common Climara starting dose) and sig (apply weekly) are standard clinical convention, not stated in this PDL (drug/tier/QL notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's]",
+          "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 84 'ESTROGENS' subsection (immediately following 'ESTROGEN & PROGESTIN' on page 83, under the top-level '*ESTROGENS**' class header). The transdermal entry is the single line 'estradiol transdermal patch weekly Climara QL' -- lowercase generic name per the document's own legend (page 1: lowercase = generic), with Climara given as the reference brand and a QL (quantity limit) note. No other transdermal estrogen product (gel, spray, or other patch brand/strength such as Vivelle-Dot, Divigel, Estrogel, Minivelle) appears anywhere in this PDL -- confirmed via targeted searches for 'divigel', 'vivelle', and 'estrogel' all returning zero matches. This means the weekly 0.05 mg/day estradiol patch is the only transdermal estrogen product on Virginia's Medicaid PDL, so it is both the preferred and sole covered agent in this class -- verified, not inferred, that no alternatives or PA-restricted transdermal products exist in this document. Strength (0.05 mg/day, the most common Climara starting dose) and sig (apply weekly) are standard clinical convention, not stated in this PDL (drug/tier/QL notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
-            "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+            "va-medicaid-ffs-menopause-ht-source-2026-07-07",
+            "va-menopause-anthem-healthkeepers-plus-list"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
@@ -8321,7 +8395,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "anthem-healthkeepers-plus",
@@ -8531,20 +8605,35 @@
           "classId": "est-td",
           "preferredAgent": {
             "inn": "Estradiol transdermal patch (twice-weekly)",
-            "brand": null,
+            "brand": "Vivelle-Dot",
             "genericAvailable": true,
             "strength": "0.05 mg/day (twice-weekly patch)",
             "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
             "sigShort": "1 patch per product schedule",
-            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
+            "boglActive": true
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "Write brand Vivelle-Dot.",
           "boglActive": false,
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "estradiol transdermal patch weekly",
-              "note": "Generic, listed with no PA/QL/ST notes -- covered, no restriction (once-weekly dosing alternative)",
+              "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
+              "note": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+              "sourceIds": [
+                "sentara-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "estradiol transdermal patch twice-weekly (generic)",
+              "note": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+              "sourceIds": [
+                "sentara-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "Climara (estradiol once-weekly patch, brand)",
+              "note": "Covered; age edit (p.96)",
               "sourceIds": [
                 "sentara-community-menopause-ht-source-2026-07-07"
               ]
@@ -8552,9 +8641,9 @@
           ],
           "paRequired": [],
           "stepTherapy": null,
-          "tier": "Generic",
+          "tier": "Covered; age edit (p.96)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's]",
+          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ],
@@ -8564,7 +8653,8 @@
           "restrictionSourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23",
+          "preferredPaRequired": false
         },
         {
           "payerId": "sentara-community",
@@ -8584,7 +8674,14 @@
           "alternatives": [
             {
               "drug": "conjugated estrogens",
-              "note": "Generic, listed with no PA/QL/ST notes -- covered, no restriction (Premarin-equivalent conjugated estrogens)",
+              "note": "Service authorization required: generic conjugated estrogens are not on Sentara's 10/26/2026 formulary; brand Premarin is.",
+              "sourceIds": [
+                "sentara-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "Premarin oral (conjugated estrogens, brand)",
+              "note": "Covered; age edit (p.97)",
               "sourceIds": [
                 "sentara-community-menopause-ht-source-2026-07-07"
               ]
@@ -8594,7 +8691,7 @@
           "stepTherapy": null,
           "tier": "Generic",
           "verification": "verified",
-          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
+          "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ],
@@ -8604,7 +8701,7 @@
           "restrictionSourceIds": [
             "sentara-community-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "sentara-community",
@@ -8789,70 +8886,91 @@
           "payerId": "uhc-community",
           "classId": "est-td",
           "preferredAgent": {
-            "inn": "estradiol transdermal patch weekly",
-            "brand": null,
+            "inn": "Estradiol transdermal patch (once-weekly)",
+            "brand": "Climara",
             "genericAvailable": true,
-            "strength": "0.05 mg/day transdermal patch, apply once weekly (generic for Climara)",
+            "strength": "0.05 mg/day transdermal patch, apply once weekly",
             "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
             "sigShort": "1 patch per product schedule",
-            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
+            "boglActive": true
           },
-          "preferredRestriction": "QL (quantity limit) applies; no PA required",
+          "preferredRestriction": "Write brand Climara; quantity limit applies.",
           "boglActive": false,
           "boglNote": null,
           "alternatives": [
             {
               "drug": "estradiol transdermal patch twice weekly (generic for Dotti)",
-              "note": "Preferred, Tier 1, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
             },
             {
               "drug": "dotti (generic for Dotti brand)",
-              "note": "Preferred, Tier 1, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
             },
             {
               "drug": "ALORA (brand estradiol patch)",
-              "note": "Preferred column, Tier 2, QL, no PA",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "CLIMARA (brand estradiol patch)",
-              "note": "Preferred column, Tier 2, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
             },
             {
               "drug": "MINIVELLE (brand estradiol patch)",
-              "note": "Preferred column, Tier 2, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
             },
             {
               "drug": "lyllana (generic for Dotti)",
-              "note": "Preferred, Tier 1, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
+              "note": "In UHC's preferred column (pp.150-155); limits may apply",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "DIVIGEL (brand estradiol gel)",
+              "note": "In UHC's preferred column (pp.150-155); limits may apply",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "ELESTRIN (estradiol gel)",
+              "note": "In UHC's preferred column (pp.150-155); limits may apply",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "EVAMIST (estradiol transdermal spray)",
+              "note": "In UHC's preferred column (pp.150-155); limits may apply",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
             }
           ],
           "paRequired": [
-            {
-              "drug": "DIVIGEL (brand estradiol gel)",
-              "outcome": "pa",
-              "reason": "Brand transdermal gel; PA and QL required.",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
             {
               "drug": "estradiol transdermal gel (generic for Divigel)",
               "outcome": "pa",
@@ -8865,30 +8983,6 @@
               "drug": "ESTROGEL (brand estradiol gel)",
               "outcome": "pa",
               "reason": "Brand gel; PA and QL required.",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "ELESTRIN (estradiol gel)",
-              "outcome": "pa",
-              "reason": "Brand gel; PA required.",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "EVAMIST (estradiol transdermal spray)",
-              "outcome": "pa",
-              "reason": "Brand spray; PA and QL required.",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "VIVELLE-DOT (brand estradiol patch)",
-              "outcome": "pa",
-              "reason": "Brand; PA and QL required.",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
@@ -8911,9 +9005,9 @@
             }
           ],
           "stepTherapy": null,
-          "tier": "Tier 1 - preferred generic",
+          "tier": "Tier 2 · preferred brand (quantity and age edits only)",
           "verification": "verified",
-          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). All estrogen/progestin/combo hormone products are grouped under a single section header 'Estrogens - Hormone Replacement/Modifying Drugs' spanning PDF pages 151-157 (printed pages 129-135), confirmed via layout-mode extraction of all 7 pages. This section is dominated by oral contraceptive pills (the large majority of line items, tagged GE for gender-limit) interleaved with true menopausal HRT products (patches, gels, oral estradiol, vaginal products, combination products). For transdermal estradiol specifically: preferred column (no PA) includes estradiol transdermal patch weekly (generic for Climara, Tier 1, QL) and estradiol transdermal patch twice weekly (generic for Dotti, Tier 1, QL), plus brand patches ALORA, CLIMARA, MINIVELLE, and generic 'dotti'/'lyllana' -- all Tier with QL, no PA. Non-preferred/PA column includes all gel formulations (Divigel brand and generic, Estrogel, Elestrin), the transdermal spray Evamist, brand patch Vivelle-Dot, low-dose patch Menostar, and the contraceptive patch Twirla (a different indication entirely, not menopausal HRT). Chose the weekly 0.05mg/day estradiol patch as 'the' single preferred agent (standard first-line transdermal estrogen dose and dosing interval for menopausal hormone therapy) since gel/spray forms all require PA in this formulary; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document.",
+          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026). All estrogen/progestin/combo hormone products are grouped under a single section header 'Estrogens - Hormone Replacement/Modifying Drugs' spanning PDF pages 151-157 (printed pages 129-135), confirmed via layout-mode extraction of all 7 pages. This section is dominated by oral contraceptive pills (the large majority of line items, tagged GE for gender-limit) interleaved with true menopausal HRT products (patches, gels, oral estradiol, vaginal products, combination products). For transdermal estradiol specifically: preferred column (no PA) includes estradiol transdermal patch weekly (generic for Climara, Tier 1, QL) and estradiol transdermal patch twice weekly (generic for Dotti, Tier 1, QL), plus brand patches ALORA, CLIMARA, MINIVELLE, and generic 'dotti'/'lyllana' -- all Tier with QL, no PA. Non-preferred/PA column includes all gel formulations (Divigel brand and generic, Estrogel, Elestrin), the transdermal spray Evamist, brand patch Vivelle-Dot, low-dose patch Menostar, and the contraceptive patch Twirla (a different indication entirely, not menopausal HRT). Chose the weekly 0.05mg/day estradiol patch as 'the' single preferred agent (standard first-line transdermal estrogen dose and dosing interval for menopausal hormone therapy) since gel/spray forms all require PA in this formulary; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96); the earlier read of UHC's two-column pages had preferred and non-preferred swapped]",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
@@ -8923,7 +9017,8 @@
           "restrictionSourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23",
+          "preferredPaRequired": false
         },
         {
           "payerId": "uhc-community",
@@ -8943,7 +9038,7 @@
           "alternatives": [
             {
               "drug": "estrogens conjugated (generic for Premarin oral)",
-              "note": "Preferred, Tier 1, QL, no PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
@@ -8957,7 +9052,14 @@
             },
             {
               "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
-              "note": "Covered (Tier 2, QL, no PA) but a distinct estrogen/SERM combination product, not a substitute for plain oral estradiol at the same cost tier.",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
+              "sourceIds": [
+                "uhc-community-menopause-ht-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "PREMARIN ORAL (brand conjugated estrogens)",
+              "note": "Covered; age edit and quantity limit (p.154)",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
@@ -8968,14 +9070,6 @@
               "drug": "ESTRACE (brand estradiol oral)",
               "outcome": "pa",
               "reason": "Brand; PA required.",
-              "sourceIds": [
-                "uhc-community-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "PREMARIN ORAL (brand conjugated estrogens)",
-              "outcome": "pa",
-              "reason": "Brand; PA and QL required.",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
@@ -9000,7 +9094,7 @@
           "stepTherapy": null,
           "tier": "Tier 1 - preferred generic",
           "verification": "verified",
-          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section header 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135), same section as est-td/vaginal/combo classes. Confirmed via layout-mode extraction: preferred column (no PA) for plain oral estrogen includes 'estradiol oral' (Tier 1, QL) and 'estrogens conjugated' (generic for Premarin, Tier 1, QL); DEPO-ESTRADIOL (an injectable, not oral) also appears in the preferred column with no PA but is a different route of administration. Non-preferred/PA column includes brand ESTRACE and brand PREMARIN ORAL (both Tier 2, PA required), plus the injectable estradiol valerate products (Delestrogen brand and generic). DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex) appears in the preferred column at Tier 2 with QL and no PA, but is flagged as nonformulary-equivalent here since it is a distinct dual-mechanism product rather than a plain oral estrogen substitute at generic cost. Chose estradiol oral 1mg as 'the' single preferred agent (standard first-line oral estradiol dose for menopausal hormone therapy) over conjugated estrogens; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document.",
+          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section header 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135), same section as est-td/vaginal/combo classes. Confirmed via layout-mode extraction: preferred column (no PA) for plain oral estrogen includes 'estradiol oral' (Tier 1, QL) and 'estrogens conjugated' (generic for Premarin, Tier 1, QL); DEPO-ESTRADIOL (an injectable, not oral) also appears in the preferred column with no PA but is a different route of administration. Non-preferred/PA column includes brand ESTRACE and brand PREMARIN ORAL (both Tier 2, PA required), plus the injectable estradiol valerate products (Delestrogen brand and generic). DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex) appears in the preferred column at Tier 2 with QL and no PA, but is flagged as nonformulary-equivalent here since it is a distinct dual-mechanism product rather than a plain oral estrogen substitute at generic cost. Chose estradiol oral 1mg as 'the' single preferred agent (standard first-line oral estradiol dose for menopausal hormone therapy) over conjugated estrogens; sig/dosing is standard clinical convention, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No BOGL policy found anywhere in the document. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
@@ -9010,7 +9104,7 @@
           "restrictionSourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "uhc-community",
@@ -9234,7 +9328,7 @@
             },
             {
               "drug": "DUAVEE (conjugated estrogens/bazedoxifene)",
-              "note": "Preferred column, Tier 2, QL, no PA -- distinct estrogen/SERM mechanism, not a true progestin combo, but covered without PA",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.149-152).",
               "sourceIds": [
                 "uhc-community-menopause-ht-source-2026-07-07"
               ]
@@ -9333,7 +9427,7 @@
           "stepTherapy": null,
           "tier": "Tier 2 - preferred brand",
           "verification": "verified",
-          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction across all 7 pages: PREMPHASE and PREMPRO (both brand oral conjugated-estrogens/medroxyprogesterone combination tablets, no generic exists for these specific NDCs in this PDL) appear in the preferred column at Tier 2 with QL and no PA -- these are the clean-covered oral estrogen-progestin combo option. By contrast, the estradiol/norethindrone acetate combination (both the generic 'estradiol-norethindrone acet' and its brand-name equivalents ABIGALE, ABIGALE LO, MIMVEY, ACTIVELLA) -- the combo the task description calls the 'usual first-pass' generic oral combo -- is PA-required across every listing found (Tier 1 generic still carries PA). Other combo products (ANGELIQ, BIJUVA, COMBIPATCH transdermal, CLIMARA PRO transdermal, FYAVOLV/norethindrone-ethinyl estradiol) are all non-preferred/PA in this formulary. DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex rather than a true progestin combo) also appears preferred/no-PA but works by a different mechanism (SERM co-therapy rather than progestin). Chose PREMPRO as 'the' single preferred agent since it is the only oral estrogen-progestin combo confirmed clean-covered (Tier 2, QL, no PA) in this document; flagged boglActive=true because the formulary effectively favors this specific brand combination over the generic estradiol/norethindrone acetate combo that would otherwise be the standard first-line choice. Sig/dosing reflects standard once-daily oral combined HRT dosing, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No formally-named BOGL policy statement exists in the document; the boglActive flag here reflects an observed brand-preferred pattern in the data itself, not a stated policy.",
+          "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document; fetched via curl, 200 OK, effective 7/1/2026), section 'Estrogens - Hormone Replacement/Modifying Drugs' on PDF pages 151-157 (printed pages 129-135). Confirmed via layout-mode extraction across all 7 pages: PREMPHASE and PREMPRO (both brand oral conjugated-estrogens/medroxyprogesterone combination tablets, no generic exists for these specific NDCs in this PDL) appear in the preferred column at Tier 2 with QL and no PA -- these are the clean-covered oral estrogen-progestin combo option. By contrast, the estradiol/norethindrone acetate combination (both the generic 'estradiol-norethindrone acet' and its brand-name equivalents ABIGALE, ABIGALE LO, MIMVEY, ACTIVELLA) -- the combo the task description calls the 'usual first-pass' generic oral combo -- is PA-required across every listing found (Tier 1 generic still carries PA). Other combo products (ANGELIQ, BIJUVA, COMBIPATCH transdermal, CLIMARA PRO transdermal, FYAVOLV/norethindrone-ethinyl estradiol) are all non-preferred/PA in this formulary. DUAVEE (conjugated estrogens/bazedoxifene, a tissue-selective estrogen complex rather than a true progestin combo) also appears preferred/no-PA but works by a different mechanism (SERM co-therapy rather than progestin). Chose PREMPRO as 'the' single preferred agent since it is the only oral estrogen-progestin combo confirmed clean-covered (Tier 2, QL, no PA) in this document; flagged boglActive=true because the formulary effectively favors this specific brand combination over the generic estradiol/norethindrone acetate combo that would otherwise be the standard first-line choice. Sig/dosing reflects standard once-daily oral combined HRT dosing, not stated verbatim in the PDL (drug/tier/PA/QL flags only, no dosing directions). No ST tag or class-wide step-therapy criterion found. No formally-named BOGL policy statement exists in the document; the boglActive flag here reflects an observed brand-preferred pattern in the data itself, not a stated policy. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
@@ -9343,7 +9437,7 @@
           "restrictionSourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "aetna-better-health",
@@ -9355,34 +9449,51 @@
             "strength": "transdermal patch, once-weekly, 0.025mg/day-0.1mg/day range",
             "sig": "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
             "sigShort": "1 patch per product schedule",
-            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus."
+            "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
+            "boglActive": true
           },
           "preferredRestriction": "QL (quantity limit)",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [],
+          "alternatives": [
+            {
+              "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "aetna-better-health-va-pdl-2026"
+              ]
+            },
+            {
+              "drug": "Divigel (estradiol gel packet, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "aetna-better-health-va-pdl-2026"
+              ]
+            },
+            {
+              "drug": "Evamist (estradiol transdermal spray)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
+              "sourceIds": [
+                "aetna-better-health-va-pdl-2026"
+              ]
+            }
+          ],
           "paRequired": [
             {
-              "drug": "estradiol transdermal gel (Divigel, Elestrin, EstroGel)",
+              "drug": "estradiol gel pump and generic gel packets (including EstroGel)",
               "outcome": "nonformulary",
-              "reason": "No transdermal gel product appears anywhere in the Estrogens section or elsewhere in the 153-page PDL; only the once-weekly patch is listed",
+              "reason": "Service authorization required: not a preferred product since the October 1, 2026 estrogen class update.",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
             },
             {
-              "drug": "estradiol transdermal spray (Evamist)",
+              "drug": "estradiol transdermal patch twice-weekly (Minivelle, Dotti, Lyllana, generic)",
               "outcome": "nonformulary",
-              "reason": "Does not appear anywhere in the PDL",
+              "reason": "Service authorization required: not a preferred product since the October 1, 2026 estrogen class update.",
               "sourceIds": [
-                "va-medicaid-ffs-menopause-ht-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "estradiol transdermal patch twice-weekly (Vivelle-Dot, Minivelle, generic)",
-              "outcome": "nonformulary",
-              "reason": "Only the once-weekly patch form is listed in the Estrogens section; no twice-weekly patch product (brand or generic) appears anywhere in the document",
-              "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
             }
@@ -9390,7 +9501,7 @@
           "stepTherapy": null,
           "tier": "State PDL Preferred; no PA",
           "verification": "verified",
-          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The estradiol transdermal patch (weekly & twice-weekly) is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's]",
+          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The estradiol transdermal patch (weekly & twice-weekly) is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [INN 2026-11-04: list names \"estradiol\"; patch form added from the strength text so the cash price is a patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
             "aetna-better-health-va-pdl-2026",
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
@@ -9402,7 +9513,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-11"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "aetna-better-health",
@@ -9419,16 +9530,17 @@
           "preferredRestriction": null,
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [],
-          "paRequired": [
+          "alternatives": [
             {
-              "drug": "conjugated estrogens (Premarin oral tablet)",
-              "outcome": "nonformulary",
-              "reason": "Does not appear anywhere in the Estrogens section or elsewhere in the 153-page PDL; only generic estradiol oral tablet is listed",
+              "drug": "Premarin oral (conjugated estrogens, brand)",
+              "note": "Preferred since the October 1, 2026 estrogen class update; quantity limit may apply",
               "sourceIds": [
+                "aetna-better-health-va-pdl-2026",
                 "va-medicaid-ffs-menopause-ht-source-2026-07-07"
               ]
-            },
+            }
+          ],
+          "paRequired": [
             {
               "drug": "esterified estrogens",
               "outcome": "nonformulary",
@@ -9441,9 +9553,10 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List (PDL) - no PA required; drugs omitted from the PDL are non-preferred and generally require prior authorization under DMAS policy",
           "verification": "partial",
-          "verificationNote": "Aetna Better Health of Virginia is a Cardinal Care Medicaid MCO and is contractually required by Virginia DMAS to follow the single statewide Common Core Formulary / Preferred Drug List for this class rather than an MCO-specific formulary. Read directly from the VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, fetched via curl with a browser User-Agent, 200 OK, confirmed real 153-page PDF, text extracted with PyPDF2). Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under 'ESTROGENS' > 'ESTROGENS', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. This record is cross-verified identical to this project's own va-medicaid-ffs and anthem-healthkeepers-plus checkpoints for this class (data-gathering/va-multitopic-gather-2026-07-07/) against the same PDL. Marked partial for two reasons: (1) this checkpoint reads the shared statewide PDL rather than an Aetna-branded document (this project's prior aetna-better-health ACE-inhibitor checkpoint used the payer-specific FormularyNavigator NDC export directly instead), and (2) no specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) -- the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim. No class-wide step-therapy criterion or BOGL note appears near this section.",
+          "verificationNote": "Aetna Better Health of Virginia is a Cardinal Care Medicaid MCO and is contractually required by Virginia DMAS to follow the single statewide Common Core Formulary / Preferred Drug List for this class rather than an MCO-specific formulary. Read directly from the VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, fetched via curl with a browser User-Agent, 200 OK, confirmed real 153-page PDF, text extracted with PyPDF2). Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under 'ESTROGENS' > 'ESTROGENS', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. This record is cross-verified identical to this project's own va-medicaid-ffs and anthem-healthkeepers-plus checkpoints for this class (data-gathering/va-multitopic-gather-2026-07-07/) against the same PDL. Marked partial for two reasons: (1) this checkpoint reads the shared statewide PDL rather than an Aetna-branded document (this project's prior aetna-better-health ACE-inhibitor checkpoint used the payer-specific FormularyNavigator NDC export directly instead), and (2) no specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) -- the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)]",
           "sourceIds": [
-            "va-medicaid-ffs-menopause-ht-source-2026-07-07"
+            "va-medicaid-ffs-menopause-ht-source-2026-07-07",
+            "aetna-better-health-va-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
@@ -9451,7 +9564,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-23"
         },
         {
           "payerId": "aetna-better-health",
@@ -14478,7 +14591,7 @@
             "sigShort": "20 mcg SC QD",
             "plainSig": "One shot under the skin each day."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "Prior authorization (service authorization) required: non-preferred on the Virginia PDL (p.17); not printed on Sentara's formulary.",
           "boglActive": false,
           "boglNote": null,
           "alternatives": [
@@ -14501,9 +14614,10 @@
           "stepTherapy": null,
           "tier": null,
           "verification": "partial",
-          "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary.",
+          "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary. [Audit 2026-12-23: teriparatide is non-preferred on the Virginia PDL (p.17) and Sentara's 10/26/2026 formulary does not list it]",
           "sourceIds": [
-            "sentara-community-osteoporosis-source-2026-07"
+            "sentara-community-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "sentara-community-osteoporosis-source-2026-07"
@@ -14511,7 +14625,8 @@
           "restrictionSourceIds": [
             "sentara-community-osteoporosis-source-2026-07"
           ],
-          "lastReviewed": "2026-07-21"
+          "lastReviewed": "2026-12-23",
+          "preferredPaRequired": true
         },
         {
           "payerId": "sentara-community",
@@ -17010,30 +17125,34 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Concerta (methylphenidate ER OSM)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Concerta (methylphenidate ER brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Ritalin (methylphenidate IR tablet)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Ritalin and Ritalin LA (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Methylin oral solution (methylphenidate)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Methylin oral solution (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Focalin / Focalin XR (dexmethylphenidate)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Focalin and Focalin XR (brand dexmethylphenidate)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
@@ -17043,14 +17162,43 @@
               "sourceIds": [
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Methylphenidate IR tablet (generic for Ritalin)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Methylphenidate oral solution (generic for Methylin)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dexmethylphenidate HCl tablet and ER capsule (generic Focalin/XR)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL).",
+          "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17058,7 +17206,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "va-medicaid-ffs"
         },
@@ -17079,24 +17227,48 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Adderall XR (amphetamine-dextroamphetamine ER capsule)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Adderall XR (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Dexedrine (dextroamphetamine ER capsule)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Dexedrine capsule ER (brand dextroamphetamine)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Zenzedi (dextroamphetamine sulfate tablet)",
-              "note": "Listed, AL; no PA (PDL p.2)",
+              "drug": "Zenzedi (dextroamphetamine tablet, brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR type)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dextroamphetamine sulfate ER (generic for Dexedrine)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dextroamphetamine sulfate tablet (generic for Zenzedi)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
@@ -17112,9 +17284,10 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand amphetamine products are non-preferred in a closed class (Virginia PDL p.36); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17122,7 +17295,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "va-medicaid-ffs"
         },
@@ -17143,10 +17316,18 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Intuniv (guanfacine hydrochloride ER 24-hour tablet)",
-              "note": "Listed, AL; no PA (PDL p.2)",
+              "drug": "Intuniv (guanfacine ER brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Guanfacine ER tablet (1, 2, 3, 4 mg; generic Intuniv type)",
+              "note": "Preferred generic (Virginia PDL p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
@@ -17162,9 +17343,10 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Intuniv is non-preferred (Virginia PDL p.37); generic guanfacine ER is preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17172,7 +17354,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "va-medicaid-ffs"
         },
@@ -17193,30 +17375,34 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Concerta (methylphenidate ER OSM)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Concerta (methylphenidate ER brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Ritalin (methylphenidate IR tablet)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Ritalin and Ritalin LA (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Methylin oral solution (methylphenidate)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Methylin oral solution (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Focalin / Focalin XR (dexmethylphenidate)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Focalin and Focalin XR (brand dexmethylphenidate)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
@@ -17226,14 +17412,43 @@
               "sourceIds": [
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Methylphenidate HCl ER (OSM) tablet (generic Concerta type)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Methylphenidate IR tablet (generic for Ritalin)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Methylphenidate oral solution (generic for Methylin)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dexmethylphenidate HCl tablet and ER capsule (generic Focalin/XR)",
+              "note": "Covered; age edit and quantity limit (p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.]",
+          "verificationNote": "Read PDL p.2-3 (Stimulants - Misc.). All methylphenidate-family entries listed carry AL/QL only; no PA. Named products not on this PDL and not inferred as excluded: Quillichew, Cotempla, Metadate, Jornay PM, Aptensio, Azstarys. AL = age limit, QL = quantity limit. Generic ER methylphenidate tablet is the preferred pick because it is listed with no brand preference (no BOGL). [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Audit 2026-12-23: brand methylphenidate products are non-preferred in a closed class (Virginia PDL p.37); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17241,7 +17456,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "anthem-healthkeepers-plus"
         },
@@ -17262,24 +17477,48 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Adderall XR (amphetamine-dextroamphetamine ER capsule)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Adderall XR (brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Dexedrine (dextroamphetamine ER capsule)",
-              "note": "Listed, AL; QL; no PA (PDL p.2)",
+              "drug": "Dexedrine capsule ER (brand dextroamphetamine)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Zenzedi (dextroamphetamine sulfate tablet)",
-              "note": "Listed, AL; no PA (PDL p.2)",
+              "drug": "Zenzedi (dextroamphetamine tablet, brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.36).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Amphetamine-dextroamphetamine ER capsule (generic Adderall XR type)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dextroamphetamine sulfate ER (generic for Dexedrine)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Dextroamphetamine sulfate tablet (generic for Zenzedi)",
+              "note": "Covered; age edit and quantity limit (p.36)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
@@ -17295,9 +17534,10 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.2 (Amphetamine mixtures, Amphetamines). Vyvanse carries PA; AL; QL. Adderall and the generic mixed amphetamine salts are listed with AL/QL only. Named products not on this PDL and not inferred as excluded: Mydayis, Adzenys, Dyanavel, Evekeo, Xelstrym, generic lisdexamfetamine. Brand Adderall shares its line with generic mixed amphetamine salts with no brand preference, so no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand amphetamine products are non-preferred in a closed class (Virginia PDL p.36); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17305,7 +17545,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "anthem-healthkeepers-plus"
         },
@@ -17326,10 +17566,18 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Intuniv (guanfacine hydrochloride ER 24-hour tablet)",
-              "note": "Listed, AL; no PA (PDL p.2)",
+              "drug": "Intuniv (guanfacine ER brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.37).",
               "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Guanfacine ER tablet (1, 2, 3, 4 mg; generic Intuniv type)",
+              "note": "Preferred generic (Virginia PDL p.37)",
+              "sourceIds": [
+                "va-adhd-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
@@ -17345,9 +17593,10 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.2 (ADHD agent - selective alpha adrenergic agonists; norepinephrine reuptake inhibitor). Atomoxetine: AL; QL, no PA. Guanfacine ER 24-hour (Intuniv): AL, no PA. Clonidine ER 12-hour: PA. Viloxazine ER (Qelbree) is not on this PDL and is not inferred as excluded. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Intuniv is non-preferred (Virginia PDL p.37); generic guanfacine ER is preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-adhd-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -17355,7 +17604,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "anthem-healthkeepers-plus"
         },
@@ -19345,16 +19594,18 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Crestor (rosuvastatin calcium)",
-              "note": "Listed, no PA (PDL p.31)",
+              "drug": "Crestor (rosuvastatin brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
               "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Zocor (simvastatin)",
-              "note": "Listed, no PA (PDL p.31)",
+              "drug": "Zocor (simvastatin brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
               "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
@@ -19371,14 +19622,29 @@
               "sourceIds": [
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Rosuvastatin calcium (generic for Crestor)",
+              "note": "Preferred generic (Virginia PDL p.23)",
+              "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Simvastatin (generic for Zocor)",
+              "note": "Preferred generic (Virginia PDL p.23)",
+              "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -19386,7 +19652,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "va-medicaid-ffs"
         },
@@ -19473,16 +19739,18 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Crestor (rosuvastatin calcium)",
-              "note": "Listed, no PA (PDL p.31)",
+              "drug": "Crestor (rosuvastatin brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
               "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Zocor (simvastatin)",
-              "note": "Listed, no PA (PDL p.31)",
+              "drug": "Zocor (simvastatin brand)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
               "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
@@ -19499,14 +19767,29 @@
               "sourceIds": [
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Rosuvastatin calcium (generic for Crestor)",
+              "note": "Preferred generic (Virginia PDL p.23)",
+              "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Simvastatin (generic for Zocor)",
+              "note": "Preferred generic (Virginia PDL p.23)",
+              "sourceIds": [
+                "va-lipids-va-pdl-criteria-2026-04-01"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -19514,7 +19797,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "anthem-healthkeepers-plus"
         },
@@ -22373,26 +22656,43 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Maxalt-MLT / rizatriptan benzoate (tablet and dispersible)",
-              "note": "Listed, QL; no PA (PDL p.107)",
+              "drug": "Maxalt and Maxalt-MLT (brand rizatriptan)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.30).",
               "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Imitrex STATdose auto-injector (sumatriptan subcutaneous)",
-              "note": "Listed, QL; no PA (PDL p.107)",
+              "drug": "Imitrex STATdose autoinjector (brand, sumatriptan)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.30).",
               "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Sumatriptan subcutaneous (generic for Imitrex STATdose)",
+              "note": "Preferred generic (Virginia PDL p.30); quantity limit",
+              "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Rizatriptan benzoate (generic for Maxalt)",
+              "note": "Preferred generic, tablet and dispersible (Virginia PDL p.30); quantity limit",
+              "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-migraine-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -22400,7 +22700,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "va-medicaid-ffs"
         },
@@ -22529,26 +22829,43 @@
           "tier": "Preferred Drug List, no PA (PDL states no tiers)",
           "alternatives": [
             {
-              "drug": "Maxalt-MLT / rizatriptan benzoate (tablet and dispersible)",
-              "note": "Listed, QL; no PA (PDL p.107)",
+              "drug": "Maxalt and Maxalt-MLT (brand rizatriptan)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.30).",
               "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
               ]
             },
             {
-              "drug": "Imitrex STATdose auto-injector (sumatriptan subcutaneous)",
-              "note": "Listed, QL; no PA (PDL p.107)",
+              "drug": "Imitrex STATdose autoinjector (brand, sumatriptan)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.30).",
               "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Sumatriptan subcutaneous (generic for Imitrex STATdose)",
+              "note": "Preferred generic (Virginia PDL p.30); quantity limit",
+              "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01"
+              ]
+            },
+            {
+              "drug": "Rizatriptan benzoate (generic for Maxalt)",
+              "note": "Preferred generic, tablet and dispersible (Virginia PDL p.30); quantity limit",
+              "sourceIds": [
+                "va-migraine-va-pdl-criteria-2026-04-01"
               ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred]",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-migraine-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
@@ -22556,7 +22873,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-newtopics-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "noCoveredAgent": false,
           "payerId": "anthem-healthkeepers-plus"
         },
@@ -42133,22 +42450,25 @@
             },
             {
               "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-              "note": "Listed as OTC; QL; no PA (PDL p.164)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.59).",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             },
             {
               "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-              "note": "Listed as OTC; QL; no PA (PDL p.164)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.59).",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             },
             {
               "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-              "note": "Listed as OTC only (PDL p.164)",
+              "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.59).",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             }
@@ -42156,9 +42476,10 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.]",
+          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Audit 2026-12-23: non-preferred on the Virginia PDL (p.59), which binds fee-for-service; the 11/1/2026 Cardinal Care list still prints some of them]",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-04-01"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
@@ -42166,7 +42487,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ],
-          "lastReviewed": "2026-11-19",
+          "lastReviewed": "2026-12-23",
           "payerId": "va-medicaid-ffs"
         },
         {
@@ -42280,8 +42601,10 @@
             },
             {
               "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-              "note": "Listed as OTC; QL; no PA (PDL p.164)",
+              "note": "Service authorization required: non-preferred on the Virginia PDL (p.59) and on Anthem's own export.",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
+                "va-acid-reflux-anthem-healthkeepers-plus-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             },
@@ -42294,8 +42617,10 @@
             },
             {
               "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-              "note": "Listed as OTC only (PDL p.164)",
+              "note": "Service authorization required: non-preferred on the Virginia PDL (p.59) and on Anthem's own export.",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
+                "va-acid-reflux-anthem-healthkeepers-plus-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             }
@@ -42303,9 +42628,11 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them]",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-anthem-healthkeepers-plus-list"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
@@ -42313,7 +42640,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ],
-          "lastReviewed": "2026-11-19",
+          "lastReviewed": "2026-12-23",
           "payerId": "anthem-healthkeepers-plus"
         },
         {
@@ -42441,8 +42768,10 @@
             },
             {
               "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-              "note": "Listed as OTC only (PDL p.164)",
+              "note": "Service authorization required: non-preferred on the Virginia PDL (p.59) and not on Sentara's own list.",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
+                "va-acid-reflux-sentara-community-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             }
@@ -42450,9 +42779,11 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them]",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-sentara-community-list"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
@@ -42460,7 +42791,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ],
-          "lastReviewed": "2026-11-19",
+          "lastReviewed": "2026-12-23",
           "payerId": "sentara-community"
         },
         {
@@ -42574,22 +42905,25 @@
             },
             {
               "drug": "Lansoprazole (delayed-release capsule; Prevacid 24HR)",
-              "note": "Listed as OTC; QL; no PA (PDL p.164)",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.258-259).",
               "sourceIds": [
+                "va-acid-reflux-uhc-community-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             },
             {
               "drug": "Omeprazole magnesium (delayed-release tablet; PriLOSEC OTC)",
-              "note": "Listed as OTC; QL; no PA (PDL p.164)",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.258-259).",
               "sourceIds": [
+                "va-acid-reflux-uhc-community-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             },
             {
               "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-              "note": "Listed as OTC only (PDL p.164)",
+              "note": "Service authorization required: UHC's 10/1/2026 PDL prints it with PA (pp.258-259).",
               "sourceIds": [
+                "va-acid-reflux-uhc-community-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             }
@@ -42597,9 +42931,10 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them]",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-uhc-community-list"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
@@ -42607,7 +42942,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ],
-          "lastReviewed": "2026-11-19",
+          "lastReviewed": "2026-12-23",
           "payerId": "uhc-community"
         },
         {
@@ -42735,8 +43070,10 @@
             },
             {
               "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
-              "note": "Listed as OTC only (PDL p.164)",
+              "note": "Service authorization required: non-preferred on the Virginia PDL (p.59) and on Aetna's own export.",
               "sourceIds": [
+                "va-acid-reflux-va-pdl-criteria-2026-04-01",
+                "va-acid-reflux-aetna-better-health-list",
                 "va-medicaid-ffs-common6-2026-11"
               ]
             }
@@ -42744,9 +43081,11 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+          "verificationNote": "Read PDL p.164 (Proton pump inhibitors). Omeprazole DR capsule listed with QL and no PA, chosen as the pick. Quantity limit is printed as QL with no number in the PDL text. Dexlansoprazole (Dexilant), esomeprazole (Nexium), rabeprazole and Konvomep are not on the PDL text, so no status is recorded for them. Absence is not treated as exclusion. [Sonnet check 2026-11-19: p.164 confirmed; esomeprazole, rabeprazole, Dexilant not listed anywhere in the PDL; PDL states no rule for unlisted drugs, so none inferred.] [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: these PPIs are non-preferred on the Virginia PDL (p.59); kept only where the plan's own list prefers them]",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-acid-reflux-va-pdl-criteria-2026-04-01",
+            "va-acid-reflux-aetna-better-health-list"
           ],
           "coverageSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
@@ -42754,7 +43093,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ],
-          "lastReviewed": "2026-11-19",
+          "lastReviewed": "2026-12-23",
           "payerId": "aetna-better-health"
         },
         {
@@ -43485,6 +43824,51 @@
           "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
           "effectiveDate": "2026-10-01",
           "accessed": "2026-11-16"
+        },
+        {
+          "id": "va-acid-reflux-va-pdl-criteria-2026-04-01",
+          "label": "Virginia's Medicaid Preferred Drug List (PDL) / Common Core Formulary, effective 4/1/2026 (v1)",
+          "publisher": "Virginia DMAS — Virginia Medicaid Pharmacy Services",
+          "type": "gov",
+          "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20260401-v1.pdf",
+          "effectiveDate": "2026-04-01",
+          "accessed": "2026-07-01"
+        },
+        {
+          "id": "va-acid-reflux-anthem-healthkeepers-plus-list",
+          "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file, linked from the Anthem HealthKeepers Plus FormularyNavigator search page)",
+          "publisher": "Anthem HealthKeepers Plus (HealthKeepers, Inc.) / CarelonRx, via FormularyNavigator",
+          "type": "payer",
+          "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-07-21"
+        },
+        {
+          "id": "va-acid-reflux-sentara-community-list",
+          "label": "Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026",
+          "publisher": "Sentara Health Plans",
+          "type": "payer",
+          "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-07-01"
+        },
+        {
+          "id": "va-acid-reflux-uhc-community-list",
+          "label": "UnitedHealthcare Community Plan — Preferred Drug List (PDL), Virginia Cardinal Care, effective 7/1/2026",
+          "publisher": "UnitedHealthcare Community Plan of Virginia (uhcprovider.com)",
+          "type": "payer",
+          "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+          "accessed": "2026-07-01",
+          "effectiveDate": "2026-07-01"
+        },
+        {
+          "id": "va-acid-reflux-aetna-better-health-list",
+          "label": "Aetna Better Health of Virginia machine-readable formulary (ABH VA V2, formulary_id 22791, v33, effective 07/01/2026)",
+          "publisher": "Aetna Better Health of Virginia / MMIT Formulary Navigator",
+          "type": "payer",
+          "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+          "accessed": "2026-07-01",
+          "effectiveDate": "2026-07-01"
         }
       ],
       "glossary": [
