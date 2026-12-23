@@ -228,14 +228,23 @@
         "plainSig": "One pill a day."
       },
       "preferredRestriction": null,
-      "boglActive": false,
-      "boglNote": null,
+      "boglActive": true,
+      "boglNote": "Virginia's PDL prefers brand Myrbetriq tablets over generic mirabegron ER (10/1/2026, p.60). Write Myrbetriq, dispense as written.",
       "tier": "PDL: no PA, ST or QL flag (page 163)",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "generic mirabegron ER tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Myrbetriq is preferred over the generic (Virginia PDL 10/1/2026, p.60).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p163 by coordinates: the Myrbetriq ER row has no flags. Only the brand is listed; generic mirabegron ER is not in the PDL text, so boglActive stays false (no brand-over-generic preference shown). Gemtesa (vibegron) is not in the PDL text. Strength and dosing are standard label dosing; not printed.",
+      "verificationNote": "Read PDL p163 by coordinates: the Myrbetriq ER row has no flags. Only the brand is listed; generic mirabegron ER is not in the PDL text, so boglActive stays false (no brand-over-generic preference shown). Gemtesa (vibegron) is not in the PDL text. Strength and dosing are standard label dosing; not printed. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.60: Myrbetriq tablet preferred, mirabegron ER not preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -380,7 +389,7 @@
         },
         {
           "drug": "Fesoterodine fumarate ER (Toviaz)",
-          "note": "No PA/QL flag (page 163)",
+          "note": "Listed; quantity limit 1 a day (Sentara list p.114).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -389,7 +398,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p163 by coordinates: the oxybutynin, solifenacin and fesoterodine rows carry no flags. Tolterodine, darifenacin, trospium and the oxybutynin patch/gel are not in the PDL text. Strength 5 mg is label dosing; not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p163 by coordinates: the oxybutynin, solifenacin and fesoterodine rows carry no flags. Tolterodine, darifenacin, trospium and the oxybutynin patch/gel are not in the PDL text. Strength 5 mg is label dosing; not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.114 prints QL 1 per day; the note said no QL flag]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -558,24 +567,41 @@
           ]
         },
         {
-          "drug": "Solifenacin succinate (VESIcare)",
+          "drug": "Solifenacin succinate (generic)",
           "note": "No PA/QL flag (page 163)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
-          "drug": "Fesoterodine fumarate ER (Toviaz)",
+          "drug": "Fesoterodine fumarate ER (generic)",
           "note": "No PA/QL flag (page 163)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "VESIcare (brand solifenacin)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Toviaz (brand fesoterodine)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p163 by coordinates: the oxybutynin, solifenacin and fesoterodine rows carry no flags. Tolterodine, darifenacin, trospium and the oxybutynin patch/gel are not in the PDL text. Strength 5 mg is label dosing; not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read PDL p163 by coordinates: the oxybutynin, solifenacin and fesoterodine rows carry no flags. Tolterodine, darifenacin, trospium and the oxybutynin patch/gel are not in the PDL text. Strength 5 mg is label dosing; not printed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): VESIcare brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Toviaz brand listed as State PDL Non-Preferred; the generic is Preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],

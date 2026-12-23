@@ -93,9 +93,9 @@ it('shows the decision deadline beside each PA barrier, and nothing beside a pla
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
   const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
-  // Five Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
+  // Three Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
   const deadlines = await within(panel).findAllByTestId('pa-decision-deadline', undefined, { timeout: 30000 })
-  expect(deadlines.length).toBeGreaterThanOrEqual(5)
+  expect(deadlines.length).toBeGreaterThanOrEqual(3)
   expect(deadlines[0]).toHaveTextContent(/Decision deadline:/)
   expect(within(deadlines[0]!).getByRole('link')).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
   // No second, generic commercial line where no rule applies.

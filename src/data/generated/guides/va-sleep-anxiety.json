@@ -182,28 +182,26 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
-      "paRequired": [
+      "alternatives": [
         {
           "drug": "Eszopiclone tablet (Lunesta)",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "note": "Preferred generic (Virginia PDL 10/1/2026, p.35).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Zaleplon capsule",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "note": "Preferred (Virginia PDL 10/1/2026, p.35).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.35 lists it as preferred; the stored PA claim is not from the PDL]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -227,15 +225,32 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "No orexin receptor antagonist appears on the PDL (checked pp.92-93). The PDL does not say it is a complete list, so classes it omits are typically covered through the state formulary, possibly with PA. Not a PDL-managed class; confirm with DMAS or the MCO.",
+      "preferredRestriction": "Service authorization required: Belsomra is not preferred (Virginia PDL 10/1/2026, p.35). The preferred non-benzodiazepine hypnotics are eszopiclone, zaleplon and zolpidem.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pp.92-93 searched); coverage outside the PDL unconfirmed",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Dayvigo (lemborexant)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.35).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Quviviq (daridorexant)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.35).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.35: Belsomra, Dayvigo and Quviviq are in the non-preferred column]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -414,15 +429,15 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "No orexin receptor antagonist appears on the PDL (checked pp.92-93). The PDL does not say it is a complete list, so classes it omits are typically covered through the state formulary, possibly with PA. Not a PDL-managed class; confirm with DMAS or the MCO.",
+      "preferredRestriction": "Service authorization required: Belsomra is not preferred (Virginia PDL 10/1/2026, p.35). Anthem marks it PA; QL.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pp.92-93 searched); coverage outside the PDL unconfirmed",
+      "tier": "State PDL Non-Preferred",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Virginia PDL 10/1/2026 p.35 lists Belsomra and Dayvigo in the non-preferred column; Anthem Cardinal Care NDC export eff. 10/1/2026 marks them PA; QL. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.35 lists Belsomra as non-preferred; Anthem Cardinal Care NDC export eff. 10/1/2026: Belsomra PA; QL]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -552,32 +567,30 @@
         "sigShort": "5 mg QHS PRN",
         "plainSig": "One small pill at bedtime when needed, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "Age limit (AL) and quantity limit (QL) printed; the limits are not stated in the PDL text. Controlled substance. No PA.",
+      "preferredRestriction": "PA only for age under 18 (Sentara list p.40). Quantity limit: 2 tablets a day at 5 mg. Controlled substance.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
-      "paRequired": [
+      "tier": "Generic",
+      "alternatives": [
         {
           "drug": "Eszopiclone tablet (Lunesta)",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "note": "PA only for age under 18; quantity limit 1 a day (Sentara list p.36). Preferred on the Virginia PDL (p.35).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Zaleplon capsule",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "note": "PA only for age under 18; quantity limit 1 a day (Sentara list p.40). Preferred on the Virginia PDL (p.35).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.40] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.36 prints only an under-18 age limit and a quantity limit; Virginia PDL 10/1/2026 v2 p.35 lists eszopiclone as preferred] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.40 prints only an under-18 age limit and a quantity limit; Virginia PDL 10/1/2026 v2 p.35 lists zaleplon as preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -588,7 +601,9 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "dora",
@@ -601,15 +616,15 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "No orexin receptor antagonist appears on the PDL (checked pp.92-93). The PDL does not say it is a complete list, so classes it omits are typically covered through the state formulary, possibly with PA. Not a PDL-managed class; confirm with DMAS or the MCO.",
+      "preferredRestriction": "Service authorization required: Belsomra is not preferred on the Virginia PDL (10/1/2026, p.35) and is not printed on Sentara's 10/26/2026 list.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pp.92-93 searched); coverage outside the PDL unconfirmed",
+      "tier": "State PDL: not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.35 lists Belsomra in the non-preferred column; not on Sentara Community formulary updated 10/26/2026]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -620,7 +635,8 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "sentara-community"
+      "payerId": "sentara-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "benzodiazepine",
@@ -693,29 +709,26 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Hydroxyzine HCl oral tablet",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "note": "Listed on Sentara's 10/26/2026 list with no requirements (p.108).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Hydroxyzine pamoate oral capsule",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "note": "Listed on Sentara's 10/26/2026 list with no requirements (p.108).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.108 lists hydroxyzine hcl oral tablet with no requirement; not a class on Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.108 lists hydroxyzine pamoate with no requirement; not a class on Virginia PDL 10/1/2026 v2]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -743,28 +756,26 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
-      "paRequired": [
+      "alternatives": [
         {
-          "drug": "Eszopiclone tablet (Lunesta)",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "drug": "Eszopiclone tablet (generic)",
+          "note": "Preferred; quantity and age limits (UHC list 10/1/2026, PDF p.156; Virginia PDL p.35). Brand Lunesta is not preferred.",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Zaleplon capsule",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "note": "Preferred; quantity and age limits (UHC list 10/1/2026, PDF p.156; Virginia PDL p.35).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.156 and Virginia PDL 10/1/2026 v2 p.35: generic eszopiclone and zaleplon are preferred with no PA]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -788,15 +799,15 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "No orexin receptor antagonist appears on the PDL (checked pp.92-93). The PDL does not say it is a complete list, so classes it omits are typically covered through the state formulary, possibly with PA. Not a PDL-managed class; confirm with DMAS or the MCO.",
+      "preferredRestriction": "PA required: UHC's 10/1/2026 list prints Belsomra with PA, quantity and age limits (PDF p.278), and the Virginia PDL lists it as not preferred (p.35).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pp.92-93 searched); coverage outside the PDL unconfirmed",
+      "tier": "Not preferred; service authorization required",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.278 prints Belsomra as not preferred with PA, QL, AL; Virginia PDL 10/1/2026 v2 p.35 lists it as not preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -807,7 +818,8 @@
         "va-medicaid-ffs-next11-2026-10"
       ],
       "lastReviewed": "2026-11-02",
-      "payerId": "uhc-community"
+      "payerId": "uhc-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "benzodiazepine",
@@ -827,13 +839,6 @@
       "alternatives": [
         {
           "drug": "Alprazolam tablet (generic; Xanax)",
-          "note": "Listed, QL; no PA (PDL p.16)",
-          "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Alprazolam orally disintegrating/dispersible tablet",
           "note": "Listed, QL; no PA (PDL p.16)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
@@ -880,21 +885,27 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Hydroxyzine HCl oral tablet",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "note": "Preferred; quantity limit (UHC list 10/1/2026, PDF p.79).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Hydroxyzine pamoate oral capsule",
+          "note": "Preferred; quantity limit (UHC list 10/1/2026, PDF p.52).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Alprazolam orally disintegrating/dispersible tablet",
           "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.83).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -902,7 +913,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.83: alprazolam dispersible tablet is not preferred with PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.79: preferred with a quantity limit and no PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.52: preferred with a quantity limit and no PA]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -930,20 +941,27 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred Drug List, no PA (PDL states no tiers)",
-      "alternatives": [],
-      "paRequired": [
+      "alternatives": [
         {
-          "drug": "Eszopiclone tablet (Lunesta)",
-          "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "drug": "Eszopiclone tablet (generic)",
+          "note": "Preferred; age limit and quantity limit.",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Zaleplon capsule",
+          "note": "Preferred; age limit and quantity limit.",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Lunesta (brand eszopiclone) tablet",
           "outcome": "pa",
-          "reason": "PA required (PA; AL; QL) (PDL p.93)",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -951,7 +969,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.93 (non-benzodiazepine GABA-receptor modulators). Preferred zolpidem tartrate tablet (Ambien line) carries AL; QL with no PA; chosen as the generic. Zolpidem ER and SL tablets are not on the PDL text. Ramelteon (Rozerem) and Silenor are not on the PDL text. Temazepam (Restoril, AL; QL, p.93) is a benzodiazepine hypnotic outside this class, so it is not listed. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): eszopiclone and zaleplon Preferred QL, no PA; Virginia PDL 10/1/2026 v2 p.35 preferred column] [Audit 2026-12-23: brand Lunesta is off Aetna's list] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Lunesta State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.35]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -975,15 +993,15 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "No orexin receptor antagonist appears on the PDL (checked pp.92-93). The PDL does not say it is a complete list, so classes it omits are typically covered through the state formulary, possibly with PA. Not a PDL-managed class; confirm with DMAS or the MCO.",
+      "preferredRestriction": "Service authorization required: not a preferred product (Virginia PDL 10/1/2026, p.35).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not on PDL text (pp.92-93 searched); coverage outside the PDL unconfirmed",
+      "tier": "State PDL Non-Preferred",
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL pp.92-93 (hypnotics). No DORA appears on the text layer. Reference drug in preferredAgent is for the class only, not a covered pick. Not treated as nonformulary because the document does not say it is complete. Verify with DMAS or the PDL rendered page before relying on this cell. [Sonnet check 2026-11-02: removed noCoveredAgent; absence on a PDL that does not claim completeness is not exclusion. Belsomra kept as the standard product, partial, restriction unconfirmed.] [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Belsomra State PDL Non-Preferred; Virginia PDL 10/1/2026 v2 p.35 lists it in the non-preferred column, so it is on the PDL] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026); Virginia PDL 10/1/2026 v2 p.35]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
@@ -1041,7 +1059,7 @@
           ]
         },
         {
-          "drug": "Clonazepam tablet (KlonoPIN)",
+          "drug": "Clonazepam tablet (generic)",
           "note": "Listed, no flags (PDL p.21)",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
@@ -1067,21 +1085,35 @@
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "Hydroxyzine HCl oral tablet",
-          "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "note": "Preferred on Aetna's own list (11/1/2026); quantity limit.",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
         },
         {
           "drug": "Hydroxyzine pamoate oral capsule",
+          "note": "Preferred on Aetna's own list (11/1/2026); quantity limit.",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Klonopin (brand clonazepam) tablet",
           "outcome": "pa",
-          "reason": "PA required (PDL p.16)",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Clonazepam orally disintegrating tablet",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ]
@@ -1089,7 +1121,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.16 (antianxiety agents, benzodiazepines) and p.21 (clonazepam). Preferred buspirone tablet is listed with no flags, chosen as the lowest-barrier non-controlled option. Benzodiazepines are controlled substances; QL printed without a numeric limit. Clorazepate and alprazolam ER are not on the PDL text. Diazepam rectal gel and nasal benzodiazepines (p.21) are not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): hydroxyzine HCl tablets and pamoate capsules Preferred QL, no PA] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Klonopin brand listed as State PDL Non-Preferred; the generic is Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): clonazepam dispersible tablets State PDL Non-Preferred]",
       "sourceIds": [
         "va-medicaid-ffs-next11-2026-10"
       ],
