@@ -9,6 +9,7 @@
 // Only reuse when the document is genuinely identical; say why in --note (appended to each
 // record's verificationNote). Records keep their sources and verification as checked. Prose that
 // names the source state blocks the export until reviewed (--allow-state-text).
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').slice(n.length + 3)

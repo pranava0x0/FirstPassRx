@@ -29,7 +29,11 @@ export function combine(metaDoc, stateDocs) {
       if (byId.has(guide.id)) throw new Error(`Guide ${guide.id} is in two state files`)
       byId.set(guide.id, guide)
     }
-  const ordered = metaDoc.guideOrder.filter((id) => byId.has(id))
+  // A listed guide with no state file means a file was not committed, or was lost: never drop it quietly.
+  const missing = metaDoc.guideOrder.filter((id) => !byId.has(id))
+  if (missing.length)
+    throw new Error(`${PARTS}/meta.json lists ${missing.length} guide(s) that no state file holds: ${missing.slice(0, 5).join(', ')}. Add the missing <ST>.json (git add it), or remove the ids from guideOrder.`)
+  const ordered = metaDoc.guideOrder
   const listed = new Set(ordered)
   // A guide added by hand to a state file, or by a merge of two branches, goes after the listed ones.
   const extra = [...byId.keys()].filter((id) => !listed.has(id)).sort()
@@ -42,18 +46,29 @@ function fromParts(root) {
   return serialize(combine(meta, stateFiles(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))))
 }
 
-/** 'current', 'stale' (safe to overwrite) or 'edited' (holds changes the state files do not). */
+/**
+ * Where formulary.json stands against the state files. 'current': they agree. 'stale': only the state
+ * files moved since it was written, so it can be replaced. 'edited': only formulary.json moved, so it can
+ * be saved. 'conflict': both moved (or there is no record), and either direction would lose work.
+ */
 export function formularyState(root = '.') {
   const text = read(join(root, FORMULARY))
   if (text === undefined) return 'stale'
-  if (text === fromParts(root)) return 'current'
-  return hash(text) === read(join(root, STAMP))?.trim() ? 'stale' : 'edited'
+  if (!existsSync(join(root, PARTS, 'meta.json'))) return 'edited' // the first split
+  const parts = fromParts(root)
+  if (text === parts) return 'current'
+  const stamp = read(join(root, STAMP))?.trim()
+  if (hash(text) === stamp) return 'stale'
+  return hash(parts) === stamp ? 'edited' : 'conflict'
 }
+
+export const CONFLICT = `${FORMULARY} and ${PARTS}/ have both changed (a hand edit plus a pull, merge or branch switch). Keep a copy of ${FORMULARY}, delete it, run "npm run formulary:assemble", then re-apply your edit.`
 
 export function assemble(root = '.') {
   const state = formularyState(root)
   if (state === 'edited')
     throw new Error(`${FORMULARY} holds edits that ${PARTS}/ does not. Run "npm run formulary:save" to keep them, or delete ${FORMULARY} to discard them.`)
+  if (state === 'conflict') throw new Error(CONFLICT)
   const text = fromParts(root)
   if (state === 'stale') writeFileSync(join(root, FORMULARY), text)
   writeFileSync(join(root, STAMP), hash(text) + '\n')
@@ -61,6 +76,12 @@ export function assemble(root = '.') {
 
 /** Writes the dataset to the state files, formulary.json and the stamp. */
 export function saveFormulary(data, root = '.') {
+  // Saving over state files that moved on would revert them and delete the states they added.
+  if (existsSync(join(root, FORMULARY))) {
+    const state = formularyState(root)
+    if (state === 'conflict') throw new Error(CONFLICT)
+    if (state === 'stale') throw new Error(`${FORMULARY} is out of date; run "npm run formulary:assemble" and re-apply`)
+  }
   const dir = join(root, PARTS)
   mkdirSync(dir, { recursive: true })
   const states = new Map()
@@ -82,7 +103,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [flag, ...rest] = process.argv.slice(2)
   if (rest.length || (flag && flag !== '--save' && flag !== '--check'))
     throw new Error('Usage: node scripts/formulary-files.mjs [--save|--check]')
-  if (flag === '--save') saveFormulary(JSON.parse(readFileSync(FORMULARY, 'utf8')))
+  if (flag === '--save') {
+    if (formularyState() === 'current') console.log('Nothing to save: the state files already match.')
+    else saveFormulary(JSON.parse(readFileSync(FORMULARY, 'utf8')))
+  }
   else if (flag === '--check') {
     if (formularyState() !== 'current') throw new Error(`${FORMULARY} and ${PARTS}/ disagree`)
   } else assemble()

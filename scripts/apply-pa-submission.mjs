@@ -9,6 +9,7 @@
 // every drug class, so one verified file fills that payer's "Send to" in all of its state's guides.
 // The reference is added to each guide (sourceIds are guide-scoped). Existing paSubmission values
 // that were verified per guide are left alone unless --overwrite is passed.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { writeValidatedFormulary } from './write-formulary.mjs'
 

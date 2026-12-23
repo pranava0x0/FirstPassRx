@@ -18,6 +18,7 @@
 //
 // Usage:  node scripts/archive-sources.mjs [--timeout=30000] [--only=<id-or-url-substring>]
 
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'

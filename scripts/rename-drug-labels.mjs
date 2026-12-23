@@ -7,6 +7,7 @@
 // list splits one item naming several products into one item per product, each keeping the item's
 // reason, note, outcome and sources. An entry may be { drug, reason|note } where the shared text
 // was true of only some of the products. No audit note is added to the record. A label already present in the same collection is merged away, never duplicated.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { FORMULARY, writeValidatedFormulary } from './write-formulary.mjs'

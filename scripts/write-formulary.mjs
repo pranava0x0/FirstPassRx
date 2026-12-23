@@ -4,13 +4,15 @@
 // original file is restored and the process exits non-zero, so a malformed import never lands.
 import { spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { FORMULARY, formularyState, saveFormulary } from './formulary-files.mjs'
+import { CONFLICT, FORMULARY, formularyState, saveFormulary } from './formulary-files.mjs'
 
 export { FORMULARY }
 
 export function writeValidatedFormulary(data) {
   // Writing over a stale copy would undo whatever the state files gained since it was assembled.
-  if (formularyState() === 'stale') throw new Error(`${FORMULARY} is out of date; run "npm run formulary:assemble" and re-apply`)
+  const state = formularyState()
+  if (state === 'conflict') throw new Error(CONFLICT)
+  if (state === 'stale') throw new Error(`${FORMULARY} is out of date; run "npm run formulary:assemble" and re-apply`)
   const original = readFileSync(FORMULARY, 'utf8')
   writeFileSync(FORMULARY, JSON.stringify(data, null, 2) + '\n')
   const check = spawnSync('npx', ['vitest', 'run', 'src/lib/formulary.test.ts', '-t', '__validate_only__', '--passWithNoTests'], { encoding: 'utf8' })

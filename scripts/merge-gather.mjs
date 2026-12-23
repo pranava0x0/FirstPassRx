@@ -11,6 +11,7 @@
 // A topic is merged only when EVERY payer has a record for EVERY class in it: validate()'s
 // count floor rejects partial guides, and a half-merged guide is worse than none (CLAUDE.md).
 // Topics that fall short are reported and skipped. Existing guide ids are never overwritten.
+import './fresh-formulary.mjs'
 import { writeValidatedFormulary } from './write-formulary.mjs'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
