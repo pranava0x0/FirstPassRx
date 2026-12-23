@@ -1040,3 +1040,7 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
 - **A ruled drug list reads with PyMuPDF's `page.find_tables()`** (Arizona AHCCCS: 1,488 rows, 30
   lines of reader). Try it before writing an x-position reader. After editing `source_rows.py`, run
   `sources:build`, then `sources:replay`, then `sources:build` again.
+- **The canonical dataset is `src/data/formulary/`, one file per state (2026-12-22).** This replaces
+  "`src/data/formulary.json` remains canonical" above: that file is now assembled and gitignored. After
+  `git pull` or a branch switch run `npm run formulary:assemble`; after a hand edit run
+  `npm run formulary:save`. See `docs/formulary-files.md`.
