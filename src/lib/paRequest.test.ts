@@ -450,6 +450,14 @@ describe('preferredNeedsPa', () => {
     ['No PA flag printed (unconfirmed PA convention); prior authorization required under a separately cited policy.', true],
     [undefined, false],
   ])('%s -> %s', (note, want) => expect(preferredNeedsPa(r(note))).toBe(want))
+  it('dataset: Aetna Illinois non-preferred picks need a request (PDL p.2)', () => {
+    const find = (g: string, c: string) =>
+      (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+        .find((x) => x.id === g)!.records.find((x) => x.payerId === 'aetna-better-health-il' && x.classId === c)!
+    expect(preferredNeedsPa(find('il-sleep-anxiety', 'dora'))).toBe(true)
+    expect(preferredNeedsPa(find('il-testosterone', 'testosterone'))).toBe(true)
+  })
+
   it('dataset: picks whose note says the drug itself has no PA are flagged false', async () => {
     const { default: raw } = await import('../data/formulary.json')
     const find = (g: string, p: string, c: string) =>
@@ -461,8 +469,6 @@ describe('preferredNeedsPa', () => {
     expect(preferredNeedsPa(find('ma-osteoporosis', 'masshealth', 'serm'))).toBe(false)
     expect(preferredNeedsPa(find('md-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
     expect(preferredNeedsPa(find('dc-osteoporosis', 'carefirst', 'rankl-inhibitor'))).toBe(false)
-    expect(preferredNeedsPa(find('il-sleep-anxiety', 'aetna-better-health-il', 'dora'))).toBe(false)
-    expect(preferredNeedsPa(find('il-testosterone', 'aetna-better-health-il', 'testosterone'))).toBe(false)
   })
   it('follows an explicit preferredPaRequired over the restriction text', () => {
     const brandOnly = 'The brand-name product carries "#" (brand requires PA); the generic tablet is covered without PA.'
@@ -709,6 +715,20 @@ it('reads a pick off the PDL as covered when the record says so, and Illinois No
   const pcsk9 = rec('il-lipids', 'aetna-better-health-il', 'pcsk9')
   expect(preferredPaItem(pcsk9)).toBeTruthy()
   for (const a of pcsk9.alternatives ?? []) expect(alternativeBarrier(a.note), a.drug).toBe('pa')
+})
+
+// "By medication" labels any pick that has a preferredRestriction "Plan restriction", so the sentence saying
+// the class is covered belongs in the tier and the verification note.
+it('keeps coverage statements out of preferredRestriction on Virginia fee-for-service off-PDL picks', () => {
+  const intentional = ['va-sleep-anxiety/va-medicaid-ffs/benzodiazepine']
+  const offPdl = (data as unknown as Formulary).guides.flatMap((g) =>
+    g.stateCode === 'VA'
+      ? g.records
+          .filter((r) => r.payerId === 'va-medicaid-ffs' && r.tier?.startsWith('Not a Virginia PDL class'))
+          .map((r) => ({ key: `${g.id}/${r.payerId}/${r.classId}`, restriction: r.preferredRestriction }))
+      : [])
+  expect(offPdl.length).toBeGreaterThan(intentional.length)
+  expect(offPdl.filter((r) => r.restriction).map((r) => r.key)).toEqual(intentional)
 })
 
 describe('an age or diagnosis approval is never "no PA"', () => {

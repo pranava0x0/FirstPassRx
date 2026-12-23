@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
-  onlyFillerAdded, insulinMarks, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
+  onlyFillerAdded, insulinMarks, deliveryOf, swallowedTabletOnly, oralGranules, looseCore, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
@@ -55,7 +55,7 @@ const NOISE = new Set(
     'injectable inj cream crea gel patch patches kit pen pens prefilled syringe syringes sosy soct soaj suer mis ' +
     'autoinjector injector auto vial inhaler inhalation aerosol aer powder spray nasal topical external transdermal ' +
     'subcutaneous intravenous intramuscular ophthalmic ophth vaginal rectal film chewable sprinkle packet pack pak ' +
-    'hfa mdi dpi diskus ellipta respimat generic generics brand branded preferred non nonpreferred only any all other ' +
+    'hfa mdi dpi diskus ellipta respimat handihaler generic generics brand branded preferred non nonpreferred only any all other ' +
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
     'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
@@ -75,7 +75,7 @@ for (const [cls, words] of Object.entries({
   topical: 'cream crea gel ointment oint lotion lotn foam topical external shampoo',
   vaginal: 'vaginal',
   insert: 'insert inserts',
-  inhal: 'inhaler inhalation aerosol aer hfa mdi dpi diskus ellipta respimat',
+  inhal: 'inhaler inhalation inh aerosol aer hfa mdi dpi diskus ellipta respimat',
   eye: 'ophthalmic ophth',
   nasal: 'nasal',
 })) for (const w of words.split(' ')) FORM_MAP[w] = cls
@@ -150,13 +150,15 @@ function parseTargets(text) {
       // a bare restriction code ("Latuda (lurasidone brand), QL") annotates the drug before it
       if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
       const k = nameKey(seg)
-      if (!k.core.size && k.mods.size && prevCore) {
-        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir })
+      const own = deliveryOf(seg)
+      // "nebulizer solution" after "levalbuterol HFA and" is that drug in another form
+      if (!k.core.size && (k.mods.size || own) && prevCore) {
+        out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir, own })
         continue
       }
       if (!k.core.size) continue
       prevCore = k.core
-      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir })
+      out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir, own })
     }
     return out
   }
@@ -164,7 +166,8 @@ function parseTargets(text) {
   // pure descriptors in parentheses ("(extended-release XL)", "(SR)", "(generic, IR capsule)") describe the primary drug
   for (const p of parens.flatMap((x) => split(x))) {
     const k = nameKey(p)
-    if (k.core.size) continue
+    // "(monohydrate/macrocrystals capsule)" describes the product; its form counts.
+    if ([...k.core].some((t) => t !== 'macrocrystal')) continue
     for (const t of primary) {
       if (!t.mods.size) k.mods.forEach((m) => t.mods.add(m))
       if (!t.forms.size) k.forms.forEach((m) => t.forms.add(m))
@@ -186,8 +189,17 @@ function parseTargets(text) {
   }
   // A chewable row answers only for a record that names the chewable.
   const chew = /\bchew/i.test(t)
-  for (const target of [...primary, ...(combined ? [combined] : [])]) target.chew = chew
-  return { primary, combined, fallback: build(parens.flatMap((p) => split(p))), nums: numberTokens(t) }
+  const sublingual = /\bsublingual\b/i.test(t)
+  const delivery = deliveryOf(t)
+  const fallback = build(parens.flatMap((p) => split(p)))
+  // A claim naming two devices or routes is checked form by form; otherwise the one it names applies to all.
+  const perForm = new Set(primary.map((x) => x.own).filter(Boolean)).size > 1
+  for (const target of [...primary, ...(combined ? [combined] : []), ...fallback]) {
+    Object.assign(target, { chew, sublingual, delivery: perForm ? (target.own ?? null) : delivery })
+    // a HandiHaler capsule is inhaled, so an inhalation listing answers it
+    if (delivery === 'handihaler' && target.forms.has('capsule')) target.forms = new Set([...target.forms, 'inhal'])
+  }
+  return { primary, combined, fallback, nums: numberTokens(t) }
 }
 
 // ---------------------------------------------------------------- source rows
@@ -235,12 +247,13 @@ function loadSource(url, index) {
         const heading = headingForm({ ...r, layout: d.layout })
         const keys = names.map((name) => inheritAuditForms(nameKey(name), original)).filter((k) => k.core.size)
           .map((k) => (heading && !k.forms.size ? { ...k, forms: new Set([heading]) } : k))
-        return { i, row: genericReference ? { ...r, genericReference } : r, keys, irListed: listsImmediate(original.ir, r.drug), chewOnly: chewableOnly(r.drug), facts: rowFacts(r) }
+        return { i, row: genericReference ? { ...r, genericReference } : r, keys, irListed: listsImmediate(original.ir, r.drug), chewOnly: chewableOnly(r.drug),
+          delivery: deliveryOf(r.drug), granules: oralGranules(r.drug), facts: rowFacts(r) }
       })
       const tokIndex = new Map()
       for (const r of rows)
         for (const k of r.keys)
-          for (const t of k.core) {
+          for (const t of new Set([...k.core, ...looseCore(k.core)])) {
             if (!tokIndex.has(t)) tokIndex.set(t, new Set())
             tokIndex.get(t).add(r.i)
           }
@@ -256,7 +269,13 @@ const subSet = (a, b) => [...a].every((x) => b.has(x))
 
 /** Rows of one source matching a target: tier 'exact' (same core+mods), 'form' (core same, mods differ), 'partial' (row has extra words). */
 function matchTarget(src, target) {
-  const toks = [...target.core]
+  const strict = matchNames(src, target, (core) => core)
+  return strict.exact.length || strict.form.length || strict.partial.length ? strict : matchNames(src, target, looseCore)
+}
+
+function matchNames(src, target, spell) {
+  const wanted = spell(target.core)
+  const toks = [...wanted]
   const rare = toks.reduce((best, t) => {
     const n = src.tokIndex.get(t)?.size ?? 0
     return best === null || n < best.n ? { t, n } : best
@@ -267,15 +286,21 @@ function matchTarget(src, target) {
   const partial = []
   for (const i of cand) {
     const r = src.rows[i]
+    // A HandiHaler claim is not answered by the Respimat, nor a nebulizer by an HFA inhaler.
+    if (target.delivery && r.delivery && target.delivery !== r.delivery) continue
+    if (r.granules && target.forms.has('topical')) continue
     let best = 0
     for (const k of r.keys) {
       if (!auditFormsCompatible(target.forms, k.forms) && !(target.mods.has('er') && openExtendedRelease(target.forms, k.mods, r.row.drug))) continue
       // "X IR & ER" lists both releases; an ER-only row cannot answer for an immediate-release claim.
       const ir = k.ir || r.irListed // of the row as written
       if (target.ir && !target.mods.size && !ir && (k.mods.has('er') || k.mods.has('dr'))) continue
-      const release = (eqSet(k.mods, target.mods) || (ir && k.mods.has('er') && [...target.mods].every((m) => m === 'er'))) && !(r.chewOnly && !target.chew)
-      if (eqSet(k.core, target.core) || onlyFillerAdded(target.core, k.core)) best = Math.max(best, release ? 3 : 2)
-      else if (subSet(target.core, k.core) && k.core.size - target.core.size <= 3) best = Math.max(best, 1)
+      const release = (eqSet(k.mods, target.mods) || (ir && k.mods.has('er') && [...target.mods].every((m) => m === 'er'))) && !(r.chewOnly && !target.chew) &&
+        !(target.sublingual && swallowedTabletOnly(r.row.drug))
+      let core = spell(k.core)
+      if (target.sublingual) core = new Set([...core].filter((t) => t !== 'sl' && t !== 'subl'))
+      if (eqSet(core, wanted) || onlyFillerAdded(wanted, core)) best = Math.max(best, release ? 3 : 2)
+      else if (subSet(wanted, core) && core.size - wanted.size <= 3) best = Math.max(best, 1)
     }
     if (best === 3) exact.push(r)
     else if (best === 2) form.push(r)
@@ -426,7 +451,8 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
           const narrowed = narrowByStrength(preferSolids(pick[1], target.forms), strengthsFor(target.core, drug, nums))
           if (narrowed.strengthMiss) miss = true
           if (target.forms.size) {
-            if (narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row))) formless = true
+            // a bare "Spiriva" row is the HandiHaler's: the Respimat rows are already set aside
+            if (target.delivery !== 'handihaler' && narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row, drug))) formless = true
             // the same product in the claimed form, listed by name, on any cited list
             if (pick[0] === 'exact' && !narrowed.strengthMiss && narrowed.some(r => r.keys.some(k => k.forms.size))) formNamed = true
           }

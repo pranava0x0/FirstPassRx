@@ -8,6 +8,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
+- **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
+  antipsychotic audit rows and some Idaho claims moved to ambiguous; records unchanged.
 - **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
   ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
   Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
@@ -75,8 +77,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
-- **(2026-12-23) Illinois Aetna Better Health's other "Non-Preferred, no PA printed" rows (ADHD, statin, ezetimibe and triptan alternatives; suvorexant and testosterone picks) still read as no barrier, unlike its `paRequired` and PCSK9 rows; reword them from PDL p.2.**
-- **Virginia Medicaid leftovers from the PR 61 record review.** (2026-12-23) Hydroxyzine PA missing on three benzodiazepine records; off-PDL fee-for-service rows lack a status; re-check the DOAC "confirm" note and the Zestril brand name on the lisinopril pick. **Impact: medium. Effort: low.** *Full text: archive.*
+- **Illinois Aetna `paRequired` rows still cite the "HFS convention".** (2026-12-23) Suvorexant and testosterone among them; cite the plan PDL page instead. Their page numbers follow October's PDL and `sources/` now holds November's. **Impact: low. Effort: low.**
+- **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
 - **Alternatives whose note states PA, step or a trial.** (2026-12-22) About 1,150 `alternatives`
@@ -88,12 +90,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   Authorization / Class Criteria apply". Settling them needs Nebraska Medicaid or its claims
   administrator to say whether a diagnosis, sex or dose limit needs a submitted request.
   **Impact: low. Effort: low.**
-- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22, WI, WV, ME and NE
-  adapalene done 2026-12-23) ID flags CC/PC codes as PA where the criteria apply only to
-  non-preferred drugs; MT misses age-conditional PA in the Limitations column. In
-  `audit-cells.mjs` matching: form and route words are ignored, "propionate", "HandiHaler" vs
-  "capsules" and "mixed amphetamine salts" miss, and "(..., biosimilar to X)" splits into a fake
-  name. **Impact: low. Effort: medium.**
+- **Row-reader gaps behind the remaining false audit flags.** (2026-12-22; most fixed 2026-12-23)
+  A brand row that states no route (ONZETRA XSAIL, a nasal powder) still answers a tablet claim,
+  and an ID preferred row with its own superscript PC reads as PA even where the criteria may ask
+  only for a diagnosis code (tadalafil). **Impact: low. Effort: medium.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
   `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
