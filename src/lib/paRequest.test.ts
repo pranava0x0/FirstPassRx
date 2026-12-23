@@ -443,6 +443,16 @@ describe('ICD-10 suggestions', () => {
       }
     expect([...unmapped]).toEqual([])
   })
+  // Long titles as printed in icd10cm_order_2027.txt (billable flag 1).
+  it('offers clopidogrel the disease codes, then old MI, past TIA or stroke and coronary stent', () => {
+    expect(icd10For('clopidogrel', 'Clopidogrel 75 mg tablet').map((o) => [o.code, o.label])).toEqual([
+      ['I25.10', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'],
+      ['I73.9', 'Peripheral vascular disease, unspecified'],
+      ['I25.2', 'Old myocardial infarction'],
+      ['Z86.73', 'Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits'],
+      ['Z95.5', 'Presence of coronary angioplasty implant and graft'],
+    ])
+  })
   it('records which official release the list was checked against', () => {
     expect(ICD10_RELEASE.version).toMatch(/FY20\d\d/)
     expect(ICD10_RELEASE.source).toMatch(/^https:\/\/www\.cms\.gov\//)
