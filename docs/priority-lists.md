@@ -158,8 +158,8 @@ Topics ranked by how many jurisdictions list one of their drugs as a priority ga
 | 3 | new topic: Cetirizine | 44 | 31 | 13 | 0 | 44 | 0 | Cetirizine (44) |
 | 4 | dermatology | 36 | 19 | 17 | 3 | 11 | 36 | Dupilumab (36); Clobetasol Propionate (17); Tretinoin (17); Fluticasone Propionate (11) |
 | 5 | pain | 31 | 14 | 17 | 17 | 31 | 17 | Acetaminophen (18); Gabapentin (17); Hydrocodone/Acetaminophen (17); Oxycodone Hcl (17) |
-| 6 | diabetes | 24 | 7 | 17 | 17 | 13 | 24 | Liraglutide (24); Dulaglutide (18); Tirzepatide (18); Empagliflozin (17) |
-| 7 | weight | 24 | 7 | 17 | 2 | 4 | 24 | Liraglutide (24); Tirzepatide (18); Semaglutide (17) |
+| 6 | diabetes | 24 | 7 | 17 | 17 | 13 | 24 | Liraglutide (24); Dulaglutide (18); Empagliflozin (17); Metformin Hcl (17) |
+| 7 | weight | 24 | 7 | 17 | 2 | 4 | 24 | Liraglutide (24); Semaglutide (17); Tirzepatide (17) |
 | 8 | new topic: Buprenorphine/Naloxone | 21 | 18 | 3 | 0 | 21 | 0 | Buprenorphine/Naloxone (21) |
 | 9 | nsaids | 21 | 9 | 12 | 5 | 20 | 0 | Aspirin (13); Ibuprofen (8); Meloxicam (4); Ketorolac (1) |
 | 10 | migraine | 21 | 4 | 17 | 0 | 0 | 21 | Galcanezumab (21); Rimegepant (17); Ubrogepant (17) |
@@ -259,9 +259,9 @@ Generic names with at least 50,000 claims in 2023.
 | Rank | Generic | Requests | Denial rate | Carriers | States with guides not mentioning it |
 |---|---|---:|---:|---:|---|
 | 1 | Semaglutide | 13,968 | 45.4% | 14 | None |
-| 2 | Tirzepatide | 4,802 | 61.5% | 13 | CT |
+| 2 | Tirzepatide | 4,802 | 61.5% | 13 | None |
 | 3 | Semaglutide (weight management) | 4,537 | 76.6% | 9 | None |
-| 4 | Tirzepatide (weight management) | 3,317 | 69.7% | 8 | CT |
+| 4 | Tirzepatide (weight management) | 3,317 | 69.7% | 8 | None |
 | 5 | Lisdexamfetamine | 3,266 | 54.0% | 5 | None |
 | 6 | Adalimumab | 2,370 | 13.5% | 10 | CT |
 | 7 | Cyclosporine (ophthalmic) | 1,973 | 27.7% | 5 | AK, AL, AR, AZ, CA, CO, CT, DC, FL, GA, ID, IL, IN, KY, LA, MA, MD, ME, MI, MN, MT, NC, NE, NM, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV |
@@ -435,7 +435,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 | Cetirizine | N/A | 23 | N/A |
 | Buprenorphine/Naloxone | N/A | 24 | N/A |
 | Lidocaine | N/A | 25 | N/A |
-| Tirzepatide | N/A | N/A | 2 |
 | Adalimumab | N/A | N/A | 6 |
 | Cyclosporine (ophthalmic) | N/A | N/A | 7 |
 | Dupilumab | N/A | N/A | 8 |

@@ -61,31 +61,47 @@
         "brand": "Wegovy",
         "genericAvailable": false,
         "strength": "0.25 mg/0.5 mL pen",
-        "sig": "0.25 mg subcutaneously once weekly (label starting dose; titrate per label)",
-        "sigShort": "0.25 mg weekly",
-        "plainSig": "One shot a week, starting at the lowest dose."
+        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
+        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
+        "plainSig": "One shot under the skin once a week; the dose goes up each month."
       },
-      "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed. The PDL p. 1 key scopes the GLP-1 class 'as indicated for Diabetes'.",
+      "preferredRestriction": "PA required. The state diagnosis list covers Wegovy for cardiovascular risk (MACE) or MASH, not weight loss alone; coverage for weight loss is not confirmed.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL",
+      "tier": "Not a PDL class; PA required, coverage for weight loss not confirmed",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Zepbound (tirzepatide)",
+          "outcome": "pa",
+          "reason": "PA and an obstructive sleep apnea diagnosis (G47.33) required (diagnosis list p. 7)",
+          "sourceIds": [
+            "ct-dss-dx-list-2027",
+            "ct-dss-pa-search-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "No weight-management GLP-1 (Wegovy, Zepbound, Saxenda) is printed on the PDL. PDL p. 1 key lists the GLP-1 class as 'Hypoglycemics-Incretin Mimetics/Enhancers (GLP-1 RA and combinations (as indicated for Diabetes))'. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Ozempic and Mounjaro are printed under diabetes and are not used here. The reference agent is a label starting dose, not a PDL pick. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+      "verificationNote": "No weight-management GLP-1 (Wegovy, Zepbound, Saxenda) is printed on the PDL. PDL p. 1 key lists the GLP-1 class as 'Hypoglycemics-Incretin Mimetics/Enhancers (GLP-1 RA and combinations (as indicated for Diabetes))'. The document does not state that weight-loss drugs are excluded, and coverage for weight loss is not confirmed. Ozempic and Mounjaro are printed under diabetes and are not used here. The reference agent is a label starting dose, not a PDL pick. [Review 2026-12-23: all pages searched by brand and generic; none printed.] [Audit 2026-12-23: the state diagnosis list (effective 1/1/2027) requires PA for Wegovy for MACE or MASH (oral Wegovy for MACE only) and for Zepbound for obstructive sleep apnea, and the drug search file lists both uses as non-preferred. No document read confirms or excludes coverage for weight loss alone, so the uncovered-class flag is removed.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-dx-list-2027",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-dx-list-2027",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-dx-list-2027",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "noCoveredAgent": true,
-      "payerId": "ct-medicaid"
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": true
     },
     {
       "classId": "aom-oral",
@@ -94,9 +110,9 @@
         "brand": null,
         "genericAvailable": true,
         "strength": "37.5 mg",
-        "sig": "1 tablet (37.5 mg) by mouth once daily before breakfast",
+        "sig": "37.5 mg by mouth once daily before breakfast or 1-2 hours after; some patients need only 18.75 mg; short-term use (label).",
         "sigShort": "37.5 mg QAM",
-        "plainSig": "One pill each morning."
+        "plainSig": "One pill each morning, for a few weeks."
       },
       "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed.",
       "boglActive": false,
@@ -106,18 +122,23 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "No oral anti-obesity agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) is printed on the PDL. Bupropion products are printed under antidepressants and are not weight-loss picks. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Phentermine 37.5 mg once daily before breakfast is the label dose; the PDL prints no strength for this class. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+      "verificationNote": "No oral anti-obesity agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) is printed on the PDL. Bupropion products are printed under antidepressants and are not weight-loss picks. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL'. Phentermine 37.5 mg once daily before breakfast is the label dose; the PDL prints no strength for this class. [Review 2026-12-23: all pages searched by brand and generic; none printed.] [Audit 2026-12-23: no exclusion of oral weight-loss drugs was found in the PDL, the diagnosis list or the PA criteria file, and no preferred status is given for one, so the uncovered-class flag is removed and coverage stays unconfirmed.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-dx-list-2027"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-dx-list-2027"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-dx-list-2027"
       ],
       "lastReviewed": "2026-12-23",
-      "noCoveredAgent": true,
       "payerId": "ct-medicaid"
     }
   ],
@@ -130,6 +151,24 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-dx-list-2027",
+      "label": "HUSKY Therapeutic Class ICD-10 Diagnosis List, effective 1/1/2027",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Therapuetic_List.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

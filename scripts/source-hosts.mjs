@@ -8,6 +8,8 @@ export const BROWSER_ONLY_HOSTS = [
   'massgeneralbrighamhealthplan.org',
   'medicaid.alabama.gov',
   'txvendordrug.com',
+  // Omits its intermediate certificate, so Node rejects the chain and curl completes it.
+  'cga.ct.gov',
 ]
 
 /** The page body is rendered client-side, so fetched HTML never contains the cited drug names. */

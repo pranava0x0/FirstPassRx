@@ -392,23 +392,30 @@
         {
           "drug": "Ciprofloxacin oral suspension (generic of Cipro)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required; the Cipro brand suspension is preferred over its generic (PDL p. 1 key, bold on p. 4)",
+          "reason": "Not preferred: PA required; the Cipro brand suspension is preferred over its generic (PDL p. 1 key, bold on p. 4; Provider Bulletin 2025-59, p. 2)",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 4 FLUOROQUINOLONES, ORAL: CIPRO SUSPENSION (bold), ciprofloxacin tablet and levofloxacin tablet are unshaded with no PA or step text. Bold marks a preferred brand whose generic equivalent is non-preferred (p. 1 legend); the pick is the tablet, so the bold rule does not apply to it. Moxifloxacin, ofloxacin and delafloxacin oral products are not printed (p. 7 lists ophthalmic only). 500 mg is the labeled tablet strength. [Review 2026-12-23: added the generic suspension, which the bold print makes a PA item]",
+      "verificationNote": "PDL p. 4 FLUOROQUINOLONES, ORAL: CIPRO SUSPENSION (bold), ciprofloxacin tablet and levofloxacin tablet are unshaded with no PA or step text. Bold marks a preferred brand whose generic equivalent is non-preferred (p. 1 legend); the pick is the tablet, so the bold rule does not apply to it. Moxifloxacin, ofloxacin and delafloxacin oral products are not printed (p. 7 lists ophthalmic only). 500 mg is the labeled tablet strength. [Review 2026-12-23: added the generic suspension, which the bold print makes a PA item] [Audit 2026-12-23: the PA rule for a non-preferred drug outside the 11 clinical PA classes is in Provider Bulletin 2025-59 p. 2, not the PDL.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pb2025-59",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pb2025-59",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pb2025-59",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -440,7 +447,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 6 NITROFURAN DERIVATIVES: nitrofurantoin macrocrystals capsules and nitrofurantoin mono-macro capsules are unshaded with no PA or step text. Not printed: sulfamethoxazole-trimethoprim (Bactrim), trimethoprim, fosfomycin, methenamine, Pivya, Orlynvah and Blujepa. 100 mg is the labeled capsule strength; the 5-day course is the label uncomplicated-UTI course.",
+      "verificationNote": "PDL p. 6 NITROFURAN DERIVATIVES: nitrofurantoin macrocrystals capsules and nitrofurantoin mono-macro capsules are unshaded with no PA or step text. Not printed: sulfamethoxazole-trimethoprim (Bactrim), trimethoprim, fosfomycin, methenamine, Pivya, Orlynvah and Blujepa. 100 mg is the labeled capsule strength; the label course is 7 days and the IDSA guideline course is 5 days. [Audit 2026-12-23: the label course is 7 days; 5 days is the IDSA guideline course, as the sig says.]",
       "sourceIds": [
         "ct-medicaid-pdl-2026-11"
       ],
@@ -471,9 +478,10 @@
       "alternatives": [
         {
           "drug": "Vancomycin 25 mg/mL solution (Firvanq)",
-          "note": "Preferred, no PA (PDL p. 1)",
+          "note": "Preferred, no PA (PDL p. 1). Write the generic: brand Firvanq is non-preferred in the state drug search file",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ]
         },
         {
@@ -484,18 +492,34 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Fidaxomicin (Dificid)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 1 ANTIBIOTICS, GI: VANCOMYCIN CAPSULE (ORAL), VANCOMYCIN 25 mg/mL SOLUTION (FIRVANQ) (ORAL), and METRONIDAZOLE TABLET (not capsule) are unshaded with no PA or step text. Fidaxomicin (Dificid) and Vowst are not printed. 125 mg is the labeled capsule strength.",
+      "verificationNote": "PDL p. 1 ANTIBIOTICS, GI: VANCOMYCIN CAPSULE (ORAL), VANCOMYCIN 25 mg/mL SOLUTION (FIRVANQ) (ORAL), and METRONIDAZOLE TABLET (not capsule) are unshaded with no PA or step text. Fidaxomicin (Dificid) and Vowst are not printed. 125 mg is the labeled capsule strength. [Audit 2026-12-23: fidaxomicin is non-preferred in the drug search file. The preferred vancomycin solution is the generic; brand Firvanq is non-preferred.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -510,6 +534,24 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

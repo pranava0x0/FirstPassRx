@@ -83,14 +83,14 @@
       "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Enbrel (etanercept) 50 mg/mL SureClick syringe",
+          "drug": "Enbrel (etanercept) 50 mg/mL SureClick pen or syringe",
           "note": "Preferred, no PA printed (PDL p. 4)",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
         },
         {
-          "drug": "Hadlima (adalimumab-bwwd) PushTouch syringe",
+          "drug": "Hadlima (adalimumab-bwwd) PushTouch pen or syringe",
           "note": "Preferred, no PA printed (PDL p. 4)",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
@@ -121,7 +121,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Unbranded adalimumab-adaz pen/syringe is printed on PDL p. 4 under Cytokine and CAM antagonists, TNF inhibitors, with no PA marker. The section header has no clinical-PA note. Strength is the label starting strength because the PDL prints no strength for the row. Golimumab and certolizumab are not printed and are not enumerated. Infliximab is printed as a 100 mg vial and may sit under the medical benefit. [Review 2026-12-23: the PDL prints no strength for the adalimumab-adaz row; 40 mg/0.4 mL is the label strength]",
+      "verificationNote": "Unbranded adalimumab-adaz pen/syringe is printed on PDL p. 4 under Cytokine and CAM antagonists, TNF inhibitors, with no PA marker. The section header has no clinical-PA note. Strength is the label starting strength because the PDL prints no strength for the row. Golimumab and certolizumab are not printed and are not enumerated. Infliximab is printed as a 100 mg vial and may sit under the medical benefit. [Review 2026-12-23: the PDL prints no strength for the adalimumab-adaz row; 40 mg/0.4 mL is the label strength] [Audit 2026-12-23: the Enbrel and Hadlima lines each name a pen and a syringe.]",
       "sourceIds": [
         "ct-medicaid-pdl-2026-11"
       ],
@@ -140,8 +140,8 @@
         "inn": "Ustekinumab-ttwe",
         "brand": "Pyzchiva",
         "genericAvailable": false,
-        "strength": "45 mg/0.5 mL syringe",
-        "sig": "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
+        "strength": "45 mg/0.5 mL syringe (Pyzchiva)",
+        "sig": "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg; use Selarsdi or Steqeyma vials, the Pyzchiva IV vial is not preferred), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
         "sigShort": "45 mg SC wk 0, 4, q12wk (PsO); IV then 90 mg q8wk (IBD)",
         "plainSig": "For psoriasis, two starting shots a month apart, then one every 3 months. For Crohn's or colitis, one IV infusion, then a shot every 8 weeks."
       },
@@ -162,6 +162,22 @@
           "note": "Preferred, no PA printed (PDL p. 4)",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Selarsdi (ustekinumab-aekn) 130 mg/26 mL IV vial (induction)",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10"
+          ]
+        },
+        {
+          "drug": "Steqeyma (ustekinumab-stba) 130 mg/26 mL IV vial (induction)",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10"
           ]
         }
       ],
@@ -221,19 +237,46 @@
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
+        },
+        {
+          "drug": "Pyzchiva 130 mg/26 mL IV vial (induction)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026). Selarsdi and Steqeyma 130 mg IV vials are preferred (PDL p. 4)",
+          "sourceIds": [
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Stelara (ustekinumab)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026)",
+          "sourceIds": [
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 4 prints 'Cytokine & CAM antagonists, IL-17 antagonist agents: All agents require Clinical PA', which covers secukinumab, ixekizumab, bimekizumab and brodalumab as a class statement (no drug names printed under the heading). IL-23 and IL-12/IL-23 section lists Pyzchiva, Selarsdi and Steqeyma with no PA marker. Guselkumab, risankizumab and tildrakizumab are not printed; the PDL bulletin (p. 1) applies clinical PA to non-preferred agents in the Cytokine and CAM antagonists class. Pyzchiva is the pick because it is the first listed IL-23 biosimilar; the PDL does not rank by price. [Review 2026-12-23: split the combined PA entries into one per drug; the p. 4 IL-17 line and the p. 1 bulletin box were checked on the rendered pages]",
+      "verificationNote": "PDL p. 4 prints 'Cytokine & CAM antagonists, IL-17 antagonist agents: All agents require Clinical PA', which covers secukinumab, ixekizumab, bimekizumab and brodalumab as a class statement (no drug names printed under the heading). IL-23 and IL-12/IL-23 section lists Pyzchiva, Selarsdi and Steqeyma with no PA marker. Guselkumab, risankizumab and tildrakizumab are not printed; the PDL bulletin (p. 1) applies clinical PA to non-preferred agents in the Cytokine and CAM antagonists class. Pyzchiva is the pick because it is the first listed IL-12/23 (ustekinumab) biosimilar; the PDL does not rank by price. [Review 2026-12-23: split the combined PA entries into one per drug; the p. 4 IL-17 line and the p. 1 bulletin box were checked on the rendered pages] [Audit 2026-12-23: the Pyzchiva IV vial is non-preferred on the IL-23 form and the drug search file, so IV induction uses Selarsdi or Steqeyma vials. Stelara is non-preferred. Ustekinumab is an IL-12/23 product.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -286,19 +329,43 @@
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
+        },
+        {
+          "drug": "Xeljanz (brand tofacitinib) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        },
+        {
+          "drug": "Tofacitinib ER (Xeljanz XR)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Tofacitinib 5 mg and 10 mg tablet is printed on PDL p. 4 under Cytokine and CAM antagonists, JAK inhibitor agents, with no PA marker. Otezla IR tablet and starter packs are printed under miscellaneous antagonists. Rinvoq, Olumiant and Sotyktu are not printed; the p. 1 bulletin box applies clinical PA to agents outside the preferred list in this class. Strength is the RA label starting dose. [Review 2026-12-23: generic tofacitinib 5 mg tablets are in the CMS NADAC file dated 2026-12-23, so genericAvailable stays true]",
+      "verificationNote": "Tofacitinib 5 mg and 10 mg tablet is printed on PDL p. 4 under Cytokine and CAM antagonists, JAK inhibitor agents, with no PA marker. Otezla IR tablet and starter packs are printed under miscellaneous antagonists. Rinvoq, Olumiant and Sotyktu are not printed; the p. 1 bulletin box applies clinical PA to agents outside the preferred list in this class. Strength is the RA label starting dose. [Review 2026-12-23: generic tofacitinib 5 mg tablets are in the CMS NADAC file dated 2026-12-23, so genericAvailable stays true] [Audit 2026-12-23: brand Xeljanz and Xeljanz XR are non-preferred; generic immediate-release tofacitinib is preferred.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -313,6 +380,33 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-il23-form-2026-10",
+      "label": "Connecticut Medicaid IL-23 and IL-12/23 agents clinical PA form, 10/19/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=IL23_1223_form.pdf&URI=Forms/IL23_1223_form.pdf",
+      "effectiveDate": "2026-10-19",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
