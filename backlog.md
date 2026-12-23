@@ -194,8 +194,7 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   "Across states" are in the main chunk (736 kB); load them with `React.lazy` as By state is. (4) The plan's-pick line offers class
   alternatives that are often another route or device (inhaler to nebulizer): filter to the looked-up product's form
   when the labels say it. (5) `planDocuments` groups a plan by the first URL it loaded; 18 of 120 plans cite more than
-  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (7) No test checks that
-  every `formularyUrl`, reference and law link is http(s). (8) Back and forward restore only the By state lane.
+  one. (6) Generic Adderall XR and generic Mydayis share one entry (`dropReferenceBrand`). (8) Back and forward restore only the By state lane.
   (9) California's standard PA form link returned 403 to a script: open it in a browser and confirm. (10) Gold-card
   entries have no `appliesTo` text, so the page gives a general line about self-funded and Medicare plans.
   (11) `statesPaRequired`: a tier "Not on PDL" with restriction "PA required" would read as unconfirmed (no record
