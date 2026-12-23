@@ -65,7 +65,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
   happening, run it by hand. **Impact: high. Effort: low.**
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
-  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/research/generic-switch-audit.md).
+  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
 - **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
   `statin` entries cite a document that does not support them; the Washington bone-density link is
   dead (404). Not verified: the CGRP neurologist claim, the GLP-1 A1c 7.0-7.5 claim, the weight-loss
