@@ -437,3 +437,34 @@ print(json.dumps(rows))`, join(root, 'scripts')], { encoding: 'utf8' })
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('a strengths column narrows rows that share a drug name', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-strengths-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/pdl.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'nm-example', stateCode: 'NM', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'opioid', verification: 'verified', tier: 'Preferred',
+          preferredAgent: { inn: 'fentanyl 25 mcg/hr' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature, layout: 'newmexico-pdl-mupdf', rows: [
+      { drug: 'fentanyl (transdermal)', strengths: '12 mcg/hr patch; 25 mcg/hr patch', flags: [], notes: 'Preferred', raw: 'preferred row' },
+      { drug: 'fentanyl (transdermal)', strengths: '37.5 mcg/hr patch', flags: ['PA'], notes: 'Non-preferred (requires prior authorization)', raw: 'non-preferred row' },
+    ] }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=NM', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const check = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks[0]
+    assert.equal(check.status, 'OK', JSON.stringify(check))
+    assert.deepEqual(check.matched.map((row) => row.raw), ['preferred row'])
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})

@@ -212,6 +212,13 @@ rows as "Non-preferred (requires prior authorization)" with flag PA, and each ha
   supplies, the p.35 bipolar step-order chart) are not rows and are listed in
   `stats["skipped_lines"]`. The Dosage Consolidation List (pp.54-58) and pain policy are skipped.
   The source repeats 3 lines, so distinct rows are 3,787 of 3,790.
+- **`newmexico-pdl-mupdf`** (NM Medicaid PDL effective 2027-01-01): ruled tables, "Preferred product" or
+  "Non-preferred product" | strengths and forms | Notes, under a 13pt class heading. Strengths are stored
+  in `strengths`, which the audit reads when it narrows rows. A preferred row has PA only when its Notes
+  cell says so ("PA if age ≥ 18", on four tretinoin rows, is the only note in this edition); an unread
+  note stops the run. Lower-case names with a brand in parentheses are generics. 2,361 rows on pp.5-145.
+  The source lists diazepam intensol as both preferred and non-preferred (p.47). The July 2026 edition has
+  a different layout and is not read by this reader.
 
 The Vermont PDL still goes through generic `pdlcols` and is not right: about 4,500 of its 9,335 rows are
 PA-criteria prose, column captions ("(PA required)") or bullets read as drugs.

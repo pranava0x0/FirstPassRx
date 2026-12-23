@@ -9,11 +9,12 @@ export function CashBlock({ labels }: { labels: string[] }) {
   const rows = new Map<string, { vendor: string; price: string; quantity: string; date: string | null; url: string; note?: string | null }>()
   for (const label of labels) {
     if (!hasCashLinkRule(label)) continue
-    const g = goodRxPrice(label)
-    const c = costPlusPrice(label)
+    // The label is also the strength: one that names another strength gets that strength's price or none.
+    const g = goodRxPrice(label, label)
+    const c = costPlusPrice(label, label)
     const captured = pricesCapturedAt(label)
-    if (g) rows.set(`g${g.price}${g.quantity}`, { vendor: 'GoodRx', price: money(g.price), quantity: g.quantity, date: g.capturedAt ?? captured, url: goodRxUrl(label), note: cashNote(label) })
-    const cpUrl = costPlusUrl(label)
+    if (g) rows.set(`g${g.price}${g.quantity}`, { vendor: 'GoodRx', price: money(g.price), quantity: g.quantity, date: g.capturedAt ?? captured, url: goodRxUrl(label, label), note: g.quantity === goodRxPrice(label)?.quantity ? cashNote(label) : null })
+    const cpUrl = costPlusUrl(label, label)
     if (c && cpUrl) rows.set(`c${c.price}${c.quantity}`, { vendor: 'Cost Plus Drugs', price: money(c.price), quantity: c.quantity, date: c.capturedAt ?? captured, url: cpUrl })
   }
   return (

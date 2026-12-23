@@ -1,0 +1,424 @@
+{
+  "id": "ct-immunology",
+  "label": "CT · Rheumatoid arthritis, psoriasis and IBD biologics",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "immunology",
+  "topic": "Rheumatoid arthritis, psoriasis and IBD biologics",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "tnf-inhibitor",
+      "name": "TNF inhibitors",
+      "shortName": "TNF",
+      "plainName": "TNF blocker (Humira type)",
+      "description": "Adalimumab and biosimilars (Humira, Hadlima, Hyrimoz, Cyltezo, Yusimry, Simlandi, Amjevita, unbranded adalimumab-adaz/-fkjp/-aacf), etanercept (Enbrel, Erelzi, Eticovo), certolizumab (Cimzia), golimumab (Simponi). Infliximab is infusion/medical benefit.",
+      "plainDescription": "A shot for rheumatoid arthritis, psoriasis, psoriatic arthritis or Crohn's/colitis.",
+      "indication": "RA, PsA, AS, psoriasis, Crohn's, UC",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "il17-il23",
+      "name": "IL-17 and IL-23 inhibitors",
+      "shortName": "IL-17/23",
+      "plainName": "IL-17 or IL-23 blocker",
+      "description": "Secukinumab (Cosentyx), ixekizumab (Taltz), bimekizumab (Bimzelx), brodalumab (Siliq); guselkumab (Tremfya), risankizumab (Skyrizi), tildrakizumab (Ilumya), ustekinumab and biosimilars (Stelara, Wezlana, Selarsdi, Pyzchiva, Otulfi, Imuldosa, Yesintek, Steqeyma).",
+      "plainDescription": "A shot for psoriasis, psoriatic arthritis or Crohn's/colitis.",
+      "indication": "Psoriasis, PsA, Crohn's, UC",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "jak-inhibitor",
+      "name": "Oral JAK inhibitors",
+      "shortName": "JAK",
+      "plainName": "JAK inhibitor pill",
+      "description": "Tofacitinib (Xeljanz, XR), upadacitinib (Rinvoq), baricitinib (Olumiant) for RA/PsA/UC; deucravacitinib (Sotyktu, TYK2) for psoriasis; apremilast (Otezla, PDE4) as an oral psoriasis alternative.",
+      "plainDescription": "A daily pill for rheumatoid arthritis, psoriasis or colitis.",
+      "indication": "RA, PsA, UC, psoriasis",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "tnf-inhibitor",
+      "preferredAgent": {
+        "inn": "Adalimumab-adaz pen",
+        "brand": null,
+        "genericAvailable": false,
+        "strength": "40 mg/0.4 mL",
+        "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
+        "sigShort": "40 mg SC q2wk (per indication)",
+        "plainSig": "A shot every 2 weeks; starting doses depend on the condition."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Enbrel (etanercept) 50 mg/mL SureClick pen or syringe",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Hadlima (adalimumab-bwwd) PushTouch pen or syringe",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Humira 40 mg/0.8 mL syringe",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Humira (CF) pen 40 mg/0.4 mL",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Infliximab 100 mg vial",
+          "note": "Preferred, no PA printed (PDL p. 4); infusion, may sit under the medical benefit",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Unbranded adalimumab-adaz pen/syringe is printed on PDL p. 4 under Cytokine and CAM antagonists, TNF inhibitors, with no PA marker. The section header has no clinical-PA note. Strength is the label starting strength because the PDL prints no strength for the row. Golimumab and certolizumab are not printed and are not enumerated. Infliximab is printed as a 100 mg vial and may sit under the medical benefit. [Review 2026-12-23: the PDL prints no strength for the adalimumab-adaz row; 40 mg/0.4 mL is the label strength] [Audit 2026-12-23: the Enbrel and Hadlima lines each name a pen and a syringe.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "il17-il23",
+      "preferredAgent": {
+        "inn": "Ustekinumab-ttwe",
+        "brand": "Pyzchiva",
+        "genericAvailable": false,
+        "strength": "45 mg/0.5 mL syringe (Pyzchiva)",
+        "sig": "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg; use Selarsdi or Steqeyma vials, the Pyzchiva IV vial is not preferred), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
+        "sigShort": "45 mg SC wk 0, 4, q12wk (PsO); IV then 90 mg q8wk (IBD)",
+        "plainSig": "For psoriasis, two starting shots a month apart, then one every 3 months. For Crohn's or colitis, one IV infusion, then a shot every 8 weeks."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Selarsdi (ustekinumab-aekn) 45 mg/0.5 mL syringe",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Steqeyma (ustekinumab-stba) 45 mg/0.5 mL syringe",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Selarsdi (ustekinumab-aekn) 130 mg/26 mL IV vial (induction)",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10"
+          ]
+        },
+        {
+          "drug": "Steqeyma (ustekinumab-stba) 130 mg/26 mL IV vial (induction)",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Cosentyx (secukinumab)",
+          "outcome": "pa",
+          "reason": "Clinical PA required: the PDL says all IL-17 antagonist agents require it (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Taltz (ixekizumab)",
+          "outcome": "pa",
+          "reason": "Clinical PA required: the PDL says all IL-17 antagonist agents require it (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Bimzelx (bimekizumab)",
+          "outcome": "pa",
+          "reason": "Clinical PA required: the PDL says all IL-17 antagonist agents require it (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Siliq (brodalumab)",
+          "outcome": "pa",
+          "reason": "Clinical PA required: the PDL says all IL-17 antagonist agents require it (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Tremfya (guselkumab)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Skyrizi (risankizumab)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Ilumya (tildrakizumab)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Pyzchiva 130 mg/26 mL IV vial (induction)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026). Selarsdi and Steqeyma 130 mg IV vials are preferred (PDL p. 4)",
+          "sourceIds": [
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Stelara (ustekinumab)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026)",
+          "sourceIds": [
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 4 prints 'Cytokine & CAM antagonists, IL-17 antagonist agents: All agents require Clinical PA', which covers secukinumab, ixekizumab, bimekizumab and brodalumab as a class statement (no drug names printed under the heading). IL-23 and IL-12/IL-23 section lists Pyzchiva, Selarsdi and Steqeyma with no PA marker. Guselkumab, risankizumab and tildrakizumab are not printed; the PDL bulletin (p. 1) applies clinical PA to non-preferred agents in the Cytokine and CAM antagonists class. Pyzchiva is the pick because it is the first listed IL-12/23 (ustekinumab) biosimilar; the PDL does not rank by price. [Review 2026-12-23: split the combined PA entries into one per drug; the p. 4 IL-17 line and the p. 1 bulletin box were checked on the rendered pages] [Audit 2026-12-23: the Pyzchiva IV vial is non-preferred on the IL-23 form and the drug search file, so IV induction uses Selarsdi or Steqeyma vials. Stelara is non-preferred. Ustekinumab is an IL-12/23 product.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-il23-form-2026-10",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "jak-inhibitor",
+      "preferredAgent": {
+        "inn": "Tofacitinib",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "RA/PsA: 5 mg twice daily. Ulcerative colitis: 10 mg twice daily for 8 weeks (one 10 mg tablet per dose), then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
+        "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Otezla (apremilast) tablet and starter pack",
+          "note": "Preferred, no PA printed (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Rinvoq (upadacitinib)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Olumiant (baricitinib)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Sotyktu (deucravacitinib)",
+          "outcome": "pa",
+          "reason": "Not printed as preferred; clinical PA applies to Cytokine and CAM antagonists outside the preferred list (PDL p. 1)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Xeljanz (brand tofacitinib) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        },
+        {
+          "drug": "Tofacitinib ER (Xeljanz XR)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Tofacitinib 5 mg and 10 mg tablet is printed on PDL p. 4 under Cytokine and CAM antagonists, JAK inhibitor agents, with no PA marker. Otezla IR tablet and starter packs are printed under miscellaneous antagonists. Rinvoq, Olumiant and Sotyktu are not printed; the p. 1 bulletin box applies clinical PA to agents outside the preferred list in this class. Strength is the RA label starting dose. [Review 2026-12-23: generic tofacitinib 5 mg tablets are in the CMS NADAC file dated 2026-12-23, so genericAvailable stays true] [Audit 2026-12-23: brand Xeljanz and Xeljanz XR are non-preferred; generic immediate-release tofacitinib is preferred.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-il23-form-2026-10",
+      "label": "Connecticut Medicaid IL-23 and IL-12/23 agents clinical PA form, 10/19/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=IL23_1223_form.pdf&URI=Forms/IL23_1223_form.pdf",
+      "effectiveDate": "2026-10-19",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
