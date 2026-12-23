@@ -353,6 +353,8 @@ Relative links are written from the repository root.
   Do not re-gather the same archive or choose a variant. See data-sources.md for the exact seam.
   **Still blocked (2026-12-22):** version 38 (effective 2026-12-01, sha256 `51f6135f30ec…`)
   lists the same two NDCs both ways. Only Aetna or the file's publisher can fix it.
+  **2026-12-23:** the reader no longer refuses the file (commit 231bedc4): it keeps both readings and
+  marks the rows holding either NDC for review. v38 fetched again the same day, same hash.
 - **Virginia Medicaid leftovers from the PR 61 record review.** (2026-12-23) Hydroxyzine shows no
   PA on the Aetna, Sentara and UnitedHealthcare benzodiazepine records, but the audit reads a PA row
   for it (p. 16); fix with the alternative-only picks. Fee-for-service rows for classes the PDL does
@@ -1755,3 +1757,12 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   excerpt cannot satisfy initial-policy readiness. Dataset guard covers every labeled clause;
   Illinois LAI checked live at mobile/desktop and its two-page PDF independently read. A full
   renewal workflow and unlabeled conditional policy branches still need separate curation.
+
+- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
+  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
+  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
+  because their labels have not been checked against the FY2027 order file. Download
+  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
+  the same test the other codes have.
+  **Done 2026-12-23:** all five codes confirmed billable in `icd10cm_order_2027.txt`; I25.2, Z86.73 and
+  Z95.5 added to `src/lib/icd10.ts` with a test. See data-sources.md.
