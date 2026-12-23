@@ -6,6 +6,7 @@ import aliases from '../data/generated/medication-aliases.json'
 import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
 import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { statesPaRequired } from './paRequest'
 import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
 import { OUTCOME_ORDER, buildMedMap, cellFor, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
@@ -200,6 +201,13 @@ describe('status of one plan', () => {
     })
     expect(uhc(g, DOVATO).status).toBe('alternative')
     expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
+  })
+  it('a pick tiered "Not on PDL" whose restriction states PA is a PA, not an unknown', () => {
+    for (const tier of ['Not on PDL', 'Not listed on PDL', 'Not on the retail PDL']) {
+      const g = tnWith((r) => { r.tier = tier; r.preferredRestriction = 'PA required' })
+      expect(statesPaRequired(g.getRecord('uhc-tn', 'hiv-art')!), tier).toBe(true)
+      expect(uhc(g).status, tier).toBe('pa')
+    }
   })
   it('an alternative whose own note states PA or step is a barrier, with the note as the reason', () => {
     const alt = (note: string) =>
