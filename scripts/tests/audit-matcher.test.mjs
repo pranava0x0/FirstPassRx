@@ -143,6 +143,9 @@ test('a form or route word decides which listing answers', () => {
     { drug: 'Fluticasone Diskus', rows: [['fluticasone Diskus'], ['fluticasone HFA', ['PA']]], status: 'OK' },
     // the nebulizer heading states the form of a row that names none
     { drug: 'Levalbuterol inhalation solution', note: 'PA required', rows: [['levalbuterol', ['PA'], { section: 'Inhaled: Nebulizers' }], ['levalbuterol HFA', ['PA']]], status: 'OK' },
+    // known-bad and known-good under one nebulizer heading
+    { drug: 'Albuterol sulfate oral syrup', rows: [['albuterol sulfate', [], { section: 'Inhaled: Nebulizers' }]], status: 'AMBIGUOUS' },
+    { drug: 'Albuterol sulfate nebulizer solution', rows: [['albuterol sulfate', [], { section: 'Inhaled: Nebulizers' }]], status: 'OK' },
     { drug: 'Budesonide Respules (nebulizer)', rows: [['budesonide Respules']], status: 'OK' },
     { drug: 'Spiriva HandiHaler', rows: [['SPIRIVA RESPIMAT', ['PA']]], status: 'NOT_FOUND' },
     { drug: 'Spiriva HandiHaler', rows: [['SPIRIVA (tiotropium)']], status: 'OK' },

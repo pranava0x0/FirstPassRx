@@ -209,8 +209,10 @@ const ORAL_SOLID = new Set(['tablet', 'capsule', 'oral'])
  * A row that names no form is a list's ordinary listing of the drug. It can answer for a tablet or
  * capsule, unless its heading is another route or it prints a liquid or percent strength.
  */
-export function formlessRowAnswers(claimedForms, row) {
-  if (claimedForms.has('liquid') && deliveryOf(`${row.section ?? ''} ${row.subsection ?? ''} ${row.raw ?? ''}`) === 'nebulizer') return true
+export function formlessRowAnswers(claimedForms, row, claim = '') {
+  // A nebulizer heading states the form for an inhaled claim only, never for a syrup or other oral liquid.
+  const inhaled = (claimedForms.has('inhal') || /nebuli|inhalation/i.test(claim)) && !/\b(?:oral|syrup|elixir|suspension)\b/i.test(claim)
+  if (inhaled && claimedForms.has('liquid') && deliveryOf(`${row.section ?? ''} ${row.subsection ?? ''} ${row.raw ?? ''}`) === 'nebulizer') return true
   const solid = [...claimedForms].every((f) => ORAL_SOLID.has(f)) && (claimedForms.has('tablet') || claimedForms.has('capsule'))
   return solid && !NON_ORAL_RE.test(`${row.section ?? ''} ${row.drug ?? ''}`) && !/%|\/\s*\d*\s*ml\b/i.test(row.drug ?? '')
 }
