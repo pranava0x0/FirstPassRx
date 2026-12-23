@@ -3050,7 +3050,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-12-22',
   },
   {
-    matches: /^(?!\s*zioptan)(?!.*\bbrand\b).*\btafluprost\b/i,
+    matches: /^(?!\s*zioptan)(?!.*(\bbrand\b|travoprost|bimatoprost|latanoprost|timolol)).*\btafluprost\b/i,
     goodRxSlug: 'tafluprost',
     costPlusPath: 'tafluprost-pf-0_0015-carton-of-solution-containers-10-zioptan',
     costPlusPrice: { price: 43.15, quantity: '30 doses, 0.0015% single-use containers' },

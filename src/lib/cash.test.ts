@@ -802,3 +802,10 @@ describe('gout, leukotriene, glaucoma, MRA and dementia cash rules', () => {
     expect(goodRxPrice(name, name)).toBeNull()
   })
 })
+
+describe('a listing that names several glaucoma drugs', () => {
+  it('shows no single product price', () => {
+    expect(costPlusPrice('travoprost (generic), tafluprost, ZIOPTAN (tafluprost), ZOLYMBUS (bimatoprost)')).toBeNull()
+    expect(costPlusPrice('Tafluprost 0.0015% ophthalmic solution')).not.toBeNull()
+  })
+})
