@@ -504,3 +504,38 @@ test('Connecticut rows answer dose limits and bold-brand generics, not unprinted
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('class-wide criteria and a State PDL non-preferred tier are read into PA claims', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-class-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const url = 'https://example.com/list.json'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'va-example', stateCode: 'VA', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'ace', verification: 'verified', tier: 'Preferred',
+          preferredAgent: { inn: 'Lisinopril Rx tablet' }, preferredRestriction: 'PA applies under age 6',
+          paRequired: [{ drug: 'Captopril tablet', outcome: 'pa', reason: 'PA required' }],
+          alternatives: [{ drug: 'Moexipril tablet', note: 'covered, no PA' }],
+          coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    const tier = 'State PDL Non-Preferred'
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature, layout: 'formularynavigator-json', rows: [
+      { drug: 'lisinopril tablet', flags: [], notes: 'Preferred', tier: 'Preferred', raw: 'lisinopril', classCriteria: true },
+      { drug: 'captopril tablet', flags: [], notes: '', tier, raw: 'captopril' },
+      { drug: 'moexipril tablet', flags: [], notes: '', tier, raw: 'moexipril' },
+    ] }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=VA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    assert.deepEqual(checks.map((c) => c.status), ['AMBIGUOUS', 'OK', 'FLAG_MISMATCH'], JSON.stringify(checks))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})

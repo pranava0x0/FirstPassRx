@@ -58,7 +58,7 @@ const NOISE = new Set(
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
     'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
-    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d').split(' '),
+    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -307,6 +307,12 @@ function evalRow(claim, r, ctx = {}) {
     if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
     return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
   }
+  // Virginia's Medicaid PDL (p.1): "Non-preferred drugs require a SA". An MCO export names that tier
+  // without setting its own PA flag on the product.
+  if (ctx.layout === 'formularynavigator-json' && r.row.tier === 'State PDL Non-Preferred' && !f.hasPa && !f.step) {
+    if (claim.expect === 'pa') return { status: 'OK', reason: 'State PDL non-preferred: service authorization required by the statewide PDL' }
+    if (claim.expect === 'covered-nopa') return { status: 'FLAG_MISMATCH', reason: 'record says no PA; the row is State PDL non-preferred, which needs service authorization' }
+  }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
     // UHC commercial PDL key (p.5): tier E "may be excluded from coverage or subject to Prior
@@ -317,6 +323,7 @@ function evalRow(claim, r, ctx = {}) {
     // Connecticut's dose limits sit on a separate Optimal Dose List, not on the PDL row.
     if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'connecticut-pdl-mupdf' && claimsOnlyDoseLimitPa(txt))
       return { status: 'OK', reason: 'listed with no PA; the daily-count PA the record states is not printed on this list' }
+    if (!f.hasPa && !f.step && f.classCriteria) return { status: 'AMBIGUOUS', reason: 'the class heading has clinical criteria or step therapy; read the source to confirm it applies' }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
     if (f.ageCond && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}") but record states PA without an age` }
     if (f.qtyCond && !saysQty(txt)) return { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}")` }
