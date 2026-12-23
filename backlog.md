@@ -69,6 +69,12 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   reader/matcher faults. Aetna Better Health of Illinois's legend does not say a not-preferred drug
   needs PA: its PA items rest on the list's column and say no PA code is printed; cite an HFS or plan
   rule if one exists. **Impact: medium. Effort: medium.**
+- **Cash leftovers from the PR 57 review.** (2026-12-22) `CashBlock` asks for a price with no
+  strength, so 37 names show the captured strength's price under other strengths (pass the label as
+  the strength). 63 alternative names with no rule get guessed GoodRx links
+  (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
+  Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
+  to check in a browser are listed in the review. **Impact: medium. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

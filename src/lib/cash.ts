@@ -1228,11 +1228,17 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   },
   {
     // 10 mg tablet; the chewables and granules have their own rules.
-    matches: /^(?!.*(chew|granule|packet|\bpack\b)).*(montelukast|singulair)/i,
+    matches: /^(?!\s*singulair)(?!.*(\bbrand\b|chew|granule|packet|\bpack\b)).*\bmontelukast\b/i,
     goodRxSlug: 'montelukast',
     costPlusPath: 'montelukast-10mg-tablet',
-    costPlusPrice: { price: 5.79, quantity: '10mg tablet' },
-    pricesCapturedAt: '2026-07-16',
+    costPlusPrice: { price: 5.71, quantity: '30 tablets, 10mg' },
+    pricesCapturedAt: '2026-12-22',
+  },
+  {
+    // Brand Singulair is not the generic's price: link only.
+    matches: /singulair/i,
+    goodRxSlug: 'singulair',
+    pricesCapturedAt: '2026-12-22',
   },
   {
     matches: /mometasone.*nasal|nasonex/i,
