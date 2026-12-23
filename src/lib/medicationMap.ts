@@ -109,6 +109,23 @@ export interface MedMap {
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
+ * A drug asked for by its bare name means its tablet or capsule when every other listing of those words is an
+ * extended or delayed release of it. A pen, patch, liquid or vial makes the name ambiguous again.
+ */
+function plainTablet(names: readonly string[], key: string): string | undefined {
+  if (key.includes('~')) return undefined
+  let plain: string | undefined
+  for (const name of names) {
+    const parts = productKey(name, aliases).split(' ')
+    const forms = parts.filter((w) => w.startsWith('~'))
+    if (parts.filter((w) => !w.startsWith('~')).join(' ') !== key) continue
+    if (forms.some((w) => w !== '~po' && w !== '~er' && w !== '~dr')) return undefined
+    if (forms.join(' ') === '~po') plain = name
+  }
+  return plain
+}
+
+/**
  * The catalog product a `?med=` link names: the exact entry, else the entry for the same product
  * under another spelling ("DOVATO (dolutegravir/lamivudine)"), else the only entry naming it as a
  * whole word ("dovato"). Ambiguous or unknown → undefined; never a guess between two products.
@@ -121,6 +138,8 @@ export function resolveMed(names: readonly string[], query: string): string | un
   const same = names.filter((n) => productKey(n, aliases) === key)
   if (same.length === 1) return same[0]
   if (q.length < 3) return undefined
+  const plain = plainTablet(names, key)
+  if (plain) return plain
   const re = new RegExp(`(^|[^a-z0-9])${escape(q)}($|[^a-z0-9])`, 'i')
   const words = names.filter((n) => re.test(n))
   // "dovato" names one product; a bare brand never stands in for a combination it appears in.
