@@ -1031,13 +1031,6 @@
           ]
         },
         {
-          "drug": "Invega Sustenna (paliperidone palmitate)",
-          "note": "Listed, AL; no PA (PDL p.38)",
-          "sourceIds": [
-            "va-medicaid-ffs-next11-2026-10"
-          ]
-        },
-        {
           "drug": "Invega Trinza (paliperidone palmitate)",
           "note": "Listed, AL; no PA (PDL p.38)",
           "sourceIds": [
@@ -1059,20 +1052,33 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Invega Sustenna (paliperidone palmitate)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.29)",
+          "sourceIds": [
+            "va-medicaid-ffs-next11-2026-10",
+            "va-antipsychotics-uhc-community-pdl-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC's own list prints PA on Invega Sustenna]",
       "sourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-antipsychotics-uhc-community-pdl-2026-10"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-antipsychotics-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-next11-2026-10"
+        "va-medicaid-ffs-next11-2026-10",
+        "va-antipsychotics-uhc-community-pdl-2026-10"
       ],
-      "lastReviewed": "2026-11-02",
+      "lastReviewed": "2026-12-23",
       "payerId": "uhc-community"
     },
     {
@@ -1998,6 +2004,15 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-30"
+    },
+    {
+      "id": "va-antipsychotics-uhc-community-pdl-2026-10",
+      "label": "Preferred Drug List (PDL) - Virginia Cardinal Care, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [

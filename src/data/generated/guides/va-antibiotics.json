@@ -816,34 +816,48 @@
           ]
         },
         {
-          "drug": "Erythromycin base delayed-release tablet (Ery-Tab)",
+          "drug": "Erythromycin ethylsuccinate suspension (E.E.S. granules)",
           "note": "Listed, no flags (PDL p.99)",
           "sourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ]
         },
         {
-          "drug": "Erythromycin ethylsuccinate suspension (E.E.S. granules)",
-          "note": "Listed, no flags (PDL p.99)",
+          "drug": "Erythromycin base delayed-release tablet (generic)",
+          "note": "Preferred on Anthem's own export",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-anthem-healthkeepers-plus-export"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Ery-Tab (brand erythromycin base delayed-release tablet)",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Ery-Tab is not preferred on Anthem's own export; the generic is",
+          "sourceIds": [
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-anthem-healthkeepers-plus-export"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: Anthem's export prefers the generic erythromycin tablet, not brand Ery-Tab]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-anthem-healthkeepers-plus-export"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-anthem-healthkeepers-plus-export"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-anthem-healthkeepers-plus-export"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "anthem-healthkeepers-plus"
     },
     {
@@ -1717,20 +1731,6 @@
       "tier": "Preferred Drug List, QL (PDL states no tiers)",
       "alternatives": [
         {
-          "drug": "Doxycycline hyclate delayed-release tablet",
-          "note": "Listed, QL; no PA (PDL p.162)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
-          "drug": "TargaDOX (doxycycline hyclate oral tablet)",
-          "note": "Listed, QL; no PA (PDL p.162)",
-          "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
-          ]
-        },
-        {
           "drug": "Doxycycline monohydrate capsule 100 mg (MONDOXYNE NL)",
           "note": "Listed, QL; no PA (PDL p.162)",
           "sourceIds": [
@@ -1738,41 +1738,77 @@
           ]
         },
         {
-          "drug": "Doxycycline monohydrate tablet 100 mg",
-          "note": "Listed, QL; no PA (PDL p.162)",
+          "drug": "Minocycline capsule (50 mg, 100 mg)",
+          "note": "Listed, QL (UHC PDL p.284)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
-          "drug": "Minocycline (capsule and tablet)",
-          "note": "Listed, no flags (PDL p.162)",
+          "drug": "TargaDOX (doxycycline hyclate oral tablet)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.284)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Demeclocycline (tablet)",
-          "note": "Listed, no flags (PDL p.162)",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.284)",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Doxycycline hyclate delayed-release tablet",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.284)",
+          "sourceIds": [
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Doxycycline monohydrate tablet 100 mg",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.284)",
+          "sourceIds": [
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Minocycline tablet",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (UHC PDL 10/1/2026, p.284)",
+          "sourceIds": [
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-uhc-community-pdl-2026-10"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.162 (Tetracyclines). Doxycycline hyclate oral capsule listed with QL and no PA, used as the pick; the QL number is not printed. Doryx, Acticlate, Vibramycin, Lymepak, Solodyn, Minolira, Ximino, Seysara and Nuzyra are not on the PDL text; no status recorded for them. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.162 (Tetracyclines). Doxycycline hyclate oral capsule listed with QL and no PA, used as the pick; the QL number is not printed. Doryx, Acticlate, Vibramycin, Lymepak, Solodyn, Minolira, Ximino, Seysara and Nuzyra are not on the PDL text; no status recorded for them. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: UHC's own list prints PA on demeclocycline, TargaDOX, delayed-release doxycycline, monohydrate tablets and minocycline tablets]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-uhc-community-pdl-2026-10"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-uhc-community-pdl-2026-10"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "uhc-community"
     },
     {
@@ -2097,34 +2133,48 @@
           ]
         },
         {
-          "drug": "Erythromycin base delayed-release tablet (Ery-Tab)",
+          "drug": "Erythromycin ethylsuccinate suspension (E.E.S. granules)",
           "note": "Listed, no flags (PDL p.99)",
           "sourceIds": [
             "va-medicaid-ffs-common6-2026-11"
           ]
         },
         {
-          "drug": "Erythromycin ethylsuccinate suspension (E.E.S. granules)",
-          "note": "Listed, no flags (PDL p.99)",
+          "drug": "Erythromycin base delayed-release tablet (generic)",
+          "note": "Preferred on Aetna's own export",
           "sourceIds": [
-            "va-medicaid-ffs-common6-2026-11"
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-aetna-better-health-export"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Ery-Tab (brand erythromycin base delayed-release tablet)",
+          "outcome": "pa",
+          "reason": "Service authorization required: brand Ery-Tab is not preferred on Aetna's own export; the generic is",
+          "sourceIds": [
+            "va-medicaid-ffs-common6-2026-11",
+            "va-antibiotics-aetna-better-health-export"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.]",
+      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: Aetna's export prefers the generic erythromycin tablet, not brand Ery-Tab]",
       "sourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-aetna-better-health-export"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-aetna-better-health-export"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-common6-2026-11"
+        "va-medicaid-ffs-common6-2026-11",
+        "va-antibiotics-aetna-better-health-export"
       ],
-      "lastReviewed": "2026-11-19",
+      "lastReviewed": "2026-12-23",
       "payerId": "aetna-better-health"
     },
     {
@@ -4285,6 +4335,33 @@
       "url": "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-11-16"
+    },
+    {
+      "id": "va-antibiotics-uhc-community-pdl-2026-10",
+      "label": "Preferred Drug List (PDL) - Virginia Cardinal Care, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-antibiotics-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-antibiotics-aetna-better-health-export",
+      "label": "Aetna Better Health of Virginia formulary (FormularyNavigator NDC export)",
+      "publisher": "Aetna Better Health of Virginia / CVS Caremark, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [

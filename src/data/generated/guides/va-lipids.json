@@ -202,18 +202,18 @@
       "alternatives": [
         {
           "drug": "Crestor (rosuvastatin brand)",
-          "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
+          "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.23).",
           "sourceIds": [
-            "va-lipids-va-pdl-criteria-2026-04-01",
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Zocor (simvastatin brand)",
-          "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
+          "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.23).",
           "sourceIds": [
-            "va-lipids-va-pdl-criteria-2026-04-01",
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -251,13 +251,15 @@
       "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10",
-        "va-lipids-va-pdl-criteria-2026-04-01"
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
@@ -299,35 +301,55 @@
     {
       "classId": "pcsk9",
       "preferredAgent": {
-        "inn": "Evolocumab (PCSK9 inhibitor, Repatha reference)",
+        "inn": "Evolocumab",
         "brand": "Repatha",
         "genericAvailable": false,
-        "strength": "Standard label dosing (not printed on PDL)",
-        "sig": "Standard label dosing (dose not printed on PDL)",
-        "sigShort": "per label, injection",
-        "plainSig": "Injection that strongly lowers LDL cholesterol, given on the label schedule."
+        "strength": "140 mg/mL",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo",
+        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
       },
-      "preferredRestriction": "No PCSK9 inhibitor or inclisiran appears on this PDL (evolocumab/Repatha, alirocumab/Praluent, inclisiran/Leqvio all absent); coverage not established, confirm with plan",
+      "preferredRestriction": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "No PDL listing",
+      "tier": "State PDL: clinical service authorization required",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Praluent (alirocumab)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24)",
+          "sourceIds": [
+            "va-lipids-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Leqvio (inclisiran)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24)",
+          "sourceIds": [
+            "va-lipids-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.31 and the full PDL text (173 pages). No evolocumab, alirocumab, or inclisiran entry appears under any heading. Class reference drug shown for context only, not as a covered agent. The PDL does not state it is a complete list, so absence is not treated as exclusion; coverage is unverified.",
+      "verificationNote": "The Virginia PDL of 10/1/2026 (p.24) lists Repatha, Praluent and Leqvio; every PCSK9 inhibitor needs clinical service authorization. [Audit 2026-12-23: an earlier entry read these drugs as absent from an older list; they are covered with approval]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "noCoveredAgent": true,
-      "payerId": "va-medicaid-ffs"
+      "lastReviewed": "2026-12-23",
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": true
     },
     {
       "classId": "statin",
@@ -347,18 +369,18 @@
       "alternatives": [
         {
           "drug": "Crestor (rosuvastatin brand)",
-          "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
+          "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.23).",
           "sourceIds": [
-            "va-lipids-va-pdl-criteria-2026-04-01",
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Zocor (simvastatin brand)",
-          "note": "Service authorization required: not a preferred product on the Virginia PDL (April 2026, p.23).",
+          "note": "Service authorization required: not a preferred product on the Virginia PDL (10/1/2026, p.23).",
           "sourceIds": [
-            "va-lipids-va-pdl-criteria-2026-04-01",
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-medicaid-ffs-newtopics-2026-10",
+            "va-lipids-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -396,13 +418,15 @@
       "verificationNote": "Read PDL p.31 (Antihyperlipidemics - HMG-CoA reductase inhibitors). Atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are all listed with no PA or step flags. Pitavastatin (Livalo/Zypitamag), fluvastatin, Altoprev, and statin combinations (Vytorin, Roszet) are not on this PDL and are not inferred as excluded. Lipitor brand is listed on the atorvastatin line; generic atorvastatin is the preferred pick, no BOGL. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Crestor and Zocor are non-preferred (Virginia PDL p.23); the generics are preferred]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10",
-        "va-lipids-va-pdl-criteria-2026-04-01"
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
@@ -444,35 +468,55 @@
     {
       "classId": "pcsk9",
       "preferredAgent": {
-        "inn": "Evolocumab (PCSK9 inhibitor, Repatha reference)",
+        "inn": "Evolocumab",
         "brand": "Repatha",
         "genericAvailable": false,
-        "strength": "Standard label dosing (not printed on PDL)",
-        "sig": "Standard label dosing (dose not printed on PDL)",
-        "sigShort": "per label, injection",
-        "plainSig": "Injection that strongly lowers LDL cholesterol, given on the label schedule."
+        "strength": "140 mg/mL",
+        "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
+        "sigShort": "140 mg SC q2wk or 420 mg qmo",
+        "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
       },
-      "preferredRestriction": "No PCSK9 inhibitor or inclisiran appears on this PDL (evolocumab/Repatha, alirocumab/Praluent, inclisiran/Leqvio all absent); coverage not established, confirm with plan",
+      "preferredRestriction": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "No PDL listing",
+      "tier": "State PDL: clinical service authorization required",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Praluent (alirocumab)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24)",
+          "sourceIds": [
+            "va-lipids-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Leqvio (inclisiran)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required for every PCSK9 inhibitor (Virginia PDL 10/1/2026, p.24)",
+          "sourceIds": [
+            "va-lipids-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.31 and the full PDL text (173 pages). No evolocumab, alirocumab, or inclisiran entry appears under any heading. Class reference drug shown for context only, not as a covered agent. The PDL does not state it is a complete list, so absence is not treated as exclusion; coverage is unverified. [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.]",
+      "verificationNote": "The Virginia PDL of 10/1/2026 (p.24) lists Repatha, Praluent and Leqvio; every PCSK9 inhibitor needs clinical service authorization. This plan's own drug list was not re-read for this class. [Audit 2026-12-23: an earlier entry read these drugs as absent from an older list; they are covered with approval]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-medicaid-ffs-newtopics-2026-10",
+        "va-lipids-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "noCoveredAgent": true,
-      "payerId": "anthem-healthkeepers-plus"
+      "lastReviewed": "2026-12-23",
+      "payerId": "anthem-healthkeepers-plus",
+      "preferredPaRequired": true
     },
     {
       "classId": "statin",
@@ -1774,6 +1818,15 @@
       "publisher": "Virginia Department of Medical Assistance Services",
       "accessed": "2026-12-23",
       "effectiveDate": "2026-04-01"
+    },
+    {
+      "id": "va-lipids-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

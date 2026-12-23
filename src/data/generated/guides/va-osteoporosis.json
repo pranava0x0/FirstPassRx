@@ -304,6 +304,60 @@
       "publisher": "Virginia Department of Medical Assistance Services",
       "accessed": "2026-12-23",
       "effectiveDate": "2026-04-01"
+    },
+    {
+      "id": "va-osteoporosis-va-pdl-criteria-2026-10-01",
+      "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-osteoporosis-aetna-better-health-export",
+      "label": "Aetna Better Health of Virginia formulary (FormularyNavigator NDC export)",
+      "publisher": "Aetna Better Health of Virginia / CVS Caremark, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-osteoporosis-dmas-bulletin-2026-07",
+      "label": "DMAS bulletin: Virginia Medicaid Preferred Drug List changes effective July 1, 2026",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://vamedicaid.dmas.virginia.gov/bulletin/virginia-medicaid-drug-utilization-review-board-approved-updates-and-preferred-drug-list",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-osteoporosis-anthem-healthkeepers-plus-export",
+      "label": "Virginia Anthem Cardinal Care Formulary (machine-readable formulary file)",
+      "publisher": "Anthem HealthKeepers Plus / CarelonRx, via FormularyNavigator",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-osteoporosis-sentara-community-formulary-2026-11",
+      "label": "Sentara Community Plan Prescription Drug Formulary (updated 10/26/2026)",
+      "publisher": "Sentara Health Plans",
+      "type": "payer",
+      "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/c578301cc93142fab86c08ba7f99e697?v=aa8c0486",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-11-03"
+    },
+    {
+      "id": "va-osteoporosis-uhc-community-pdl-2026-10",
+      "label": "Preferred Drug List (PDL) - Virginia Cardinal Care, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-11-03"
     }
   ],
   "glossary": [
@@ -420,23 +474,24 @@
       "payerId": "va-medicaid-ffs",
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "denosumab-nxxp",
-        "brand": "Bildyos",
+        "inn": "denosumab-qbde",
+        "brand": "Enoby",
         "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Specialty pharmacy dispensing required (SP) and an age-limit restriction applies (AL) per the PDL's own flags — but no PA/ST flag, so no separate prior-authorization step is stated for this biosimilar itself.",
+      "preferredRestriction": "Clinical service authorization required for every RANK ligand inhibitor (Virginia PDL 10/1/2026, p.17). The 11/1/2026 list also prints specialty pharmacy and an age limit (p.84).",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "Bilprevda (denosumab-nxxp, 120 mg/1.7 mL)",
-          "note": "Listed in the same PDL section (SP; AL, no PA) but this is the biosimilar to Xgeva at the higher oncology bone-metastasis dose, not the Prolia-equivalent osteoporosis dose — not a true alternative for the osteoporosis indication, included here only because it shares the class heading.",
+          "drug": "Xtrenbo (denosumab-qbde, 120 mg/1.7 mL)",
+          "note": "Preferred 120 mg oncology dose, not for osteoporosis; clinical service authorization required (Virginia PDL p.17)",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-medicaid-ffs-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -444,26 +499,52 @@
         {
           "drug": "Prolia (brand-name denosumab, 60 mg/mL)",
           "outcome": "pa",
-          "reason": "Brand-name Prolia does not appear anywhere in the 153-page PDL (searched full text for 'Prolia,' 'Xgeva,' and bare 'denosumab' — the only hits are the biosimilar brand names Bildyos and Bilprevda). Per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, p.10), a drug absent from a P&T-Committee-reviewed PDL class defaults to requiring Service Authorization (SA) to dispense.",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-medicaid-ffs-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Bildyos (denosumab-nxxp, 60 mg/mL)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
+          "sourceIds": [
+            "va-medicaid-ffs-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Bilprevda (denosumab-nxxp, 120 mg/1.7 mL)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required (Virginia PDL p.17); 120 mg oncology dose, not for osteoporosis.",
+          "sourceIds": [
+            "va-medicaid-ffs-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Listed as preferred (SP; AL flags, no PA) on the VA Cardinal Care Medicaid-Approved PDL; this PDL does not use numbered cost tiers, only PA/ST/QL/SP/AL/DO/GR footnote flags.",
+      "tier": "Preferred on the Virginia PDL; clinical service authorization required",
       "verification": "partial",
-      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*RANK LIGAND (RANKL) INHIBITORS***', reads verbatim: 'BILDYOS SUBCUTANEOUS SOLUTION PREFILLED SYRINGE | SP; AL' and 'BILPREVDA SUBCUTANEOUS SOLUTION | SP; AL' — both directly confirmed with no PA/ST/QL flag, under the document's own Effective May 1, 2026 date (page 1) and flag legend. Neither entry spells out the generic name 'denosumab' or references brand Prolia/Xgeva in the Drug Name/Reference columns; confirmed via WebSearch (Cancer Therapy Advisor, Organon press release) that Bildyos (denosumab-nxxp injection 60 mg/mL) is the FDA-approved biosimilar to Prolia (osteoporosis indication) and Bilprevda (denosumab-nxxp injection 120 mg/1.7 mL) is the FDA-approved biosimilar to Xgeva (oncology bone-disease indication) — this molecule identification came from external biosimilar-approval reporting, not from the PDL document itself, which is the one inferred element here. Full-text search of all 153 pages for 'Prolia' and 'Xgeva' returned zero hits, confirming the reference brands are absent; per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), an absent drug in a reviewed PDL class is non-preferred and requires Service Authorization — applied here to conclude Prolia itself would need SA, which is inferred rather than a verbatim Prolia-specific statement. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*RANK LIGAND (RANKL) INHIBITORS***', reads verbatim: 'BILDYOS SUBCUTANEOUS SOLUTION PREFILLED SYRINGE | SP; AL' and 'BILPREVDA SUBCUTANEOUS SOLUTION | SP; AL' — both directly confirmed with no PA/ST/QL flag, under the document's own Effective May 1, 2026 date (page 1) and flag legend. Neither entry spells out the generic name 'denosumab' or references brand Prolia/Xgeva in the Drug Name/Reference columns; confirmed via WebSearch (Cancer Therapy Advisor, Organon press release) that Bildyos (denosumab-nxxp injection 60 mg/mL) is the FDA-approved biosimilar to Prolia (osteoporosis indication) and Bilprevda (denosumab-nxxp injection 120 mg/1.7 mL) is the FDA-approved biosimilar to Xgeva (oncology bone-disease indication) — this molecule identification came from external biosimilar-approval reporting, not from the PDL document itself, which is the one inferred element here. Full-text search of all 153 pages for 'Prolia' and 'Xgeva' returned zero hits, confirming the reference brands are absent; per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), an absent drug in a reviewed PDL class is non-preferred and requires Service Authorization — applied here to conclude Prolia itself would need SA, which is inferred rather than a verbatim Prolia-specific statement. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-medicaid-ffs-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-medicaid-ffs-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-medicaid-ffs-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -689,17 +770,17 @@
       "payerId": "anthem-healthkeepers-plus",
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "denosumab",
-        "brand": "Prolia",
+        "inn": "denosumab-qbde",
+        "brand": "Enoby",
         "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Prior authorization required. There is no PA-free option in this class: Prolia, its biosimilars, and every osteoporosis-dose (60 mg/mL) denosumab NDC in this formulary carry the same Non-Preferred + PA flag.",
+      "preferredRestriction": "Prior authorization required on Anthem's export, as on every denosumab. Clinical service authorization required for every RANK ligand inhibitor (Virginia PDL 10/1/2026, p.17).",
       "boglActive": false,
-      "boglNote": "Biosimilars (Jubbonti, Conexxence) carry the identical Non-Preferred/PA restriction as brand Prolia, so there is no cost or access reason to favor the brand.",
+      "boglNote": "Enoby is the preferred denosumab; Prolia, Jubbonti and Conexxence are not. Every one needs authorization.",
       "alternatives": [],
       "paRequired": [
         {
@@ -717,22 +798,42 @@
           "sourceIds": [
             "anthem-healthkeepers-plus-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "Prolia (denosumab, brand)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
+          "sourceIds": [
+            "anthem-healthkeepers-plus-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01",
+            "va-osteoporosis-anthem-healthkeepers-plus-export"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Non-Preferred",
+      "tier": "Preferred; PA",
       "verification": "verified",
-      "verificationNote": "Read directly from the payer's own FormularyNavigator 'FBO' machine-readable formulary export (https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json; Profile_Information: 'VA Anthem Cardinal Care Formulary', formulary_id 16032, version 75, effective 07/01/2026). Confirmed: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' (both NDCs) = Non-Preferred, prior_authorization=true; 'Jubbonti Solution Prefilled Syringe 60 MG/ML Subcutaneous' = Non-Preferred, PA=true; 'Conexxence Solution Prefilled Syringe 60 MG/ML Subcutaneous' = Non-Preferred, PA=true. Also present in the same export but deliberately excluded from this osteoporosis-class cell: Xgeva and its biosimilars Wyost, Osenvelt, and Bomyntra, all at the 120 mg/1.7 mL strength (all Non-Preferred, PA=true, and Xgeva/Wyost/Osenvelt additionally quantity_limit=true) — this is the same molecule (denosumab) but the oncology-indicated product/dose (bone metastases from solid tumors, giant cell tumor of bone), not the osteoporosis indication/dose, so it is not treated as an in-class alternative here. Denosumab has no small-molecule generic, but true FDA-approved biosimilars now exist and are present in this payer's own formulary (confirmed genericAvailable=true on that basis). Dosing text is standard clinical convention for Prolia's osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only, no clinical PA-criteria narrative). [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+      "verificationNote": "Read directly from the payer's own FormularyNavigator 'FBO' machine-readable formulary export (https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json; Profile_Information: 'VA Anthem Cardinal Care Formulary', formulary_id 16032, version 75, effective 07/01/2026). Confirmed: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' (both NDCs) = Non-Preferred, prior_authorization=true; 'Jubbonti Solution Prefilled Syringe 60 MG/ML Subcutaneous' = Non-Preferred, PA=true; 'Conexxence Solution Prefilled Syringe 60 MG/ML Subcutaneous' = Non-Preferred, PA=true. Also present in the same export but deliberately excluded from this osteoporosis-class cell: Xgeva and its biosimilars Wyost, Osenvelt, and Bomyntra, all at the 120 mg/1.7 mL strength (all Non-Preferred, PA=true, and Xgeva/Wyost/Osenvelt additionally quantity_limit=true) — this is the same molecule (denosumab) but the oncology-indicated product/dose (bone metastases from solid tumors, giant cell tumor of bone), not the osteoporosis indication/dose, so it is not treated as an in-class alternative here. Denosumab has no small-molecule generic, but true FDA-approved biosimilars now exist and are present in this payer's own formulary (confirmed genericAvailable=true on that basis). Dosing text is standard clinical convention for Prolia's osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only, no clinical PA-criteria narrative). [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization]",
       "sourceIds": [
-        "anthem-healthkeepers-plus-osteoporosis-source-2026-07"
+        "anthem-healthkeepers-plus-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-anthem-healthkeepers-plus-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "anthem-healthkeepers-plus-osteoporosis-source-2026-07"
+        "anthem-healthkeepers-plus-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-anthem-healthkeepers-plus-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "anthem-healthkeepers-plus-osteoporosis-source-2026-07"
+        "anthem-healthkeepers-plus-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-anthem-healthkeepers-plus-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -925,27 +1026,19 @@
       "payerId": "sentara-community",
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "denosumab",
-        "brand": "Jubbonti",
+        "inn": "denosumab-qbde",
+        "brand": "Enoby",
         "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "PA required (per formulary: 'PA'), plus a separate PA requirement for members under 18 years of age — this restriction applies identically to every denosumab (Prolia biosimilar) brand listed in the class, including this preferred pick",
+      "preferredRestriction": "PA required on Sentara's list (p.95), with a separate PA under age 18. Clinical service authorization required for every RANK ligand inhibitor (Virginia PDL 10/1/2026, p.17).",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
       "paRequired": [
-        {
-          "drug": "ENOBY (denosumab-qbde)",
-          "outcome": "pa",
-          "reason": "Prolia biosimilar; Brand tier, 'PA; PA for Age less than 18 year(s)' per formulary — identical restriction to the other two denosumab biosimilars in this class",
-          "sourceIds": [
-            "sentara-community-osteoporosis-source-2026-07"
-          ]
-        },
         {
           "drug": "STOBOCLO (denosumab-bmwo)",
           "outcome": "pa",
@@ -953,22 +1046,42 @@
           "sourceIds": [
             "sentara-community-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "Jubbonti (denosumab-bbdz)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
+          "sourceIds": [
+            "sentara-community-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01",
+            "va-osteoporosis-sentara-community-formulary-2026-11"
+          ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Brand — all three denosumab biosimilar SKUs carry the same 'Brand' tier label, no distinguishing preferred-vs-non-preferred tier within the class",
+      "tier": "Brand; PA",
       "verification": "partial",
-      "verificationNote": "Read directly off page 95 of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026). The OSTEOPOROSIS THERAPY category lists three denosumab (Prolia) biosimilar brand names interleaved with the oral bisphosphonate/SERM generics: 'ENOBY — Brand — PA; PA for Age less than 18 year(s);', 'JUBBONTI — Brand — PA; PA for Age less than 18 year(s);', and 'STOBOCLO — Brand — PA; PA for Age less than 18 year(s);' — each with byte-for-byte identical restriction text. Confirmed via WebSearch that Enoby (denosumab-qbde), Jubbonti (denosumab-bbdz, FDA interchangeability designation), and Stoboclo (denosumab-bmwo) are all FDA-approved Prolia biosimilars dosed at 60mg SC q6mo for osteoporosis (distinct from the higher-dose 120mg Xgeva/oncology biosimilars Wyost/Osenvelt, which appear elsewhere in this same document on page 15 with a different age-<12 restriction, confirming the page-95 entries are specifically the Prolia-indication products). The class-wide finding that ALL denosumab agents require PA (with no clean-covered option and no stated ranking among the three brands) is verified verbatim from the source. However, this record's single-preferred-agent field is an editorial pick, not a distinction the document itself makes: Jubbonti was chosen because it is the only one of the three with FDA interchangeability designation (allowing pharmacy-level substitution similar to a true generic), but the source treats all three as equally restricted with no stated preference — marked partial for that reason. The reference brand Prolia itself, and the plain INN 'denosumab', do not appear as separate line items anywhere in this document — only the three biosimilar brand names are listed. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+      "verificationNote": "Read directly off page 95 of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026). The OSTEOPOROSIS THERAPY category lists three denosumab (Prolia) biosimilar brand names interleaved with the oral bisphosphonate/SERM generics: 'ENOBY — Brand — PA; PA for Age less than 18 year(s);', 'JUBBONTI — Brand — PA; PA for Age less than 18 year(s);', and 'STOBOCLO — Brand — PA; PA for Age less than 18 year(s);' — each with byte-for-byte identical restriction text. Confirmed via WebSearch that Enoby (denosumab-qbde), Jubbonti (denosumab-bbdz, FDA interchangeability designation), and Stoboclo (denosumab-bmwo) are all FDA-approved Prolia biosimilars dosed at 60mg SC q6mo for osteoporosis (distinct from the higher-dose 120mg Xgeva/oncology biosimilars Wyost/Osenvelt, which appear elsewhere in this same document on page 15 with a different age-<12 restriction, confirming the page-95 entries are specifically the Prolia-indication products). The class-wide finding that ALL denosumab agents require PA (with no clean-covered option and no stated ranking among the three brands) is verified verbatim from the source. However, this record's single-preferred-agent field is an editorial pick, not a distinction the document itself makes: Jubbonti was chosen because it is the only one of the three with FDA interchangeability designation (allowing pharmacy-level substitution similar to a true generic), but the source treats all three as equally restricted with no stated preference — marked partial for that reason. The reference brand Prolia itself, and the plain INN 'denosumab', do not appear as separate line items anywhere in this document — only the three biosimilar brand names are listed. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization]",
       "sourceIds": [
-        "sentara-community-osteoporosis-source-2026-07"
+        "sentara-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-sentara-community-formulary-2026-11",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "sentara-community-osteoporosis-source-2026-07"
+        "sentara-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-sentara-community-formulary-2026-11",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "sentara-community-osteoporosis-source-2026-07"
+        "sentara-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-sentara-community-formulary-2026-11",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true
     },
     {
       "payerId": "sentara-community",
@@ -1207,26 +1320,18 @@
       "payerId": "uhc-community",
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "denosumab-bbdz",
-        "brand": "Jubbonti",
+        "inn": "denosumab-qbde",
+        "brand": "Enoby",
         "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe, subcutaneous",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Prior authorization required (medical-benefit drug, not on the retail pharmacy PDL). Initial approval requires: diagnosis of osteoporosis with a qualifying BMD T-score <= -2.5 (or a T-score between -1 and -2.5 plus a qualifying FRAX 10-year fracture-risk threshold), or a history of a minimal-trauma fracture (vertebral, hip, distal radius, pelvis, or proximal humerus); AND documented failure, contraindication, or intolerance to oral bisphosphonate therapy, or to IV bisphosphonate therapy (e.g., zoledronic acid). Authorized for no more than 12 months per approval, renewable with provider attestation of a positive clinical response.",
+      "preferredRestriction": "Clinical service authorization required for every RANK ligand inhibitor (Virginia PDL 10/1/2026, p.17). UHC's pharmacy PDL lists Enoby (p.216). For clinic-billed doses, UHC's April 2026 medical-benefit denosumab policy names Jubbonti and Bildyos preferred and asks for an osteoporosis diagnosis (BMD T-score or fracture criteria) and failure of, or a reason not to use, a bisphosphonate.",
       "boglActive": false,
-      "boglNote": "Not a classic small-molecule brand-over-generic case: Jubbonti (denosumab-bbdz) and Bildyos (denosumab-nxxp) are both interchangeable-status biosimilars that UHC has designated 'preferred' over the originator brand Prolia and the other biosimilars (Conexxence, Stoboclo) for the osteoporosis (Prolia-reference) indication group.",
-      "alternatives": [
-        {
-          "drug": "denosumab-nxxp (Bildyos)",
-          "note": "Co-preferred biosimilar alongside Jubbonti; same PA criteria, no step barrier between the two preferred biosimilars.",
-          "sourceIds": [
-            "uhc-community-osteoporosis-source-2026-07"
-          ]
-        }
-      ],
+      "boglNote": "Enoby is the preferred pharmacy-benefit denosumab; UHC's medical-benefit policy for clinic-billed doses prefers Jubbonti and Bildyos instead.",
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Prolia (denosumab, brand/originator)",
@@ -1251,22 +1356,52 @@
           "sourceIds": [
             "uhc-community-osteoporosis-source-2026-07"
           ]
+        },
+        {
+          "drug": "Jubbonti (denosumab-bbdz)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required (Virginia PDL p.17). Preferred only for clinic-billed doses under UHC policy CS2026D0068X.",
+          "sourceIds": [
+            "uhc-community-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01",
+            "va-osteoporosis-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "denosumab-nxxp (Bildyos)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required (Virginia PDL p.17). Preferred only for clinic-billed doses under UHC policy CS2026D0068X.",
+          "sourceIds": [
+            "uhc-community-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01",
+            "va-osteoporosis-uhc-community-pdl-2026-10"
+          ]
         }
       ],
-      "stepTherapy": "For the osteoporosis indication, any denosumab product (preferred biosimilar or non-preferred brand/biosimilar) requires documented failure, contraindication, or intolerance to oral bisphosphonate therapy AND/OR IV bisphosphonate therapy (e.g., zoledronic acid) before initial approval. Separately, non-preferred products (Prolia, Conexxence, Stoboclo) additionally require a documented trial/failure (or contraindication) of both preferred biosimilars Bildyos and Jubbonti before they will be approved.",
-      "tier": null,
+      "stepTherapy": "Clinic-billed doses (UHC medical-benefit policy CS2026D0068X): For the osteoporosis indication, any denosumab product (preferred biosimilar or non-preferred brand/biosimilar) requires documented failure, contraindication, or intolerance to oral bisphosphonate therapy AND/OR IV bisphosphonate therapy (e.g., zoledronic acid) before initial approval. Separately, non-preferred products (Prolia, Conexxence, Stoboclo) additionally require a documented trial/failure (or contraindication) of both preferred biosimilars Bildyos and Jubbonti before they will be approved.",
+      "tier": "Tier 2; PA",
       "verification": "verified",
-      "verificationNote": "The known pharmacy PDL source (VA Cardinal Care PDL, effective 7/1/2026) was searched in full and contains zero references to denosumab, Prolia, Xgeva, or any biosimilar - confirming this is a medical-benefit-only drug for this payer. Followed up with a WebSearch that surfaced UnitedHealthcare's own 'Denosumab - Community Plan Medical Benefit Drug Policy' (Policy Number CS2026D0068X, effective 04/01/2026), fetched directly from uhcprovider.com. Confirmed by reading pages 1-6 verbatim: the policy's 'Application' section lists states it does NOT apply to (Florida, Indiana, Kansas, North Carolina, Ohio, Pennsylvania - refer to state-specific policy - plus Washington for the Prolia product only); Virginia is not on that exclusion list, so this default/national policy governs UHC Community Plan of Virginia. Confirmed verbatim: 'Preferred Products: Bildyos, Bilprevda, Jubbonti, and Wyost are the preferred denosumab products,' with Bomyntra, Conexxence, Osenvelt, Prolia, Stoboclo, and Xgeva named as non-preferred, gated by a step-through-preferred-products criterion. Confirmed verbatim the osteoporosis diagnosis-specific criteria (BMD T-score/fracture history + oral/IV bisphosphonate failure or intolerance, 12-month authorization). Note: Bilprevda/Bomyntra/Osenvelt/Wyost/Xgeva are the Xgeva-reference biosimilar group used for oncology/SRE indications, not the postmenopausal osteoporosis indication, and are therefore excluded from this osteoporosis-class checkpoint.",
+      "verificationNote": "The known pharmacy PDL source (VA Cardinal Care PDL, effective 7/1/2026) was searched in full and contains zero references to denosumab, Prolia, Xgeva, or any biosimilar - confirming this is a medical-benefit-only drug for this payer. Followed up with a WebSearch that surfaced UnitedHealthcare's own 'Denosumab - Community Plan Medical Benefit Drug Policy' (Policy Number CS2026D0068X, effective 04/01/2026), fetched directly from uhcprovider.com. Confirmed by reading pages 1-6 verbatim: the policy's 'Application' section lists states it does NOT apply to (Florida, Indiana, Kansas, North Carolina, Ohio, Pennsylvania - refer to state-specific policy - plus Washington for the Prolia product only); Virginia is not on that exclusion list, so this default/national policy governs UHC Community Plan of Virginia. Confirmed verbatim: 'Preferred Products: Bildyos, Bilprevda, Jubbonti, and Wyost are the preferred denosumab products,' with Bomyntra, Conexxence, Osenvelt, Prolia, Stoboclo, and Xgeva named as non-preferred, gated by a step-through-preferred-products criterion. Confirmed verbatim the osteoporosis diagnosis-specific criteria (BMD T-score/fracture history + oral/IV bisphosphonate failure or intolerance, 12-month authorization). Note: Bilprevda/Bomyntra/Osenvelt/Wyost/Xgeva are the Xgeva-reference biosimilar group used for oncology/SRE indications, not the postmenopausal osteoporosis indication, and are therefore excluded from this osteoporosis-class checkpoint. [Audit 2026-12-23: UHC's 10/1/2026 pharmacy PDL lists Enoby (p.216), the Virginia PDL's preferred 60 mg denosumab]",
       "sourceIds": [
-        "uhc-community-osteoporosis-source-2026-07"
+        "uhc-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-uhc-community-pdl-2026-10",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "uhc-community-osteoporosis-source-2026-07"
+        "uhc-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-uhc-community-pdl-2026-10",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "uhc-community-osteoporosis-source-2026-07"
+        "uhc-community-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-uhc-community-pdl-2026-10",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true
     },
     {
       "payerId": "uhc-community",
@@ -1514,17 +1649,17 @@
       "payerId": "aetna-better-health",
       "classId": "rankl-inhibitor",
       "preferredAgent": {
-        "inn": "denosumab",
-        "brand": "Prolia",
+        "inn": "denosumab-qbde",
+        "brand": "Enoby",
         "genericAvailable": false,
         "strength": "60 mg/mL prefilled syringe (once every 6 months osteoporosis dose)",
         "sig": "60 mg subcutaneously once every 6 months, with calcium and vitamin D (label).",
         "sigShort": "60 mg SC q6mo",
         "plainSig": "One shot under the skin every 6 months."
       },
-      "preferredRestriction": "Clinical service authorization required: every RANK ligand inhibitor needs one, and Prolia is non-preferred on the Virginia Medicaid PDL (p.17).",
+      "preferredRestriction": "Clinical service authorization required for every RANK ligand inhibitor (Virginia PDL 10/1/2026, p.17).",
       "boglActive": false,
-      "boglNote": "Brand Prolia and every FDA-approved denosumab biosimilar (Jubbonti, Wyost, Osenvelt, Conexxence, Bomyntra) carry the identical 'State PDL Non-Preferred' tier with no PA in this payer's own export, so there is no cost or access reason favoring the brand over a biosimilar.",
+      "boglNote": "Enoby is the preferred denosumab; Prolia and the other biosimilars are not. Every one needs authorization.",
       "alternatives": [
         {
           "drug": "Jubbonti (denosumab-bbdz biosimilar, 60 mg/mL prefilled syringe)",
@@ -1567,23 +1702,42 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Prolia (denosumab, brand)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
+          "sourceIds": [
+            "aetna-better-health-osteoporosis-source-2026-07",
+            "va-osteoporosis-va-pdl-criteria-2026-10-01",
+            "va-osteoporosis-aetna-better-health-export"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "tier": "Non-Preferred (State PDL)",
+      "tier": "State PDL Preferred",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' = 'State PDL Non-Preferred', prior_authorization=false, step_therapy=false, quantity_limit=false; identical tier/PA/QL flags confirmed for every denosumab biosimilar present in the file at the same 60 mg/mL osteoporosis strength ('Jubbonti', 'Conexxence') and the 120 mg/1.7 mL oncology-dose strength ('Wyost', 'Osenvelt', 'Bomyntra'). 'Xgeva Solution 120 MG/1.7ML Subcutaneous' (also State PDL Non-Preferred, PA=false) is present in the same export but deliberately excluded from this osteoporosis-class cell, since Xgeva is denosumab's oncology-indication dose form (bone metastases / giant cell tumor of bone), a different FDA indication and dosing regimen than the osteoporosis-labeled Prolia/biosimilar 60 mg/mL product -- consistent with how a same-molecule oncology-dose product was excluded from the IV-bisphosphonate cell in a sibling payer's gather. Brand Prolia is designated the preferred/reference agent here as the original, most commonly prescribed reference product; all biosimilars share its exact tier and PA status per this payer's own data, so this is a verified, not inferred, choice. No PA or step-therapy restriction applies to any denosumab product in this payer's own file, so paRequired is genuinely empty. Dosing instructions are standard clinical convention for the twice-yearly osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only). No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)]",
+      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' = 'State PDL Non-Preferred', prior_authorization=false, step_therapy=false, quantity_limit=false; identical tier/PA/QL flags confirmed for every denosumab biosimilar present in the file at the same 60 mg/mL osteoporosis strength ('Jubbonti', 'Conexxence') and the 120 mg/1.7 mL oncology-dose strength ('Wyost', 'Osenvelt', 'Bomyntra'). 'Xgeva Solution 120 MG/1.7ML Subcutaneous' (also State PDL Non-Preferred, PA=false) is present in the same export but deliberately excluded from this osteoporosis-class cell, since Xgeva is denosumab's oncology-indication dose form (bone metastases / giant cell tumor of bone), a different FDA indication and dosing regimen than the osteoporosis-labeled Prolia/biosimilar 60 mg/mL product -- consistent with how a same-molecule oncology-dose product was excluded from the IV-bisphosphonate cell in a sibling payer's gather. Brand Prolia is designated the preferred/reference agent here as the original, most commonly prescribed reference product; all biosimilars share its exact tier and PA status per this payer's own data, so this is a verified, not inferred, choice. No PA or step-therapy restriction applies to any denosumab product in this payer's own file, so paRequired is genuinely empty. Dosing instructions are standard clinical convention for the twice-yearly osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only). No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization]",
       "sourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07",
-        "va-osteoporosis-va-pdl-criteria-2026-04-01"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-aetna-better-health-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "aetna-better-health-osteoporosis-source-2026-07"
+        "aetna-better-health-osteoporosis-source-2026-07",
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-aetna-better-health-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07",
-        "va-osteoporosis-va-pdl-criteria-2026-04-01"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01",
+        "va-osteoporosis-aetna-better-health-export",
+        "va-osteoporosis-dmas-bulletin-2026-07"
       ],
-      "lastReviewed": "2026-12-23"
+      "lastReviewed": "2026-12-23",
+      "preferredPaRequired": true
     },
     {
       "payerId": "aetna-better-health",
