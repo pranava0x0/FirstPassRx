@@ -161,6 +161,9 @@ function validate(data: Formulary): void {
             checkSources(alt.sourceIds || [], `${at} alternatives[${j}]`)
           })
       }
+      // The card and the pasted prescription read only the record's flag: without it they name the generic.
+      if (a?.boglActive && !r.boglActive)
+        problems.push(`${G} ${at}: preferredAgent.boglActive is true but the record's boglActive is not`)
       if (r.boglActive && !a?.brand) problems.push(`${G} ${at}: boglActive is true but no brand is set`)
       if (r.boglActive && !a?.genericAvailable)
         problems.push(`${G} ${at}: boglActive is true but the preferred agent has no generic/biosimilar counterpart`)

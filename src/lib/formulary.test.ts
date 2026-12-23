@@ -555,6 +555,14 @@ describe('PA criteria and submission validation', () => {
     expect(() => buildGuideView(g)).not.toThrow()
   })
 
+  // PR 60 review: five Virginia estrogen picks set the flag on the agent only, so the prescription named the generic.
+  it('rejects a brand-over-generic flag set on the agent but not on the record', () => {
+    const g = base()
+    const r = g.records.find((x) => !x.boglActive)!
+    r.preferredAgent.boglActive = true
+    expect(() => buildGuideView(g)).toThrow(/preferredAgent.boglActive is true but the record's boglActive is not/)
+  })
+
   it('rejects a submission channel with no source', () => {
     const g = base()
     g.payers[0]!.paSubmission = { fax: '555-0100', sourceIds: [] }

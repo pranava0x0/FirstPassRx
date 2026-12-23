@@ -106,6 +106,8 @@ export interface PreferredAgent {
   sigShort: string
   /** Plain-language reading a patient understands, e.g. "two puffs, morning and night". */
   plainSig: string
+  /** Set by some gathers. The app reads only the record's `boglActive`, so validate() requires that too. */
+  boglActive?: boolean
 }
 
 /** A drug that won't ship clean for this payer/class, with the reason it rejects. */
