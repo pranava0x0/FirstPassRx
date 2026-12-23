@@ -25,7 +25,7 @@ const FORM = {
   vial: '~inj', syringes: '~inj', vials: '~inj', subcutaneous: '~inj', kwikpen: '~inj', flextouch: '~inj', solostar: '~inj', prefilled: '~inj',
   infusion: '~iv', intravenous: '~iv', iv: '~iv',
   patch: '~td', transdermal: '~td',
-  vaginal: '~vag', insert: '~vag', ring: '~vag',
+  vaginal: '~vag', insert: '~vag', inserts: '~vag', ring: '~vag',
   nasal: '~nasal',
   nebulizer: '~neb', nebulized: '~neb', nebulizing: '~neb', respules: '~neb', nebules: '~neb',
   hfa: '~mdi', mdi: '~mdi', aerosol: '~mdi', aero: '~mdi',
@@ -38,7 +38,7 @@ const FORM = {
 // Words that are form-like but must stay as written (topical gel ≠ topical solution).
 const KEEP_FORM = new Set(['gel', 'cream', 'ointment', 'lotion', 'foam', 'shampoo', 'solution', 'suspension', 'granules', 'packet', 'packets', 'chewable', 'odt', 'film', 'spray', 'drops', 'sublingual', 'buccal', 'ophthalmic', 'otic', 'topical', 'rectal', 'suppository', 'enema', 'lozenge', 'troche'])
 const KEY_STRIP = new Set(['bag', 'bags', 'bottle', 'bottles', 'oral', 'brand', 'name', 'generic', 'and', 'mg', 'mcg', 'ml', 'unit', 'units', 'hcl', 'hydrochloride',
-  'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only'])
+  'sulfate', 'inhalation', 'inhaler', 'inhal', 'actuation', 'act', 'base', 'release', 'release', 'dose', 'per', 'day', 'daily', 'only', 'gen', 'dry'])
 const SALTS = new Set(['sodium', 'potassium'])
 // Molecules sold in the US as one salt for every route we hold: "atorvastatin calcium" and "atorvastatin" are
 // one product. Named per molecule, never a rule over salts: venlafaxine besylate is not venlafaxine HCl,
@@ -58,10 +58,34 @@ export const SAME_PRODUCT_SALTS = {
   solifenacin: ['succinate'], tolterodine: ['tartrate'], fesoterodine: ['fumarate'],
   darifenacin: ['hydrobromide'], trospium: ['chloride'], oxybutynin: ['chloride'],
   mometasone: ['furoate'], tiotropium: ['bromide'], medroxyprogesterone: ['acetate'],
+  tofacitinib: ['citrate'], sumatriptan: ['succinate'], hydrocodone: ['bitartrate'], liothyronine: ['sodium'],
 }
 // One brand is one salt even where the generic is not: Farxiga is dapagliflozin propanediol however it is written.
 // Keyed on the brand word, which a "(generic Farxiga)" label has already lost.
-const BRAND_SALTS = { farxiga: 'propanediol' }
+const BRAND_SALTS = { farxiga: 'propanediol', advair: 'propionate' }
+// Words that change nothing once another word says what the product is: oral and vaginal progesterone are
+// the micronized drug however written, the clindamycin in a benzoyl peroxide gel is the phosphate, Enoby is a
+// biosimilar, phentermine has no use but weight management, and generic sofosbuvir-velpatasvir is the
+// authorized generic.
+const REDUNDANT = [
+  { when: ['progesterone'], drop: 'micronized' },
+  { when: ['benzoyl', 'clindamycin'], drop: 'phosphate' },
+  { when: ['liothyronine'], drop: 't' },
+  { when: ['estradiol', '~td'], drop: 'system' },
+  { when: ['glargine'], drop: 'long' },
+  { when: ['glargine'], drop: 'acting' },
+  { when: ['enoby'], drop: 'biosimilar' },
+  { when: ['phentermine'], drop: 'weight' },
+  { when: ['phentermine'], drop: 'management' },
+  // The only generic of Epclusa is its authorized generic. Beside the brand word the two stay apart.
+  { when: ['sofosbuvir', 'velpatasvir'], unless: 'epclusa', drop: 'authorized' },
+]
+// "Immediate release" on a tablet or capsule says what an unmarked one already is, so "Metformin IR tablet"
+// is the metformin tablet. Only with the oral form named and no ER or DR beside it: "Adderall IR" without a
+// form, or "IR and ER", stays as written.
+const PLAIN_RELEASE = ['ir', 'immediate']
+// Drugs given one way only, however a plan writes it ("vial", "injection", nothing at all).
+const ONE_ROUTE = { zoledronic: '~iv' }
 // Words that describe a product already named by its molecules: "SYNJARDY (empagliflozin-metformin combo)".
 // "Generic" is not one of these: it tells the generic from the brand (dropReferenceBrand).
 const DESCRIPTORS = new Set(['combo', 'combination'])
@@ -105,14 +129,14 @@ function words(text) {
     .split(/[^a-z]+/)
     .filter(Boolean)
 }
-// "dapagliflozin (generic Farxiga)" is the generic, not Farxiga: the brand named after "generic"
+// "dapagliflozin (generic Farxiga)" is the generic, not Farxiga: the brand named after "generic" or "Gen-"
 // (or "generic for/of/version of") is the reference product and leaves the key (Codex review, PR #40).
 const GENERIC_LINK = new Set(['for', 'of', 'to', 'version', 'equivalent', 'the'])
 function dropReferenceBrand(ws) {
   const out = []
   for (let i = 0; i < ws.length; i++) {
     out.push(ws[i])
-    if (ws[i] !== 'generic' || i === 0) continue // "Generic dapagliflozin" names the molecule next
+    if ((ws[i] !== 'generic' && ws[i] !== 'gen') || i === 0) continue // "Generic dapagliflozin" names the molecule next
     let j = i + 1
     while (j < ws.length && GENERIC_LINK.has(ws[j])) j++
     if (j < ws.length && !FORM[ws[j]] && !KEEP_FORM.has(ws[j]) && ws[j] !== 'available') i = j
@@ -178,7 +202,10 @@ export function brandAliases(records, labels) {
     const bare = rawProductKey(a.brand)
     for (const w of bare.split(' ')) if (w && !isForm(w)) brandWords.add(w)
     if (!bare || bare.includes(' ')) continue
-    const full = rawProductKey(`${a.brand} (${a.inn})`)
+    // "(Tofacitinib citrate)" and "(Tofacitinib (immediate-release))" name the same Xeljanz.
+    const words = rawProductKey(`${a.brand} (${a.inn})`).split(' ')
+    const extra = new Set([...PLAIN_RELEASE, ...words.flatMap((w) => (Object.hasOwn(SAME_PRODUCT_SALTS, w) ? SAME_PRODUCT_SALTS[w] : []))])
+    const full = words.filter((w) => !extra.has(w)).join(' ')
     if (full === bare) continue
     if (!bareToFull.has(bare)) bareToFull.set(bare, new Set())
     bareToFull.get(bare).add(full)
@@ -247,8 +274,11 @@ export function brandAliases(records, labels) {
   for (const [r, ls] of labelsOf) {
     const ws = r.split(' ')
     const drop = new Set([...DESCRIPTORS, ...optionalSalts(ls), ...ws.map((w) => BRAND_SALTS[w]).filter(Boolean)])
-    const kept = ws.filter((w) => !drop.has(w))
-    const to = kept.length < ws.length && kept.some((w) => !isForm(w)) ? resolve(kept.join(' ')) : r
+    for (const rule of REDUNDANT) if (rule.when.every((w) => ws.includes(w)) && !ws.includes(rule.unless)) drop.add(rule.drop)
+    let kept = ws.filter((w) => !drop.has(w))
+    const route = ws.map((w) => ONE_ROUTE[w]).find(Boolean)
+    if (route) kept = [...kept.filter((w) => !isForm(w)), route].sort()
+    const to = kept.join(' ') !== r && kept.some((w) => !isForm(w)) ? resolve(kept.join(' ')) : r
     // "Lotensin HCT (benazepril/HCTZ combo)" never joins an entry made only of two-product labels
     const there = ws.some((w) => DESCRIPTORS.has(w)) ? [...(labelsOf.get(to) ?? [])] : []
     finals.set(r, there.length && there.every(listsTwo) ? r : to)
@@ -259,10 +289,18 @@ export function brandAliases(records, labels) {
     if (!finalForms.has(b)) finalForms.set(b, new Set())
     if (tilde(f)) finalForms.get(b).add(tilde(f))
   }
+  // "X ER" naming no dose form is the ER tablet or capsule when the product's ER is listed no other way.
+  const ORAL = new Set(['~er', '~dr', '~po'])
   for (const [r, f] of finals) {
-    const forms = [...(finalForms.get(f) ?? [])]
-    const join = !tilde(f) && !keyForm(f) && forms.length === 1 && !mixes(f, forms[0])
-    const to = join ? `${f} ${forms[0]}`.split(' ').sort().join(' ') : f
+    const b = noTilde(f)
+    const forms = [...(finalForms.get(b) ?? [])]
+    let to = f
+    if (!tilde(f) && !keyForm(f) && forms.length === 1 && !mixes(f, forms[0])) to = `${f} ${forms[0]}`.split(' ').sort().join(' ')
+    else if (tilde(f) === '~er' && forms.includes('~er ~po') && forms.every((x) => x.split(' ').every((w) => ORAL.has(w))) && !mixes(f, '~er'))
+      to = `${f} ~po`.split(' ').sort().join(' ')
+    // Last, so "Ambien (IR)" has already joined the IR tablet before both lose the word.
+    const plain = tilde(to) === '~po' ? to.split(' ').filter((w) => !PLAIN_RELEASE.includes(w)).join(' ') : to
+    if (plain !== to && plain !== '~po') out[to] = plain
     if (to !== r) out[r] = to
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])

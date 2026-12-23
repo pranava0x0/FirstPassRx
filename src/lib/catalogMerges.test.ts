@@ -4,6 +4,7 @@ import catalog from '../data/generated/medications.json'
 import formulary from '../data/formulary.json'
 import type { FormularyRecord } from '../types/formulary'
 import { SAME_PRODUCT_SALTS, medicationEntries, productKey } from './medicationEntries.mjs'
+import { resolveMed } from './medicationMap'
 
 // Real labels from the shipped plans, run through the shipped alias table: a key rule that joins two
 // products fails here by name, not only in the dataset-wide check (scripts/check-medication-catalog.mjs).
@@ -125,5 +126,48 @@ describe('one product stays one entry', () => {
       })
     }
     expect([...second]).toEqual([])
+  })
+})
+
+// 2026-12-23: generic tofacitinib sat under five entries, so "?med=Tofacitinib" reached one plan of 128 and
+// Wisconsin and New Mexico Medicaid read "Not listed" though their pick is the 5 mg tablet.
+describe('a generic picked under several spellings is one entry', () => {
+  const names = Object.keys(catalog)
+  const resolved = (query: string) => key(resolveMed(names, query) ?? '')
+
+  it('tofacitinib tablets: citrate, "immediate-release" and a strength in the name change nothing', () => {
+    for (const label of [
+      'Tofacitinib citrate · 5 mg tablet',
+      'Tofacitinib (citrate) · 5 mg tablet',
+      'Tofacitinib 5 mg tablet · 5 mg',
+      'Tofacitinib immediate-release (generic for Xeljanz) · 5 mg tablet (standard RA dose; not printed on PDL)',
+    ])
+      together(label, 'Tofacitinib · 5 mg tablet')
+  })
+  it('brand Xeljanz, the XR tablet and the oral solution stay their own products', () => {
+    apart('Tofacitinib · 5 mg tablet', 'Xeljanz (Tofacitinib) · 5 mg tablet')
+    apart('Tofacitinib · 5 mg tablet', 'Tofacitinib ER (generic Xeljanz XR)')
+    apart('Tofacitinib · 5 mg tablet', 'Tofacitinib Oral Solution')
+    together('Xeljanz (Tofacitinib citrate) · 5 mg tablet', 'Xeljanz (Tofacitinib) · 5 mg tablet')
+  })
+  it('a bare name opens the plain tablet, the brand name the brand tablet', () => {
+    expect(resolved('Tofacitinib')).toBe('tofacitinib ~po')
+    expect(resolved('Xeljanz')).toBe('tofacitinib xeljanz ~po')
+  })
+  it('the other New Mexico and Connecticut Medicaid picks that were split', () => {
+    together('Metformin HCl tablet, immediate-release · 500 mg tablet', 'Metformin tablet')
+    together('Sumatriptan succinate tablet', 'Sumatriptan tablet · 50 mg')
+    together('Advair Diskus (Fluticasone propionate/salmeterol Diskus (Advair Diskus)) · 100/50 mcg per inhalation', 'ADVAIR DISKUS (fluticasone-salmeterol)')
+    together('Progesterone capsule · 100 mg', 'Progesterone (micronized) capsule · 100 mg capsule')
+    together('Cyclobenzaprine tablet · 5 mg', 'Cyclobenzaprine (immediate-release)')
+    together('Liothyronine (T3) tablet · 25 mcg', 'Liothyronine sodium tablet · 25 mcg')
+    together('Estradiol transdermal system · 0.05 mg/24 hours', 'Estradiol transdermal patch · 0.05 mg/24 hours patch')
+    together('Bupropion HCl XL · 150 mg', 'Bupropion HCl XL (extended-release) tablet · 150 mg')
+    together('Tiotropium (Gen-Spiriva)', 'tiotropium')
+  })
+  it('dropping "immediate" never reaches the extended-release tablet, and "authorized" keeps a brand apart', () => {
+    apart('Metformin HCl tablet, immediate-release · 500 mg tablet', 'Metformin ER tablet (generic for Fortamet)')
+    apart('Ventolin HFA (brand albuterol)', 'Albuterol sulfate HFA inhaler')
+    apart('Sofosbuvir-velpatasvir', 'Epclusa (sofosbuvir-velpatasvir)')
   })
 })
