@@ -2,6 +2,7 @@ import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/for
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { requiredBrand } from './requiredBrand'
 import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
@@ -62,6 +63,8 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** Set when the plan's brand-over-generic pick is this product: the brand it must be bought as. */
+  requiredBrand?: string
   /** A conditional cell where the product is the plan's own pick, not just a listed alternative. */
   ownPick?: boolean
   /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
@@ -170,7 +173,8 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
 export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const cell = statusCell(guide, record, classId, label)
   const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
-  return { ...cell, pick: record && barred ? planPick(record, label) : null }
+  const brand = record && cell.labels.includes(preferredLabel(record.preferredAgent)) ? requiredBrand(record) : undefined
+  return { ...cell, pick: record && barred ? planPick(record, label) : null, ...(brand ? { requiredBrand: brand } : {}) }
 }
 
 /** What one finding (one row of a record) says on its own. */

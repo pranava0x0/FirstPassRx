@@ -5,9 +5,10 @@ import formulary from '../data/formulary.json'
 import aliases from '../data/generated/medication-aliases.json'
 import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
-import { plansByKey, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { OUTCOME_ORDER, buildMedMap, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, cellFor, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -364,5 +365,22 @@ describe('topDrugEntry (state top-drug entry point)', () => {
       const listed = state.plans.filter((p) => p.status !== 'notListed').length
       expect(listed, `${st} ${entry}: ${listed} of ${state.plans.length} plans list it`).toBeGreaterThan(state.plans.length / 2)
     }
+  }, 60_000)
+})
+
+describe('requiredBrand on a cell', () => {
+  // The cash block reads this, so a brand-over-generic pick never shows a generic price there either.
+  it('is set for every brand-over-generic pick in the dataset when asked by its own label', () => {
+    const missed: string[] = []
+    for (const g of (formulary as unknown as { guides: Guide[] }).guides) {
+      const view = buildGuideView(g)
+      for (const r of g.records) {
+        const brand = requiredBrand(r)
+        if (!brand || r.verification === 'example') continue
+        const cell = cellFor(view, r, r.classId, preferredLabel(r.preferredAgent))
+        if (cell.requiredBrand !== brand) missed.push(`${g.id}:${r.payerId}:${brand}`)
+      }
+    }
+    expect(missed).toEqual([])
   }, 60_000)
 })

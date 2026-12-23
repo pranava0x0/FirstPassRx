@@ -337,6 +337,8 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
       return r && productFindings(r, drug).length > 0
     }) ?? []
   const shown = plan ? (guide?.payers.filter((p) => p.id === plan) ?? []) : matched
+  // Any plan that requires the brand makes this product the brand, whichever plan is shown.
+  const brand = guide?.payers.map((p) => cellFor(guide, guide.getRecord(p.id, classId), classId, drug).requiredBrand).find(Boolean)
   const scopeLabel = (s: string) => {
     const [g, c] = s.split('/')
     const summary = guideOptions.find((x) => x.id === g)
@@ -422,7 +424,7 @@ export function MedicationLookup({ compare }: { compare: (start: CompareStart) =
               {/* A cash price does not depend on the plan, so it is said once for the whole lookup. */}
               <details className="med-price" key={drug}>
                 <summary>{copayProgramFor(drug) ? 'Cash price and copay card' : 'Cash price'}</summary>
-                <CashBlock labels={[drug, ...shown.flatMap((p) => planListings(guide.getRecord(p.id, classId), drug))]} />
+                <CashBlock labels={[drug, ...shown.flatMap((p) => planListings(guide.getRecord(p.id, classId), drug))]} brand={brand} />
                 <CopayBlock
                   label={drug}
                   note={shown.some((p) => payerType(p.marketSegment) === 'commercial') ? '' : ' (no commercial plan among the plans shown)'}

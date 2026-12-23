@@ -314,6 +314,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
   }, [state.stateCode])
   const listed = [...new Set(state.plans.flatMap((p) => p.cells.flatMap((c) => c.labels)))]
   const hasCommercial = state.plans.some((p) => p.type === 'commercial')
+  const brand = state.plans.flatMap((p) => p.cells).find((c) => c.requiredBrand)?.requiredBrand
   return (
     <section className="med-state" aria-labelledby="med-state-h">
       {celebrate > 0 && !reducedMotion() && <Confetti key={celebrate} />}
@@ -372,7 +373,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
           </li>
         ))}
       </ul>
-      <CashBlock labels={[label, ...listed]} />
+      <CashBlock labels={[label, ...listed]} brand={brand} />
       {top && <TopDrugsList top={top} catalog={catalog} stateCode={state.stateCode} region={state.region} onPick={onPick} />}
       <CopayBlock label={label} note={hasCommercial ? '' : ' (no commercial plan in this state in our data)'} />
     </section>
