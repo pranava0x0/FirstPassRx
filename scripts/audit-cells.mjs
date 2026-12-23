@@ -452,7 +452,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
           if (narrowed.strengthMiss) miss = true
           if (target.forms.size) {
             // a bare "Spiriva" row is the HandiHaler's: the Respimat rows are already set aside
-            if (target.delivery !== 'handihaler' && narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row))) formless = true
+            if (target.delivery !== 'handihaler' && narrowed.some(r => r.keys.every(k => !k.forms.size) && !formlessRowAnswers(target.forms, r.row, drug))) formless = true
             // the same product in the claimed form, listed by name, on any cited list
             if (pick[0] === 'exact' && !narrowed.strengthMiss && narrowed.some(r => r.keys.some(k => k.forms.size))) formNamed = true
           }
