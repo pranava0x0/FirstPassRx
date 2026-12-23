@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "Helps prevent harmful blood clots after certain heart attacks or strokes, or with artery disease in the legs.",
       "indication": "Recent MI, recent stroke or established peripheral arterial disease",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -76,7 +76,7 @@
         "inn": "Clopidogrel tablet",
         "brand": null,
         "genericAvailable": true,
-        "strength": "75 mg",
+        "strength": "75 mg tablet",
         "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
         "sigShort": "75 mg QD (recent MI/stroke or PAD)",
         "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
@@ -88,25 +88,27 @@
       "alternatives": [],
       "paRequired": [
         {
-          "drug": "Plavix (clopidogrel)",
+          "drug": "Plavix (clopidogrel, brand; 75 mg)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 59)",
+          "reason": "Not preferred: PA required (PDL p. 125)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 59 'Platelet Aggregation Inhibitors' (columns read by x-position: preferred at x~40, non-preferred at x~281). Preferred: aspirin/dipyridamole, clopidogrel, dipyridamole, prasugrel, ticagrelor. Non-preferred: Brilinta, Effient, Plavix. Aspirin/dipyridamole and dipyridamole are preferred but are not P2Y12 alternatives to clopidogrel, so they are not listed as alternatives. No CC marks or PA markers printed. Brand-over-generic: generic clopidogrel is preferred, so boglActive is false. [Review 2026-12-23: prasugrel and ticagrelor lines removed because this class covers clopidogrel only; Plavix needs PA (p. 59).]",
+      "verificationNote": "Read PDL p. 125 (last reviewed 1/16/2026): clopidogrel 75 mg and 300 mg tablets preferred, no Notes text; Plavix 75 mg non-preferred. Generic preferred, so no BOGL. The 300 mg tablet is the loading strength of the same drug and is not listed as a separate alternative. Other antiplatelets (ticagrelor, prasugrel) are outside this guide. CSV (12/17/2026) agrees with the 2027 PDL for every printed line in this class; no status change.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -189,13 +191,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "uhc-commercial-pdl-2026",

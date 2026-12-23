@@ -15,7 +15,7 @@
     {
       "marketSegment": "medicaid-ffs",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "id": "nm-medicaid",
       "name": "New Mexico Medicaid (Turquoise Care)",
@@ -23,8 +23,8 @@
       "aka": "Turquoise Care; New Mexico Health Care Authority (HCA); managed care plans include Molina and Blue Cross and Blue Shield of New Mexico; Prime Therapeutics maintains the PDL; Conduent pharmacy help desk",
       "pbm": "State-administered; Prime Therapeutics (PDL), Conduent (help desk and claims)",
       "productName": "New Mexico Health Care Authority Preferred Drug List",
-      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf"
+      "formularyId": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "formularyUrl": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf"
     },
     {
       "id": "uhc-nm",
@@ -65,7 +65,7 @@
       "plainDescription": "A strong water pill that removes extra fluid, for heart failure, kidney and liver disease and swelling.",
       "indication": "Edema, heart failure, CKD, cirrhosis",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ]
     }
   ],
@@ -76,7 +76,7 @@
         "inn": "Furosemide tablet",
         "brand": null,
         "genericAvailable": true,
-        "strength": "20 mg",
+        "strength": "40 mg",
         "sig": "Edema: 20 to 80 mg by mouth as a single dose; if needed, repeat it or raise it by 20 or 40 mg no sooner than 6 to 8 hours later, then give the effective dose once or twice daily, for example 8 am and 2 pm (label). Check potassium.",
         "sigShort": "20-80 mg QD-BID, titrate",
         "plainSig": "Take the dose your prescriber sets, once or twice a day; if twice, usually in the morning and early afternoon. Your dose may change with how much fluid you need to lose."
@@ -87,63 +87,89 @@
       "tier": "Preferred",
       "alternatives": [
         {
-          "drug": "Furosemide solution",
-          "note": "Preferred, no PA (PDL p. 39)",
+          "drug": "Furosemide oral solution 10 mg/mL, 40 mg/5 mL",
+          "note": "Preferred, no PA (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Torsemide tablet",
-          "note": "Preferred, no PA (PDL p. 39)",
+          "drug": "Bumetanide tablet 0.5 mg, 1 mg, 2 mg",
+          "note": "Preferred, no PA (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Bumetanide tablet",
-          "note": "Preferred, no PA (PDL p. 39)",
+          "drug": "Ethacrynic acid tablet 25 mg",
+          "note": "Preferred, no PA (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Ethacrynic acid tablet",
-          "note": "Preferred, no PA (PDL p. 39)",
+          "drug": "Torsemide tablet 5 mg, 10 mg, 20 mg, 100 mg",
+          "note": "Preferred, no PA (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "paRequired": [
         {
-          "drug": "Lasix",
+          "drug": "Lasix tablet (furosemide, brand) 20 mg, 40 mg, 80 mg",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 39)",
+          "reason": "Not preferred: PA required (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
           ]
         },
         {
-          "drug": "Ethacrynic acid (ag)",
+          "drug": "Inzirqo oral suspension (furosemide) 10 mg/mL",
           "outcome": "pa",
-          "reason": "Not preferred: PA required (PDL p. 39)",
+          "reason": "Not preferred: PA required (PDL p. 66)",
           "sourceIds": [
-            "nm-medicaid-pdl-2026-07"
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Furoscix on-body kit (furosemide, subcutaneous) 80 mg/10 mL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 66)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Lasix ONYU infusion kit (furosemide, subcutaneous) 80 mg/2.67 mL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 67)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
+          ]
+        },
+        {
+          "drug": "Enbumyst nasal spray (bumetanide) 0.5 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p. 66)",
+          "sourceIds": [
+            "nm-medicaid-pdl-2027-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 39 (Diuretics) lists furosemide tablet and solution, torsemide, bumetanide and ethacrynic acid as preferred with no PA mark. Lasix and ethacrynic acid (ag) are not preferred. Furoscix, Lasix ONYU and Soaanz are not printed. PDL prints no strength; 20 mg is the lowest labeled oral starting strength.",
+      "verificationNote": "PDL pp. 66-67 read by column; Notes column empty. Generic furosemide 40 mg tablet picked. Furoscix, Lasix ONYU and Enbumyst are non-preferred on the 2027 PDL but are not on the 12/17/2026 NDC list, so they are new to the 2027 list as printed. Thiazides (Hemiclor, Thalitone) are not this class. NDC list matches the other rows.",
       "sourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "coverageSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01",
+        "nm-medicaid-ndc-2026-12"
       ],
       "restrictionSourceIds": [
-        "nm-medicaid-pdl-2026-07"
+        "nm-medicaid-pdl-2027-01"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "nm-medicaid"
@@ -297,13 +323,21 @@
   ],
   "references": [
     {
-      "id": "nm-medicaid-pdl-2026-07",
-      "label": "New Mexico Health Care Authority Preferred Drug List, effective July 1, 2026 (last update 6/29/2026)",
-      "publisher": "New Mexico Health Care Authority (Prime Therapeutics)",
+      "id": "nm-medicaid-pdl-2027-01",
+      "label": "New Mexico Health Care Authority Preferred Drug List, effective January 1, 2027",
+      "publisher": "New Mexico Health Care Authority",
       "type": "gov",
-      "url": "https://www.hca.nm.gov/sites/default/files/2026-07/New%20Mexico%20Medicaid%20PDL%207.1.26%20Final.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-12-22"
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/NM_HCA_PDL%201.1.27.pdf",
+      "effectiveDate": "2027-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nm-medicaid-ndc-2026-12",
+      "label": "New Mexico Medicaid PDL NDC list posted December 17, 2026",
+      "publisher": "New Mexico Health Care Authority",
+      "type": "gov",
+      "url": "https://www.hca.nm.gov/sites/default/files/2026-12/Copy%20of%20NewMexico_PDL_Listing_20261217.xlsx",
+      "accessed": "2026-12-23"
     },
     {
       "id": "uhc-commercial-pdl-2026",
