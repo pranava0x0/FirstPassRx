@@ -17,6 +17,14 @@ const apart = (a: string, b: string) => {
 }
 const together = (a: string, b: string) => expect(key(a), `"${a}" and "${b}" are two products`).toBe(key(b))
 
+describe('brands no pick names', () => {
+  it('still join their two spellings', () => {
+    together('Lipitor (brand)', 'Lipitor (atorvastatin, brand)')
+    together('Imitrex (brand)', 'Imitrex tablet')
+    together('Pulmicort', 'Pulmicort (budesonide)')
+  })
+})
+
 describe('products the catalog keeps apart', () => {
   it('topical stays apart from oral, nasal and aerosol products', () => {
     apart('Hydrocortisone (topical)', 'Hydrocortisone (tablet)')
