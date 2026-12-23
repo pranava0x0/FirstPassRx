@@ -963,7 +963,8 @@
             {
               "drug": "Glucophage (brand)",
               "sourceIds": [
-                "anthem-healthkeepers-plus-dmas-pdl-2026"
+                "anthem-healthkeepers-plus-dmas-pdl-2026",
+                "aetna-better-health-dmas-pdl-2026"
               ],
               "outcome": "pa",
               "reason": "Brand is not listed (generic substitution is mandatory); a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)"
@@ -971,7 +972,8 @@
             {
               "drug": "Fortamet (brand)",
               "sourceIds": [
-                "anthem-healthkeepers-plus-dmas-pdl-2026"
+                "anthem-healthkeepers-plus-dmas-pdl-2026",
+                "aetna-better-health-dmas-pdl-2026"
               ],
               "outcome": "pa",
               "reason": "Brand is not listed (generic substitution is mandatory); a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)"
@@ -979,7 +981,8 @@
             {
               "drug": "Glumetza (brand)",
               "sourceIds": [
-                "anthem-healthkeepers-plus-dmas-pdl-2026"
+                "anthem-healthkeepers-plus-dmas-pdl-2026",
+                "aetna-better-health-dmas-pdl-2026"
               ],
               "outcome": "pa",
               "reason": "Brand is not listed (generic substitution is mandatory); a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)"
@@ -1008,7 +1011,8 @@
           "verificationNote": "Read directly from Virginia's Medicaid PDL/Common Core Formulary effective 4/1/2026 (v1), 'Oral Hypoglycemics Biguanides' section (p. 50 of the PDF): metformin 500/850/1000 mg and metformin ER (generic Glucophage XR) preferred; Riomet suspension, metformin 625/750 mg, and Fortamet/Glumetza/Riomet-generic forms non-preferred. Anthem's own Cardinal Care formulary printout (eff. 5/1/2026, BIGUANIDES section) lists the same metformin products; VA Medicaid MCOs including Anthem HealthKeepers Plus follow this statewide PDL, confirmed via Anthem's pharmacy page linking the same Cardinal Care PDL. [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 pp.23-24: metformin 500 mg tablet is 'PA; AL', ER is 'PA; AL', 850 and 1000 mg are 'AL' only]",
           "sourceIds": [
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
-            "anthem-healthkeepers-plus-dmas-pdl-2026"
+            "anthem-healthkeepers-plus-dmas-pdl-2026",
+            "aetna-better-health-dmas-pdl-2026"
           ],
           "coverageSourceIds": [
             "anthem-healthkeepers-plus-cardinal-care-formulary-2026",
@@ -1748,10 +1752,11 @@
             {
               "drug": "insulin aspart (generic)",
               "sourceIds": [
-                "sentara-community-formulary-2026q3"
+                "sentara-community-formulary-2026q3",
+                "va-diabetes-va-pdl-criteria-2026-10-01"
               ],
               "outcome": "pa",
-              "reason": "Generic insulin aspart is not listed (brand NovoLog is, p.76); a non-covered drug request goes through prior authorization (p.5)"
+              "reason": "Generic insulin aspart is not listed (brand NovoLog is, p.76); a non-covered drug request goes through prior authorization (p.5). The Virginia PDL (10/1/2026, p.49) lists insulin aspart as preferred, so check a test claim before sending a request"
             }
           ],
           "stepTherapy": null,
@@ -1759,13 +1764,16 @@
           "verification": "verified",
           "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026). Basal insulins listed with NO restrictions: LANTUS U-100 vial, LANTUS SOLOSTAR pen, BASAGLAR KWIKPEN, SEMGLEE (insulin glargine-yfgn) vial and pen, and unbranded INSULIN GLARGINE-YFGN; TOUJEO SOLOSTAR carries PA. Rapid-acting listed with no restrictions: NOVOLOG vial/FlexPen/PenFill and unbranded INSULIN LISPRO. Humulin N/R/70-30 also covered. Tresiba, Levemir, Rezvoglar, Humalog (brand), Admelog, and Fiasp appear nowhere in the July 2026 Sentara document (Admelog does appear on the statewide May 2026 PDL with QL, but Sentara's own current list omits it - Sentara's list governs this cell). Levemir was also discontinued by its manufacturer. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 pp.72, 78; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.62; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49 lists insulin aspart as preferred, but it is not printed on Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: drugs the state PDL files as not preferred are obtained by service authorization]",
           "sourceIds": [
-            "sentara-community-formulary-2026q3"
+            "sentara-community-formulary-2026q3",
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "coverageSourceIds": [
-            "sentara-community-formulary-2026q3"
+            "sentara-community-formulary-2026q3",
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "restrictionSourceIds": [
-            "sentara-community-formulary-2026q3"
+            "sentara-community-formulary-2026q3",
+            "va-diabetes-va-pdl-criteria-2026-10-01"
           ],
           "lastReviewed": "2026-12-23"
         },
@@ -8279,6 +8287,15 @@
           "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
           "effectiveDate": "2026-11-01",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "aetna-better-health-dmas-pdl-2026",
+          "label": "Virginia Preferred Drug List (PDL) / Common Core Formulary QuickList, effective April 1, 2026 (Vaginal / Oral Estrogens p.9)",
+          "publisher": "Virginia DMAS / Virginia Medicaid Pharmacy Services",
+          "type": "gov",
+          "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDLquick-20260401.pdf",
+          "accessed": "2026-07-01",
+          "effectiveDate": "2026-04-01"
         }
       ],
       "glossary": [
@@ -8406,7 +8423,8 @@
               "outcome": "pa",
               "reason": "Not listed in the PDL's estrogen section; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
               "sourceIds": [
-                "va-menopause-va-pdl-criteria-2026-10-01"
+                "va-menopause-va-pdl-criteria-2026-10-01",
+                "aetna-better-health-dmas-pdl-2026"
               ]
             }
           ],
@@ -8415,7 +8433,8 @@
           "verification": "partial",
           "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGENS***', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document case-insensitive search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. No specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) - the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim, since the PDL line item does not itemize by strength for this product. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
           "sourceIds": [
-            "va-menopause-va-pdl-criteria-2026-10-01"
+            "va-menopause-va-pdl-criteria-2026-10-01",
+            "aetna-better-health-dmas-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01"
@@ -8606,8 +8625,8 @@
           "paRequired": [
             {
               "drug": "conjugated estrogens-medroxyprogesterone (Prempro, Premphase)",
-              "outcome": "pa",
-              "reason": "Not listed in the PDL's estrogen section; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
+              "outcome": "nonformulary",
+              "reason": "Not a Virginia PDL class or drug (10/1/2026 PDL, p.1); coverage is not confirmed",
               "sourceIds": [
                 "va-menopause-va-pdl-criteria-2026-10-01"
               ]
@@ -8616,7 +8635,7 @@
           "stepTherapy": null,
           "tier": "Not a Virginia PDL class",
           "verification": "partial",
-          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGEN & PROGESTIN***', lists six entries, all with blank Notes columns (clean covered, no PA/AL/QL): ABIGALE LO ORAL TABLET, ABIGALE ORAL TABLET, estradiol-norethindrone acet oral tablet (generic name, brand Abigale), FYAVOLV ORAL TABLET, JINTELI ORAL TABLET, MIMVEY ORAL TABLET, and norethindrone-eth estradiol oral tablet (generic name, brand Fyavolv). The generic 'estradiol-norethindrone acet oral tablet' line was selected as preferredAgent per the class description's guidance that generic estradiol/norethindrone acetate is the usual first-pass; all other five entries are equally clean-covered (no differential restriction) and captured as alternatives. A full-document case-insensitive search for 'prempro' and 'premphase' (conjugated estrogens-medroxyprogesterone combinations) returned zero matches anywhere in the 153 pages, confirming that combination is not on this PDL at all. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the Virginia PDL (10/1/2026) prints no estrogen-progestin tablet combination, so the pick is not a PDL preferred product; the pick is the generic]",
+          "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGEN & PROGESTIN***', lists six entries, all with blank Notes columns (clean covered, no PA/AL/QL): ABIGALE LO ORAL TABLET, ABIGALE ORAL TABLET, estradiol-norethindrone acet oral tablet (generic name, brand Abigale), FYAVOLV ORAL TABLET, JINTELI ORAL TABLET, MIMVEY ORAL TABLET, and norethindrone-eth estradiol oral tablet (generic name, brand Fyavolv). The generic 'estradiol-norethindrone acet oral tablet' line was selected as preferredAgent per the class description's guidance that generic estradiol/norethindrone acetate is the usual first-pass; all other five entries are equally clean-covered (no differential restriction) and captured as alternatives. A full-document case-insensitive search for 'prempro' and 'premphase' (conjugated estrogens-medroxyprogesterone combinations) returned zero matches anywhere in the 153 pages, confirming that combination is not on this PDL at all. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the Virginia PDL (10/1/2026) prints no estrogen-progestin tablet combination, so the pick is not a PDL preferred product; the pick is the generic] [Audit 2026-12-23: estrogen-progestin combinations are not a Virginia PDL class (10/1/2026 PDL, p.1), so Prempro and Premphase coverage is not confirmed]",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01"
           ],
@@ -10124,27 +10143,31 @@
           "paRequired": [
             {
               "drug": "conjugated estrogens-medroxyprogesterone (Prempro, Premphase)",
-              "outcome": "pa",
-              "reason": "Not printed on Aetna's list; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
+              "outcome": "nonformulary",
+              "reason": "Not printed on Aetna's list (11/1/2026); not a Virginia PDL class or drug (10/1/2026 PDL, p.1); coverage is not confirmed",
               "sourceIds": [
-                "va-menopause-aetna-better-health-export-2026-11"
+                "va-menopause-aetna-better-health-export-2026-11",
+                "va-menopause-va-pdl-criteria-2026-10-01"
               ]
             }
           ],
           "stepTherapy": null,
           "tier": "State PDL Preferred; no PA",
           "verification": "verified",
-          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic estradiol-norethindrone acetate tablet is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: PR 61 record review. Abigale is not on the export; listed Mimvey and Amabelz instead; pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The generic estradiol-norethindrone acetate tablet is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: PR 61 record review. Abigale is not on the export; listed Mimvey and Amabelz instead; pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: estrogen-progestin combinations are not a Virginia PDL class (10/1/2026 PDL, p.1), so Prempro and Premphase coverage is not confirmed]",
           "sourceIds": [
             "aetna-better-health-va-pdl-2026",
-            "va-menopause-aetna-better-health-export-2026-11"
+            "va-menopause-aetna-better-health-export-2026-11",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ],
           "coverageSourceIds": [
             "aetna-better-health-va-pdl-2026",
-            "va-menopause-aetna-better-health-export-2026-11"
+            "va-menopause-aetna-better-health-export-2026-11",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ],
           "restrictionSourceIds": [
-            "va-menopause-aetna-better-health-export-2026-11"
+            "va-menopause-aetna-better-health-export-2026-11",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ],
           "lastReviewed": "2026-12-23"
         },
@@ -30522,7 +30545,8 @@
               "outcome": "pa",
               "reason": "Not printed on Aetna's list; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
               "sourceIds": [
-                "va-dermatology-aetna-better-health-export-2026-11"
+                "va-dermatology-aetna-better-health-export-2026-11",
+                "aetna-better-health-dmas-pdl-2026"
               ]
             }
           ],
@@ -30530,7 +30554,8 @@
           "verification": "partial",
           "verificationNote": "Read PDL pp. 66-68 (corticosteroids, topical) in the cached copy. The triamcinolone 0.1% ointment row (p68) has no PA/ST/QL flag, and the 0.05% strength on the next row does. Potent agents (fluocinonide, fluocinolone, desoximetasone) are not on the PDL text and are not listed. Regimen is standard label dosing; not printed on the PDL. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): triamcinolone acetonide ointment 0.05% and triamcinolone in Absorbase ointment 0.05% Preferred, no flag] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
           "sourceIds": [
-            "va-dermatology-aetna-better-health-export-2026-11"
+            "va-dermatology-aetna-better-health-export-2026-11",
+            "aetna-better-health-dmas-pdl-2026"
           ],
           "coverageSourceIds": [
             "va-dermatology-aetna-better-health-export-2026-11"
@@ -31766,6 +31791,15 @@
           "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
           "effectiveDate": "2026-11-01",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "aetna-better-health-dmas-pdl-2026",
+          "label": "Virginia Preferred Drug List (PDL) / Common Core Formulary QuickList, effective April 1, 2026 (Topical Steroids p.8)",
+          "publisher": "Virginia DMAS / Virginia Medicaid Pharmacy Services",
+          "type": "gov",
+          "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDLquick-20260401.pdf",
+          "accessed": "2026-07-01",
+          "effectiveDate": "2026-04-01"
         }
       ],
       "glossary": [
@@ -43810,10 +43844,10 @@
             "sigShort": "3 tabs QD with food x8 wk",
             "plainSig": "Take 3 pills together once a day with food for 8 weeks."
           },
-          "preferredRestriction": "No service authorization under the Virginia PDL (10/1/2026, p.10): Mavyret is preferred in a closed class. Anthem's own list (11/1/2026, p.43) and plan export (10/1/2026) print PA here, so confirm if a claim rejects. The list also prints an age limit without stating the ages, and specialty pharmacy.",
+          "preferredRestriction": "PA required on Anthem's own list (11/1/2026, p.43) and export; the Virginia PDL (10/1/2026, p.10) asks for no service authorization for Mavyret. The list also prints an age limit without stating the ages, and specialty pharmacy.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred on the Virginia PDL and Anthem export; no service authorization under the PDL",
+          "tier": "Preferred; Anthem's list prints PA",
           "alternatives": [],
           "paRequired": [
             {
@@ -43879,7 +43913,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p43 (hepatitis C agent combinations). Mavyret tablet and packet both carry PA; AL. Anthem's list (p.43) prints no Epclusa, Harvoni, Vosevi or Zepatier line. Ribavirin is not in the class list. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Review 2026-12-23: Anthem list p.43 prints Mavyret PA; SP; AL and the export marks Mavyret Preferred with PA; Virginia PDL p.10 (closed class) lists Mavyret preferred with no SA for preferred agents, and p.1 names hepatitis C therapies as an example of preferred drugs that can carry extra clinical criteria. DMAS's bulletin for the 10/1/2026 changes says the PDL covers non-dual managed care members and that plans may use different guidelines. Recorded as no PA, following the closed-class PDL row as the other list conflicts do; partial because Anthem's two documents still print PA. Epclusa, Harvoni, Vosevi and Zepatier are printed non-preferred on PDL p.10.]",
+          "verificationNote": "Read PDL p43 (hepatitis C agent combinations). Mavyret tablet and packet both carry PA; AL. Anthem's list (p.43) prints no Epclusa, Harvoni, Vosevi or Zepatier line. Ribavirin is not in the class list. Standard label dosing. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Review 2026-12-23: Anthem list p.43 prints Mavyret PA; SP; AL and the export marks Mavyret Preferred with PA; Virginia PDL p.10 (closed class) lists Mavyret preferred with no SA for preferred agents, and p.1 names hepatitis C therapies as an example of preferred drugs that can carry extra clinical criteria. DMAS's bulletin for the 10/1/2026 changes says the PDL covers non-dual managed care members and that plans may use different guidelines. The plan's own list governs, so the pick is recorded as PA; partial because the state PDL differs. Epclusa, Harvoni, Vosevi and Zepatier are printed non-preferred on PDL p.10.] [Audit 2026-12-23: Anthem list 11/1/2026 p.43 prints Mavyret PA; SP; AL, so the pick needs PA on this plan]",
           "sourceIds": [
             "va-hepatitis-c-anthem-healthkeepers-plus-list",
             "va-hepatitis-c-anthem-healthkeepers-plus-export",
@@ -43896,8 +43930,7 @@
             "va-hepatitis-c-va-pdl-criteria-2026-10-01"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "anthem-healthkeepers-plus",
-          "preferredPaRequired": false
+          "payerId": "anthem-healthkeepers-plus"
         },
         {
           "classId": "hcv-daa",
