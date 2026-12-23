@@ -1,0 +1,302 @@
+{
+  "id": "tx-leukotrienes",
+  "label": "TX · Montelukast (asthma and allergy pills)",
+  "stateCode": "TX",
+  "region": "Texas",
+  "topicId": "leukotrienes",
+  "topic": "Montelukast (asthma and allergy pills)",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "tx-medicaid",
+      "name": "Texas Medicaid Vendor Drug Program (Fee-for-Service, statewide PDL binding on all MCOs)",
+      "shortName": "TX Medicaid FFS",
+      "pbm": "Texas Health and Human Services Commission (HHSC) Vendor Drug Program",
+      "formularyUrl": "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "productName": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria"
+    },
+    {
+      "id": "bcbs-tx-commercial",
+      "name": "Blue Cross and Blue Shield of Texas (Commercial)",
+      "shortName": "BCBS Texas",
+      "pbm": "Prime Therapeutics",
+      "formularyUrl": "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
+      "sourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "productName": "Performance Drug List, July 2026",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Blue Cross and Blue Shield of Texas Performance Drug List, October 2026"
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "leukotriene-modifier",
+      "name": "Leukotriene modifiers",
+      "shortName": "Leukotriene",
+      "plainName": "Asthma and allergy pill (montelukast)",
+      "description": "Leukotriene modifiers: montelukast (Singulair), zafirlukast (Accolate), zileuton (Zyflo). Montelukast carries a boxed warning for neuropsychiatric events. Not inhalers or antihistamines.",
+      "plainDescription": "A once-a-day pill that helps control asthma and allergies. It is not a rescue medicine.",
+      "indication": "Asthma, exercise-induced bronchoconstriction, allergic rhinitis",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": "Clinical PA applies to all drugs in the leukotriene modifier class (PDL p. 56); its criteria are in the linked HHSC clinical PA guide",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Montelukast chewable tablet",
+          "outcome": "pa",
+          "reason": "Preferred, but class-wide clinical PA applies (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Zyflo (zileuton)",
+          "outcome": "pa",
+          "reason": "Preferred, but class-wide clinical PA applies (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Accolate (zafirlukast)",
+          "outcome": "pa",
+          "reason": "Not preferred: PDL prior authorization required (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Montelukast granules",
+          "outcome": "pa",
+          "reason": "Not preferred: PDL prior authorization required (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Singulair (montelukast)",
+          "outcome": "pa",
+          "reason": "Not preferred: PDL prior authorization required (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Zafirlukast",
+          "outcome": "pa",
+          "reason": "Not preferred: PDL prior authorization required (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Zileuton",
+          "outcome": "pa",
+          "reason": "Not preferred: PDL prior authorization required (PDL p. 56)",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read p. 56 (Leukotriene Modifiers). The box states that the clinical PA applies to all drugs in the class, so montelukast tablet and chewable need it even though they are Preferred. Preferred: montelukast tablets and chewable tablets, Zyflo. Non-preferred: Accolate, montelukast granules, Singulair, zafirlukast and zileuton. Strength is not printed for the preferred montelukast tablet; kept at 10 mg as the standard pick.",
+      "sourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "tx-medicaid-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "tx-medicaid"
+    },
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1 (Preferred Generic)",
+      "alternatives": [
+        {
+          "drug": "Montelukast chewable tablet 4 mg, 5 mg",
+          "note": "Tier 1 (Preferred Generic), no PA or QL (p. 49)",
+          "sourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ]
+        },
+        {
+          "drug": "Zafirlukast tablet 10 mg, 20 mg",
+          "note": "Tier 2 (Non-Preferred Generic), no PA or QL (p. 49)",
+          "sourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read p. 49 (Respiratory Agents). Montelukast 10 mg tablet and 4/5 mg chewable are marked p with no PA or QL. Zafirlukast is np (non-preferred generic) with no PA or QL, so it is an alternative. Zileuton and Zyflo are not listed in this Drug List. Singulair and Accolate appear only as reference brands.",
+      "sourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "coverageSourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "restrictionSourceIds": [
+        "bcbs-tx-commercial-ssris-source-2026-08"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "bcbs-tx-commercial"
+    },
+    {
+      "classId": "leukotriene-modifier",
+      "preferredAgent": {
+        "inn": "Montelukast tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Age 15 and older: 10 mg by mouth once daily in the evening. Boxed warning: serious neuropsychiatric events; for allergic rhinitis, use only when other treatments are not enough.",
+        "sigShort": "10 mg QPM (age 15+); boxed NP warning",
+        "plainSig": "One pill each evening. Call your prescriber about mood, sleep or behavior changes."
+      },
+      "preferredRestriction": "Quantity limit: 30 per 30 days (PDL p. 81)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Montelukast 4 mg, 5 mg chewable tablet",
+          "note": "Tier 1, QL(30 per 30 days) (PDL p. 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Montelukast 4 mg granules in packet",
+          "note": "Tier 4, QL(30 per 30 days) (PDL p. 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zafirlukast 10 mg, 20 mg tablet",
+          "note": "Tier 4, QL(60 per 30 days) (PDL p. 82)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on the Drugs for Asthma and COPD table, PDL p. 81-82 (text layer, row format confirmed). montelukast 10 mg tablet is Tier 1 with QL(30 per 30 days), which is a quantity limit, not PA, so it is recorded as the pick restriction. Singulair and zileuton are not printed on this Drug List. The boxed neuropsychiatric warning and rhinitis restriction come from the pick sig.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "tx-medicaid-ssris-source-2026-08",
+      "label": "Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria",
+      "publisher": "Texas Health and Human Services Commission (HHSC) Vendor Drug Program",
+      "type": "gov",
+      "url": "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf",
+      "effectiveDate": "2026-07-24",
+      "accessed": "2026-08-28"
+    },
+    {
+      "id": "bcbs-tx-commercial-ssris-source-2026-08",
+      "label": "Blue Cross and Blue Shield of Texas Performance Drug List, October 2026",
+      "publisher": "Blue Cross and Blue Shield of Texas / Prime Therapeutics LLC",
+      "type": "payer",
+      "url": "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

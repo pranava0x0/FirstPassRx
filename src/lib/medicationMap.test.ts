@@ -146,6 +146,36 @@ describe('status of one plan', () => {
     expect(uhc(g).status).toBe('nonformulary')
     expect(outcomeOf(uhc(g).status)).toBe('no')
   })
+  it('a pick only some patients need approval for is not shown as PA-free, and keeps its request', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.preferredRestriction = 'PA required for members 65 years and older'; r.preferredPaRequired = false; r.preferredPaConditional = true })
+    expect(uhc(g).status).toBe('conditional')
+    expect(uhc(g).cells[0]!.item?.reason).toBe('PA required for members 65 years and older')
+    expect(outcomeOf(uhc(g).status)).toBe('pa')
+    const map = buildMedMap(PICK, ['tn-hiv-test/hiv-art'], [g])
+    expect(map.conditionalPicks).toBeGreaterThan(0)
+  })
+  it('a class-wide rule for some patients reaches the listed alternatives, and none reads as clear of it', () => {
+    const rule = 'PA required for members under 18 (all agents)'
+    const g = tnWith((r) => {
+      r.preferredRestriction = rule; r.preferredPaRequired = false; r.preferredPaConditional = true
+      r.paRequired = []
+      r.alternatives = [{ drug: 'Zaleplon capsule', note: 'Preferred; no PA', sourceIds: r.coverageSourceIds }]
+    })
+    const plan = uhc(g, 'Zaleplon capsule')
+    expect(plan.status).toBe('conditional')
+    expect(plan.cells[0]!.item?.reason).toBe(rule)
+    expect(planPick(g.getRecord('uhc-tn', 'hiv-art')!, 'Some other drug')!.alternatives).toEqual([])
+  })
+  it('an alternative needing PA only for some patients reads that way, with its own note', () => {
+    const note = 'Preferred; no PA at age 18 and older (PA under age 18)'
+    const g = tnWith((r) => {
+      r.paRequired = []
+      r.alternatives = [{ drug: 'Zaleplon capsule', note, sourceIds: r.coverageSourceIds }]
+    })
+    const plan = uhc(g, 'Zaleplon capsule')
+    expect(plan.status).toBe('conditional')
+    expect(plan.cells[0]).toMatchObject({ tier: null, restriction: note, item: expect.objectContaining({ reason: note }) })
+  })
   it('a denied pick carries a formulary-exception item, so the state exception clock can show', () => {
     const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = 'the pick is not covered under this plan' })
     expect(uhc(g).cells[0]!.item?.outcome).toBe('nonformulary')

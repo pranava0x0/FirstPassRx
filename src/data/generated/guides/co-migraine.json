@@ -1,0 +1,888 @@
+{
+  "id": "co-migraine",
+  "label": "CO · Migraine",
+  "stateCode": "CO",
+  "region": "Colorado",
+  "topicId": "migraine",
+  "topic": "Migraine",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "id": "co-medicaid",
+      "name": "Health First Colorado (Colorado Medicaid)",
+      "shortName": "CO Medicaid",
+      "aka": "Health First Colorado; Colorado Department of Health Care Policy and Financing (HCPF); excludes Rocky Mountain Health HMO and Denver Health Medicaid Choice",
+      "pbm": "State-administered (HCPF Colorado Pharmacy Call Center)",
+      "productName": "Preferred Drug List (PDL)",
+      "formularyId": "Colorado Department of Health Care Policy and Financing Preferred Drug List, effective October 1, 2026 (V4)",
+      "formularyUrl": "https://hcpf.colorado.gov/sites/g/files/lrnvjt4251/files/10-01-26_PDL_V4.pdf"
+    },
+    {
+      "id": "uhc-co",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "triptan",
+      "name": "Triptans",
+      "shortName": "TRIPTAN",
+      "plainName": "Triptan (acute)",
+      "description": "Acute migraine 5-HT1B/1D agonists: sumatriptan (tablet, nasal, injection; Imitrex, Tosymra, Zembrace), rizatriptan (Maxalt, MLT), zolmitriptan (Zomig), eletriptan (Relpax), naratriptan, almotriptan, frovatriptan, sumatriptan/naproxen (Treximet).",
+      "plainDescription": "A pill (or spray/shot) taken when a migraine starts.",
+      "indication": "Acute migraine",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ]
+    },
+    {
+      "id": "gepant-acute",
+      "name": "Acute CGRP antagonists (gepants) & ditans",
+      "shortName": "GEPANT",
+      "plainName": "Gepant (Nurtec/Ubrelvy)",
+      "description": "Acute CGRP receptor antagonists and ditans: rimegepant (Nurtec ODT, also preventive), ubrogepant (Ubrelvy), zavegepant nasal (Zavzpret), lasmiditan (Reyvow).",
+      "plainDescription": "A newer migraine pill (or nasal spray) for when triptans don't work or aren't safe.",
+      "indication": "Acute migraine",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ]
+    },
+    {
+      "id": "cgrp-preventive",
+      "name": "CGRP preventives",
+      "shortName": "CGRP PREV",
+      "plainName": "Migraine preventive (CGRP)",
+      "description": "Migraine-preventive CGRP agents: erenumab (Aimovig), fremanezumab (Ajovy), galcanezumab (Emgality), eptinezumab (Vyepti, IV), atogepant (Qulipta, oral).",
+      "plainDescription": "A monthly shot (or daily pill) that prevents migraines.",
+      "indication": "Migraine prevention",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "triptan",
+      "preferredAgent": {
+        "inn": "Sumatriptan succinate tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg tablet",
+        "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
+        "sigShort": "50 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
+      },
+      "preferredRestriction": "No PA. Quantity limit: 9 tablets per 30 days (PDL p. 55).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Eletriptan tablet (generic Relpax)",
+          "note": "Preferred, no PA, PDL p. 55; limit 6 tablets per 30 days",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Naratriptan tablet (generic Amerge)",
+          "note": "Preferred, no PA, PDL p. 55; limit 9 tablets per 30 days",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Rizatriptan tablet, ODT (generic Maxalt)",
+          "note": "Preferred, no PA, PDL p. 55; limit 12 tablets per 30 days",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan tablet (generic Zomig)",
+          "note": "Preferred, no PA, PDL p. 55; limit 9 tablets per 30 days",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Imitrex (sumatriptan) nasal spray",
+          "note": "Preferred brand, no PA, PDL p. 55",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan cartridge, pen injector",
+          "note": "Preferred, no PA, PDL p. 55",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Almotriptan tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Frova (frovatriptan) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Frovatriptan tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Maxalt/Maxalt MLT (rizatriptan) tablet, ODT",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Relpax (eletriptan) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan/naproxen tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan ODT",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zomig (zolmitriptan) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of three preferred oral products (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan nasal spray",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; approval after failure of one preferred non-oral and one preferred oral triptan (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zomig (zolmitriptan) nasal spray",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; approval after failure of one preferred non-oral and one preferred oral triptan (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Imitrex (sumatriptan) cartridge, pen injector",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; approval after failure of one preferred non-oral and one preferred oral triptan (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Tosymra (sumatriptan) nasal spray",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; one preferred non-oral and two oral triptans (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Zembrace SymTouch (sumatriptan) auto-injector",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; one preferred non-oral and two oral triptans (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "Other oral triptans: failure of three preferred oral products. Zembrace, Tosymra and Onzetra: one preferred non-oral and two oral triptans (PDL p. 55).",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 55-56. Sumatriptan tablet (generic Imitrex) is in the No PA Required column. The quantity table prints 'Imitrex (sumatriptan)' among products limited to 9 tablets per 30 days. Symbravo is a combination and is not listed. [Review 2026-12-22: the limit names sumatriptan, so it applies to the generic; non-oral criteria corrected.]",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "co-medicaid"
+    },
+    {
+      "classId": "gepant-acute",
+      "preferredAgent": {
+        "inn": "Ubrogepant",
+        "brand": "Ubrelvy",
+        "genericAvailable": false,
+        "strength": "50 mg tablet",
+        "sig": "50 or 100 mg by mouth at migraine onset; may repeat once after 2 hours; max 200 mg in 24 hours (label).",
+        "sigShort": "50-100 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
+      },
+      "preferredRestriction": "PA required for all CGRP agents (PDL p. 43). Preferred acute use: age 18+, prescribed for acute migraine, and failure of two triptans (p. 43-44). Quantity limit 16 tablets per 30 days (p. 45).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred (PA required for all CGRP agents)",
+      "alternatives": [
+        {
+          "drug": "Rimegepant (Nurtec ODT)",
+          "note": "Preferred, PA required, acute and prevention (PDL p. 43)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Zavzpret (zavegepant) nasal spray",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of two triptans, one NSAID and one preferred acute agent (PDL p. 44)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Reyvow (lasmiditan) tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; failure of three preferred oral products (or triptans cannot be used for cardiovascular risk) and of two preferred CGRP acute agents (PDL p. 55)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 43: the CGRP section header reads 'PA Required for all agents'. Ubrelvy (ubrogepant) appears in the preferred column with a footnote to the preferred-agent criteria, and the acute criteria for preferred agents require failure of two triptans (p. 43-44). Quantity limit 16 tablets per 30 days (p. 45). Age 18+ for all CGRP products (p. 45). Nurtec ODT is preferred for acute and prevention. Zavzpret (non-preferred) needs two triptans, one NSAID and one preferred acute agent (p. 44). Reyvow (ditan) is Non-preferred with PA (p. 55). Pick is Ubrelvy 50 mg because the PDL prints it with a quantity limit and it has the acute-only label. [Review 2026-12-22: Reyvow criterion restated from p. 55.]",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "co-medicaid"
+    },
+    {
+      "classId": "cgrp-preventive",
+      "preferredAgent": {
+        "inn": "Fremanezumab-vfrm (Ajovy)",
+        "brand": "Ajovy",
+        "genericAvailable": false,
+        "strength": "225 mg/1.5 mL prefilled syringe",
+        "sig": "225 mg subcutaneously once monthly, or 675 mg every 3 months (label).",
+        "sigShort": "225 mg SC qmo",
+        "plainSig": "One shot under the skin once a month (or a larger dose every 3 months)."
+      },
+      "preferredRestriction": "PA required for all CGRP agents (PDL p. 43). Preventive use: migraine diagnosis and failure of two oral preventives; age 18+ (PDL p. 43-45).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred (PA required for all CGRP agents)",
+      "alternatives": [
+        {
+          "drug": "Galcanezumab (Emgality) 120 mg pen",
+          "note": "Preferred, PA required for all CGRP agents, PDL p. 43",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Atogepant (Qulipta) tablet",
+          "note": "Preferred, PA required for all CGRP agents, PDL p. 43",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Rimegepant (Nurtec ODT)",
+          "note": "Preferred, PA required, acute and prevention, PDL p. 43",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Aimovig (erenumab-aooe) autoinjector",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; failure of three preferred preventives (PDL p. 44)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "Emgality (galcanezumab-gnlm) 100 mg syringe",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; failure of three preferred preventives (PDL p. 44)",
+          "sourceIds": [
+            "co-medicaid-pdl-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 43: 'PA Required for all agents' in the CGRP section; preferred preventives are Ajovy, Emgality 120 mg pen, Nurtec ODT and Qulipta (atogepant). Preferred preventive criteria (p. 43): preventive use for migraine, tried and failed two alternative oral preventives (AHS/AAN guidelines), plus the age 18+ limit (p. 45). Non-preferred preventives (Aimovig, Emgality 100 mg) need failure of three preferred products (p. 44). Quantity limit: Ajovy 225 mg monthly or 675 mg quarterly (p. 45). Eptinezumab (Vyepti) is not printed. [Review 2026-12-22: the 'no other CGRP agent' condition is printed only for PA-column preventives (p. 44); removed from the preferred criteria.]",
+      "sourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "coverageSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "co-medicaid-pdl-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "co-medicaid"
+    },
+    {
+      "classId": "triptan",
+      "preferredAgent": {
+        "inn": "Sumatriptan succinate",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg",
+        "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
+        "sigShort": "50 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": false,
+      "tier": "Tier 1 (generic)",
+      "alternatives": [
+        {
+          "drug": "Rizatriptan benzoate (generic Maxalt)",
+          "note": "Tier 1, QL, no PA (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Naratriptan hydrochloride (generic)",
+          "note": "Tier 1, QL, no PA (p.14)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan succinate subcutaneous auto-injector (generic)",
+          "note": "Tier 1, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan nasal solution (generic)",
+          "note": "Tier 2, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Eletriptan hydrobromide (generic Relpax)",
+          "note": "Tier 2, QL (p.14)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan oral tablet (generic)",
+          "note": "Tier 2, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zomig nasal solution 5 mg",
+          "note": "Tier 2, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan oral tablet dispersible (generic)",
+          "note": "Tier 3, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zomig nasal solution 2.5 mg",
+          "note": "Tier 3, QL (p.15)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Frovatriptan succinate (generic)",
+          "note": "Tier 3, QL (p.14)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Imitrex nasal solution (brand)",
+          "note": "Tier 4 (may be covered in select benefits only), QL (p.14)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Imitrex oral (brand sumatriptan tablet)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.14); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Imitrex STATDOSE System",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.14); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Maxalt (brand rizatriptan)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.14); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Maxalt-MLT",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.14); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Relpax (brand eletriptan)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.15); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Tosymra (sumatriptan nasal)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.15); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zembrace SymTouch (sumatriptan injection)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.15); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zolmitriptan nasal solution (generic, 2.5 mg and 5 mg)",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.15); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zomig oral tablet 5 mg",
+          "outcome": "nonformulary",
+          "reason": "UHC PDL 'E' symbol: may be excluded from coverage outside CT/NJ/NY (p.15); QL",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read from PDL text layer, pp.14-15 (section 'Antimigraine Agents - Drugs for Migraines'). Generic sumatriptan oral tablet is tier 1, QL, no PA or ST. Almotriptan and Treximet do not appear in this PDL. E-flagged items are recorded as outcome 'pa' per the NY legend (p.5). Sig is standard FDA labeling, not the PDL. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-co"
+    },
+    {
+      "classId": "gepant-acute",
+      "preferredAgent": {
+        "inn": "Ubrogepant",
+        "brand": "Ubrelvy",
+        "genericAvailable": false,
+        "strength": "50 mg",
+        "sig": "50 or 100 mg by mouth at migraine onset; may repeat once after 2 hours; max 200 mg in 24 hours (label).",
+        "sigShort": "50-100 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
+      },
+      "preferredRestriction": "PA, step therapy (ST), and quantity limit required on this plan (p.15)",
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": false,
+      "tier": "Tier 2",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Nurtec ODT (rimegepant)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required (p.15); tier 2",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Zavzpret (zavegepant nasal)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required (p.15); tier 4",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Reyvow (lasmiditan)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required (p.15); tier 4",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "PA and ST apply to all listed acute gepants and ditans (p.15).",
+      "verification": "verified",
+      "verificationNote": "Read from PDL text layer, p.15. Every listed acute gepant/ditan carries PA+ST+QL. Ubrelvy chosen as preferred pick as tier 2 with the same barrier as Nurtec; Nurtec is also preventive. Zavzpret and Reyvow are tier 4. Sig is standard labeling, not the PDL. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-co"
+    },
+    {
+      "classId": "cgrp-preventive",
+      "preferredAgent": {
+        "inn": "Erenumab-aooe",
+        "brand": "Aimovig",
+        "genericAvailable": false,
+        "strength": "70 mg/mL",
+        "sig": "70 mg subcutaneously once monthly; some patients need 140 mg once monthly (label).",
+        "sigShort": "70 mg SC qmo",
+        "plainSig": "One shot under the skin once a month."
+      },
+      "preferredRestriction": "PA, step therapy (ST), and quantity limit required on this plan (p.14)",
+      "boglActive": false,
+      "boglNote": null,
+      "noCoveredAgent": false,
+      "tier": "Tier 2",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Emgality (galcanezumab)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required (p.14); tier 2",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Ajovy (fremanezumab)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required, E flag (p.14)",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Qulipta (atogepant, oral)",
+          "outcome": "pa",
+          "reason": "PA and step therapy (ST) and QL required (p.15); tier 2",
+          "sourceIds": [
+            "ny-uhc-commercial-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "PA and ST apply to all listed CGRP preventives (pp.14-15).",
+      "verification": "partial",
+      "verificationNote": "Read from PDL text layer, pp.14-15. All four listed CGRP preventives carry PA+ST+QL; Aimovig is the first monthly option without an E flag. Vyepti (eptinezumab, IV) does not appear in this PDL; the document says it is not complete, so its coverage is unknown and it is not placed in paRequired. Sig is standard labeling, not the PDL. [Reused 2026-10-21 for uhc-md: same national UHC commercial PDL document as ny-uhc-commercial; Sonnet-checked in the NY pass. NY-specific \"E\" (may be excluded in NY) flags apply to NY plans; outside CT/NJ/NY the PDL legend (p.5) says E-flagged drugs may be excluded from coverage, so they are recorded as non-formulary here.] [Reused: same national UHC commercial PDL as the MD guide (2026-10-21)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "ny-uhc-commercial-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "uhc-co"
+    },
+    {
+      "classId": "triptan",
+      "preferredAgent": {
+        "inn": "Sumatriptan succinate",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg tablet (25 mg and 100 mg also listed)",
+        "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
+        "sigShort": "50 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; a second pill after 2 hours if it comes back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2 (per document)",
+      "alternatives": [
+        {
+          "drug": "Rizatriptan tablet (5 mg, 10 mg)",
+          "note": "Tier 2, QL 12 per 30 days (page 26)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Rizatriptan ODT (5 mg, 10 mg)",
+          "note": "Tier 3, QL 12 per 30 days (page 26)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Naratriptan tablet (1 mg, 2.5 mg)",
+          "note": "Tier 3, QL 9 per 30 days (page 26)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Eletriptan tablet (20 mg, 40 mg)",
+          "note": "Tier 4, QL 9 per 30 days (page 25)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan succinate pen injector (4 mg, 6 mg)",
+          "note": "Tier 4, QL 6 per 30 days (page 26)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Sumatriptan tablet chosen as the lowest-tier triptan with no PA (page 26: Tier 2, QL 9 per 30 days). Other triptans listed are alternatives. Not listed in the document: Imitrex, Tosymra, Zembrace, Maxalt brand, Zomig, Relpax brand, almotriptan, frovatriptan, Treximet (sumatriptan/naproxen); not assessed. Dihydroergotamine spray (page 25, PA) and ergotamine-caffeine (page 26) are not triptans and are not listed. Sig is standard label dosing; the document prints no sig. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "gepant-acute",
+      "preferredAgent": {
+        "inn": "Ubrogepant",
+        "brand": "Ubrelvy",
+        "genericAvailable": false,
+        "strength": "50 mg, 100 mg tablet",
+        "sig": "50 or 100 mg by mouth at migraine onset; may repeat once after 2 hours; max 200 mg in 24 hours (label).",
+        "sigShort": "50-100 mg at onset; may repeat in 2 h",
+        "plainSig": "One pill when a migraine starts; one more after 2 hours if needed."
+      },
+      "preferredRestriction": "PA required (page 26); QL 16 tablets per 30 days",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3 (per document)",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Ubrelvy is the only acute gepant listed (page 26, Tier 3, PA and QL). It is the preferred pick because it is the only candidate, despite the PA. Not listed in the document: Nurtec ODT (rimegepant), Zavzpret (zavegepant nasal), Reyvow (lasmiditan); not assessed, so no barrier is inferred for them. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "cgrp-preventive",
+      "preferredAgent": {
+        "inn": "Atogepant",
+        "brand": "Qulipta",
+        "genericAvailable": false,
+        "strength": "60 mg tablet (10 mg and 30 mg also listed)",
+        "sig": "Episodic migraine: 10, 30 or 60 mg by mouth once daily. Chronic migraine: 60 mg once daily (label).",
+        "sigShort": "10-60 mg QD",
+        "plainSig": "One pill a day to prevent migraines."
+      },
+      "preferredRestriction": "PA required (page 26); QL 30 tablets per 30 days",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 4 (per document)",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Emgality (galcanezumab) pen or syringe",
+          "outcome": "pa",
+          "reason": "PA required (page 26)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Qulipta (oral) chosen over Emgality (injection) as the lower-burden preferred pick: both are Tier 4 and PA-restricted (page 26), so the choice is a judgment call; the oral product is recorded here as preferred. Strength 60 mg is the standard label preventive dose; the document lists 10, 30 and 60 mg tablets without a dosing instruction. Not listed in the document: Aimovig (erenumab), Ajovy (fremanezumab), Vyepti (eptinezumab, IV); not assessed, so no barrier is inferred for them. Emgality is PA-restricted and listed in paRequired. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "co-medicaid-pdl-2026-10",
+      "label": "Colorado Department of Health Care Policy and Financing Preferred Drug List, effective October 1, 2026 (V4)",
+      "publisher": "Colorado Department of Health Care Policy and Financing",
+      "type": "gov",
+      "url": "https://hcpf.colorado.gov/sites/g/files/lrnvjt4251/files/10-01-26_PDL_V4.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "ny-uhc-commercial-newtopics-2026-10",
+      "label": "2026 Prescription Drug List (PDL), UnitedHealthcare, effective January 1, 2026",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-10-21"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

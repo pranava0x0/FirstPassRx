@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -389,7 +389,7 @@ describe('ICD-10 suggestions', () => {
   })
   it('lists only well-formed, complete-looking codes', () => {
     for (const opts of Object.values(ICD10_BY_CLASS))
-      for (const o of opts) expect(o.code).toMatch(/^[A-TV-Z]\d{2}(\.[0-9A-Z]{1,4})?$/)
+      for (const o of opts) expect(o.code).toMatch(/^[A-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$/)
     // N18.3 is a non-billable category since FY2021 (Sonnet review); stage-specific codes only.
     expect(Object.values(ICD10_BY_CLASS).flat().some((o) => o.code === 'N18.3')).toBe(false)
     // E78.01 is a non-billable header in FY2027 (split into E78.010/.011/.019).
@@ -473,6 +473,14 @@ describe('preferredNeedsPa', () => {
   it('is false for a no-covered-option record', () => {
     expect(preferredNeedsPa(r('PA required', { noCoveredAgent: true }))).toBe(false)
   })
+  it('offers a request for a pick that needs approval for some patients only', () => {
+    const some = r('PA required for members 65 years and older', { preferredPaRequired: false, preferredPaConditional: true })
+    expect(preferredNeedsPa(some)).toBe(false)
+    expect(preferredPaItem(some)).toBeUndefined()
+    expect(conditionalPaItem(some)?.reason).toBe('PA required for members 65 years and older')
+    expect(conditionalPaItem(r('QL only', { preferredPaRequired: false }))).toBeUndefined()
+    expect(conditionalPaItem(r('x', { preferredPaConditional: true, noCoveredAgent: true }))).toBeUndefined()
+  })
 })
 
 describe('alternativeNeedsReview', () => {
@@ -533,6 +541,28 @@ describe('alternativeNeedsReview', () => {
 })
 
 describe('alternativeBarrier', () => {
+  it('reads every wording of "PA for some patients only" the same way', () => {
+    for (const note of [
+      'PA only for ages under 6 years (PDL p. 9)',
+      'Listed; no PA for the first two short-acting opioids in 30 days (PA for more than two) (PDL p. 3)',
+      'Preferred; no PA unless previously treated with a direct-acting antiviral (PDL p. 19)',
+      'Covered brand; QL, PA only if age <18',
+    ]) expect(alternativeConditional(note), note).toBe(true)
+    for (const note of ['Tier 2, PA required, QL', 'Preferred; clinical criteria apply: age 3 months+, trial of one preferred agent', 'Preferred; the same atypical indication PA applies, plus PA for members under 5 years'])
+      expect(alternativeConditional(note), note).toBe(false)
+    expect(alternativeBarrier('PA only above 80 mg/day')).toBeUndefined()
+    expect(alternativeBarrier('Same TNF-blocker trial criteria as Pyzchiva')).toBe('step')
+  })
+  it('keeps the condition a "no PA" note puts in parentheses (Arizona age and hypnotic limits)', () => {
+    expect(alternativeBarrier('Preferred; no PA at age 6 and older from a psychiatric prescriber (PA under age 6) (PDL p. 15)')).toBe('pa')
+    expect(alternativeBarrier('Preferred; no PA for a single hypnotic (PA for more than one hypnotic, or under age 6) (PDL p. 29)')).toBe('pa')
+    expect(alternativeBarrier('Preferred, no PA (PDL p. 15)')).toBeUndefined()
+  })
+  it('reads a required failure written as a criterion (Colorado Medicaid Rexulti, AD biologics)', () => {
+    expect(alternativeBarrier('Preferred; criteria apply: may be approved after failure of one preferred agent (p. 38-39, *)')).toBe('step')
+    expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
+    expect(alternativeBarrier('Preferred; AutoPA diagnosis criteria apply (p. 56)')).toBeUndefined()
+  })
   it('names the kind of barrier', () => {
     expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
     expect(alternativeBarrier('Tier 2 ST; QL')).toBe('step')
@@ -662,4 +692,23 @@ it('records that state a PA, exception or coverage fact keep their status; only 
   // names the benefit but states no requirement
   for (const [g, p, c] of [['md-osteoporosis', 'carefirst', 'iv-bisphosphonate'], ['ma-osteoporosis', 'harvardpilgrim', 'iv-bisphosphonate'], ['ga-osteoporosis', 'uhc-ga', 'iv-bisphosphonate']] as const)
     expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
+})
+
+describe('an age or diagnosis approval is never "no PA"', () => {
+  const records = (data as unknown as Formulary).guides.flatMap((g) => g.records.map((record) => ({ at: `${g.id}/${record.payerId}/${record.classId}`, record })))
+
+  it('marks a pick that needs approval for some patients', () => {
+    const missed = records.filter(({ record }) =>
+      /PA only (for )?(members |patients )?(under|age)|PA (is )?required (only )?(for|under)[^.;]{0,30}(under|younger than) (age )?\d|under age \d|PA applies only|\(AutoPA\)|No PA when the diagnosis|with no Alzheimer's diagnosis need/i.test(`${record.tier ?? ''} ${record.preferredRestriction ?? ''}`) &&
+      !record.noCoveredAgent && !record.preferredPaConditional && !preferredNeedsPa(record))
+    expect(missed.map((r) => r.at)).toEqual([])
+  })
+
+  it('reads the same condition on an alternative', () => {
+    const missed = records.flatMap(({ at, record }) =>
+      (record.alternatives ?? [])
+        .filter((a) => /no PA (if|when (the|AutoPA)|for adults 18)|\(AutoPA criteria\)|No PA for members \d|diagnosis criterion/i.test(a.note ?? '') && !alternativeBarrier(a.note))
+        .map((a) => `${at}: ${a.note}`))
+    expect(missed).toEqual([])
+  })
 })

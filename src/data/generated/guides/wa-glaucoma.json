@@ -1,0 +1,483 @@
+{
+  "id": "wa-glaucoma",
+  "label": "WA · Glaucoma eye drops",
+  "stateCode": "WA",
+  "region": "Washington",
+  "topicId": "glaucoma",
+  "topic": "Glaucoma eye drops",
+  "classNoun": "Prescription type",
+  "unitNoun": "eye drop",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "wa-medicaid",
+      "name": "Washington Apple Health (Medicaid)",
+      "shortName": "Apple Health",
+      "aka": "Apple Health Preferred Drug List: fee-for-service and every Apple Health managed care plan use the same PDL, PA criteria and limits",
+      "productName": "Apple Health Preferred Drug List",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Apple Health (Medicaid) Preferred Drug List, spreadsheet (sheets PDL and KEY), effective November 14-20, 2026 (as printed in the workbook)",
+      "formularyUrl": "https://www.hca.wa.gov/assets/billers-and-providers/apple-health-preferred-drug-list.xlsx",
+      "sourceIds": [
+        "wa-medicaid-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "kaiser-wa",
+      "name": "Kaiser Permanente Washington",
+      "shortName": "Kaiser WA",
+      "pbm": "Internal",
+      "productName": "Kaiser Permanente Washington 2026 Drug Formulary (large employer groups, 1- or 2-tier)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Kaiser Permanente 2026 Drug Formulary, large employer groups with 1- or 2-tier in-network pharmacy benefit (Alliance/Core), effective 11/01/2026 (as printed)",
+      "formularyUrl": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/wa/largegroup-tier-1-2-formulary-wa-en.pdf",
+      "sourceIds": [
+        "kaiser-wa-newtopics-2026-10"
+      ]
+    },
+    {
+      "id": "uhc-wa",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "prostaglandin",
+      "name": "Prostaglandin analog eye drops",
+      "shortName": "Prostaglandin drops",
+      "plainName": "Eye pressure drops",
+      "description": "Ophthalmic prostaglandin analogs: latanoprost (Xalatan, Xelpros, Iyuzeh), bimatoprost 0.01% and 0.03% drops (Lumigan), travoprost (Travatan Z), tafluprost (Zioptan), latanoprostene bunod (Vyzulta). Not beta blockers or combination drops. Not the eyelash applicator product (Latisse).",
+      "plainDescription": "An eye drop used once a day to lower pressure inside the eye.",
+      "indication": "Open-angle glaucoma, ocular hypertension",
+      "sourceIds": [
+        "wa-medicaid-newtopics-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred (P)",
+      "alternatives": [
+        {
+          "drug": "IYUZEH (latanoprost 0.005%) ophthalmic droperette",
+          "note": "Preferred brand (P), no PA; generic latanoprost is the pick, so no brand-over-generic preference",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "XALATAN (latanoprost) ophthalmic 0.005%",
+          "outcome": "pa",
+          "reason": "Brand, not preferred (N); PA required",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "XELPROS (latanoprost) ophthalmic emulsion 0.005%",
+          "outcome": "pa",
+          "reason": "Brand, not preferred (N); PA required",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "TRAVATAN Z (travoprost) ophthalmic 0.004%",
+          "outcome": "pa",
+          "reason": "Brand, not preferred (N); PA required",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Travoprost ophthalmic solution 0.004% (generic)",
+          "outcome": "step",
+          "reason": "Not preferred (N); one preferred product must be tried and failed first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Bimatoprost ophthalmic solution 0.01% (generic)",
+          "outcome": "step",
+          "reason": "Not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "LUMIGAN (bimatoprost) ophthalmic 0.01%",
+          "outcome": "step",
+          "reason": "Brand, not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "ZOLYMBUS (bimatoprost) ophthalmic gel 0.01%",
+          "outcome": "step",
+          "reason": "Brand, not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Tafluprost/PF ophthalmic 0.0015% (generic)",
+          "outcome": "step",
+          "reason": "Not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "ZIOPTAN (tafluprost) ophthalmic 0.0015%",
+          "outcome": "step",
+          "reason": "Brand, not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "VYZULTA (latanoprostene bunod) ophthalmic 0.024%",
+          "outcome": "step",
+          "reason": "Brand, not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Bimatoprost 0.03% ophthalmic solution",
+          "outcome": "step",
+          "reason": "Not preferred (N); one preferred product must be tried first (NUMBER OF PREFERRED 1) (PDL sheet rows 95045-95060)",
+          "sourceIds": [
+            "wa-medicaid-newtopics-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly in sources/wa-medicaid-common6-2026-11.bin (an Excel workbook; PDL and KEY sheets, parsed with the standard library). The workbook's own date reads 'Effective November 14, 2026 - November 20, 2026', which differs from the job label (October 17-23, 2026); the label and effectiveDate here use the document's date. Codes from the KEY sheet: PHARMACY PREFERRED STATUS P or N; PHARMACY PA STATUS Y or N; NUMBER OF PREFERRED 1 or 2 means one or two preferred products must be tried and failed first (recorded as step). Brand rows are B and generic rows are G. GLAUCOMA AGENTS : PROSTAGLANDINS rows: latanoprost 0.005% drops G, P, no PA (pick). Bimatoprost 0.03% generic is also printed (not preferred, one preferred product first) and is left out because the class covers bimatoprost at 0.01% only. Durysta and iDose TR are implants on the medical benefit (coverage type CM), not pharmacy-benefit prostaglandin drops, and are not listed. [Audit 2026-12-23: 0.03% drops are a glaucoma product]",
+      "sourceIds": [
+        "wa-medicaid-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "wa-medicaid-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "wa-medicaid-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "wa-medicaid"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "travoprost (BAK free) ophthalmic solution (generic)",
+          "note": "Tier 1, no PA, ST or QL printed (pdf p. 45, printed p. 47)",
+          "sourceIds": [
+            "kaiser-wa-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "bimatoprost ophthalmic solution 0.01% (generic)",
+          "note": "Tier 1, no PA, ST or QL printed (pdf p. 45, printed p. 47)",
+          "sourceIds": [
+            "kaiser-wa-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "LUMIGAN (bimatoprost) ophthalmic solution 0.01%",
+          "note": "Tier 2 preferred brand, no PA, ST or QL printed (pdf p. 45, printed p. 47)",
+          "sourceIds": [
+            "kaiser-wa-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Bimatoprost 0.03% ophthalmic solution",
+          "note": "Tier 1, no PA, ST or QL printed (pdf p. 45, printed p. 47)",
+          "sourceIds": [
+            "kaiser-wa-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly in sources/kaiser-wa-common6-2026-11.pdf (65 pages; 'Effective Date: 11/01/2026' printed on each formulary page; the cover says 'Effective November 2026'). The job label said effective October 2026; the label and effectiveDate here use the document's 11/01/2026 date. This formulary has only Tier 1 (preferred generic) and Tier 2 (preferred brand). Columns were mapped by coordinates because the text layer splits them. Notes column was blank for every row used here, so no PA, ST or QL applies. Medications not printed here are, per the document, not on the formulary; they are not listed. Glaucoma agents, pdf p. 45 (printed p. 47): latanoprost ophthalmic (generic), Tier 1, no notes (pick). The strength is not printed; 0.005% is carried from the job pick. Bimatoprost ophthalmic solution 0.03% is printed Tier 1 in the glaucoma list and left out because the class covers bimatoprost at 0.01% only. The page also prints a capitalised BIMATOPROST SOLUTION 0.01% line at Tier 2. Xalatan, Travatan Z, Xelpros, Vyzulta, Zioptan, Iyuzeh and tafluprost are not printed in this document. [Audit 2026-12-23: 0.03% drops are a glaucoma product]",
+      "sourceIds": [
+        "kaiser-wa-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "kaiser-wa-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "kaiser-wa-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "kaiser-wa"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost ophthalmic",
+          "note": "Tier 2, QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LUMIGAN",
+          "note": "Tier 2, no requirement printed (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Travoprost (bak free)",
+          "note": "Tier 3, QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "XALATAN",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 46): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "IYUZEH",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 46): the plan may exclude it. Listed QL.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRAVATAN Z",
+          "outcome": "step",
+          "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "VYZULTA",
+          "outcome": "step",
+          "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "tafluprost (pf)",
+          "outcome": "step",
+          "reason": "Tier 3; step therapy (ST) and QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ZIOPTAN",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Ophthalmic Agents, Drugs for Glaucoma, PDL p. 46 (rendered). Latanoprost ophthalmic is Tier 1 with no requirement printed; the strength is not printed, so the 0.005% pick is the usual one. ST is the document's step-therapy flag; E is its may-be-excluded code. Latisse is not on this PDL.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "uhc-wa"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": "Quantity limit: 5 per 25 days (PDL p. 78)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost 0.01% drops",
+          "note": "Tier 3, QL(2.5 per 25 days) (PDL p. 78)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "LUMIGAN 0.01% drops",
+          "note": "Tier 3, QL(2.5 per 25 days) (PDL p. 78)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "VYZULTA 0.024% drops",
+          "note": "Tier 4, QL(2.5 per 25 days) (PDL p. 79)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read directly on Ophthalmic Agents, PDL p. 78-79 (rendered p. 78). latanoprost 0.005% drops is Tier 1 with QL(5 per 25 days), recorded as the pick restriction. The strength is printed, so the 0.005% pick matches. Travoprost, tafluprost, XALATAN, ZIOPTAN, TRAVATAN Z and IYUZEH are not printed on this Drug List.",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "wa-medicaid-newtopics-2026-10",
+      "label": "Apple Health (Medicaid) Preferred Drug List, spreadsheet (sheets PDL and KEY), effective November 14-20, 2026 (as printed in the workbook)",
+      "publisher": "Washington State Health Care Authority (HCA)",
+      "type": "gov",
+      "url": "https://www.hca.wa.gov/assets/billers-and-providers/apple-health-preferred-drug-list.xlsx",
+      "effectiveDate": "2026-11-14",
+      "accessed": "2026-11-20"
+    },
+    {
+      "id": "kaiser-wa-newtopics-2026-10",
+      "label": "Kaiser Permanente 2026 Drug Formulary, large employer groups with 1- or 2-tier in-network pharmacy benefit (Alliance/Core), effective 11/01/2026 (as printed)",
+      "publisher": "Kaiser Foundation Health Plan of Washington",
+      "type": "payer",
+      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/wa/largegroup-tier-1-2-formulary-wa-en.pdf",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-11-20"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { useGuide } from '../lib/formulary'
 import { goodRxUrl, costPlusUrl, goodRxPrice, costPlusPrice, pricesCapturedAt } from '../lib/cash'
 import { BoglBanner } from './BoglBanner'
 import { AppealAction, PrescribeOptions } from './PrescribeOptions'
-import { coverageDenied, coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
+import { conditionalPaItem, coverageDenied, coverageUnconfirmed, preferredNeedsPa, preferredPaItem } from '../lib/paRequest'
 import { Citations } from './Citations'
 import { GlossaryTerm } from './GlossaryTerm'
 import { CashPriceBoxes } from './CashPriceBoxes'
@@ -30,7 +30,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
   const sources = resolveSources(record.sourceIds)
   const coverageSources = resolveSources(record.coverageSourceIds)
   const primarySource = coverageSources[0]
-  const preferredRequest = preferredPaItem(record)
+  const preferredRequest = preferredPaItem(record) ?? conditionalPaItem(record)
   const displayName = agent.brand ?? agent.inn
   // The pick's strength picks the matching price and link (a 60 mg pick never shows a 30 mg price).
   const costPlusHref = costPlusUrl(agent.inn, agent.strength)
@@ -120,6 +120,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </b>
             </span>
           </div>
+          {conditionalPaItem(record) && (
+            <p className="pa-summary">
+              <b>PA for some patients:</b> {record.preferredRestriction}
+            </p>
+          )}
           {blocked.length > 0 ? (
             <p className="pa-summary">
               <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}
@@ -204,6 +209,11 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                   <li>
                     <b>Doctor:</b> even this first-pass pick needs plan sign-off here:{' '}
                     {record.preferredRestriction}
+                  </li>
+                ) : record.preferredPaConditional && record.preferredRestriction ? (
+                  <li>
+                    <b>Doctor:</b> <strong>{displayName}</strong> needs approval for some patients on
+                    this plan, not all: {record.preferredRestriction}
                   </li>
                 ) : record.preferredRestriction ? (
                   <li>
