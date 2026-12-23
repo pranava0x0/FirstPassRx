@@ -181,7 +181,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
 - **A formulary printing a generic does not mean it is sold.** Lists carry rivaroxaban 20 mg and
   apixaban lines though pharmacies buy neither; `genericAvailable` then told the card "a generic is
   fine". Check CMS's NADAC file for the exact strength before setting it
-  (`docs/research/generic-switch-audit.md`).
+  (`docs/generic-switch-audit.md`).
 - **`merge-gather.mjs` labels a guide from the state code**; Virginia is now spelled out there.
   A new label path needs the same.
 - **`land-state.mjs --dry-run` does not combine the batch files (2026-12-23),** so it reports every

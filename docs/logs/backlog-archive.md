@@ -633,7 +633,7 @@ Relative links are written from the repository root.
 
 ## Closed in the 2026-12-22 burndown
 
-- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](../research/generic-switch-audit.md):
+- **Generic-switch leftovers** (high; 2026-12-22). From [the audit](../generic-switch-audit.md):
   (a) 28 records mark a sold generic unavailable (6 mirabegron, 21 Humana budesonide-formoterol,
   1 dapagliflozin). Do not flip the flag: the list names only the brand, and the card would then
   say "a generic is fine". Needs either a note per record or a card change (the card is in the
@@ -787,7 +787,7 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   and state requirements; do not treat approval as immediate substitutability or savings.
   Add constipation/IBS-C as a research topic because Linzess has no current guide. Alternate
   brands or other-molecule switches require clinician review and separate sourced criteria.
-  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/research/generic-switch-audit.md](../research/generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
+  **Closed 2026-12-22:** *Closed 2026-12-22:* [docs/generic-switch-audit.md](../generic-switch-audit.md). Fixed: 11 picks naming an unsold anticoagulant generic, two brand-over-generic flags and four text errors. Januvia, Entresto and Linzess have no guide to audit.
 
 - **Potassium and antiplatelet guides for the ten older states.** (2026-12-22) MD, NY, VA, IL, PA, CA,
   NC, MI, WA and TN have 29 topics; every other state has 31. Gather the potassium-chloride and

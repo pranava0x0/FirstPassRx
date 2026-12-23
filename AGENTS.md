@@ -196,6 +196,7 @@ These sit outside the base block and win on conflict.
 - **Names.** "VA" is the State of Virginia; spell it out. The Veterans Affairs formulary is not covered.
 - **Sources.** Read a fetched PDF with `python3 -I` and PyMuPDF. A blocked fetch is not a dead source until curl with a browser User-Agent, Node `fetch` and the browser have each failed.
 - **Pull requests.** One open at a time; commit onto it.
+- **Base tooling.** `.cbp/` is not committed. Where the base block names `.cbp/tools/...`, run `~/Projects/coding-best-practices/seed.sh --cbp .` once on the machine, or skip the check and say so.
 
 ### Lessons
 
