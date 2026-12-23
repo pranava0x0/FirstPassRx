@@ -132,3 +132,15 @@ test('Connecticut bracketed routes stay on the name; reference brands do not', (
   assert.ok(names('FLUTICASONE HFA (INHALATION)').includes('FLUTICASONE PROPIONATE HFA inhalation'))
   assert.ok(names('SELARSDI 130 MG/26 ML VIAL (INTRAVENOUS)').some((n) => n.endsWith(' IV')))
 })
+
+test('Virginia criteria rows do not turn a reference brand or a separately listed ingredient into an alias', () => {
+  const layout = 'virginia-pdl-criteria-mupdf'
+  assert.ok(!auditRowNames({ drug: 'methylphenidate ER (Concerta)', layout }).includes('Concerta'))
+  assert.ok(!auditRowNames({ drug: 'Breyna (generic Symbicort)', layout }).includes('generic Symbicort'))
+  assert.ok(!auditRowNames({ drug: 'Vyvanse (lisdexamfetamine)', layout, ownIngredientRow: true }).includes('lisdexamfetamine'))
+  assert.ok(auditRowNames({ drug: 'Vemlidy (tenofovir alafenamide)', layout }).includes('tenofovir alafenamide'))
+  assert.deepEqual(auditRowNames({ drug: 'sertraline conc, cr, CR tab', layout }), ['sertraline concentrate, cream, CR tab'])
+  assert.ok(auditRowNames({ drug: 'amphetamine salts combo XR', layout })[0].startsWith('amphetamine-dextroamphetamine'))
+  const onlyAg = auditRowNames({ drug: 'quetiapine ER (authorized generic only)', layout })
+  assert.deepEqual(onlyAg, ['quetiapine ER (authorized generic only)'])
+})

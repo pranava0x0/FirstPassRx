@@ -150,6 +150,14 @@ rows as "Non-preferred (requires prior authorization)" with flag PA, and each ha
   A preferred row needs PA only where it is marked (or its class is CDRP). `CC` or `ST` on the class
   bar sets `classCriteria`: the audit returns AMBIGUOUS instead of contradicting a PA claim, because
   the criteria are printed in the right-hand column.
+- **`virginia-pdl-criteria-mupdf`** (Virginia Medicaid PDL with SA criteria): preferred,
+  non-preferred and criteria columns, one product per line, wrapped names joined. The column gives the
+  status; fonts do not (some preferred pages are italic). PA on a preferred row only where the class
+  says every agent needs a clinical SA with no condition. `classCriteria` marks `*`/diamond classes and
+  products and "Routine PDL edits plus" blocks, so a PA or step claim there is AMBIGUOUS; a
+  covered-without-PA claim is still OK, so conditional rules (age, duration) need a human read. A blue
+  highlight is brand preferred over generic. Name wrapping is heuristic: after a new edition, read the
+  rows that start with a dosage form.
 - **Virginia Medicaid MCO lists.** Sentara's Medicaid edition is a ruled list with `Generic`/`Brand`
   tiers. Aetna's NDC export files two dapagliflozin NDCs twice with different coverage; both rows are
   kept and marked for review (`FORMULARYNAV_CONTRADICTORY`, at most 10 NDCs). A `State PDL
