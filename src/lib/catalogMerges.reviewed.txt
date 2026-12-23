@@ -1,0 +1,63 @@
+# Pairs of listings in one "By medication" entry where one plan covers the first with no PA and bars the second.
+# Used by catalogMerges.data.test.ts. One line per pair: entry | covered raw key | barred raw key.
+# Add a line only after reading both listings and finding them one product.
+
+# Another strength of the same product. The covered row is one strength and the plan bars another; the entry
+# is the drug and form, and each plan card prints both rows.
+metformin ~po | metformin ~po | metformin
+metformin ~po | immediate metformin ~po | metformin ~po
+metformin ~po | metformin ~po | immediate metformin ~po
+metformin ~po | metformin ~po | ir metformin
+metformin ~po | metformin ~po | ir metformin ~po
+metformin ~po | immediate metformin ~po | metformin
+metformin ~po | immediate metformin ~po | ir metformin ~po
+oxybutynin ~po | chloride immediate oxybutynin ~po | oxybutynin ~po
+oxybutynin ~po | chloride oxybutynin ~po | oxybutynin ~po
+oxybutynin ~po | chloride immediate oxybutynin ~po | chloride oxybutynin ~po
+oxybutynin ~po | chloride immediate oxybutynin | oxybutynin ~po
+oxybutynin ~po | chloride immediate oxybutynin | chloride oxybutynin ~po
+cyclobenzaprine ~po | cyclobenzaprine ir ~po | cyclobenzaprine
+cyclobenzaprine ~po | cyclobenzaprine immediate ~po | cyclobenzaprine ir ~po
+cyclobenzaprine ~po | cyclobenzaprine ~po | cyclobenzaprine
+cyclobenzaprine ~po | cyclobenzaprine ~po | cyclobenzaprine ir
+bupropion ~er ~po | bupropion ~er | bupropion ~er ~po
+bupropion ~er ~po | bupropion ~er ~po | bupropion ~er
+methylphenidate osm ~er ~po | methylphenidate osm ~er ~po | methylphenidate osm ~er
+emgality galcanezumab ~inj | emgality galcanezumab | emgality galcanezumab ~inj
+humalog insulin lispro ~inj | humalog insulin lispro ~inj | humalog ~inj
+gabapentin ~po | gabapentin | gabapentin ~po
+bisoprolol fumarate ~po | bisoprolol fumarate | bisoprolol fumarate ~po
+buspirone ~po | buspirone | buspirone ~po
+tramadol ~po | tramadol ~po | tramadol
+metoprolol tartrate ~po | metoprolol tartrate ~po | metoprolol tartrate
+doxepin ~po | doxepin | doxepin ~po
+ibuprofen ~po | ibuprofen | ibuprofen ~po
+simvastatin ~po | simvastatin | simvastatin ~po
+allopurinol ~po | allopurinol ~po | allopurinol
+donepezil ~po | donepezil ~po | donepezil
+cephalexin ~po | cephalexin ~po | cephalexin
+cephalexin ~po | cephalexin | cephalexin ~po
+doxycycline hyclate ~po | doxycycline hyclate ~po | doxycycline hyclate
+doxycycline hyclate ~po | doxycycline hyclate immediate ~po | doxycycline hyclate ~po
+amoxicillin clavulanate suspension ~po | amoxicillin clavulanate immediate suspension ~po | amoxicillin clavulanate suspension
+nitrofurantoin suspension ~po | nitrofurantoin suspension ~po | nitrofurantoin suspension
+acetaminophen oxycodone ~po | acetaminophen oxycodone ~po | acetaminophen oxycodone
+acetaminophen hydrocodone ~po | acetaminophen bitartrate hydrocodone | acetaminophen hydrocodone
+acetaminophen hydrocodone ~po | acetaminophen bitartrate hydrocodone ~po | acetaminophen hydrocodone ~po
+
+# Tablet and capsule of one drug share an entry by design. Here the barred row is a capsule or a tablet the
+# plan treats differently from the covered one, often at its own strength.
+sertraline ~po | sertraline | sertraline ~po
+citalopram ~po | citalopram | citalopram ~po
+escitalopram ~po | escitalopram | escitalopram ~po
+levothyroxine ~po | levothyroxine sodium ~po | levothyroxine ~po
+doxycycline hyclate ~po | doxycycline hyclate immediate ~po | doxycycline hyclate ir ~po
+
+# Another device or presentation of the same injected product.
+enbrel etanercept ~inj | enbrel etanercept ~inj | enbrel ~inj
+humulin insulin ~inj | humulin insulin | humulin insulin ~inj
+humalog insulin lispro mix protamine ~inj | humalog insulin lispro mix protamine ~inj | humalog insulin lispro mix protamine
+
+# UnitedHealthcare's "H-PA" on atorvastatin 10 and 20 mg is prior authorization for the $0 preventive copay,
+# not for coverage; atorvastatin itself is Tier 1.
+atorvastatin ~po | atorvastatin | atorvastatin calcium ~po

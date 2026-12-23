@@ -63,6 +63,9 @@ export const SAME_PRODUCT_SALTS = {
 // One brand is one salt even where the generic is not: Farxiga is dapagliflozin propanediol however it is written.
 // Keyed on the brand word, which a "(generic Farxiga)" label has already lost.
 const BRAND_SALTS = { farxiga: 'propanediol', advair: 'propionate' }
+// Drugs whose generic capsule is a product of its own beside the tablet (zolpidem 7.5 mg capsule, oxycodone
+// IR capsule), which plans put behind PA while the tablet is preferred.
+const CAPSULE_APART = [['zolpidem', 'tartrate'], ['oxycodone']]
 // Words that change nothing once another word says what the product is: oral and vaginal progesterone are
 // the micronized drug however written, the clindamycin in a benzoyl peroxide gel is the phosphate, Enoby is a
 // biosimilar, phentermine has no use but weight management, and generic sofosbuvir-velpatasvir is the
@@ -89,6 +92,8 @@ const ONE_ROUTE = { zoledronic: '~iv' }
 // Words that describe a product already named by its molecules: "SYNJARDY (empagliflozin-metformin combo)".
 // "Generic" is not one of these: it tells the generic from the brand (dropReferenceBrand).
 const DESCRIPTORS = new Set(['combo', 'combination'])
+const SKIN = new Set(['topical', 'external', 'cream', 'ointment', 'lotion', 'gel', 'foam', 'shampoo'])
+const ORAL = new Set(['~er', '~dr', '~po'])
 // "benazepril, benazepril/HCTZ (Lotensin, Lotensin HCT)" repeats its molecule and so lists two products.
 const listsTwo = (label) => {
   const ws = words(String(label).split(' · ')[0]).filter((w) => w.length > 6 && !FORM[w] && !KEEP_FORM.has(w))
@@ -132,14 +137,27 @@ function words(text) {
 // "dapagliflozin (generic Farxiga)" is the generic, not Farxiga: the brand named after "generic" or "Gen-"
 // (or "generic for/of/version of") is the reference product and leaves the key (Codex review, PR #40).
 const GENERIC_LINK = new Set(['for', 'of', 'to', 'version', 'equivalent', 'the'])
+// Where one molecule has two reference brands, the brand is part of which generic it is: generic Duac (1.2/5) is
+// not generic BenzaClin (1/5), generic Mydayis is not generic Adderall XR, generic AirDuo is a different device
+// from generic Advair Diskus. The key keeps those as "generic:<brand>", apart from the brand's own entry. A
+// curated list, not every brand: "generic Ritalin" or "generic ProAir" is the plain product on most lists.
+const OWN_GENERIC = new Set(['duac', 'benzaclin', 'onexton', 'acanya', 'mydayis', 'airduo', 'glumetza', 'fortamet',
+  'forfivo', 'brisdelle', 'axiron', 'fortesta', 'testim', 'vogelxo'])
+// The same only for the "Gen-Brand" shorthand, which one Wisconsin list uses to say which brand's generic it
+// prefers (Gen-ProAir) and which it does not (Gen-Proventil and Ventolin).
+const OWN_GEN = new Set(['proair', 'proventil', 'ventolin', 'firvanq', 'millipred', 'veripred'])
 function dropReferenceBrand(ws) {
   const out = []
   for (let i = 0; i < ws.length; i++) {
     out.push(ws[i])
-    if ((ws[i] !== 'generic' && ws[i] !== 'gen') || i === 0) continue // "Generic dapagliflozin" names the molecule next
+    if (ws[i] !== 'generic' && ws[i] !== 'gen') continue
     let j = i + 1
     while (j < ws.length && GENERIC_LINK.has(ws[j])) j++
-    if (j < ws.length && !FORM[ws[j]] && !KEEP_FORM.has(ws[j]) && ws[j] !== 'available') i = j
+    if (OWN_GENERIC.has(ws[j]) || (ws[i] === 'gen' && OWN_GEN.has(ws[j]))) {
+      out.push(`generic:${ws[j]}`)
+      i = j
+    } else if (i > 0 && j < ws.length && !FORM[ws[j]] && !KEEP_FORM.has(ws[j]) && ws[j] !== 'available') i = j
+    // at i = 0, "Generic dapagliflozin" names the molecule next
   }
   return out
 }
@@ -174,6 +192,12 @@ export function rawProductKey(label) {
     if (FORM[w]) out.add(FORM[w])
     else if (KEEP_FORM.has(w)) out.add(w)
   }
+  // Diltiazem LA is its own product (a tablet, Cardizem LA), not another spelling of the ER capsule.
+  if (['diltiazem', 'cardizem', 'matzim'].some((w) => out.has(w)) && words(label).includes('la')) out.add('la')
+  const drug = [...out].filter((w) => !w.startsWith('~') && !PLAIN_RELEASE.includes(w))
+  const said = words(label)
+  if (CAPSULE_APART.some((names) => drug.includes(names[0]) && drug.every((w) => names.includes(w))) && !out.has('~er') &&
+    said.some((w) => /^cap(?:sule)?s?$/.test(w)) && !said.some((w) => /^tab(?:let)?s?$/.test(w))) out.add('capsule')
   return [...out].sort().join(' ')
 }
 export function productKey(label, aliases) {
@@ -186,6 +210,21 @@ const isForm = (w) => w.startsWith('~')
 export const keyForm = (key) => key.split(' ').filter((w) => isForm(w) || KEEP_FORM.has(w)).sort().join(' ')
 const formOf = (key) => key.split(' ').filter(isForm).sort().join(' ')
 const baseOf = (key) => key.split(' ').filter((w) => !isForm(w)).join(' ')
+
+// Spellings no rule above joins, named one at a time (both sides are finished keys): New Mexico Medicaid's
+// "authorized generic" wordings, and the Spiriva HandiHaler and Dificid spellings that left its pick or its
+// preferred brand in an entry of their own.
+const NAMED_ALIASES = {
+  'authorized dapagliflozin ~po': 'dapagliflozin ~po',
+  'advair authorized fluticasone salmeterol': 'fluticasone salmeterol',
+  'dificid fidaxomicin ~po': 'dificid ~po',
+  'spiriva tiotropium ~dpi': 'spiriva ~dpi',
+  'spiriva tiotropium ~dpi ~po': 'spiriva ~dpi',
+  'spiriva tiotropium with ~dpi': 'spiriva ~dpi',
+  'spiriva tiotropium with ~dpi ~po': 'spiriva ~dpi',
+  'device spiriva tiotropium ~dpi ~po': 'spiriva ~dpi',
+  'monohydrate spiriva tiotropium ~dpi ~po': 'spiriva ~dpi',
+}
 
 // Merges the data can justify, built at split time from every label:
 // 1. a bare brand ("Dovato® tabs") → the product the plans name with that brand (preferredAgent brand + inn);
@@ -253,7 +292,6 @@ export function brandAliases(records, labels) {
   // Two joins would mix products, so they are refused: an immediate-release spelling into the ER or DR entry
   // ("Trospium IR" beside "Trospium IR and ER"), and a spelling with no form into the nasal spray when the
   // molecule is also listed for the skin ("Mometasone" in a dermatology list).
-  const SKIN = new Set(['topical', 'external', 'cream', 'ointment', 'lotion', 'gel', 'foam', 'shampoo'])
   const alsoOnSkin = new Set([...formsByBase].filter(([b, forms]) => b.split(' ').some((w) => SKIN.has(w)) && ![...forms].some((f) => f.includes('~nasal'))).map(([b]) => b.split(' ').filter((w) => !KEEP_FORM.has(w)).join(' ')))
   const mixes = (b, form) =>
     (/\b(?:ir|immediate)\b/.test(b) && /~(?:er|dr)\b/.test(form)) || (form.includes('~nasal') && alsoOnSkin.has(b))
@@ -290,7 +328,6 @@ export function brandAliases(records, labels) {
     if (tilde(f)) finalForms.get(b).add(tilde(f))
   }
   // "X ER" naming no dose form is the ER tablet or capsule when the product's ER is listed no other way.
-  const ORAL = new Set(['~er', '~dr', '~po'])
   for (const [r, f] of finals) {
     const b = noTilde(f)
     const forms = [...(finalForms.get(b) ?? [])]
@@ -304,6 +341,28 @@ export function brandAliases(records, labels) {
     if (to !== r) out[r] = to
   }
   for (const k of Object.keys(out)) out[k] = resolve(out[k])
+  // Alias rows that are no label's own key (a bare brand) move with their entry.
+  for (const k of new Set([...keys, ...Object.keys(out)])) {
+    const named = NAMED_ALIASES[out[k] ?? k]
+    if (named) out[k] = named
+  }
+  // A spelling with no form of a drug listed otherwise only as tablets or capsules (ER and DR included) is the
+  // plain tablet, so "?med=Metformin" does not open the few plans that printed no form. Any other route (pen,
+  // vial, inhaler, patch, nasal spray, skin product) leaves the bare name ambiguous.
+  const routes = new Map()
+  for (const k of keys) {
+    const r = out[k] ?? k
+    const drug = r.split(' ').filter((w) => !isForm(w) && !SKIN.has(w)).join(' ')
+    if (!routes.has(drug)) routes.set(drug, new Set())
+    routes.get(drug).add(r)
+  }
+  for (const [drug, listed] of routes) {
+    const tablet = `${drug} ~po`.split(' ').sort().join(' ')
+    const oralOnly = [...listed].every((r) => r.split(' ').every((w) => !SKIN.has(w) && (!isForm(w) || ORAL.has(w))))
+    if (!oralOnly || !listed.has(drug) || !listed.has(tablet)) continue
+    for (const k of keys) if ((out[k] ?? k) === drug) out[k] = tablet
+    out[drug] = tablet
+  }
   for (const k of Object.keys(out)) if (out[k] === k) delete out[k]
   return Object.fromEntries(Object.entries(out).sort())
 }
