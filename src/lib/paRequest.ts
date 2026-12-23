@@ -123,6 +123,8 @@ function ownRequirementText(note: string): string {
     .replace(/\bstep-therapy\b/gi, 'step therapy')
     // "no PA unless previously treated" states a PA for those patients
     .replace(/\bno (?:PA|prior auth\w*) unless (?=previously\b)/gi, 'PA only if ')
+    // "no PA when the diagnosis is met, otherwise PA" states a PA for everyone else
+    .replace(/,\s*otherwise (PA|prior auth\w*)\b/gi, '; $1 if the criteria are not met')
     .replace(/\bprior-authorization\b/gi, 'prior authorization')
     // "capsules are listed under Requires PA", "brand Silenor is PA". Not "alternative dosage form requires PA":
     // on the lists that print it (Montana, Idaho) the marker sits on the listed suspension, ODT or injection itself.

@@ -41,6 +41,31 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   Flomax, Proscar and Cytomel picks; `az-testosterone` says "all ages" where the list says "PA
   REQUIRED". By state folds "PA for some patients" into "PA or step".
   **Impact: low. Effort: low each.**
+- **Cash rules for the five newest topics.** (2026-12-22, PR 56 review) Allopurinol, latanoprost,
+  spironolactone, donepezil, galantamine and the other new picks have no cash rule: 504 records show
+  no price though Cost Plus sells each at that strength. Their GoodRx links use guessed slugs
+  (`/allopurinol-tablet`) that may be dead; check them with the cash tooling.
+  **Impact: medium. Effort: medium.**
+- **Audit gaps in the five newest topics.** (2026-12-22) Ten payers were skipped for lack of a
+  reader: Aetna VA and MD, Kaiser WA, Sentara commercial, BCBSM, BCBST, Highmark, Aetna Better
+  Health IL, BCBS Community IL, Meridian. **Impact: medium. Effort: medium.**
+- **Five-topic omissions and wording.** (2026-12-22) Missing rows: Zunveyl (KY p. 11, MD p. 24),
+  Zolymbus (NY p. 52, SC p. 49, ME p. 44, NE p. 80), zileuton ER (AK), Accolate Tier 4 (UHC p. 47),
+  montelukast chewable and granules (SC p. 52), donepezil 23 mg (MassHealth). UnitedHealthcare
+  Travatan Z and Vyzulta read as step where code E may mean excluded. Spironolactone-HCTZ is an
+  alternative in some MRA records and "outside the class" in others. The allopurinol sig omits
+  dividing doses over 300 mg; spironolactone omits the eGFR 30-50 schedule.
+  **Impact: low. Effort: low each.**
+- **An age-only coverage limit reads as no barrier.** (2026-12-22) "Approved only for ages ...",
+  "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
+  MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
+  every note before and after. **Impact: medium. Effort: low.**
+- **Two "no PA for adults" notes with nothing said about children.** (2026-12-22) Sentara Community
+  SGLT2 (Virginia) and Priority Partners insulin read as no barrier. Check whether the list asks
+  for approval under 18. Medi-Cal "Code I" labeler conditions (Symbicort, Jardiance, Lantus) also
+  read as no barrier. **Impact: low. Effort: low.**
+- **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
+  `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;

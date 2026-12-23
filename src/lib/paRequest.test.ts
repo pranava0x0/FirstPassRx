@@ -693,3 +693,22 @@ it('records that state a PA, exception or coverage fact keep their status; only 
   for (const [g, p, c] of [['md-osteoporosis', 'carefirst', 'iv-bisphosphonate'], ['ma-osteoporosis', 'harvardpilgrim', 'iv-bisphosphonate'], ['ga-osteoporosis', 'uhc-ga', 'iv-bisphosphonate']] as const)
     expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
 })
+
+describe('an age or diagnosis approval is never "no PA"', () => {
+  const records = (data as unknown as Formulary).guides.flatMap((g) => g.records.map((record) => ({ at: `${g.id}/${record.payerId}/${record.classId}`, record })))
+
+  it('marks a pick that needs approval for some patients', () => {
+    const missed = records.filter(({ record }) =>
+      /PA only (for )?(members |patients )?(under|age)|PA (is )?required (only )?(for|under)[^.;]{0,30}(under|younger than) (age )?\d|under age \d|PA applies only|\(AutoPA\)|No PA when the diagnosis|with no Alzheimer's diagnosis need/i.test(`${record.tier ?? ''} ${record.preferredRestriction ?? ''}`) &&
+      !record.noCoveredAgent && !record.preferredPaConditional && !preferredNeedsPa(record))
+    expect(missed.map((r) => r.at)).toEqual([])
+  })
+
+  it('reads the same condition on an alternative', () => {
+    const missed = records.flatMap(({ at, record }) =>
+      (record.alternatives ?? [])
+        .filter((a) => /no PA (if|when (the|AutoPA)|for adults 18)|\(AutoPA criteria\)|No PA for members \d|diagnosis criterion/i.test(a.note ?? '') && !alternativeBarrier(a.note))
+        .map((a) => `${at}: ${a.note}`))
+    expect(missed).toEqual([])
+  })
+})

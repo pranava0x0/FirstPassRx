@@ -137,7 +137,7 @@ function validate(data: Formulary): void {
             problems.push(`${G} ${at}: paRequired[${j}] missing drug/reason`)
           else if (!BARRIER_OUTCOMES.has(p.outcome))
             problems.push(`${G} ${at}: paRequired[${j}] invalid barrier outcome "${p.outcome}"`)
-          else if (/higher tier|non-preferred/i.test(p.reason))
+          else if (/higher tier|non[- ]?preferred/i.test(p.reason))
             problems.push(`${G} ${at}: paRequired[${j}] is covered/cost-sharing, not a barrier`)
           checkSources(p.sourceIds || [], `${at} paRequired[${j}]`)
           if (!p.sourceIds?.length) problems.push(`${G} ${at}: paRequired[${j}] has no sourceIds`)

@@ -496,28 +496,28 @@
         },
         {
           "drug": "CLINDACIN P 1% pledget (clindamycin phosphate)",
-          "note": "Preferred, brand name required; AutoPA diagnosis criteria apply (p. 56)",
+          "note": "Preferred, brand name required; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56)",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "CLINDACIN ETZ 1% pledget (clindamycin phosphate)",
-          "note": "Preferred, brand name required; AutoPA diagnosis criteria apply (p. 56)",
+          "note": "Preferred, brand name required; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56)",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "Clindamycin phosphate/benzoyl peroxide 1%-5% gel",
-          "note": "Preferred; AutoPA diagnosis criteria apply (p. 56); a 1%-5% gel is also printed in the PA column, so it depends on the product dispensed",
+          "note": "Preferred; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56); a 1%-5% gel is also printed in the PA column, so it depends on the product dispensed",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "Clindamycin phosphate lotion",
-          "note": "Preferred; AutoPA diagnosis criteria apply (p. 56)",
+          "note": "Preferred; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56)",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
@@ -531,14 +531,14 @@
         },
         {
           "drug": "Erythromycin base in ethanol solution",
-          "note": "Preferred; AutoPA diagnosis criteria apply (p. 56)",
+          "note": "Preferred; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56)",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
         },
         {
           "drug": "Erythromycin/benzoyl peroxide gel",
-          "note": "Preferred; AutoPA diagnosis criteria apply (p. 56)",
+          "note": "Preferred; no PA when AutoPA verifies the diagnosis, otherwise PA (p. 56)",
           "sourceIds": [
             "co-medicaid-pdl-2026-10"
           ]
@@ -688,7 +688,7 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Preferred 'No PA Required (if age and diagnosis criteria are met*)' on p. 56; clindamycin is verified by AutoPA against an ICD-10 acne or related code. The PDL's own rule: acne agents prescribed solely for cosmetic purposes are not approved (p. 56). Preferred list reads from the left column; PA list capped at 15 (most common). [Review 2026-12-22: pick changed from clindamycin 1% gel to the 1% solution: the gel is printed both preferred and PA on p. 56. Dapsone 7.5% and clindamycin-benzoyl peroxide 1%-5% also appear in both columns (pp. 56-57); tretinoin 0.01% gel is preferred only for named manufacturers. Partial for these conflicts.] [Audit 2026-12-23: p. 56 automates these only at 25 and under] [Audit 2026-12-23: p. 56: the pledget is preferred with brand name required; the kit needs PA]",
+      "verificationNote": "Preferred 'No PA Required (if age and diagnosis criteria are met*)' on p. 56; clindamycin is verified by AutoPA against an ICD-10 acne or related code. The PDL's own rule: acne agents prescribed solely for cosmetic purposes are not approved (p. 56). Preferred list reads from the left column; PA list capped at 15 (most common). [Review 2026-12-22: pick changed from clindamycin 1% gel to the 1% solution: the gel is printed both preferred and PA on p. 56. Dapsone 7.5% and clindamycin-benzoyl peroxide 1%-5% also appear in both columns (pp. 56-57); tretinoin 0.01% gel is preferred only for named manufacturers. Partial for these conflicts.] [Audit 2026-12-23: p. 56 automates these only at 25 and under] [Audit 2026-12-23: p. 56: the pledget is preferred with brand name required; the kit needs PA] [Audit 2026-12-23: AutoPA approves only a verified diagnosis] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
       "sourceIds": [
         "co-medicaid-pdl-2026-10"
       ],
@@ -699,7 +699,9 @@
         "co-medicaid-pdl-2026-10"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "co-medicaid"
+      "payerId": "co-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "ad-biologic",
