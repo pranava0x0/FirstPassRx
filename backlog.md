@@ -74,10 +74,20 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   the strength). 63 alternative names with no rule get guessed GoodRx links
   (`/bimatoprost-ophthalmic`): add link-only rules for Lumigan, Vyzulta, Travatan Z, bimatoprost,
   Kerendia, Exelon. Missing tests: HCTZ, several new positives, combination exclusions. GoodRx slugs
-  to check in a browser are listed in the review. **Impact: medium. Effort: low.**
-- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: Virginia 834, Washington
-  896, Michigan 656. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
+  to check in a browser: with dose params allopurinol 100/200/300 mg, febuxostat 40/80, zafirlukast
+  10/20, spironolactone 25/50/100, eplerenone 25/50, donepezil 5/10/23, galantamine tablet 4/8/12,
+  rivastigmine capsule 1.5 to 6; bare slug montelukast (chewable, granules), zileuton (ER),
+  latanoprost, bimatoprost (0.01% vs 0.03%), travoprost, tafluprost, spironolactone-hctz, the
+  spironolactone suspension, donepezil ODT, galantamine ER and solution, rivastigmine patch. **Impact: medium. Effort: low.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
+  Virginia 432, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
   the brand row, a matcher fault. **Impact: medium. Effort: medium.**
+- **Age limits printed without a range.** (2026-12-23) `barrierWordings.reviewed.txt` allows "Age limit
+  (AL) printed; the age range is not stated. No PA." as no barrier. Find each such plan's age-limit
+  range and mark the pick conditional where the range leaves out adults or children. **Impact: medium.
+  Effort: medium.**
+- **New Mexico PDL 1.1.27 edition.** (2026-12-23) Posted, in force 2027-01-01: re-gather New Mexico
+  Medicaid against it. **Impact: high from January. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
