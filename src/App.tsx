@@ -11,6 +11,7 @@ import {
   meta,
   stateOptions,
   topicOptions,
+  type GuideView,
 } from './lib/formulary'
 import { Disclaimer } from './components/Disclaimer'
 import { Controls } from './components/Controls'
@@ -59,6 +60,15 @@ function readLastPick(): Pick | null {
   }
 }
 
+/** A guide with the picked plan and class, or its first of each where the pick names none it has. */
+function selectionFor(guide: GuideView, pick?: Pick) {
+  return {
+    guide,
+    payerId: (guide.payers.find((p) => p.id === pick?.payerId) ?? guide.payers[0]!).id as PayerId,
+    classId: (guide.activeClasses.find((c) => c.id === pick?.classId) ?? guide.activeClasses[0]!).id as ClassId,
+  }
+}
+
 function writeLastPick(pick: Pick): void {
   try {
     window.localStorage.setItem(LAST_PICK_KEY, JSON.stringify(pick))
@@ -102,19 +112,23 @@ function CoverageDesk() {
     } else if (url.toString() !== window.location.href) window.history.replaceState({}, '', url.toString())
     setLaneState(next)
   }
-  // Back and Forward re-open the lane the URL names. Remounted (popped), since both views read the URL as they
-  // mount. By plan keeps its loaded guide, and By medication has no URL of its own to leave.
+  // Back and Forward re-open the lane the URL names and what it was showing. The state and map views are
+  // remounted (popped), since both read the URL as they mount; By plan's pick is put back from it
+  // (restorePlanPick). By medication has no URL of its own to leave.
   const [popped, setPopped] = useState(0)
+  const onPop = useRef<(e: PopStateEvent) => void>(() => {})
+  onPop.current = (e) => {
+    if (e.state === null) return // a skip link or other #fragment, not a lane
+    const next = initialLane()
+    setLaneState((current) => (next === 'plan' && current === 'drug' ? current : next))
+    if (next === 'plan') restorePlanPick()
+    else setComparison(null)
+    setPopped((n) => n + 1)
+  }
   useEffect(() => {
-    function onPop(e: PopStateEvent) {
-      if (e.state === null) return // a skip link or other #fragment, not a lane
-      const next = initialLane()
-      setLaneState((current) => (next === 'plan' && current === 'drug' ? current : next))
-      if (next !== 'plan') setComparison(null)
-      setPopped((n) => n + 1)
-    }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    const listener = (e: PopStateEvent) => onPop.current(e)
+    window.addEventListener('popstate', listener)
+    return () => window.removeEventListener('popstate', listener)
   }, [])
   const [visitedLookup,setVisitedLookup] = useState(false)
   const [comparison,setComparison] = useState<CompareStart|null>(null)
@@ -146,13 +160,7 @@ function CoverageDesk() {
   const [initialPick] = useState(getInitialPick)
   const [selection, setSelection] = useState(() => {
     const guide = getDefaultGuideView()
-    const payerOk = initialPick.guideId === guide.id && guide.payers.some((p) => p.id === initialPick.payerId)
-    const classOk = initialPick.guideId === guide.id && guide.activeClasses.some((c) => c.id === initialPick.classId)
-    return {
-      guide,
-      payerId: (payerOk ? initialPick.payerId : guide.payers[0]!.id) as PayerId,
-      classId: (classOk ? initialPick.classId : guide.activeClasses[0]!.id) as ClassId,
-    }
+    return selectionFor(guide, initialPick.guideId === guide.id ? initialPick : undefined)
   })
   const { guide, payerId, classId } = selection
   const [loadingGuideId, setLoadingGuideId] = useState<string | null>(null)
@@ -242,20 +250,15 @@ function CoverageDesk() {
       setGuideLoadError(false)
       return
     }
-    if (loadingGuideId === id) return
+    // A request with its own pick (a popped history entry) replaces a pending one, which would push.
+    if (loadingGuideId === id && !pick) return
     const request = ++guideRequest.current
     setLoadingGuideId(id)
     setGuideLoadError(false)
     try {
       const nextGuide = await loadGuideView(id)
       if (request !== guideRequest.current) return
-      const payerOk = pick?.payerId && nextGuide.payers.some((p) => p.id === pick.payerId)
-      const classOk = pick?.classId && nextGuide.activeClasses.some((c) => c.id === pick.classId)
-      setSelection({
-        guide: nextGuide,
-        payerId: payerOk ? (pick!.payerId as PayerId) : nextGuide.payers[0]!.id,
-        classId: classOk ? (pick!.classId as ClassId) : nextGuide.activeClasses[0]!.id,
-      })
+      setSelection(selectionFor(nextGuide, pick))
       // Move the tabs together with the content, never ahead of it (a no-op when this came
       // from the user picking these exact tabs; keeps them in sync on the initial URL load).
       setStateCode(nextGuide.stateCode)
@@ -266,6 +269,8 @@ function CoverageDesk() {
         url.searchParams.set('guide', id)
         url.searchParams.delete('plan')
         url.searchParams.delete('class')
+        // The entry being left may be the page's first, whose state is null; mark it so Back is recognised.
+        window.history.replaceState({}, '')
         window.history.pushState({}, '', url.toString())
       }
     } catch {
@@ -276,6 +281,26 @@ function CoverageDesk() {
         setLoadingGuideId(null)
       }
     }
+  }
+
+  // Puts back the guide, plan and class a popped URL names, adding no history entry. An entry with no
+  // ?guide= (another lane's) keeps what is loaded.
+  function restorePlanPick() {
+    const params = new URLSearchParams(window.location.search)
+    const summary = guideOptions.find((g) => g.id === params.get('guide'))
+    if (!summary) return
+    const pick: Pick = { guideId: summary.id, payerId: params.get('plan') ?? undefined, classId: params.get('class') ?? undefined }
+    // The tabs move first: until the guide arrives the lane reads as loading, and the URL sync leaves
+    // the popped entry alone.
+    setStateCode(summary.stateCode)
+    setTopicId(summary.topicId)
+    if (summary.id !== guide.id) {
+      void switchGuide(summary.id, false, pick)
+      return
+    }
+    void switchGuide(summary.id) // already loaded: this only cancels a pending load
+    hydrated.current = true
+    setSelection((current) => selectionFor(current.guide, pick))
   }
 
   const payer = guide.getPayer(payerId)
