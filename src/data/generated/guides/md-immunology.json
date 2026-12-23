@@ -197,13 +197,6 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
-        },
-        {
-          "drug": "Infliximab (Remicade)",
-          "note": "Preferred with clinical criteria flag cc (page 23). IV infusion; may be billed under the medical benefit, not confirmed here.",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -318,11 +311,20 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Infliximab (Remicade)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria (flag cc, page 23). IV infusion; may be billed under the medical benefit, not confirmed here.",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read pages 23 and 24. Preferred: adalimumab-adaz (Hyrimoz), adalimumab-adbm (Cyltezo), infliximab (Remicade, cc), Enbrel, Hadlima, Humira. The unbranded adalimumab-adbm is non-preferred while Cyltezo is preferred; not applied to the pick. Etanercept biosimilars (Erelzi, Eticovo) do not appear on the PDL and are not inferred as excluded. Standard label dosing for the sig.",
+      "verificationNote": "Read pages 23 and 24. Preferred: adalimumab-adaz (Hyrimoz), adalimumab-adbm (Cyltezo), infliximab (Remicade, cc), Enbrel, Hadlima, Humira. The unbranded adalimumab-adbm is non-preferred while Cyltezo is preferred; not applied to the pick. Etanercept biosimilars (Erelzi, Eticovo) do not appear on the PDL and are not inferred as excluded. Standard label dosing for the sig. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],
@@ -350,22 +352,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (brand only), clinical criteria flag cc (page 23)",
-      "alternatives": [
-        {
-          "drug": "Ustekinumab biosimilar (Starjemza)",
-          "note": "Preferred with clinical criteria flag cc (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Ustekinumab biosimilar (Steqeyma)",
-          "note": "Preferred with clinical criteria flag cc (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Secukinumab (Cosentyx)",
@@ -470,11 +457,29 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Ustekinumab biosimilar (Starjemza)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria flag cc (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Ustekinumab biosimilar (Steqeyma)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria flag cc (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read pages 23 and 24. Preferred: Selarsdi (brand only), Starjemza, Steqeyma (cc flagged). Cosentyx, Taltz, Bimzelx, Tremfya, Skyrizi, Ilumya, Omvoh and the other listed ustekinumab products are non-preferred/PA. BOGL: the PDL prefers brand Selarsdi and lists the unbranded ustekinumab-aekn as non-preferred ('generic only'); interchangeability for dispensing is not stated on the PDL. Brodalumab (Siliq) does not appear on the PDL and is not inferred as excluded. INN salt suffixes are shown only where printed on the PDL; other ustekinumab biosimilars are listed by brand. Strength and sig are standard label dosing, not printed. [Sonnet check 2026-11-02: re-read page 23 by x-coordinate; Selarsdi (Brand only), Starjemza, Steqeyma sit in the Preferred column. BOGL and genericAvailable set to false: the unbranded ustekinumab-aekn the PDL lists as not preferred is the same biosimilar, not an AB-rated generic, so no generic is substitutable for the preferred product. The brand-over-unbranded rule is a plan preference only.]",
+      "verificationNote": "Read pages 23 and 24. Preferred: Selarsdi (brand only), Starjemza, Steqeyma (cc flagged). Cosentyx, Taltz, Bimzelx, Tremfya, Skyrizi, Ilumya, Omvoh and the other listed ustekinumab products are non-preferred/PA. BOGL: the PDL prefers brand Selarsdi and lists the unbranded ustekinumab-aekn as non-preferred ('generic only'); interchangeability for dispensing is not stated on the PDL. Brodalumab (Siliq) does not appear on the PDL and is not inferred as excluded. INN salt suffixes are shown only where printed on the PDL; other ustekinumab biosimilars are listed by brand. Strength and sig are standard label dosing, not printed. [Sonnet check 2026-11-02: re-read page 23 by x-coordinate; Selarsdi (Brand only), Starjemza, Steqeyma sit in the Preferred column. BOGL and genericAvailable set to false: the unbranded ustekinumab-aekn the PDL lists as not preferred is the same biosimilar, not an AB-rated generic, so no generic is substitutable for the preferred product. The brand-over-unbranded rule is a plan preference only.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],
@@ -501,15 +506,7 @@
       "preferredRestriction": "No JAK inhibitor is preferred on the PDL: tofacitinib (Xeljanz tablet, solution) requires PA with clinical criteria and a quantity limit (page 24).",
       "boglActive": false,
       "tier": "Not preferred; PA (page 24)",
-      "alternatives": [
-        {
-          "drug": "Apremilast (Otezla) — PDE4 inhibitor, oral psoriasis alternative",
-          "note": "preferred with step therapy, clinical criteria and quantity limit (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Tofacitinib ER (Xeljanz XR)",
@@ -550,11 +547,20 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Apremilast (Otezla) — PDE4 inhibitor, oral psoriasis alternative",
+          "outcome": "step",
+          "reason": "Preferred with step therapy, clinical criteria and quantity limit (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Otezla (apremilast) is preferred with step therapy per the PDL (page 23). Step criteria not read.",
       "verification": "verified",
-      "verificationNote": "Read pages 23 and 24. Preferred: Otezla (Step Therapy). Xeljanz, Xeljanz XR, Rinvoq, Olumiant, Sotyktu and Otezla XR are non-preferred/PA. Tofacitinib is not listed as preferred. Apremilast is brand-only on the PDL (no generic line). Standard label titration for the sig. Litfulo and Leqselvi appear on the PDL but are not treated as class members (alopecia). [Review 2026-11-02: apremilast is a PDE4 inhibitor listed in this class only as an oral psoriasis alternative, so the pick is now tofacitinib with its PA; Otezla moved to alternatives.]",
+      "verificationNote": "Read pages 23 and 24. Preferred: Otezla (Step Therapy). Xeljanz, Xeljanz XR, Rinvoq, Olumiant, Sotyktu and Otezla XR are non-preferred/PA. Tofacitinib is not listed as preferred. Apremilast is brand-only on the PDL (no generic line). Standard label titration for the sig. Litfulo and Leqselvi appear on the PDL but are not treated as class members (alopecia). [Review 2026-11-02: apremilast is a PDE4 inhibitor listed in this class only as an oral psoriasis alternative, so the pick is now tofacitinib with its PA; Otezla moved to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],
@@ -1113,13 +1119,6 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
-        },
-        {
-          "drug": "Infliximab (Remicade)",
-          "note": "Preferred with clinical criteria flag cc (page 23). IV infusion; may be billed under the medical benefit, not confirmed here.",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -1234,11 +1233,20 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Infliximab (Remicade)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria (flag cc, page 23). IV infusion; may be billed under the medical benefit, not confirmed here.",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read pages 23 and 24. Preferred: adalimumab-adaz (Hyrimoz), adalimumab-adbm (Cyltezo), infliximab (Remicade, cc), Enbrel, Hadlima, Humira. The unbranded adalimumab-adbm is non-preferred while Cyltezo is preferred; not applied to the pick. Etanercept biosimilars (Erelzi, Eticovo) do not appear on the PDL and are not inferred as excluded. Standard label dosing for the sig. [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read pages 23 and 24. Preferred: adalimumab-adaz (Hyrimoz), adalimumab-adbm (Cyltezo), infliximab (Remicade, cc), Enbrel, Hadlima, Humira. The unbranded adalimumab-adbm is non-preferred while Cyltezo is preferred; not applied to the pick. Etanercept biosimilars (Erelzi, Eticovo) do not appear on the PDL and are not inferred as excluded. Standard label dosing for the sig. [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],
@@ -1266,22 +1274,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (brand only), clinical criteria flag cc (page 23)",
-      "alternatives": [
-        {
-          "drug": "Ustekinumab biosimilar (Starjemza)",
-          "note": "Preferred with clinical criteria flag cc (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Ustekinumab biosimilar (Steqeyma)",
-          "note": "Preferred with clinical criteria flag cc (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Secukinumab (Cosentyx)",
@@ -1386,11 +1379,29 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Ustekinumab biosimilar (Starjemza)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria flag cc (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Ustekinumab biosimilar (Steqeyma)",
+          "outcome": "pa",
+          "reason": "Preferred with clinical criteria flag cc (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read pages 23 and 24. Preferred: Selarsdi (brand only), Starjemza, Steqeyma (cc flagged). Cosentyx, Taltz, Bimzelx, Tremfya, Skyrizi, Ilumya, Omvoh and the other listed ustekinumab products are non-preferred/PA. BOGL: the PDL prefers brand Selarsdi and lists the unbranded ustekinumab-aekn as non-preferred ('generic only'); interchangeability for dispensing is not stated on the PDL. Brodalumab (Siliq) does not appear on the PDL and is not inferred as excluded. INN salt suffixes are shown only where printed on the PDL; other ustekinumab biosimilars are listed by brand. Strength and sig are standard label dosing, not printed. [Sonnet check 2026-11-02: re-read page 23 by x-coordinate; Selarsdi (Brand only), Starjemza, Steqeyma sit in the Preferred column. BOGL and genericAvailable set to false: the unbranded ustekinumab-aekn the PDL lists as not preferred is the same biosimilar, not an AB-rated generic, so no generic is substitutable for the preferred product. The brand-over-unbranded rule is a plan preference only.] [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.]",
+      "verificationNote": "Read pages 23 and 24. Preferred: Selarsdi (brand only), Starjemza, Steqeyma (cc flagged). Cosentyx, Taltz, Bimzelx, Tremfya, Skyrizi, Ilumya, Omvoh and the other listed ustekinumab products are non-preferred/PA. BOGL: the PDL prefers brand Selarsdi and lists the unbranded ustekinumab-aekn as non-preferred ('generic only'); interchangeability for dispensing is not stated on the PDL. Brodalumab (Siliq) does not appear on the PDL and is not inferred as excluded. INN salt suffixes are shown only where printed on the PDL; other ustekinumab biosimilars are listed by brand. Strength and sig are standard label dosing, not printed. [Sonnet check 2026-11-02: re-read page 23 by x-coordinate; Selarsdi (Brand only), Starjemza, Steqeyma sit in the Preferred column. BOGL and genericAvailable set to false: the unbranded ustekinumab-aekn the PDL lists as not preferred is the same biosimilar, not an AB-rated generic, so no generic is substitutable for the preferred product. The brand-over-unbranded rule is a plan preference only.] [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],
@@ -1417,15 +1428,7 @@
       "preferredRestriction": "No JAK inhibitor is preferred on the PDL: tofacitinib (Xeljanz tablet, solution) requires PA with clinical criteria and a quantity limit (page 24).",
       "boglActive": false,
       "tier": "Not preferred; PA (page 24)",
-      "alternatives": [
-        {
-          "drug": "Apremilast (Otezla) — PDE4 inhibitor, oral psoriasis alternative",
-          "note": "preferred with step therapy, clinical criteria and quantity limit (page 23)",
-          "sourceIds": [
-            "mdmedicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Tofacitinib ER (Xeljanz XR)",
@@ -1466,11 +1469,20 @@
           "sourceIds": [
             "mdmedicaid-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Apremilast (Otezla) — PDE4 inhibitor, oral psoriasis alternative",
+          "outcome": "step",
+          "reason": "Preferred with step therapy, clinical criteria and quantity limit (page 23)",
+          "sourceIds": [
+            "mdmedicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Otezla (apremilast) is preferred with step therapy per the PDL (page 23). Step criteria not read.",
       "verification": "partial",
-      "verificationNote": "Read pages 23 and 24. Preferred: Otezla (Step Therapy). Xeljanz, Xeljanz XR, Rinvoq, Olumiant, Sotyktu and Otezla XR are non-preferred/PA. Tofacitinib is not listed as preferred. Apremilast is brand-only on the PDL (no generic line). Standard label titration for the sig. Litfulo and Leqselvi appear on the PDL but are not treated as class members (alopecia). [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Review 2026-11-02: apremilast is a PDE4 inhibitor listed in this class only as an oral psoriasis alternative, so the pick is now tofacitinib with its PA; Otezla moved to alternatives.]",
+      "verificationNote": "Read pages 23 and 24. Preferred: Otezla (Step Therapy). Xeljanz, Xeljanz XR, Rinvoq, Olumiant, Sotyktu and Otezla XR are non-preferred/PA. Tofacitinib is not listed as preferred. Apremilast is brand-only on the PDL (no generic line). Standard label titration for the sig. Litfulo and Leqselvi appear on the PDL but are not treated as class members (alopecia). [Copied 2026-11-02 from the Maryland Medicaid PDL record: HealthChoice MCOs must follow the state PDL; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Review 2026-11-02: apremilast is a PDE4 inhibitor listed in this class only as an oral psoriasis alternative, so the pick is now tofacitinib with its PA; Otezla moved to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mdmedicaid-next11-2026-10"
       ],

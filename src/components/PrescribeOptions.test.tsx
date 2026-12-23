@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import { PrescribeOptions } from './PrescribeOptions'
+import { goodRxPrice } from '../lib/cash'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
 
 function record(over: Partial<FormularyRecord> = {}): FormularyRecord {
@@ -112,6 +113,33 @@ describe('alternative prices use the named strength', () => {
   })
 })
 
+
+describe('blocked drugs keep their cash price', () => {
+  it('shows price boxes beside the citation on a PA card with a captured price, and none without one', () => {
+    render(<PrescribeOptions record={record({ paRequired: [
+      { drug: 'Atorvastatin calcium 10 mg tablet', outcome: 'pa', reason: 'PA required', sourceIds: ['x'] },
+      { drug: 'Unpriced product', outcome: 'step', reason: 'Step therapy required', sourceIds: ['x'] },
+      { drug: 'Atorvastatin 20 mg tablet', outcome: 'nonformulary', reason: 'Not on the list', sourceIds: ['x'] },
+    ] })} payer={payer} />)
+    const card = (name: string) => screen.getByText(name).closest('.rx-option-card') as HTMLElement
+    const priced = card('Atorvastatin calcium 10 mg tablet')
+    expect(priced.querySelector('.price-box__amount')).not.toBeNull()
+    expect(within(priced).getByRole('link', { name: /GoodRx/ })).toHaveAttribute('href', expect.stringContaining('dosage=10mg'))
+    expect(priced).toHaveTextContent('Details:')
+    expect(card('Unpriced product').querySelector('.price-boxes')).toBeNull()
+    expect(card('Unpriced product')).toHaveTextContent('Details:')
+    expect(card('Atorvastatin 20 mg tablet').querySelector('.price-boxes')).toBeNull()
+  })
+
+  it('never shows the generic price on a drug the plan takes as the brand', () => {
+    render(<PrescribeOptions record={record({ paRequired: [
+      { drug: 'estradiol-Divigel (gel)', outcome: 'pa', reason: 'PA required; the Divigel brand is preferred over its generic (BP)', sourceIds: ['x'] },
+    ] })} payer={payer} />)
+    const card = screen.getByText('estradiol-Divigel (gel)').closest('.rx-option-card') as HTMLElement
+    const generic = goodRxPrice('estradiol-Divigel (gel)', 'estradiol-Divigel (gel)')!.price
+    expect(card).not.toHaveTextContent(`$${generic.toFixed(2)}`)
+  })
+})
 
 describe('nonformulary next steps', () => {
   it('preserves the plan note and opens the first actual PA request', () => {

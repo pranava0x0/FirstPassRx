@@ -829,7 +829,8 @@
           "reason": "Preferred; prior authorization required (PDF p.145)",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Eucrisa (crisaborole)",
@@ -837,7 +838,8 @@
           "reason": "Preferred; prior authorization required (PDF p.145)",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Zoryve (roflumilast) cream",
@@ -1081,7 +1083,8 @@
           "reason": "Preferred; prior authorization required (PDF p.15)",
           "sourceIds": [
             "aetna-better-health-il-next11-2026-10"
-          ]
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
@@ -1260,29 +1263,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred, step therapy",
-      "alternatives": [
-        {
-          "drug": "Pimecrolimus cream 1% (generic, Elidel)",
-          "note": "Preferred, ST and QL, PDF p. 107",
-          "sourceIds": [
-            "bcbs-community-il-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Elidel (pimecrolimus) cream 1%",
-          "note": "Preferred, ST and QL, PDF p. 105",
-          "sourceIds": [
-            "bcbs-community-il-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Eucrisa (crisaborole) ointment 2%",
-          "note": "Preferred, ST and QL, PDF p. 105",
-          "sourceIds": [
-            "bcbs-community-il-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Zoryve (roflumilast) cream 0.15% and 0.3%, and foam 0.3%",
@@ -1307,11 +1288,38 @@
           "sourceIds": [
             "bcbs-community-il-next11-2026-10"
           ]
+        },
+        {
+          "drug": "Pimecrolimus cream 1% (generic, Elidel)",
+          "outcome": "step",
+          "reason": "Preferred, ST and QL, PDF p. 107",
+          "sourceIds": [
+            "bcbs-community-il-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Elidel (pimecrolimus) cream 1%",
+          "outcome": "step",
+          "reason": "Preferred, ST and QL, PDF p. 105",
+          "sourceIds": [
+            "bcbs-community-il-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Eucrisa (crisaborole) ointment 2%",
+          "outcome": "step",
+          "reason": "Preferred, ST and QL, PDF p. 105",
+          "sourceIds": [
+            "bcbs-community-il-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "ST flag on the preferred tacrolimus ointment and on pimecrolimus, Elidel and Eucrisa (PDF pp. 105, 107). Criteria are not printed in this document.",
       "verification": "verified",
-      "verificationNote": "Document dated May 2025 (known stale; the p. 1 header also prints 'Effective Date: 4/1/2022 - 4/1/2023'). Cached copy used, not re-fetched. Page cites are PDF page numbers (printed page = PDF page minus 6). Read PDF pp. 24, 101, 105-108. Generic tacrolimus ointment is Preferred with ST and QL; the step flag applies to the whole class, so the ST-flagged products sit in alternatives, not paRequired. Oral tacrolimus (Prograf, PDF p. 130) is a different product and is not used. Atopic dermatitis indication. [Sonnet check 2026-10-31: Re-read PDF pp. 105, 107: tacrolimus ointment 0.03/0.1% (Protopic) is P with QL 60 days supply/120 days and ST; pimecrolimus (Elidel) and Eucrisa are also P with ST and QL, so tacrolimus is kept as the pick (standard generic, same barrier as the others) and the others stay in alternatives. Zoryve and Opzelura are NP with PA. ST criteria not printed. List is stale (May 2025).]",
+      "verificationNote": "Document dated May 2025 (known stale; the p. 1 header also prints 'Effective Date: 4/1/2022 - 4/1/2023'). Cached copy used, not re-fetched. Page cites are PDF page numbers (printed page = PDF page minus 6). Read PDF pp. 24, 101, 105-108. Generic tacrolimus ointment is Preferred with ST and QL; the step flag applies to the whole class, so the ST-flagged products sit in alternatives, not paRequired. Oral tacrolimus (Prograf, PDF p. 130) is a different product and is not used. Atopic dermatitis indication. [Sonnet check 2026-10-31: Re-read PDF pp. 105, 107: tacrolimus ointment 0.03/0.1% (Protopic) is P with QL 60 days supply/120 days and ST; pimecrolimus (Elidel) and Eucrisa are also P with ST and QL, so tacrolimus is kept as the pick (standard generic, same barrier as the others) and the others stay in alternatives. Zoryve and Opzelura are NP with PA. ST criteria not printed. List is stale (May 2025).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbs-community-il-next11-2026-10"
       ],
@@ -1652,7 +1660,8 @@
           "reason": "Preferred-PA with step therapy and PA (page 62)",
           "sourceIds": [
             "countycare-next11-2026-10"
-          ]
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Step therapy noted on the Eucrisa line (page 62); step drugs not named in the extracted text.",

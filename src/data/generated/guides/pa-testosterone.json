@@ -83,22 +83,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (Statewide PDL; no tiers)",
-      "alternatives": [
-        {
-          "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
-          "note": "Preferred, PA, QL (page 4)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Testopel (testosterone) implant pellet",
-          "note": "Preferred, PA, QL (page 4); provider-administered",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Testosterone 1% gel packet, pump and tube (generic Androgel 1% and Testim 1%)",
@@ -319,11 +304,29 @@
           "criteriaSourceIds": [
             "pa-medicaid-pa-criteria-androgenic-2026-11"
           ]
+        },
+        {
+          "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
+          "outcome": "pa",
+          "reason": "Preferred, PA, QL (page 4)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Testopel (testosterone) implant pellet",
+          "outcome": "pa",
+          "reason": "Preferred, PA, QL (page 4); provider-administered",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text.",
+      "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "pa-medicaid-next11-2026-10"
       ],
@@ -716,25 +719,7 @@
           ]
         },
         {
-          "drug": "Testosterone gel 1.62% packet (generic)",
-          "outcome": "pa",
-          "reason": "PA required per Highmark listing (Tier 1 generic)",
-          "sourceIds": [
-            "highmark-bcbs-next11-2026-10-cls-endo-006"
-          ],
-          "criteria": [
-            "Hypogonadism with at least 1 pre-treatment total testosterone below 300 ng/dL (10.4 nmol/L) or near the lower reference limit; 2 morning levels documented",
-            "Primary or secondary hypogonadism with testicular failure from orchidectomy, cryptorchidism, bilateral torsion, Klinefelter syndrome, orchitis, or chemo/radiation/toxic/surgical damage",
-            "Secondary hypogonadism due to hypopituitarism (pituitary hormone deficiencies)",
-            "Currently on testosterone: positive clinical response and continued need for the requested product"
-          ],
-          "criteriaMode": "any",
-          "criteriaSourceIds": [
-            "highmark-bcbs-pa-criteria-testosterone-2026-11"
-          ]
-        },
-        {
-          "drug": "Testosterone gel 1% packet (generic)",
+          "drug": "Testosterone gel 1.62%, 1% packet (generic)",
           "outcome": "pa",
           "reason": "PA required per Highmark listing (Tier 1 generic)",
           "sourceIds": [

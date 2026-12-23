@@ -288,7 +288,8 @@
           "reason": "Preferred (lower copay) but PA required for patients over 13 years (p.74); no PA flag at 13 and under",
           "sourceIds": [
             "ga-medicaid-newtopics-2026-10"
-          ]
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Fluticasone propionate diskus generic",
@@ -506,19 +507,21 @@
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Tier 2, ST; QL (2 EA per 180 days) (PDF p.9)",
+          "outcome": "step",
+          "reason": "Tier 2, ST; QL (2 EA per 180 days) (PDF p.9)",
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Albuterol HFA inhaler: tier 1, QL (4 EA per 90 days) (PDF p.8). Printed page = PDF page minus 3. [Sonnet check 2026-10-21: rewrote a garbled note; levalbuterol tartrate row (p.9) prints no dosage form, so the 'inhalation solution' label was unsupported and was removed.] [Strength 2026-11-04: list names no strength (\"Strength not printed on PDL; standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Albuterol HFA inhaler: tier 1, QL (4 EA per 90 days) (PDF p.8). Printed page = PDF page minus 3. [Sonnet check 2026-10-21: rewrote a garbled note; levalbuterol tartrate row (p.9) prints no dosage form, so the 'inhalation solution' label was unsupported and was removed.] [Strength 2026-11-04: list names no strength (\"Strength not printed on PDL; standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "caresource-ga-newtopics-2026-10"
       ],
@@ -605,9 +608,9 @@
       "alternatives": [],
       "paRequired": [
         {
-          "drug": "Fluticasone propionate-salmeterol blister 100-50 mcg/dose (tier 1)",
+          "drug": "Fluticasone propionate-salmeterol blister 100-50 mcg/dose",
           "outcome": "step",
-          "reason": "ST; QL (2 EA per 1 day) (PDF p.9); step protocol not printed",
+          "reason": "ST; QL (2 EA per 1 day) (PDF p.9); step protocol not printed; tier 1",
           "sourceIds": [
             "caresource-ga-newtopics-2026-10"
           ]

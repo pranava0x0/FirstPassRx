@@ -541,29 +541,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (no PA; age edit)",
-      "alternatives": [
-        {
-          "drug": "Opzelura (ruxolitinib) cream",
-          "note": "Preferred; step therapy: 90 days inadequate response to 1 preferred drug in this UPDL category, or documented reason (p.148)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Vtama (tapinarof) cream",
-          "note": "Preferred; step therapy as above (p.148)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Zoryve (roflumilast) cream",
-          "note": "Preferred; step therapy as above (p.148)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Anzupgo (delgocitinib)",
@@ -628,11 +606,38 @@
           "criteriaSourceIds": [
             "oh-medicaid-pa-criteria-topical-nonsteroid-2026-11"
           ]
+        },
+        {
+          "drug": "Vtama (tapinarof) cream",
+          "outcome": "step",
+          "reason": "Preferred; step therapy as above (p.148)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Zoryve (roflumilast) cream",
+          "outcome": "step",
+          "reason": "Preferred; step therapy as above (p.148)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Opzelura (ruxolitinib) cream",
+          "outcome": "step",
+          "reason": "Preferred; step therapy: 90 days inadequate response to 1 preferred drug in this UPDL category, or documented reason (p.148)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Opzelura, Vtama and Zoryve: 90 days inadequate response to 1 preferred drug in this UPDL category, or documented reason the patient cannot take a step product (p.148).",
       "verification": "verified",
-      "verificationNote": "UPDL p.148 'Topical Agents: Immunomodulators'. Tacrolimus preferred with AR edit (PA under age 2). Pimecrolimus is listed in the PA column with the same under-2 AR edit. Trifarotene is not on the UPDL and is not inferred as excluded. Strength and sig are standard label dosing. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"]",
+      "verificationNote": "UPDL p.148 'Topical Agents: Immunomodulators'. Tacrolimus preferred with AR edit (PA under age 2). Pimecrolimus is listed in the PA column with the same under-2 AR edit. Trifarotene is not on the UPDL and is not inferred as excluded. Strength and sig are standard label dosing. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)] [Audit 2026-12-23: an age or diagnosis approval for some patients is not \"no PA\"] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "oh-medicaid-next11-2026-10"
       ],
@@ -969,36 +974,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PA required)",
-      "alternatives": [
-        {
-          "drug": "Adbry (tralokinumab-ldrm)",
-          "note": "Preferred; PA required (p.107)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Ebglyss (lebrikizumab-lbkz)",
-          "note": "Preferred; PA required (p.107)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Nemluvio (nemolizumab-ilto)",
-          "note": "Preferred; PA required (p.107); prurigo nodularis use needs 90 days inadequate response to Dupixent (p.109)",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Rinvoq (upadacitinib)",
-          "note": "Preferred; PA required (p.107); JAK inhibitor",
-          "sourceIds": [
-            "oh-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Cibinqo (abrocitinib)",
@@ -1016,11 +992,47 @@
           "criteriaSourceIds": [
             "oh-medicaid-pa-criteria-cibinqo-ad-2026-11"
           ]
+        },
+        {
+          "drug": "Adbry (tralokinumab-ldrm)",
+          "outcome": "pa",
+          "reason": "Preferred; PA required (p.107)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Ebglyss (lebrikizumab-lbkz)",
+          "outcome": "pa",
+          "reason": "Preferred; PA required (p.107)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Rinvoq (upadacitinib)",
+          "outcome": "pa",
+          "reason": "Preferred; PA required (p.107); JAK inhibitor",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Nemluvio (nemolizumab-ilto)",
+          "outcome": "pa",
+          "reason": "Preferred; PA required (p.107); prurigo nodularis use needs 90 days inadequate response to Dupixent (p.109)",
+          "sourceIds": [
+            "oh-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "UPDL p.107 lists Dupixent, Adbry, Ebglyss, Nemluvio, Rinvoq (preferred, PA) and Cibinqo (PA column). The AD criteria on p.109 are printed under the category without naming products; applied to these AD products by category placement. Dupixent is also listed on p.105 for asthma (same product). Strength and sig are standard label dosing.",
+      "verificationNote": "UPDL p.107 lists Dupixent, Adbry, Ebglyss, Nemluvio, Rinvoq (preferred, PA) and Cibinqo (PA column). The AD criteria on p.109 are printed under the category without naming products; applied to these AD products by category placement. Dupixent is also listed on p.105 for asthma (same product). Strength and sig are standard label dosing. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "oh-medicaid-next11-2026-10"
       ],

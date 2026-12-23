@@ -18,6 +18,7 @@ import {
   coverageUnconfirmed,
   preferredPaItem,
 } from './paRequest'
+import { wordingKey } from './wordingKey'
 
 // Uses of "only" that limit no patient: the listing's only flag, its only brand, its only role.
 const PLAIN_ONLY = [
@@ -41,10 +42,6 @@ export function statesCondition(text: string): boolean {
   if (OTHER.test(note) || AGE.some((re) => re.test(note))) return true
   return /\bonly\b/i.test(PLAIN_ONLY.reduce((text, re) => text.replace(re, ' '), note))
 }
-
-/** The wording without its page numbers, so one reviewed sentence covers every page it is cited from. */
-export const wordingKey = (note: string): string =>
-  note.replace(/\b(pp?\.|pages?)\s*\d+(?:\s*[-–,]\s*(?:pp?\.\s*)?\d+)*/gi, 'p.N').replace(/\s+/g, ' ').trim()
 
 /** The notes on this record that the app shows as free of PA, step therapy and conditions. */
 function barrierFreeNotes(record: FormularyRecord): { drug: string; note: string }[] {

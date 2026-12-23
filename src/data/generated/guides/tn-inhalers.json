@@ -171,13 +171,6 @@
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ]
-        },
-        {
-          "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Preferred column, PA and QL (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -226,11 +219,20 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Xopenex HFA (levalbuterol)",
+          "outcome": "pa",
+          "reason": "Preferred column, PA and QL (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.]",
+      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -289,20 +291,6 @@
           ]
         },
         {
-          "drug": "Alvesco (ciclesonide)",
-          "note": "Preferred, PA and QL (PDL p.75)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Pulmicort Respules (budesonide)",
-          "note": "Preferred, PA and QL (PDL p.75)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
           "drug": "Budesonide inhalation suspension",
           "note": "Preferred, PA for age over 8 and QL (PDL p.75)",
           "sourceIds": [
@@ -340,11 +328,29 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Alvesco (ciclesonide)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.75)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Pulmicort Respules (budesonide)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.75)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics.",
+      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -565,20 +571,6 @@
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ]
-        },
-        {
-          "drug": "Breztri Aerosphere (triple therapy)",
-          "note": "Preferred, PA and QL; combination (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Trelegy Ellipta (triple therapy)",
-          "note": "Preferred, PA and QL; combination (PDL p.74)",
-          "sourceIds": [
-            "tn-medicaid-newtopics-2026-10"
-          ]
         }
       ],
       "paRequired": [
@@ -740,11 +732,29 @@
           "criteriaSourceIds": [
             "tn-medicaid-pa-criteria-inhalers-2026-10"
           ]
+        },
+        {
+          "drug": "Breztri Aerosphere (triple therapy)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL; combination (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Trelegy Ellipta (triple therapy)",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL; combination (PDL p.74)",
+          "sourceIds": [
+            "tn-medicaid-newtopics-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "partial",
-      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.]",
+      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],

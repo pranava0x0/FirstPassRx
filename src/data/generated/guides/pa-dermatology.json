@@ -331,22 +331,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PDL, no PA)",
-      "alternatives": [
-        {
-          "drug": "Opzelura (ruxolitinib) cream",
-          "note": "Preferred, PA and QL (PDL p.33)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Zoryve 0.3% cream",
-          "note": "Preferred, PA (PDL p.12)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Pimecrolimus cream (Elidel type)",
@@ -427,11 +412,29 @@
           "criteriaSourceIds": [
             "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
           ]
+        },
+        {
+          "drug": "Zoryve 0.3% cream",
+          "outcome": "pa",
+          "reason": "Preferred, PA (PDL p.12)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Opzelura (ruxolitinib) cream",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.33)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)]",
+      "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "pa-medicaid-next11-2026-10"
       ],
@@ -630,29 +633,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred (PDL, PA)",
-      "alternatives": [
-        {
-          "drug": "Adbry (tralokinumab-ldrm) syringe",
-          "note": "Preferred, PA and QL (PDL p.33; autoinjector flag ambiguous in text extraction)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Cibinqo (abrocitinib) tablet",
-          "note": "Preferred, PA and QL (PDL p.33)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        },
-        {
-          "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
-          "note": "Preferred, PA and QL (PDL p.33)",
-          "sourceIds": [
-            "pa-medicaid-next11-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Nemluvio (nemolizumab) pen",
@@ -693,11 +674,38 @@
           "criteriaSourceIds": [
             "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
           ]
+        },
+        {
+          "drug": "Cibinqo (abrocitinib) tablet",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.33)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
+          "outcome": "pa",
+          "reason": "Preferred, PA and QL (PDL p.33)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Adbry (tralokinumab-ldrm) syringe",
+          "outcome": "pa",
+          "reason": "Preferred, PA required; QL (PDL p.33)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL).",
+      "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "pa-medicaid-next11-2026-10"
       ],

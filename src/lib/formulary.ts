@@ -135,6 +135,8 @@ function validate(data: Formulary): void {
         r.paRequired.forEach((p, j) => {
           if (!p || !p.drug || !p.reason)
             problems.push(`${G} ${at}: paRequired[${j}] missing drug/reason`)
+          else if (p.planPreferred !== undefined && p.planPreferred !== true)
+            problems.push(`${G} ${at}: paRequired[${j}] planPreferred must be true or omitted`)
           else if (!BARRIER_OUTCOMES.has(p.outcome))
             problems.push(`${G} ${at}: paRequired[${j}] invalid barrier outcome "${p.outcome}"`)
           else if (/higher tier|non[- ]?preferred/i.test(p.reason))
