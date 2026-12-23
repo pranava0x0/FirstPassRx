@@ -267,14 +267,14 @@ function matchTarget(src, target) {
 function narrowByStrength(rows, nums) {
   if (!nums.length) return rows
   const score = (r) => {
-    const text = `${r.row.drug} ${r.row.reference ?? ''}`
+    const text = `${r.row.drug} ${r.row.reference ?? ''} ${r.row.strengths ?? ''}`
     return nums.filter((n) => new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(text)).length
   }
   const scored = rows.map((r) => [r, score(r)])
   const best = Math.max(...scored.map((x) => x[1]))
   if (best) return scored.filter((x) => x[1] === best).map((x) => x[0])
   // named strengths appear in no row: the rows are other strengths, so a verdict on them is only a hint
-  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(r.row.drug))
+  const strengthMiss = rows.some((r) => /\d\s*(mg|mcg|meq|%|unit|gm)/i.test(`${r.row.drug} ${r.row.strengths ?? ''}`))
   const out = [...rows]
   out.strengthMiss = strengthMiss
   return out
