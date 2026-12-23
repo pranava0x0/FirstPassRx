@@ -1024,3 +1024,12 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   old step-order numbers as white text in an empty column; the reader turned them into "step order
   8" on 94 record strings. When a column reads fuller than it looks, check span colour against the
   drawing behind it and render the page. Row audits cannot catch this: they read the same layer.
+- **A Highmark search row's PA and quantity limit are icons, not text (2026-12-22).** The notes
+  cell is empty on a restricted row, and reading it that way dropped Vesicare LS's PA. Run
+  `extract_highmark_html` and read `flags`.
+- **A formulary printing a generic does not mean it is sold.** Lists carry rivaroxaban 20 mg and
+  apixaban lines though pharmacies buy neither; `genericAvailable` then told the card "a generic is
+  fine". Check CMS's NADAC file for the exact strength before setting it
+  (`docs/generic-switch-audit.md`).
+- **`merge-gather.mjs` labels a guide from the state code**; Virginia is now spelled out there.
+  A new label path needs the same.
