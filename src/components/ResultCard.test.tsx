@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ResultCard } from './ResultCard'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
+import data from '../data/formulary.json'
 
 function record(over: Partial<FormularyRecord> = {}): FormularyRecord {
   return {
@@ -195,5 +196,22 @@ describe('ResultCard cash on a brand-over-generic pick', () => {
     expect(screen.getByRole('link', { name: /GoodRx/ })).toHaveAttribute('href', 'https://www.goodrx.com/vivelle-dot')
     expect(screen.queryByRole('link', { name: /Cost\+/ })).toBeNull()
     expect(container.querySelector('.price-box__amount')).toBeNull()
+  })
+})
+
+// A diagnosis code on the claim is something the prescriber acts on, so it cannot sit in a closed section.
+describe('ResultCard plan note on the hero', () => {
+  const hero = (r: FormularyRecord) =>
+    render(<ResultCard record={r} payer={payer} panelId="panel" labelId="label" />).container.querySelector('.recommendation-hero')
+  const idaho = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+    .find((g) => g.id === 'id-diabetes')!
+    .records.find((r) => r.payerId === 'id-medicaid' && r.classId === 'glp1')!
+
+  it('shows the Idaho Ozempic diagnosis-code rule beside "In plan"', () => {
+    expect(hero(idaho)?.textContent).toContain('Plan note: Diagnosis code required')
+  })
+
+  it('adds no line when the pick has no restriction', () => {
+    expect(hero(record())?.textContent).not.toContain('Plan note:')
   })
 })

@@ -123,6 +123,12 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               <b>PA for some patients:</b> {record.preferredRestriction}
             </p>
           )}
+          {/* A rule with no request still binds the claim (an ICD-10 code, a quantity or age limit). */}
+          {record.preferredRestriction && !record.preferredPaConditional && !preferredNeedsPa(record) && (
+            <p className="pa-summary">
+              <b>Plan note:</b> {record.preferredRestriction}
+            </p>
+          )}
           {blocked.length > 0 ? (
             <p className="pa-summary">
               <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}
