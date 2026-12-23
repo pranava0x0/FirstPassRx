@@ -270,45 +270,43 @@
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
-        }
-      ],
-      "paRequired": [
-        {
-          "drug": "Albuterol Tablet",
-          "outcome": "nonformulary",
-          "reason": "oral tablet form listed as a separate restricted line item; inhaled/nebulized forms are preferred",
-          "sourceIds": [
-            "pa-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Levalbuterol Nebulizer Concentrate Solution",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; the levalbuterol nebulizer vial (not the concentrate) is preferred",
-          "sourceIds": [
-            "pa-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Terbutaline Tablet",
-          "outcome": "nonformulary",
-          "reason": "listed restricted on the PDL",
-          "sourceIds": [
-            "pa-medicaid-inhalers-source-2026-07"
-          ]
         },
         {
           "drug": "Ventolin HFA (brand albuterol)",
-          "outcome": "nonformulary",
-          "reason": "brand-name albuterol HFA is restricted; generic Albuterol HFA is preferred",
+          "note": "Preferred, no PA; quantity limit (PDL p.18)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Xopenex HFA (brand levalbuterol)",
-          "outcome": "nonformulary",
-          "reason": "brand-name levalbuterol HFA is restricted; generic Levalbuterol HFA is preferred",
+          "note": "Preferred, no PA; quantity limit (PDL p.18)",
+          "sourceIds": [
+            "pa-medicaid-inhalers-source-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Albuterol Tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.17); inhaled and nebulized forms are preferred",
+          "sourceIds": [
+            "pa-medicaid-inhalers-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Levalbuterol Nebulizer Concentrate Solution",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.17); the levalbuterol nebulizer vial is preferred",
+          "sourceIds": [
+            "pa-medicaid-inhalers-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Terbutaline Tablet",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.17)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
@@ -317,7 +315,7 @@
       "stepTherapy": null,
       "tier": "PDL-preferred (generic, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11 (57-page PDF, fetched from papdl.com), 'BRONCHODILATORS, BETA AGONISTS' section (PDF pages 17-18). Preferred column lists Albuterol HFA, Albuterol Nebulizer Concentrate Solution, Albuterol Nebulizer Vial, Albuterol Syrup, Levalbuterol HFA, Levalbuterol Nebulizer Vial, ProAir RespiClick; non-preferred column lists Albuterol Tablet, Arformoterol Nebulizer Vial, Brovana Nebulizer Vial, Formoterol Nebulizer Vial, Levalbuterol Nebulizer Concentrate Solution, Perforomist Nebulizer Vial, Terbutaline Tablet, and (continuing onto page 18) Serevent Diskus, Striverdi Respimat, Ventolin HFA, Xopenex HFA. Arformoterol/Brovana/Formoterol/Perforomist/Serevent/Striverdi are long-acting beta-agonists (LABA), not short-acting rescue agents, so they were excluded from this SABA-class record rather than misclassified. All preferred/non-preferred determinations for the true SABA items are read verbatim; representative strength/sig/plain-language directions for albuterol HFA are standard FDA label dosing, inferred since the PDL itself lists only drug/form/status, not dosing detail.",
+      "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11 (57-page PDF, fetched from papdl.com), 'BRONCHODILATORS, BETA AGONISTS' section (PDF pages 17-18). Preferred column lists Albuterol HFA, Albuterol Nebulizer Concentrate Solution, Albuterol Nebulizer Vial, Albuterol Syrup, Levalbuterol HFA, Levalbuterol Nebulizer Vial, ProAir RespiClick; non-preferred column lists Albuterol Tablet, Arformoterol Nebulizer Vial, Brovana Nebulizer Vial, Formoterol Nebulizer Vial, Levalbuterol Nebulizer Concentrate Solution, Perforomist Nebulizer Vial, Terbutaline Tablet; the preferred column continues onto page 18 with Serevent Diskus, Striverdi Respimat, Ventolin HFA and Xopenex HFA. Arformoterol/Brovana/Formoterol/Perforomist/Serevent/Striverdi are long-acting beta-agonists (LABA), not short-acting rescue agents, so they were excluded from this SABA-class record rather than misclassified. All preferred/non-preferred determinations for the true SABA items are read verbatim; representative strength/sig/plain-language directions for albuterol HFA are standard FDA label dosing, inferred since the PDL itself lists only drug/form/status, not dosing detail. [Audit 2026-12-23: Ventolin HFA and Xopenex HFA are printed in the preferred column (p.18), so they are alternatives without PA]",
       "sourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
@@ -327,7 +325,7 @@
       "restrictionSourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-25"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "pa-medicaid",
@@ -377,40 +375,40 @@
       "paRequired": [
         {
           "drug": "Alvesco HFA (ciclesonide)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted on the PDL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Budesonide 1 mg/mL Respule",
-          "outcome": "nonformulary",
-          "reason": "the higher-concentration 1 mg/mL respule is restricted; the 0.25 mg/2 mL and 0.5 mg/2 mL respules are preferred instead",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27); the 0.25 mg and 0.5 mg respules are preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Fluticasone Propionate Diskus",
-          "outcome": "nonformulary",
-          "reason": "listed restricted on the PDL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Fluticasone Propionate HFA",
-          "outcome": "nonformulary",
-          "reason": "listed restricted (age exemption <19 applies)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; ages under 19 are exempt (PDL p.27)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Pulmicort Respule (brand budesonide nebulizer)",
-          "outcome": "nonformulary",
-          "reason": "brand version restricted; generic Budesonide respule is preferred",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27); generic budesonide respule is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
@@ -429,14 +427,14 @@
       "restrictionSourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-25"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "pa-medicaid",
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide/formoterol fumarate dihydrate",
-        "brand": null,
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160 mcg/4.5 mcg per actuation aerosol inhaler",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
@@ -444,8 +442,8 @@
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
       "preferredRestriction": null,
-      "boglActive": false,
-      "boglNote": null,
+      "boglActive": true,
+      "boglNote": "Brand Symbicort is preferred; generic budesonide-formoterol HFA, including Breyna, needs PA (PDL p.27).",
       "alternatives": [
         {
           "drug": "Advair Diskus / Advair HFA (fluticasone/salmeterol, brand)",
@@ -476,20 +474,6 @@
           ]
         },
         {
-          "drug": "Symbicort (budesonide/formoterol, brand)",
-          "note": "preferred, no PA -- both brand Symbicort and generic budesonide/formoterol HFA are preferred",
-          "sourceIds": [
-            "pa-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
-          "drug": "AirSupra HFA (albuterol/budesonide)",
-          "note": "preferred, no PA -- ICS+SABA rescue combination, not a maintenance ICS/LABA",
-          "sourceIds": [
-            "pa-medicaid-inhalers-source-2026-07"
-          ]
-        },
-        {
           "drug": "Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol triple therapy)",
           "note": "preferred, no PA -- triple therapy, included for reference",
           "sourceIds": [
@@ -500,57 +484,73 @@
       "paRequired": [
         {
           "drug": "AirDuo RespiClick (brand fluticasone/salmeterol)",
-          "outcome": "nonformulary",
-          "reason": "brand breath-actuated device is restricted; the generic Fluticasone-Salmeterol Aerosol Powder is preferred instead",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27); generic fluticasone-salmeterol aerosol powder is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Breo Ellipta / Fluticasone-Vilanterol (generic Breo Ellipta)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted on the PDL, both brand and generic",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27-28); brand and generic alike",
+          "sourceIds": [
+            "pa-medicaid-inhalers-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Budesonide-formoterol fumarate HFA (generic Symbicort)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27); brand Symbicort is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Breyna HFA (budesonide/formoterol generic aerosol)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; brand Symbicort and the other generic budesonide/formoterol HFA product are preferred instead",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.27); brand Symbicort is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Fluticasone-Salmeterol HFA (generic Advair HFA)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; brand Advair HFA itself is preferred",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.28); brand Advair HFA is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Wixela Inhub (fluticasone/salmeterol authorized generic)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.28); generic fluticasone-salmeterol blister (Advair Diskus) is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Breztri Aerosphere (budesonide/glycopyrrolate/formoterol triple therapy)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; Trelegy Ellipta is the preferred triple-therapy product",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.28); Trelegy Ellipta is the preferred triple therapy",
+          "sourceIds": [
+            "pa-medicaid-inhalers-source-2026-07"
+          ]
+        },
+        {
+          "drug": "AirSupra HFA (albuterol/budesonide)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.28)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "PDL-preferred (brand or generic, no PA)",
+      "tier": "PDL-preferred (brand Symbicort, no PA)",
       "verification": "verified",
-      "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLUCOCORTICOIDS, INHALED' section, 'ICS + LABA Combinations' subsection (PDF pages 27-28), plus 'ICS + SABA Combinations' and 'ICS + LABA + LAMA Combinations' subsections (page 28). Preferred: Advair Diskus, Advair HFA, Dulera, Fluticasone-Salmeterol Aerosol Powder (generic AirDuo RespiClick), Fluticasone-Salmeterol Blister w/ Device (generic Advair Diskus), Symbicort, AirSupra HFA (ICS+SABA), Trelegy Ellipta (triple). Non-preferred: AirDuo RespiClick, Breo Ellipta, Breyna HFA, Budesonide-Formoterol Fumarate HFA (generic Symbicort) -- note this is a second, separate generic-Symbicort line item that is non-preferred even though brand Symbicort is preferred, so the BOGL direction is mixed rather than uniformly brand-over-generic -- Fluticasone-Salmeterol HFA (generic Advair HFA), Fluticasone-Vilanterol (generic Breo Ellipta), Wixela Inhub, Breztri Aerosphere. All statuses read verbatim. Budesonide/formoterol was selected as the representative preferred agent since it is the most common ICS/LABA combination class-wide and the generic form is genuinely preferred (no boglActive set for this exact molecule); the separate non-preferred 'Budesonide-Formoterol Fumarate HFA (generic Symbicort)' line item likely reflects a different labeler/NDC than the preferred generic entry, an ambiguity flagged rather than resolved. Strength/sig/plain-language directions for budesonide/formoterol 160/4.5 are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+      "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLUCOCORTICOIDS, INHALED' section, 'ICS + LABA Combinations' subsection (PDF pages 27-28), plus 'ICS + SABA Combinations' and 'ICS + LABA + LAMA Combinations' subsections (page 28). Preferred: Advair Diskus, Advair HFA, Dulera, Fluticasone-Salmeterol Aerosol Powder (generic AirDuo RespiClick), Fluticasone-Salmeterol Blister w/ Device (generic Advair Diskus), Symbicort, AirSupra HFA (ICS+SABA), Trelegy Ellipta (triple). Non-preferred: AirDuo RespiClick, Breo Ellipta, Breyna HFA, Budesonide-Formoterol Fumarate HFA (generic Symbicort), Fluticasone-Salmeterol HFA (generic Advair HFA), Fluticasone-Vilanterol (generic Breo Ellipta), Wixela Inhub, Breztri Aerosphere. All statuses read verbatim. Brand Symbicort is the preferred budesonide/formoterol; no generic budesonide/formoterol is in the preferred column. Strength/sig/plain-language directions for budesonide/formoterol 160/4.5 are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: the pick is brand Symbicort; generic budesonide-formoterol HFA is printed as not preferred (p.27)] [Audit 2026-12-23: Airsupra is in the non-preferred column of ICS + SABA combinations (PDL p.28); this replaces the earlier reading that it is preferred]",
       "sourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
@@ -560,7 +560,7 @@
       "restrictionSourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-25"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "pa-medicaid",
@@ -624,64 +624,64 @@
       "paRequired": [
         {
           "drug": "Tiotropium Capsule-Inhaler (generic tiotropium capsule for HandiHaler device)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted despite being the AB-rated generic for the HandiHaler device -- brand Spiriva HandiHaler is preferred instead; a reversed BOGL specific to the capsule/HandiHaler form",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23); brand Spiriva HandiHaler is preferred over this generic",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Tudorza Pressair (aclidinium monotherapy)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted on the PDL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Duaklir Pressair (aclidinium/formoterol)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Umeclidinium-Vilanterol Blister w/ Device (generic Anoro Ellipta)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; brand Anoro Ellipta is preferred instead -- reversed BOGL",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23); brand Anoro Ellipta is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Yupelri Nebulizer Vial (revefenacin)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Breztri Aerosphere (triple therapy)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; Trelegy Ellipta is the preferred triple-therapy product",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23); Trelegy Ellipta is preferred",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Daliresp / Roflumilast Tablet",
-          "outcome": "nonformulary",
-          "reason": "PDE4 inhibitor, not a muscarinic antagonist -- listed restricted in the same COPD Agents section",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23); a PDE4 inhibitor listed with the COPD agents",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
         },
         {
           "drug": "Ohtuvayre Inhalation Suspension (ensifentrine)",
-          "outcome": "nonformulary",
-          "reason": "listed restricted; not a LAMA but appears in the same COPD Agents section",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (PDL p.23)",
           "sourceIds": [
             "pa-medicaid-inhalers-source-2026-07"
           ]
@@ -700,7 +700,7 @@
       "restrictionSourceIds": [
         "pa-medicaid-inhalers-source-2026-07"
       ],
-      "lastReviewed": "2026-07-25"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "ibx-commercial",
@@ -1469,7 +1469,7 @@
       "paRequired": [
         {
           "drug": "Spiriva HandiHaler (brand tiotropium capsule)",
-          "outcome": "nonformulary",
+          "outcome": "pa",
           "reason": "Tier 3/non-formulary and PA-required; the generic capsule is preferred",
           "sourceIds": [
             "highmark-bcbs-inhalers-lama-source-2026-07"

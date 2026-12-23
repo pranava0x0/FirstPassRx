@@ -147,7 +147,7 @@
       "classId": "testosterone",
       "preferredAgent": {
         "inn": "Testosterone (transdermal gel)",
-        "brand": "AndroGel Pump",
+        "brand": null,
         "genericAvailable": true,
         "strength": "Standard label dosing (strength not printed on PDL)",
         "sig": "Standard label dosing (dose not printed on PDL)",
@@ -159,27 +159,10 @@
       "boglNote": null,
       "tier": "Preferred on the Virginia PDL",
       "alternatives": [],
-      "paRequired": [
-        {
-          "drug": "Depo-Testosterone (testosterone cypionate) intramuscular solution",
-          "outcome": "pa",
-          "reason": "Fee-for-service status is not confirmed: the Virginia PDL (10/1/2026, p.1) does not cover this class or drug. Anthem's Cardinal Care list requires PA.",
-          "sourceIds": [
-            "va-testosterone-va-pdl-criteria-2026-10-01"
-          ]
-        },
-        {
-          "drug": "Testosterone enanthate intramuscular solution",
-          "outcome": "pa",
-          "reason": "Fee-for-service status is not confirmed: the Virginia PDL (10/1/2026, p.1) does not cover this class or drug. Anthem's Cardinal Care list requires PA.",
-          "sourceIds": [
-            "va-testosterone-va-pdl-criteria-2026-10-01"
-          ]
-        }
-      ],
+      "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Read PDL p.12 (androgens). Preferred testosterone transdermal gel (AndroGel Pump line) carries AL only, no PA. Testosterone injections (cypionate, enanthate) are PA. Xyosted, Aveed, Androderm, Jatenzo, Tlando, Kyzatrex, Natesto and Testopel are not on the PDL text; provider-administered products may sit under the medical benefit. Absence not treated as exclusion. Strength and dose not printed. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the pick is the generic; the Virginia PDL (10/1/2026, p.47) prefers the generic of the AndroGel pump and does not list the brand as preferred] [Audit 2026-12-23: fee-for-service PA claim rested only on Anthem's list; the state PDL prints no status for this product]",
       "sourceIds": [
         "va-testosterone-va-pdl-criteria-2026-10-01"
       ],
@@ -288,8 +271,8 @@
         },
         {
           "drug": "Testosterone enanthate intramuscular solution",
-          "outcome": "nonformulary",
-          "reason": "Testosterone enanthate is not printed on Sentara's list (10/26/2026).",
+          "outcome": "pa",
+          "reason": "Testosterone enanthate is not listed; a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-testosterone-sentara-community-formulary-2026-11"
           ]
@@ -583,7 +566,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-next11-2026-10",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",

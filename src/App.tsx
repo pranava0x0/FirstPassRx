@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState, type ComponentType } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import type { ClassId, PayerId } from './types/formulary'
 import {
   GuideProvider,
@@ -18,24 +18,8 @@ import { Controls } from './components/Controls'
 import { ResultCard } from './components/ResultCard'
 import type { CompareStart } from './components/MedicationLookup'
 import { PaDraftProvider } from './lib/paDrafts'
+import { lazyLane } from './components/lazyLane'
 
-// Loaded when its lane opens. A chunk that cannot load (offline, or replaced by a deploy) must not blank the app.
-function lazyLane<P extends object>(name: string, load: () => Promise<ComponentType<P>>) {
-  return lazy(() =>
-    load().then(
-      (component) => ({ default: component }),
-      (e: unknown) => {
-        console.error(e)
-        const Failed: ComponentType<P> = () => (
-          <p role="alert">
-            {name} could not load. <button className="desk-action" onClick={() => window.location.reload()}>Reload the page</button>
-          </p>
-        )
-        return { default: Failed }
-      },
-    ),
-  )
-}
 const StateView = lazyLane('By state', () => import('./components/StateView').then((m) => m.StateView))
 const MedicationLookup = lazyLane('By medication', () => import('./components/MedicationLookup').then((m) => m.MedicationLookup))
 const PlanComparison = lazyLane('The comparison', () => import('./components/MedicationLookup').then((m) => m.PlanComparison))

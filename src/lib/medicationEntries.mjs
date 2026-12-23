@@ -232,10 +232,20 @@ const NAMED_ALIASES = {
 //    product; generic diclofenac sodium vs potassium stay apart);
 // 3. a spelling with no form → the product's only form, when every listing of that product across all
 //    plans has the same form (Dovato: tablets only). Ozempic has tablets and pens, so it stays apart.
+// Brands no pick names any more (a plan that prefers the generic drops the brand from its pick), though plans
+// still list them. Without these, "Lipitor (brand)" and "Lipitor (atorvastatin, brand)" become two medications.
+const UNPICKED_BRANDS = [
+  ['Lipitor', 'Atorvastatin calcium'],
+  ['Imitrex', 'Sumatriptan succinate tablet'],
+  ['Pulmicort', 'budesonide'],
+  ['AndroGel Pump', 'Testosterone (transdermal gel)'],
+  ['Prometrium', 'progesterone'],
+].map(([brand, inn]) => ({ preferredAgent: { brand, inn } }))
+
 export function brandAliases(records, labels) {
   const brandWords = new Set()
   const bareToFull = new Map()
-  for (const r of records) {
+  for (const r of [...records, ...UNPICKED_BRANDS]) {
     const a = r.preferredAgent
     if (!a?.brand || a.brand === a.inn) continue
     const bare = rawProductKey(a.brand)

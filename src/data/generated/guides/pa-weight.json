@@ -107,35 +107,39 @@
         "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
         "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
-      "preferredRestriction": "PA required (not on the preferred list)",
+      "preferredRestriction": "Excluded: GLP-1 drugs are not covered for overweight or obesity since January 1, 2026; other labeled uses need PA.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Non-Preferred Agents (PDL)",
+      "tier": "Not covered for overweight or obesity",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Zepbound (tirzepatide) pen",
-          "outcome": "pa",
-          "reason": "PA required (not on the preferred list)",
+          "outcome": "nonformulary",
+          "reason": "Excluded for overweight or obesity since January 1, 2026; PA covers other labeled uses only",
           "sourceIds": [
-            "pa-medicaid-newtopics-2026-10"
+            "pa-medicaid-pa-criteria-obesity-oral-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read directly from PDL p.27 (GLP-1 Receptor Agonists section). Wegovy pen and Zepbound pen both appear on the non-preferred side with QL only; PA applies from the footer rule. The PDL does not state whether the weight-management indication is covered, so coverage is recorded as a partial finding; confirm with DHS/MCO. Saxenda (liraglutide) and Wegovy tablets are not on the PDL and are not inferred as excluded. Ozempic, Victoza, Mounjaro and generic liraglutide appear only as diabetes-labeled products and are excluded from this class. Both listed agents are PA-gated, so no noCoveredAgent flag is set.",
+      "verificationNote": "Read directly from PDL p.27 (GLP-1 Receptor Agonists section). Wegovy pen and Zepbound pen both appear on the non-preferred side with QL only; PA applies from the footer rule for covered uses. MA Bulletin 01-26-39 ends coverage of GLP-1 drugs for overweight or obesity from January 1, 2026, and of Saxenda for any indication. Ozempic, Victoza, Mounjaro and generic liraglutide appear only as diabetes-labeled products and are excluded from this class. [Audit 2026-12-23: the obesity bulletin excludes GLP-1 drugs for weight loss, so no agent is covered for this class]",
       "sourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
       "coverageSourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
       "restrictionSourceIds": [
-        "pa-medicaid-newtopics-2026-10"
+        "pa-medicaid-newtopics-2026-10",
+        "pa-medicaid-pa-criteria-obesity-oral-2026-10"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "pa-medicaid"
+      "lastReviewed": "2026-12-23",
+      "payerId": "pa-medicaid",
+      "noCoveredAgent": true
     },
     {
       "classId": "aom-oral",

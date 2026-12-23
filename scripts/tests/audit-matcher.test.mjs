@@ -1,0 +1,116 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { auditRowNames, chewableOnly, formlessRowAnswers, headingForm, insulinMarks, listedReference, listsImmediate, strengthsFor } from '../audit-names.mjs'
+
+// Fixture rows claim to come from the generic reader, stamped with its real signature.
+const script = fileURLToPath(new URL('../source_rows.py', import.meta.url))
+const reader = 'extract_generic_pdf'
+const readerSignature = JSON.parse(spawnSync('python3', [script, '--signatures'], { encoding: 'utf8' }).stdout)[reader]
+
+/** Audit one claim per case against the case's own rows; returns the status of each. */
+function audit(cases, layout) {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-match-'))
+  try {
+    for (const dir of ['scripts/data', 'src/data', 'data-gathering/rows']) mkdirSync(join(root, dir), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    const urls = cases.map((_, i) => `https://example.com/${i}.pdf`)
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [{ id: 'pa-example', stateCode: 'PA',
+      references: urls.map((url, i) => ({ id: `r${i}`, url })),
+      records: cases.map((c, i) => ({ payerId: `p${i}`, classId: 'clopidogrel', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
+        coverageSourceIds: [], restrictionSourceIds: [], paRequired: [],
+        alternatives: [{ drug: c.drug, note: c.note ?? 'Preferred; no PA', sourceIds: [`r${i}`] }] })) }] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify(Object.fromEntries(urls.map((url, i) => [url, { sha256: `s${i}` }]))))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify(urls.map((url, i) => ({ url, sha256: `s${i}`, minRows: 1 }))))
+    cases.forEach((c, i) => writeFileSync(join(root, `data-gathering/rows/s${i}.json`), JSON.stringify({ sha256: `s${i}`, reader,
+      script_signature: readerSignature, layout: c.layout ?? layout,
+      rows: c.rows.map(([drug, flags = [], extra = {}]) => ({ drug, flags, tier: null, notes: '', raw: drug, ...extra })) })))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    return JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells.map((cell) => cell.checks.at(-1))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+}
+
+function expect(cases, layout) {
+  const checks = audit(cases, layout)
+  cases.forEach((c, i) => assert.equal(checks[i].status, c.status, `${c.drug} | ${c.rows.map((r) => r[0]).join(' / ')} | ${checks[i].reason}`))
+}
+
+test('column-list brand and generic rows each answer only for the product they name', () => {
+  const rows = [
+    ['olanzapine oral tablet (generic for ZYPREXA) - Tier 1; QL', ['QL']],
+    ['ZYPREXA ORAL (brand for olanzapine) - Tier 2; PA; QL', ['PA', 'QL']],
+    ['olanzapine) - Tier 2; PA', ['PA']],
+  ]
+  expect([
+    { drug: 'Olanzapine tablet (generic)', rows, status: 'OK' },
+    { drug: 'Zyprexa (brand olanzapine) tablet', note: 'PA required', rows, status: 'OK' },
+    // the generic's own row still contradicts a wrong claim
+    { drug: 'Olanzapine tablet (generic)', note: 'PA required', rows, status: 'FLAG_MISMATCH' },
+    { drug: 'Zyprexa (brand olanzapine) tablet', rows, status: 'FLAG_MISMATCH' },
+  ], 'pdlcols')
+  assert.deepEqual(auditRowNames({ layout: 'pdlcols', drug: 'olanzapine) - Tier 2; PA' }), [])
+  assert.deepEqual(auditRowNames({ layout: 'pdlcols', drug: 'CYLTEZO (brand for adalimumab-adbm) - Tier 2; PA' }).map((n) => n.replace(/\s+/g, ' ').trim()),
+    ['CYLTEZO', 'CYLTEZO adalimumab-adbm'])
+})
+
+test('Fosamax Plus D is not answered by the Fosamax row', () => {
+  const rows = [['FOSAMAX (brand for alendronate sodium) - Tier 2; PA', ['PA']], ['FOSAMAX PLUS D - Tier 2']]
+  expect([{ drug: 'FOSAMAX PLUS D', note: 'PA required', rows, status: 'FLAG_MISMATCH' }], 'pdlcols')
+})
+
+test('a record naming a reference brand takes that brand’s generic row', () => {
+  const rows = [
+    ['metformin ER (generic for Glucophage® XR)'],
+    ['metformin ER (generic Fortamet®)', ['PA']],
+  ]
+  expect([
+    { drug: 'Metformin ER (generic Glucophage XR)', rows, status: 'OK' },
+    { drug: 'Metformin ER (generic Glucophage XR)', note: 'PA required', rows, status: 'FLAG_MISMATCH' },
+    { drug: 'Metformin ER', rows, status: 'AMBIGUOUS' },
+  ], 'virginia-pdl-criteria-mupdf')
+  assert.equal(listedReference({ layout: 'pdlcols', drug: 'x (generic for BREYNA) - Tier 1' }), 'BREYNA')
+  assert.equal(listedReference({ layout: 'ohio-updl-mupdf', drug: 'x (generic for BREYNA)' }), undefined)
+})
+
+test('a row naming no form answers for a tablet, not for another route, liquid or strength', () => {
+  const oral = { section: 'Cardiac > Beta Blockers' }
+  expect([
+    { drug: 'Atenolol tablet 25 mg', rows: [['atenolol', [], oral]], status: 'OK' },
+    { drug: 'Atenolol tablet 25 mg', rows: [['atenolol', ['PA'], oral]], status: 'FLAG_MISMATCH' },
+    { drug: 'Atenolol tablet 25 mg', rows: [['atenolol 50, 100mg', [], oral]], status: 'AMBIGUOUS' },
+    { drug: 'Atenolol vaginal insert', rows: [['atenolol', [], oral]], status: 'AMBIGUOUS' },
+    { drug: 'Atenolol tablet', rows: [['atenolol', [], { section: 'Dermatologic > Steroids, Topical' }]], status: 'NOT_FOUND' },
+    { drug: 'Atenolol tablet', rows: [['atenolol transdermal', [], oral]], status: 'NOT_FOUND' },
+    // the named form on the same list lets the formless statewide row agree
+    { drug: 'Atenolol vaginal tablet', rows: [['atenolol', [], oral], ['atenolol vaginal tablet']], status: 'OK' },
+  ], 'virginia-pdl-criteria-mupdf')
+  assert.equal(formlessRowAnswers(new Set(['tablet']), { drug: 'x 2 mg/ml' }), false)
+  assert.equal(headingForm({ layout: 'virginia-pdl-criteria-mupdf', drug: 'Dupixent', section: 'Dermatologic > Immunomodulators, Atopic Dermatitis' }), undefined)
+})
+
+test('release wording, chewables and insulin letters keep products apart', () => {
+  expect([
+    { drug: 'Propranolol IR tablet', rows: [['propranolol tab & ER/soln'], ['propranolol LA', ['PA']]], status: 'OK' },
+    { drug: 'Venlafaxine tablet (immediate-release)', rows: [['venlafaxine ER tab', []]], status: 'NOT_FOUND' },
+    { drug: 'Methylphenidate IR tablet', note: 'PA required', rows: [['methylphenidate chewable tablet', ['PA']]], status: 'AMBIGUOUS' },
+    { drug: 'Montelukast tablet', rows: [['montelukast tabs/chewable tabs']], status: 'OK' },
+    { drug: 'Humulin N', rows: [['Humulin N pen/vial'], ['Humulin R pen/vial', ['PA']], ['Humulin 70/30 vial', ['PA']]], status: 'OK' },
+    { drug: 'Humulin R', note: 'PA required', rows: [['Humulin N pen/vial', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Humulin R', rows: [['HUMULIN R U-500 KWIKPEN']], status: 'AMBIGUOUS' },
+    { drug: 'Basaglar KwikPen', rows: [['BASAGLAR KWIKPEN U-100 INSULIN']], status: 'OK' },
+  ], 'virginia-pdl-criteria-mupdf')
+  assert.equal(chewableOnly('amoxicillin tablet,chewable 200 mg'), true)
+  assert.equal(chewableOnly('montelukast tablet, chewable tablet'), false)
+  assert.equal(listsImmediate(false, 'metformin ER'), false)
+  assert.equal(listsImmediate(false, 'propranolol tab & ER/soln'), true)
+  assert.deepEqual(insulinMarks('humulin 70/30'), ['mix7030'])
+  assert.deepEqual(strengthsFor(new Set(['novolin', 'nph']), 'Novolin 70/30 and Novolin N', ['70', '30']), [])
+})

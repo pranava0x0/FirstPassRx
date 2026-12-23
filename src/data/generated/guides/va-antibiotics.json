@@ -1335,16 +1335,16 @@
       "paRequired": [
         {
           "drug": "Doxycycline hyclate delayed-release tablet",
-          "outcome": "nonformulary",
-          "reason": "Delayed-release tablet is not printed on Sentara's 10/26/2026 list (p.14); the non-covered drug request applies (p.5).",
+          "outcome": "pa",
+          "reason": "Not listed; a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-antibiotics-sentara-community-formulary-2026-11"
           ]
         },
         {
           "drug": "TargaDOX (doxycycline hyclate oral tablet)",
-          "outcome": "nonformulary",
-          "reason": "Brand is not printed on Sentara's 10/26/2026 list, which lists generic doxycycline hyclate (p.14).",
+          "outcome": "pa",
+          "reason": "Brand is not listed (generic doxycycline hyclate is, p.14); a non-covered drug request goes through prior authorization (p.5)",
           "sourceIds": [
             "va-antibiotics-sentara-community-formulary-2026-11"
           ]
@@ -1695,16 +1695,25 @@
         },
         {
           "drug": "Erythromycin ethylsuccinate suspension (E.E.S. granules)",
-          "note": "Preferred on UnitedHealthcare's list (10/1/2026, PDF p.206); no PA printed.",
+          "note": "Generic 200 mg/5 mL is preferred on UnitedHealthcare's list (10/1/2026, PDF p.206); no PA printed.",
           "sourceIds": [
             "va-antibiotics-uhc-community-pdl-2026-10"
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "E.E.S. (brand) and erythromycin ethylsuccinate 400 mg/5 mL suspension",
+          "outcome": "pa",
+          "reason": "PA required on UnitedHealthcare's list (10/1/2026, PDF p.206).",
+          "sourceIds": [
+            "va-antibiotics-uhc-community-pdl-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Read PDL p.98 (Macrolides: azithromycin tablet reference Zithromax, no flags) and p.99 (Erythromycins). Clarithromycin and erythromycin listed with no flags. Biaxin, PCE and Erythrocin are not on the PDL text; no status recorded. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: brand E.E.S. and the 400 mg/5 mL suspension need PA]",
       "sourceIds": [
         "va-antibiotics-uhc-community-pdl-2026-10"
       ],
@@ -4309,7 +4318,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-common6-2026-11",
-      "label": "Virginia Cardinal Care Medicaid-Approved Preferred Drug List (effective November 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective November 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",

@@ -1068,3 +1068,9 @@ Append-only. These are quirks specific to this repo's data sources and tooling, 
   so plans read covered for products needing PA. The catalog key change that passed its own audit still
   held 8 wrong joins: after any key change, compute with the status functions which entries give one
   plan both a covered row and a PA row from different old keys, and read every line.
+- **Several agents can edit one state file at once; merge by record, not by line (2026-12-23).**
+  Four worktree agents changed `VA.json` in one batch. When the cherry-pick conflicted, a
+  three-way merge over parsed JSON (records by payer and class, listed drugs by name) left only
+  two rewordings of the same route to choose between. `JSON.stringify(x, null, 2)` plus a newline
+  round-trips the state files exactly.
+

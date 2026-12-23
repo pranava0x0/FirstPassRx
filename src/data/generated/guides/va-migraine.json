@@ -188,7 +188,7 @@
       "classId": "triptan",
       "preferredAgent": {
         "inn": "Sumatriptan succinate tablet",
-        "brand": "Imitrex",
+        "brand": null,
         "genericAvailable": true,
         "strength": "50 mg tablet",
         "sig": "25, 50 or 100 mg by mouth at migraine onset; may repeat after 2 hours if the headache returns; max 200 mg in 24 hours (label).",
@@ -232,7 +232,7 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
+      "verificationNote": "Read PDL p.107 (Migraine products - selective serotonin agonists 5-HT1). Sumatriptan tablet (Imitrex), rizatriptan (Maxalt, Maxalt-MLT), and sumatriptan subcutaneous products are listed with QL only, no PA. Zomig (zolmitriptan), Relpax (eletriptan), naratriptan, almotriptan, frovatriptan, Treximet, Tosymra, Zembrace are not on this PDL and are not inferred as excluded. Imitrex brand is on the generic sumatriptan line, no BOGL. [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: brand Imitrex and Maxalt are non-preferred (Virginia PDL p.30); the generics are preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-23: the pick is the generic; brand Imitrex is not preferred on the Virginia PDL (10/1/2026, p.30), so the brand name is removed]",
       "sourceIds": [
         "va-migraine-va-pdl-criteria-2026-10-01"
       ],
@@ -619,15 +619,16 @@
         {
           "drug": "Rimegepant ODT (Nurtec ODT), Brand",
           "outcome": "pa",
-          "reason": "PA required; separate PA for age under 18 (PDF p. 26)",
+          "reason": "Clinical service authorization required, as for every CGRP drug (Virginia PDL 10/1/2026, pp.30-31). Sentara's list prints step therapy, and PA under age 18 (p.26).",
           "sourceIds": [
-            "sentara-community-newtopics-2026-10"
+            "sentara-community-newtopics-2026-10",
+            "va-migraine-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p. 26 (printed p. 20). Ubrelvy and Nurtec ODT are the only acute gepants listed; both are brand with PA. Ubrelvy is picked as the preferred reference because it is acute-only; Nurtec ODT carries the same barrier. Zavzpret (zavegepant) and Reyvow (lasmiditan) are not listed; not inferred as excluded. Strength and sig are standard label dosing, not printed. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.26 prints ST (not PA) for adults; Virginia PDL 10/1/2026 v2 pp.30-31 require a clinical SA for every CGRP drug]",
+      "verificationNote": "Read PDF p. 26 (printed p. 20). Ubrelvy and Nurtec ODT are the only acute gepants listed; both are brand with PA. Ubrelvy is picked as the preferred reference because it is acute-only; Nurtec ODT carries the same barrier. Zavzpret (zavegepant) and Reyvow (lasmiditan) are not listed; not inferred as excluded. Strength and sig are standard label dosing, not printed. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.26 prints ST (not PA) for adults; Virginia PDL 10/1/2026 v2 pp.30-31 require a clinical SA for every CGRP drug] [Audit 2026-12-23: Sentara's list (p.26) prints step therapy for Nurtec ODT and PA only under age 18; the authorization for adults comes from the Virginia PDL (p.30)]",
       "sourceIds": [
         "sentara-community-newtopics-2026-10"
       ],
@@ -637,7 +638,7 @@
       "restrictionSourceIds": [
         "sentara-community-newtopics-2026-10"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "payerId": "sentara-community",
       "preferredPaRequired": true
     },
@@ -1822,7 +1823,7 @@
   "references": [
     {
       "id": "va-medicaid-ffs-newtopics-2026-10",
-      "label": "Virginia Cardinal Care Formulary: Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
+      "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective August 1, 2026)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS), via FormularyNavigator",
       "type": "gov",
       "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",

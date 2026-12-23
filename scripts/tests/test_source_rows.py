@@ -674,6 +674,24 @@ class PdlColumnRows(unittest.TestCase):
         self.assertEqual([r['drug'] for r in rows], ['clopidogrel', 'Plavix', 'prasugrel', 'Brilinta'])
 
 
+    def test_a_line_closing_a_parenthesis_joins_its_row_with_its_limits(self) -> None:
+        text = "\n".join([
+            "Preferred Agents                       Non-Preferred Agents",
+            "ziprasidone capsule                    ZYPREXA ZYDIS 5 MG (brand for",
+            "quetiapine tablet                      olanzapine) - Tier 2; PA; AL",
+        ])
+        rows, _cols = P.parse_pdlcols_page(text, None)
+        self.assertEqual([r['drug'] for r in rows],
+                         ['ziprasidone capsule', 'ZYPREXA ZYDIS 5 MG (brand for olanzapine) - Tier 2; PA; AL', 'quetiapine tablet'])
+        self.assertEqual(rows[1]['flags'], ['PA', 'AL'])
+        self.assertEqual(rows[2]['flags'], [])
+
+    def test_an_index_page_is_recognized_by_its_dot_leaders(self) -> None:
+        index = "\n".join(f"drug {n}..............................{n}" for n in range(12))
+        self.assertTrue(P._index_page(index))
+        self.assertFalse(P._index_page("Preferred Agents   Non-Preferred Agents\nclopidogrel   Plavix"))
+
+
 class RuledPlanRows(unittest.TestCase):
     def test_ohio_status_columns_stop_before_criteria_and_preserve_wrapped_names(self) -> None:
         words = [word(42, 85, 'Preferred'), word(100, 85, 'Agents'), word(389, 85, 'Non-Preferred'), word(480, 85, 'Agents'),
