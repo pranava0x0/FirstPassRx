@@ -1,18 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import catalog from '../data/generated/medications.json'
-import { guideOptions, loadGuideView } from './formulary'
+import { selectStates } from '../test/testStates'
+import { guideOptions, loadGuideView, stateOptions } from './formulary'
 import { medMapCsv } from './medMapCsv'
 import { buildMedMap, classPeers, guidesToLoad, outcomeCounts, resolveMed } from './medicationMap'
 
 const names = Object.keys(catalog)
+const queries = ['Jardiance', 'Eliquis', 'atorvastatin', 'Ozempic', 'Albuterol HFA inhaler (generic)', 'Biktarvy']
 
-describe.each(['Jardiance', 'Eliquis', 'atorvastatin', 'Ozempic', 'Albuterol HFA inhaler (generic)', 'Biktarvy'])(
-  'class peers over the real data: %s',
+const allStates = stateOptions.map((s) => s.code)
+const states = selectStates(allStates)
+const scoped = states.length < allStates.length
+const inStates = new Set(guideOptions.filter((g) => states.includes(g.stateCode)).map((g) => g.id))
+const scopesOf = (query: string) => {
+  const scopes = (catalog as Record<string, string[]>)[resolveMed(names, query) ?? ''] ?? []
+  return scoped ? scopes.filter((s) => inStates.has(s.split('/')[0]!)) : scopes
+}
+
+it('has a drug to check in the selected states', () => {
+  expect(queries.filter((q) => scopesOf(q).length).length).toBeGreaterThan(0)
+})
+
+describe.each(queries)(
+  `class peers over the real data${scoped ? ` [TEST_STATES: ${states.join(',')}]` : ''}: %s`,
   (query) => {
-    it('counts every peer over the same plans as the selected drug', async () => {
+    // Unfiltered, nothing is skipped: a drug that left the catalog fails below.
+    it.skipIf(scoped && !scopesOf(query).length)('counts every peer over the same plans as the selected drug', async () => {
       const label = resolveMed(names, query)!
       expect(label, query).toBeTruthy()
-      const scopes = (catalog as Record<string, string[]>)[label]!
+      const scopes = scopesOf(query)
       const guides = await Promise.all(guidesToLoad(scopes, guideOptions).map(loadGuideView))
       const map = buildMedMap(label, scopes, guides)
       // One pass: each plan's record is read once per class, however many peers there are.
