@@ -773,3 +773,15 @@ describe('an age or diagnosis approval is never "no PA"', () => {
     expect(missed).toEqual([])
   })
 })
+
+describe('a step that can be met without a request', () => {
+  it('is recorded as a step, not as prior authorization', () => {
+    const onlyIfUnmet = /PA (?:applies|required) if (?:the )?step is not met/i
+    const wrong = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides.flatMap((g) =>
+      g.records.flatMap((r) =>
+        r.paRequired.filter((p) => onlyIfUnmet.test(p.reason) && p.outcome !== 'step').map((p) => `${g.id}/${r.payerId}/${r.classId}: ${p.drug}`),
+      ),
+    )
+    expect(wrong).toEqual([])
+  })
+})
