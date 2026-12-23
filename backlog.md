@@ -11,8 +11,9 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) Twelve states
   landed on 2026-12-22 (IN, MN, SC, LA, AR, ID, MT, AK, WI, WV, NE, ME), and Colorado the same
+  and Arizona the same
   day in batch 4. Scaffolded and ready to
-  gather: AZ, NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
+  gather: NM, CT (Medicaid only: `--no-national`) and VT (needs its own row reader; the
   generic one reads about 4,500 junk rows of 9,335). Sources found, not scaffolded: UT, NH, ND, DE
   (`data-gathering/overnight-2026-12-22/scout/*.json`). Blocked: OK (no single PDL, per-category
   tier pages), SD (JavaScript portal) and KS (Cloudflare 403): both need the in-app browser. Not
@@ -22,6 +23,11 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   bulletin omits immunomodulators and HIV protease inhibitors, so confirm those two); say so in the
   payer `aka` and mark other classes fee-for-service only. Delaware binds all three MCOs.
   **Impact: high. Effort: about 30 agent-minutes a state.**
+- **Arizona open questions.** (2026-12-22) The Drug List has no legend for a blank status cell
+  (read as covered without PA); antipsychotic PA for adults seen by non-psychiatrists is not stated;
+  pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
+  of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
+  **Impact: low to medium. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
