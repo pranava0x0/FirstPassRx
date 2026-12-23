@@ -21,6 +21,9 @@ test('source checks distinguish missing bytes, a reissue, stale extraction and z
   for (const patch of [{ reader: 'extract_b_pdf' }, { reader: 'extract_gone_pdf' }, { reader: undefined }, { reader: 'constructor' }]) {
     assert.deepEqual(sourceProblems(entry, archive, bytes, { ...rows, ...patch }, signatures), ['STALE_EXTRACTOR'], String(patch.reader))
   }
+  // The reader is unchanged but the dispatch now reads this document another way.
+  assert.deepEqual(sourceProblems(entry, archive, bytes, rows, { ...signatures, rerouted: [sha256] }), ['STALE_EXTRACTOR'])
+  assert.deepEqual(sourceProblems(entry, archive, bytes, rows, { ...signatures, rerouted: ['another'] }), [])
 })
 
 test('registry unifies duplicate URLs and requires rows only for claim sources', () => {

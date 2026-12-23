@@ -24,9 +24,10 @@ node -e 'const r=require("./data-gathering/audit-ma-2026-10-22/report.json");
     console.log(c.guide,c.payer,c.class,k.kind,k.drug,"|",k.reason,"|",k.matched[0]?.raw)'
 ```
 
-`data-gathering/` is gitignored (rows, raw bytes, audit output). Re-runs reuse cached bytes; the rows
-JSON is re-derived whenever `source_rows.py` itself changes (signature = hash of the script) or with
-`--refresh`. With `--strict` the exit code is 1 when any finding is neither fixed nor accepted (mismatch, not found, ambiguous), or when more checks were skipped than read.
+`data-gathering/` is gitignored (rows, raw bytes, audit output). Re-runs reuse cached bytes. A rows
+file is re-derived when its reader or any shared code changes (a PDF library upgrade counts), when
+`route()` would now give the document another reader or other arguments (recorded in
+`<sha>.route.json` beside it), or with `--refresh`. With `--strict` the exit code is 1 when any finding is neither fixed nor accepted (mismatch, not found, ambiguous), or when more checks were skipped than read.
 
 ## What the extractor emits
 
@@ -133,6 +134,10 @@ summary you hand back.
    hand, plus the tier/None-tier counts (`index.json` + the rows file `stats`).
 6. If a name column carries abbreviations the matcher should ignore (`SOSY`, `TBEC`), add them to `NOISE`
    in `audit-cells.mjs`.
+
+A document that needs its own reader gets its entry in `route()` (or a table only `route()` reads).
+Those are outside the reader signatures, so adding one stales only the documents it moves. A helper
+that a second reader starts to share still becomes shared code and stales everything.
 
 ### State Medicaid PDL readers (2026-12-22)
 

@@ -6,7 +6,7 @@ from typing import Optional
 import unittest
 from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 
 SPEC = importlib.util.spec_from_file_location('source_rows', Path(__file__).parents[1] / 'source_rows.py')
 P = importlib.util.module_from_spec(SPEC)
@@ -2030,7 +2030,6 @@ class ReaderSignatures(unittest.TestCase):
     def test_every_dispatched_reader_is_found(self) -> None:
         dispatched = set(re.findall(r'return (extract_\w+), \{', self.source))
         dispatched |= {reader.__name__ for _text, reader in P.STATE_PDL_SIGNATURES}
-        dispatched |= set(re.findall(r'reader = (extract_\w+)\n', self.source))
         self.assertEqual(dispatched, self.all_readers() - {'none'})
 
     def test_editing_one_reader_stales_only_that_reader(self) -> None:
@@ -2048,15 +2047,6 @@ class ReaderSignatures(unittest.TestCase):
         self.assertEqual(self.changed('return re.sub(r"\\s+", " ", s.replace(', 'return re.sub(r"\\s{1,}", " ", s.replace('),
                          self.all_readers())
         self.assertEqual(self.changed('|HD|LD|MB)(?!', '|HD|LD)(?!'), self.all_readers())
-
-    def test_reordering_or_editing_dispatch_stales_all(self) -> None:
-        first = '    ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),\n'
-        second = '    ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),\n'
-        self.assertEqual(self.changed(first + second, second + first), self.all_readers())
-        bcbst = '    if source_url == BCBST_URL:\n        return extract_bcbst_pdf, {}\n'
-        kaiser = '    if source_url == KAISER_WA_URL:\n        return extract_kaiser_wa_pdf, {}\n'
-        self.assertEqual(self.changed(bcbst + kaiser, kaiser + bcbst), self.all_readers())
-        self.assertEqual(self.changed('2026-essential-formulary.pdf', '2027-essential-formulary.pdf'), self.all_readers())
 
     def test_what_cannot_be_attributed_fails_closed(self) -> None:
         module = ('TABLE = [1]\nOWN = 2\n\ndef extract_a_pdf():\n    return OWN\n\n'
@@ -2089,13 +2079,113 @@ class ReaderSignatures(unittest.TestCase):
                 P.process(url, root, False, index)
                 stamp = {'reader': 'extract_formulary_json', 'script_signature': current['extract_formulary_json']}
                 self.assertEqual({k: index[url][k] for k in stamp}, stamp)
-                with patch.object(P, 'extract_formulary_json', side_effect=AssertionError('cached')):
+                with patch.object(P, 'extract_formulary_json', autospec=True, side_effect=AssertionError('cached')):
                     P.process(url, root, False, index)
                     with patch.object(P, '_SIGNATURES', {**current, 'extract_maine_pdf': 'edited'}):
                         P.process(url, root, False, index)
                     with patch.object(P, '_SIGNATURES', {**current, 'extract_formulary_json': 'edited'}):
                         with self.assertRaisesRegex(AssertionError, 'cached'):
                             P.process(url, root, False, index)
+                    with patch.dict(P.FORMULARYNAV_JSON, {url: 'Another profile name'}):
+                        self.assertFalse(P.is_routed_as_recorded(root, 'fixture', {url}))
+                        with self.assertRaisesRegex(AssertionError, 'cached'):
+                            P.process(url, root, False, index)
+
+
+class DispatchPerLayout(unittest.TestCase):
+    """route() is not in any reader's signature; each document is stale when its own answer changes."""
+    source = Path(P.__file__).read_text(encoding='utf-8')
+    registry = json.loads((Path(__file__).parents[1] / 'data/source-registry.json').read_text(encoding='utf-8'))
+
+    def setUp(self) -> None:
+        # One cached document per cited list, asked the way its reader is picked: no archive needed.
+        folder = TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        self.rows = Path(folder.name)
+        heads = {reader.__name__: text for text, reader in P.STATE_PDL_SIGNATURES}
+        self.sha: dict[str, str] = {}
+        for entry in self.registry:
+            reader = entry.get('reader')
+            if not entry['minRows'] or not reader:
+                continue
+            url = entry['url']
+            kind = 'other' if reader == 'none' else 'html' if reader.endswith('_html') else 'pdf'
+            head = heads.get(reader, 'A plain drug list')
+            self.assertEqual(P.route_stamp(url, kind, head)['reader'], reader, url)
+            self.record(url, kind, head)
+        self.assertGreater(len(self.sha), 200)
+
+    def record(self, url: str, kind: str, head: str) -> None:
+        sha = self.sha[url] = P.sha256_bytes(url.encode())
+        (self.rows / f'{sha}.json').write_text('{}')
+        P.route_file(self.rows, sha).write_text(json.dumps(
+            {'url': url, 'kind': kind, 'head': head, 'route': P.route_stamp(url, kind, head)}))
+
+    def variant(self, *edits: tuple[str, str]) -> tuple[set[str], list[str]]:
+        """Edit a copy of the source: (readers whose signature moved, documents rerouted)."""
+        source = self.source
+        for old, new in edits:
+            self.assertEqual(source.count(old), 1, old)
+            source = source.replace(old, new)
+        module = ModuleType('source_rows_variant'); module.__file__ = P.__file__
+        exec(compile(source, P.__file__, 'exec'), module.__dict__)
+        before, after = P.reader_signatures(self.source), module.reader_signatures(source)
+        return {name for name in before if before[name] != after.get(name)}, module.rerouted(self.rows)
+
+    def test_an_unedited_copy_is_current(self) -> None:
+        self.assertEqual(self.variant(), (set(), []))
+
+    def test_a_new_layout_stales_no_existing_document(self) -> None:
+        reader = ('DUMMY_EDGE = 40\n\n\ndef dummy_cells(page: Any) -> list:\n    return [norm_space(page)][:DUMMY_EDGE]\n\n\n'
+                  'def extract_dummy_pdf(path: Path) -> tuple:\n    return dummy_cells(str(path)), {}\n\n\n')
+        profile = 'DUMMY_PROFILE = RuledProfile("dummy-mupdf", tiers=_listed("Any"))\nRULED_LIST_PROFILES = {\n'
+        edits = [
+            ('STATE_PDL_SIGNATURES: list', reader + 'STATE_PDL_SIGNATURES: list'),
+            ('    ("MaineCare PDL", extract_maine_pdf),\n',
+             '    ("A Dummy State Preferred Drug List", extract_dummy_pdf),\n    ("MaineCare PDL", extract_maine_pdf),\n'),
+            ('RULED_LIST_PROFILES = {\n', profile + '    "https://example.com/ruled.pdf": DUMMY_PROFILE,\n'),
+            ('    if url == BCBST_URL:\n',
+             '    if url == "https://example.com/dummy.pdf":\n        return extract_dummy_pdf, {}\n    if url == BCBST_URL:\n'),
+        ]
+        self.assertEqual(self.variant(*edits), (set(), []))
+
+    def test_a_dispatch_edit_stales_the_documents_it_moves(self) -> None:
+        url = P.KAISER_WA_URL
+        moved = ('        return extract_kaiser_wa_pdf, {}\n', '        return extract_generic_pdf, {}\n')
+        self.assertEqual(self.variant(moved), (set(), [self.sha[url]]))
+        # A new first-page string that an existing document carries takes it from its URL reader.
+        self.record(url, 'pdf', 'Washington Large Group Formulary')
+        claimed = ('    ("MaineCare PDL", extract_maine_pdf),\n',
+                   '    ("Washington Large Group", extract_maine_pdf),\n    ("MaineCare PDL", extract_maine_pdf),\n')
+        self.assertEqual(self.variant(claimed), (set(), [self.sha[url]]))
+
+    def test_a_changed_reader_argument_stales_only_its_documents(self) -> None:
+        abhil = next(u for u, p in P.RULED_LIST_PROFILES.items() if p is P.ABHIL_PROFILE)
+        self.assertEqual(self.variant(('"Non – Preferred": ("Non-preferred", "formulary")})',
+                                       '"Non – Preferred": ("Not preferred", "formulary")})')), (set(), [self.sha[abhil]]))
+        caresource = 'https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf'
+        self.assertEqual(self.variant(('"caresource": True}', '"caresource": False}')), (set(), [self.sha[caresource]]))
+
+    def test_readers_and_shared_code_still_stale_their_documents(self) -> None:
+        self.assertEqual(self.variant(('def extract_texas_pdf(', 'def extract_texas_pdf(  # edited\n    ')),
+                         ({'extract_texas_pdf'}, []))
+        every = set(P.reader_signatures(self.source))
+        for name in ['norm_space', 'document_head', 'content_kind', 'canonical', 'pdf_reader']:
+            with self.subTest(name):
+                self.assertEqual(self.variant((f'def {name}(', f'def {name}(  # edited\n    '))[0], every)
+        # A router that does more than look up is shared code again.
+        impure = ('    if url in FORMULARYNAV_JSON:\n', '    FORMULARYNAV_JSON.clear()\n    if url in FORMULARYNAV_JSON:\n')
+        self.assertEqual(self.variant(impure)[0], every)
+
+    def test_rows_without_a_usable_route_record_are_stale(self) -> None:
+        first, second, *_ = self.sha.values()
+        P.route_file(self.rows, first).unlink()
+        P.route_file(self.rows, second).write_text('{')
+        self.assertEqual(P.rerouted(self.rows), sorted([first, second]))
+
+    def test_profiles_are_told_apart_by_value(self) -> None:
+        # A reader may test "profile is X", so two profiles must never be spelled the same.
+        profiles = {id(p): p for p in P.RULED_LIST_PROFILES.values()}.values()
+        self.assertEqual(len({P.canonical(p) for p in profiles}), len(profiles))
 
 
 class NewMexicoPdl(unittest.TestCase):
