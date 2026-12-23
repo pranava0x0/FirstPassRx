@@ -6448,10 +6448,11 @@
             {
               "drug": "fluticasone propionate HFA 44 mcg/act",
               "outcome": "pa",
-              "reason": "The Virginia PDL (10/1/2026, p.71) lists fluticasone HFA as not preferred; UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
+              "reason": "The Virginia PDL (10/1/2026, p.71) requires authorization for fluticasone HFA in a closed class, which DMAS says managed-care plans must cover exactly as posted (Pharmacy Manual Chapter IV, p.9). UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
               "sourceIds": [
                 "uhc-community-inhalers-source-2026-07-07",
-                "va-inhalers-va-pdl-criteria-2026-10-01"
+                "va-inhalers-va-pdl-criteria-2026-10-01",
+                "va-medicaid-ffs-pa-intake-2026-10"
               ]
             },
             {
@@ -6497,9 +6498,11 @@
             {
               "drug": "FLUTICASONE PROPIONATE HFA INHALATION AEROSOL 110 MCG/ACT, 220 MCG/ACT",
               "outcome": "pa",
-              "reason": "Service authorization expected: the Virginia PDL (10/1/2026, p.71) lists fluticasone HFA as not preferred, though UnitedHealthcare's list prints only a quantity limit (PDF p.69).",
+              "reason": "Service authorization expected: the Virginia PDL (10/1/2026, p.71) requires it for fluticasone HFA in a closed class, which DMAS says managed-care plans must cover exactly as posted (Pharmacy Manual Chapter IV, p.9). UnitedHealthcare's list prints only a quantity limit (PDF p.69).",
               "sourceIds": [
-                "uhc-community-inhalers-source-2026-07-07"
+                "uhc-community-inhalers-source-2026-07-07",
+                "va-medicaid-ffs-pa-intake-2026-10",
+                "va-inhalers-va-pdl-criteria-2026-10-01"
               ]
             }
           ],
@@ -24764,6 +24767,13 @@
               "sourceIds": [
                 "anthem-commercial-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Sumatriptan succinate subcutaneous auto-injector and cartridge",
+              "note": "Tier 2, QL, no PA (page 63)",
+              "sourceIds": [
+                "anthem-commercial-newtopics-2026-10"
+              ]
             }
           ],
           "paRequired": [
@@ -24790,19 +24800,11 @@
               "sourceIds": [
                 "anthem-commercial-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Sumatriptan succinate subcutaneous auto-injector and cartridge",
-              "outcome": "step",
-              "reason": "Tier 2; step therapy (ST); QL (p. 63, list current as of 10/1/2026)",
-              "sourceIds": [
-                "anthem-commercial-select-2026-10"
-              ]
             }
           ],
           "stepTherapy": "Step therapy (ST) applies to frovatriptan, sumatriptan-naproxen and brand Zomig; criteria not printed.",
           "verification": "verified",
-          "verificationNote": "Front matter (p.2) states this is a complete listing of all drugs on the drug list, so products absent from the PDF are recorded as not on the list (nonformulary), not inferred as covered. Read PDL p.63 (migraine products: selective serotonin agonists 5-HT1). Sumatriptan oral tablet is the preferred pick: Tier 1, no PA, QL only. Brands Imitrex, Maxalt, Relpax and Treximet are absent but their generics are listed. Step therapy is recorded for frovatriptan, sumatriptan-naproxen and brand Zomig; the ST criteria are not stated in this document. [Re-checked 2026-10-21 against the 10/1/2026 reissue: the sumatriptan auto-injector and cartridge gained step therapy (p. 63).] [Strength 2026-11-04: list names no strength (\"Not stated in document (oral tablet)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Front matter (p.2) states this is a complete listing of all drugs on the drug list, so products absent from the PDF are recorded as not on the list (nonformulary), not inferred as covered. Read PDL p.63 (migraine products: selective serotonin agonists 5-HT1). Sumatriptan oral tablet is the preferred pick: Tier 1, no PA, QL only. Brands Imitrex, Maxalt, Relpax and Treximet are absent but their generics are listed. Step therapy is recorded for frovatriptan, sumatriptan-naproxen and brand Zomig; the ST criteria are not stated in this document. [Re-checked 2026-10-21 against the 10/1/2026 reissue: the sumatriptan auto-injector and cartridge gained step therapy (p. 63).] [Strength 2026-11-04: list names no strength (\"Not stated in document (oral tablet)\"); set to the label starting dose (scripts/data/label-strengths.json)] [2026-12-23: page 63 of the 10/1/2026 list prints QL only on the sumatriptan auto-injector, cartridge and solution rows; the step therapy recorded on 2026-10-21 is not printed there.]",
           "sourceIds": [
             "anthem-commercial-newtopics-2026-10"
           ],
@@ -24813,7 +24815,7 @@
             "anthem-commercial-newtopics-2026-10",
             "anthem-commercial-select-2026-10"
           ],
-          "lastReviewed": "2026-10-21",
+          "lastReviewed": "2026-12-23",
           "payerId": "anthem-commercial"
         },
         {
@@ -25874,9 +25876,11 @@
             {
               "drug": "Vraylar (cariprazine) capsule",
               "outcome": "pa",
-              "reason": "PA required on both strength lines: 0.5/0.75 mg (PA; AL) and 1.5/3/4.5/6 mg (PA; AL; QL) (PDL p.37)",
+              "reason": "PA printed on Anthem's list for both strength lines: 0.5/0.75 mg (PA; AL) and 1.5/3/4.5/6 mg (PA; AL; QL) (p.37). The Virginia PDL (10/1/2026, p.31) lists Vraylar as preferred in a closed class, which DMAS says managed-care plans must cover exactly as posted (Pharmacy Manual Chapter IV, p.9), so confirm with the plan.",
               "sourceIds": [
-                "va-medicaid-ffs-next11-2026-10"
+                "va-medicaid-ffs-next11-2026-10",
+                "va-antipsychotics-va-pdl-criteria-2026-10-01",
+                "va-medicaid-ffs-pa-intake-2026-10"
               ]
             },
             {
@@ -25900,7 +25904,7 @@
           "restrictionSourceIds": [
             "va-medicaid-ffs-next11-2026-10"
           ],
-          "lastReviewed": "2026-11-02",
+          "lastReviewed": "2026-12-23",
           "payerId": "anthem-healthkeepers-plus",
           "preferredPaRequired": false,
           "preferredPaConditional": true
@@ -26108,10 +26112,11 @@
             {
               "drug": "Vraylar (cariprazine) capsule",
               "outcome": "pa",
-              "reason": "PA printed on Sentara's list, with a limit of 1 a day (p.40). The Virginia PDL (p.31) lists Vraylar as preferred, so confirm with the plan.",
+              "reason": "PA printed on Sentara's list, with a limit of 1 a day (p.40). The Virginia PDL (10/1/2026, p.31) lists Vraylar as preferred in a closed class, which DMAS says managed-care plans must cover exactly as posted (Pharmacy Manual Chapter IV, p.9), so confirm with the plan.",
               "sourceIds": [
                 "va-antipsychotics-sentara-community-formulary-2026-11",
-                "va-antipsychotics-va-pdl-criteria-2026-10-01"
+                "va-antipsychotics-va-pdl-criteria-2026-10-01",
+                "va-medicaid-ffs-pa-intake-2026-10"
               ]
             },
             {
@@ -27527,6 +27532,15 @@
           "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
           "effectiveDate": "2026-11-01",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "va-medicaid-ffs-pa-intake-2026-10",
+          "label": "Pharmacy Manual Chapter IV: Covered Services and Limitations (Pharmacy)",
+          "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+          "type": "gov",
+          "url": "https://vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20%28updated%203.4.26%29_Final.pdf",
+          "accessed": "2026-10-21",
+          "effectiveDate": "2026-03-04"
         }
       ],
       "glossary": [
