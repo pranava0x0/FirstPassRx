@@ -409,6 +409,27 @@ def _col_of(start: int, cols: list[tuple[int, str]]) -> str:
     return best
 
 
+def _index_page(text: str) -> bool:
+    """A back-of-book index: mostly dot leaders. Its columns are not a status, so it holds no rows."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    leaders = sum(1 for line in lines if INDEX_LEADER_RE.search(line))
+    return leaders >= 10 and leaders >= 0.4 * len(lines)
+
+
+LIMITS_ONLY_RE = re.compile(r"(?:PA|ST|QL|SP|AL|GE|DX2RX)(?:;|$)")  # a wrapped limits line, not a class
+
+
+def _wrapped_tail(row: str, line: str) -> bool:
+    """Does `line` finish the listing `row` left open: a parenthesis, its "(generic for x)", or its
+    "- Tier 1;" and limits?"""
+    row, line = norm_space(row), norm_space(line)
+    if row.count("(") > row.count(")") and line.count(")") > line.count("("):
+        return True
+    if re.match(r"\((?:generic|brand) for\b", line):
+        return True
+    return bool(re.search(r"(?:;|\bTier|\) -)$", row) and re.match(r"(?:PA|ST|QL|SP|AL|GE|DX2RX|Tier|[1-3];)(?:\b|(?<=;))", line))
+
+
 def parse_pdlcols_page(text: str, cols: Optional[list[tuple[int, str]]]) -> tuple[list[dict[str, Any]], Optional[list[tuple[int, str]]]]:
     rows: list[dict[str, Any]] = []
     last: dict[str, dict[str, Any]] = {}
@@ -425,16 +446,22 @@ def parse_pdlcols_page(text: str, cols: Optional[list[tuple[int, str]]]) -> tupl
             if kind == "class":
                 section = seg if seg.isupper() or not section else f"{section} {seg}"
                 continue
-            if kind == "pref" and not any(k == "class" for _s, k in cols) and seg.isupper() and len(seg.split()) >= 2 and not re.search(r"\d", seg):
+            if kind == "pref" and not any(k == "class" for _s, k in cols) and seg.isupper() and len(seg.split()) >= 2 and not re.search(r"\d", seg) \
+                    and not LIMITS_ONLY_RE.match(seg):
                 section, last = seg, {}  # an all-caps class heading in a PDL with no class column
                 continue
             if re.match(r"(?:Non-)?Preferred Agents\b", seg):
                 continue  # a column heading repeated inside a criteria table, not a product
             first = seg.split()[0].lower().strip(",.;()")
             prev = last.get(kind)
-            if prev is not None and (first in CONT_WORDS or re.match(r"^[\d(.%/]", seg)):
+            # A wrapped "name (brand for x) - Tier 2; PA" listing: the line finishes the row above,
+            # and its limits belong to that row.
+            tail = prev is not None and _wrapped_tail(prev["drug"], seg)
+            if prev is not None and (tail or first in CONT_WORDS or re.match(r"^[\d(.%/]", seg)):
                 prev["drug"] = norm_space(prev["drug"] + " " + seg)
                 prev["raw"] = norm_space(prev["raw"].split(" | ")[0] + " " + seg) + " | " + prev["notes"]
+                if tail:
+                    prev["flags"] += [f for f in extract_flags(seg) if f not in prev["flags"]]
                 continue
             status = {"pref": "Preferred", "prefpa": "Preferred with PA", "nonpref": "Non-preferred"}[kind]
             flags = extract_flags(seg)
@@ -5751,6 +5778,10 @@ def extract_generic_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any
                         page_rows.append(r)
             else:
                 text = page.extract_text(extraction_mode="layout")
+                if _index_page(text):
+                    pdl_cols = tier_halves = None
+                    stats["skipped_pages"].append(pn)
+                    continue
                 page_rows, pdl_cols = parse_pdlcols_page(text, pdl_cols)
                 layout = "pdlcols"
                 if not page_rows:
