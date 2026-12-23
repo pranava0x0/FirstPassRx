@@ -785,3 +785,15 @@ describe('a step that can be met without a request', () => {
     expect(wrong).toEqual([])
   })
 })
+
+describe('a preferred product', () => {
+  it('has no criterion that says a preferred product must be ruled out first', () => {
+    const wrong = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides.flatMap((g) =>
+      g.records.flatMap((r) => {
+        const entries = [{ drug: 'pick', criteria: r.preferredCriteria }, ...r.paRequired.filter((p) => p.planPreferred)]
+        return entries.filter((e) => e.criteria?.some((c) => /unable to take a preferred/i.test(c))).map((e) => `${g.id}/${r.payerId}/${r.classId}: ${e.drug}`)
+      }),
+    )
+    expect(wrong).toEqual([])
+  })
+})

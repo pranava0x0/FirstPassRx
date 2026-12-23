@@ -134,6 +134,35 @@ test('a claim naming two forms of one drug is checked against both', () => {
   ], 'generic')
 })
 
+test('a brand sold one way only does not answer for another form, though its row names none', () => {
+  const nasal = ['ONZETRA XSAIL (sumatriptan)', ['PA']]
+  const inject = ['ZEMBRACE SYMTOUCH (sumatriptan)', ['PA']]
+  expect([
+    { drug: 'Sumatriptan tablet 50 mg', rows: [['sumatriptan tablets'], nasal, inject], status: 'OK' },
+    { drug: 'Sumatriptan tablet 50 mg', rows: [nasal, inject], status: 'NOT_FOUND' },
+    { drug: 'Sumatriptan nasal powder', note: 'PA required', rows: [nasal], status: 'OK' },
+    { drug: 'Sumatriptan injection', note: 'PA required', rows: [inject], status: 'OK' },
+  ], 'generic')
+})
+
+test('a form printed in the list, beside the name or above it, decides which claim a row answers', () => {
+  expect([
+    { drug: 'Sumatriptan tablet 50 mg', rows: [['sumatriptan injection pens, nasal spray, tablets, vials']], status: 'OK' },
+  ], 'westvirginia-pdl-mupdf')
+  expect([
+    { drug: 'Aripiprazole solution', note: 'PA required', rows: [['ABILIFY MAINTENA (aripiprazole)', [], { subsection: 'Injectable (Maintenance Treatment)' }]], status: 'NOT_FOUND' },
+  ], 'idaho-pdl-mupdf')
+})
+
+test('a diagnosis-code requirement agrees with a claim that states it, and not with a bare PA claim', () => {
+  const rows = [['tadalafil', [], { classCriteria: true, diagnosisCodeOnly: true }]]
+  expect([
+    { drug: 'Tadalafil tablet', note: 'Preferred; ICD-10 diagnosis criteria apply', rows, status: 'OK' },
+    { drug: 'Tadalafil tablet', note: 'PA required', rows, status: 'AMBIGUOUS' },
+    { drug: 'Tadalafil tablet', rows, status: 'OK' },
+  ], 'generic')
+})
+
 test('a form or route word decides which listing answers', () => {
   const xopenex = [['XOPENEX HFA']]
   expect([

@@ -68,8 +68,9 @@ export function buildRegistry(formulary, manifest, rowIndex, floors, previous = 
       fetchTier: policy.browserOnly || policy.jsRendered ? 'browser' : 'node/curl',
       savedPath: archive?.saved_path ?? null, sha256: archive?.sha256 ?? null, bytes: archive?.bytes ?? null,
       layout: cached ? cached.layout : (reviewed?.layout ?? 'unknown'),
-      reader: cached ? cached.reader : reviewed?.reader,
-      readerSignature: cached ? cached.script_signature : reviewed?.readerSignature,
+      // A row index written before readers were stamped names none; that is no reason to drop the reviewed one.
+      reader: cached?.reader ?? reviewed?.reader,
+      readerSignature: cached?.script_signature ?? reviewed?.readerSignature,
       minRows: r.requiresRows ? (floors[r.url] ?? 1) : 0 }
   })
 }
