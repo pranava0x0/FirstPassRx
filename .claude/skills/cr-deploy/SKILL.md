@@ -11,7 +11,7 @@ out loud before doing either, and never force-push or skip hooks to get there.
 
 ## Phase 1 -- Update docs with real learnings, then test
 
-- Update `CLAUDE.md`'s project-specific scar-tissue section, `backlog.md`, and `issues.md` with
+- Add lessons to the matching `docs/lessons/<topic>.md` (never to `CLAUDE.md` or `AGENTS.md`), and update `backlog.md` and `issues.md` with
   what actually happened this session -- concrete findings (a broken assumption, a working
   invocation, a quirk), not generic filler. Skip a doc if the session produced nothing worth
   recording in it; don't pad.
