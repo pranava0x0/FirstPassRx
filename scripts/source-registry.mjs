@@ -22,7 +22,8 @@ export function latestArchives(manifest) {
 }
 
 // Each reader has its own signature (scripts/source_rows.py, reader_signatures), so an edit to one
-// reader stales only the documents it produced.
+// reader stales only the documents it produced. `rerouted` lists the cached documents that the
+// dispatch (route()) would now give to another reader or with other arguments.
 export function readerSignatures(rootDir = root) {
   const result = spawnSync('python3', ['scripts/source_rows.py', '--signatures'], { cwd: rootDir, encoding: 'utf8' })
   if (result.error || result.status !== 0) throw new Error(`Cannot read reader signatures: ${result.error?.message ?? result.stderr}`)
@@ -95,7 +96,7 @@ export function rowCacheProblems(entry, rowData, signatures) {
   const problems = []
   if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
   const current = signatures?.[rowData.reader]
-  if (!current || rowData.script_signature !== current) problems.push('STALE_EXTRACTOR')
+  if (!current || rowData.script_signature !== current || signatures.rerouted?.includes(rowData.sha256)) problems.push('STALE_EXTRACTOR')
   if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
   else problems.push(...rowShapeProblems(rowData.rows))
   if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
