@@ -117,15 +117,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "No PA (M90)",
-      "alternatives": [
-        {
-          "drug": "finerenone (Kerendia)",
-          "note": "PA required (MHDL p. 44; Table 83, p. 938)",
-          "sourceIds": [
-            "masshealth-mhdl-common6-2026-11"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "eplerenone tablet (generic)",
@@ -158,11 +150,19 @@
           "sourceIds": [
             "masshealth-mhdl-common6-2026-11"
           ]
+        },
+        {
+          "drug": "finerenone (Kerendia)",
+          "outcome": "pa",
+          "reason": "PA required (MHDL p. 44; Table 83, p. 938)",
+          "sourceIds": [
+            "masshealth-mhdl-common6-2026-11"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on Table 18 - Cardiovascular Agents, 'Aldosterone Receptor Antagonists', MHDL p. 266 (text layer), with the A-Z entries on pp. 30, 41, 44, 50 and 76. Spironolactone tablet (generic) has no PA and M90; the pick is 25 mg as in the brief (strength not printed). Eplerenone and Inspra need a documented trial of spironolactone; spironolactone suspension needs a suspension-formulation justification; Aldactone is # PA. Spironolactone-HCTZ is a diuretic combination and is outside this class. Finerenone is in the taxonomy as an alternative only. MHDL page numbers are PDF page numbers.",
+      "verificationNote": "Read on Table 18 - Cardiovascular Agents, 'Aldosterone Receptor Antagonists', MHDL p. 266 (text layer), with the A-Z entries on pp. 30, 41, 44, 50 and 76. Spironolactone tablet (generic) has no PA and M90; the pick is 25 mg as in the brief (strength not printed). Eplerenone and Inspra need a documented trial of spironolactone; spironolactone suspension needs a suspension-formulation justification; Aldactone is # PA. Spironolactone-HCTZ is a diuretic combination and is outside this class. Finerenone is in the taxonomy as an alternative only. MHDL page numbers are PDF page numbers. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "masshealth-mhdl-common6-2026-11"
       ],
@@ -245,19 +245,21 @@
           "sourceIds": [
             "tufts-formulary-2026"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "finerenone (Kerendia) oral tablet 10 mg, 20 mg, 40 mg",
-          "note": "Tier 3; PA required; QL 1 per day (p. 129)",
+          "outcome": "pa",
+          "reason": "Tier 3; PA required; QL 1 per day (p. 129)",
           "sourceIds": [
             "tufts-formulary-2026"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on the spironolactone row, p. 70, and the eplerenone row, p. 66 (text layer). Spironolactone oral tablet 25 mg is Tier 1 with no notes and is the pick (25 mg as in the brief). Eplerenone tablets 25 and 50 mg are Tier 1 with no notes. Spironolactone-HCTZ is a combination and is outside this class. Kerendia is Tier 3 with PA and a quantity limit (p. 129); it is recorded as an alternative only. Spironolactone suspension (Carospir), Aldactone and Inspra are not printed on the list.",
+      "verificationNote": "Read on the spironolactone row, p. 70, and the eplerenone row, p. 66 (text layer). Spironolactone oral tablet 25 mg is Tier 1 with no notes and is the pick (25 mg as in the brief). Eplerenone tablets 25 and 50 mg are Tier 1 with no notes. Spironolactone-HCTZ is a combination and is outside this class. Kerendia is Tier 3 with PA and a quantity limit (p. 129); it is recorded as an alternative only. Spironolactone suspension (Carospir), Aldactone and Inspra are not printed on the list. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tufts-formulary-2026"
       ],
@@ -292,19 +294,21 @@
           "sourceIds": [
             "hphc-formulary-2026"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Kerendia (finerenone) oral tablet 10 mg, 20 mg, 40 mg",
-          "note": "Tier 3; PA required; QL max 1 per day (p. 138). Listed as an alternative only, per class definition.",
+          "outcome": "pa",
+          "reason": "Tier 3; PA required; QL max 1 per day (p. 138)",
           "sourceIds": [
             "hphc-formulary-2026"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p. 76 (spironolactone), p. 72 (eplerenone) and p. 138 (Kerendia). Spironolactone 25, 50 and 100 mg are Tier 1 with HSA only. Eplerenone 25 and 50 mg are Tier 1 with HSA only. Kerendia is Tier 3 and its row says PA. Spironolactone-HCTZ 25-25 mg is a combination product and is not listed as a class alternative. Header says Created October 1, 2025 (matches label); footer says Last Update 10/15/26.",
+      "verificationNote": "Read PDF p. 76 (spironolactone), p. 72 (eplerenone) and p. 138 (Kerendia). Spironolactone 25, 50 and 100 mg are Tier 1 with HSA only. Eplerenone 25 and 50 mg are Tier 1 with HSA only. Kerendia is Tier 3 and its row says PA. Spironolactone-HCTZ 25-25 mg is a combination product and is not listed as a class alternative. Header says Created October 1, 2025 (matches label); footer says Last Update 10/15/26. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "hphc-formulary-2026"
       ],
@@ -339,19 +343,21 @@
           "sourceIds": [
             "mgb-formulary-2026"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "Kerendia (finerenone) oral tablet 10 mg, 20 mg",
-          "note": "Tier 4; PA required; QL (p. 50). Listed as an alternative only, per class definition.",
+          "outcome": "pa",
+          "reason": "Tier 4; PA required; QL (p. 50)",
           "sourceIds": [
             "mgb-formulary-2026"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p. 83 (Spironolactone Oral Tablet / Aldactone: Tier 1, no flag), p. 31 (Eplerenone: Tier 2, no flag), p. 50 (Kerendia: Tier 4, PA; QL). Spironolactone-HCTZ (p. 83) is a combination and is not listed as an alternative. Document is 'CURRENT AS OF 10/1/2026'; label date changed to match.",
+      "verificationNote": "Read PDF p. 83 (Spironolactone Oral Tablet / Aldactone: Tier 1, no flag), p. 31 (Eplerenone: Tier 2, no flag), p. 50 (Kerendia: Tier 4, PA; QL). Spironolactone-HCTZ (p. 83) is a combination and is not listed as an alternative. Document is 'CURRENT AS OF 10/1/2026'; label date changed to match. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "mgb-formulary-2026"
       ],

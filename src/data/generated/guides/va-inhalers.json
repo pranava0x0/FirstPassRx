@@ -549,15 +549,6 @@
           ]
         },
         {
-          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-          "note": "Service authorization required: Trelegy is off the Virginia preferred list (10/1/2026 PDL, p.71).",
-          "sourceIds": [
-            "aetna-better-health-va-pdl-2026",
-            "va-inhalers-va-pdl-criteria-2026-10-01",
-            "va-inhalers-dmas-bulletin-2026-10"
-          ]
-        },
-        {
           "drug": "DULERA 50-5 mcg/act",
           "note": "Preferred on the Virginia PDL (10/1/2026, p.71); no service authorization required.",
           "sourceIds": [
@@ -606,12 +597,22 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
+          "outcome": "pa",
+          "reason": "Service authorization required for Trelegy (Virginia PDL 10/1/2026, p.71)",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-inhalers-dmas-bulletin-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 17-18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*ADRENERGIC COMBINATIONS***', lists (notes read verbatim): ADVAIR DISKUS (no note), ADVAIR HFA (no note), ANORO ELLIPTA (AL - excluded from this record, it is a LAMA/LABA combo not ICS/LABA), COMBIVENT RESPIMAT (no note - excluded, it is a SAMA/SABA combo), DULERA 100-5/200-5 mcg (no note), DULERA 50-5 mcg (AL), ipratropium-albuterol inhalation solution (no note - excluded, SAMA/SABA), STIOLTO RESPIMAT (AL - excluded, LAMA/LABA combo), SYMBICORT (no note), TRELEGY ELLIPTA (no note - triple ICS/LAMA/LABA therapy, included as an alternative since it contains an ICS+LABA backbone plus a LAMA). Class composition was cross-checked against known pharmacology (Advair=fluticasone/salmeterol, Dulera=mometasone/formoterol, Symbicort=budesonide/formoterol, Trelegy=fluticasone/umeclidinium/vilanterol) to correctly separate true ICS/LABA combinations from the LAMA/LABA (Anoro, Stiolto) and SAMA/SABA (Combivent, generic ipratropium-albuterol) combinations also listed under the same 'Adrenergic Combinations' heading - this classification is inferred from established drug identity, not a label printed in the PDL itself. No generic version of any ICS/LABA combination inhaler appears anywhere in this subsection or in a full-document search for 'fluticasone-salmeterol', 'budesonide-formoterol', or 'mometasone-formoterol' as generic entries - all are brand-only, hence boglActive is true by necessity (no generic exists on this PDL to prefer over brand). Symbicort was selected as the single preferredAgent since it has the broadest name recognition among the clean (no-note) options and no restriction; the other clean brands are equally covered alternatives. No class-wide step-therapy criterion appears near this section. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.71 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "va-inhalers-va-pdl-criteria-2026-10-01",
         "aetna-better-health-va-pdl-2026",
@@ -643,15 +644,6 @@
       "boglActive": false,
       "boglNote": "No brand-over-generic substitution applies to the preferred product: Spiriva Respimat (tiotropium soft-mist inhaler) has no AB-rated generic. A generic tiotropium exists only as a HandiHaler-type dry-powder capsule -- a different, non-interchangeable device that the VA statewide PDL / Aetna's export list as non-preferred -- so there is no generic Respimat a pharmacist could substitute. genericAvailable and boglActive are therefore false for this soft-mist product.",
       "alternatives": [
-        {
-          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-          "note": "Service authorization required: Trelegy is off the Virginia preferred list (10/1/2026 PDL, p.71).",
-          "sourceIds": [
-            "aetna-better-health-va-pdl-2026",
-            "va-inhalers-va-pdl-criteria-2026-10-01",
-            "va-inhalers-dmas-bulletin-2026-10"
-          ]
-        },
         {
           "drug": "ANORO ELLIPTA (umeclidinium-vilanterol)",
           "note": "Preferred on the Virginia PDL (10/1/2026, p.70); no service authorization required.",
@@ -715,12 +707,22 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
+          "outcome": "pa",
+          "reason": "Service authorization required for Trelegy (Virginia PDL 10/1/2026, p.71)",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-inhalers-dmas-bulletin-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 18, under '*ANTIASTHMATIC AND BRONCHODILATOR AGENTS*' > '*BRONCHODILATORS - ANTICHOLINERGICS***', lists exactly four entries with notes read verbatim: ATROVENT HFA (PA - this is ipratropium, a short-acting muscarinic antagonist/SAMA, not a LAMA, so excluded from this record), ipratropium bromide inhalation solution (no note - also SAMA, excluded), SPIRIVA HANDIHALER (PA), SPIRIVA RESPIMAT (no note). Spiriva Respimat is the only clean-covered true LAMA monotherapy product on the entire PDL - confirmed via a full-document case-insensitive search for tiotropium, umeclidinium, aclidinium, glycopyrronium/glycopyrrolate-inhalation, and revefenacin, which found no generic tiotropium and no other single-agent LAMA product anywhere. The LAMA/LABA combination products ANORO ELLIPTA and STIOLTO RESPIMAT (both AL) and the ICS/LAMA/LABA triple TRELEGY ELLIPTA (no note), all found on page 17 under Adrenergic Combinations, are captured here as alternatives since they each contain a LAMA component (umeclidinium or tiotropium) even though none is a standalone LAMA product - this class-membership judgment (that a combination product counts as covering LAMA need) is inferred from pharmacology, not a label printed in the PDL. boglActive is true because no generic tiotropium or other LAMA exists on this PDL to prefer over the brand Spiriva Respimat. No class-wide step-therapy criterion appears near this section. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.70 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "va-inhalers-va-pdl-criteria-2026-10-01",
         "aetna-better-health-va-pdl-2026",
@@ -1245,15 +1247,6 @@
           ]
         },
         {
-          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol, ICS/LAMA/LABA triple combo)",
-          "note": "Service authorization required: Trelegy is off the Virginia preferred list (10/1/2026 PDL, p.71).",
-          "sourceIds": [
-            "sentara-community-inhalers-source-2026-07-07",
-            "va-inhalers-va-pdl-criteria-2026-10-01",
-            "va-inhalers-dmas-bulletin-2026-10"
-          ]
-        },
-        {
           "drug": "COMBIVENT RESPIMAT (ipratropium-albuterol, short-acting muscarinic/SABA combo)",
           "note": "Brand, listed with no PA/QL/ST notes -- covered, no restriction (not a LAMA, short-acting only)",
           "sourceIds": [
@@ -1270,12 +1263,22 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol, ICS/LAMA/LABA triple combo)",
+          "outcome": "pa",
+          "reason": "Service authorization required for Trelegy (Virginia PDL 10/1/2026, p.71)",
+          "sourceIds": [
+            "sentara-community-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-inhalers-dmas-bulletin-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Brand",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 112-113 (printed pages 106-107), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. SPIRIVA RESPIMAT, SPIRIVA WITH HANDIHALER, ANORO ELLIPTA, STIOLTO RESPIMAT, TRELEGY ELLIPTA, and ATROVENT HFA all appear as 'Brand' with no Requirements/Limits text in the same row -- none carry PA, ST, or QL notes. No generic tiotropium or umeclidinium product appears in this table. SPIRIVA RESPIMAT is selected as the representative preferred pick because tiotropium is the most established, guideline-first LAMA monotherapy for COPD maintenance; the source table itself draws no preferred/non-preferred distinction among these agents (all carry identical Brand/no-restriction status). Strength/sig for Spiriva Respimat (2.5 mcg/actuation, 2 puffs once daily) is standard clinical dosing convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. Per the class definition, LAMA monotherapy is FDA-indicated for COPD maintenance, not asthma or rescue use -- this is reflected in the products found (all COPD-labeled long-acting bronchodilators). [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "sentara-community-inhalers-source-2026-07-07",
         "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -1361,7 +1364,7 @@
       ],
       "paRequired": [
         {
-          "drug": "albuterol sulfate hfa aerosol solution 108 (90 base) mcg/act (second listing, non-preferred column)",
+          "drug": "albuterol sulfate hfa aerosol solution 108 (90 base) mcg/act (second listing)",
           "outcome": "pa",
           "reason": "Same generic HFA product also appears a second time, listed under a different quantity/package configuration that requires PA; the base/first listing has no PA.",
           "sourceIds": [
@@ -2078,16 +2081,6 @@
           ]
         },
         {
-          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
-          "note": "Service authorization required: Trelegy is off the Virginia preferred list (10/1/2026 PDL, p.71).",
-          "sourceIds": [
-            "aetna-better-health-va-pdl-2026",
-            "va-inhalers-aetna-better-health-export-2026-11",
-            "va-inhalers-va-pdl-criteria-2026-10-01",
-            "va-inhalers-dmas-bulletin-2026-10"
-          ]
-        },
-        {
           "drug": "DULERA 50-5 mcg/act",
           "note": "Preferred on Aetna's list (11/1/2026); no PA printed.",
           "sourceIds": [
@@ -2137,12 +2130,23 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol triple therapy)",
+          "outcome": "pa",
+          "reason": "Service authorization required for Trelegy (Virginia PDL 10/1/2026, p.71)",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-aetna-better-health-export-2026-11",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-inhalers-dmas-bulletin-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Dulera Aerosol 50-5 MCG/ACT' Preferred; Virginia PDL 10/1/2026 v2 p.71] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.71 non-preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Symbicort Aerosol 80-4.5 & 160-4.5 mcg/act is drug_tier 'Preferred' (PA=false), while generic Budesonide-Formoterol Fumarate Aerosol is 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Dulera Aerosol 50-5 MCG/ACT' Preferred; Virginia PDL 10/1/2026 v2 p.71] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.71 non-preferred] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-inhalers-aetna-better-health-export-2026-11",
@@ -2178,16 +2182,6 @@
       "boglActive": false,
       "boglNote": "No brand-over-generic substitution applies to the preferred product: Spiriva Respimat (tiotropium soft-mist inhaler) has no AB-rated generic. A generic tiotropium exists only as a HandiHaler-type dry-powder capsule -- a different, non-interchangeable device that the VA statewide PDL / Aetna's export list as non-preferred -- so there is no generic Respimat a pharmacist could substitute. genericAvailable and boglActive are therefore false for this soft-mist product.",
       "alternatives": [
-        {
-          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
-          "note": "Service authorization required: Trelegy is off the Virginia preferred list (10/1/2026 PDL, p.71).",
-          "sourceIds": [
-            "aetna-better-health-va-pdl-2026",
-            "va-inhalers-aetna-better-health-export-2026-11",
-            "va-inhalers-va-pdl-criteria-2026-10-01",
-            "va-inhalers-dmas-bulletin-2026-10"
-          ]
-        },
         {
           "drug": "ANORO ELLIPTA (umeclidinium-vilanterol)",
           "note": "Preferred on Aetna's list (11/1/2026); no PA printed.",
@@ -2252,12 +2246,23 @@
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
           ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone-umeclidinium-vilanterol)",
+          "outcome": "pa",
+          "reason": "Service authorization required for Trelegy (Virginia PDL 10/1/2026, p.71)",
+          "sourceIds": [
+            "aetna-better-health-va-pdl-2026",
+            "va-inhalers-aetna-better-health-export-2026-11",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-inhalers-dmas-bulletin-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA (brand preferred over the non-preferred generic)",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Spiriva HandiHaler Capsule 18 MCG' Preferred, no flag; Virginia PDL 10/1/2026 v2 p.70 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.70] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FBO/111, ABH VA V2 v33, eff 07/01/2026): Spiriva Respimat Aerosol Solution and Spiriva HandiHaler Capsule are drug_tier 'Preferred' (PA=false), while generic Tiotropium Bromide Capsule and every other LAMA (Incruse/umeclidinium, Tudorza, Yupelri) are 'State PDL Non-Preferred' (PA=false). Brand-preferred-over-generic (BOGL) — corrected from the prior statewide-PDL mirror, which had genericAvailable=false and boglActive=false. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Trelegy was preferred on the April PDL (p.71) but current Anthem and Aetna exports mark it off the preferred list (Breztri replaced it, October 2026), and Sentara and the Cardinal Care list print only Breztri] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): 'Spiriva HandiHaler Capsule 18 MCG' Preferred, no flag; Virginia PDL 10/1/2026 v2 p.70 preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): listed as State PDL Non-Preferred, not absent; Virginia PDL 10/1/2026 v2 p.70] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-inhalers-aetna-better-health-export-2026-11",
@@ -2803,13 +2808,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "albuterol sulfate inhalation solution for nebulization (0.63mg/3mL, 1.25mg/3mL, 2.5mg/3mL, 2.5mg/0.5mL)",
-          "note": "Tier 4; B/D flag (may be payable under Medicare Part B, requires PA to confirm Part D coverage before dispensing)",
-          "sourceIds": [
-            "wellcare-value-script-inhalers-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "levalbuterol HCl inhalation solution for nebulization (0.31mg/3mL, 0.63mg/3mL, 1.25mg/0.5mL, 1.25mg/3mL)",
           "note": "Tier 4; B/D flag (same Part B/D coverage-determination requirement)",
           "sourceIds": [
@@ -2838,11 +2836,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "albuterol sulfate inhalation solution for nebulization (0.63mg/3mL, 1.25mg/3mL, 2.5mg/3mL, 2.5mg/0.5mL)",
+          "outcome": "pa",
+          "reason": "Tier 4; PA required to decide Part B or Part D coverage (B/D), before dispensing",
+          "sourceIds": [
+            "wellcare-value-script-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "tier": "Tier 2 (Generic)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Wellcare Value Script (PDP) 2026 Formulary (HPMS Approved Formulary File Submission ID 26195), effective/updated 07/01/2026, page 138 (Pulmonary Agents section) of the 190-page PDF fetched from fm.formularynavigator.com. 'albuterol sulfate inhalation hfa aerosol inhaler 90 mcg/actuation' appears twice at Tier 2 with quantity limits of 17 GM/30 days and 13.4 GM/30 days (two different inhaler sizes/NDCs), with no PA or ST flag -- confirming it is clean-covered as the preferred generic rescue inhaler. VENTOLIN HFA brand is listed separately at Tier 3 (page 142) confirming generic-over-brand preference. Nebulized albuterol/levalbuterol solutions carry a 'B/D' flag meaning Part B vs Part D coverage determination is required (a PA-like administrative step, distinct from a formulary restriction), so they are listed as alternatives rather than clean top picks. The tier/copay legend (page 13) confirms Tier 2 = Generic, Preferred Copay $3 / Standard Copay $20.",
+      "verificationNote": "Read directly from the Wellcare Value Script (PDP) 2026 Formulary (HPMS Approved Formulary File Submission ID 26195), effective/updated 07/01/2026, page 138 (Pulmonary Agents section) of the 190-page PDF fetched from fm.formularynavigator.com. 'albuterol sulfate inhalation hfa aerosol inhaler 90 mcg/actuation' appears twice at Tier 2 with quantity limits of 17 GM/30 days and 13.4 GM/30 days (two different inhaler sizes/NDCs), with no PA or ST flag -- confirming it is clean-covered as the preferred generic rescue inhaler. VENTOLIN HFA brand is listed separately at Tier 3 (page 142) confirming generic-over-brand preference. Nebulized albuterol/levalbuterol solutions carry a 'B/D' flag meaning Part B vs Part D coverage determination is required (a PA-like administrative step, distinct from a formulary restriction), so they are listed as alternatives rather than clean top picks. The tier/copay legend (page 13) confirms Tier 2 = Generic, Preferred Copay $3 / Standard Copay $20. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "wellcare-value-script-inhalers-source-2026-07-07"
       ],

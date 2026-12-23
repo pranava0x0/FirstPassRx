@@ -1594,15 +1594,7 @@
               ]
             },
             {
-              "drug": "AirDuo Digihaler",
-              "outcome": "pa",
-              "reason": "Restricted; PA required",
-              "sourceIds": [
-                "ibx-commercial-inhalers-source-2026-07"
-              ]
-            },
-            {
-              "drug": "AirDuo RespiClick",
+              "drug": "AirDuo Digihaler, RespiClick",
               "outcome": "pa",
               "reason": "Restricted; PA required",
               "sourceIds": [
@@ -3031,29 +3023,7 @@
           "preferredRestriction": "PA required (clinical prior authorization) even for this preferred agent -- every preferred GLP-1 receptor agonist on the PA Statewide PDL (Ozempic, Rybelsus, Trulicity, Victoza) carries the PA flag, standard practice for this class due to cost and diabetes-only indication requirements.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Rybelsus (oral semaglutide, R1 formulation, 3/7/14 mg tablet)",
-              "note": "preferred, but PA required even as the preferred oral agent -- same class-wide clinical PA as the injectable preferred agents",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Trulicity (dulaglutide, brand)",
-              "note": "preferred, but PA required",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Victoza (liraglutide, brand)",
-              "note": "preferred, but PA required",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Exenatide Pen (generic)",
@@ -3094,12 +3064,39 @@
               "sourceIds": [
                 "pa-medicaid-pa-criteria-glp1-2026-10"
               ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide, brand)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Victoza (liraglutide, brand)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide, R1 formulation, 3/7/14 mg tablet)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required: the class-wide clinical PA applies to this oral agent too",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred with clinical PA (brand, PA required)",
           "verification": "verified",
-          "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLP-1 RECEPTOR AGONISTS' section (PDF page 27). Preferred column: Ozempic (semaglutide) Pen [PA, QL], Rybelsus (R1 formulation) (semaglutide) 3mg/7mg/14mg Tablet [PA, QL], Trulicity (dulaglutide) Pen [PA, QL], Victoza (liraglutide) Pen [PA, QL] -- every preferred agent in this class carries the 'PA' superscript, meaning clinical prior authorization is required even for the top-tier preferred products (captured in preferredRestriction). Non-preferred: Exenatide Pen, Liraglutide 2-Pak/3-Pak Pen (generic Victoza), Mounjaro Pen, Wegovy Pen, Zepbound Pen. All statuses and PA flags read verbatim. Semaglutide/Ozempic was selected as the representative preferred pick (most commonly requested/prescribed injectable GLP-1); dulaglutide and liraglutide brand are equally preferred alternatives, all requiring the same clinical PA. The generic-liraglutide-vs-brand-Victoza reversal (brand preferred, generic non-preferred) is a genuine reversed BOGL and is noted. Representative strength/sig/plain-language directions for Ozempic are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLP-1 RECEPTOR AGONISTS' section (PDF page 27). Preferred column: Ozempic (semaglutide) Pen [PA, QL], Rybelsus (R1 formulation) (semaglutide) 3mg/7mg/14mg Tablet [PA, QL], Trulicity (dulaglutide) Pen [PA, QL], Victoza (liraglutide) Pen [PA, QL] -- every preferred agent in this class carries the 'PA' superscript, meaning clinical prior authorization is required even for the top-tier preferred products (captured in preferredRestriction). Non-preferred: Exenatide Pen, Liraglutide 2-Pak/3-Pak Pen (generic Victoza), Mounjaro Pen, Wegovy Pen, Zepbound Pen. All statuses and PA flags read verbatim. Semaglutide/Ozempic was selected as the representative preferred pick (most commonly requested/prescribed injectable GLP-1); dulaglutide and liraglutide brand are equally preferred alternatives, all requiring the same clinical PA. The generic-liraglutide-vs-brand-Victoza reversal (brand preferred, generic non-preferred) is a genuine reversed BOGL and is noted. Representative strength/sig/plain-language directions for Ozempic are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-diabetes-source-2026-07"
           ],
@@ -3619,48 +3616,6 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "Trulicity (dulaglutide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Rybelsus (oral semaglutide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "liraglutide injection (generic)",
-              "note": "Generic, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Bydureon BCise (exenatide ER)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Byetta (exenatide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
               "drug": "Soliqua (insulin glargine/lixisenatide combo)",
               "note": "Preferred Brand, no PA/QL notation listed",
               "sourceIds": [
@@ -3708,12 +3663,65 @@
               "sourceIds": [
                 "ibx-commercial-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "liraglutide injection (generic)",
+              "outcome": "pa",
+              "reason": "Generic, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Bydureon BCise (exenatide ER)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Byetta (exenatide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": "PA required for every agent in this class, including all Preferred Brand picks; formulary does not appear to require step through a specific agent first, but does gate all GLP-1/dual-agonist products behind PA.",
           "tier": "Preferred Brand",
           "verification": "verified",
-          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 52-57, effective July 1, 2026). Ozempic, Trulicity, Mounjaro, Rybelsus, Zepbound, Wegovy, Bydureon, and Byetta are all Preferred Brand (PB) tier but each explicitly carries PA (+QL, some +R) in the adjacent requirements column. Choosing Ozempic (semaglutide) as the single 'preferred agent' among several equally-tiered PB options reflects clinical convention (most commonly prescribed first-line GLP-1) rather than an explicit formulary ranking among the PB agents; Trulicity/Mounjaro/Rybelsus are equally preferred by tier and listed as alternatives. Adlyxin, Victoza, generic exenatide, Tanzeum, and Xultophy are confirmed NPD+PA directly from the table.",
+          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 52-57, effective July 1, 2026). Ozempic, Trulicity, Mounjaro, Rybelsus, Zepbound, Wegovy, Bydureon, and Byetta are all Preferred Brand (PB) tier but each explicitly carries PA (+QL, some +R) in the adjacent requirements column. Choosing Ozempic (semaglutide) as the single 'preferred agent' among several equally-tiered PB options reflects clinical convention (most commonly prescribed first-line GLP-1) rather than an explicit formulary ranking among the PB agents; Trulicity/Mounjaro/Rybelsus are equally preferred by tier and listed as alternatives. Adlyxin, Victoza, generic exenatide, Tanzeum, and Xultophy are confirmed NPD+PA directly from the table. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ibx-commercial-diabetes-source-2026-07"
           ],
@@ -4128,29 +4136,7 @@
           "preferredRestriction": "Prior authorization required; quantity limit applies (no clean-covered option exists in this class — every GLP-1 agent needs PA)",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Rybelsus (oral semaglutide tablet)",
-              "note": "Tier 2 formulary brand, QL, PA required",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Trulicity (dulaglutide pen)",
-              "note": "Tier 2 formulary brand, QL, PA required",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1 agonist pen)",
-              "note": "Tier 2 formulary brand, QL, PA required — separate 'Dual GIP and GLP-1 Receptor Agonists' class",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Victoza (brand liraglutide pen)",
@@ -4191,12 +4177,36 @@
               "sourceIds": [
                 "highmark-bcbs-diabetes-glp1-source-2026-07"
               ]
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide tablet)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide pen)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1 agonist pen)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 / Formulary Brand Drug",
           "verification": "verified",
-          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'ozempic' and 'mounjaro', opened the class listing for 'Endocrine | Antihyperglycemic - Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists' and read all 20 rows, then separately confirmed Mounjaro's own class ('...Dual GIP and GLP-1 Receptor Agonists') carries the same Tier 2/QL/PA profile. No item in the GLP-1 class is clean-covered — every row requires prior authorization. Ozempic (pen and the tool's own 'Ozempic Oral Tablet' listing, likely a data artifact overlapping with the true Rybelsus oral-tablet listing that appears separately at the same tier), Rybelsus, and Trulicity are Tier 2/QL/PA; Victoza, generic liraglutide, generic exenatide, Byetta, and Bydureon BCise are Tier 3/non-formulary/QL/PA. Picked Ozempic (semaglutide pen) as preferredAgent as the most commonly first-line injectable GLP-1, and flagged in preferredRestriction that even the top pick needs PA. Confirmed vs inferred: tiers/PA/QL icons directly read for both classes. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
+          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'ozempic' and 'mounjaro', opened the class listing for 'Endocrine | Antihyperglycemic - Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists' and read all 20 rows, then separately confirmed Mounjaro's own class ('...Dual GIP and GLP-1 Receptor Agonists') carries the same Tier 2/QL/PA profile. No item in the GLP-1 class is clean-covered — every row requires prior authorization. Ozempic (pen and the tool's own 'Ozempic Oral Tablet' listing, likely a data artifact overlapping with the true Rybelsus oral-tablet listing that appears separately at the same tier), Rybelsus, and Trulicity are Tier 2/QL/PA; Victoza, generic liraglutide, generic exenatide, Byetta, and Bydureon BCise are Tier 3/non-formulary/QL/PA. Picked Ozempic (semaglutide pen) as preferredAgent as the most commonly first-line injectable GLP-1, and flagged in preferredRestriction that even the top pick needs PA. Confirmed vs inferred: tiers/PA/QL icons directly read for both classes. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-diabetes-glp1-source-2026-07"
           ],
@@ -5741,7 +5751,7 @@
           ],
           "paRequired": [
             {
-              "drug": "micronized progesterone (Prometrium, brand — no covered generic on this formulary)",
+              "drug": "micronized progesterone (Prometrium, brand)",
               "outcome": "nonformulary",
               "reason": "Tier 3/non-formulary; despite being the clinically preferred progestogen for endometrial protection, this payer has no Tier 1/2 covered micronized-progesterone product",
               "sourceIds": [
@@ -7186,15 +7196,7 @@
           "preferredRestriction": "PA required (clinical prior authorization) even for this preferred agent -- both preferred denosumab-bbdz products (Jubbonti, Wyost) carry the PA flag on the PA Statewide PDL.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Wyost (denosumab-bbdz) Vial",
-              "note": "preferred, but PA required -- same biosimilar as Jubbonti in a vial format instead of a prefilled syringe",
-              "sourceIds": [
-                "pa-medicaid-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Prolia (denosumab, brand reference product) Syringe",
@@ -7227,12 +7229,21 @@
               "sourceIds": [
                 "pa-medicaid-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Wyost (denosumab-bbdz) Vial",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required; vial form",
+              "sourceIds": [
+                "pa-medicaid-osteoporosis-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred with clinical PA (biosimilar, PA required)",
           "verification": "verified",
-          "verificationNote": "This entire family (oral bisphosphonates, IV bisphosphonate, RANKL inhibitor, anabolic agents, and SERM) is covered on the PA DHS Statewide PDL under a single combined section, 'BONE DENSITY REGULATORS' (PDF pages 16-17), rather than as separate subclasses. Preferred column: Jubbonti (denosumab-bbdz) Syringe [PA, QL] and Wyost (denosumab-bbdz) Vial [PA, QL] -- both carry the PA superscript even as preferred agents, meaning clinical prior authorization is required even for the top-tier denosumab biosimilar (captured in preferredRestriction). Non-preferred column: Osenvelt (denosumab-bmwo) Vial, Prolia (denosumab) Syringe, Stoboclo (denosumab-bmwo) Syringe, Xgeva Vial. All statuses and PA flags read verbatim. Notably, the reference brand Prolia is NOT the preferred denosumab product on this PDL -- the denosumab-bbdz biosimilar family (Jubbonti/Wyost) is preferred instead, while a different biosimilar family (denosumab-bmwo: Osenvelt/Stoboclo) is non-preferred. Jubbonti was selected as the representative preferred pick (prefilled syringe, matching the standard Prolia dosing route); Wyost is the same biosimilar in vial form. Representative strength/sig/plain-language directions for denosumab 60mg every 6 months are standard FDA label dosing for the osteoporosis indication, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "This entire family (oral bisphosphonates, IV bisphosphonate, RANKL inhibitor, anabolic agents, and SERM) is covered on the PA DHS Statewide PDL under a single combined section, 'BONE DENSITY REGULATORS' (PDF pages 16-17), rather than as separate subclasses. Preferred column: Jubbonti (denosumab-bbdz) Syringe [PA, QL] and Wyost (denosumab-bbdz) Vial [PA, QL] -- both carry the PA superscript even as preferred agents, meaning clinical prior authorization is required even for the top-tier denosumab biosimilar (captured in preferredRestriction). Non-preferred column: Osenvelt (denosumab-bmwo) Vial, Prolia (denosumab) Syringe, Stoboclo (denosumab-bmwo) Syringe, Xgeva Vial. All statuses and PA flags read verbatim. Notably, the reference brand Prolia is NOT the preferred denosumab product on this PDL -- the denosumab-bbdz biosimilar family (Jubbonti/Wyost) is preferred instead, while a different biosimilar family (denosumab-bmwo: Osenvelt/Stoboclo) is non-preferred. Jubbonti was selected as the representative preferred pick (prefilled syringe, matching the standard Prolia dosing route); Wyost is the same biosimilar in vial form. Representative strength/sig/plain-language directions for denosumab 60mg every 6 months are standard FDA label dosing for the osteoporosis indication, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-osteoporosis-source-2026-07"
           ],
@@ -7650,15 +7661,7 @@
           "preferredRestriction": "PA required; Quantity-over-time (Q/T) limit applies; Specialty (SP) drug requiring specialty pharmacy dispensing.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Tymlos (abaloparatide)",
-              "note": "Preferred Brand Specialty, PA + Q/T required",
-              "sourceIds": [
-                "ibx-commercial-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Forteo (brand teriparatide)",
@@ -7667,12 +7670,21 @@
               "sourceIds": [
                 "ibx-commercial-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Tymlos (abaloparatide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand Specialty, PA + Q/T required",
+              "sourceIds": [
+                "ibx-commercial-osteoporosis-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "tier": "Preferred Brand",
           "verification": "verified",
-          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 56-57, effective July 1, 2026). 'Teriparatide 620mcg/2.48ml inj' is Preferred Brand + Specialty (PB, SP) tier with PA + Q/T; 'Forteo' (brand) is separately listed Non-Preferred + Specialty (NPD, SP) with the same PA + Q/T — confirming the formulary prefers the generic/authorized-generic teriparatide over the reference brand. 'Tymlos' (abaloparatide) is confirmed PB, SP, PA+Q/T. Romosozumab (Evenity) does not appear anywhere in the document (confirmed by full-text search) — like zoledronic acid and denosumab, it is very likely administered via the medical benefit (monthly in-office injection) rather than retail pharmacy, though this specific absence-reason is an inference, not a stated fact in the source.",
+          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 56-57, effective July 1, 2026). 'Teriparatide 620mcg/2.48ml inj' is Preferred Brand + Specialty (PB, SP) tier with PA + Q/T; 'Forteo' (brand) is separately listed Non-Preferred + Specialty (NPD, SP) with the same PA + Q/T — confirming the formulary prefers the generic/authorized-generic teriparatide over the reference brand. 'Tymlos' (abaloparatide) is confirmed PB, SP, PA+Q/T. Romosozumab (Evenity) does not appear anywhere in the document (confirmed by full-text search) — like zoledronic acid and denosumab, it is very likely administered via the medical benefit (monthly in-office injection) rather than retail pharmacy, though this specific absence-reason is an inference, not a stated fact in the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ibx-commercial-osteoporosis-source-2026-07"
           ],
@@ -7869,20 +7881,21 @@
           "preferredRestriction": "Prior authorization required; day supply limit and specialty-pharmacy dispensing apply — no clean-covered option exists in this class",
           "boglActive": false,
           "boglNote": "Denosumab biosimilars exist (Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo — all 60mg/mL, the osteoporosis-dose match to Prolia) but sit at the identical Tier 3/PA/Specialty Tier restriction as brand Prolia, so there is no generic-preferred tier gap to exploit either way.",
-          "alternatives": [
+          "alternatives": [],
+          "paRequired": [
             {
               "drug": "denosumab biosimilars at the osteoporosis dose (Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo — 60mg/mL)",
-              "note": "Tier 3/non-formulary, PA required, Specialty Tier — same restriction level as Prolia, functionally interchangeable",
+              "outcome": "pa",
+              "reason": "Tier 3/non-formulary, PA required, Specialty Tier",
               "sourceIds": [
                 "highmark-bcbs-osteoporosis-rankl-inhibitor-source-2026-07"
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "tier": "Tier 3 / Non-Formulary Drug",
           "verification": "verified",
-          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'prolia', opened the class listing for 'Endocrine | RANK Ligand (RANKL) Inhibitor, MC Antibody' (15 rows) and read every row. Unlike every other class checked, there is NO Tier 1 or Tier 2 item at all — every denosumab product, brand or biosimilar, at the osteoporosis dose (60mg/mL syringe: Prolia, Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo) is Tier 3/non-formulary with an explicit Prior Authorization icon, Day Supply Limit, and Specialty Tier; Prolia additionally shows a Specialty Pharmacy dispensing requirement. The remaining rows (Aukelso, Bilprevda, Bomyntra, Osenvelt, Wyost, Xtrenbo, Xgeva — all 120mg/1.7mL) are the higher oncology-bone-metastasis dose equivalent to Xgeva, not the osteoporosis dose, so they were excluded as out of therapeutic scope rather than forced into paRequired. Picked Prolia as preferredAgent since it is the reference product this class's drugs are biosimilar to. Confirmed vs inferred: all tiers/PA/specialty flags directly read. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'prolia', opened the class listing for 'Endocrine | RANK Ligand (RANKL) Inhibitor, MC Antibody' (15 rows) and read every row. Unlike every other class checked, there is NO Tier 1 or Tier 2 item at all — every denosumab product, brand or biosimilar, at the osteoporosis dose (60mg/mL syringe: Prolia, Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo) is Tier 3/non-formulary with an explicit Prior Authorization icon, Day Supply Limit, and Specialty Tier; Prolia additionally shows a Specialty Pharmacy dispensing requirement. The remaining rows (Aukelso, Bilprevda, Bomyntra, Osenvelt, Wyost, Xtrenbo, Xgeva — all 120mg/1.7mL) are the higher oncology-bone-metastasis dose equivalent to Xgeva, not the osteoporosis dose, so they were excluded as out of therapeutic scope rather than forced into paRequired. Picked Prolia as preferredAgent since it is the reference product this class's drugs are biosimilar to. Confirmed vs inferred: all tiers/PA/specialty flags directly read. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-osteoporosis-rankl-inhibitor-source-2026-07"
           ],
@@ -11459,31 +11472,7 @@
               ]
             },
             {
-              "drug": "Vytorin 10-10 Tablet (10-10 mg)",
-              "outcome": "pa",
-              "reason": "PA required per Highmark drug search (Tier 3)",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Vytorin 10-20 Tablet (10-20 mg)",
-              "outcome": "pa",
-              "reason": "PA required per Highmark drug search (Tier 3)",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Vytorin 10-40 Tablet (10-40 mg)",
-              "outcome": "pa",
-              "reason": "PA required per Highmark drug search (Tier 3)",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Vytorin 10-80 Tablet (10-80 mg)",
+              "drug": "Vytorin 10-10 Tablet (10-10 mg); Vytorin 10-20 Tablet (10-20 mg); Vytorin 10-40 Tablet (10-40 mg); Vytorin 10-80 Tablet (10-80 mg)",
               "outcome": "pa",
               "reason": "PA required per Highmark drug search (Tier 3)",
               "sourceIds": [
@@ -12157,15 +12146,7 @@
               ]
             },
             {
-              "drug": "Zepbound Kwikpen Subcutaneous Pen Injector (10 mg/0.6 mL (40 mg/2.4 mL), 12.5 mg/0.6 mL (50 mg/2.4 mL), 15 mg/0.6 mL (60 mg/2.4 mL), 2.5 mg/0.6 mL (10 mg/2.4 mL), 5 mg/0.6 mL (20 mg/2.4 mL), 7.5 mg/0.6 mL (30 mg/2.4 mL))",
-              "outcome": "pa",
-              "reason": "PA required per Highmark drug search (Tier 3)",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Zepbound Subcutaneous Pen Injector (10 mg/0.5 mL, 12.5 mg/0.5 mL, 15 mg/0.5 mL, 2.5 mg/0.5 mL, 5 mg/0.5 mL, 7.5 mg/0.5 mL)",
+              "drug": "Zepbound Kwikpen Subcutaneous Pen Injector (10 mg/0.6 mL (40 mg/2.4 mL), 12.5 mg/0.6 mL (50 mg/2.4 mL), 15 mg/0.6 mL (60 mg/2.4 mL), 2.5 mg/0.6 mL (10 mg/2.4 mL), 5 mg/0.6 mL (20 mg/2.4 mL), 7.5 mg/0.6 mL (30 mg/2.4 mL)); Zepbound Subcutaneous Pen Injector (10 mg/0.5 mL, 12.5 mg/0.5 mL, 15 mg/0.5 mL, 2.5 mg/0.5 mL, 5 mg/0.5 mL, 7.5 mg/0.5 mL)",
               "outcome": "pa",
               "reason": "PA required per Highmark drug search (Tier 3)",
               "sourceIds": [
@@ -16462,22 +16443,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, no PA)",
-          "alternatives": [
-            {
-              "drug": "Opzelura (ruxolitinib) cream",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Zoryve 0.3% cream",
-              "note": "Preferred, PA (PDL p.12)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Pimecrolimus cream (Elidel type)",
@@ -16558,11 +16524,29 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
               ]
+            },
+            {
+              "drug": "Zoryve 0.3% cream",
+              "outcome": "pa",
+              "reason": "Preferred, PA (PDL p.12)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Opzelura (ruxolitinib) cream",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)]",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -16761,29 +16745,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Adbry (tralokinumab-ldrm) syringe",
-              "note": "Preferred, PA and QL (PDL p.33; autoinjector flag ambiguous in text extraction)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Cibinqo (abrocitinib) tablet",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Nemluvio (nemolizumab) pen",
@@ -16824,11 +16786,38 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
               ]
+            },
+            {
+              "drug": "Cibinqo (abrocitinib) tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Adbry (tralokinumab-ldrm) syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA required; QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -19737,43 +19726,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Enbrel (etanercept) SureClick pen",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Hadlima (adalimumab-bwwd) syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Simlandi (adalimumab-ryvk) autoinjector",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Simponi (golimumab) pen",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Avsola (infliximab-axxq) vial",
-              "note": "Preferred, PA; provider-administered infusion, likely medical benefit (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Humira and Humira (CF) pen and syringe",
@@ -20047,11 +20000,56 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-cytokine-cam-2026-11"
               ]
+            },
+            {
+              "drug": "Enbrel (etanercept) SureClick pen",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Hadlima (adalimumab-bwwd) syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Simlandi (adalimumab-ryvk) autoinjector",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Simponi (golimumab) pen",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Avsola (infliximab-axxq) vial",
+              "outcome": "pa",
+              "reason": "Preferred, PA; provider-administered infusion, likely medical benefit (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Adalimumab-aaty is the unbranded name listed as preferred; brand Yuflyma is non-preferred. Erelzi and Eticovo (etanercept biosimilars) are not listed on the PDL; the PDL is not all-inclusive, so they are not called non-covered. Infliximab IV is provider-administered (likely medical benefit). Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Adalimumab-aaty is the unbranded name listed as preferred; brand Yuflyma is non-preferred. Erelzi and Eticovo (etanercept biosimilars) are not listed on the PDL; the PDL is not all-inclusive, so they are not called non-covered. Infliximab IV is provider-administered (likely medical benefit). Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -20079,22 +20077,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Skyrizi (risankizumab-rzaa) pen and syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Taltz (ixekizumab) autoinjector and syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Cosentyx (secukinumab) pens, syringe and vial",
@@ -20326,11 +20309,29 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-cytokine-cam-2026-11"
               ]
+            },
+            {
+              "drug": "Skyrizi (risankizumab-rzaa) pen and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Taltz (ixekizumab) autoinjector and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). All preferred IL-17/IL-23 items carry PA. Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). All preferred IL-17/IL-23 items carry PA. Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -20358,29 +20359,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA, listed labelers only)",
-          "alternatives": [
-            {
-              "drug": "Xeljanz XR (tofacitinib) 22 mg tablet",
-              "note": "Preferred, PA and QL (PDL p.23)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Tofacitinib ER 11 mg tablet (listed labelers)",
-              "note": "Preferred, PA and QL (PDL p.23)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Otezla (apremilast) tablet",
-              "note": "Preferred, PA and QL; oral PDE4 psoriasis alternative (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Xeljanz (tofacitinib) tablet, solution and Xeljanz XR 11 mg",
@@ -20478,11 +20457,38 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-antipsoriatics-oral-2026-11"
               ]
+            },
+            {
+              "drug": "Xeljanz XR (tofacitinib) 22 mg tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.23)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Tofacitinib ER 11 mg tablet (listed labelers)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.23)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Otezla (apremilast) tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA required; QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). The PDL restricts tofacitinib generic PA to the listed labelers only. Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). The PDL restricts tofacitinib generic PA to the listed labelers only. Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -23782,22 +23788,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (Statewide PDL; no tiers)",
-          "alternatives": [
-            {
-              "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
-              "note": "Preferred, PA, QL (page 4)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Testopel (testosterone) implant pellet",
-              "note": "Preferred, PA, QL (page 4); provider-administered",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Testosterone 1% gel packet, pump and tube (generic Androgel 1% and Testim 1%)",
@@ -24018,11 +24009,29 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-androgenic-2026-11"
               ]
+            },
+            {
+              "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
+              "outcome": "pa",
+              "reason": "Preferred, PA, QL (page 4)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Testopel (testosterone) implant pellet",
+              "outcome": "pa",
+              "reason": "Preferred, PA, QL (page 4); provider-administered",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text.",
+          "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -24415,25 +24424,7 @@
               ]
             },
             {
-              "drug": "Testosterone gel 1.62% packet (generic)",
-              "outcome": "pa",
-              "reason": "PA required per Highmark listing (Tier 1 generic)",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-endo-006"
-              ],
-              "criteria": [
-                "Hypogonadism with at least 1 pre-treatment total testosterone below 300 ng/dL (10.4 nmol/L) or near the lower reference limit; 2 morning levels documented",
-                "Primary or secondary hypogonadism with testicular failure from orchidectomy, cryptorchidism, bilateral torsion, Klinefelter syndrome, orchitis, or chemo/radiation/toxic/surgical damage",
-                "Secondary hypogonadism due to hypopituitarism (pituitary hormone deficiencies)",
-                "Currently on testosterone: positive clinical response and continued need for the requested product"
-              ],
-              "criteriaMode": "any",
-              "criteriaSourceIds": [
-                "highmark-bcbs-pa-criteria-testosterone-2026-11"
-              ]
-            },
-            {
-              "drug": "Testosterone gel 1% packet (generic)",
+              "drug": "Testosterone gel 1.62%, 1% packet (generic)",
               "outcome": "pa",
               "reason": "PA required per Highmark listing (Tier 1 generic)",
               "sourceIds": [
@@ -29360,15 +29351,7 @@
               ]
             },
             {
-              "drug": "Omeprazole Magnesium (capsule,delayed release(dr/ec))",
-              "outcome": "nonformulary",
-              "reason": "Tier 3 non-formulary (Highmark legend: \"Non-formulary drugs are not covered for members with a closed formulary\"); quantity limit",
-              "sourceIds": [
-                "highmark-24651-c30"
-              ]
-            },
-            {
-              "drug": "Omeprazole Magnesium (tablet,delayed release (dr/ec))",
+              "drug": "Omeprazole Magnesium (capsule,delayed release(dr/ec)); Omeprazole Magnesium (tablet,delayed release (dr/ec))",
               "outcome": "nonformulary",
               "reason": "Tier 3 non-formulary (Highmark legend: \"Non-formulary drugs are not covered for members with a closed formulary\"); quantity limit",
               "sourceIds": [
@@ -33019,7 +33002,7 @@
               ]
             },
             {
-              "drug": "Cefixime (capsule)",
+              "drug": "Cefixime (capsule); Cefixime (tablet)",
               "outcome": "nonformulary",
               "reason": "Tier 3 non-formulary (Highmark legend: \"Non-formulary drugs are not covered for members with a closed formulary\")",
               "sourceIds": [
@@ -33030,14 +33013,6 @@
               "drug": "Cefixime (suspension for reconstitution)",
               "outcome": "nonformulary",
               "reason": "Tier 3 non-formulary (Highmark legend: \"Non-formulary drugs are not covered for members with a closed formulary\"); 2 strength rows on page",
-              "sourceIds": [
-                "highmark-24651-c10"
-              ]
-            },
-            {
-              "drug": "Cefixime (tablet)",
-              "outcome": "nonformulary",
-              "reason": "Tier 3 non-formulary (Highmark legend: \"Non-formulary drugs are not covered for members with a closed formulary\")",
               "sourceIds": [
                 "highmark-24651-c10"
               ]
@@ -33503,15 +33478,7 @@
               ]
             },
             {
-              "drug": "Minocycline (capsule,extended release)",
-              "outcome": "pa",
-              "reason": "Prior authorization icon shown; the page prints no tier status on these rows",
-              "sourceIds": [
-                "highmark-24651-c19"
-              ]
-            },
-            {
-              "drug": "Minocycline (tablet extended release)",
+              "drug": "Minocycline (capsule,extended release); Minocycline (tablet extended release)",
               "outcome": "pa",
               "reason": "Prior authorization icon shown; the page prints no tier status on these rows",
               "sourceIds": [
@@ -37456,7 +37423,8 @@
               "reason": "Preferred, with PA and quantity limit (PDF p.25)",
               "sourceIds": [
                 "pa-medicaid-next11-2026-10"
-              ]
+              ],
+              "planPreferred": true
             },
             {
               "drug": "Ibsrela (tenapanor)",

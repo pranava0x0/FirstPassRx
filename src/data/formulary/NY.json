@@ -1193,9 +1193,9 @@
               ]
             },
             {
-              "drug": "Meloxicam capsule (e.g. Vivlodex) — only the tablet form is preferred",
+              "drug": "Meloxicam capsule (e.g. Vivlodex)",
               "outcome": "pa",
-              "reason": "PA required",
+              "reason": "PA required; only the tablet form is preferred",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -3786,13 +3786,6 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "levalbuterol inhalation solution for nebulization",
-              "note": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
-              "sourceIds": [
-                "ny-excellus-medicare-inhalers-source-2026-07"
-              ]
-            },
-            {
               "drug": "VENTOLIN HFA (brand albuterol)",
               "note": "Tier 3, QL (36 GM per 30 days), covered but non-preferred vs generic",
               "sourceIds": [
@@ -3845,12 +3838,20 @@
               "sourceIds": [
                 "ny-excellus-medicare-inhalers-source-2026-07"
               ]
+            },
+            {
+              "drug": "levalbuterol inhalation solution for nebulization",
+              "outcome": "pa",
+              "reason": "Tier 3, but requires B/D PA (Part B vs Part D coverage determination) even though covered",
+              "sourceIds": [
+                "ny-excellus-medicare-inhalers-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 3 - Preferred Brand (formulary lists the generic HFA inhaler under this tier; the plan's tier schedule has no distinct 'preferred generic inhaler' carve-out for this item)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so]",
+          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs) for Medicare BlueActive (PPO) et al., PDF pages 91-92 (internal document pages 81-82), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Bronchodilators, Sympathomimetic'. Confirmed line items: 'albuterol sulfate hfa inhaler (generic for proair hfa)' Tier 3, QL (17 GM per 30 days); 'albuterol sulfate hfa inhaler (generic for proventil hfa)' Tier 3, QL (14 GM per 30 days); 'albuterol sulfate inhalation solution for nebulization' Tier 2, B/D PA; 'levalbuterol inhalation solution for nebulization' Tier 3, B/D PA; 'VENTOLIN HFA' Tier 3, QL (36 GM per 30 days); 'AIRSUPRA' Tier 4, QL (33 GM per 30 days). Document cover page confirms 'This formulary was updated on 7/01/2026' and Formulary ID 26059. Tier definitions (Tier 1 Preferred Generic, Tier 2 Generic, Tier 3 Preferred Brand, Tier 4 Non-Preferred Drugs, Tier 5 Specialty) read from page VII of the document's front matter. Note: the generic HFA inhalers land on Tier 3 (typically 'Preferred Brand' tier per the plan's own tier legend) rather than a generic tier — this is common for Medicare Part D inhaler formularies where inhaler devices are tiered differently from oral generics; called out explicitly rather than assumed. [Audit 2026-12-13: listed at tier 4 with no requirement on p.93 of the 5T list, so it is covered, not nonformulary; its own reason said so] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ],
@@ -3881,13 +3882,6 @@
             {
               "drug": "QVAR REDIHALER (beclomethasone)",
               "note": "Tier 3, QL by strength (10.6 GM or 21.2 GM per 30 days) — covered brand ICS inhaler, no PA",
-              "sourceIds": [
-                "ny-excellus-medicare-inhalers-source-2026-07"
-              ]
-            },
-            {
-              "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
-              "note": "Tier 3, requires B/D PA but still covered once approved",
               "sourceIds": [
                 "ny-excellus-medicare-inhalers-source-2026-07"
               ]
@@ -3930,12 +3924,20 @@
               "sourceIds": [
                 "ny-excellus-medicare-inhalers-source-2026-07"
               ]
+            },
+            {
+              "drug": "budesonide inhalation (nebulized, e.g. Pulmicort respules)",
+              "outcome": "pa",
+              "reason": "Tier 3, requires B/D PA but still covered once approved",
+              "sourceIds": [
+                "ny-excellus-medicare-inhalers-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 4 - Non-Preferred Drug (the generic fluticasone HFA inhaler lands on Tier 4 in this plan's tier structure, not a lower generic tier)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF page 91 (internal document page 81), section 'RESPIRATORY TRACT/ PULMONARY AGENTS' > 'Anti-Inflammatories, Inhaled Corticosteroids'. Confirmed verbatim: 'fluticasone propionate inhalation hfa aerosol inhaler' Tier 4, QL (24 GM per 30 days) — no PA or ST listed, making this the cleanest-covered dedicated asthma-maintenance ICS inhaler in the document. 'budesonide inhalation' (nebulized) Tier 3, B/D PA. 'QVAR REDIHALER' (beclomethasone) Tier 3 at both strengths (40 mcg/actuation QL 10.6 GM/30d; 80 mcg/actuation QL 21.2 GM/30d), no PA. 'XHANCE' Tier 4, PA. Document effective/updated date 7/01/2026 confirmed on page 1 and 9. Tier definitions (Tier 4 = Non-Preferred Drugs, 25-37%/25-50% coinsurance depending on cost-sharing tier structure) read from page VII front matter. No standalone generic budesonide or mometasone MDI/DPI inhaler (e.g. Pulmicort Flexhaler, Asmanex) appears as its own line item in this document — only the fluticasone HFA and QVAR beclomethasone inhalers, plus nebulized budesonide, cover the ICS-monotherapy-inhaler space here. [Strength 2026-11-04: list names no strength (\"inhalation HFA aerosol inhaler (generic for Flovent HFA)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-excellus-medicare-inhalers-source-2026-07"
           ],
@@ -6798,34 +6800,37 @@
           "preferredRestriction": "PA (prior authorization required); QL (quantity limit applies); PV (on the Preventive Drug List)",
           "boglActive": false,
           "boglNote": "No generic exists for any GLP-1/dual GIP-GLP-1 agent -- all four listed products are brand-only, so there is no brand-vs-generic choice to steer; all four sit at the same Tier 2 with identical PA;QL;PV flags.",
-          "alternatives": [
-            {
-              "drug": "Trulicity (dulaglutide)",
-              "note": "Tier 2, PA required, QL, PV -- same restriction profile as Ozempic",
-              "sourceIds": [
-                "ny-excellus-bcbs-diabetes-source-2026-07"
-              ]
-            },
+          "alternatives": [],
+          "paRequired": [
             {
               "drug": "Rybelsus (oral semaglutide)",
-              "note": "Tier 2, PA required, QL, PV -- oral alternative to the injectable",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL, PV",
               "sourceIds": [
                 "ny-excellus-bcbs-diabetes-source-2026-07"
               ]
             },
             {
               "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1)",
-              "note": "Tier 2, PA required, QL, PV -- same restriction profile",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL, PV",
+              "sourceIds": [
+                "ny-excellus-bcbs-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL, PV",
               "sourceIds": [
                 "ny-excellus-bcbs-diabetes-source-2026-07"
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "tier": "Tier 2 -- preferred brand (no generic exists for this class)",
           "verification": "verified",
-          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'ANTIHYPERGLYCEMIC - DUAL GIP AND GLP-1 RECEPTOR AGONISTS' and 'ANTIHYPERGLYCEMIC - GLUCAGON-LIKE PEPTIDE-1 (GLP-1) RECEPTOR AGONISTS' subsections on document page 69 list: MOUNJARO Tier 2 PA;QL;PV, OZEMPIC Tier 2 PA;QL;PV, RYBELSUS Tier 2 PA;QL;PV, TRULICITY Tier 2 PA;QL;PV. All four require PA and carry a quantity limit; none has a generic equivalent, so all sit at the same Tier 2 (preferred brand) rather than Tier 1. Ozempic (semaglutide) is selected as the representative preferred agent as the most commonly prescribed T2D GLP-1 in this class; the document itself does not single out one agent over another beyond identical tier/restriction flags -- this is a judgment call, not a distinction the document makes explicitly. Liraglutide (e.g., Victoza) does not appear anywhere in this document, suggesting it is non-formulary or has been fully displaced by the newer agents listed. Not verified: the specific PA clinical criteria (e.g., A1c threshold, prior metformin trial, diagnosis of T2D vs. weight-loss-only use) are not disclosed in this member-facing guide.",
+          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'ANTIHYPERGLYCEMIC - DUAL GIP AND GLP-1 RECEPTOR AGONISTS' and 'ANTIHYPERGLYCEMIC - GLUCAGON-LIKE PEPTIDE-1 (GLP-1) RECEPTOR AGONISTS' subsections on document page 69 list: MOUNJARO Tier 2 PA;QL;PV, OZEMPIC Tier 2 PA;QL;PV, RYBELSUS Tier 2 PA;QL;PV, TRULICITY Tier 2 PA;QL;PV. All four require PA and carry a quantity limit; none has a generic equivalent, so all sit at the same Tier 2 (preferred brand) rather than Tier 1. Ozempic (semaglutide) is selected as the representative preferred agent as the most commonly prescribed T2D GLP-1 in this class; the document itself does not single out one agent over another beyond identical tier/restriction flags -- this is a judgment call, not a distinction the document makes explicitly. Liraglutide (e.g., Victoza) does not appear anywhere in this document, suggesting it is non-formulary or has been fully displaced by the newer agents listed. Not verified: the specific PA clinical criteria (e.g., A1c threshold, prior metformin trial, diagnosis of T2D vs. weight-loss-only use) are not disclosed in this member-facing guide. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-excellus-bcbs-diabetes-source-2026-07"
           ],
@@ -7160,29 +7165,7 @@
           "preferredRestriction": "Prior authorization required (PA) plus quantity limit (QL), even as the class's Tier 2 lead agent",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "TRULICITY (dulaglutide)",
-              "note": "Tier 2, PA required, QL -- covered alternative GLP-1, same restriction profile as preferred",
-              "sourceIds": [
-                "ny-uhc-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1)",
-              "note": "Tier 2, PA required, QL -- covered alternative, dual-mechanism agent",
-              "sourceIds": [
-                "ny-uhc-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "RYBELSUS (oral semaglutide)",
-              "note": "Tier 2, PA required, QL -- oral GLP-1 alternative for patients who prefer not to inject",
-              "sourceIds": [
-                "ny-uhc-commercial-diabetes-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "BYDUREON BCISE (exenatide extended-release)",
@@ -7199,12 +7182,36 @@
               "sourceIds": [
                 "ny-uhc-commercial-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "TRULICITY (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL",
+              "sourceIds": [
+                "ny-uhc-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL",
+              "sourceIds": [
+                "ny-uhc-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "RYBELSUS (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, QL",
+              "sourceIds": [
+                "ny-uhc-commercial-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 (mid-range cost), PA + QL for OZEMPIC and all class members listed",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 30-31, section 'Diabetes - Non-Insulin Agents.' Line items: 'OZEMPIC -- 2 PA, QL'; 'TRULICITY -- 2 PA, QL'; 'MOUNJARO -- 2 PA, QL'; 'RYBELSUS -- 2 PA, QL'; 'BYDUREON BCISE AUTOINJECTOR SUBCUTANEOUS AUTO-INJECTOR 2 MG/0.85ML -- 2 PA, QL'; 'liraglutide solution pen-injector 18 mg/3ml subcutaneous -- 2 PA, QL (2-pack)' and '-- 3 PA, QL (3-pack)'. Notably, VICTOZA (brand liraglutide) and WEGOVY (semaglutide for weight management) do not appear anywhere in this PDL by name search -- this PDL appears to cover GLP-1 agents only for the type-2-diabetes indication set and may route weight-management-indicated products through a separate obesity-drug policy not captured in this document; that gap is noted rather than assumed. Every GLP-1 in this class carries both PA and QL uniformly -- a clear class-wide restriction, not isolated to non-preferred agents.",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 30-31, section 'Diabetes - Non-Insulin Agents.' Line items: 'OZEMPIC -- 2 PA, QL'; 'TRULICITY -- 2 PA, QL'; 'MOUNJARO -- 2 PA, QL'; 'RYBELSUS -- 2 PA, QL'; 'BYDUREON BCISE AUTOINJECTOR SUBCUTANEOUS AUTO-INJECTOR 2 MG/0.85ML -- 2 PA, QL'; 'liraglutide solution pen-injector 18 mg/3ml subcutaneous -- 2 PA, QL (2-pack)' and '-- 3 PA, QL (3-pack)'. Notably, VICTOZA (brand liraglutide) and WEGOVY (semaglutide for weight management) do not appear anywhere in this PDL by name search -- this PDL appears to cover GLP-1 agents only for the type-2-diabetes indication set and may route weight-management-indicated products through a separate obesity-drug policy not captured in this document; that gap is noted rather than assumed. Every GLP-1 in this class carries both PA and QL uniformly -- a clear class-wide restriction, not isolated to non-preferred agents. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-uhc-commercial-diabetes-source-2026-07"
           ],
@@ -7242,13 +7249,6 @@
             {
               "drug": "SYNJARDY / SYNJARDY XR (empagliflozin/metformin)",
               "note": "Tier 2, QL -- covered combination product containing the preferred agent",
-              "sourceIds": [
-                "ny-uhc-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "GLYXAMBI (empagliflozin/linagliptin)",
-              "note": "Tier 2, ST, QL -- covered combination, step-therapy applies",
               "sourceIds": [
                 "ny-uhc-commercial-diabetes-source-2026-07"
               ]
@@ -7302,12 +7302,20 @@
               "sourceIds": [
                 "ny-uhc-commercial-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "GLYXAMBI (empagliflozin/linagliptin)",
+              "outcome": "step",
+              "reason": "Tier 2, ST, QL",
+              "sourceIds": [
+                "ny-uhc-commercial-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "Class-wide: FARXIGA, dapagliflozin generics, XIGDUO XR, INVOKANA, and BRENZAVVY all require step therapy (ST) -- a member must fail or be ineligible for JARDIANCE (or another preferred SGLT2) before these are approved",
           "tier": "Tier 2 (mid-range cost), QL only, for JARDIANCE",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 30-31, section 'Diabetes - Non-Insulin Agents.' Line items: 'JARDIANCE -- 2 QL' (no PA/ST flag); 'FARXIGA -- E ST, QL'; 'DAPAGLIFLOZIN PROPANEDIOL -- E ST, QL'; 'DAPAGLIFLOZIN PRO-METFORMIN ER -- E ST, QL'; 'XIGDUO XR -- E ST, QL'; 'INVOKANA -- E ST, QL'; 'BRENZAVVY -- 3 ST, QL'; 'TRIJARDY XR -- 2 QL'; 'SYNJARDY -- 2 QL'; 'SYNJARDY XR -- 2 QL'; 'GLYXAMBI -- 2 ST, QL'. This is a clear, verbatim class-wide step-therapy pattern favoring JARDIANCE (and its fixed-dose combinations) over every canagliflozin/dapagliflozin-based product in the class, all of which carry the explicit 'ST' step-therapy symbol per the page-5 legend.",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, pages 30-31, section 'Diabetes - Non-Insulin Agents.' Line items: 'JARDIANCE -- 2 QL' (no PA/ST flag); 'FARXIGA -- E ST, QL'; 'DAPAGLIFLOZIN PROPANEDIOL -- E ST, QL'; 'DAPAGLIFLOZIN PRO-METFORMIN ER -- E ST, QL'; 'XIGDUO XR -- E ST, QL'; 'INVOKANA -- E ST, QL'; 'BRENZAVVY -- 3 ST, QL'; 'TRIJARDY XR -- 2 QL'; 'SYNJARDY -- 2 QL'; 'SYNJARDY XR -- 2 QL'; 'GLYXAMBI -- 2 ST, QL'. This is a clear, verbatim class-wide step-therapy pattern favoring JARDIANCE (and its fixed-dose combinations) over every canagliflozin/dapagliflozin-based product in the class, all of which carry the explicit 'ST' step-therapy symbol per the page-5 legend. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-uhc-commercial-diabetes-source-2026-07"
           ],
@@ -7499,22 +7507,7 @@
           "preferredRestriction": "PA (prior authorization); QL",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "OZEMPIC (0.25/0.5mg, 1mg, or 2mg/dose) subcutaneous solution pen-injector",
-              "note": "Tier 2, PA + QL - semaglutide, same restriction level as Trulicity, co-preferred",
-              "sourceIds": [
-                "ny-anthem-bcbs-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "liraglutide subcutaneous solution pen-injector",
-              "note": "Tier 2, PA + QL - generic-labeled liraglutide (Victoza-class), same restriction level",
-              "sourceIds": [
-                "ny-anthem-bcbs-diabetes-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Mounjaro / tirzepatide",
@@ -7547,12 +7540,29 @@
               "sourceIds": [
                 "ny-anthem-bcbs-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "liraglutide subcutaneous solution pen-injector",
+              "outcome": "pa",
+              "reason": "Tier 2, PA + QL - generic-labeled liraglutide (Victoza-class), same restriction level",
+              "sourceIds": [
+                "ny-anthem-bcbs-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "OZEMPIC (0.25/0.5mg, 1mg, or 2mg/dose) subcutaneous solution pen-injector",
+              "outcome": "pa",
+              "reason": "Co-preferred with Trulicity; Tier 2, PA + QL",
+              "sourceIds": [
+                "ny-anthem-bcbs-diabetes-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 - higher cost share than Tier 1",
           "verification": "verified",
-          "verificationNote": "Read directly off page 23 of the fetched PDF, under *INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)*, page footer 'Effective 07012026'. Exactly three products are listed in this subsection: liraglutide subcutaneous solution pen-injector, OZEMPIC in three dose-band SKUs, and TRULICITY subcutaneous solution auto-injector - all three at Tier 2 with 'PA; QL' in the Notes column, meaning every GLP-1 in this class requires prior authorization even at the preferred level (captured as preferredRestriction, not omitted). Searched the full document for 'tirzepatide' and 'MOUNJARO' - zero matches for either, confirming genuine absence rather than an extraction gap. Searched for 'VICTOZA' - zero matches, confirming only the generic-labeled liraglutide entry exists. Designating Trulicity/dulaglutide as the nominal 'preferred' pick is somewhat arbitrary since Ozempic and liraglutide carry an identical Tier 2/PA/QL profile with no tiebreaker language in the document; all three are effectively co-equal and captured as alternatives with the same restriction. [Re-checked 2026-10-21 against the 10/1/2026 reissue: Mounjaro is now listed at Tier 2 with PA and QL (p. 23); earlier 'absent' reading applied to the 9/1/2026 list.]",
+          "verificationNote": "Read directly off page 23 of the fetched PDF, under *INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS)*, page footer 'Effective 07012026'. Exactly three products are listed in this subsection: liraglutide subcutaneous solution pen-injector, OZEMPIC in three dose-band SKUs, and TRULICITY subcutaneous solution auto-injector - all three at Tier 2 with 'PA; QL' in the Notes column, meaning every GLP-1 in this class requires prior authorization even at the preferred level (captured as preferredRestriction, not omitted). Searched the full document for 'tirzepatide' and 'MOUNJARO' - zero matches for either, confirming genuine absence rather than an extraction gap. Searched for 'VICTOZA' - zero matches, confirming only the generic-labeled liraglutide entry exists. Designating Trulicity/dulaglutide as the nominal 'preferred' pick is somewhat arbitrary since Ozempic and liraglutide carry an identical Tier 2/PA/QL profile with no tiebreaker language in the document; all three are effectively co-equal and captured as alternatives with the same restriction. [Re-checked 2026-10-21 against the 10/1/2026 reissue: Mounjaro is now listed at Tier 2 with PA and QL (p. 23); earlier 'absent' reading applied to the 9/1/2026 list.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-anthem-bcbs-diabetes-source-2026-07"
           ],
@@ -7833,20 +7843,6 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "OZEMPIC (semaglutide injection)",
-              "note": "Tier 3, PA required — same restriction profile as Trulicity",
-              "sourceIds": [
-                "ny-excellus-medicare-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "RYBELSUS (oral semaglutide)",
-              "note": "Tier 3, PA required — oral alternative to injectable GLP-1",
-              "sourceIds": [
-                "ny-excellus-medicare-diabetes-source-2026-07"
-              ]
-            },
-            {
               "drug": "XULTOPHY 100/3.6 (insulin degludec-liraglutide combination)",
               "note": "Tier 3, no restriction listed — combination product for patients needing both basal insulin and GLP-1",
               "sourceIds": [
@@ -7894,12 +7890,28 @@
               "sourceIds": [
                 "ny-excellus-medicare-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "RYBELSUS (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA required",
+              "sourceIds": [
+                "ny-excellus-medicare-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "OZEMPIC (semaglutide injection)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA required",
+              "sourceIds": [
+                "ny-excellus-medicare-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 3 - Preferred Brand",
           "verification": "verified",
-          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF pages 45-46 (internal document pages 35-36), section 'BLOOD GLUCOSE REGULATORS' > 'Antidiabetic Agents'. Confirmed verbatim: 'TRULICITY' Tier 3, PA; 'OZEMPIC' Tier 3, PA; 'RYBELSUS' Tier 3, PA; 'XULTOPHY 100/3.6' Tier 3, no restriction column entry. Document effective date 7/01/2026 confirmed on cover and page 9. Searched the full extracted document text (all 108 pages) for 'MOUNJARO', 'ZEPBOUND', 'VICTOZA', 'WEGOVY', 'BYDUREON', 'ADLYXIN', 'tirzepatide', 'liraglutide', 'semaglutide' (bare/generic form), 'canagliflozin' — none found anywhere including the drug index, confirming these are genuinely not on formulary, not merely missed in extraction. Trulicity chosen as representative preferred pick since all three PA-required GLP-1 options (Trulicity, Ozempic, Rybelsus) sit at the same tier with the same PA restriction — the choice among them is not formulary-differentiated; Trulicity listed first alphabetically/most commonly prescribed as once-weekly first pick.",
+          "verificationNote": "Read directly from the Excellus BlueCross BlueShield 2026 Formulary (List of Covered Drugs), PDF pages 45-46 (internal document pages 35-36), section 'BLOOD GLUCOSE REGULATORS' > 'Antidiabetic Agents'. Confirmed verbatim: 'TRULICITY' Tier 3, PA; 'OZEMPIC' Tier 3, PA; 'RYBELSUS' Tier 3, PA; 'XULTOPHY 100/3.6' Tier 3, no restriction column entry. Document effective date 7/01/2026 confirmed on cover and page 9. Searched the full extracted document text (all 108 pages) for 'MOUNJARO', 'ZEPBOUND', 'VICTOZA', 'WEGOVY', 'BYDUREON', 'ADLYXIN', 'tirzepatide', 'liraglutide', 'semaglutide' (bare/generic form), 'canagliflozin' — none found anywhere including the drug index, confirming these are genuinely not on formulary, not merely missed in extraction. Trulicity chosen as representative preferred pick since all three PA-required GLP-1 options (Trulicity, Ozempic, Rybelsus) sit at the same tier with the same PA restriction — the choice among them is not formulary-differentiated; Trulicity listed first alphabetically/most commonly prescribed as once-weekly first pick. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-excellus-medicare-diabetes-source-2026-07"
           ],
@@ -9333,22 +9345,7 @@
           "preferredRestriction": "Class-wide step therapy: requires a documented trial of a preferred oral bisphosphonate before any PTH analog (teriparatide or abaloparatide) is covered. Quantity limit: 1 unit (28-day pen) per 28 days for Forteo/Bonsity. Lifetime quantity limit: 25 months' cumulative use of any PTH analog.",
           "boglActive": true,
           "boglNote": "Forteo is on the NYRx Brand Less Than Generic (BLTG) list as of the July 16, 2026 revision — the brand is reimbursed at the (lower) brand rate, dispensed at a generic copay, and does not require 'Dispense as Written'; pharmacies submit DAW code 9.",
-          "alternatives": [
-            {
-              "drug": "abaloparatide (Tymlos)",
-              "note": "Also a PTH analog; still covered subject to the same class-wide step therapy (prior oral bisphosphonate trial) and 25-month lifetime PTH-analog cap; quantity limit 1 unit per 30 days.",
-              "sourceIds": [
-                "ny-medicaid-osteoporosis-source-2026-07"
-              ]
-            },
-            {
-              "drug": "teriparatide (Bonsity)",
-              "note": "Alternative teriparatide product named alongside Forteo in the PTH-analog step-therapy entry; NYRx's BLTG program keeps brand Forteo the cost-preferred dispense, but Bonsity remains covered subject to the same class step therapy.",
-              "sourceIds": [
-                "ny-medicaid-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "romosozumab (Evenity)",
@@ -9357,12 +9354,28 @@
               "sourceIds": [
                 "ny-medicaid-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "abaloparatide (Tymlos)",
+              "outcome": "step",
+              "reason": "Also a PTH analog; still covered subject to the same class-wide step therapy (prior oral bisphosphonate trial) and 25-month lifetime PTH-analog cap; quantity limit 1 unit per 30 days.",
+              "sourceIds": [
+                "ny-medicaid-osteoporosis-source-2026-07"
+              ]
+            },
+            {
+              "drug": "teriparatide (Bonsity)",
+              "outcome": "step",
+              "reason": "Class step therapy applies, as named in the PTH-analog step-therapy entry",
+              "sourceIds": [
+                "ny-medicaid-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "Class-wide (Parathyroid Hormone Analogs: teriparatide + abaloparatide): requires a prior trial of a preferred oral bisphosphonate (e.g., alendronate) before either drug is covered.",
           "tier": "Not on the binary Preferred/Non-Preferred PDP grid; teriparatide/abaloparatide are instead governed by the DUR Step Therapy program, with Forteo additionally on the BLTG list.",
           "verification": "verified",
-          "verificationNote": "Read directly from the NYRx PDP PDL revised July 16, 2026: page 74, 'Parathyroid Hormone Analogs' row of the Step Therapy (ST) Parameters table (DUR section) — verbatim: '• teriparatide (Forteo® BLTG, Bonsity®) • abaloparatide (Tymlos®)' with Step Therapy '• Requires a trial with a preferred oral bisphosphonate', quantity limits (Forteo/Bonsity 1 unit/28 days; Tymlos 1 unit/30 days), and a lifetime quantity limit of '25 months' cumulative use of a PTH analog.' Cross-referenced page 77's Brand Less Than Generic (BLTG) program list, which names 'Forteo®' as a BLTG brand effective with this same July 16, 2026 revision. Searched the full 86-page document for 'romosozumab'/'Evenity' — zero hits; separately confirmed via NYS DOH's dated 'Practitioner Administered Drug Additions to NYRx Formulary' page (health.ny.gov, updated 8/2/2023, fetched via curl after WebFetch 403'd) that Evenity's temporary NYRx pharmacy-benefit coverage window ended 4/23/2023, explaining its absence from this pharmacy PDL and confirming it is billed as a medical claim instead.",
+          "verificationNote": "Read directly from the NYRx PDP PDL revised July 16, 2026: page 74, 'Parathyroid Hormone Analogs' row of the Step Therapy (ST) Parameters table (DUR section) — verbatim: '• teriparatide (Forteo® BLTG, Bonsity®) • abaloparatide (Tymlos®)' with Step Therapy '• Requires a trial with a preferred oral bisphosphonate', quantity limits (Forteo/Bonsity 1 unit/28 days; Tymlos 1 unit/30 days), and a lifetime quantity limit of '25 months' cumulative use of a PTH analog.' Cross-referenced page 77's Brand Less Than Generic (BLTG) program list, which names 'Forteo®' as a BLTG brand effective with this same July 16, 2026 revision. Searched the full 86-page document for 'romosozumab'/'Evenity' — zero hits; separately confirmed via NYS DOH's dated 'Practitioner Administered Drug Additions to NYRx Formulary' page (health.ny.gov, updated 8/2/2023, fetched via curl after WebFetch 403'd) that Evenity's temporary NYRx pharmacy-benefit coverage window ended 4/23/2023, explaining its absence from this pharmacy PDL and confirming it is billed as a medical claim instead. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-medicaid-osteoporosis-source-2026-07"
           ],
@@ -9819,15 +9832,7 @@
           "preferredRestriction": "Prior authorization is required for every denosumab product, including the preferred Prolia and Stoboclo, per UHC's Commercial Medical Benefit Drug Policy for Denosumab (Policy 2026D0068T, effective 7/1/2026). Initial authorization is limited to 12 months at a time and requires: diagnosis of osteoporosis (or glucocorticoid-induced osteoporosis), patient at high risk of fracture (history of osteoporotic fracture, multiple risk factors, or failure/intolerance of other available therapy), and FDA-labeled dosing. Reauthorization requires documented positive clinical response, also capped at 12 months per approval.",
           "boglActive": false,
           "boglNote": "Prolia (denosumab) and its FDA-approved biosimilar Stoboclo (denosumab-bmwo) are both named as the co-preferred denosumab products in this policy -- this is not a brand-over-generic scenario since the branded originator (Prolia) is itself one of the two preferred options, on equal footing with its biosimilar.",
-          "alternatives": [
-            {
-              "drug": "Stoboclo (denosumab-bmwo biosimilar)",
-              "note": "Co-preferred with Prolia; same PA criteria and 12-month authorization period",
-              "sourceIds": [
-                "ny-uhc-commercial-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Jubbonti (denosumab-bbdz biosimilar) and any other non-preferred FDA-approved denosumab product",
@@ -9876,12 +9881,21 @@
               "sourceIds": [
                 "ny-uhc-commercial-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Stoboclo (denosumab-bmwo biosimilar)",
+              "outcome": "pa",
+              "reason": "Co-preferred with Prolia; same PA criteria and 12-month authorization period",
+              "sourceIds": [
+                "ny-uhc-commercial-osteoporosis-source-2026-07"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": "Non-preferred denosumab products (Jubbonti and other biosimilars outside Prolia/Stoboclo) require documented failure/inadequate response or intolerance to Prolia AND Stoboclo before approval -- see paRequired detail above.",
           "tier": null,
           "verification": "verified",
-          "verificationNote": "This drug class is entirely absent from the pharmacy PDL that was the assigned starting source -- a full-document keyword search for 'denosumab' and 'prolia' across all 80 pages of the 2026 Prescription Drug List returned zero hits, consistent with the PDL's own stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed). Denosumab for osteoporosis is billed under UHC's medical benefit rather than the pharmacy benefit. Per WebSearch, located and fetched UHC's actual 'Denosumab' UnitedHealthcare Commercial Medical Benefit Drug Policy PDF (via WebFetch; the tool's own 'corrupted/encoded' summary was resolved by opening the saved raw PDF bytes directly with PyMuPDF). Page 1 confirms: 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Denosumab, Policy Number: 2026D0068T, Effective Date: July 1, 2026.' Page 2 reads verbatim: 'Prolia and Stoboclo are the preferred denosumab products. Coverage will be provided for Prolia and Stoboclo contingent on the coverage criteria in the Diagnosis-Specific Criteria section,' and lays out the exact non-preferred-product step-therapy-style criteria quoted above. The diagnosis-specific 12-month initial/reauthorization limits were also read verbatim from the policy text. The representative 60mg/6-month dosing is standard FDA-label information for Prolia, not stated in the policy document itself. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "This drug class is entirely absent from the pharmacy PDL that was the assigned starting source -- a full-document keyword search for 'denosumab' and 'prolia' across all 80 pages of the 2026 Prescription Drug List returned zero hits, consistent with the PDL's own stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed). Denosumab for osteoporosis is billed under UHC's medical benefit rather than the pharmacy benefit. Per WebSearch, located and fetched UHC's actual 'Denosumab' UnitedHealthcare Commercial Medical Benefit Drug Policy PDF (via WebFetch; the tool's own 'corrupted/encoded' summary was resolved by opening the saved raw PDF bytes directly with PyMuPDF). Page 1 confirms: 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Denosumab, Policy Number: 2026D0068T, Effective Date: July 1, 2026.' Page 2 reads verbatim: 'Prolia and Stoboclo are the preferred denosumab products. Coverage will be provided for Prolia and Stoboclo contingent on the coverage criteria in the Diagnosis-Specific Criteria section,' and lays out the exact non-preferred-product step-therapy-style criteria quoted above. The diagnosis-specific 12-month initial/reauthorization limits were also read verbatim from the policy text. The representative 60mg/6-month dosing is standard FDA-label information for Prolia, not stated in the policy document itself. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-uhc-commercial-osteoporosis-source-2026-07"
           ],
@@ -9908,15 +9922,7 @@
           "preferredRestriction": "Prior authorization plus specialty pharmacy dispensing required even for TYMLOS, despite its Tier 3 placement (PDL flags 'PA, SP'). Per UHC's dedicated Tymlos Prior Authorization/Notification program (2025 P 1222-11, effective 12/1/2025), approval requires a diagnosis of postmenopausal (or male) osteoporosis AND either high fracture risk (recent fracture, multiple risk factors, very low T-score, high fall risk, or high FRAX score) OR documented failure/intolerance/contraindication to another osteoporosis therapy. Cumulative lifetime use is capped at 24 months across ALL parathyroid hormone analogs combined (abaloparatide + teriparatide), per UHC policy and AACE/ACE and Endocrine Society guidance cited in the same document.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "teriparatide (Bonsity, brand)",
-              "note": "Tier 3, PA, SP -- same restriction tier as Tymlos; approved under UHC's parallel teriparatide PA program (2025 P 1033-17, eff 11/1/2025); shares the same 24-month lifetime cap across all parathyroid hormone analogs",
-              "sourceIds": [
-                "ny-uhc-commercial-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "FORTEO (brand teriparatide)",
@@ -9941,12 +9947,20 @@
               "sourceIds": [
                 "ny-uhc-commercial-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "teriparatide (Bonsity, brand)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA required (specialty), under UHC's teriparatide PA program (2025 P 1033-17, eff 11/1/2025); 24-month lifetime cap across parathyroid hormone analogs",
+              "sourceIds": [
+                "ny-uhc-commercial-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "None of the anabolic agents in this class require a strict 'must-fail-bisphosphonate-first' step. PA criteria for both the teriparatide-group program and the Tymlos program accept EITHER a high-fracture-risk clinical profile (recent fracture, multiple risk factors, very low T-score, high fall risk, high FRAX score) OR documented failure/intolerance/contraindication to another osteoporosis therapy (e.g., alendronate, denosumab, risedronate, zoledronate) -- either path satisfies the medical-necessity criterion, so it functions as medical-necessity gating rather than mandatory sequential step therapy.",
           "tier": "Tier 3 - highest tier among agents actually listed on the pharmacy PDL for this class, plus PA and Specialty Pharmacy (SP) required (abaloparatide/TYMLOS)",
           "verification": "verified",
-          "verificationNote": "Read the PDL's osteoporosis section directly (page footer '44', 0-indexed page 43): TYMLOS (Tier 3, PA, SP), BONSITY (Tier 3, PA, SP), FORTEO (E, PA, SP), and generic 'teriparatide solution pen-injector 560mcg/2.24ml subcutaneous' (E, PA, SP) -- all four verbatim from the table. Romosozumab/Evenity does not appear anywhere in the 80-page PDL (zero keyword hits for 'romosozumab' or 'evenity'), consistent with the PDL's stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed); confirmed via WebSearch + WebFetch that Evenity is instead governed by a dedicated 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Evenity (Romosozumab-Aqqg), Policy Number: 2025D0080L, Effective Date: December 1, 2025' (read directly by opening the saved raw PDF bytes with PyMuPDF after WebFetch's own extraction returned only a 'corrupted/encoded' summary). Also fetched and read UHC's dedicated Tymlos PA/Notification document ('2025 P 1222-11', Effective 12/1/2025) and the combined Bonsity/Forteo/Teriparatide-Injection PA/Notification document ('2025 P 1033-17', Effective 11/1/2025) directly -- both confirm the same coverage-criteria structure (high fracture risk OR prior therapy failure, 24-month cumulative lifetime cap) quoted above. TYMLOS was selected over Bonsity as the single class-level preferred agent because, on the PDL, abaloparatide has one clean Tier-3 listing while teriparatide is split across three entries (Forteo-E, Bonsity-Tier3, generic-E) with no explicit 'preferred' label distinguishing Bonsity from Tymlos in either the PDL or the two dedicated PA-notification documents -- this pick is a judgment call given the genuine near-tie in restriction level between Bonsity and Tymlos, which is disclosed here rather than presented as an unambiguous single preferred agent. The representative 80mcg/daily Tymlos dosing is standard FDA-label information, not stated in the UHC documents themselves.",
+          "verificationNote": "Read the PDL's osteoporosis section directly (page footer '44', 0-indexed page 43): TYMLOS (Tier 3, PA, SP), BONSITY (Tier 3, PA, SP), FORTEO (E, PA, SP), and generic 'teriparatide solution pen-injector 560mcg/2.24ml subcutaneous' (E, PA, SP) -- all four verbatim from the table. Romosozumab/Evenity does not appear anywhere in the 80-page PDL (zero keyword hits for 'romosozumab' or 'evenity'), consistent with the PDL's stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed); confirmed via WebSearch + WebFetch that Evenity is instead governed by a dedicated 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Evenity (Romosozumab-Aqqg), Policy Number: 2025D0080L, Effective Date: December 1, 2025' (read directly by opening the saved raw PDF bytes with PyMuPDF after WebFetch's own extraction returned only a 'corrupted/encoded' summary). Also fetched and read UHC's dedicated Tymlos PA/Notification document ('2025 P 1222-11', Effective 12/1/2025) and the combined Bonsity/Forteo/Teriparatide-Injection PA/Notification document ('2025 P 1033-17', Effective 11/1/2025) directly -- both confirm the same coverage-criteria structure (high fracture risk OR prior therapy failure, 24-month cumulative lifetime cap) quoted above. TYMLOS was selected over Bonsity as the single class-level preferred agent because, on the PDL, abaloparatide has one clean Tier-3 listing while teriparatide is split across three entries (Forteo-E, Bonsity-Tier3, generic-E) with no explicit 'preferred' label distinguishing Bonsity from Tymlos in either the PDL or the two dedicated PA-notification documents -- this pick is a judgment call given the genuine near-tie in restriction level between Bonsity and Tymlos, which is disclosed here rather than presented as an unambiguous single preferred agent. The representative 80mcg/daily Tymlos dosing is standard FDA-label information, not stated in the UHC documents themselves. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-uhc-commercial-osteoporosis-source-2026-07"
           ],
@@ -12290,15 +12304,7 @@
               ]
             },
             {
-              "drug": "Methylphenidate ER (osm) 45 mg, 63 mg",
-              "outcome": "pa",
-              "reason": "E flag: may be excluded or subject to PA in NY (p.23); QL",
-              "sourceIds": [
-                "ny-uhc-commercial-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Methylphenidate ER (osm) 72 mg",
+              "drug": "Methylphenidate ER (osm) 45 mg, 63, 72 mg",
               "outcome": "pa",
               "reason": "E flag: may be excluded or subject to PA in NY (p.23); QL",
               "sourceIds": [
@@ -12689,7 +12695,7 @@
               ]
             },
             {
-              "drug": "Methylphenidate HCl ER tablet 10, 20 mg",
+              "drug": "Methylphenidate HCl ER tablet 10, 20 mg; Methylphenidate HCl ER (LA) capsule 10-60 mg",
               "outcome": "pa",
               "reason": "Tier 1; PA; DO or QL by strength (p. 8)",
               "sourceIds": [
@@ -12706,14 +12712,6 @@
             },
             {
               "drug": "Methylphenidate HCl ER (CD) capsule 10-60 mg",
-              "outcome": "pa",
-              "reason": "Tier 1; PA; DO or QL by strength (p. 8)",
-              "sourceIds": [
-                "ny-anthem-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Methylphenidate HCl ER (LA) capsule 10-60 mg",
               "outcome": "pa",
               "reason": "Tier 1; PA; DO or QL by strength (p. 8)",
               "sourceIds": [
@@ -18195,7 +18193,7 @@
           "alternatives": [],
           "paRequired": [
             {
-              "drug": "Quetiapine fumarate tablet (IR, 25-400 mg; 150 mg is Tier 1)",
+              "drug": "Quetiapine fumarate tablet (IR, 25-400 mg)",
               "outcome": "pa",
               "reason": "PA required; 25-300 mg Tier 2 DO/QL, 150 mg Tier 1 PA; QL (page 34)",
               "sourceIds": [
@@ -18323,9 +18321,9 @@
               ]
             },
             {
-              "drug": "Latuda brand (generic lurasidone is listed)",
+              "drug": "Latuda (brand)",
               "outcome": "nonformulary",
-              "reason": "Not on the NY Select 2026 drug list (page 2 states the list is complete)",
+              "reason": "Not on the NY Select 2026 drug list (page 2 states the list is complete); generic lurasidone is listed",
               "sourceIds": [
                 "ny-anthem-bcbs-next11-2026-10"
               ]
@@ -19428,15 +19426,7 @@
           ],
           "paRequired": [
             {
-              "drug": "Wellbutrin SR (bupropion brand)",
-              "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
-              "sourceIds": [
-                "ny-uhc-commercial-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Wellbutrin XL (bupropion brand)",
+              "drug": "Wellbutrin SR, XL (bupropion brand)",
               "outcome": "pa",
               "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
               "sourceIds": [
@@ -20488,20 +20478,22 @@
               ]
             },
             {
-              "drug": "Clobetasol cream, emollient, gel, ointment, solution (preferred)",
+              "drug": "Clobetasol cream, emollient, gel, ointment, solution",
               "outcome": "pa",
               "reason": "PA required for age under 12 (page 31); covered for adults without PA",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
-              ]
+              ],
+              "planPreferred": true
             },
             {
-              "drug": "Halobetasol cream, ointment (preferred)",
+              "drug": "Halobetasol cream, ointment",
               "outcome": "pa",
               "reason": "PA required for age under 12 (page 31); covered for adults without PA",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
-              ]
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
@@ -20535,13 +20527,6 @@
           "boglNote": null,
           "tier": "Preferred (NYRx PDL, p. 29)",
           "alternatives": [
-            {
-              "drug": "Pimecrolimus",
-              "note": "Preferred (p. 29); same atopic dermatitis step therapy applies",
-              "sourceIds": [
-                "ny-medicaid-next11-2026-10"
-              ]
-            },
             {
               "drug": "Crisaborole (Eucrisa)",
               "note": "Preferred, brand (p. 29)",
@@ -20581,11 +20566,20 @@
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Pimecrolimus",
+              "outcome": "step",
+              "reason": "Preferred (p. 29); same atopic dermatitis step therapy applies",
+              "sourceIds": [
+                "ny-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": "Atopic dermatitis: trial of a medium, high, or very high potency preferred topical corticosteroid (page 29)",
           "verification": "verified",
-          "verificationNote": "Read p. 29 at the page image: tacrolimus and pimecrolimus preferred; Eucrisa and Vtama preferred; Opzelura, Zoryve and Anzupgo non-preferred. Step therapy and PA-with-systemic-immunomodulator language read from p. 29. Strength is standard label dosing. [Sonnet check 2026-10-22: confirmed PDL p.1 intro: non-preferred drugs in PDP classes require PA unless indicated otherwise; reason text now cites p.1 intro.]",
+          "verificationNote": "Read p. 29 at the page image: tacrolimus and pimecrolimus preferred; Eucrisa and Vtama preferred; Opzelura, Zoryve and Anzupgo non-preferred. Step therapy and PA-with-systemic-immunomodulator language read from p. 29. Strength is standard label dosing. [Sonnet check 2026-10-22: confirmed PDL p.1 intro: non-preferred drugs in PDP classes require PA unless indicated otherwise; reason text now cites p.1 intro.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -26756,15 +26750,7 @@
           ],
           "paRequired": [
             {
-              "drug": "Gabapentin extended-release 300, 450, 600 mg tablet",
-              "outcome": "pa",
-              "reason": "PA required (PA flag); QL; listed under postherpetic neuralgia agents",
-              "sourceIds": [
-                "ny-excellus-bcbs-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Gabapentin extended-release 750 mg and 900 mg tablet",
+              "drug": "Gabapentin extended-release 300, 450, 600, 750 mg and 900 mg tablet",
               "outcome": "pa",
               "reason": "PA required (PA flag); QL; listed under postherpetic neuralgia agents",
               "sourceIds": [
@@ -27094,7 +27080,7 @@
               ]
             },
             {
-              "drug": "Gabarone (brand, listed as E and PA)",
+              "drug": "Gabarone (brand)",
               "outcome": "pa",
               "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) and PA (p.11)",
               "sourceIds": [
@@ -27426,9 +27412,9 @@
               ]
             },
             {
-              "drug": "Neurontin brand (generic gabapentin is listed)",
+              "drug": "Neurontin (brand)",
               "outcome": "nonformulary",
-              "reason": "Not on the NY Select 2026 drug list (page 2 states the list is complete)",
+              "reason": "Not on the NY Select 2026 drug list (page 2 states the list is complete); generic gabapentin is listed",
               "sourceIds": [
                 "ny-anthem-bcbs-next11-2026-10"
               ]
@@ -28010,13 +27996,6 @@
           "tier": "Preferred (Anabolic Steroids - Topical, CDRP and F/Q/D; p.32)",
           "alternatives": [
             {
-              "drug": "Testosterone gel pump (gen AndroGel)",
-              "note": "Preferred; same CDRP PA (p.32)",
-              "sourceIds": [
-                "ny-medicaid-next11-2026-10"
-              ]
-            },
-            {
               "drug": "Testosterone cypionate injection (Depo-Testosterone, Azmiro)",
               "note": "Covered on the p.64 anabolic steroid injectable table; 90-day supply limit; tier not printed",
               "sourceIds": [
@@ -28128,11 +28107,20 @@
               "criteriaSourceIds": [
                 "ny-medicaid-pa-criteria-testosterone-topical-2026-11"
               ]
+            },
+            {
+              "drug": "Testosterone gel pump (gen AndroGel)",
+              "outcome": "pa",
+              "reason": "Preferred; same CDRP PA (p.32)",
+              "sourceIds": [
+                "ny-medicaid-next11-2026-10"
+              ],
+              "planPreferred": true
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.32 (topical anabolic steroids, CDRP) and p.64 (injectable and oral anabolic steroid F/Q/D table) by rendered image. Generic testosterone gel (gen Vogelxo packets) chosen as the standard preferred product, as the CHECK rules require; oral methyltestosterone (Methitest, p.64) was not chosen. Injectable and oral testosterone appear only on p.64 with F/Q/D limits and no tier, so their tiers are unstated. Aveed, Androderm, Kyzatrex and Testopel were not located in the PDL text.",
+          "verificationNote": "Read PDL p.32 (topical anabolic steroids, CDRP) and p.64 (injectable and oral anabolic steroid F/Q/D table) by rendered image. Generic testosterone gel (gen Vogelxo packets) chosen as the standard preferred product, as the CHECK rules require; oral methyltestosterone (Methitest, p.64) was not chosen. Injectable and oral testosterone appear only on p.64 with F/Q/D limits and no tier, so their tiers are unstated. Aveed, Androderm, Kyzatrex and Testopel were not located in the PDL text. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -30226,15 +30214,7 @@
               ]
             },
             {
-              "drug": "Inderal LA",
-              "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 11); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
-              "sourceIds": [
-                "ny-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Inderal XL",
+              "drug": "Inderal LA, XL",
               "outcome": "pa",
               "reason": "Not preferred on NYRx PDL (page 11); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
@@ -35434,22 +35414,8 @@
               ]
             },
             {
-              "drug": "Methylprednisolone (oral tablet)",
-              "note": "Tier 3; B/D PA (PDF p.72)",
-              "sourceIds": [
-                "ny-excellus-medicare-common6-2026-11"
-              ]
-            },
-            {
               "drug": "Methylprednisolone (oral tablet dose pack)",
               "note": "Tier 4; no PA or ST printed (PDF p.72)",
-              "sourceIds": [
-                "ny-excellus-medicare-common6-2026-11"
-              ]
-            },
-            {
-              "drug": "Prednisolone (oral solution)",
-              "note": "Tier 3; B/D PA (PDF p.72)",
               "sourceIds": [
                 "ny-excellus-medicare-common6-2026-11"
               ]
@@ -35464,13 +35430,6 @@
             {
               "drug": "Prednisone (dose pack)",
               "note": "Tier 4; no PA or ST printed (PDF p.72)",
-              "sourceIds": [
-                "ny-excellus-medicare-common6-2026-11"
-              ]
-            },
-            {
-              "drug": "Prednisone (oral solution)",
-              "note": "Tier 4; B/D PA (PDF p.72)",
               "sourceIds": [
                 "ny-excellus-medicare-common6-2026-11"
               ]
@@ -35512,11 +35471,35 @@
               "sourceIds": [
                 "ny-excellus-medicare-common6-2026-11"
               ]
+            },
+            {
+              "drug": "Methylprednisolone (oral tablet)",
+              "outcome": "pa",
+              "reason": "Tier 3; B/D PA (PDF p.72)",
+              "sourceIds": [
+                "ny-excellus-medicare-common6-2026-11"
+              ]
+            },
+            {
+              "drug": "Prednisolone (oral solution)",
+              "outcome": "pa",
+              "reason": "Tier 3; B/D PA (PDF p.72)",
+              "sourceIds": [
+                "ny-excellus-medicare-common6-2026-11"
+              ]
+            },
+            {
+              "drug": "Prednisone (oral solution)",
+              "outcome": "pa",
+              "reason": "Tier 4; B/D PA (PDF p.72)",
+              "sourceIds": [
+                "ny-excellus-medicare-common6-2026-11"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Prednisone 10 mg tablet pick: tier 2, the only tier 2 oral steroid with a B/D PA (PDF p.72); B/D PA key on PDF p.10 describes a Part B vs Part D review. Strength not printed. Deflazacort is tier 5 with PA (specialty alternative only). Vamorolone and brand-only steroid products not listed: not printed in the list. [Sonnet check 2026-11-17: dropped 1 nonformulary item(s): the document's p.6 text says only to ask for an exception if a drug is not on the list and makes no completeness claim, so absence is not recorded as an exclusion; confirmed prednisone tablet tier 2 with B/D PA (key p.10); already recorded as preferredRestriction, not in paRequired]",
+          "verificationNote": "Prednisone 10 mg tablet pick: tier 2, the only tier 2 oral steroid with a B/D PA (PDF p.72); B/D PA key on PDF p.10 describes a Part B vs Part D review. Strength not printed. Deflazacort is tier 5 with PA (specialty alternative only). Vamorolone and brand-only steroid products not listed: not printed in the list. [Sonnet check 2026-11-17: dropped 1 nonformulary item(s): the document's p.6 text says only to ask for an exception if a drug is not on the list and makes no completeness claim, so absence is not recorded as an exclusion; confirmed prednisone tablet tier 2 with B/D PA (key p.10); already recorded as preferredRestriction, not in paRequired] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
           "sourceIds": [
             "ny-excellus-medicare-common6-2026-11"
           ],

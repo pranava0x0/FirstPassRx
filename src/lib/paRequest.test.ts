@@ -57,6 +57,30 @@ describe('preferredAlternatives', () => {
   })
 })
 
+describe('preferredAlternatives behind PA', () => {
+  it('lists a preferred drug that needs PA, not one whose reason only names a preferred drug', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Behind PA', outcome: 'pa', reason: 'Preferred, but PA required', sourceIds: ['x'] },
+      { drug: 'After a trial', outcome: 'step', reason: 'Trial of a preferred agent required', sourceIds: ['x'] },
+      { drug: 'Off list', outcome: 'pa', reason: 'Not preferred: PA required', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Behind PA')
+    expect(names).not.toContain('After a trial')
+    expect(names).not.toContain('Off list')
+  })
+
+  it('takes planPreferred over the wording, and never infers it from a mentioned prerequisite', () => {
+    const r = { ...record, paRequired: [
+      { drug: 'Marked', outcome: 'pa', reason: 'PA required; daily injection', planPreferred: true, sourceIds: ['x'] },
+      { drug: 'Mentions one', outcome: 'step', reason: 'SP; AL; tried and failed one preferred TNF inhibitor first', sourceIds: ['x'] },
+    ] } as FormularyRecord
+    const names = preferredAlternatives(r, item)
+    expect(names).toContain('Marked')
+    expect(names).not.toContain('Mentions one')
+  })
+})
+
 describe('preferredAlternatives on a no-covered-option record', () => {
   // Codex review, PR 22: the reference drug was listed as a plan-preferred prerequisite.
   it('omits the reference-only agent', () => {
@@ -747,5 +771,17 @@ describe('an age or diagnosis approval is never "no PA"', () => {
         .filter((a) => /no PA (if|when (the|AutoPA)|for adults 18)|\(AutoPA criteria\)|No PA for members \d|diagnosis criterion/i.test(a.note ?? '') && !alternativeBarrier(a.note))
         .map((a) => `${at}: ${a.note}`))
     expect(missed).toEqual([])
+  })
+})
+
+describe('a step that can be met without a request', () => {
+  it('is recorded as a step, not as prior authorization', () => {
+    const onlyIfUnmet = /PA (?:applies|required) if (?:the )?step is not met/i
+    const wrong = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides.flatMap((g) =>
+      g.records.flatMap((r) =>
+        r.paRequired.filter((p) => onlyIfUnmet.test(p.reason) && p.outcome !== 'step').map((p) => `${g.id}/${r.payerId}/${r.classId}: ${p.drug}`),
+      ),
+    )
+    expect(wrong).toEqual([])
   })
 })

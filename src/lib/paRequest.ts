@@ -425,12 +425,16 @@ export const EMPTY_PRESCRIBER: Prescriber = { name: '', credentials: '', npi: ''
 
 const SAYS_PREFERRED = /\bpreferred\b/i
 const SAYS_NOT_PREFERRED = /\bnon-?\s?preferred\b|\bnot preferred\b/i
+// A paRequired reason often names the preferred drugs to try first, so only its opening counts;
+// a drug whose preferred status is stated elsewhere carries planPreferred instead.
+const OPENS_PREFERRED = /^(?:(?:co-|second-line |pdl |pharmacy )?preferred)\b/i
 
 /**
  * The plan's own preferred agents for this cell, in the order the reviewer will check them:
  * the first-pass pick, then only those alternatives whose coverage note itself says
- * "preferred". `alternatives` also holds higher-tier and non-preferred covered drugs, and
- * presenting those as plan-preferred steps would misstate the plan.
+ * "preferred", and the drugs behind PA marked planPreferred or whose reason opens by saying so. `alternatives` also
+ * holds higher-tier and non-preferred covered drugs, and presenting those as plan-preferred
+ * steps would misstate the plan.
  */
 export function preferredAlternatives(record: FormularyRecord, item: PaItem): string[] {
   const names = [
@@ -439,6 +443,7 @@ export function preferredAlternatives(record: FormularyRecord, item: PaItem): st
     ...(record.alternatives ?? [])
       .filter((a) => SAYS_PREFERRED.test(a.note ?? '') && !SAYS_NOT_PREFERRED.test(a.note ?? ''))
       .map((a) => a.drug),
+    ...record.paRequired.filter((p) => p.planPreferred || OPENS_PREFERRED.test(p.reason)).map((p) => p.drug),
   ]
   const blocked = item.drug.toLowerCase()
   return names.filter(

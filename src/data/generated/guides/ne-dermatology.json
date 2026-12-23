@@ -372,15 +372,7 @@
           ]
         },
         {
-          "drug": "ZORYVE 0.15% (roflumilast) cream",
-          "outcome": "pa",
-          "reason": "Not preferred (p. 59); prior authorization required: trial of a topical steroid AND one preferred product in the class with the same indication",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
-        },
-        {
-          "drug": "ZORYVE 0.05% (roflumilast) cream",
+          "drug": "ZORYVE 0.15%, 0.05% (roflumilast) cream",
           "outcome": "pa",
           "reason": "Not preferred (p. 59); prior authorization required: trial of a topical steroid AND one preferred product in the class with the same indication",
           "sourceIds": [
@@ -409,7 +401,8 @@
           "reason": "Preferred, with clinical criteria (CL, QL, p. 59): may be approved after a 30-day trial failure of a preferred topical corticosteroid or calcineurin inhibitor within the past 180 days; maximum 300 grams per year.",
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
-          ]
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
@@ -666,22 +659,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
-      "alternatives": [
-        {
-          "drug": "ADBRY (tralokinumab-ldrm) auto-injector",
-          "note": "Preferred, AL,CL,QL (p. 59). Adbry/Ebglyss criteria: trial or failure of a topical corticosteroid AND a topical calcineurin inhibitor",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
-        },
-        {
-          "drug": "EBGLYSS (lebrikizumab-lbkz) pen and syringe",
-          "note": "Preferred, AL,CL,QL (p. 59). Same topical trial criteria as Adbry",
-          "sourceIds": [
-            "ne-medicaid-pdl-2026-12"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "NEMLUVIO (nemolizumab-ilto)",
@@ -714,11 +692,29 @@
           "sourceIds": [
             "ne-medicaid-pdl-2026-12"
           ]
+        },
+        {
+          "drug": "ADBRY (tralokinumab-ldrm) auto-injector",
+          "outcome": "step",
+          "reason": "Preferred, AL,CL,QL (p. 59). Adbry/Ebglyss criteria: trial or failure of a topical corticosteroid AND a topical calcineurin inhibitor",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "EBGLYSS (lebrikizumab-lbkz) pen and syringe",
+          "outcome": "step",
+          "reason": "Preferred, AL,CL,QL (p. 59). Same topical trial criteria as Adbry",
+          "sourceIds": [
+            "ne-medicaid-pdl-2026-12"
+          ],
+          "planPreferred": true
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read on PDL p. 59 (IMMUNOMODULATORS, ATOPIC DERMATITIS, with the self-administered injectables criteria) and p. 35 (Cibinqo/Rinvoq criteria in the TNF/JAK criteria column). Dupixent is the most commonly prescribed preferred biologic for AD; Adbry and Ebglyss are preferred alternatives. The Dupixent pen strength is the 300 mg/2 mL maintenance pen; the 600 mg loading dose follows the label. Cibinqo and Rinvoq are non-preferred on p. 35. Each record was read from its printed page and criteria column. [Review 2026-12-22: Dupixent printed with AL,CL; preferredPaRequired set.] [Audit 2026-12-22: dupilumab has no generic]",
+      "verificationNote": "Read on PDL p. 59 (IMMUNOMODULATORS, ATOPIC DERMATITIS, with the self-administered injectables criteria) and p. 35 (Cibinqo/Rinvoq criteria in the TNF/JAK criteria column). Dupixent is the most commonly prescribed preferred biologic for AD; Adbry and Ebglyss are preferred alternatives. The Dupixent pen strength is the 300 mg/2 mL maintenance pen; the 600 mg loading dose follows the label. Cibinqo and Rinvoq are non-preferred on p. 35. Each record was read from its printed page and criteria column. [Review 2026-12-22: Dupixent printed with AL,CL; preferredPaRequired set.] [Audit 2026-12-22: dupilumab has no generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "ne-medicaid-pdl-2026-12"
       ],
