@@ -66,8 +66,9 @@ The site publishes at `https://<user>.github.io/FirstPassRx/`. (`-t` includes th
 
 ## Update the data (the main contribution path)
 
-Everything lives in one file: [`src/data/formulary.json`](src/data/formulary.json), shaped as
-`{ meta, guides[] }`. Global `meta` holds only the title, disclaimer, version, and `defaultGuideId`.
+Everything lives in [`src/data/formulary/`](src/data/formulary), one file per state plus `meta.json`;
+`npm install` assembles them into `src/data/formulary.json` (gitignored), shaped as
+`{ meta, guides[] }`. After a hand edit there, run `npm run formulary:save` ([details](docs/formulary-files.md)). Global `meta` holds only the title, disclaimer, version, and `defaultGuideId`.
 
 - Each **guide** (`guides[]`) is one region × therapeutic area and self-contained: its own
   `payers[]`, `classes[]`, `references[]`, `glossary[]`, `records[]`, plus the masthead/label copy
@@ -90,7 +91,7 @@ guide's `dataStatus` (`verified` only when every cell in that guide is sourced).
 
 ```
 src/
-  data/formulary.json     the data: meta (payers, classes, references, glossary) + records (edit this)
+  data/formulary/         the data, one file per state (canonical; formulary.json is assembled from it)
   types/formulary.ts      the shape (single source of truth)
   lib/formulary.ts        load + validate + index the data; search index; glossary + source lookup
   lib/sig.ts              build the EHR-ready Rx string (brand under BOGL, else generic)

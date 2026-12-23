@@ -21,8 +21,16 @@ export function latestArchives(manifest) {
   return byUrl
 }
 
+// Each reader has its own signature (scripts/source_rows.py, reader_signatures), so an edit to one
+// reader stales only the documents it produced.
+export function readerSignatures(rootDir = root) {
+  const result = spawnSync('python3', ['scripts/source_rows.py', '--signatures'], { cwd: rootDir, encoding: 'utf8' })
+  if (result.error || result.status !== 0) throw new Error(`Cannot read reader signatures: ${result.error?.message ?? result.stderr}`)
+  return JSON.parse(result.stdout)
+}
+
 export function buildRegistry(formulary, manifest, rowIndex, floors, previous = []) {
-  const knownLayout = new Map(previous.map((r) => [`${r.url}|${r.sha256}`, r.layout]))
+  const known = new Map(previous.map((r) => [`${r.url}|${r.sha256}`, r]))
   const refs = new Map()
   const archives = latestArchives(manifest)
   for (const g of formulary.guides) {
@@ -52,11 +60,15 @@ export function buildRegistry(formulary, manifest, rowIndex, floors, previous = 
     const archive = archives.get(r.url)
     const rows = rowIndex[r.url]
     const policy = hostPolicy(r.url)
+    // The row cache is gitignored; without it, keep what was already reviewed for this edition.
+    const reviewed = known.get(`${r.url}|${archive?.sha256 ?? null}`)
+    const cached = rows && rows.sha256 === archive?.sha256 ? rows : null
     return { url: r.url, ids: [...r.ids].sort(), states: [...r.states].sort(), payers: [...r.payers].sort(),
       fetchTier: policy.browserOnly || policy.jsRendered ? 'browser' : 'node/curl',
       savedPath: archive?.saved_path ?? null, sha256: archive?.sha256 ?? null, bytes: archive?.bytes ?? null,
-      // The row cache is gitignored; without it, keep the layout already reviewed for this edition.
-      layout: rows && rows.sha256 === archive?.sha256 ? rows.layout : (knownLayout.get(`${r.url}|${archive?.sha256 ?? null}`) ?? 'unknown'),
+      layout: cached ? cached.layout : (reviewed?.layout ?? 'unknown'),
+      reader: cached ? cached.reader : reviewed?.reader,
+      readerSignature: cached ? cached.script_signature : reviewed?.readerSignature,
       minRows: r.requiresRows ? (floors[r.url] ?? 1) : 0 }
   })
 }
@@ -78,11 +90,12 @@ export function rowShapeProblems(rows) {
   return problems
 }
 
-export function rowCacheProblems(entry, rowData, signature) {
+export function rowCacheProblems(entry, rowData, signatures) {
   if (!rowData) return ['MISSING_EXTRACTION']
   const problems = []
   if (rowData.sha256 !== entry.sha256) problems.push('EXTRACTION_EDITION_DRIFT')
-  if (!signature || rowData.script_signature !== signature) problems.push('STALE_EXTRACTOR')
+  const current = signatures?.[rowData.reader]
+  if (!current || rowData.script_signature !== current) problems.push('STALE_EXTRACTOR')
   if (!Array.isArray(rowData.rows) || rowData.rows.length < entry.minRows) problems.push('TOO_FEW_ROWS')
   else problems.push(...rowShapeProblems(rowData.rows))
   if (!rowData.layout || rowData.layout === 'none') problems.push('NO_LAYOUT')
@@ -90,22 +103,23 @@ export function rowCacheProblems(entry, rowData, signature) {
   return problems
 }
 
-export function sourceProblems(entry, archive, bytes, rowData, signature, archiveOnly = false) {
+export function sourceProblems(entry, archive, bytes, rowData, signatures, archiveOnly = false) {
   const problems = []
   if (!entry.sha256 || !archive || !bytes) problems.push('MISSING_ARCHIVE')
   else {
     if (archive.sha256 !== entry.sha256 || digest(bytes) !== entry.sha256 || bytes.length !== entry.bytes) problems.push('ARCHIVE_DRIFT')
-    if (!archiveOnly && entry.minRows > 0) problems.push(...rowCacheProblems(entry, rowData, signature))
+    if (!archiveOnly && entry.minRows > 0) problems.push(...rowCacheProblems(entry, rowData, signatures))
   }
   return problems
 }
 
 async function main() {
   const args = process.argv.slice(2)
-  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|replay-reviewed|archive-only|live|require-rows)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
+  if (args.some((a) => !/^--(?:build|check-registry|cached-regressions|replay-reviewed|all|archive-only|live|require-rows)$|^--(?:only|report)=.+$/.test(a))) throw new Error('Unsupported source registry option')
   const replay = args.includes('--replay-reviewed')
   const cached = args.includes('--cached-regressions') || replay
   if (replay && args.includes('--cached-regressions')) throw new Error('Choose replay or cached checks, not both')
+  if (args.includes('--all') && !replay) throw new Error('--all only applies to --replay-reviewed')
   if (cached && args.some(a => ['--build', '--check-registry', '--archive-only', '--live'].includes(a))) throw new Error('Cached regression checks cannot be combined with other source modes')
   if (args.includes('--build') && args.includes('--live')) throw new Error('Live checks cannot update registry pins')
   const manifest = read('sources/manifest.json')
@@ -131,20 +145,35 @@ async function main() {
   const targets = registry.filter((r) => (!cached || r.minRows > 1 || (r.minRows === 1 && reviewedFloors[r.url] === 1)) &&
     (!only || r.url.includes(only) || r.ids.some((id) => id.includes(only))))
   if (!targets.length) throw new Error(cached ? 'No source with a reviewed row floor matches this selection' : 'No source matches --only')
-  const signature = digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12)
+  let signatures
+  const currentSignatures = () => (signatures ??= readerSignatures())
   const archives = latestArchives(manifest)
   if (replay) {
+    const extractor = () => digest(readFileSync(resolve(root, 'scripts/source_rows.py')))
+    const before = extractor()
     for (const entry of targets) {
       const path = entry.savedPath ? resolve(root, entry.savedPath) : null
       if (path && !path.startsWith(resolve(root, 'sources') + '/')) throw new Error('Archive path escapes sources/')
       const bytes = path && existsSync(path) ? readFileSync(path) : null
-      const problems = sourceProblems(entry, archives.get(entry.url), bytes, null, signature, true)
+      const problems = sourceProblems(entry, archives.get(entry.url), bytes, null, null, true)
       if (problems.length) throw new Error(`Replay blocked for ${entry.url}: ${problems.join(', ')}`)
     }
-    const result = spawnSync('python3', ['scripts/source_rows.py', '--refresh', ...targets.map(r => r.url)], { cwd: root, stdio: 'inherit' })
-    if (result.error || result.status !== 0) throw new Error(`Source replay failed: ${result.error?.message ?? result.status}`)
-    if (digest(readFileSync(resolve(root, 'scripts/source_rows.py'))).slice(0, 12) !== signature)
-      throw new Error('Extractor changed during replay; rerun with stable source code')
+    // Only documents whose cache would not pass are re-extracted; --all forces every one.
+    const outdated = (entry) => {
+      const rowPath = resolve(root, `data-gathering/rows/${entry.sha256}.json`)
+      if (args.includes('--all') || rowIndex[entry.url]?.sha256 !== entry.sha256 || !existsSync(rowPath)) return true
+      let rows
+      try { rows = JSON.parse(readFileSync(rowPath, 'utf8')) } catch { return true } // unreadable: rebuild it
+      return rowCacheProblems(entry, rows, currentSignatures()).length > 0
+    }
+    const due = targets.filter(outdated)
+    console.log(`Re-extracting ${due.length} of ${targets.length} documents; the rest were produced by unchanged code.`)
+    if (due.length) {
+      const result = spawnSync('python3', ['scripts/source_rows.py', '--refresh', ...due.map(r => r.url)], { cwd: root, stdio: 'inherit' })
+      if (result.error || result.status !== 0) throw new Error(`Source replay failed: ${result.error?.message ?? result.status}`)
+    }
+    if (extractor() !== before) throw new Error('Extractor changed during replay; rerun with stable source code')
+    signatures = undefined
   }
   const results = []
   for (const entry of targets) {
@@ -155,7 +184,8 @@ async function main() {
     const hasCache = existsSync(rowPath)
     const rows = hasCache ? JSON.parse(readFileSync(rowPath, 'utf8')) : null
     const unavailable = cached && !replay && !hasCache
-    const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, signature, args.includes('--archive-only') || unavailable)
+    const archiveOnly = args.includes('--archive-only') || unavailable
+    const problems = sourceProblems(entry, archives.get(entry.url), bytes, rows, rows && !archiveOnly ? currentSignatures() : null, archiveOnly)
     if (args.includes('--live')) {
       try {
         const response = await fetch(entry.url, { headers: { 'User-Agent': 'Mozilla/5.0 FirstPassRx source check' }, signal: AbortSignal.timeout(30000) })

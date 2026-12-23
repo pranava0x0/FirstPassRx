@@ -15,6 +15,7 @@
 // read the source document. This script only prioritizes -- it groups and counts so that
 // judgment time goes to the highest-leverage items first.
 
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

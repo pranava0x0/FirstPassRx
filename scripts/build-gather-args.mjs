@@ -20,6 +20,7 @@
 // from the same payers in one pass (see agent-runs.md lever #7 -- one fetch per payer covers every
 // class you ask for, so batch everything you'll need from a state's payers into one run).
 
+import './fresh-formulary.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'

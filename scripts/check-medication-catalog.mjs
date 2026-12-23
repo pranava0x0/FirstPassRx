@@ -3,6 +3,7 @@
 // card, and each product should appear once. Mirrors MedicationLookup + productFindings.
 //
 //   node scripts/check-medication-catalog.mjs [--json=out.json]
+import './fresh-formulary.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

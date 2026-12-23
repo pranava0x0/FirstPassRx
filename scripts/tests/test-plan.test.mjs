@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inventoryLosses } from '../inventory-lib.mjs'
-import { testPlan } from '../test-plan.mjs'
+import { testPlan, testsImporting } from '../test-plan.mjs'
 
 test('cash behavior selects consumers; unknown code and canonical data choose the full suite', () => {
   const cash = testPlan(['src/lib/cash.ts'])
@@ -13,7 +13,7 @@ test('cash behavior selects consumers; unknown code and canonical data choose th
   assert.equal(coverage.full, false)
   assert.deepEqual(coverage.tests, ['src/lib/cash.test.ts'])
   assert.deepEqual(coverage.checks, ['test:scripts'])
-  for (const path of ['src/components/NewThing.tsx', 'src/data/formulary.json', 'scripts/new-mutator.mjs', 'package-lock.json']) assert.equal(testPlan([path]).full, true, path)
+  for (const path of ['src/components/NewThing.tsx', 'src/data/formulary.json', 'src/data/formulary/meta.json', 'src/data/formulary/ZZ.json', 'src/types/formulary.ts', 'scripts/new-mutator.mjs', 'package-lock.json']) assert.equal(testPlan([path]).full, true, path)
   assert.equal(testPlan(['docs/priority-lists.md']).tests.length, 0)
   assert.deepEqual(testPlan(['scripts/source-registry.mjs']).checks, ['sources:check-cached', 'sources:check-registry', 'test:scripts'])
 })
@@ -56,4 +56,47 @@ test('UAT harness and saved matrices select script validation without unrelated 
   assert.equal(plan.full, false)
   assert.deepEqual(plan.checks, ['test:scripts'])
   assert.deepEqual(plan.tests, [])
+})
+
+test('a state file selects its derived checks and every data test, with the slow ones narrowed', () => {
+  const plan = testPlan(['src/data/formulary/MD.json', 'src/data/formulary/CO.json', 'src/data/generated/guides/co-bph.json', 'src/data/generated/medications.json'])
+  assert.equal(plan.full, false)
+  assert.equal(plan.typecheck, false)
+  assert.deepEqual(plan.states, ['CO', 'MD'])
+  assert.equal(plan.checks[0], 'formulary:assemble')
+  for (const name of ['check:medications', 'priorities:check', 'top-drugs:check', 'build:seo:check', 'check:inventory']) assert.ok(plan.checks.includes(name), name)
+  assert.deepEqual(plan.nodeChecks, ['scripts/split-formulary.mjs --check'])
+  // formulary.test.ts holds validate() and the guide invariants
+  for (const name of ['formulary', 'cash', 'catalogMerges', 'readerNote', 'paRequest', 'medicationMap', 'medicationLookup', 'stateView', 'classPeers.data'])
+    assert.ok(plan.tests.includes(`src/lib/${name}.test.ts`), name)
+  assert.ok(plan.tests.includes('src/App.test.tsx'))
+  assert.ok(!plan.tests.includes('src/styles.test.ts'))
+})
+
+test('a code change beside a state file puts the slow tests back on every state', () => {
+  const states = (code) => testPlan(['src/data/formulary/MD.json', code]).states
+  assert.deepEqual(states('src/lib/paRequest.ts'), [])
+  assert.deepEqual(states('src/lib/stateView.test.ts'), [])
+  // neither of these reaches a slow test, so the data change alone decides
+  assert.deepEqual(states('src/data/pa-guidance.json'), ['MD'])
+  assert.deepEqual(testPlan(['src/data/formulary/MD.json', 'src/lib/cash.ts']).states, ['MD'])
+})
+
+test('cash, PA request and PA guidance select every test that imports them', () => {
+  for (const [path, target] of [['src/lib/cash.ts', 'src/lib/cash.ts'], ['src/lib/paRequest.ts', 'src/lib/paRequest.ts'], ['src/data/pa-guidance.json', 'src/data/pa-guidance.json']]) {
+    const plan = testPlan([path])
+    assert.equal(plan.full, false, path)
+    assert.equal(plan.typecheck, true, path)
+    assert.deepEqual(plan.states, [], path)
+    assert.deepEqual(plan.tests, testsImporting((f) => f === target), path)
+    assert.ok(plan.tests.includes('src/App.test.tsx'), path)
+  }
+  assert.ok(testPlan(['src/lib/paRequest.ts']).tests.includes('src/lib/stateView.test.ts'))
+  assert.ok(testPlan(['src/data/pa-guidance.json']).tests.includes('src/components/ResultCard.test.tsx'))
+})
+
+test('a label table or recorded fix runs the script tests only', () => {
+  const plan = testPlan(['scripts/data/label-sigs.json', 'scripts/data/review-fixes-2026-12-22-age-notes.json'])
+  assert.deepEqual([plan.full, plan.checks, plan.tests], [false, ['test:scripts'], []])
+  assert.deepEqual(testPlan(['scripts/data/cash-gaps.json']).tests, ['src/lib/cash.test.ts'])
 })

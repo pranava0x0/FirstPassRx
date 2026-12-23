@@ -12,6 +12,7 @@
 // --all-states: the payer's document is national (a Part D PDP, a national commercial PDL), so a
 // set written for one state's guide also applies to every other guide on the same topic where the
 // same payer lists the same exact drug string. Only use it for genuinely state-neutral documents.
+import './fresh-formulary.mjs'
 import { readFileSync } from 'node:fs'
 import { writeValidatedFormulary } from './write-formulary.mjs'
 

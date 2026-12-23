@@ -83,7 +83,8 @@ ledger below after every chunk.
 npm run validate-coverage   # national grid + payer-roster cross-check — run before scoping a batch
 npm test                    # count-floor + schema + cash gaps; pretest runs data:split --check
 npm run trace               # provenance: every line item resolves to a cited source
-npm run data:split          # regenerate generated/ chunks after editing formulary.json (commit them)
+npm run formulary:save      # only after a hand edit of formulary.json; the merge scripts save themselves
+npm run data:split          # assemble + regenerate generated/ chunks (commit them with src/data/formulary/)
 npm run archive-sources     # snapshot cited sources + manifest — run right after every merge
 ```
 

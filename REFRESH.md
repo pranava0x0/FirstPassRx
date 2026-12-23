@@ -6,8 +6,9 @@ A "refresh" here has two halves: **gathering/updating cells** (that's the projec
 
 > Project refresh playbook, read by the generic `data-refresh` skill (~/.claude/skills/data-refresh). Keep current: every refresh run appends learned patterns; structural pipeline changes get edited into the body.
 
-Root: `/Users/pranava/Projects/FirstPassRx`. Data: `src/data/formulary.json`
-(`{ meta, guides[] }`, one guide per region × therapeutic area, self-contained references).
+Root: the repository root. Data: `src/data/formulary/<ST>.json`, assembled into the gitignored
+`src/data/formulary.json` (`npm run formulary:assemble` after a pull; `npm run formulary:save` after a
+hand edit; `git add src/data/formulary/`) (`{ meta, guides[] }`, one guide per region × therapeutic area, self-contained references).
 The recurring ask this skill exists for: *"lots of missing goodrx and cost+ drugs info —
 check this when data refreshes."*
 

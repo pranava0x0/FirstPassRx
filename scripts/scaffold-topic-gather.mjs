@@ -9,6 +9,7 @@
 // Payers whose main document is the same file (a national list, a statewide PDL) share one job.
 // --fan-out copies each reviewed <dir>/docs/<key>.json to <dir>/<ST>/<payerId>.json for
 // merge-gather.mjs, and prints the merge command for every state whose jobs are all done.
+import './fresh-formulary.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 

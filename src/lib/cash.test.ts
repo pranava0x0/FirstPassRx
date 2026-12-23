@@ -190,6 +190,8 @@ describe('cash price coverage across the live formulary', () => {
     // (not ER): Cost Plus only carries the 200mg extended-release capsule, not the
     // immediate-release 50/75mg one; GoodRx pending for the same reason.
     const KNOWN_PRICE_UNAVAILABLE = [
+      // Brand Singulair: link only, so it never shows the generic price.
+      /singulair/i,
       /climara/i,
       // 2026-12-14: Airsupra (albuterol/budesonide) is brand-only; no cash price captured yet.
       /airsupra/i,
@@ -752,5 +754,68 @@ describe('alternative labels retain captured products and reject other strengths
     const name = 'dabigatran etexilate (generic Pradaxa) 75 mg / 110 mg / 150 mg capsules'
     expect(costPlusPrice(name, name)?.quantity).toContain('75mg')
     expect(costPlusUrl(name, name)).toContain('dabigatran-etexilate-mesylate-75mg')
+  })
+})
+
+// 2026-12-22: gout, leukotriene, glaucoma, MRA and dementia rules (Cost Plus only).
+describe('gout, leukotriene, glaucoma, MRA and dementia cash rules', () => {
+  it.each([
+    ['Allopurinol tablet', '100 mg', '30 tablets, 100mg'],
+    ['Allopurinol tablet', '300 mg', '30 tablets, 300mg'],
+    ['Latanoprost ophthalmic solution', '0.005%', '2.5 mL, 0.005% eye drops'],
+    ['Montelukast tablet', '10 mg', '30 tablets, 10mg'],
+    ['Spironolactone tablet', '25 mg', '30 tablets, 25mg'],
+    ['Donepezil tablet', '5 mg', '30 tablets, 5mg'],
+    ['Donepezil tablet', '10 mg', '30 tablets, 10mg'],
+    ['Galantamine extended-release capsule', '8 mg', '30 capsules, 8mg ER'],
+  ])('prices the preferred pick %s %s', (name, strength, quantity) => {
+    expect(costPlusPrice(name, strength)?.quantity).toBe(quantity)
+    expect(costPlusUrl(name, strength)).not.toBeNull()
+  })
+
+  it.each([
+    ['Montelukast sodium chewable tablet 4 mg', 'chewable'],
+    ['Montelukast oral granules in packet', 'granule'],
+    ['Donepezil HCl ODT (oral tablet dispersible)', 'disintegrating'],
+    ['Spironolactone oral suspension 25 mg/5 ml', 'suspension'],
+    ['Galantamine oral solution 4 mg/mL', 'solution'],
+    ['Rivastigmine transdermal patch', 'patches'],
+    ['Rivastigmine tartrate capsule', 'capsules'],
+    ['Galantamine HBr tablet 12 mg', 'tablets, 12mg'],
+  ])('%s is priced as its own form', (name, word) => {
+    expect(costPlusPrice(name, name)?.quantity).toContain(word)
+  })
+
+  it.each([
+    'Allopurinol 200 mg tablet',
+    'Xalatan (latanoprost)',
+    'Latanoprost emulsion (Xelpros)',
+    'Latanoprostene bunod solution (Vyzulta)',
+    'Bimatoprost ophthalmic solution',
+    'Zolymbus (bimatoprost, preservative free) 0.01%',
+    'Galantamine (dosage form not printed)',
+    'Galantamine tablet and oral solution',
+    'Rivastigmine capsules and patches generic',
+    'Memantine-donepezil ER capsule',
+    'Donepezil transdermal patch (Adlarity)',
+    'CaroSpir (spironolactone) suspension',
+  ])('%s gets no price', (name) => {
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(goodRxPrice(name, name)).toBeNull()
+  })
+})
+
+describe('a listing that names several glaucoma drugs', () => {
+  it('shows no single product price', () => {
+    expect(costPlusPrice('travoprost (generic), tafluprost, ZIOPTAN (tafluprost), ZOLYMBUS (bimatoprost)')).toBeNull()
+    expect(costPlusPrice('Tafluprost 0.0015% ophthalmic solution')).not.toBeNull()
+  })
+})
+
+describe('brand Singulair', () => {
+  it('is not priced as generic montelukast', () => {
+    for (const name of ['Singulair tablet', 'SINGULAIR oral tablet', 'Singulair (montelukast, brand)'])
+      expect(costPlusPrice(name), name).toBeNull()
+    expect(costPlusPrice('Montelukast sodium tablet 10 mg')).toEqual(expect.objectContaining({ quantity: '30 tablets, 10mg' }))
   })
 })

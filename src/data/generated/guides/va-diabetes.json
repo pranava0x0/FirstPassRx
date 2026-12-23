@@ -1322,7 +1322,7 @@
       "stepTherapy": null,
       "tier": "Generic tier · Medicaid formulary, no restrictions for adults (PA only if age <10)",
       "verification": "verified",
-      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026, updated 07/01/2026, doc SHP_MD_MEM_OMSC_230005), antidiabetics listings: 'metformin oral tablet 1,000 mg, 500 mg, 850 mg — Generic — PA for Age less than 10 year(s)' and 'metformin oral tablet extended release 24 hr — Generic — PA for Age less than 10 year(s)'. No brand metformin products (Glucophage, Fortamet, Glumetza, Riomet) appear anywhere in the document. Cross-checked against the statewide VA Cardinal Care Medicaid-Approved PDL (effective May 1, 2026).",
+      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026, updated 07/01/2026, doc SHP_MD_MEM_OMSC_230005), antidiabetics listings: 'metformin oral tablet 1,000 mg, 500 mg, 850 mg — Generic — PA for Age less than 10 year(s)' and 'metformin oral tablet extended release 24 hr — Generic — PA for Age less than 10 year(s)'. No brand metformin products (Glucophage, Fortamet, Glumetza, Riomet) appear anywhere in the document. Cross-checked against the statewide VA Cardinal Care Medicaid-Approved PDL (effective May 1, 2026). [Audit 2026-12-22: PA under age 10 is a conditional PA]",
       "sourceIds": [
         "sentara-community-formulary-2026q3"
       ],
@@ -1332,7 +1332,10 @@
       "restrictionSourceIds": [
         "sentara-community-formulary-2026q3"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-07-02",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true,
+      "preferredRestriction": "PA required only for patients under age 10"
     },
     {
       "payerId": "sentara-community",
@@ -1501,7 +1504,7 @@
       "stepTherapy": null,
       "tier": "Brand tier · Medicaid formulary, no PA for adults (QL applies)",
       "verification": "verified",
-      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL.",
+      "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026): 'JARDIANCE — Brand — PA for Age less than 10 year(s); QL' and 'FARXIGA — Brand — PA for Age less than 18 year(s); QL' — i.e., no PA for adults, quantity limit only. SGLT2-metformin combos Synjardy, Synjardy XR, and Xigduo XR are also listed (age-related PA only). Invokana, Steglatro, Brenzavvy, and generic dapagliflozin/empagliflozin appear nowhere in the document. Matches the statewide VA Cardinal Care PDL (May 1, 2026): Farxiga and Jardiance AL; QL. [Audit 2026-12-23: the Jardiance row prints PA for age under 10]",
       "sourceIds": [
         "sentara-community-formulary-2026q3",
         "sentara-community-va-cardinal-care-pdl-2026"
@@ -1513,7 +1516,10 @@
       "restrictionSourceIds": [
         "sentara-community-formulary-2026q3"
       ],
-      "lastReviewed": "2026-07-02"
+      "lastReviewed": "2026-07-02",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true,
+      "preferredRestriction": "PA for members under 10 years; quantity limit applies (Jardiance row, July-September 2026 formulary)."
     },
     {
       "payerId": "sentara-community",
@@ -3039,8 +3045,8 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "Farxiga (dapagliflozin)",
-          "note": "Tier 2, no PA; quantity limit applies",
+          "drug": "Dapagliflozin (generic of Farxiga)",
+          "note": "Tier 2, no PA; QL 1 per day (PDF p.68)",
           "sourceIds": [
             "sentara-commercial-formulary-2026q3"
           ]
@@ -3048,12 +3054,12 @@
       ],
       "paRequired": [
         {
-          "drug": "Generic dapagliflozin / empagliflozin",
+          "drug": "Generic empagliflozin",
           "sourceIds": [
             "sentara-commercial-formulary-2026q3"
           ],
           "outcome": "nonformulary",
-          "reason": "Non-formulary"
+          "reason": "Not listed: empagliflozin is printed only as brand Jardiance (PDF p.69)"
         },
         {
           "drug": "Invokana (canagliflozin)",
@@ -3083,7 +3089,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 · preferred brand, no PA (quantity limit only)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Health Employer Plans Standard Formulary (Large Group) PDF, July–September 2026 edition (updated 07/01/2026, doc SHP_MD_MEM_OMSC_230005), NON-INSULIN HYPOGLYCEMIC AGENTS section, document pp. 58–59: Jardiance and Farxiga are Tier 2 with a quantity limit only — no PA. Generic empagliflozin/dapagliflozin, Invokana, Steglatro, and Brenzavvy appear nowhere in the document.",
+      "verificationNote": "Read directly from the Sentara Health Employer Plans Standard Formulary (Large Group) PDF, July–September 2026 edition (updated 07/01/2026, doc SHP_MD_MEM_OMSC_230005), NON-INSULIN HYPOGLYCEMIC AGENTS section, document pp. 58–59: Jardiance and Farxiga are Tier 2 with a quantity limit only — no PA. Generic empagliflozin/dapagliflozin, Invokana, Steglatro, and Brenzavvy appear nowhere in the document. [Audit 2026-12-23: Sentara Standard Formulary PDF p.68-69: generic dapagliflozin is Tier 2 with a quantity limit; empagliflozin is printed only as Jardiance.]",
       "sourceIds": [
         "sentara-commercial-formulary-2026q3"
       ],

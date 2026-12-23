@@ -10,7 +10,7 @@ update the ledger at the bottom before stopping. Created 2026-10-21.
 - **At 15 minutes, stop starting new work.** Decide: can the unit in hand reach a green
   `npm test` + commit in the remaining 5? If yes, finish it. If no, write what's done to a
   scratch checkpoint (see "Checkpoints"), log the resume point in the ledger, and stop.
-- Never leave `src/data/formulary.json` half-merged. A guide merges whole or not at all
+- Never leave the dataset (`src/data/formulary/`, assembled into `formulary.json`) half-merged. A guide merges whole or not at all
   (`validate()` count-floor: every payer × active class needs a cell).
 
 ## Model roles
@@ -69,6 +69,12 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
    with `gh pr merge <n> --merge --delete-branch`, then
    `git fetch && git checkout -B burndown/rolling origin/main` for today's work. If a check fails or a reviewer requests
    changes, don't merge: fix it today or log why in the ledger. Never merge with `--admin`.
+   After any pull, merge or branch switch run `npm run formulary:assemble`, and commit data as
+   `git add src/data/formulary/` (a new state is a new file; `git commit -a` misses it and the push
+   check refuses). A branch from before the per-state split conflicts on `src/data/formulary.json`
+   (modify/delete). Bring its data over before resolving, never by taking the delete:
+   `git show <branch>:src/data/formulary.json > /tmp/theirs.json`, merge `main`, re-run the gather's
+   merge script or copy the changed guides into the assembled file, then `npm run formulary:save`.
 3. Read the ledger; take the first unchecked queue item (or resume the in-flight one).
 4. Do it. Commit at each green checkpoint.
 5. Before stopping: `npm test`, `npm run data:split` if data changed,
@@ -77,6 +83,27 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
    otherwise update its description with today's ledger line. Don't merge a PR younger than 3
    days; older ones merge at the start of the next run (step 2). Disclose models in the PR body per `~/Projects/CLAUDE.md` (no AI
    co-author trailers).
+
+## One commit per kind of change
+
+Reviewers go commit by commit and send each kind to the check that can judge it (user, 2026-12-22:
+reduce test and review time). Put the kind first in the subject and do not mix kinds in one commit.
+
+| Subject starts | What it holds | Review |
+|---|---|---|
+| `state:` | a state landing | `node scripts/audit-cells.mjs --state=XX` plus one reviewer |
+| `topic:` | a new topic across states | audit-cells per state plus one reviewer |
+| `records:` | corrections to existing records | the reviewer checks the flips in the digest against sources |
+| `sigs:` | label-sig rows and their replay | a label fact-check of the changed rows only |
+| `cash:` | price rules and snapshots | one reviewer over the rule hits that changed |
+| `code:` | app and script behaviour | one reviewer that runs the functions over the dataset |
+| `reader:` | `source_rows.py` and row floors | row counts and a few pages by eye |
+| `docs:` | docs and backlog only | none |
+
+Before review: `node scripts/review-digest.mjs --base=origin/main` goes in the PR body under
+"What changed in the data" ([how](review-digest.md)), with the audit-cells summary line of each
+touched state. No clinical reviewer when no record changed. During work, `npm run test:changed` runs
+the tests a scoped change needs; it is not the ship gate, `npm test` and `check:push` are.
 
 ## Queue (top = next)
 
