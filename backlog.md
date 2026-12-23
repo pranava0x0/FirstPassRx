@@ -28,6 +28,10 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
   of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
   **Impact: low to medium. Effort: low.**
+- **`formulary.json` is past GitHub's 50 MB warning.** (2026-12-22) 50.8 MB after batch 4; pushes
+  are refused at 100 MB, about 20 more states. Split the canonical file by state (the app already
+  loads chunks) or move it to a compact serialization, keeping one source of truth.
+  **Impact: high before the next several states. Effort: medium.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind the brand-over-generic flags
   on Ventolin HFA, Advair Diskus, Spiriva HandiHaler, Xeljanz and Myrbetriq; the starred
   Sunharbo "No PA" row kept as PA; haloperidol decanoate as the long-acting antipsychotic pick;
