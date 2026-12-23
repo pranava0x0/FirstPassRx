@@ -15,8 +15,11 @@ export function rowFacts(row) {
   let paText = ''
   if ('pa' in row) paText = row.pa ?? '' // MassHealth: PA status cell
   else {
-    const seg = segmentsOf(row.notes).find((s) => /^PA\b/.test(s) && s.length > 3)
-    if (seg) paText = seg
+    const segments = segmentsOf(row.notes)
+    const seg = segments.find((s) => /^PA\b/.test(s) && s.length > 3)
+    // Sentara Community: "PA; PA for age less than 6 years" is PA at every age plus an age rule.
+    if (seg && segments.includes('PA') && /^PA for age\b/.test(seg)) paText = 'PA'
+    else if (seg) paText = seg
     else {
       const note = String(row.notes ?? '')
       const written = note.match(/\bPrior Authorization required(?: for)?\b(.*)$/i)
@@ -74,6 +77,9 @@ function withoutSiblingStatement(clause) {
 // Keep claims about the named product separate from negation, brands and sibling products.
 export function affirmative(txt) {
   return String(txt ?? '')
+    // "Preferred/no-PA" negates like "no PA"; "(Tier 2 preferred brand)" is a tier label, not a claim about a brand.
+    .replace(/\b(no|without)-(?=(?:PA|ST)\b)/gi, '$1 ')
+    .replace(/\(\s*Tier \d+\s+(?:non-?)?preferred brand\s*\)/gi, ' ')
     .split(/[;.]/)
     .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
     .map(withoutSiblingStatement)
@@ -87,6 +93,12 @@ export const claimsPaFlagIn = (txt) => /\b(PA|prior auth\w*)\b/i.test(affirmativ
 export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(txt))
 // A limit on the daily count is not prior authorization for the product itself.
 export const claimsOnlyDoseLimitPa = (txt) => /\bPA only above \d+\/day\b/i.test(txt) && !claimsPaIn(String(txt).replace(/\bPA only above \d+\/day\b/gi, ' '))
+// "service authorization required under age 18 only" asks nothing of an adult.
+const ONLY_UNDER_AGE = /\b(?:service authorization|prior auth\w*|PA) (?:is )?required (?:for (?:members )?)?under (?:age )?\d+ only\b/gi
+export const claimsOnlyAgePa = (txt) => {
+  const rest = String(txt ?? '').replace(ONLY_UNDER_AGE, ' ')
+  return rest !== String(txt ?? '') && !claimsPaIn(rest) && !claimsStepIn(rest)
+}
 export const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
 // "Not listed as preferred" describes preference, not absence from the document.
 export const claimsAbsenceIn = (txt) => /\bnot (?:listed|printed|found)\b(?!\s+as\s+(?:a\s+)?(?:preferred|covered|non[ -]?preferred))|\bnot on (?:the )?(?:PDL|formulary|list)\b|\babsent from\b/i.test(String(txt ?? ''))

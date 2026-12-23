@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa } from '../audit-row-facts.mjs'
 
 test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
   for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
@@ -58,4 +58,21 @@ test('a daily-count PA is the only claim, or it is not', () => {
   assert.equal(claimsOnlyDoseLimitPa('On the state Optimal Dose List: PA only above 1/day may apply.'), true)
   assert.equal(claimsOnlyDoseLimitPa('PA required. PA only above 1/day of 10 mg'), false)
   assert.equal(claimsOnlyDoseLimitPa('Preferred, no PA'), false)
+})
+
+test('Sentara "PA; PA for age" is PA at every age; an age rule alone is age-limited', () => {
+  assert.equal(rowFacts({ notes: 'PA; PA for age less than 18 years; QL (1 EA per 1 day)', flags: ['PA', 'QL'] }).conditional, false)
+  assert.equal(rowFacts({ notes: 'PA for age less than 18 years', flags: ['PA'] }).ageCond, true)
+})
+
+test('a hyphenated negation and a brand tier label do not change what a note claims', () => {
+  assert.equal(claimsPaIn('Also listed no-PA (QL only)'), false)
+  assert.equal(claimsPaIn('PA + quantity limit (Tier 2 preferred brand).'), true)
+  assert.equal(claimsPaIn('Brand requires PA'), false)
+})
+
+test('an authorization asked only under an age is told apart from one asked of everyone', () => {
+  assert.equal(claimsOnlyAgePa('Service authorization required under age 18 only (PDL p.31).'), true)
+  assert.equal(claimsOnlyAgePa('Service authorization required for members under 18'), false)
+  assert.equal(claimsOnlyAgePa('PA required under age 18 only; step therapy for adults'), false)
 })

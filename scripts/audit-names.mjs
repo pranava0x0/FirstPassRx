@@ -36,10 +36,11 @@ export const oralGranules = (drug) => /\bgranules?\b/i.test(drug ?? '') && !/\b(
 /**
  * Spellings tried only when the names as written find no row at all: propionate is the fluticasone or
  * clobetasol a list means when it names no ester (furoate stays), and "mixed amphetamine salts" is
- * amphetamine-dextroamphetamine.
+ * amphetamine-dextroamphetamine. An ester a molecule is sold only as ("olmesartan medoxomil") may be left off.
  */
 export function looseCore(core) {
   const out = new Set(core)
+  for (const ester of ['medoxomil', 'cilexetil', 'etexilate', 'axetil']) if (out.size > 1) out.delete(ester)
   if (out.has('fluticasone') || out.has('clobetasol')) out.delete('propionate')
   if (out.has('amphetamine') && (out.has('salt') || out.has('mixed'))) {
     for (const word of ['salt', 'mixed']) out.delete(word)
