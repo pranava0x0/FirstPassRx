@@ -333,6 +333,36 @@ describe('FirstPassRx app', () => {
     expect(screen.queryByText(/Not covered yet/)).not.toBeInTheDocument()
   })
 
+  it('Back and Forward put back the guide, plan and class on By plan', async () => {
+    // A full link, so the first history entry is one nothing has rewritten.
+    const first = '?guide=ma-inhalers&plan=mgb&class=ics'
+    window.history.replaceState(null, '', '/' + first)
+    const user = userEvent.setup()
+    render(<App />)
+    const plan = () => screen.getByLabelText(/select insurance plan/i) as HTMLSelectElement
+    // One change of State, so one new history entry.
+    await user.selectOptions(screen.getByLabelText(/^State$/), 'MD')
+    await waitFor(() => expect(window.location.search).toContain('guide=md-inhalers'), { timeout: 30000 })
+    const other = plan().options[1]!.value
+    fireEvent.change(plan(), { target: { value: other } })
+    await waitFor(() => expect(window.location.search).toContain(`plan=${other}`))
+    const second = window.location.search
+    const entries = window.history.length
+
+    act(() => window.history.back())
+    await waitFor(() => expect(plan().value).toBe('mgb'), { timeout: 30000 })
+    expect(selectedText(/^State$/)).toMatch(/Massachusetts/)
+    expect(selectedText(/^Condition$/)).toMatch(/Inhalers/)
+    expect(screen.getByRole('tab', { selected: true })).toHaveAttribute('id', 'tab-ics')
+    expect(window.location.search).toBe(first)
+
+    act(() => window.history.forward())
+    await waitFor(() => expect(plan().value).toBe(other), { timeout: 30000 })
+    expect(selectedText(/^State$/)).toMatch(/Maryland/)
+    expect(window.location.search).toBe(second)
+    expect(window.history.length).toBe(entries)
+  }, 60000)
+
   it('keeps the plan and class in the URL and restores them from a shared link', async () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
