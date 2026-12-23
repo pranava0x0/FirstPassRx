@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
 import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW } from './medicationLookup'
 import {
   coverageDenied,
@@ -123,6 +123,16 @@ function plainTablet(names: readonly string[], key: string): string | undefined 
     if (forms.join(' ') === '~po') plain = name
   }
   return plain
+}
+
+/** The words of a product key that name the drug, with the dose forms left out. */
+const drugWords = (name: string) =>
+  productKey(name, aliases).split(' ').filter((w) => !w.startsWith('~') && !KEEP_FORM.has(w)).join(' ')
+
+/** The same drug in its other forms (liquid, ER, injection), for a link that opened one of them. */
+export function otherForms(names: readonly string[], med: string): string[] {
+  const drug = drugWords(med)
+  return names.filter((n) => n !== med && drugWords(n) === drug).sort((a, b) => a.localeCompare(b))
 }
 
 /**

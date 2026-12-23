@@ -11,6 +11,7 @@ import {
   buildMedMap,
   guidesToLoad,
   outcomeTable,
+  otherForms,
   resolveMed,
   stateOutcomes,
   statesWithOutcome,
@@ -452,6 +453,8 @@ export function MedicationMap() {
     const s = map?.states.find((x) => x.stateCode === code)
     if (s?.allPreferred) setCelebrate((c) => ({ code, n: c.n + 1 }))
   }
+  // A link that did not name an entry exactly may have meant another form of it, so say what opened.
+  const siblings = !picked && med && med !== query.trim() ? otherForms(names, med) : []
   const quick = QUICK_PICKS.map((q) => resolveMed(names, q)).filter((q): q is string => !!q)
 
   return (
@@ -474,6 +477,16 @@ export function MedicationMap() {
               </button>
             ))}
           </p>
+          {siblings.length > 0 && (
+            <p className="med-quick">
+              Showing {med}. Also listed:{' '}
+              {siblings.map((name) => (
+                <button key={name} type="button" onClick={() => choose(name, stateCode)}>
+                  {name}
+                </button>
+              ))}
+            </p>
+          )}
           {!med ? (
             query && !picked ? (
               <p role="status">No single medication matches “{query}”. Pick one from the list.</p>
