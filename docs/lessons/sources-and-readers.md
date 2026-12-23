@@ -22,8 +22,8 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   fetch before concluding the source is unreachable.
 - **Run `npm run archive-sources` after every gather-and-merge cycle, not just when convenient.**
   `scripts/archive-sources.mjs` already exists (committed 2026-07-06) and does exactly what a future
-  session needs: fetches every cited reference URL with a browser UA, saves raw bytes to `sources/`
-  (gitignored — keeps binaries out of git), and commits a `sources/manifest.json` provenance entry
+  session needs: fetches every cited reference URL with a browser UA, saves raw bytes to `sources/`,
+  and commits a `sources/manifest.json` provenance entry
   (url, sha256, http status, content-type, size, first_archived/last_verified) keyed for drift
   detection. It was forgotten for 3 consecutive multi-topic merges (MD, VA, MA shipped 2026-07-07
   with zero new archive entries) before a user reminder caught the gap — running it afterward
@@ -188,3 +188,8 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   "propionate" everywhere and adding "SL" to the noise words passed every test and moved dozens of
   OK checks across states to AMBIGUOUS. Run every state into two folders, compare each check, and
   make a looser spelling a fallback for names that find no row at all.
+- **A file in `sources/` can serve many ids, under another id's name (2026-12-23).** One formulary
+  cited by 30 ids was stored 30 times (1.9 GB of copies). Now there is one tracked file per sha256:
+  find a document through `saved_path` in the manifest, never by building `sources/<id>.<ext>`.
+  `source-store.mjs` registers a known hash against the existing file, and its test fails on two
+  files with one hash. Git history still holds the old copies.
