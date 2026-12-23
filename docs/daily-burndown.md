@@ -1,8 +1,8 @@
 # Daily burndown: the 5 PM run
 
 A scheduled session runs this file every day at 17:00 local time in the **main checkout**
-(`/Users/pranava/Projects/FirstPassRx`). Read it top to bottom, do one unit from the queue, and
-update the ledger at the bottom before stopping. Created 2026-10-21.
+(not a worktree). Read it top to bottom, do one unit from the queue, and
+append a line to `docs/daily-burndown-ledger.md` before stopping. Created 2026-10-21.
 
 Start a fresh session per batch from `backlog.md`, not one session through many compactions (context averaged over 260K tokens a call).
 

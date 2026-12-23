@@ -614,7 +614,7 @@ decisions to reuse verbatim when authoring each guide's `classes` array (mirrors
   topics-2026-07-25/` checkpoint was NOT available in this session's worktree — gitignored
   checkpoints only live in the worktree that wrote them (per the existing CLAUDE.md scar tissue),
   and this session started in a fresh worktree. It was NOT lost, though: the checkpoint was still
-  sitting on disk in the **main checkout** (`/Users/pranava/Projects/FirstPassRx/data-gathering/`,
+  sitting on disk in the **main checkout** (its `data-gathering/` folder,
   not the worktree), because that gather was run directly against the main checkout back on
   2026-07-25. Recovered all 68 files from there — zero new agent calls, exactly as this ledger
   assumed, just from a different path than expected. **Lesson for future sessions**: when a
