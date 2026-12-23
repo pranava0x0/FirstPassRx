@@ -194,6 +194,13 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
   [roster](docs/research/states-roster-2026-11-22.json). Added 2026-11-22.
 ## Medium
 
+- **Virginia Medicaid leftovers from the PR 61 record review.** (2026-12-23) Hydroxyzine shows no
+  PA on the Aetna, Sentara and UnitedHealthcare benzodiazepine records, but the audit reads a PA row
+  for it (p. 16); fix with the alternative-only picks. Fee-for-service rows for classes the PDL does
+  not cover are `partial` with no status of their own. Re-read the fee-for-service DOAC note that is
+  `verified` with "confirm" wording. The fee-for-service lisinopril pick carries the Zestril brand
+  name, which the PDL does not prefer. **Impact: medium. Effort: low.**
+
 - **Constipation / IBS-C guide** (2026-12-22). Linzess ranks in the top generic-shortlist brands and no guide covers it.
 
 - **(low, 2026-12-22) Tab build-out leftovers** (`docs/pharmacy-questions.md`; review reports were in

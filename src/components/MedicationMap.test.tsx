@@ -15,11 +15,22 @@ vi.mock('../lib/formulary', async (importOriginal) => {
     guideOptions: actual.guideOptions.filter((g) => g.id === 'va-hiv'),
     loadGuideView: async (id: string) => {
       const guide = await actual.loadGuideView(id)
-      return statusFixture.verification ? actual.buildGuideView({
+      if (!statusFixture.verification) return guide
+      // The star tests need Biktarvy to be every plan's pick with no barrier; UnitedHealthcare's real pick is
+      // Dovato, with Biktarvy behind PA.
+      const biktarvy = guide.records.find((r) => r.classId === 'hiv-art' && r.preferredAgent.brand === 'Biktarvy')!.preferredAgent
+      return actual.buildGuideView({
         ...guide,
-        // The star tests need every pick barrier-free; UnitedHealthcare's real Biktarvy pick needs PA.
-        records: guide.records.map((r) => ({ ...r, verification: statusFixture.verification!, preferredPaRequired: false, preferredRestriction: '' })),
-      }) : guide
+        records: guide.records.map((r) => ({
+          ...r,
+          verification: statusFixture.verification!,
+          preferredPaRequired: false,
+          preferredRestriction: '',
+          ...(r.payerId === 'uhc-community' && r.classId === 'hiv-art'
+            ? { preferredAgent: biktarvy, paRequired: r.paRequired.filter((x) => !x.drug.startsWith('Biktarvy')) }
+            : {}),
+        })),
+      })
     },
   }
 })
@@ -38,13 +49,13 @@ it('deep-links ?med=dovato and opens Virginia with Aetna, cash price and copay c
   render(<MedicationMap />)
   const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
   expect(window.location.search).toContain('med=Dovato')
-  expect(within(panel).getByText(/Covered, no PA on 9 of 9 · not the preferred pick/)).toBeVisible()
+  expect(within(panel).getByText(/Covered, no PA on 9 of 9 · preferred pick on 1$/)).toBeVisible()
   expect(within(panel).getByText('Aetna (commercial, Advanced Control Plan)')).toBeVisible()
   expect(within(panel).getByRole('link', { name: /GoodRx: \$3,223 for 30 tablets/ })).toHaveAttribute('href', 'https://www.goodrx.com/dovato')
   expect(within(panel).getByRole('link', { name: /ViiVConnect Copay Program/ })).toBeVisible()
   // Virginia is spelled out on the tile's accessible name, not a bare code.
   expect(screen.getByRole('button', { name: /^Virginia: Covered, no PA/ })).toBeVisible()
-  // Not the preferred pick in Virginia: no celebration.
+  // The preferred pick on only one Virginia plan: no celebration.
   expect(document.querySelector('.confetti')).toBeNull()
 })
 
@@ -93,9 +104,9 @@ it('shows the decision deadline beside each PA barrier, and nothing beside a pla
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }))
   render(<MedicationMap />)
   const panel = (await screen.findByRole('heading', { name: 'Virginia (VA)', level: 3 }, { timeout: 30000 })).closest('section')!
-  // Three Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
+  // Two Virginia Medicaid plans need PA: the federal Medicaid clock sits beside each, with its citation.
   const deadlines = await within(panel).findAllByTestId('pa-decision-deadline', undefined, { timeout: 30000 })
-  expect(deadlines.length).toBeGreaterThanOrEqual(3)
+  expect(deadlines.length).toBeGreaterThanOrEqual(2)
   expect(deadlines[0]).toHaveTextContent(/Decision deadline:/)
   expect(within(deadlines[0]!).getByRole('link')).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
   // No second, generic commercial line where no rule applies.
