@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -58,7 +58,7 @@ const NOISE = new Set(
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
     'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
-    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d').split(' '),
+    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -307,12 +307,23 @@ function evalRow(claim, r, ctx = {}) {
     if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
     return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
   }
+  // Virginia's Medicaid PDL (p.1): "Non-preferred drugs require a SA". An MCO export names that tier
+  // without setting its own PA flag on the product.
+  if (ctx.layout === 'formularynavigator-json' && r.row.tier === 'State PDL Non-Preferred' && !f.hasPa && !f.step) {
+    if (claim.expect === 'pa') return { status: 'OK', reason: 'State PDL non-preferred: service authorization required by the statewide PDL' }
+    if (claim.expect === 'covered-nopa') return { status: 'FLAG_MISMATCH', reason: 'record says no PA; the row is State PDL non-preferred, which needs service authorization' }
+  }
   if (claim.expect === 'pa' || claim.expect === 'step') {
     if (!f.hasPa && !f.step && ctx.brandish && f.brandPaMarker) return { status: 'OK', reason: "brand requires PA ('#': A-rated generic payable)" }
     // UHC commercial PDL key (p.5): tier E "may be excluded from coverage or subject to Prior
     // Authorization in Connecticut, New Jersey and New York". In those states an E row backs a PA claim.
     if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'uhc-commercial-mupdf' && r.row.tier === 'E' && UHC_E_PA_STATES.has(ctx.stateCode))
       return { status: 'OK', reason: `UHC tier E: PA or exclusion in ${ctx.stateCode} per the PDL key` }
+    if (!f.hasPa && !f.step && ctx.genericOfRow && f.genericNonPreferred) return { status: 'OK', reason: 'bold brand: the list makes its generic non-preferred' }
+    // Connecticut's dose limits sit on a separate Optimal Dose List, not on the PDL row.
+    if (claim.expect === 'pa' && !f.hasPa && !f.step && ctx.layout === 'connecticut-pdl-mupdf' && claimsOnlyDoseLimitPa(txt))
+      return { status: 'OK', reason: 'listed with no PA; the daily-count PA the record states is not printed on this list' }
+    if (!f.hasPa && !f.step && f.classCriteria) return { status: 'AMBIGUOUS', reason: 'the class heading has clinical criteria or step therapy; read the source to confirm it applies' }
     if (!f.hasPa && !f.step) return { status: 'FLAG_MISMATCH', reason: `record says ${claim.expect === 'pa' ? 'PA' : 'step therapy'}; source row shows no PA/ST` }
     if (f.ageCond && !saysAge(txt)) return { status: 'AGE_QUALIFIED', reason: `source PA is age-limited ("${f.paText.slice(0, 90)}") but record states PA without an age` }
     if (f.qtyCond && !saysQty(txt)) return { status: 'AMBIGUOUS', reason: `source PA is quantity-conditional ("${f.paText.slice(0, 90)}")` }
@@ -425,7 +436,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
 
   const perTarget = []
   for (const res of foundAll) {
-    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish, layout: src.layout, stateCode }), row: slimRow(r, src) }))
+    const verdicts = res.rows.map(({ r, src }) => ({ ...evalRow(claim, r, { brandish, layout: src.layout, stateCode, genericOfRow: res.via === 'alias' && /\bgeneric\b/i.test(drug) }), row: slimRow(r, src) }))
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
@@ -445,9 +456,14 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   check.reason = top.reason
   const notFound = results.filter((x) => !x.rows.length && x.via === 'primary')
   // A multi-product string where some products have no source row is not "OK": flag it for review.
-  if (notFound.length && check.status === 'OK') {
+  // "Eletriptan (generic of Relpax)" is answered by the brand row alone, and only that product is.
+  const brandRows = new Set(perTarget.filter((p) => p.verdicts.every((v) => v.reason.startsWith('bold brand'))).map((p) => p.name))
+  const products = drug.split(/(?:\s+(?:and|or|plus)\s+|\s*[;,+]\s*|\s+\/\s+)(?![^()]*\))/i).map((part) => parseTargets(part))
+  const unanswered = notFound.filter((x) => !products.some((p) =>
+    p.primary.some((t) => t.label === x.target.label) && p.fallback.some((t) => brandRows.has(t.label))))
+  if (unanswered.length && check.status === 'OK') {
     check.status = 'AMBIGUOUS'
-    check.reason = `partial match: no source row for ${notFound.map((x) => x.target.label).join(', ')}`
+    check.reason = `partial match: no source row for ${unanswered.map((x) => x.target.label).join(', ')}`
   }
   if (claim.expect === 'absent' && check.status === 'FLAG_MISMATCH') check.reason = 'record says not on list, but a source row lists it'
   return check

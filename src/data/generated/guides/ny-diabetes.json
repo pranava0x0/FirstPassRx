@@ -226,6 +226,15 @@
       "url": "https://fm.formularynavigator.com/FBO/143/2026_Select_3_Tier_NY_ABS_IND.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-10-21"
+    },
+    {
+      "id": "ny-medicaid-pdl-2026-10-22",
+      "label": "NYRx Preferred Drug List (revised 2026-10-22)",
+      "publisher": "NYRx, the Medicaid Pharmacy Program (Prime Therapeutics for NY State DOH)",
+      "type": "gov",
+      "url": "https://newyork.fhsc.com/downloads/providers/NYRx_PDP_PDL.pdf",
+      "accessed": "2026-11-03",
+      "effectiveDate": "2026-10-22"
     }
   ],
   "glossary": [
@@ -511,13 +520,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "Farxiga (dapagliflozin, brand)",
-          "note": "preferred under BLTG, no PA",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
           "drug": "Synjardy / Synjardy XR (empagliflozin/metformin)",
           "note": "preferred, no PA - combination product",
           "sourceIds": [
@@ -537,17 +539,16 @@
           "sourceIds": [
             "ny-medicaid-diabetes-source-2026-07"
           ]
+        },
+        {
+          "drug": "dapagliflozin (generic Farxiga)",
+          "note": "Preferred, no PA (p.37, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
         }
       ],
       "paRequired": [
-        {
-          "drug": "dapagliflozin (generic Farxiga)",
-          "outcome": "pa",
-          "reason": "not on NYRx's preferred list generic; brand Farxiga is preferred instead under BLTG",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
         {
           "drug": "dapagliflozin/metformin (generic Xigduo XR)",
           "outcome": "pa",
@@ -595,31 +596,39 @@
           "sourceIds": [
             "ny-medicaid-diabetes-source-2026-07"
           ]
+        },
+        {
+          "drug": "Farxiga (dapagliflozin, brand)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.37, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (Tier 1) - no PA required when prescribed per FDA labeling",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section VI. Endocrine and Metabolic Agents, 'Sodium Glucose Co-Transporter 2 (SGLT2) Inhibitors' subsection, page 36 of 85, revision date June 4, 2026. Preferred column verbatim: 'Farxiga BLTG, Jardiance, Synjardy, Synjardy XR, Trijardy XR, Xigduo XR BLTG'; non-preferred column verbatim: 'dapagliflozin (gen Farxiga), dapagliflozin/metformin (gen Xigduo XR), Inpefa, Invokamet, Invokamet XR, Invokana, Segluromet, Steglatro'. No CC/F-Q-D flag attached to this subsection heading, confirming no class-wide restriction beyond the standard preferred/non-preferred PA split; Jardiance is the sole preferred empagliflozin monotherapy product (no generic equivalent exists yet), so it is the top pick over BLTG-preferred-but-generic-available dapagliflozin brand Farxiga.",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, p.37. Preferred: dapagliflozin (generic Farxiga), Jardiance, Synjardy, Synjardy XR, Trijardy XR, Xigduo XR (BLTG). Not preferred (PA): dapagliflozin/metformin, Farxiga, Inpefa, Invokamet, Invokamet XR, Invokana, Segluromet, Steglatro. [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "ny-medicaid",
       "classId": "insulin",
       "preferredAgent": {
-        "inn": "insulin glargine-YFGN (basal) / insulin aspart (rapid)",
-        "brand": "Basaglar / Novolog",
+        "inn": "insulin glargine-YFGN (basal) / insulin lispro (rapid)",
+        "brand": null,
         "genericAvailable": true,
-        "strength": "insulin glargine-YFGN 100 units/mL; insulin aspart 100 units/mL",
+        "strength": "insulin glargine-YFGN 100 units/mL; insulin lispro 100 units/mL",
         "sig": "Type 2 diabetes, insulin-naive: start up to 10 units (or 0.2 units/kg) subcutaneously once daily at the same time each day, then adjust to fasting glucose. Type 1: about one-third of the total daily insulin dose, with a mealtime insulin (label).",
         "sigShort": "up to 10 units SC QD, titrate",
         "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
@@ -631,34 +640,6 @@
         {
           "drug": "Lantus Solostar (insulin glargine, brand, long-acting)",
           "note": "preferred, no PA - vial formulation",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "insulin degludec vial/pen (generic Tresiba, long-acting)",
-          "note": "preferred, no PA",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "insulin glargine max solostar (generic Toujeo Max Solostar, long-acting concentrated)",
-          "note": "preferred, no PA",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "insulin glargine solostar (generic Toujeo Solostar, long-acting concentrated)",
-          "note": "preferred, no PA",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "insulin lispro vial/pen (generic Humalog U100, rapid-acting)",
-          "note": "preferred, no PA",
           "sourceIds": [
             "ny-medicaid-diabetes-source-2026-07"
           ]
@@ -690,6 +671,20 @@
           "sourceIds": [
             "ny-medicaid-diabetes-source-2026-07"
           ]
+        },
+        {
+          "drug": "Humalog Jr. 100 U/mL Kwikpen (rapid-acting pediatric)",
+          "note": "Preferred, no PA (p.37, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "Humalog 100 U/mL vial/pen/cartridge (brand, rapid-acting)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "note": "Preferred, no PA (p.37, revised 2026-10-22)"
         }
       ],
       "paRequired": [
@@ -728,17 +723,17 @@
         {
           "drug": "Toujeo Solostar / Toujeo Max Solostar (brand, long-acting)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand; generic equivalents are preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.36, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
         },
         {
           "drug": "Tresiba (brand, long-acting)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand; generic insulin degludec is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.36, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
         },
         {
@@ -790,19 +785,11 @@
           ]
         },
         {
-          "drug": "Humalog Jr. 100 U/mL Kwikpen (rapid-acting pediatric)",
+          "drug": "Humalog 100 U/mL Tempo (brand, rapid-acting)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand device; generic insulin lispro junior is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.37, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
-          ]
-        },
-        {
-          "drug": "Humalog 100 U/mL vial/pen/cartridge/Tempo (brand, rapid-acting)",
-          "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand; generic insulin lispro is preferred instead",
-          "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
         },
         {
@@ -840,26 +827,58 @@
         {
           "drug": "Novolog cartridge/vial/FlexPen (brand, rapid-acting)",
           "outcome": "pa",
-          "reason": "not on NYRx's preferred list brand; generic insulin aspart is preferred instead",
+          "reason": "Not preferred on NYRx PDL: PA required (p.37, revised 2026-10-22)",
           "sourceIds": [
-            "ny-medicaid-diabetes-source-2026-07"
+            "ny-medicaid-pdl-2026-10-22"
           ]
+        },
+        {
+          "drug": "insulin degludec vial/pen (generic Tresiba, long-acting)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.36, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "insulin glargine max solostar (generic Toujeo Max Solostar, long-acting concentrated)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.36, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "insulin glargine solostar (generic Toujeo Solostar, long-acting concentrated)",
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.36, revised 2026-10-22)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ]
+        },
+        {
+          "drug": "insulin aspart cartridge/vial/pen (generic Novolog, rapid-acting)",
+          "sourceIds": [
+            "ny-medicaid-pdl-2026-10-22"
+          ],
+          "outcome": "pa",
+          "reason": "Not preferred on NYRx PDL: PA required (p.37, revised 2026-10-22)"
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (Tier 1) - no PA required for preferred generic/authorized-generic products",
       "verification": "verified",
-      "verificationNote": "Read directly from the NYRx PDP PDL PDF, Section VI. Endocrine and Metabolic Agents, three consecutive subsections 'Insulin – Long-Acting', 'Insulin – Mixes', and 'Insulin – Rapid-Acting', pages 35-36 of 85, revision date June 4, 2026. Long-Acting preferred column verbatim: 'insulin glargine-YFGN, Lantus Solostar vial, insulin degludec vial/pen (gen Tresiba), insulin glargine max solostar (gen Toujeo Max Solostar), insulin glargine solostar (gen Toujeo Solostar)'; non-preferred: 'Basaglar, Basaglar Tempo, Rezvoglar, Semglee-YFGN vial/pen, Toujeo Solostar, Toujeo Max Solostar, Tresiba'. Mixes preferred: 'Humalog Mix 50/50 pen, insulin lispro 75/25 mix pen (gen Humalog Mix), insulin aspart prot/insulin aspart vial/pen (gen Novolog Mix)'; non-preferred: 'Humalog Mix 75/25 pen/vial, Novolog Mix vial/pen'. Rapid-Acting preferred: 'insulin aspart cartridge/vial/pen (gen Novolog), insulin lispro vial/pen (gen Humalog U100), insulin lispro junior (gen Humalog Jr.)'; non-preferred: 'Admelog, Afrezza, Apidra, Fiasp Penfill/FlexTouch/Pumpcart/vial, Humalog Jr. 100 U/mL Kwikpen, Humalog 100 U/mL vial/pen/cartridge/Tempo, Humalog 200 U/mL, Kirsty, Lyumjev, Lyumjev Tempo, Merilog Solostar/vial, Novolog cartridge/vial/FlexPen'. This class is genuinely brand-specific per the task's own framing note; NYRx confirms preference for the authorized-generic/interchangeable-biosimilar glargine and generic aspart/lispro products over their reference brands.",
+      "verificationNote": "Read against the NYRx PDL revised 2026-10-22, pp.36-37. Preferred long-acting: insulin glargine-YFGN, Lantus. Preferred rapid-acting: Humalog 100 U/mL vial, pen, cartridge and Jr. Kwikpen, insulin lispro, insulin lispro junior. Preferred mixes: Humalog Mix 50/50, insulin lispro 75/25, insulin aspart protamine/aspart. Basaglar, degludec, Tresiba, Toujeo and its generics, Semglee, insulin aspart and Novolog are not preferred (PA). [Audit 2026-12-23: NYRx PDL revised 2026-10-22 moved or lists these products in the other column (page rendered and read)]",
       "sourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "coverageSourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
       "restrictionSourceIds": [
-        "ny-medicaid-diabetes-source-2026-07"
+        "ny-medicaid-pdl-2026-10-22"
       ],
-      "lastReviewed": "2026-07-06"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "ny-excellus-bcbs",

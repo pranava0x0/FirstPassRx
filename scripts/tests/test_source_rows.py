@@ -108,6 +108,18 @@ class FormularyNavigatorJson(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'conflicting coverage.*00000000001'):
             P.extract_formulary_json(self.payload([first, {**alias, 'prior_authorization': True}]), 'Fixture')
 
+    def test_json_flags_both_readings_of_a_listed_contradictory_export(self) -> None:
+        first = json.loads(self.payload())['Drug_Information'][0]
+        other = {**first, 'drug_tier': 'State PDL Non-Preferred', 'quantity_limit': False}
+        clean = {**first, 'ndc': '00000000002', 'ndc_label_name': 'Untouched Tablet'}
+        rows, stats = P.extract_formulary_json(self.payload([first, other, clean]), 'Fixture', flag_conflicts=True)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual([r.get('requiresPolicyReview', False) for r in rows], [True, True, False])
+        self.assertEqual(stats['conflicting_ndcs'], ['00000000001'])
+        many = [{**item, 'ndc': f'{n:011d}'} for n in range(P.MAX_CONTRADICTORY_NDCS + 1) for item in (first, other)]
+        with self.assertRaisesRegex(ValueError, 'conflicting coverage'):
+            P.extract_formulary_json(self.payload(many), 'Fixture', flag_conflicts=True)
+
     def test_json_rejects_wrong_profile_missing_empty_or_malformed_fields(self) -> None:
         with self.assertRaisesRegex(ValueError, 'profile'):
             P.extract_formulary_json(self.payload(), 'Another plan')
@@ -2224,6 +2236,131 @@ class NewMexicoPdl(unittest.TestCase):
                              (table, '')]:
             with self.assertRaises(ValueError):
                 P.newmexico_rows(bad, section, 26)
+
+
+class ConnecticutPdl(unittest.TestCase):
+    """Cells of one column as (text, bold, fill), in the 2026-11-11 Connecticut Medicaid PDL's shapes."""
+
+    def column(self, *cells: tuple) -> 'P.ConnecticutState':
+        state = P.ConnecticutState()
+        P.parse_connecticut_cells(list(cells), state, 1)
+        return state
+
+    def test_every_listed_product_is_preferred_and_bold_marks_a_non_preferred_generic(self) -> None:
+        state = self.column(
+            ('COPD AGENTS', True, P.CT_GREY),
+            ('SPIRIVA HANDIHALER (INHALATION) (not RESPIMAT)', True, None),
+            ('STIOLTO RESPIMAT (INHALATION)*', False, None),
+            ('EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA) (ORA', False, None))
+        spiriva, stiolto, cut = state.rows
+        self.assertEqual(spiriva['drug'], 'SPIRIVA HANDIHALER (INHALATION)')
+        self.assertIn('not RESPIMAT', spiriva['notes'])
+        self.assertTrue(spiriva['genericNonPreferred'])
+        self.assertNotIn('genericNonPreferred', stiolto)
+        self.assertEqual(stiolto['drug'], 'STIOLTO RESPIMAT (INHALATION)')
+        self.assertEqual(cut['drug'], 'EMTRICITABINE / RILPIVIRINE / TENOFOVIR TABLET (COMPLERA)')
+        self.assertEqual({r['status'] for r in state.rows}, {'Preferred'})
+        self.assertEqual([r['flags'] for r in state.rows], [[], [], []])
+
+    def test_headings_span_cells_and_notices_reach_only_their_rows(self) -> None:
+        state = self.column(
+            ('CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST', True, P.CT_GREY),
+            ('AGENTS', True, P.CT_GREY),
+            ('All agents require Clinical PA', False, P.CT_BLUE),
+            ('LIPOTROPICS, OTHER', True, P.CT_GREY),
+            ('*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('***PCSK9i MEDICALLY NECESSARY PA FORM***', True, None),
+            ('PRALUENT PEN (SUBCUTANE.)', False, None),
+            ('REPATHA SYRINGE (SUBCUTANE.)', False, None),
+            ('ANALGESICS, NARCOTICS SHORT', True, P.CT_GREY),
+            ('*** OPIOIDS MAY REQUIRE MEDICALLY NECESSARY PRIOR AUTHORIZATION***', True, None),
+            ('TRAMADOL 50 MG TABLET (ORAL)', False, None))
+        self.assertEqual(state.empty_classes,
+                         ['CYTOKINE & CAM ANTAGONISTS - IL-17 ANTAGONIST AGENTS: All agents require Clinical PA'])
+        praluent, repatha, tramadol = state.rows
+        self.assertEqual((praluent['section'], praluent['flags'], praluent['notes']), ('LIPOTROPICS, OTHER', [], 'Preferred'))
+        self.assertEqual(repatha['flags'], ['PA'])
+        self.assertEqual(tramadol['flags'], [])
+        self.assertIn('; PA may be required above', tramadol['notes'])
+
+    def test_unknown_colour_and_a_product_above_any_heading_stop_the_run(self) -> None:
+        for cell in (('LISINOPRIL TABLET (ORAL)', False, None), ('ACE', True, (0.1, 0.2, 0.3))):
+            with self.assertRaisesRegex(ValueError, 'Connecticut PDL p.1'):
+                self.column(cell)
+
+    def test_a_span_belongs_to_the_cell_it_starts_in(self) -> None:
+        cells = [[(0.0, 0.0, 100.0, 10.0), (100.0, 0.0, 200.0, 10.0)]]
+        spans = [(2.0, 1.0, 130.0, 9.0, 'A LONG NAME (ORA', 'Arial', 7.0),
+                 (102.0, 1.0, 150.0, 9.0, 'NEXT COLUMN', 'Arial-BoldMT', 7.0)]
+        columns, placed = P.connecticut_columns(cells, spans, [(100.0, 0.0, 200.0, 10.0, P.CT_BLUE)])
+        self.assertEqual(columns, [[('A LONG NAME (ORA', False, None)], [('NEXT COLUMN', True, P.CT_BLUE)]])
+        self.assertEqual(placed, 2)
+
+
+class NyrxPdl(unittest.TestCase):
+    """Fixture modelled on pp.36, 59 and 60 of the 2026-10 NYRx PDL."""
+
+    def test_columns_wraps_headings_and_marks(self) -> None:
+        def sp(x0: float, y: float, text: str, bold: bool = False, size: float = 11.0, color: int = 0,
+               x1: float = 0.0) -> tuple:
+            return (x0, y, x1 or x0 + 5 * len(text), y + size, text,
+                    'Arial-BoldMT' if bold else 'ArialMT', size, color)
+        spans = [
+            sp(250, 100, 'Corticosteroid/Beta2 Combinations', bold=True, size=12),
+            sp(532, 99, 'CC', bold=True, size=8, color=P.NYRX_RED),
+            sp(40, 122, 'Symbicort'), sp(86, 120, 'BLTG', size=7, color=P.NYRX_RED),
+            sp(222, 122, 'Breo Ellipta'), sp(222, 140, 'budesonide/formoterol (generic'), sp(232, 154, 'Symbicort)'),
+            sp(260, 200, 'Insulin Agents', bold=True, size=12),
+            sp(40, 220, 'insulin lispro'), sp(105, 218, 'CC', size=7, color=P.NYRX_RED),
+        ]
+        state = P.NyrxState()
+        P.parse_nyrx_spans(spans, (38, 220, 400), state, 4)
+        rows = {r['drug']: r for r in P.nyrx_rows(state.items)}
+        self.assertEqual(list(rows), ['Symbicort', 'Breo Ellipta', 'budesonide/formoterol (generic Symbicort)',
+                                      'insulin lispro'])
+        self.assertEqual((rows['Symbicort']['status'], rows['Symbicort']['flags'], rows['Symbicort']['classCriteria']),
+                         ('Preferred', [], True))
+        self.assertEqual(rows['Breo Ellipta']['flags'], ['PA'])
+        self.assertEqual(rows['insulin lispro']['flags'], ['PA'])
+        self.assertNotIn('classCriteria', rows['insulin lispro'])
+        self.assertIn('Preferred; PA condition: clinical criteria', rows['insulin lispro']['notes'])
+
+    def test_unknown_mark_and_orphan_wrap_stop_the_run(self) -> None:
+        item = {'page': 1, 'drug': 'x', 'preferred': True, 'marks': ['ZZ'], 'section': 's', 'class_marks': []}
+        with self.assertRaisesRegex(ValueError, 'Unknown NYRx mark'):
+            P.nyrx_rows([item])
+        with self.assertRaisesRegex(ValueError, 'continuation'):
+            P.parse_nyrx_spans([(60, 100, 90, 111, 'wrapped', 'ArialMT', 11.0, 0)], (38, 220, 400), P.NyrxState(), 1)
+
+
+class PriorityPartnersList(unittest.TestCase):
+    """Fixture modelled on pp.34 and 40 of the 2026-10 Priority Partners formulary."""
+
+    def test_headings_hidden_brand_generic_text_and_restrictions(self) -> None:
+        def row(y: float) -> list:
+            return [(70, y, 100, y + 15), (100, y, 385, y + 15), (385, y, 548, y + 15)]
+
+        def sp(x: float, y: float, text: str, size: float = 11.0) -> tuple:
+            return (x, y + 2, x + 40, y + 2 + size, text, size)
+        cells = [[(70, 0, 548, 15), None, None], row(15), row(30), row(45)]
+        spans = [
+            sp(85, 0, 'ANALGESICS'),
+            sp(106, 15, 'glipizide tab er 5 mg'), sp(234, 15, '(generic of GLUCOTROL XL)'),
+            sp(104, 18, 'Generic drug', 1.0), sp(389, 15, 'SP, PA'),
+            sp(106, 30, 'oxycodone tab 5 mg'), sp(389, 30, 'QL (180 tabs every 30 days); Opioid PA'),
+            sp(106, 45, 'COMBIVENT AER 20-100'), sp(104, 48, 'Brand drug', 1.0),
+        ]
+        rows: list[dict] = []
+        P.parse_ppmco_rows(cells, spans, '', rows, 3)
+        self.assertEqual([r['drug'] for r in rows],
+                         ['glipizide tab er 5 mg', 'oxycodone tab 5 mg', 'COMBIVENT AER 20-100'])
+        self.assertEqual(rows[0]['notes'], 'SP; PA')
+        self.assertEqual((rows[0]['generic'], rows[2]['generic']), (True, False))
+        self.assertIn('GLUCOTROL XL', rows[0]['raw'])
+        self.assertIn('PA above 90 MME', rows[1]['notes'])
+        self.assertEqual((rows[2]['notes'], rows[2]['flags'], rows[2]['section']), ('', [], 'ANALGESICS'))
+        with self.assertRaisesRegex(ValueError, 'without a drug'):
+            P.parse_ppmco_rows([row(0)], [sp(389, 0, 'PA')], '', [], 3)
 
 
 if __name__ == '__main__':

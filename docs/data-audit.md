@@ -146,6 +146,24 @@ reader instead of the generic layouts. Each writes preferred rows as "Preferred"
 rows as "Non-preferred (requires prior authorization)" with flag PA, and each has a fixture test in
 `scripts/tests/test_source_rows.py`.
 
+- **`nyrx-pdl-mupdf`** (NY Medicaid PDL): preferred and non-preferred columns, red superscript marks.
+  A preferred row needs PA only where it is marked (or its class is CDRP). `CC` or `ST` on the class
+  bar sets `classCriteria`: the audit returns AMBIGUOUS instead of contradicting a PA claim, because
+  the criteria are printed in the right-hand column.
+- **Virginia Medicaid MCO lists.** Sentara's Medicaid edition is a ruled list with `Generic`/`Brand`
+  tiers. Aetna's NDC export files two dapagliflozin NDCs twice with different coverage; both rows are
+  kept and marked for review (`FORMULARYNAV_CONTRADICTORY`, at most 10 NDCs). A `State PDL
+  Non-Preferred` row with no PA flag still needs service authorization (Virginia PDL p.1).
+- **`ppmco-mupdf`** (Priority Partners, MD): ruled rows; "Opioid PA" is a dose condition.
+- **`connecticut-pdl-mupdf`** (CT Medicaid PDL): four ruled columns per page, read down each column;
+  page 1's first column is the legend. Only preferred products are printed, so every row is
+  "Preferred" and a non-preferred drug audits as NOT_FOUND (read it against the state's drug search
+  spreadsheet, which has no reader). Grey cells are class headings. A bold product is a preferred
+  brand whose generic is non-preferred (`genericNonPreferred`, which answers a "generic of X" PA
+  claim). Green and blue product cells are step-therapy and clinical PA classes, whose preferred
+  products are exempt. Only Repatha rows carry PA; opioid rows carry a conditional MME PA note.
+  Text comes from `get_texttrace`, because `get_text` merges a clipped name with the next column.
+  A "PA only above N/day" claim comes from the Optimal Dose List and is not checked against rows.
 - **`minnesota-pdl-mupdf`** (MN uniform PDL): a bold class heading, then Preferred | Nonpreferred side
   by side. A line continues the product above it when it starts with "(", a digit, "W/", "PUMP",
   "PEN" or a lower-case word, or the line above ended in "," "-" "/" "&" or a conjunction. "See ..."
