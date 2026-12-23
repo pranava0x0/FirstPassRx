@@ -33,7 +33,14 @@ function affirmativeRestriction(note: string): string {
     .replace(/\b(no|not(?![\s\u2010\u2011-]+(?:preferred|on|listed|printed)\b)|without)[\s\u2010\u2011-]+[^;:.,()—–]*?(PA|prior auth\w*|step therapy|authorization|clinical criteria)[^;:.,()—–]*/gi, ' ')
 }
 
-const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage|not (?:a |on (?:the )?)PDL class/i
+const UNCONFIRMED = /coverage (?:is )?(?:not confirmed|unconfirmed)|does not confirm coverage/i
+
+// "Not a PDL class" says the preferred list does not rank this class, not that the drug is uncovered. It stays
+// an unknown unless the record also says it is covered, exempt from PA or in need of one, and it stays one
+// whatever else it says when coverage is in doubt ("coverage for weight loss not confirmed", "(confirm)").
+const NOT_PDL_CLASS = /not (?:a |on (?:the )?)PDL class/i
+const COVERED_OFF_PDL = /\bcovered on (?:the )?[\w .]{0,60}?formulary\b|^Covered \(|\bdrugs exempt from PA\b|\blisted without restriction\b|\bcommon formulary: (?!carved)/i
+const COVERAGE_DOUBTED = /\bcoverage\b[^.;]{0,60}\bnot confirmed\b|\bcannot be confirmed\b|\(confirm\)/i
 
 // The tier field sometimes holds the finding itself ("Not on PDL", "Not printed for the tablet").
 // "Not stated ..." is different: the product is listed and only its tier is missing.
@@ -76,6 +83,8 @@ export const coverageDenied = (record: FormularyRecord): boolean => !record.noCo
 
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
+  const stated = statedText(record)
+  if (NOT_PDL_CLASS.test(stated) && (COVERAGE_DOUBTED.test(stated) || !(COVERED_OFF_PDL.test(stated) || statesPaRequired(record)))) return true
   return (
     UNCONFIRMED.test([record.tier, record.preferredRestriction].filter(Boolean).join(' · ')) ||
     NOT_ON_LIST.test(record.tier ?? '') ||

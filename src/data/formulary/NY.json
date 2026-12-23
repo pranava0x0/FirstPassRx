@@ -3252,24 +3252,17 @@
           "classId": "icslaba",
           "preferredAgent": {
             "inn": "budesonide-formoterol fumarate",
-            "brand": "generic Symbicort",
+            "brand": "Symbicort",
             "genericAvailable": true,
             "strength": "160/4.5 mcg/actuation inhaler",
             "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
             "sigShort": "2 puffs BID",
             "plainSig": "Two puffs twice a day; rinse your mouth after."
           },
-          "preferredRestriction": "PA required even though it is the generic form -- marked 'E' in the PDL, meaning it may be excluded from coverage or subject to Prior Authorization in New York specifically",
+          "preferredRestriction": "No PA. Quantity limit; Refill and Save (p.49). The generic is marked \"E\" in New York (p.48).",
           "boglActive": true,
-          "boglNote": "The PDL's own NY/CT/NJ-specific exclusion symbol ('E') is applied to the generic budesonide-formoterol, while the brand SYMBICORT sits at Tier 3 with no PA flag -- effectively steering NY members toward paying for the brand-tier product over its own generic, the reverse of typical generic preference and a brand-over-generic-like pattern documented directly in the source.",
+          "boglNote": "UnitedHealthcare marks generic budesonide-formoterol \"E\" (may be excluded or need PA) in New York, while brand Symbicort is Tier 3 (PDL pp.48-49).",
           "alternatives": [
-            {
-              "drug": "SYMBICORT",
-              "note": "Tier 3, QL, Refill and Save -- brand, higher tier but covered without PA",
-              "sourceIds": [
-                "ny-uhc-commercial-inhalers-source-2026-07"
-              ]
-            },
             {
               "drug": "ADVAIR HFA",
               "note": "Tier 3, QL, Refill and Save -- brand fluticasone-salmeterol, higher tier but covered",
@@ -3307,6 +3300,14 @@
             }
           ],
           "paRequired": [
+            {
+              "drug": "budesonide-formoterol (generic Symbicort)",
+              "outcome": "pa",
+              "reason": "Marked \"E QL, RS\": may be excluded from coverage or need prior authorization in New York (p.48)",
+              "sourceIds": [
+                "ny-uhc-commercial-inhalers-source-2026-07"
+              ]
+            },
             {
               "drug": "ADVAIR DISKUS",
               "outcome": "pa",
@@ -3349,9 +3350,9 @@
             }
           ],
           "stepTherapy": null,
-          "tier": "Formulary tier not clearly assigned to preferred generic (see restriction note); Tier 3 (highest cost) for the brand SYMBICORT alternative",
+          "tier": "Tier 3",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed]",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 Commercial PDL, effective January 1, 2026, page 48, section 'Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD.' Line item: 'budesonide-formoterol fumarate -- E QL, RS'. Per the page-5 legend, 'E' means 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York' -- so despite being the generic, this exact item carries a NY-specific PA/exclusion flag. SYMBICORT itself (brand) is listed separately as Tier 3, QL, RS with no E flag, meaning the brand is more reliably covered in NY than its own generic per this document -- an important and counterintuitive finding worth flagging to prescribers. ADVAIR DISKUS, AIRDUO RESPICLICK, and generic breyna/fluticasone furoate-vilanterol carry the same 'E' flag; DULERA carries 'E ST, QL' (excluded/PA plus step therapy). [Strength 2026-11-04: list names no strength (\"inhalation aerosol, generic equivalent of Symbicort\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-19: Breztri is an ICS/LAMA/LABA triple inhaler, not an ICS/LABA, and the 2026 UHC commercial PDL p.48 prints it Tier 3 QL, RS with no E, PA or ST flag; it sat in this cell as a PA item, so it is removed] [Review 2026-12-23: pick moved from the excluded generic to brand Symbicort, pp.48-49.]",
           "sourceIds": [
             "ny-uhc-commercial-inhalers-source-2026-07"
           ],
@@ -3361,7 +3362,8 @@
           "restrictionSourceIds": [
             "ny-uhc-commercial-inhalers-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-07-06",
+          "preferredPaRequired": false
         },
         {
           "payerId": "ny-uhc-commercial",
@@ -13742,9 +13744,9 @@
             "brand": "Repatha",
             "genericAvailable": false,
             "strength": "140 mg/mL prefilled syringe",
-            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-            "sigShort": "140 mg SC q2wk or 420 mg qmo",
-            "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+            "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+            "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
           },
           "preferredRestriction": null,
           "boglActive": false,
@@ -13934,9 +13936,9 @@
             "brand": "Repatha",
             "genericAvailable": false,
             "strength": "140 mg/mL (SureClick or prefilled syringe)",
-            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-            "sigShort": "140 mg SC q2wk or 420 mg qmo",
-            "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+            "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+            "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
           },
           "preferredRestriction": null,
           "boglActive": false,
@@ -14166,9 +14168,9 @@
             "brand": "Repatha",
             "genericAvailable": false,
             "strength": "140 mg/mL",
-            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-            "sigShort": "140 mg SC q2wk or 420 mg qmo",
-            "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+            "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+            "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
           },
           "preferredRestriction": null,
           "boglActive": false,
@@ -14477,9 +14479,9 @@
             "brand": "Repatha",
             "genericAvailable": false,
             "strength": "140 mg/mL SureClick auto-injector",
-            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-            "sigShort": "140 mg SC q2wk or 420 mg qmo",
-            "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+            "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+            "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
           },
           "preferredRestriction": "PA required (Tier 3; QL).",
           "boglActive": false,
@@ -14682,9 +14684,9 @@
             "brand": "Repatha",
             "genericAvailable": false,
             "strength": "140 mg/mL (SureClick autoinjector)",
-            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (label).",
-            "sigShort": "140 mg SC q2wk or 420 mg qmo",
-            "plainSig": "One shot under the skin every 2 weeks (or a larger dose once a month)."
+            "sig": "140 mg subcutaneously every 2 weeks, or 420 mg once a month (three 140 mg injections within 30 minutes). Homozygous familial hypercholesterolemia: 420 mg once a month, raised to 420 mg every 2 weeks if the response is not clinically meaningful at 12 weeks; with lipid apheresis, may start at 420 mg every 2 weeks, after the session. Familial forms: same doses from age 10 (label).",
+            "sigShort": "140 mg SC q2wk or 420 mg qmo (HoFH: 420 mg qmo)",
+            "plainSig": "One shot under the skin every 2 weeks, or 3 shots in a row once a month."
           },
           "preferredRestriction": null,
           "noCoveredAgent": false,
@@ -14942,10 +14944,10 @@
             "inn": "Semaglutide (weight management)",
             "brand": "Wegovy",
             "genericAvailable": false,
-            "strength": "2.4 mg/dose pen",
-            "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-            "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-            "plainSig": "One shot under the skin once a week; the dose goes up each month."
+            "strength": "0.25 mg/0.5 mL pen (starting dose)",
+            "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+            "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+            "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
           },
           "preferredRestriction": "Covered with clinical criteria (DUR table, page 75): diagnosis of cardiovascular disease; BMI of 40 kg/m2 or greater; participation in lifestyle modifications supporting cardiovascular health; two treatment attempts per lifetime.",
           "boglActive": false,
@@ -15165,10 +15167,10 @@
             "inn": "Semaglutide (weight management)",
             "brand": "Wegovy",
             "genericAvailable": false,
-            "strength": "2.4 mg",
-            "sig": "2.4 mg by subcutaneous injection once weekly (chronic weight management labeling)",
-            "sigShort": "2.4 mg SC weekly",
-            "plainSig": "A weekly shot for weight loss."
+            "strength": "0.25 mg/0.5 mL pen (starting dose)",
+            "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+            "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+            "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
           },
           "preferredRestriction": "No weight-loss GLP-1 (Wegovy, Zepbound, Saxenda) appears on this plan's 2026 PDL; coverage likely excluded (confirm with plan)",
           "boglActive": false,
@@ -15232,10 +15234,10 @@
             "inn": "Semaglutide (weight management)",
             "brand": "Wegovy",
             "genericAvailable": false,
-            "strength": "2.4 mg weekly pen (reference product for this class)",
-            "sig": "Inject 2.4 mg under the skin once weekly, per labeled titration",
-            "sigShort": "SubQ weekly (weight)",
-            "plainSig": "A weekly shot under the skin for weight loss, as your doctor directs."
+            "strength": "0.25 mg/0.5 mL pen (starting dose)",
+            "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+            "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+            "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
           },
           "preferredRestriction": "No weight-loss GLP-1 appears on this plan's 2026 list; coverage likely excluded (confirm with plan).",
           "boglActive": false,
@@ -15362,10 +15364,10 @@
             "inn": "Semaglutide (weight management)",
             "brand": "Wegovy",
             "genericAvailable": false,
-            "strength": "2.4 mg (reference drug; not on formulary)",
-            "sig": "Inject 2.4 mg subcutaneously once weekly (reference label dose)",
-            "sigShort": "2.4 mg SC weekly",
-            "plainSig": "A shot once a week."
+            "strength": "0.25 mg/0.5 mL pen (starting dose)",
+            "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+            "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+            "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
           },
           "preferredRestriction": "No weight-loss-labeled product appears on this plan's 2026 formulary (full document searched). Medicare Part D generally excludes drugs used only for weight loss (not stated in this document), so coverage is expected to be excluded (confirm with plan).",
           "noCoveredAgent": true,
@@ -24489,42 +24491,32 @@
         {
           "classId": "jak-inhibitor",
           "preferredAgent": {
-            "inn": "Apremilast",
-            "brand": "Otezla",
-            "genericAvailable": false,
-            "strength": "30 mg tablet (standard label strength)",
-            "sig": "Titrate over 5 days to reduce GI upset: day 1 10 mg AM; day 2 10 mg BID; day 3 10 mg AM and 20 mg PM; day 4 20 mg BID; day 5 20 mg AM and 30 mg PM; day 6 on 30 mg twice daily (label). Severe renal impairment (CrCl under 30): 30 mg once daily.",
-            "sigShort": "Titrate x5d to 30 mg BID",
-            "plainSig": "Start with a starter pack that raises the dose over 5 days, then one pill twice a day."
+            "inn": "Tofacitinib",
+            "brand": null,
+            "genericAvailable": true,
+            "strength": "5 mg tablet (10 mg tablet for UC induction)",
+            "sig": "RA/PsA: 5 mg twice daily. Ulcerative colitis: 10 mg twice daily for 8 weeks (one 10 mg tablet per dose), then 5 mg twice daily (label).",
+            "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
+            "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
           },
-          "preferredRestriction": "No oral JAK inhibitor is preferred on this PDL. Otezla (apremilast, a PDE4 inhibitor) is preferred and is the lowest-barrier oral option in the class. Clinical criteria and systemic immunomodulator step therapy for indications not specified apply (pages 45-46).",
+          "preferredRestriction": "PA required: no JAK inhibitor is preferred on the NYRx PDL (p. 46). Step therapy: a TNF inhibitor trial before a JAK inhibitor; clinical criteria apply.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred (NYRx PDL, p. 46); no JAK inhibitor preferred",
-          "alternatives": [],
+          "tier": "Non-preferred (NYRx PDL, p. 46); no JAK inhibitor is preferred",
+          "alternatives": [
+            {
+              "drug": "Apremilast (Otezla)",
+              "note": "A PDE4 inhibitor, not a JAK. Preferred (PDL p. 47); step therapy applies for indications the PDL does not name (p. 46).",
+              "sourceIds": [
+                "ny-medicaid-next11-2026-10"
+              ]
+            }
+          ],
           "paRequired": [
             {
               "drug": "Tofacitinib (Xeljanz)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
-              "sourceIds": [
-                "ny-medicaid-next11-2026-10"
-              ],
-              "criteria": [
-                "Confirm diagnosis of FDA-approved or compendia-supported indication and Medicaid covered indication.",
-                "PA required when a systemic immunomodulator and a topical JAK inhibitor are used concurrently.",
-                "Trial of a TNF inhibitor prior to treatment with a JAK inhibitor.",
-                "JAK inhibitor (indication-specific): trial of a medium, high, or very high potency preferred topical corticosteroid and a preferred systemic immunomodulator."
-              ],
-              "criteriaMode": "all",
-              "criteriaSourceIds": [
-                "ny-medicaid-pa-criteria-jak-2026-11"
-              ]
-            },
-            {
-              "drug": "Tofacitinib tablet (generic for Xeljanz)",
-              "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24542,7 +24534,7 @@
             {
               "drug": "Tofacitinib XR (Xeljanz XR)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24560,7 +24552,7 @@
             {
               "drug": "Tofacitinib ER (gen Xeljanz XR)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24578,7 +24570,7 @@
             {
               "drug": "Upadacitinib (Rinvoq ER, Rinvoq LQ)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24596,7 +24588,7 @@
             {
               "drug": "Baricitinib (Olumiant)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24614,7 +24606,7 @@
             {
               "drug": "Abrocitinib (Cibinqo)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ],
@@ -24632,15 +24624,15 @@
             {
               "drug": "Deucravacitinib (Sotyktu)",
               "outcome": "pa",
-              "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+              "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
               "sourceIds": [
                 "ny-medicaid-next11-2026-10"
               ]
             }
           ],
-          "stepTherapy": "Trial of a TNF inhibitor before a JAK inhibitor (page 45)",
+          "stepTherapy": "Trial of a TNF inhibitor before a JAK inhibitor (page 46)",
           "verification": "verified",
-          "verificationNote": "Read pp. 45-46 at the page image: the JAK inhibitor column has no preferred entries (Cibinqo, Olumiant, Rinvoq, tofacitinib and Xeljanz are non-preferred). Otezla is preferred under Miscellaneous (p. 46). Apremilast is a PDE4 inhibitor, not a JAK; it is the preferred oral agent named in the class description. The JAK step therapy (TNF inhibitor trial before JAK) is read from p. 45. Strength and sig are standard label dosing. [Sonnet check 2026-10-22: confirmed PDL p.1 intro: non-preferred drugs in PDP classes require PA unless indicated otherwise; reason text now cites p.1 intro.]",
+          "verificationNote": "Read pp. 46-47 at the page image: the JAK inhibitor column has no preferred entries (Cibinqo, Olumiant, Rinvoq, tofacitinib and Xeljanz are non-preferred), so tofacitinib tablets are picked and need PA. Apremilast (Otezla) is preferred under Miscellaneous (p. 47) but is a PDE4 inhibitor, not a JAK, and is kept as an alternative. Step therapy (TNF inhibitor trial before a JAK) is on p. 46. Strength and sig are standard label dosing. [Audit 2026-12-23: apremilast is not a JAK inhibitor; the pick is now tofacitinib, which needs PA because no JAK inhibitor is preferred]",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -24651,7 +24643,17 @@
             "ny-medicaid-next11-2026-10"
           ],
           "lastReviewed": "2026-10-22",
-          "payerId": "ny-medicaid"
+          "payerId": "ny-medicaid",
+          "preferredCriteria": [
+            "Confirm diagnosis of FDA-approved or compendia-supported indication and Medicaid covered indication.",
+            "PA required when a systemic immunomodulator and a topical JAK inhibitor are used concurrently.",
+            "Trial of a TNF inhibitor prior to treatment with a JAK inhibitor.",
+            "JAK inhibitor (indication-specific): trial of a medium, high, or very high potency preferred topical corticosteroid and a preferred systemic immunomodulator."
+          ],
+          "preferredCriteriaMode": "all",
+          "preferredCriteriaSourceIds": [
+            "ny-medicaid-pa-criteria-jak-2026-11"
+          ]
         },
         {
           "classId": "tnf-inhibitor",

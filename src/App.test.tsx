@@ -727,3 +727,18 @@ describe('FirstPassRx app', () => {
     expect(hero.querySelector('.pa-builder__letter')?.textContent).toMatch(/I am requesting prior authorization for Repatha/)
   })
 })
+
+describe('lazy lanes', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.history.replaceState({}, '', '/')
+  })
+  it('loads By medication and Across states when they are opened', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'By medication' }))
+    expect(await screen.findByRole('heading', { name: 'Find a medication' }, { timeout: 30000 })).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Across states' }))
+    expect(await screen.findByRole('heading', { name: 'One medication, every state' }, { timeout: 30000 })).toBeVisible()
+  })
+})

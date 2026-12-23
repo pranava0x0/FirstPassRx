@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Formulary: Medicaid-Approved Preferred Drug List (effective August 1, 2026)",
@@ -178,10 +178,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/0.75 mL pen (starts at 0.25 mg)",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "Service authorization required (GLP-1 SA forms); injectable Wegovy is the selected GLP-1, high-dose excluded (Virginia PDL 10/1/2026, p.55).",
       "boglActive": false,
@@ -208,17 +208,14 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "The Virginia PDL of 10/1/2026 (p.55) lists weight-management agents as a closed class that needs service authorization; injectable brand Wegovy, excluding the high dose, is the selected GLP-1, and Zepbound and Saxenda are not preferred. [Audit 2026-12-23: an earlier entry read these drugs as absent from an older list; they are covered with approval]",
+      "verificationNote": "The Virginia PDL of 10/1/2026 (p.55) lists weight-management agents as a closed class that needs service authorization; injectable brand Wegovy, excluding the high dose, is the selected GLP-1, and Zepbound and Saxenda are not preferred. [Audit 2026-12-23: an earlier entry read these drugs as absent from an older list; they are covered with approval] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10",
         "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "lastReviewed": "2026-12-23",
@@ -229,75 +226,76 @@
       "classId": "aom-oral",
       "preferredAgent": {
         "inn": "Phentermine hydrochloride (tablet)",
-        "brand": "Lomaira",
+        "brand": null,
         "genericAvailable": true,
         "strength": "37.5 mg tablet",
         "sig": "Standard label dosing (dose not printed on PDL)",
         "sigShort": "per label, daily",
         "plainSig": "Short-term appetite-suppressant pill for weight loss."
       },
-      "preferredRestriction": "PA required; AL (age limit)",
+      "preferredRestriction": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.55).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred Drug List (listed; PA required)",
+      "tier": "Preferred on the Virginia PDL; service authorization required",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Orlistat (Xenical capsule)",
           "outcome": "pa",
-          "reason": "PA required (PDL p.3)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Alli (orlistat, OTC) capsule",
           "outcome": "pa",
-          "reason": "PA required (PDL p.3)",
+          "reason": "Not separately listed on the Virginia PDL (10/1/2026); weight-loss drugs need service authorization (p.55).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Benzphetamine hydrochloride tablet",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Diethylpropion hydrochloride tablet and ER tablet",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Phendimetrazine tartrate tablet and ER capsule",
           "outcome": "pa",
-          "reason": "PA required (PDL p.2)",
+          "reason": "Service authorization required: clinical criteria apply (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
-            "va-medicaid-ffs-newtopics-2026-10"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2-3 (Anorexiants, Lipase inhibitors). Phentermine tablet (Lomaira) and capsule carry PA; AL. Every oral weight-loss agent listed carries PA. Phentermine is picked as the preferred row because it is the common generic in this class; PA is the barrier, not a tier. Qsymia (phentermine/topiramate ER) and Contrave (naltrexone/bupropion ER) are not on this PDL and are not inferred as excluded. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2-3 (Anorexiants, Lipase inhibitors). Phentermine tablet (Lomaira) and capsule carry PA; AL. Every oral weight-loss agent listed carries PA. Phentermine is picked as the preferred row because it is the common generic in this class; PA is the barrier, not a tier. Qsymia (phentermine/topiramate ER) and Contrave (naltrexone/bupropion ER) are not on this PDL and are not inferred as excluded. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.55: phentermine is preferred and Lomaira is not; Lomaira is also an 8 mg product, not 37.5 mg] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-newtopics-2026-10"
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-23",
       "noCoveredAgent": false,
-      "payerId": "va-medicaid-ffs"
+      "payerId": "va-medicaid-ffs",
+      "preferredPaRequired": true
     },
     {
       "classId": "aom-glp1",
@@ -305,10 +303,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/0.75 mL pen (starts at 0.25 mg)",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "Service authorization required (GLP-1 SA forms); injectable Wegovy is the selected GLP-1, high-dose excluded (Virginia PDL 10/1/2026, p.55).",
       "boglActive": false,
@@ -356,7 +354,7 @@
       "classId": "aom-oral",
       "preferredAgent": {
         "inn": "Phentermine hydrochloride (tablet)",
-        "brand": "Lomaira",
+        "brand": null,
         "genericAvailable": true,
         "strength": "37.5 mg tablet",
         "sig": "Standard label dosing (dose not printed on PDL)",
@@ -412,7 +410,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.2-3 (Anorexiants, Lipase inhibitors). Phentermine tablet (Lomaira) and capsule carry PA; AL. Every oral weight-loss agent listed carries PA. Phentermine is picked as the preferred row because it is the common generic in this class; PA is the barrier, not a tier. Qsymia (phentermine/topiramate ER) and Contrave (naltrexone/bupropion ER) are not on this PDL and are not inferred as excluded. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.2-3 (Anorexiants, Lipase inhibitors). Phentermine tablet (Lomaira) and capsule carry PA; AL. Every oral weight-loss agent listed carries PA. Phentermine is picked as the preferred row because it is the common generic in this class; PA is the barrier, not a tier. Qsymia (phentermine/topiramate ER) and Contrave (naltrexone/bupropion ER) are not on this PDL and are not inferred as excluded. [Sonnet check 2026-10-21: tier label corrected: every listed agent in this class carries PA, so \"no PA\" was wrong. Re-read p.2-3/p.106. No change to drug picks.] [Reused 2026-10-21 for anthem-healthkeepers-plus: the existing va-* guides cite the DMAS Cardinal Care PDL itself for this MCO.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.55: Lomaira (an 8 mg brand) non-preferred; the pick is generic phentermine 37.5 mg]",
       "sourceIds": [
         "va-medicaid-ffs-newtopics-2026-10"
       ],
@@ -432,10 +430,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/0.75 mL pen (starts at 0.25 mg)",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "Service authorization required (GLP-1 SA forms); injectable Wegovy is the selected GLP-1, high-dose excluded (Virginia PDL 10/1/2026, p.55). Sentara's own list does not print it; this closed class follows the state PDL.",
       "boglActive": false,
@@ -555,67 +553,71 @@
     {
       "classId": "aom-glp1",
       "preferredAgent": {
-        "inn": "Liraglutide (weight management)",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "18 mg/3 mL pen (Saxenda; starts at 0.6 mg daily)",
-        "sig": "0.6 mg subcutaneously once daily, raised by 0.6 mg each week to 3 mg once daily (label).",
-        "sigShort": "0.6 mg SC QD, titrate to 3 mg",
-        "plainSig": "One shot under the skin each day; the dose goes up each week."
+        "inn": "Semaglutide (weight management)",
+        "brand": "Wegovy",
+        "genericAvailable": false,
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
-      "preferredRestriction": "PA required; quantity limit (QL); age limit (AL). PDL does not state PA criteria.",
+      "preferredRestriction": "PA required on UnitedHealthcare's list, with quantity and age limits (10/1/2026, PDF p.75). The Virginia PDL names injectable Wegovy as the selected GLP-1 (p.55).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Tier 1 (generic)",
+      "tier": "Not preferred on UnitedHealthcare's list; PA required",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Wegovy oral tablets (semaglutide)",
           "outcome": "pa",
-          "reason": "PA required; quantity limit; age limit (PDF p.76)",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.75). Quantity and age limits.",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
-          ]
-        },
-        {
-          "drug": "Wegovy subcutaneous (semaglutide)",
-          "outcome": "pa",
-          "reason": "PA required; quantity limit; age limit (PDF p.76)",
-          "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "va-weight-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Zepbound (tirzepatide) and Zepbound KwikPen",
           "outcome": "pa",
-          "reason": "PA required; quantity limit; age limit (PDF p.76)",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.75). Quantity and age limits.",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "va-weight-uhc-community-pdl-2026-10"
           ]
         },
         {
           "drug": "Saxenda (brand, liraglutide weight management)",
           "outcome": "pa",
-          "reason": "PA required; quantity limit; age limit (PDF p.76)",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.75). Quantity and age limits.",
           "sourceIds": [
-            "uhc-community-newtopics-2026-10"
+            "va-weight-uhc-community-pdl-2026-10"
+          ]
+        },
+        {
+          "drug": "liraglutide (generic for Saxenda, weight management)",
+          "outcome": "pa",
+          "reason": "PA printed on UnitedHealthcare's list (10/1/2026, PDF p.75). Quantity and age limits.",
+          "sourceIds": [
+            "va-weight-uhc-community-pdl-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p.76 (printed 54). Weight-loss GLP-1s are covered on this PDL (not excluded); all carry PA. Preferred pick: generic liraglutide weight management (generic for Saxenda), Tier 1, PA, QL, AL, chosen as the lowest-tier covered agent. Strength and sig are not printed in the PDL, so standard label dosing is used. AL = age limit per PDL legend; age threshold not stated. [Sonnet check 2026-10-21: confirmed PDF p.76 prints \"liraglutide -weight management (generic for SAXENDA) - Tier 1; PA; QL; AL\", i.e. the Saxenda-equivalent weight product, not Victoza generic. Kept as preferred because it is Tier 1 versus Tier 2 for Wegovy/Zepbound/Saxenda with identical PA/QL/AL flags. Fixed plainSig/sig: liraglutide is a daily injection, not weekly.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed in PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDF p.76 (printed 54). Weight-loss GLP-1s are covered on this PDL (not excluded); all carry PA. Preferred pick: generic liraglutide weight management (generic for Saxenda), Tier 1, PA, QL, AL, chosen as the lowest-tier covered agent. Strength and sig are not printed in the PDL, so standard label dosing is used. AL = age limit per PDL legend; age threshold not stated. [Sonnet check 2026-10-21: confirmed PDF p.76 prints \"liraglutide -weight management (generic for SAXENDA) - Tier 1; PA; QL; AL\", i.e. the Saxenda-equivalent weight product, not Victoza generic. Kept as preferred because it is Tier 1 versus Tier 2 for Wegovy/Zepbound/Saxenda with identical PA/QL/AL flags. Fixed plainSig/sig: liraglutide is a daily injection, not weekly.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed in PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick is injectable Wegovy, the state-selected GLP-1 (p.55).]",
       "sourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "va-weight-uhc-community-pdl-2026-10",
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "va-weight-uhc-community-pdl-2026-10",
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "uhc-community-newtopics-2026-10"
+        "va-weight-uhc-community-pdl-2026-10",
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "uhc-community"
+      "lastReviewed": "2026-12-23",
+      "payerId": "uhc-community",
+      "preferredPaRequired": true
     },
     {
       "classId": "aom-oral",
@@ -728,10 +730,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/0.75 mL auto-injector",
-        "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
-        "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
-        "plainSig": "One shot under the skin once a week; the dose goes up each month."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "Service authorization required: non-preferred on the Virginia Medicaid PDL (10/1/2026, p.55). The plan export states no weight-management coverage policy; confirm weight-loss coverage with the plan.",
       "boglActive": false,
@@ -911,10 +913,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": null,
         "genericAvailable": false,
-        "strength": "Not covered on this plan",
-        "sig": "Standard label dosing (not covered on this plan)",
-        "sigShort": "per label, weekly",
-        "plainSig": "A weekly shot for weight loss, dosed as the label says. Not listed on this plan."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-management GLP-1 (Wegovy, Zepbound) appears on this plan's Select Drug List; coverage likely excluded (confirm with plan)",
       "boglActive": false,
@@ -1050,10 +1052,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "Not on this plan's list (standard label dosing)",
-        "sig": "Not covered on this plan's formulary (see preferredRestriction)",
-        "sigShort": "Not covered",
-        "plainSig": "This plan's formulary does not cover this weight-loss shot."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-loss GLP-1 appears on this plan's list. The document lists as commonly excluded (page 7, \"may include\") prescription products for weight loss by benefit design unless the member's specific benefit plan says otherwise (page 7). Coverage likely excluded; confirm with plan.",
       "boglActive": false,
@@ -1166,10 +1168,10 @@
         "inn": "Semaglutide (weight management)",
         "brand": "Wegovy",
         "genericAvailable": false,
-        "strength": "2.4 mg/dose",
-        "sig": "2.4 mg subcutaneously once weekly (standard label dosing)",
-        "sigShort": "2.4 mg SC weekly",
-        "plainSig": "One weekly shot for weight loss."
+        "strength": "0.25 mg/0.5 mL pen (starting dose)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each; from week 17, 2.4 mg once weekly (recommended) or 1.7 mg. Adults who tolerate 2.4 mg for at least 4 weeks and need more weight loss may go up to 7.2 mg; ages 12-17 stop at 2.4 mg (label).",
+        "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
+        "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
       "preferredRestriction": "No weight-loss GLP-1 (Wegovy, Zepbound, Saxenda, or semaglutide/tirzepatide/liraglutide for weight) appears on this plan's 2026 formulary. Coverage likely excluded; confirm with plan. Ozempic and Rybelsus are listed (pdf pages 143-144) as diabetes products and are not substituted here.",
       "boglActive": false,
@@ -1322,6 +1324,15 @@
       "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
       "type": "gov",
       "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-weight-uhc-community-pdl-2026-10",
+      "label": "UnitedHealthcare Community Plan of Virginia Preferred Drug List, 10/1/2026",
+      "publisher": "UnitedHealthcare Community Plan of Virginia (uhcprovider.com)",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/commplan/va/pharmacy/VA-Cardinal-Care-Preferred-Drug-List.pdf",
       "effectiveDate": "2026-10-01",
       "accessed": "2026-12-23"
     }

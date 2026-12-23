@@ -5,9 +5,11 @@ import formulary from '../data/formulary.json'
 import aliases from '../data/generated/medication-aliases.json'
 import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
-import { plansByKey, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { statesPaRequired } from './paRequest'
+import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
-import { OUTCOME_ORDER, buildMedMap, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
+import { OUTCOME_ORDER, buildMedMap, cashScope, cellFor, planPick, guidesToLoad, outcomeOf, outcomeTable, payerType, resolveMed, stateOutcomes, statesWithOutcome } from './medicationMap'
 
 const names = Object.keys(catalog)
 
@@ -200,6 +202,13 @@ describe('status of one plan', () => {
     expect(uhc(g, DOVATO).status).toBe('alternative')
     expect(uhc(tnWith((r) => { r.verification = 'partial'; r.preferredRestriction = 'PA required' })).status).toBe('pa')
   })
+  it('a pick tiered "Not on PDL" whose restriction states PA is a PA, not an unknown', () => {
+    for (const tier of ['Not on PDL', 'Not listed on PDL', 'Not on the retail PDL']) {
+      const g = tnWith((r) => { r.tier = tier; r.preferredRestriction = 'PA required' })
+      expect(statesPaRequired(g.getRecord('uhc-tn', 'hiv-art')!), tier).toBe(true)
+      expect(uhc(g).status, tier).toBe('pa')
+    }
+  })
   it('an alternative whose own note states PA or step is a barrier, with the note as the reason', () => {
     const alt = (note: string) =>
       uhc(tnWith((r) => { biktarvyPick(r); r.alternatives = [{ drug: DOVATO, note, sourceIds: r.coverageSourceIds }] }), DOVATO)
@@ -365,4 +374,69 @@ describe('topDrugEntry (state top-drug entry point)', () => {
       expect(listed, `${st} ${entry}: ${listed} of ${state.plans.length} plans list it`).toBeGreaterThan(state.plans.length / 2)
     }
   }, 60_000)
+})
+
+describe('requiredBrand on a cell', () => {
+  // The cash block reads this, so a brand-over-generic pick never shows a generic price there either.
+  it('is set for every brand-over-generic pick in the dataset when asked by its own label', () => {
+    const missed: string[] = []
+    for (const g of (formulary as unknown as { guides: Guide[] }).guides) {
+      const view = buildGuideView(g)
+      for (const r of g.records) {
+        const brand = requiredBrand(r)
+        if (!brand || r.verification === 'example') continue
+        const cell = cellFor(view, r, r.classId, preferredLabel(r.preferredAgent))
+        if (cell.requiredBrand !== brand) missed.push(`${g.id}:${r.payerId}:${brand}`)
+      }
+    }
+    expect(missed).toEqual([])
+  }, 60_000)
+})
+
+describe('requiredBrand from an alternative', () => {
+  it('is set when the listed alternative says the plan takes the brand over its generic', () => {
+    const view = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'md-diabetes')!)
+    const record = view.getRecord('mdmedicaid', 'sglt2')!
+    const brandOnly = { ...record, boglActive: false, alternatives: [{ drug: 'Farxiga (dapagliflozin)', note: 'Preferred, BvG (brand over generic dapagliflozin)', sourceIds: [] }] }
+    expect(cellFor(view, brandOnly, 'sglt2', 'Farxiga (dapagliflozin)').requiredBrand).toBe('Farxiga')
+    const plain = { ...brandOnly, alternatives: [{ drug: 'Farxiga (dapagliflozin)', note: 'Preferred, no PA', sourceIds: [] }] }
+    expect(cellFor(view, plain, 'sglt2', 'Farxiga (dapagliflozin)').requiredBrand).toBeUndefined()
+  })
+})
+
+describe('cashScope', () => {
+  const brandPlan = { name: 'A', listed: ['Farxiga (dapagliflozin)'], brand: 'Farxiga' }
+  const open = { name: 'B', listed: ['dapagliflozin'] }
+  it('prices the listings when no plan requires the brand', () => {
+    expect(cashScope([open, { name: 'C', listed: ['dapagliflozin'] }])).toEqual({ labels: ['dapagliflozin'] })
+  })
+  it('keeps the generic for the plans that do not require the brand, and names those that do', () => {
+    expect(cashScope([brandPlan, open])).toEqual({ labels: ['dapagliflozin'], brand: 'Farxiga', brandPlans: ['A'] })
+  })
+  it('shows the brand alone when every plan listing the product requires it', () => {
+    expect(cashScope([brandPlan, { name: 'C', listed: [] }])).toEqual({ labels: [], brand: 'Farxiga' })
+  })
+})
+
+describe('planPick routes', () => {
+  const view = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'va-hiv')!)
+  const base = view.getRecord('uhc-va', 'hiv-art') ?? (formulary as unknown as { guides: Guide[] }).guides.find((g) => g.id === 'va-hiv')!.records[0]!
+  const offered = (asked: string, ...alternatives: string[]) =>
+    planPick(
+      { ...base, preferredAgent: { ...base.preferredAgent, inn: 'Unrelated', brand: null, strength: '' }, preferredPaRequired: true, alternatives: alternatives.map((drug) => ({ drug, note: 'preferred, no PA', sourceIds: [] })) },
+      asked,
+    )!.alternatives
+  const inhalers = ['Albuterol HFA inhaler', 'Advair Diskus inhalation powder', 'Ipratropium inhalation solution', 'Albuterol syrup']
+
+  it.each([
+    ['fluticasone-salmeterol inhalation aerosol powder breath activated', 'Advair Diskus inhalation powder'],
+    ['tiotropium bromide inhalation capsule', 'Advair Diskus inhalation powder'],
+    ['albuterol sulfate inhalation nebulization solution', 'Ipratropium inhalation solution'],
+    ['metaproterenol syrup 10 mg/5 mL', 'Albuterol syrup'],
+  ])('offers %s only its own route', (asked, only) => {
+    expect(offered(asked, ...inhalers)).toEqual([only])
+  })
+  it('still reads a breath-activated aerosol as a metered-dose inhaler', () => {
+    expect(offered('beclomethasone inhalation aerosol, breath activated', ...inhalers)).toEqual(['Albuterol HFA inhaler'])
+  })
 })

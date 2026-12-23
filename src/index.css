@@ -1879,6 +1879,14 @@ button.us-tile:hover { transform:scale(1.06) }
 .state-law { margin:10px 0 }
 .state-law .pa-law { margin:4px 0 }
 .state-summary { font-weight:600 }
+.state-block .state-row-item { padding:0 }
+.state-row summary { min-height:44px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:6px 0; list-style:none; cursor:pointer }
+.state-row summary::-webkit-details-marker { display:none }
+.state-row summary::before { content:"▸"; color:var(--accent-deep) }
+.state-row[open] summary::before { content:"▾" }
+.state-row__main { display:grid; min-width:0; overflow-wrap:anywhere }
+.state-row summary .med-status { font-size:14px; text-align:right; max-width:9rem }
+.state-row > p { margin:0 0 4px; padding-left:1.4em }
 .state-captured { display:inline-flex; align-items:center }
 .state-view select { font-size:16px }
 .state-view .state-top button { width:100%; display:grid; gap:3px; text-align:left }

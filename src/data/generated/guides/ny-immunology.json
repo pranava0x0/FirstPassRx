@@ -576,42 +576,32 @@
     {
       "classId": "jak-inhibitor",
       "preferredAgent": {
-        "inn": "Apremilast",
-        "brand": "Otezla",
-        "genericAvailable": false,
-        "strength": "30 mg tablet (standard label strength)",
-        "sig": "Titrate over 5 days to reduce GI upset: day 1 10 mg AM; day 2 10 mg BID; day 3 10 mg AM and 20 mg PM; day 4 20 mg BID; day 5 20 mg AM and 30 mg PM; day 6 on 30 mg twice daily (label). Severe renal impairment (CrCl under 30): 30 mg once daily.",
-        "sigShort": "Titrate x5d to 30 mg BID",
-        "plainSig": "Start with a starter pack that raises the dose over 5 days, then one pill twice a day."
+        "inn": "Tofacitinib",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg tablet (10 mg tablet for UC induction)",
+        "sig": "RA/PsA: 5 mg twice daily. Ulcerative colitis: 10 mg twice daily for 8 weeks (one 10 mg tablet per dose), then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
+        "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "No oral JAK inhibitor is preferred on this PDL. Otezla (apremilast, a PDE4 inhibitor) is preferred and is the lowest-barrier oral option in the class. Clinical criteria and systemic immunomodulator step therapy for indications not specified apply (pages 45-46).",
+      "preferredRestriction": "PA required: no JAK inhibitor is preferred on the NYRx PDL (p. 46). Step therapy: a TNF inhibitor trial before a JAK inhibitor; clinical criteria apply.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Preferred (NYRx PDL, p. 46); no JAK inhibitor preferred",
-      "alternatives": [],
+      "tier": "Non-preferred (NYRx PDL, p. 46); no JAK inhibitor is preferred",
+      "alternatives": [
+        {
+          "drug": "Apremilast (Otezla)",
+          "note": "A PDE4 inhibitor, not a JAK. Preferred (PDL p. 47); step therapy applies for indications the PDL does not name (p. 46).",
+          "sourceIds": [
+            "ny-medicaid-next11-2026-10"
+          ]
+        }
+      ],
       "paRequired": [
         {
           "drug": "Tofacitinib (Xeljanz)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
-          "sourceIds": [
-            "ny-medicaid-next11-2026-10"
-          ],
-          "criteria": [
-            "Confirm diagnosis of FDA-approved or compendia-supported indication and Medicaid covered indication.",
-            "PA required when a systemic immunomodulator and a topical JAK inhibitor are used concurrently.",
-            "Trial of a TNF inhibitor prior to treatment with a JAK inhibitor.",
-            "JAK inhibitor (indication-specific): trial of a medium, high, or very high potency preferred topical corticosteroid and a preferred systemic immunomodulator."
-          ],
-          "criteriaMode": "all",
-          "criteriaSourceIds": [
-            "ny-medicaid-pa-criteria-jak-2026-11"
-          ]
-        },
-        {
-          "drug": "Tofacitinib tablet (generic for Xeljanz)",
-          "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -629,7 +619,7 @@
         {
           "drug": "Tofacitinib XR (Xeljanz XR)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -647,7 +637,7 @@
         {
           "drug": "Tofacitinib ER (gen Xeljanz XR)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -665,7 +655,7 @@
         {
           "drug": "Upadacitinib (Rinvoq ER, Rinvoq LQ)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -683,7 +673,7 @@
         {
           "drug": "Baricitinib (Olumiant)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -701,7 +691,7 @@
         {
           "drug": "Abrocitinib (Cibinqo)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 45); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ],
@@ -719,15 +709,15 @@
         {
           "drug": "Deucravacitinib (Sotyktu)",
           "outcome": "pa",
-          "reason": "Not preferred on NYRx PDL (page 46); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
+          "reason": "Not preferred on NYRx PDL (page 47); PA required per PDL intro (p.1: drugs not preferred in these classes require PA unless indicated otherwise)",
           "sourceIds": [
             "ny-medicaid-next11-2026-10"
           ]
         }
       ],
-      "stepTherapy": "Trial of a TNF inhibitor before a JAK inhibitor (page 45)",
+      "stepTherapy": "Trial of a TNF inhibitor before a JAK inhibitor (page 46)",
       "verification": "verified",
-      "verificationNote": "Read pp. 45-46 at the page image: the JAK inhibitor column has no preferred entries (Cibinqo, Olumiant, Rinvoq, tofacitinib and Xeljanz are non-preferred). Otezla is preferred under Miscellaneous (p. 46). Apremilast is a PDE4 inhibitor, not a JAK; it is the preferred oral agent named in the class description. The JAK step therapy (TNF inhibitor trial before JAK) is read from p. 45. Strength and sig are standard label dosing. [Sonnet check 2026-10-22: confirmed PDL p.1 intro: non-preferred drugs in PDP classes require PA unless indicated otherwise; reason text now cites p.1 intro.]",
+      "verificationNote": "Read pp. 46-47 at the page image: the JAK inhibitor column has no preferred entries (Cibinqo, Olumiant, Rinvoq, tofacitinib and Xeljanz are non-preferred), so tofacitinib tablets are picked and need PA. Apremilast (Otezla) is preferred under Miscellaneous (p. 47) but is a PDE4 inhibitor, not a JAK, and is kept as an alternative. Step therapy (TNF inhibitor trial before a JAK) is on p. 46. Strength and sig are standard label dosing. [Audit 2026-12-23: apremilast is not a JAK inhibitor; the pick is now tofacitinib, which needs PA because no JAK inhibitor is preferred]",
       "sourceIds": [
         "ny-medicaid-next11-2026-10"
       ],
@@ -738,7 +728,17 @@
         "ny-medicaid-next11-2026-10"
       ],
       "lastReviewed": "2026-10-22",
-      "payerId": "ny-medicaid"
+      "payerId": "ny-medicaid",
+      "preferredCriteria": [
+        "Confirm diagnosis of FDA-approved or compendia-supported indication and Medicaid covered indication.",
+        "PA required when a systemic immunomodulator and a topical JAK inhibitor are used concurrently.",
+        "Trial of a TNF inhibitor prior to treatment with a JAK inhibitor.",
+        "JAK inhibitor (indication-specific): trial of a medium, high, or very high potency preferred topical corticosteroid and a preferred systemic immunomodulator."
+      ],
+      "preferredCriteriaMode": "all",
+      "preferredCriteriaSourceIds": [
+        "ny-medicaid-pa-criteria-jak-2026-11"
+      ]
     },
     {
       "classId": "tnf-inhibitor",

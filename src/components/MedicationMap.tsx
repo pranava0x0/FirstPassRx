@@ -9,6 +9,7 @@ import {
   STATUS_LABEL,
   STATUS_ORDER,
   buildMedMap,
+  cashScope,
   guidesToLoad,
   outcomeTable,
   otherForms,
@@ -312,8 +313,10 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
     heading.current?.focus({ preventScroll: true })
     heading.current?.scrollIntoView?.({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' })
   }, [state.stateCode])
-  const listed = [...new Set(state.plans.flatMap((p) => p.cells.flatMap((c) => c.labels)))]
   const hasCommercial = state.plans.some((p) => p.type === 'commercial')
+  const cash = cashScope(
+    state.plans.map((p) => ({ name: p.payer.name, listed: p.cells.flatMap((c) => c.labels), brand: p.cells.find((c) => c.requiredBrand)?.requiredBrand })),
+  )
   return (
     <section className="med-state" aria-labelledby="med-state-h">
       {celebrate > 0 && !reducedMotion() && <Confetti key={celebrate} />}
@@ -372,7 +375,7 @@ function StatePanel({ state, label, celebrate, catalog, onPick }: { state: MedSt
           </li>
         ))}
       </ul>
-      <CashBlock labels={[label, ...listed]} />
+      <CashBlock {...cash} labels={[label, ...cash.labels]} />
       {top && <TopDrugsList top={top} catalog={catalog} stateCode={state.stateCode} region={state.region} onPick={onPick} />}
       <CopayBlock label={label} note={hasCommercial ? '' : ' (no commercial plan in this state in our data)'} />
     </section>

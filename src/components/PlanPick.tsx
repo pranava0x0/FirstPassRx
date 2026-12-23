@@ -30,6 +30,11 @@ export function PlanPickLine({ pick, guideId, payerId, classId, where }: { pick:
           )}
         </>
       )}
+      {!!pick.otherForm && (
+        <p className="med-note">
+          {pick.otherForm} more with no PA or step {pick.otherForm === 1 ? 'is' : 'are'} listed in another form or device, not shown here.
+        </p>
+      )}
       {(!('reason' in pick) || pick.alternatives.length > 0) && <p className="med-note">A different drug, form or device needs a new prescription.</p>}
       <a href={href}>
         Open this class in By plan{where && <span className="sr-only">: {where}</span>}

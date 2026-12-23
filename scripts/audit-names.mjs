@@ -23,8 +23,15 @@ function connecticutNames(drug) {
   return /\(INTRAVEN/.test(drug) ? [...names, `${name} IV`] : names
 }
 
-export function auditRowNames(row) {
-  if (row.layout === 'connecticut-pdl-mupdf') return connecticutNames(row.drug ?? '')
+// Virginia's abbreviations. A lowercase "cr" is cream; capital CR is controlled release.
+const VA_WORDS = [[/\bcr\b/g, 'cream'], [/\bconc\b/g, 'concentrate'], [/\bchew\b/g, 'chewable'], [/\bpk\b/gi, 'pack'], [/\blot\b/g, 'lotion'],
+  [/\bamphetamine salts combo\b/g, 'amphetamine-dextroamphetamine']]
+
+export function auditRowNames(listed) {
+  if (listed.layout === 'connecticut-pdl-mupdf') return connecticutNames(listed.drug ?? '')
+  const row = listed.layout === 'virginia-pdl-criteria-mupdf'
+    ? { ...listed, drug: VA_WORDS.reduce((text, [re, full]) => text.replace(re, full), listed.drug ?? '') }
+    : listed
 
   // Ohio glossary p.3: BvG is brand preferred over generic. Ingredient text identifies the
   // brand; it cannot establish the generic's coverage. Strip the legend markers, which are
@@ -40,6 +47,10 @@ export function auditRowNames(row) {
     // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
     (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
+    // Virginia: "(gen Brand)" or "(Concerta)" beside a generic is the reference brand, and a brand's
+    // "(ingredient)" says nothing about an ingredient that has its own line.
+    (row.layout === 'virginia-pdl-criteria-mupdf' &&
+      (/^[a-z]/.test(row.drug ?? '') || row.ownIngredientRow === true || /\((?:gen|generic)\b/i.test(row.drug ?? ''))) ||
     ['texas-pdl-mupdf', 'maryland-pdl-mupdf', 'tenncare-pdl-mupdf', 'molina-illinois-mupdf'].includes(row.layout)
   const names = []
   for (const name of [row.drug, row.brand, row.reference]) {
@@ -50,8 +61,13 @@ export function auditRowNames(row) {
     if (name === row.drug && /\s+-\s+/.test(name)) names.push(name.split(/\s+-\s+/)[0])
     if (!brandPa && !referenceOnly) for (const match of String(name).matchAll(/\(([^)]*)\)/g)) names.push(match[1])
     const bare = String(name).replace(/\([^)]*\)/g, ' ')
-    if (bare !== name) names.push(bare)
+    // "(authorized generic only)" limits the listing to that version.
+    if (bare !== name && !/\(authorized generic only\)/i.test(name)) names.push(bare)
   }
+  // Nebraska prints a row's forms after its name ("adapalene GEL (OTC/Rx), GEL PUMP"), and "pump"
+  // would otherwise read as part of the name.
+  if (row.layout === 'nebraska-pdl-mupdf' && /,\s*GEL[- ]PUMP\b/.test(row.drug ?? ''))
+    names.push(row.drug.replace(/\([^)]*\)/g, ' ').replace(/,\s*GEL[- ]PUMP\b/, ''))
   return names
 }
 
@@ -74,6 +90,28 @@ export function auditFormsCompatible(a, b) {
   if (!formB.length && b.has('oral')) return !formA.length || formA.some(f => oralForms.has(f))
   // A route-only label leaves the dosage form unspecified.
   return routeA.length > 0 && routeB.length > 0
+}
+
+// "Calan/Isoptin", "Avita, Retin-A" and "Retin- A Micro" as a list of comparable brand names.
+const referenceList = (text) => String(text ?? '').toLowerCase().replace(/[®™]/g, '').replace(/-\s+/g, '-')
+  .split(/[,;/]|\band\b|\bor\b/).map((name) => name.replace(/\s+/g, ' ').trim()).filter(Boolean)
+
+/** The brands a record says its product is the generic of: "(generic Proventil HFA)". */
+export function claimedReferences(drug) {
+  return [...String(drug ?? '').matchAll(/\(\s*generic(?:\s+(?:of|for))?\s+([^()]+)\)/gi)].flatMap((match) => referenceList(match[1]))
+}
+
+/**
+ * Narrow name matches to the rows listed as the generic of the same brand, when any is: one molecule
+ * can be preferred as one brand's generic and non-preferred as another's. The whole brand name must
+ * agree ("Xopenex" is not "Xopenex HFA"), and with no agreeing row every match stands.
+ */
+export function narrowByReference(match, claimed) {
+  const agrees = (entry) => referenceList(entry.row.genericReference).some((name) => claimed.includes(name))
+  if (!claimed.length || !Object.values(match).some((rows) => rows.some(agrees))) return match
+  // An exact row is never dropped because only a weaker match names the claimed brand.
+  if (match.exact?.length && !match.exact.some(agrees)) return match
+  return Object.fromEntries(Object.entries(match).map(([tier, rows]) => [tier, rows.filter(agrees)]))
 }
 
 // A generic alias cannot establish that a named product is present on the list.

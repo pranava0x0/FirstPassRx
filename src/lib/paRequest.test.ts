@@ -698,6 +698,19 @@ it('records that state a PA, exception or coverage fact keep their status; only 
     expect(coverageUnconfirmed(rec(g, p, c)), `${g}/${p}/${c}`).toBe(true)
 })
 
+it('reads a pick off the PDL as covered when the record says so, and Illinois Non-Preferred PCSK9 rows as PA', () => {
+  const rec = (g: string, p: string, c: string) =>
+    (data as unknown as Formulary).guides.find((x) => x.id === g)!.records.find((x) => x.payerId === p && x.classId === c)!
+  const off = (tier: string) => ({ ...record, tier, preferredRestriction: undefined, preferredPaRequired: undefined }) as FormularyRecord
+  for (const tier of ['Not a PDL class; covered on the Connecticut Medicaid formulary (no PDL status)', 'Not a PDL class (HIV/AIDS drugs exempt from PA)'])
+    expect(coverageUnconfirmed(off(tier)), tier).toBe(false)
+  for (const tier of ['Not a PDL class', 'Not a PDL class; coverage not confirmed', 'Not a PDL class; PA required, coverage for weight loss not confirmed'])
+    expect(coverageUnconfirmed(off(tier)), tier).toBe(true)
+  const pcsk9 = rec('il-lipids', 'aetna-better-health-il', 'pcsk9')
+  expect(preferredPaItem(pcsk9)).toBeTruthy()
+  for (const a of pcsk9.alternatives ?? []) expect(alternativeBarrier(a.note), a.drug).toBe('pa')
+})
+
 describe('an age or diagnosis approval is never "no PA"', () => {
   const records = (data as unknown as Formulary).guides.flatMap((g) => g.records.map((record) => ({ at: `${g.id}/${record.payerId}/${record.classId}`, record })))
 
