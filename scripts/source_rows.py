@@ -3235,7 +3235,8 @@ def extract_arkansas_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
 ID_FLAGS = {"CC", "QTY", "AGE", "DS", "PC", "PAD", "NR"}
 ID_FLAG_RE = re.compile(r"\{([A-Z, ]+)\}")
 ID_WRAP_START_RE = re.compile(r"(?:fumarate|disoproxil|alafenamide|solution|suspension|injection|pack)\b")
-ID_DIAGNOSIS_ONLY_RE = re.compile(r"ICD-10 diagnosis of [^.]*\bsubmitted with pharmacy claim")
+# An ask may name its products first ("topiramate: ICD-10 diagnosis of ...").
+ID_DIAGNOSIS_ONLY_RE = re.compile(r"(?:[^:.]{1,60}: )?ICD-10 diagnosis of [^.]*\bsubmitted with pharmacy claim")
 
 
 def page_spans_marked(page: Any) -> list[tuple]:
@@ -3268,7 +3269,7 @@ class IdahoState:
     def __init__(self) -> None:
         self.box: dict[str, Any] = {"name": "", "flags": [], "criteria": []}
         self.heading_y: Optional[float] = None
-        self.sub: Optional[dict[str, Any]] = None  # shaded subclass row: {name, flags, y}
+        self.sub: Optional[dict[str, Any]] = None  # shaded subclass row: {name, flags, y, criteria}
         self.last: dict[str, dict[str, Any]] = {}
         self.items: list[dict[str, Any]] = []
 
@@ -3297,7 +3298,7 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
                 sub["flags"] += [f for f in flags if f not in sub["flags"]]
                 sub["y"] = g["y"]
             else:
-                state.sub = {"name": name, "flags": flags, "y": g["y"]}
+                state.sub = {"name": name, "flags": flags, "y": g["y"], "criteria": []}
             state.last = {}
             continue
         if g["x0"] < nonpref_x - 1 and is_heading(g):
@@ -3321,12 +3322,13 @@ def parse_idaho_segments(segments: list[dict[str, Any]], is_heading: Callable[[d
         if not state.box["name"]:
             raise ValueError(f"Idaho product before any class on page {page}: {text}")
         if g["x0"] >= crit_x - 1:
-            crit = state.box["criteria"]
             body = text.lstrip("■").strip()
-            if text.startswith("■") or not crit:
-                crit.append(body)
-            else:
-                crit[-1] = norm_space(f"{crit[-1]} {body}")
+            # A criteria cell is level with the subclass it governs, so the subclass keeps its own copy.
+            for crit in [state.box["criteria"]] + ([state.sub["criteria"]] if state.sub else []):
+                if text.startswith("■") or not crit:
+                    crit.append(body)
+                else:
+                    crit[-1] = norm_space(f"{crit[-1]} {body}")
             continue
         col, start = ("pref", pref_x) if g["x0"] < nonpref_x - 1 else ("nonpref", nonpref_x)
         last = state.last.get(col)
@@ -3368,6 +3370,14 @@ def _id_criteria_spare_preferred(criteria: list[str]) -> bool:
     return spared
 
 
+def _id_own_pc_is_diagnosis_only(criteria: list[str]) -> bool:
+    """A preferred product's own PC marker asks for no prior authorization when the criteria level with
+    it print what a preferred agent needs and that is only a diagnosis code.
+    """
+    return _id_criteria_spare_preferred(criteria) and any(
+        block.startswith("Criteria for Preferred Agent") for block in criteria)
+
+
 def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     mapping = {"QTY": "QL", "AGE": "AGE"}
@@ -3384,6 +3394,11 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
             dropped = [f for f in class_codes if f in spared]
             class_codes = [f for f in class_codes if f not in spared]
         codes = flags + class_codes
+        own = item["sub"]["criteria"] if item["sub"] else box["criteria"]
+        code_only = item["col"] == "pref" and "PC" in codes and _id_own_pc_is_diagnosis_only(own)
+        if code_only:
+            codes = [f for f in codes if f != "PC"]
+            dropped.append("PC")
         out = []
         for code in codes:
             flag = "PA" if code in {"CC", "DS", "PC"} else mapping.get(code)
@@ -3401,6 +3416,8 @@ def idaho_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         extra = {"subsection": sub["name"]} if sub["name"] else {}
         if dropped and "PA" not in out:
             extra["classCriteria"] = True  # the audit reads a PA claim here as unsettled, not as wrong
+            if code_only:
+                extra["diagnosisCodeOnly"] = True  # a claim that states the diagnosis agrees with the list
         rows.append(pdl_row(drug, item["col"] == "pref", box["name"], notes, out, raw, page=item["page"], **extra))
     return rows
 

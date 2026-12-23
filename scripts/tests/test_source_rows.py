@@ -1696,6 +1696,33 @@ class IdahoPdl(unittest.TestCase):
         self.assertEqual(rows, {'dexmethylphenidate IR': [], 'ZENZEDI (dextroamphetamine)': ['PA'], 'modafinil': ['PA']})
         self.assertTrue(P.idaho_rows(state.items)[0]['classCriteria'])
 
+    def test_own_pc_marker_is_not_pa_when_its_subclass_asks_only_for_a_diagnosis_code(self) -> None:
+        claim = 'member’s record or submitted with pharmacy claim'
+        segments = [
+            seg(35.8, 124, 'PULMONARY ARTERIAL HYPERTENSION AGENTS'),
+            seg(90.4, 136, 'Preferred Agents'), seg(260.6, 136, 'Non-Preferred Agents'),
+            seg(219.0, 147, 'Endothelin Receptor Antagonists'),
+            seg(35.8, 159, 'ambrisentan {PC}'),
+            seg(396.0, 159, '■ Criteria for Preferred Agent'),
+            seg(396.0, 171, '\uf076 Submission of chart notes documenting diagnosis'),
+            seg(219.0, 200, 'PDE-5 Inhibitors'),
+            seg(35.8, 212, 'tadalafil {PC}'),
+            seg(396.0, 212, '■ Criteria for Preferred Agent'),
+            seg(396.0, 224, f'\uf076 ICD-10 diagnosis of PAH in {claim}'),
+            seg(219.0, 250, 'Other Inhibitors'),
+            seg(35.8, 262, 'sildenafil {PC}'),
+        ]
+        state = P.IdahoState()
+        P.parse_idaho_segments(segments, lambda g: g['text'].startswith('PULMONARY'), self.COLS, state, 37,
+                               lambda g: g['x0'] == 219.0)
+        rows = {r['drug']: r for r in P.idaho_rows(state.items)}
+        self.assertEqual({drug: row['flags'] for drug, row in rows.items()},
+                         {'ambrisentan': ['PA'], 'tadalafil': [], 'sildenafil': ['PA']})
+        self.assertTrue(rows['tadalafil']['classCriteria'])
+        self.assertTrue(rows['tadalafil']['diagnosisCodeOnly'])
+        self.assertNotIn('diagnosisCodeOnly', rows['ambrisentan'])
+        self.assertIn('codes: PC', rows['tadalafil']['notes'])
+
     def test_a_pa_form_or_chart_notes_still_apply_to_preferred_products(self) -> None:
         for criteria in (('■ Link to PA Form for Growth Hormone',),
                          ('■ Criteria for Preferred Agent', '\uf076 Submission of chart notes documenting diagnosis',
