@@ -231,7 +231,7 @@
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
+      "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -347,7 +347,7 @@
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "verified",
-      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
+      "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -749,7 +749,7 @@
       ],
       "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
       "verification": "partial",
-      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
+      "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "tn-medicaid-newtopics-2026-10"
       ],
@@ -1317,6 +1317,13 @@
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
+          "note": "Marked \"E\" with QL -- listed in class but PA-eligible",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
         }
       ],
       "paRequired": [
@@ -1359,20 +1366,12 @@
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
-        },
-        {
-          "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
-          "outcome": "pa",
-          "reason": "Marked \"E\" with QL: may be excluded from coverage or subject to PA",
-          "sourceIds": [
-            "uhc-md-inhalers-source-2026-07-07"
-          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
       "sourceIds": [
         "uhc-md-inhalers-source-2026-07-07"
       ],

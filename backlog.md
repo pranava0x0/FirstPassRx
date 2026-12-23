@@ -85,8 +85,8 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Virginia estrogen-progestin record may sit in the closed oral estrogen class.** (2026-12-23) Check the PDL class before calling it off-PDL. **Impact: low. Effort: low.**
 - **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
-- **Unsettled barrier notes left as alternatives** (2026-12-23, low). 213 listings whose wording says
-  "may apply", "contingent", names another strength or is otherwise open; reasons are grouped in
+- **Unsettled barrier notes left as alternatives** (2026-12-23, low). 289 listings whose wording says
+  "may apply", "contingent", depends on plan design or is otherwise open; reasons are grouped in
   `src/lib/alternativeBarriers.reviewed.txt`. Settle the Arkansas "may apply" and Washington
   "contingent" keys first. **Impact: low. Effort: medium.**
 - **Nebraska CL picks left partial.** (2026-12-22) Seven preferred picks (zolpidem, Testim, both
