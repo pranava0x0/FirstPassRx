@@ -126,19 +126,69 @@
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
+        },
+        {
+          "drug": "Zolmitriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Naratriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Almotriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Frovatriptan",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        },
+        {
+          "drug": "Sumatriptan / naproxen",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
         }
       ],
-      "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1, p. 2): a drug that is not on the preferred list needs a preferred one tried first.",
+      "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 2); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
       "verification": "verified",
-      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, TRIPTANS' is marked with the step therapy symbol and '(STEP THERAPY CATEGORY)'. Relpax is printed in bold, which PDL p. 1 key defines as a preferred brand with a non-preferred generic; the generic eletriptan is therefore recorded as PA. Zolmitriptan, naratriptan, almotriptan, frovatriptan and Treximet are not printed and are not read as barriers. The PDL prints no strength; 50 mg is within the label range (25, 50 or 100 mg) and is the usual starting strength. [Review 2026-12-23: removed the step restriction from preferred triptans (they are the first step, Conn. Gen. Stat. 17b-274f); generic eletriptan carries the step.]",
+      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, TRIPTANS' is marked with the step therapy symbol and '(STEP THERAPY CATEGORY)'. Relpax is printed in bold, which PDL p. 1 key defines as a preferred brand with a non-preferred generic; the generic eletriptan is therefore recorded as PA. Zolmitriptan, naratriptan, almotriptan, frovatriptan and sumatriptan-naproxen are not on the PDL; the step therapy form lists them as needing step therapy PA. The PDL prints no strength; 50 mg is within the label range (25, 50 or 100 mg) and is the usual starting strength. [Review 2026-12-23: removed the step restriction from preferred triptans; generic eletriptan carries the step.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form. Added the triptans the form lists as non-preferred.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -171,31 +221,39 @@
         {
           "drug": "Lasmiditan (Reyvow)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP and 5-HT1F drugs; not printed by name (PDL p. 1-2)",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
           ]
         },
         {
           "drug": "Zavegepant nasal (Zavzpret)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP and 5-HT1F drugs; not printed by name (PDL p. 1-2)",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, OTHER' prints Ubrelvy and Nurtec ODT with no PA mark. PDL p. 1 key says the 'Antimigraine: Other (CGRP targeting therapies, 5-HT1F receptor agonist)' subclass is subject to clinical PA for non-preferred drugs only. Reyvow and Zavzpret are not printed; they are recorded as PA by that key rule, which is an inference from absence, so the record is partial. The PDL prints no strength; 50 mg is the label dose. [Review 2026-12-23: p. 1 key names CGRP and 5-HT1F agents and says preferred/non-preferred status covers drugs in listed classes, so PA for these unprinted agents follows from the legend; kept partial because neither is named.]",
+      "verification": "verified",
+      "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, OTHER' prints Ubrelvy and Nurtec ODT with no PA mark. PDL p. 1 key says the 'Antimigraine: Other (CGRP targeting therapies, 5-HT1F receptor agonist)' subclass is subject to clinical PA for non-preferred drugs only. Reyvow and Zavzpret are not printed on the PDL; the PA form names them. The PDL prints no strength; 50 mg is the label dose. [Review 2026-12-23: p. 1 key names CGRP and 5-HT1F agents and says preferred/non-preferred status covers drugs in listed classes, so PA for these unprinted agents follows from the legend.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -235,31 +293,39 @@
         {
           "drug": "Erenumab (Aimovig)",
           "outcome": "pa",
-          "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP drugs; not printed by name (PDL p. 1-2)",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
           ]
         },
         {
           "drug": "Eptinezumab (Vyepti) IV",
           "outcome": "pa",
-          "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP drugs; not printed by name (PDL p. 1-2). Provider-given infusion, which may be billed under the medical benefit",
+          "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026). Provider-given infusion, which may be billed under the medical benefit",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "PDL p. 2 prints Ajovy autoinjector and syringe, Emgality pen and syringe, and Qulipta tablet under 'ANTIMIGRAINE AGENTS, OTHER' with no PA mark. Erenumab and eptinezumab are not printed and are recorded as PA by the PDL p. 1 key rule, an inference from absence, so the record is partial. Rimegepant (Nurtec ODT) is printed in the same section but is outside the agents this class covers and is not listed here. The PDL prints no strength; 225 mg monthly is the label dose. [Review 2026-12-23: legend supports PA for unprinted CGRP agents; Vyepti noted as a possible medical-benefit infusion; kept partial.]",
+      "verification": "verified",
+      "verificationNote": "PDL p. 2 prints Ajovy autoinjector and syringe, Emgality pen and syringe, and Qulipta tablet under 'ANTIMIGRAINE AGENTS, OTHER' with no PA mark. Erenumab and eptinezumab are not printed on the PDL; the PA form names them. Rimegepant (Nurtec ODT) is printed in the same section but is outside the agents this class covers and is not listed here. The PDL prints no strength; 225 mg monthly is the label dose. [Review 2026-12-23: legend supports PA for unprinted CGRP agents; Vyepti noted as a possible medical-benefit infusion.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-migraine-form-2026-01",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -274,6 +340,33 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-step-pa-form-2026-07",
+      "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-migraine-form-2026-01",
+      "label": "Connecticut Medicaid antimigraine CGRP and 5-HT1F agents clinical PA form, 1/1/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Anti-Migraine_Other_form.pdf&URI=Forms/Anti-Migraine_Other_form.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

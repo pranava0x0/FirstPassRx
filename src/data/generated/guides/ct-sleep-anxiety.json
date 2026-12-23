@@ -100,15 +100,21 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "PDL p. 7, Sedative Hypnotics section: zolpidem tartrate 5 mg and 10 mg tablet (not ER or SL), eszopiclone tablet and zaleplon capsule printed in plain type, no PA marking. Pick: zolpidem IR 5 mg, the label starting dose (label says 5 mg for women; 10 mg is the labeled maximum for men). Zolpidem ER and SL not printed. Ramelteon and low-dose doxepin not printed. Controlled substance: no quantity or day-supply limit printed.",
+      "verificationNote": "PDL p. 7, Sedative Hypnotics section: zolpidem tartrate 5 mg and 10 mg tablet (not ER or SL), eszopiclone tablet and zaleplon capsule printed in plain type, no PA marking. Pick: zolpidem IR 5 mg, the label starting dose (label says 5 mg for women; 10 mg is the labeled maximum for men). Zolpidem ER and SL not printed. Ramelteon and low-dose doxepin not printed. Controlled substance: no quantity or day-supply limit printed. [Audit 2026-12-23: Zolpidem tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA. More than 1 a day of eszopiclone 1 mg needs one.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-optimal-dose-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -124,26 +130,61 @@
         "sigShort": "10 mg QHS",
         "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
       },
-      "preferredRestriction": "Not listed in this document; coverage is not confirmed. The Sedative Hypnotics class (PDL p. 7) prints no orexin receptor antagonist. Confirm with the plan before prescribing.",
+      "preferredRestriction": "PA required: non-preferred in the Sedative Hypnotics class. Preferred: zolpidem, eszopiclone, zaleplon, temazepam 15 or 30 mg (PDL p. 7).",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL",
+      "tier": "Non-preferred (PA required)",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Belsomra (suvorexant)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        },
+        {
+          "drug": "Dayvigo (lemborexant)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        },
+        {
+          "drug": "Quviviq (daridorexant)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Searched every page of the PDL (pp. 1-8) for suvorexant/Belsomra, lemborexant/Dayvigo and daridorexant/Quviviq: none printed. Belsomra is the class reference; the document gives it no preferred or PA status. [Review 2026-12-23: removed noCoveredAgent; the document does not say it is a complete list]",
+      "verificationNote": "Searched every page of the PDL (pp. 1-8) for suvorexant/Belsomra, lemborexant/Dayvigo and daridorexant/Quviviq: none printed. Belsomra is the class reference; the PDL prints no status for it. [Review 2026-12-23: removed noCoveredAgent; the document does not say it is a complete list] [Audit 2026-12-23: Sedative Hypnotics is a PDL class and the drug search file lists Belsomra, Dayvigo and Quviviq as non-preferred, so PA applies. Belsomra is also on the Optimal Dose List (10/2026).]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "lastReviewed": "2026-12-23",
-      "payerId": "ct-medicaid"
+      "payerId": "ct-medicaid",
+      "preferredPaRequired": true
     },
     {
       "classId": "benzodiazepine",
@@ -237,6 +278,33 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-optimal-dose-2026-10",
+      "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [

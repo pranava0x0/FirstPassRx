@@ -304,23 +304,30 @@
             {
               "drug": "Spiriva Respimat (tiotropium soft-mist inhaler)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required; the preferred line reads 'not RESPIMAT' (PDL p. 3)",
+              "reason": "Not preferred: PA required; the preferred line reads 'not RESPIMAT' (PDL p. 3; Provider Bulletin 2025-59, p. 2)",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pb2025-59"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 3 'COPD AGENTS' prints Spiriva HandiHaler '(not RESPIMAT)' in bold, which the p. 1 key defines as a preferred brand with a non-preferred generic equivalent. Anoro Ellipta and Stiolto Respimat are LAMA/LABA combinations, Atrovent HFA and ipratropium are short-acting, and roflumilast is a PDE4 inhibitor, so none is an alternative. The strength is the marketed HandiHaler capsule; the PDL prints none. [Review 2026-12-23: bold confirmed on the rendered page; Respimat added as PA because the line excludes it.]",
+          "verificationNote": "PDL p. 3 'COPD AGENTS' prints Spiriva HandiHaler '(not RESPIMAT)' in bold, which the p. 1 key defines as a preferred brand with a non-preferred generic equivalent. Anoro Ellipta and Stiolto Respimat are LAMA/LABA combinations, Atrovent HFA and ipratropium are short-acting, and roflumilast is a PDE4 inhibitor, so none is an alternative. The strength is the marketed HandiHaler capsule; the PDL prints none. [Review 2026-12-23: bold confirmed on the rendered page; Respimat added as PA because the line excludes it.] [Audit 2026-12-23: the PA rule for a non-preferred drug outside the 11 clinical PA classes is in Provider Bulletin 2025-59 p. 2, not the PDL.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -335,6 +342,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -535,20 +560,31 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Norethindrone acetate tablet",
+              "note": "Preferred, no PA printed (PDL p. 7)",
+              "sourceIds": [
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pa-search-2026-10"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 7 'PROGESTATIONAL AGENTS' lists progesterone capsule (oral), medroxyprogesterone tablet, Gallifrey tablet and progesterone vial (intramuscular); none carries a PA or step marking. The PDL does not say 'micronized'; the capsule is the oral progesterone product and the pick is the progesterone capsule as printed. The PDL prints no strength; 100 mg is the marketed capsule strength and the label's continuous endometrial-protection dose.",
+          "verificationNote": "PDL p. 7 'PROGESTATIONAL AGENTS' lists progesterone capsule (oral), medroxyprogesterone tablet, Gallifrey tablet and progesterone vial (intramuscular); none carries a PA or step marking. The PDL does not say 'micronized'; the capsule is the oral progesterone product and the pick is the progesterone capsule as printed. The PDL prints no strength; 100 mg is the marketed capsule strength. [Audit 2026-12-23: removed the claim that 100 mg is the label endometrial-protection dose (the label dose is 200 mg for 12 days per 28-day cycle, as the sig says). Generic norethindrone acetate is also preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -627,6 +663,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -727,15 +772,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 1 'ANGIOTENSIN MODULATORS' lists lisinopril tablet, enalapril tablet, benazepril tablet and ramipril capsule as preferred with no PA or step marking. The combination products (lisinopril/HCTZ, enalapril/HCTZ, benazepril/HCTZ) are not single-agent alternatives and are excluded. ARB products on the same page belong to a different class. Strength is the marketed 10 mg tablet.",
+          "verificationNote": "PDL p. 1 'ANGIOTENSIN MODULATORS' lists lisinopril tablet, enalapril tablet, benazepril tablet and ramipril capsule as preferred with no PA or step marking. The combination products (lisinopril/HCTZ, enalapril/HCTZ, benazepril/HCTZ) are not single-agent alternatives and are excluded. ARB products on the same page belong to a different class. Strength is the marketed 10 mg tablet. [Audit 2026-12-23: More than 1 tablet a day of lisinopril 2.5-20 mg needs an Optimal Dose PA. The same applies to benazepril 10 or 20 mg and enalapril 2.5, 5 or 10 mg.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -750,6 +798,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -960,19 +1017,43 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Ozempic tablets (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (GLP-1 PA form 7/1/2026)",
+              "sourceIds": [
+                "ct-dss-glp1-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Exenatide pen (generic of Byetta)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (GLP-1 PA form 7/1/2026)",
+              "sourceIds": [
+                "ct-dss-glp1-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, INCRETIN MIMETICS/ENHANCERS' prints Ozempic pens, Trulicity, Victoza (bold), Mounjaro and Byetta (bold), each marked DX CODE REQ (ICD-10 code for reimbursement, p. 1 key). The p. 1 key applies clinical PA only to non-preferred GLP-1 drugs. Rybelsus is not printed. Weight-management products are a separate class. [Review 2026-12-23: DX CODE REQ confirmed on every GLP-1 line (a diagnosis code, not a PA); pick moved from Trulicity to Ozempic as the more commonly prescribed preferred agent; unnamed class-level PA item replaced with named drugs.]",
+          "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, INCRETIN MIMETICS/ENHANCERS' prints Ozempic pens, Trulicity, Victoza (bold), Mounjaro and Byetta (bold), each marked DX CODE REQ (ICD-10 code for reimbursement, p. 1 key). The p. 1 key applies clinical PA only to non-preferred GLP-1 drugs. Rybelsus is not printed. Weight-management products are a separate class. [Review 2026-12-23: DX CODE REQ confirmed on every GLP-1 line (a diagnosis code, not a PA); pick moved from Trulicity to Ozempic as the more commonly prescribed preferred agent; unnamed class-level PA item replaced with named drugs.] [Audit 2026-12-23: added Ozempic tablets and the exenatide pen, which the GLP-1 form (7/1/2026) lists as non-preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-glp1-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-glp1-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-glp1-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -1095,6 +1176,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-glp1-form-2026-07",
+          "label": "Connecticut Medicaid GLP-1 (incretin mimetics) clinical PA form, 7/1/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=GLP-1_form.pdf&URI=Forms/GLP-1_form.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -1608,7 +1707,7 @@
           "alternatives": [
             {
               "drug": "Xarelto tablet (rivaroxaban)",
-              "note": "Printed in BOLD (PDL p. 1 legend: preferred brand with non-preferred generic equivalent)",
+              "note": "Preferred brand (bold); its generic is not preferred. No PA printed (PDL p. 1)",
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
@@ -1624,7 +1723,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 1 'ANTICOAGULANTS' lists Eliquis tablet (not bold), Eliquis sprinkle, suspension and starter pack, dabigatran capsule, and Xarelto tablet and starter pack. Xarelto tablet is printed in BOLD, so the generic rivaroxaban is non-preferred. Warfarin and enoxaparin are not DOACs and are excluded. No generic apixaban is printed. Strength is the labeled 5 mg tablet; the sig is the label's standard twice-daily dosing.",
+          "verificationNote": "PDL p. 1 'ANTICOAGULANTS' lists Eliquis tablet (not bold), Eliquis sprinkle, suspension and starter pack, dabigatran capsule, and Xarelto tablet and starter pack. Xarelto tablet is printed in BOLD, so the generic rivaroxaban is non-preferred. Warfarin and enoxaparin are not DOACs and are excluded. No generic apixaban is printed. Strength is the labeled 5 mg tablet; the sig is the label's standard twice-daily dosing. [Audit 2026-12-23: Xarelto note reworded to match the other bold brands.]",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ],
@@ -1775,15 +1874,21 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 2 'ANTIDEPRESSANTS, SSRIs' lists citalopram, escitalopram, fluoxetine (capsule, 10 mg tablet and 20 mg/5 mL solution), fluvoxamine IR, paroxetine IR and sertraline (tablet, oral concentrate) with no PA or step marking. Sertraline tablet is the pick at the usual starting 50 mg strength; the oral concentrate line is not the pick. Venlafaxine, bupropion and other antidepressants are different classes.",
+          "verificationNote": "PDL p. 2 'ANTIDEPRESSANTS, SSRIs' lists citalopram, escitalopram, fluoxetine (capsule, 10 mg tablet and 20 mg/5 mL solution), fluvoxamine IR, paroxetine IR and sertraline (tablet, oral concentrate) with no PA or step marking. Sertraline tablet is the pick at the usual starting 50 mg strength; the oral concentrate line is not the pick. Venlafaxine, bupropion and other antidepressants are different classes. [Audit 2026-12-23: Sertraline tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA. More than 1 a day of citalopram 10 or 20 mg or fluoxetine 10 mg capsules needs one.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -1798,6 +1903,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-optimal-dose-2026-10",
+          "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -1961,18 +2084,61 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Jornay PM (methylphenidate ER)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Aptensio XR (methylphenidate ER)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Cotempla XR-ODT (methylphenidate)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Relexxii (methylphenidate ER)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 8 prints the methylphenidate IR tablet (Ritalin) with no PA, step or bold mark, under the 'STIMULANTS AND RELATED AGENTS (SEE DX CODE REQ)' heading. PDL p. 1 key: DX CODE REQUIRED marks a preferred agent that needs an ICD-10 code. The PDL prints no strength; 5 mg is the label starting strength for IR methylphenidate. Brand-only products not printed on the PDL are not read as barriers. Alternatives list all printed methylphenidate and dexmethylphenidate lines (under the 15 cap). [Review 2026-12-23: added the Focalin XR line printed on p. 8.]",
+          "verificationNote": "PDL p. 8 prints the methylphenidate IR tablet (Ritalin) with no PA, step or bold mark, under the 'STIMULANTS AND RELATED AGENTS (SEE DX CODE REQ)' heading. PDL p. 1 key: DX CODE REQUIRED marks a preferred agent that needs an ICD-10 code. The PDL prints no strength; 5 mg is the label starting strength for IR methylphenidate. Brand-only products not printed on the PDL are non-preferred in the drug search file. Alternatives list all printed methylphenidate and dexmethylphenidate lines (under the 15 cap). [Review 2026-12-23: added the Focalin XR line printed on p. 8.] [Audit 2026-12-23: Jornay PM, Aptensio XR, Cotempla XR-ODT and Relexxii are non-preferred in the drug search file. So are brand Focalin and Concerta; write the generic.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2032,15 +2198,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 8 prints the amphetamine salt combo IR tablet with the 'DX CODE REQUIRED - SCHEDULE II AGENTS' heading and no PA, step or bold mark. The PDL prints no strength; 5 mg once daily is the label starting dose. The PDL gives no quantity limit for this class and none is applied here. [Review 2026-12-23: removed dexmethylphenidate (methylphenidate family) and the second printed line for the same IR mixed salts as the pick.]",
+          "verificationNote": "PDL p. 8 prints the amphetamine salt combo IR tablet with the 'DX CODE REQUIRED - SCHEDULE II AGENTS' heading and no PA, step or bold mark. The PDL prints no strength; 5 mg once daily is the label starting dose. The PDL gives no quantity limit for this class and none is applied here. [Review 2026-12-23: removed dexmethylphenidate (methylphenidate family) and the second printed line for the same IR mixed salts as the pick.] [Audit 2026-12-23: More than 1 capsule a day of lisdexamfetamine 10, 20 or 30 mg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2076,18 +2245,37 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Qelbree (viloxazine ER)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 8 prints atomoxetine capsule, guanfacine ER tablet and clonidine ER 0.1 mg tablet with no PA, step or DX-code mark. Viloxazine ER (Qelbree), Intuniv and Kapvay brand names are not printed and are not read as barriers. The clonidine IR tablet line on p. 8 is not used as an ADHD alternative because the PDL prints it in the same section without an ADHD-only label. The PDL prints no strength; 40 mg is the adult label starting dose for atomoxetine.",
+          "verificationNote": "PDL p. 8 prints atomoxetine capsule, guanfacine ER tablet and clonidine ER 0.1 mg tablet with no PA, step or DX-code mark. Viloxazine ER (Qelbree), Intuniv and Kapvay brand names are not printed on the PDL. The clonidine IR tablet line on p. 8 is not used as an ADHD alternative because the PDL prints it in the same section without an ADHD-only label. The PDL prints no strength; 40 mg is the adult label starting dose for atomoxetine. [Audit 2026-12-23: Atomoxetine is on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 capsule a day may need an Optimal Dose PA.] [Audit 2026-12-23: Qelbree and brand Intuniv are non-preferred in the drug search file; generic guanfacine ER is preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2102,6 +2290,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-optimal-dose-2026-10",
+          "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -2231,17 +2446,23 @@
             }
           ],
           "paRequired": [],
-          "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1, p. 5): a drug that is not on the preferred list needs a preferred one tried first.",
+          "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 5); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
           "verification": "verified",
-          "verificationNote": "PDL p. 5 'LIPOTROPICS, STATINS' prints atorvastatin, lovastatin, pravastatin, rosuvastatin and simvastatin under a step therapy category mark (p. 1 key). No statin is bold and no statin PA is printed. Pitavastatin, fluvastatin and brand statins are not printed. 10 mg is the label starting dose; the PDL prints no strength. [Review 2026-12-23: removed the step restriction from preferred statins: step therapy means trying a preferred-list drug first (Conn. Gen. Stat. 17b-274f, read as reproduced on FindLaw 2026-12-23), so the preferred drugs are the first step.]",
+          "verificationNote": "PDL p. 5 'LIPOTROPICS, STATINS' prints atorvastatin, lovastatin, pravastatin, rosuvastatin and simvastatin under a step therapy category mark (p. 1 key). No statin is bold and no statin PA is printed. Pitavastatin, fluvastatin and brand statins are not printed. 10 mg is the label starting dose; the PDL prints no strength. [Review 2026-12-23: removed the step restriction from preferred statins.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: More than 1 tablet a day of atorvastatin 10-40 mg needs an Optimal Dose PA. The same applies to lovastatin 10 or 20 mg.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2262,18 +2483,43 @@
           "boglNote": null,
           "tier": "Preferred",
           "alternatives": [],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Nexletol (bempedoic acid)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Nexlizet (bempedoic acid / ezetimibe)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 5 prints ezetimibe tablet under 'LIPOTROPICS, OTHER' with no PA, step or bold mark. Bempedoic acid (Nexletol, Nexlizet) is not printed and is not read as a barrier. The PDL prints no strength; 10 mg is the label dose.",
+          "verificationNote": "PDL p. 5 prints ezetimibe tablet under 'LIPOTROPICS, OTHER' with no PA, step or bold mark. Bempedoic acid (Nexletol, Nexlizet) is not printed on the PDL. The PDL prints no strength; 10 mg is the label dose. [Audit 2026-12-23: Nexletol and Nexlizet are non-preferred in the drug search file, so they are PA items.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2289,7 +2535,7 @@
             "sigShort": "75-150 mg SC q2wk",
             "plainSig": "One shot under the skin every 2 weeks."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "PA required on the PCSK9i form, which covers Repatha and Praluent (form 8/2026). The PDL prints its PA notice for Repatha only; confirm for Praluent with Gainwell, 1-866-409-8386.",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
@@ -2302,22 +2548,53 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Leqvio (inclisiran)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required on the PCSK9i form (drug search file 10/21/2026; form 8/2026)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pcsk9-form-2026-08"
+              ]
+            },
+            {
+              "drug": "Lipfendra (enlicitide) tablet",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required on the PCSK9i form (drug search file 10/21/2026; form 8/2026)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pcsk9-form-2026-08"
+              ]
             }
           ],
           "stepTherapy": null,
-          "verification": "verified",
-          "verificationNote": "PDL p. 5 'LIPOTROPICS, OTHER' prints '*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', then on its own row a link to the PCSK9i medically necessary PA form, then Praluent pen, Repatha SureClick and Repatha syringe. Only Repatha is stated to need PA; the form link is class-level. Inclisiran (Leqvio) is not printed. 75 mg every 2 weeks is the label starting dose. [Review 2026-12-23: removed the restriction on Praluent: the form link sits on its own row above the drug list and the document names only Repatha.]",
+          "verification": "partial",
+          "verificationNote": "PDL p. 5 'LIPOTROPICS, OTHER' prints '*** REPATHA REQUIRES MEDICALLY NECESSARY PRIOR AUTHORIZATION***', then on its own row a link to the PCSK9i medically necessary PA form, then Praluent pen, Repatha SureClick and Repatha syringe. Inclisiran (Leqvio) is not printed. 75 mg every 2 weeks is the label starting dose. [Audit 2026-12-23: the PCSK9i form (8/2026) covers Repatha, Praluent, Leqvio and Lipfendra, and the state criteria file (2024) says new PCSK9 inhibitor prescriptions need PA, while the PDL prints the PA notice for Repatha only. The sources conflict on Praluent, so the record is partial. Leqvio and Lipfendra are non-preferred in the drug search file.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pcsk9-form-2026-08",
+            "ct-dss-pa-criteria-2024",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pcsk9-form-2026-08",
+            "ct-dss-pa-criteria-2024",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pcsk9-form-2026-08",
+            "ct-dss-pa-criteria-2024",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "ct-medicaid"
+          "payerId": "ct-medicaid",
+          "preferredPaRequired": true
         }
       ],
       "references": [
@@ -2329,6 +2606,51 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pcsk9-form-2026-08",
+          "label": "Connecticut Medicaid PCSK9i prior authorization form, 8/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=PCSK9%20PA%20FormFinal.pdf&URI=Forms/PCSK9%20PA%20FormFinal.pdf",
+          "effectiveDate": "2026-08-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-criteria-2024",
+          "label": "Connecticut Medicaid current pharmacy prior authorization criteria (file dated 2/5/2024)",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Current_PA_Criteria.pdf",
+          "effectiveDate": "2024-02-05",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-step-pa-form-2026-07",
+          "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -2407,31 +2729,47 @@
             "brand": "Wegovy",
             "genericAvailable": false,
             "strength": "0.25 mg/0.5 mL pen",
-            "sig": "0.25 mg subcutaneously once weekly (label starting dose; titrate per label)",
-            "sigShort": "0.25 mg weekly",
-            "plainSig": "One shot a week, starting at the lowest dose."
+            "sig": "0.25 mg subcutaneously once weekly, raised every 4 weeks (0.5, 1, 1.7 mg) to 2.4 mg once weekly (label).",
+            "sigShort": "0.25 mg SC qwk, titrate to 2.4 mg",
+            "plainSig": "One shot under the skin once a week; the dose goes up each month."
           },
-          "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed. The PDL p. 1 key scopes the GLP-1 class 'as indicated for Diabetes'.",
+          "preferredRestriction": "PA required. The state diagnosis list covers Wegovy for cardiovascular risk (MACE) or MASH, not weight loss alone; coverage for weight loss is not confirmed.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Not listed on PDL",
+          "tier": "Not a PDL class; PA required, coverage for weight loss not confirmed",
           "alternatives": [],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Zepbound (tirzepatide)",
+              "outcome": "pa",
+              "reason": "PA and an obstructive sleep apnea diagnosis (G47.33) required (diagnosis list p. 7)",
+              "sourceIds": [
+                "ct-dss-dx-list-2027",
+                "ct-dss-pa-search-2026-10"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "No weight-management GLP-1 (Wegovy, Zepbound, Saxenda) is printed on the PDL. PDL p. 1 key lists the GLP-1 class as 'Hypoglycemics-Incretin Mimetics/Enhancers (GLP-1 RA and combinations (as indicated for Diabetes))'. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Ozempic and Mounjaro are printed under diabetes and are not used here. The reference agent is a label starting dose, not a PDL pick. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+          "verificationNote": "No weight-management GLP-1 (Wegovy, Zepbound, Saxenda) is printed on the PDL. PDL p. 1 key lists the GLP-1 class as 'Hypoglycemics-Incretin Mimetics/Enhancers (GLP-1 RA and combinations (as indicated for Diabetes))'. The document does not state that weight-loss drugs are excluded, and coverage for weight loss is not confirmed. Ozempic and Mounjaro are printed under diabetes and are not used here. The reference agent is a label starting dose, not a PDL pick. [Review 2026-12-23: all pages searched by brand and generic; none printed.] [Audit 2026-12-23: the state diagnosis list (effective 1/1/2027) requires PA for Wegovy for MACE or MASH (oral Wegovy for MACE only) and for Zepbound for obstructive sleep apnea, and the drug search file lists both uses as non-preferred. No document read confirms or excludes coverage for weight loss alone, so the uncovered-class flag is removed.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
-          "noCoveredAgent": true,
-          "payerId": "ct-medicaid"
+          "payerId": "ct-medicaid",
+          "preferredPaRequired": true
         },
         {
           "classId": "aom-oral",
@@ -2440,9 +2778,9 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "37.5 mg",
-            "sig": "1 tablet (37.5 mg) by mouth once daily before breakfast",
+            "sig": "37.5 mg by mouth once daily before breakfast or 1-2 hours after; some patients need only 18.75 mg; short-term use (label).",
             "sigShort": "37.5 mg QAM",
-            "plainSig": "One pill each morning."
+            "plainSig": "One pill each morning, for a few weeks."
           },
           "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed.",
           "boglActive": false,
@@ -2452,18 +2790,23 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "No oral anti-obesity agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) is printed on the PDL. Bupropion products are printed under antidepressants and are not weight-loss picks. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Phentermine 37.5 mg once daily before breakfast is the label dose; the PDL prints no strength for this class. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+          "verificationNote": "No oral anti-obesity agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) is printed on the PDL. Bupropion products are printed under antidepressants and are not weight-loss picks. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL'. Phentermine 37.5 mg once daily before breakfast is the label dose; the PDL prints no strength for this class. [Review 2026-12-23: all pages searched by brand and generic; none printed.] [Audit 2026-12-23: no exclusion of oral weight-loss drugs was found in the PDL, the diagnosis list or the PA criteria file, and no preferred status is given for one, so the uncovered-class flag is removed and coverage stays unconfirmed.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027"
           ],
           "lastReviewed": "2026-12-23",
-          "noCoveredAgent": true,
           "payerId": "ct-medicaid"
         }
       ],
@@ -2476,6 +2819,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-dx-list-2027",
+          "label": "HUSKY Therapeutic Class ICD-10 Diagnosis List, effective 1/1/2027",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Therapuetic_List.pdf",
+          "effectiveDate": "2027-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -2619,19 +2980,69 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Zolmitriptan",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Naratriptan",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Almotriptan",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Frovatriptan",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Sumatriptan / naproxen",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred triptan first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
             }
           ],
-          "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1, p. 2): a drug that is not on the preferred list needs a preferred one tried first.",
+          "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 2); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
           "verification": "verified",
-          "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, TRIPTANS' is marked with the step therapy symbol and '(STEP THERAPY CATEGORY)'. Relpax is printed in bold, which PDL p. 1 key defines as a preferred brand with a non-preferred generic; the generic eletriptan is therefore recorded as PA. Zolmitriptan, naratriptan, almotriptan, frovatriptan and Treximet are not printed and are not read as barriers. The PDL prints no strength; 50 mg is within the label range (25, 50 or 100 mg) and is the usual starting strength. [Review 2026-12-23: removed the step restriction from preferred triptans (they are the first step, Conn. Gen. Stat. 17b-274f); generic eletriptan carries the step.]",
+          "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, TRIPTANS' is marked with the step therapy symbol and '(STEP THERAPY CATEGORY)'. Relpax is printed in bold, which PDL p. 1 key defines as a preferred brand with a non-preferred generic; the generic eletriptan is therefore recorded as PA. Zolmitriptan, naratriptan, almotriptan, frovatriptan and sumatriptan-naproxen are not on the PDL; the step therapy form lists them as needing step therapy PA. The PDL prints no strength; 50 mg is within the label range (25, 50 or 100 mg) and is the usual starting strength. [Review 2026-12-23: removed the step restriction from preferred triptans; generic eletriptan carries the step.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form. Added the triptans the form lists as non-preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2664,31 +3075,39 @@
             {
               "drug": "Lasmiditan (Reyvow)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP and 5-HT1F drugs; not printed by name (PDL p. 1-2)",
+              "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-migraine-form-2026-01"
               ]
             },
             {
               "drug": "Zavegepant nasal (Zavzpret)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP and 5-HT1F drugs; not printed by name (PDL p. 1-2)",
+              "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-migraine-form-2026-01"
               ]
             }
           ],
           "stepTherapy": null,
-          "verification": "partial",
-          "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, OTHER' prints Ubrelvy and Nurtec ODT with no PA mark. PDL p. 1 key says the 'Antimigraine: Other (CGRP targeting therapies, 5-HT1F receptor agonist)' subclass is subject to clinical PA for non-preferred drugs only. Reyvow and Zavzpret are not printed; they are recorded as PA by that key rule, which is an inference from absence, so the record is partial. The PDL prints no strength; 50 mg is the label dose. [Review 2026-12-23: p. 1 key names CGRP and 5-HT1F agents and says preferred/non-preferred status covers drugs in listed classes, so PA for these unprinted agents follows from the legend; kept partial because neither is named.]",
+          "verification": "verified",
+          "verificationNote": "PDL p. 2 'ANTIMIGRAINE AGENTS, OTHER' prints Ubrelvy and Nurtec ODT with no PA mark. PDL p. 1 key says the 'Antimigraine: Other (CGRP targeting therapies, 5-HT1F receptor agonist)' subclass is subject to clinical PA for non-preferred drugs only. Reyvow and Zavzpret are not printed on the PDL; the PA form names them. The PDL prints no strength; 50 mg is the label dose. [Review 2026-12-23: p. 1 key names CGRP and 5-HT1F agents and says preferred/non-preferred status covers drugs in listed classes, so PA for these unprinted agents follows from the legend.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2728,31 +3147,39 @@
             {
               "drug": "Erenumab (Aimovig)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP drugs; not printed by name (PDL p. 1-2)",
+              "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026)",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-migraine-form-2026-01"
               ]
             },
             {
               "drug": "Eptinezumab (Vyepti) IV",
               "outcome": "pa",
-              "reason": "Not preferred: PA required under the clinical PA rule for antimigraine CGRP drugs; not printed by name (PDL p. 1-2). Provider-given infusion, which may be billed under the medical benefit",
+              "reason": "Not preferred: clinical PA required (antimigraine PA form 1/1/2026). Provider-given infusion, which may be billed under the medical benefit",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-migraine-form-2026-01"
               ]
             }
           ],
           "stepTherapy": null,
-          "verification": "partial",
-          "verificationNote": "PDL p. 2 prints Ajovy autoinjector and syringe, Emgality pen and syringe, and Qulipta tablet under 'ANTIMIGRAINE AGENTS, OTHER' with no PA mark. Erenumab and eptinezumab are not printed and are recorded as PA by the PDL p. 1 key rule, an inference from absence, so the record is partial. Rimegepant (Nurtec ODT) is printed in the same section but is outside the agents this class covers and is not listed here. The PDL prints no strength; 225 mg monthly is the label dose. [Review 2026-12-23: legend supports PA for unprinted CGRP agents; Vyepti noted as a possible medical-benefit infusion; kept partial.]",
+          "verification": "verified",
+          "verificationNote": "PDL p. 2 prints Ajovy autoinjector and syringe, Emgality pen and syringe, and Qulipta tablet under 'ANTIMIGRAINE AGENTS, OTHER' with no PA mark. Erenumab and eptinezumab are not printed on the PDL; the PA form names them. Rimegepant (Nurtec ODT) is printed in the same section but is outside the agents this class covers and is not listed here. The PDL prints no strength; 225 mg monthly is the label dose. [Review 2026-12-23: legend supports PA for unprinted CGRP agents; Vyepti noted as a possible medical-benefit infusion.] [Audit 2026-12-23: the antimigraine PA form (1/1/2026) names Reyvow, Zavzpret, Aimovig and Vyepti as non-preferred agents, so this no longer rests on absence from the PDL. Emgality 100 mg syringe is also non-preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-migraine-form-2026-01",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -2767,6 +3194,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-step-pa-form-2026-07",
+          "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-migraine-form-2026-01",
+          "label": "Connecticut Medicaid antimigraine CGRP and 5-HT1F agents clinical PA form, 1/1/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Anti-Migraine_Other_form.pdf&URI=Forms/Anti-Migraine_Other_form.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -2935,15 +3389,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 2, Antipsychotics section and Antipsychotics, Cont. column: quetiapine tablet and ER tablet, aripiprazole, risperidone, olanzapine ODT, clozapine (not ODT), lurasidone, Rexulti, Caplyta, Vraylar, ziprasidone, paliperidone ER all printed in plain (non-bold, non-flagged) type. No PA, step or QL marking on any oral antipsychotic row. Pick: quetiapine IR 25 mg (label day-1 starting dose). Olanzapine/samidorphan (Lybalvi) and asenapine, iloperidone not printed. [Review 2026-12-23: removed olanzapine/fluoxetine (a combination) and pimozide and loxapine (first-generation) from the alternatives; olanzapine tablet is printed as well as the ODT]",
+          "verificationNote": "PDL p. 2, Antipsychotics section and Antipsychotics, Cont. column: quetiapine tablet and ER tablet, aripiprazole, risperidone, olanzapine ODT, clozapine (not ODT), lurasidone, Rexulti, Caplyta, Vraylar, ziprasidone, paliperidone ER all printed in plain (non-bold, non-flagged) type. No PA, step or QL marking on any oral antipsychotic row. Pick: quetiapine IR 25 mg (label day-1 starting dose). Olanzapine/samidorphan (Lybalvi) and asenapine, iloperidone not printed. [Review 2026-12-23: removed olanzapine/fluoxetine (a combination) and pimozide and loxapine (first-generation) from the alternatives; olanzapine tablet is printed as well as the ODT] [Audit 2026-12-23: More than 1 tablet a day of aripiprazole 5, 10 or 15 mg or lurasidone 20, 40 or 60 mg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3039,23 +3496,34 @@
             {
               "drug": "Risperidone ER injection (generic of Risperdal Consta)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required; the Risperdal Consta brand is preferred over its generic (PDL p. 1 key, bold on p. 2)",
+              "reason": "Not preferred: PA required; the Risperdal Consta brand is preferred over its generic (PDL p. 1 key, bold on p. 2; Provider Bulletin 2025-59, p. 2). State law waives PA for a mental-health drug filled in the past year (Conn. Gen. Stat. 17b-274d(f))",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pb2025-59",
+                "ct-cga-chap319v"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 2, Antipsychotics and Antipsychotics, Cont. columns: Risperdal Consta vial (bold), Invega Sustenna (bold), Invega Trinza, Invega Hafyera, Abilify Maintena, Abilify Asimtufii, Aristada ER, Aristada Initio, Perseris ER kit, Uzedy ER syringe, haloperidol decanoate and fluphenazine decanoate printed without PA or step markings. The p. 1 key defines bold as a preferred brand with a non-preferred generic equivalent. Zyprexa Relprevv is not printed. Pick: Risperdal Consta at the label starting dose (25 mg every 2 weeks). Injectables may sit under the medical benefit; the PDL does not say that. [Review 2026-12-23: boglActive set true from the bold print; generic risperidone ER vials (25, 37.5, 50 mg) are in the CMS NADAC file dated 2026-12-23, so the generic is sold. NADAC shows no generic paliperidone palmitate row]",
+          "verificationNote": "PDL p. 2, Antipsychotics and Antipsychotics, Cont. columns: Risperdal Consta vial (bold), Invega Sustenna (bold), Invega Trinza, Invega Hafyera, Abilify Maintena, Abilify Asimtufii, Aristada ER, Aristada Initio, Perseris ER kit, Uzedy ER syringe, haloperidol decanoate and fluphenazine decanoate printed without PA or step markings. The p. 1 key defines bold as a preferred brand with a non-preferred generic equivalent. Zyprexa Relprevv is not printed. Pick: Risperdal Consta at the label starting dose (25 mg every 2 weeks). Injectables may sit under the medical benefit; the PDL does not say that. [Review 2026-12-23: boglActive set true from the bold print; generic risperidone ER vials (25, 37.5, 50 mg) are in the CMS NADAC file dated 2026-12-23, so the generic is sold. NADAC shows no generic paliperidone palmitate row] [Audit 2026-12-23: the PA rule for a non-preferred drug outside the 11 clinical PA classes is in Provider Bulletin 2025-59 p. 2, not the PDL. State law waives that PA for a mental-health drug filled in the past year.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10",
+            "ct-cga-chap319v"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10",
+            "ct-cga-chap319v"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10",
+            "ct-cga-chap319v"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3070,6 +3538,32 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-cga-chap319v",
+          "label": "Conn. Gen. Stat. section 17b-274d(f): prior authorization for non-preferred drugs and the mental-health drug waiver",
+          "publisher": "Connecticut General Assembly",
+          "type": "gov",
+          "url": "https://www.cga.ct.gov/current/pub/chap_319v.htm",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -3194,15 +3688,21 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 2, Antidepressants Other column (venlafaxine ER capsules (not ER tablet), venlafaxine IR tablet, desvenlafaxine succinate ER tablet) and PDL p. 6, Neuropathic Pain section (duloxetine 20/30/60 mg capsules). All printed in plain type with no PA or step marking. Pick: venlafaxine ER capsule 75 mg (label starting dose for major depression). Levomilnacipran (Fetzima) and Drizalma not printed.",
+          "verificationNote": "PDL p. 2, Antidepressants Other column (venlafaxine ER capsules (not ER tablet), venlafaxine IR tablet, desvenlafaxine succinate ER tablet) and PDL p. 6, Neuropathic Pain section (duloxetine 20/30/60 mg capsules). All printed in plain type with no PA or step marking. Pick: venlafaxine ER capsule 75 mg (label starting dose for major depression). Levomilnacipran (Fetzima) and Drizalma not printed. [Audit 2026-12-23: Venlafaxine ER capsules are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA. More than 1 a day of desvenlafaxine 50 mg needs one.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3293,24 +3793,30 @@
             },
             {
               "drug": "Vilazodone tablet (Viibryd)",
-              "note": "Preferred, no PA",
+              "note": "Preferred, no PA. Write the generic: brand Viibryd is non-preferred in the state drug search file",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pa-search-2026-10"
               ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 2, Antidepressants Other column: mirtazapine tablet ODT, trazodone tablet, Trintellix tablet and vilazodone tablet printed in plain type, no PA or step marking. Pick: mirtazapine 15 mg at bedtime (label starting dose). Auvelity and nefazodone not printed.",
+          "verificationNote": "PDL p. 2, Antidepressants Other column: mirtazapine tablet ODT, trazodone tablet, Trintellix tablet and vilazodone tablet printed in plain type, no PA or step marking. Pick: mirtazapine 15 mg at bedtime (label starting dose). Auvelity and nefazodone not printed. [Audit 2026-12-23: Mirtazapine tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA.] [Audit 2026-12-23: the preferred alternative is the generic; brand Viibryd is non-preferred in the drug search file.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3325,6 +3831,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-optimal-dose-2026-10",
+          "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -3566,13 +4090,13 @@
         {
           "classId": "topical-acne",
           "preferredAgent": {
-            "inn": "Clindamycin / benzoyl peroxide gel",
+            "inn": "Clindamycin / benzoyl peroxide gel (generic Duac)",
             "brand": null,
             "genericAvailable": true,
             "strength": "1.2%/5%",
-            "sig": "Apply a thin layer to the affected skin as the dispensed product's label directs: once daily in the evening for Duac/Neuac-type 1%/5% gel, or twice daily (morning and evening) for BenzaClin-type 1%/5% gel (labels).",
-            "sigShort": "QD (Duac-type) or BID (BenzaClin-type)",
-            "plainSig": "A thin layer once or twice a day, as the pharmacy label says."
+            "sig": "Apply a thin layer to the affected skin once daily in the evening (label).",
+            "sigShort": "Thin layer QPM",
+            "plainSig": "A thin layer on the acne once a day in the evening."
           },
           "preferredRestriction": null,
           "boglActive": false,
@@ -3629,18 +4153,34 @@
               ]
             }
           ],
-          "paRequired": [],
-          "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1): a drug that is not on the preferred list needs a preferred one tried first.",
+          "paRequired": [
+            {
+              "drug": "Clindamycin / benzoyl peroxide 1%-5% gel (generic BenzaClin)",
+              "outcome": "step",
+              "reason": "Not preferred: step therapy PA applies; try a preferred topical acne drug first (step therapy form 7/2026)",
+              "sourceIds": [
+                "ct-dss-step-pa-form-2026-07",
+                "ct-dss-pa-search-2026-10"
+              ]
+            }
+          ],
+          "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 1); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
           "verification": "verified",
-          "verificationNote": "PDL p. 1 (ACNE AGENTS, TOPICAL) prints 'CLINDAMYCIN / BENZOYL PEROXIDE 1.2 - 5% (generic DUAC)' with no DX-code marker. The class header carries the step-therapy category marker (double dagger) and the legend on p. 1 lists ACNE AGENTS, TOPICAL among four step-therapy categories; the PDL prints no step criteria. The strength is read from the Duac product name, since the PDL prints only a range. Dapsone gel, clascoterone and azelaic acid are not printed and are not enumerated. [Review 2026-12-23: removed the step restriction from the preferred pick: step therapy means trying a preferred-list drug first (Conn. Gen. Stat. 17b-274f); the BPO note no longer says OTC is covered only over age 21]",
+          "verificationNote": "PDL p. 1 (ACNE AGENTS, TOPICAL) prints 'CLINDAMYCIN / BENZOYL PEROXIDE 1.2 - 5% (generic DUAC)' with no DX-code marker. The class header carries the step-therapy category marker (double dagger) and the legend on p. 1 lists ACNE AGENTS, TOPICAL among four step-therapy categories; the PDL prints no step criteria. The strength is read from the Duac product name, since the PDL prints only a range. Dapsone gel, clascoterone and azelaic acid are not printed and are not enumerated. [Review 2026-12-23: removed the step restriction from the preferred pick; the BPO note no longer says OTC is covered only over age 21] [Audit 2026-12-23: only the 1.2%-5% generic of Duac is preferred; the step therapy form and the drug search file list generic BenzaClin 1%-5% and Neuac as non-preferred. Sig narrowed to the preferred product.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3691,19 +4231,43 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Rinvoq (upadacitinib)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Cibinqo (abrocitinib)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Dupixent 300 mg/2 mL pen and syringe are printed under 'Immunomodulators, atopic dermatitis' (PDL p. 5) with '(DX CODE REQ)' on every AD biologic line; that marker is an ICD-10 reimbursement requirement, not PA, and is carried in preferredRestriction. Adbry and Ebglyss are also printed with DX code. Rinvoq and Cibinqo (oral) are not printed under this class heading and are not enumerated. The dosing sig is the adult AD label, not read from the PDL.",
+          "verificationNote": "Dupixent 300 mg/2 mL pen and syringe are printed under 'Immunomodulators, atopic dermatitis' (PDL p. 5) with '(DX CODE REQ)' on every AD biologic line; that marker is an ICD-10 reimbursement requirement, not PA, and is carried in preferredRestriction. Adbry and Ebglyss are also printed with DX code. Rinvoq and Cibinqo (oral) are not printed under this class heading and are not enumerated. The dosing sig is the adult AD label, not read from the PDL. [Audit 2026-12-23: Rinvoq and Cibinqo are non-preferred in the drug search file, so they are PA items.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3718,6 +4282,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-step-pa-form-2026-07",
+          "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -3835,15 +4426,21 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 7, Sedative Hypnotics section: zolpidem tartrate 5 mg and 10 mg tablet (not ER or SL), eszopiclone tablet and zaleplon capsule printed in plain type, no PA marking. Pick: zolpidem IR 5 mg, the label starting dose (label says 5 mg for women; 10 mg is the labeled maximum for men). Zolpidem ER and SL not printed. Ramelteon and low-dose doxepin not printed. Controlled substance: no quantity or day-supply limit printed.",
+          "verificationNote": "PDL p. 7, Sedative Hypnotics section: zolpidem tartrate 5 mg and 10 mg tablet (not ER or SL), eszopiclone tablet and zaleplon capsule printed in plain type, no PA marking. Pick: zolpidem IR 5 mg, the label starting dose (label says 5 mg for women; 10 mg is the labeled maximum for men). Zolpidem ER and SL not printed. Ramelteon and low-dose doxepin not printed. Controlled substance: no quantity or day-supply limit printed. [Audit 2026-12-23: Zolpidem tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA. More than 1 a day of eszopiclone 1 mg needs one.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -3859,26 +4456,61 @@
             "sigShort": "10 mg QHS",
             "plainSig": "One pill at bedtime, only if you can sleep 7 or more hours."
           },
-          "preferredRestriction": "Not listed in this document; coverage is not confirmed. The Sedative Hypnotics class (PDL p. 7) prints no orexin receptor antagonist. Confirm with the plan before prescribing.",
+          "preferredRestriction": "PA required: non-preferred in the Sedative Hypnotics class. Preferred: zolpidem, eszopiclone, zaleplon, temazepam 15 or 30 mg (PDL p. 7).",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Not listed on PDL",
+          "tier": "Non-preferred (PA required)",
           "alternatives": [],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Belsomra (suvorexant)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Dayvigo (lemborexant)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Quviviq (daridorexant)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Searched every page of the PDL (pp. 1-8) for suvorexant/Belsomra, lemborexant/Dayvigo and daridorexant/Quviviq: none printed. Belsomra is the class reference; the document gives it no preferred or PA status. [Review 2026-12-23: removed noCoveredAgent; the document does not say it is a complete list]",
+          "verificationNote": "Searched every page of the PDL (pp. 1-8) for suvorexant/Belsomra, lemborexant/Dayvigo and daridorexant/Quviviq: none printed. Belsomra is the class reference; the PDL prints no status for it. [Review 2026-12-23: removed noCoveredAgent; the document does not say it is a complete list] [Audit 2026-12-23: Sedative Hypnotics is a PDL class and the drug search file lists Belsomra, Dayvigo and Quviviq as non-preferred, so PA applies. Belsomra is also on the Optimal Dose List (10/2026).]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "ct-medicaid"
+          "payerId": "ct-medicaid",
+          "preferredPaRequired": true
         },
         {
           "classId": "benzodiazepine",
@@ -3972,6 +4604,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-optimal-dose-2026-10",
+          "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -4072,14 +4731,14 @@
           "tier": "Preferred",
           "alternatives": [
             {
-              "drug": "Enbrel (etanercept) 50 mg/mL SureClick syringe",
+              "drug": "Enbrel (etanercept) 50 mg/mL SureClick pen or syringe",
               "note": "Preferred, no PA printed (PDL p. 4)",
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
             },
             {
-              "drug": "Hadlima (adalimumab-bwwd) PushTouch syringe",
+              "drug": "Hadlima (adalimumab-bwwd) PushTouch pen or syringe",
               "note": "Preferred, no PA printed (PDL p. 4)",
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
@@ -4110,7 +4769,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Unbranded adalimumab-adaz pen/syringe is printed on PDL p. 4 under Cytokine and CAM antagonists, TNF inhibitors, with no PA marker. The section header has no clinical-PA note. Strength is the label starting strength because the PDL prints no strength for the row. Golimumab and certolizumab are not printed and are not enumerated. Infliximab is printed as a 100 mg vial and may sit under the medical benefit. [Review 2026-12-23: the PDL prints no strength for the adalimumab-adaz row; 40 mg/0.4 mL is the label strength]",
+          "verificationNote": "Unbranded adalimumab-adaz pen/syringe is printed on PDL p. 4 under Cytokine and CAM antagonists, TNF inhibitors, with no PA marker. The section header has no clinical-PA note. Strength is the label starting strength because the PDL prints no strength for the row. Golimumab and certolizumab are not printed and are not enumerated. Infliximab is printed as a 100 mg vial and may sit under the medical benefit. [Review 2026-12-23: the PDL prints no strength for the adalimumab-adaz row; 40 mg/0.4 mL is the label strength] [Audit 2026-12-23: the Enbrel and Hadlima lines each name a pen and a syringe.]",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ],
@@ -4129,8 +4788,8 @@
             "inn": "Ustekinumab-ttwe",
             "brand": "Pyzchiva",
             "genericAvailable": false,
-            "strength": "45 mg/0.5 mL syringe",
-            "sig": "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
+            "strength": "45 mg/0.5 mL syringe (Pyzchiva)",
+            "sig": "Psoriasis/PsA: 45 mg subcutaneously at weeks 0 and 4, then every 12 weeks (90 mg if over 100 kg). Crohn's/UC: one weight-based IV induction dose using 130 mg vials (260 mg if 55 kg or less, 390 mg for 55-85 kg, 520 mg over 85 kg; use Selarsdi or Steqeyma vials, the Pyzchiva IV vial is not preferred), then 90 mg subcutaneously 8 weeks later and every 8 weeks (label).",
             "sigShort": "45 mg SC wk 0, 4, q12wk (PsO); IV then 90 mg q8wk (IBD)",
             "plainSig": "For psoriasis, two starting shots a month apart, then one every 3 months. For Crohn's or colitis, one IV infusion, then a shot every 8 weeks."
           },
@@ -4151,6 +4810,22 @@
               "note": "Preferred, no PA printed (PDL p. 4)",
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
+              ]
+            },
+            {
+              "drug": "Selarsdi (ustekinumab-aekn) 130 mg/26 mL IV vial (induction)",
+              "note": "Preferred, no PA printed (PDL p. 4)",
+              "sourceIds": [
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-il23-form-2026-10"
+              ]
+            },
+            {
+              "drug": "Steqeyma (ustekinumab-stba) 130 mg/26 mL IV vial (induction)",
+              "note": "Preferred, no PA printed (PDL p. 4)",
+              "sourceIds": [
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-il23-form-2026-10"
               ]
             }
           ],
@@ -4210,19 +4885,46 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Pyzchiva 130 mg/26 mL IV vial (induction)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026). Selarsdi and Steqeyma 130 mg IV vials are preferred (PDL p. 4)",
+              "sourceIds": [
+                "ct-dss-il23-form-2026-10",
+                "ct-dss-pa-search-2026-10"
+              ]
+            },
+            {
+              "drug": "Stelara (ustekinumab)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (IL-23 PA form, 10/19/2026)",
+              "sourceIds": [
+                "ct-dss-il23-form-2026-10",
+                "ct-dss-pa-search-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 4 prints 'Cytokine & CAM antagonists, IL-17 antagonist agents: All agents require Clinical PA', which covers secukinumab, ixekizumab, bimekizumab and brodalumab as a class statement (no drug names printed under the heading). IL-23 and IL-12/IL-23 section lists Pyzchiva, Selarsdi and Steqeyma with no PA marker. Guselkumab, risankizumab and tildrakizumab are not printed; the PDL bulletin (p. 1) applies clinical PA to non-preferred agents in the Cytokine and CAM antagonists class. Pyzchiva is the pick because it is the first listed IL-23 biosimilar; the PDL does not rank by price. [Review 2026-12-23: split the combined PA entries into one per drug; the p. 4 IL-17 line and the p. 1 bulletin box were checked on the rendered pages]",
+          "verificationNote": "PDL p. 4 prints 'Cytokine & CAM antagonists, IL-17 antagonist agents: All agents require Clinical PA', which covers secukinumab, ixekizumab, bimekizumab and brodalumab as a class statement (no drug names printed under the heading). IL-23 and IL-12/IL-23 section lists Pyzchiva, Selarsdi and Steqeyma with no PA marker. Guselkumab, risankizumab and tildrakizumab are not printed; the PDL bulletin (p. 1) applies clinical PA to non-preferred agents in the Cytokine and CAM antagonists class. Pyzchiva is the pick because it is the first listed IL-12/23 (ustekinumab) biosimilar; the PDL does not rank by price. [Review 2026-12-23: split the combined PA entries into one per drug; the p. 4 IL-17 line and the p. 1 bulletin box were checked on the rendered pages] [Audit 2026-12-23: the Pyzchiva IV vial is non-preferred on the IL-23 form and the drug search file, so IV induction uses Selarsdi or Steqeyma vials. Stelara is non-preferred. Ustekinumab is an IL-12/23 product.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-il23-form-2026-10",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -4275,19 +4977,43 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Xeljanz (brand tofacitinib) tablet",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            },
+            {
+              "drug": "Tofacitinib ER (Xeljanz XR)",
+              "outcome": "pa",
+              "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Tofacitinib 5 mg and 10 mg tablet is printed on PDL p. 4 under Cytokine and CAM antagonists, JAK inhibitor agents, with no PA marker. Otezla IR tablet and starter packs are printed under miscellaneous antagonists. Rinvoq, Olumiant and Sotyktu are not printed; the p. 1 bulletin box applies clinical PA to agents outside the preferred list in this class. Strength is the RA label starting dose. [Review 2026-12-23: generic tofacitinib 5 mg tablets are in the CMS NADAC file dated 2026-12-23, so genericAvailable stays true]",
+          "verificationNote": "Tofacitinib 5 mg and 10 mg tablet is printed on PDL p. 4 under Cytokine and CAM antagonists, JAK inhibitor agents, with no PA marker. Otezla IR tablet and starter packs are printed under miscellaneous antagonists. Rinvoq, Olumiant and Sotyktu are not printed; the p. 1 bulletin box applies clinical PA to agents outside the preferred list in this class. Strength is the RA label starting dose. [Review 2026-12-23: generic tofacitinib 5 mg tablets are in the CMS NADAC file dated 2026-12-23, so genericAvailable stays true] [Audit 2026-12-23: brand Xeljanz and Xeljanz XR are non-preferred; generic immediate-release tofacitinib is preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -4302,6 +5028,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-il23-form-2026-10",
+          "label": "Connecticut Medicaid IL-23 and IL-12/23 agents clinical PA form, 10/19/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=IL23_1223_form.pdf&URI=Forms/IL23_1223_form.pdf",
+          "effectiveDate": "2026-10-19",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -4526,20 +5279,31 @@
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
+            },
+            {
+              "drug": "Lyrica (pregabalin) IR capsule",
+              "note": "Preferred, no PA printed (PDL p. 6)",
+              "sourceIds": [
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pa-search-2026-10"
+              ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 6, Neuropathic Pain and Select Agents section: gabapentin capsule, gabapentin tablet, pregabalin (IR) capsule (not CR) printed in plain type, no PA marking. Lyrica CR, Gralise and Horizant not printed. Pick: gabapentin 300 mg capsule (label starting dose on day 1).",
+          "verificationNote": "PDL p. 6, Neuropathic Pain and Select Agents section: gabapentin capsule, gabapentin tablet, pregabalin (IR) capsule (not CR) printed in plain type, no PA marking. Lyrica CR, Gralise and Horizant not printed. Pick: gabapentin 300 mg capsule (label starting dose on day 1). [Audit 2026-12-23: added the Lyrica IR capsule, which the PDL prints.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -4608,6 +5372,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -4692,21 +5465,24 @@
             },
             {
               "drug": "Testosterone 50 mg/5 g gel packet (Vogelxo)",
-              "note": "Preferred, no PA",
+              "note": "Preferred, no PA. Write the generic: brand Vogelxo is non-preferred in the state drug search file",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pa-search-2026-10"
               ]
             }
           ],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 1, Androgenic Agents section: Androgel 1.62% gel pump, generic testosterone 1.62% gel pump and Vogelxo 50 mg/5 g gel packet printed in plain type, no PA marking. Injections, Jatenzo, Tlando, Kyzatrex, Natesto, Testopel and Aveed are not printed on the PDL. Pick: generic testosterone 1.62% gel pump; 40.5 mg (2 pumps) once daily is the label starting dose. The pump strength and dose are label values; the PDL prints the product only.",
+          "verificationNote": "PDL p. 1, Androgenic Agents section: Androgel 1.62% gel pump, generic testosterone 1.62% gel pump and Vogelxo 50 mg/5 g gel packet printed in plain type, no PA marking. Injections, Jatenzo, Tlando, Kyzatrex, Natesto, Testopel and Aveed are not printed on the PDL. Pick: generic testosterone 1.62% gel pump; 40.5 mg (2 pumps) once daily is the label starting dose. The pump strength and dose are label values; the PDL prints the product only. [Audit 2026-12-23: the preferred alternative is the generic; brand Vogelxo is non-preferred in the drug search file.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
             "ct-medicaid-pdl-2026-11"
@@ -4724,6 +5500,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -5069,15 +5854,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Losartan tablet is printed on PDL p. 1 under Angiotensin modulators with no PA marker; the 50 mg strength is the label starting dose because the PDL prints no strength. Combination products (losartan/HCTZ, amlodipine/valsartan and others) are in the separate Angiotensin modulator combinations section and are not enumerated here. Candesartan, telmisartan and azilsartan are not printed and are not enumerated.",
+          "verificationNote": "Losartan tablet is printed on PDL p. 1 under Angiotensin modulators with no PA marker; the 50 mg strength is the label starting dose because the PDL prints no strength. Combination products (losartan/HCTZ, amlodipine/valsartan and others) are in the separate Angiotensin modulator combinations section and are not enumerated here. Candesartan, telmisartan and azilsartan are not printed and are not enumerated. [Audit 2026-12-23: More than 1 tablet a day of irbesartan 75 or 150 mg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -5179,15 +5967,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Amlodipine tablet is printed on PDL p. 3 under Calcium channel blockers with no PA marker. The 5 mg strength is the label starting dose because the PDL prints no strength. Nicardipine is not printed and is not enumerated. Amlodipine combinations (amlodipine/benazepril, amlodipine/olmesartan, amlodipine/valsartan) are separate products in the combinations section and are excluded.",
+          "verificationNote": "Amlodipine tablet is printed on PDL p. 3 under Calcium channel blockers with no PA marker. The 5 mg strength is the label starting dose because the PDL prints no strength. Nicardipine is not printed and is not enumerated. Amlodipine combinations (amlodipine/benazepril, amlodipine/olmesartan, amlodipine/valsartan) are separate products in the combinations section and are excluded. [Audit 2026-12-23: More than 1 tablet a day of amlodipine 2.5 or 5 mg needs an Optimal Dose PA. The same applies to diltiazem CD 120 mg.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -5275,15 +6066,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Metoprolol tartrate tablet is printed on PDL p. 2 under Beta-blockers with no PA marker. The 50 mg twice-daily sig reaches the 100 mg/day hypertension dose from the label; the PDL prints no strength. Metoprolol succinate ER, atenolol, carvedilol, labetalol, nadolol, nebivolol, propranolol and bisoprolol are printed on p. 2. Atenolol/chlorthalidone and bisoprolol/HCTZ are combinations and are excluded.",
+          "verificationNote": "Metoprolol tartrate tablet is printed on PDL p. 2 under Beta-blockers with no PA marker. The 50 mg twice-daily sig reaches the 100 mg/day hypertension dose from the label; the PDL prints no strength. Metoprolol succinate ER, atenolol, carvedilol, labetalol, nadolol, nebivolol, propranolol and bisoprolol are printed on p. 2. Atenolol/chlorthalidone and bisoprolol/HCTZ are combinations and are excluded. [Audit 2026-12-23: More than 1 tablet a day of metoprolol succinate 25, 50 or 100 mg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -5359,6 +6153,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -5454,8 +6257,8 @@
               ]
             },
             {
-              "drug": "Yeztugo (lenacapavir) tablet",
-              "note": "Preferred, no PA printed (PDL p. 5; new drug 10/1/2026)",
+              "drug": "Yeztugo (lenacapavir) subcutaneous vial, with starting tablets",
+              "note": "Preferred, no PA printed (PDL p. 5; new drug 10/1/2026); injection every 6 months, given by a provider",
               "sourceIds": [
                 "ct-medicaid-pdl-2026-11"
               ]
@@ -5471,15 +6274,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Emtricitabine/tenofovir DF tablet is printed on PDL p. 4 (HIV/AIDS section) with no PA or DX marker. The PDL legend (p. 1) marks the HIV/AIDS section as a new therapeutic class and each HIV line with an asterisk as a new drug effective 10/1/2026; the legend makes HIV drugs preferred. Descovy and Apretude are printed with the asterisk. Yeztugo tablet is on p. 5. Apretude is provider-administered and may sit under the medical benefit.",
+          "verificationNote": "Emtricitabine/tenofovir DF tablet is printed on PDL p. 4 (HIV/AIDS section) with no PA or DX marker. The PDL legend (p. 1) marks the HIV/AIDS section as a new therapeutic class and each HIV line with an asterisk as a new drug effective 10/1/2026; the legend makes HIV drugs preferred. Descovy and Apretude are printed with the asterisk. Yeztugo tablet is on p. 5. Apretude is provider-administered and may sit under the medical benefit. [Audit 2026-12-23: the Yeztugo tablet is only the start-up dose; the alternative now names the subcutaneous vial, which the PDL also prints.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -5576,6 +6382,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -5845,17 +6660,23 @@
               ]
             }
           ],
-          "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1, p. 7): a drug that is not on the preferred list needs a preferred one tried first.",
+          "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 7); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
           "verification": "verified",
-          "verificationNote": "PDL p. 7 lists PROTON PUMP INHIBITORS (STEP THERAPY CATEGORY): esomeprazole 20 and 40 mg capsule, Nexium packet (bold), omeprazole capsule, pantoprazole tablet and Protonix suspension (bold), all preferred-list rows. No strength is printed for pantoprazole; 40 mg is the labeled tablet strength. Vonoprazan is in its own class. [Review 2026-12-23: the green rows are preferred drugs in a step therapy category, not step items; step therapy means trying a preferred-list drug first (Conn. Gen. Stat. 17b-274f)]",
+          "verificationNote": "PDL p. 7 lists PROTON PUMP INHIBITORS (STEP THERAPY CATEGORY): esomeprazole 20 and 40 mg capsule, Nexium packet (bold), omeprazole capsule, pantoprazole tablet and Protonix suspension (bold), all preferred-list rows. No strength is printed for pantoprazole; 40 mg is the labeled tablet strength. Vonoprazan is in its own class. [Review 2026-12-23: the green rows are preferred drugs in a step therapy category, not step items] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.] [Audit 2026-12-23: Pantoprazole tablets are on the state Optimal Dose List (10/2026), which prints no strength, so more than 1 a day may need an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-optimal-dose-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -5942,6 +6763,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-step-pa-form-2026-07",
+          "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+          "effectiveDate": "2026-07-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-optimal-dose-2026-10",
+          "label": "Connecticut Medicaid Optimal Dose List, updated 10/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Optimal%20Dose%20List.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -6032,15 +6871,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Text search of pp. 1-8 found no levothyroxine, Synthroid, Levoxyl, Unithroid, Euthyrox, Tirosint or Thyquidity line. Not a PDL class, so no barrier is inferred from absence. 50 mcg is the batch's starting tablet strength; the state formulary was not in the source set, so brand-only and AB rules are not confirmed.",
+          "verificationNote": "Text search of pp. 1-8 found no levothyroxine, Synthroid, Levoxyl, Unithroid, Euthyrox, Tirosint or Thyquidity line. Not a PDL class, so no barrier is inferred from absence. 50 mcg is the batch's starting tablet strength; the state formulary was not in the source set, so brand-only and AB rules are not confirmed. [Audit 2026-12-23: More than 1 tablet a day of levothyroxine 25, 50, 75, 100 or 150 mcg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -6087,6 +6929,15 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -6640,23 +7491,30 @@
             {
               "drug": "Ciprofloxacin oral suspension (generic of Cipro)",
               "outcome": "pa",
-              "reason": "Not preferred: PA required; the Cipro brand suspension is preferred over its generic (PDL p. 1 key, bold on p. 4)",
+              "reason": "Not preferred: PA required; the Cipro brand suspension is preferred over its generic (PDL p. 1 key, bold on p. 4; Provider Bulletin 2025-59, p. 2)",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pb2025-59"
               ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 4 FLUOROQUINOLONES, ORAL: CIPRO SUSPENSION (bold), ciprofloxacin tablet and levofloxacin tablet are unshaded with no PA or step text. Bold marks a preferred brand whose generic equivalent is non-preferred (p. 1 legend); the pick is the tablet, so the bold rule does not apply to it. Moxifloxacin, ofloxacin and delafloxacin oral products are not printed (p. 7 lists ophthalmic only). 500 mg is the labeled tablet strength. [Review 2026-12-23: added the generic suspension, which the bold print makes a PA item]",
+          "verificationNote": "PDL p. 4 FLUOROQUINOLONES, ORAL: CIPRO SUSPENSION (bold), ciprofloxacin tablet and levofloxacin tablet are unshaded with no PA or step text. Bold marks a preferred brand whose generic equivalent is non-preferred (p. 1 legend); the pick is the tablet, so the bold rule does not apply to it. Moxifloxacin, ofloxacin and delafloxacin oral products are not printed (p. 7 lists ophthalmic only). 500 mg is the labeled tablet strength. [Review 2026-12-23: added the generic suspension, which the bold print makes a PA item] [Audit 2026-12-23: the PA rule for a non-preferred drug outside the 11 clinical PA classes is in Provider Bulletin 2025-59 p. 2, not the PDL.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pb2025-59",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -6688,7 +7546,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 6 NITROFURAN DERIVATIVES: nitrofurantoin macrocrystals capsules and nitrofurantoin mono-macro capsules are unshaded with no PA or step text. Not printed: sulfamethoxazole-trimethoprim (Bactrim), trimethoprim, fosfomycin, methenamine, Pivya, Orlynvah and Blujepa. 100 mg is the labeled capsule strength; the 5-day course is the label uncomplicated-UTI course.",
+          "verificationNote": "PDL p. 6 NITROFURAN DERIVATIVES: nitrofurantoin macrocrystals capsules and nitrofurantoin mono-macro capsules are unshaded with no PA or step text. Not printed: sulfamethoxazole-trimethoprim (Bactrim), trimethoprim, fosfomycin, methenamine, Pivya, Orlynvah and Blujepa. 100 mg is the labeled capsule strength; the label course is 7 days and the IDSA guideline course is 5 days. [Audit 2026-12-23: the label course is 7 days; 5 days is the IDSA guideline course, as the sig says.]",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ],
@@ -6719,9 +7577,10 @@
           "alternatives": [
             {
               "drug": "Vancomycin 25 mg/mL solution (Firvanq)",
-              "note": "Preferred, no PA (PDL p. 1)",
+              "note": "Preferred, no PA (PDL p. 1). Write the generic: brand Firvanq is non-preferred in the state drug search file",
               "sourceIds": [
-                "ct-medicaid-pdl-2026-11"
+                "ct-medicaid-pdl-2026-11",
+                "ct-dss-pa-search-2026-10"
               ]
             },
             {
@@ -6732,18 +7591,34 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Fidaxomicin (Dificid)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2)",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 1 ANTIBIOTICS, GI: VANCOMYCIN CAPSULE (ORAL), VANCOMYCIN 25 mg/mL SOLUTION (FIRVANQ) (ORAL), and METRONIDAZOLE TABLET (not capsule) are unshaded with no PA or step text. Fidaxomicin (Dificid) and Vowst are not printed. 125 mg is the labeled capsule strength.",
+          "verificationNote": "PDL p. 1 ANTIBIOTICS, GI: VANCOMYCIN CAPSULE (ORAL), VANCOMYCIN 25 mg/mL SOLUTION (FIRVANQ) (ORAL), and METRONIDAZOLE TABLET (not capsule) are unshaded with no PA or step text. Fidaxomicin (Dificid) and Vowst are not printed. 125 mg is the labeled capsule strength. [Audit 2026-12-23: fidaxomicin is non-preferred in the drug search file. The preferred vancomycin solution is the generic; brand Firvanq is non-preferred.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -6758,6 +7633,24 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -6882,15 +7775,18 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL p. 3 BPH TREATMENTS: alfuzosin ER tablet, doxazosin mesylate tablet, tamsulosin capsule and terazosin capsule are unshaded with no PA or step text. The header's SEE DX CODE REQ note attaches to tadalafil only (see bph-pde5). Silodosin and Uroxatral brand are not printed. 0.4 mg is the labeled capsule strength.",
+          "verificationNote": "PDL p. 3 BPH TREATMENTS: alfuzosin ER tablet, doxazosin mesylate tablet, tamsulosin capsule and terazosin capsule are unshaded with no PA or step text. The header's SEE DX CODE REQ note attaches to tadalafil only (see bph-pde5). Silodosin and Uroxatral brand are not printed. 0.4 mg is the labeled capsule strength. [Audit 2026-12-23: More than 1 tablet a day of doxazosin 1, 2 or 4 mg needs an Optimal Dose PA.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10"
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
@@ -6946,26 +7842,47 @@
             "sigShort": "5 mg QD",
             "plainSig": "One pill a day at about the same time."
           },
-          "preferredRestriction": "ICD-10 diagnosis code required (PDL p. 3 notation 'DX CODE REQUIRED - TADALAFIL' under BPH). No tadalafil BPH product row is printed.",
+          "preferredRestriction": "PA required: tadalafil 2.5 mg and 5 mg are non-preferred in the state's drug search file. A BPH diagnosis code (N40.0-N40.3) is also required, max 90 units per fill; erectile dysfunction is not covered.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "Preferred (DX code required)",
+          "tier": "Non-preferred (PA and diagnosis code required)",
           "alternatives": [],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Tadalafil 2.5 mg or 5 mg tablet (BPH)",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 2), plus a BPH diagnosis code N40.0-N40.3",
+              "sourceIds": [
+                "ct-dss-pa-search-2026-10",
+                "ct-dss-pb2025-59",
+                "ct-dss-dx-list-2027"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "PDL p. 3 prints an orange 'DX CODE REQUIRED - TADALAFIL' cell under the BPH header, which the legend defines as a preferred agent that needs an ICD-10 code for reimbursement. No tadalafil BPH product row is printed beneath it, so the strength is the labeled BPH dose, not a printed line. Tadalafil rows on p. 7 (Adcirca 20 mg, Alyq 20 mg) are PAH products and are excluded from this BPH class. Sildenafil and vardenafil are not BPH agents.",
+          "verificationNote": "PDL p. 3 prints an orange 'DX CODE REQUIRED - TADALAFIL' cell under the BPH header; no tadalafil product is printed there. No tadalafil BPH product row is printed beneath it, so the strength is the labeled BPH dose, not a printed line. Tadalafil rows on p. 7 (Adcirca 20 mg, Alyq 20 mg) are PAH products and are excluded from this BPH class. Sildenafil and vardenafil are not BPH agents. [Audit 2026-12-23: the drug search file lists tadalafil 2.5 mg and 5 mg as non-preferred, so PA applies on top of the BPH diagnosis code. The diagnosis list that names N40.0-N40.3 and the 90-unit limit takes effect 1/1/2027. The PDL heading alone had been read as preferred status.]",
           "sourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pb2025-59"
           ],
           "coverageSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pb2025-59"
           ],
           "restrictionSourceIds": [
-            "ct-medicaid-pdl-2026-11"
+            "ct-medicaid-pdl-2026-11",
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-dx-list-2027",
+            "ct-dss-pb2025-59"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "ct-medicaid"
+          "payerId": "ct-medicaid",
+          "preferredPaRequired": true
         }
       ],
       "references": [
@@ -6977,6 +7894,33 @@
           "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
           "effectiveDate": "2026-11-11",
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "ct-dss-pa-search-2026-10",
+          "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+          "effectiveDate": "2026-10-21",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-dx-list-2027",
+          "label": "HUSKY Therapeutic Class ICD-10 Diagnosis List, effective 1/1/2027",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/Therapuetic_List.pdf",
+          "effectiveDate": "2027-01-01",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "ct-dss-pb2025-59",
+          "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+          "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+          "type": "gov",
+          "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+          "effectiveDate": "2026-01-01",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [

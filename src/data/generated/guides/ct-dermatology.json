@@ -224,13 +224,13 @@
     {
       "classId": "topical-acne",
       "preferredAgent": {
-        "inn": "Clindamycin / benzoyl peroxide gel",
+        "inn": "Clindamycin / benzoyl peroxide gel (generic Duac)",
         "brand": null,
         "genericAvailable": true,
         "strength": "1.2%/5%",
-        "sig": "Apply a thin layer to the affected skin as the dispensed product's label directs: once daily in the evening for Duac/Neuac-type 1%/5% gel, or twice daily (morning and evening) for BenzaClin-type 1%/5% gel (labels).",
-        "sigShort": "QD (Duac-type) or BID (BenzaClin-type)",
-        "plainSig": "A thin layer once or twice a day, as the pharmacy label says."
+        "sig": "Apply a thin layer to the affected skin once daily in the evening (label).",
+        "sigShort": "Thin layer QPM",
+        "plainSig": "A thin layer on the acne once a day in the evening."
       },
       "preferredRestriction": null,
       "boglActive": false,
@@ -287,18 +287,34 @@
           ]
         }
       ],
-      "paRequired": [],
-      "stepTherapy": "None for a preferred agent. This is a step therapy category (PDL p. 1): a drug that is not on the preferred list needs a preferred one tried first.",
+      "paRequired": [
+        {
+          "drug": "Clindamycin / benzoyl peroxide 1%-5% gel (generic BenzaClin)",
+          "outcome": "step",
+          "reason": "Not preferred: step therapy PA applies; try a preferred topical acne drug first (step therapy form 7/2026)",
+          "sourceIds": [
+            "ct-dss-step-pa-form-2026-07",
+            "ct-dss-pa-search-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "None for a preferred agent. The PDL marks this a step therapy category (p. 1); the state's Step Therapy PA form (7/2026) asks for a trial of at least one preferred drug in the class before a non-preferred one.",
       "verification": "verified",
-      "verificationNote": "PDL p. 1 (ACNE AGENTS, TOPICAL) prints 'CLINDAMYCIN / BENZOYL PEROXIDE 1.2 - 5% (generic DUAC)' with no DX-code marker. The class header carries the step-therapy category marker (double dagger) and the legend on p. 1 lists ACNE AGENTS, TOPICAL among four step-therapy categories; the PDL prints no step criteria. The strength is read from the Duac product name, since the PDL prints only a range. Dapsone gel, clascoterone and azelaic acid are not printed and are not enumerated. [Review 2026-12-23: removed the step restriction from the preferred pick: step therapy means trying a preferred-list drug first (Conn. Gen. Stat. 17b-274f); the BPO note no longer says OTC is covered only over age 21]",
+      "verificationNote": "PDL p. 1 (ACNE AGENTS, TOPICAL) prints 'CLINDAMYCIN / BENZOYL PEROXIDE 1.2 - 5% (generic DUAC)' with no DX-code marker. The class header carries the step-therapy category marker (double dagger) and the legend on p. 1 lists ACNE AGENTS, TOPICAL among four step-therapy categories; the PDL prints no step criteria. The strength is read from the Duac product name, since the PDL prints only a range. Dapsone gel, clascoterone and azelaic acid are not printed and are not enumerated. [Review 2026-12-23: removed the step restriction from the preferred pick; the BPO note no longer says OTC is covered only over age 21] [Audit 2026-12-23: only the 1.2%-5% generic of Duac is preferred; the step therapy form and the drug search file list generic BenzaClin 1%-5% and Neuac as non-preferred. Sig narrowed to the preferred product.] [Audit 2026-12-23: step therapy wording now follows the PDL heading and the state step therapy form.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-step-pa-form-2026-07",
+        "ct-dss-pa-search-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -349,19 +365,43 @@
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
           ]
+        },
+        {
+          "drug": "Rinvoq (upadacitinib)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
+        },
+        {
+          "drug": "Cibinqo (abrocitinib)",
+          "outcome": "pa",
+          "reason": "Not preferred: clinical PA required (drug search file 10/21/2026; Provider Bulletin 2025-59, p. 1)",
+          "sourceIds": [
+            "ct-dss-pa-search-2026-10",
+            "ct-dss-pb2025-59"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Dupixent 300 mg/2 mL pen and syringe are printed under 'Immunomodulators, atopic dermatitis' (PDL p. 5) with '(DX CODE REQ)' on every AD biologic line; that marker is an ICD-10 reimbursement requirement, not PA, and is carried in preferredRestriction. Adbry and Ebglyss are also printed with DX code. Rinvoq and Cibinqo (oral) are not printed under this class heading and are not enumerated. The dosing sig is the adult AD label, not read from the PDL.",
+      "verificationNote": "Dupixent 300 mg/2 mL pen and syringe are printed under 'Immunomodulators, atopic dermatitis' (PDL p. 5) with '(DX CODE REQ)' on every AD biologic line; that marker is an ICD-10 reimbursement requirement, not PA, and is carried in preferredRestriction. Adbry and Ebglyss are also printed with DX code. Rinvoq and Cibinqo (oral) are not printed under this class heading and are not enumerated. The dosing sig is the adult AD label, not read from the PDL. [Audit 2026-12-23: Rinvoq and Cibinqo are non-preferred in the drug search file, so they are PA items.]",
       "sourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "coverageSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "restrictionSourceIds": [
-        "ct-medicaid-pdl-2026-11"
+        "ct-medicaid-pdl-2026-11",
+        "ct-dss-pa-search-2026-10",
+        "ct-dss-pb2025-59"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ct-medicaid"
@@ -376,6 +416,33 @@
       "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
       "effectiveDate": "2026-11-11",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "ct-dss-step-pa-form-2026-07",
+      "label": "Connecticut Medicaid step therapy categories and step therapy PA request form, 7/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Pharm_PA_Form_PPI.pdf&URI=Forms/Pharm%20Step%20Ther%20PA%20Form.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pa-search-2026-10",
+      "label": "Connecticut Medicaid drug search prior authorization directory (preferred status by drug), revised 10/21/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=Prior_Auth_Search.xlsx&URI=Forms/Prior_Auth_Search.xlsx",
+      "effectiveDate": "2026-10-21",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ct-dss-pb2025-59",
+      "label": "Connecticut Medical Assistance Program Provider Bulletin 2025-59: clinical prior authorization for non-preferred drugs",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb25_59.pdf&URI=Bulletins/pb25_59.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
