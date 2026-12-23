@@ -171,6 +171,9 @@ function validate(data: Formulary): void {
       if (!r.coverageSourceIds?.length) problems.push(`${G} ${at}: no coverageSourceIds`)
       if (!r.restrictionSourceIds?.length) problems.push(`${G} ${at}: no restrictionSourceIds`)
       checkSources(r.coverageSourceIds || [], `${at} coverage`)
+      // The card's "Verified against" link is the first coverage source; it must be one the record was read from.
+      for (const id of r.coverageSourceIds || [])
+        if (!r.sourceIds?.includes(id)) problems.push(`${G} ${at}: coverage source ${id} is not in sourceIds`)
       checkSources(r.restrictionSourceIds || [], `${at} restrictions`)
     })
 

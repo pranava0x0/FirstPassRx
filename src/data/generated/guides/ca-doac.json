@@ -149,7 +149,7 @@
       "preferredAgent": {
         "inn": "apixaban",
         "brand": "Eliquis",
-        "genericAvailable": true,
+        "genericAvailable": false,
         "strength": "5 mg tablet",
         "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
         "sigShort": "5 mg BID",
@@ -187,7 +187,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "Read directly from the downloaded 'Medi-Cal Rx Contract Drugs List' PDF (241 pages, cover states 'September 1, 2026', every page footer confirms '09/01/2026'), 'Blood Modifiers: Anticoagulants' section, pages 84-86. Confirmed verbatim: Apixaban (tablets 2.5/5 mg, tablets-for-suspension, starter pack, sprinkle capsule) is marked with '*' (Code I -- per page 4's general provisions, this requires authorization under CCR Title 22 Section 51003 UNLESS dispensed under the conditions specified in the CDL) and 'LR' restricted to NDC labeler code 00003 only; Rivaroxaban (tablets 2.5/10/15/20 mg, starter pack, suspension) carries the identical '*'/LR pattern restricted to NDC labeler code 50458 only; Dabigatran Etexilate Mesylate (capsules 75/110/150 mg) has no restriction codes at all in the UM Type or Code I columns; Warfarin is listed separately, also unrestricted. A full-document keyword search (all 241 pages, extracted with pypdf) confirmed edoxaban/Savaysa does not appear anywhere in the CDL, i.e. it is not a covered formulary agent. Inferred rather than source-stated: the CDL does not rank any one DOAC as 'preferred' -- it is a flat covered/restricted list, consistent with the shape already seen in this repo's ca-ssris/ca-menopause guides -- so apixaban was chosen as preferredAgent per the AHA/ACC guideline first-line-DOAC standard, not because the source itself designates it preferred. The brand names Eliquis/Xarelto are not used anywhere in the CDL (it lists only generic/INN names); genericAvailable reflects known nationwide FDA generic-apixaban availability, not a CDL statement. Because the LR restricts each drug to a single NDC labeler code (00003 = Bristol-Myers Squibb for apixaban, 50458 = Janssen for rivaroxaban) without the document ever using the words 'brand' or 'generic', it was not possible to conclusively determine from this source alone whether the restriction functions as a brand-required rule (BOGL) or a generic-manufacturer-specific rule -- boglActive is left false rather than asserting a brand requirement the document does not explicitly state. Since dispensing under the correct labeler code avoids the Section 51003 authorization trigger entirely, this LR/Code-I pattern was treated as a billing-level restriction rather than a genuine clinical PA barrier, so preferredRestriction is null for apixaban (and the equivalent restriction on rivaroxaban was kept in the alternatives note rather than paRequired). No quantity limit (QL) or class-wide step-therapy criterion was found for any DOAC in this section.",
+      "verificationNote": "Read directly from the downloaded 'Medi-Cal Rx Contract Drugs List' PDF (241 pages, cover states 'September 1, 2026', every page footer confirms '09/01/2026'), 'Blood Modifiers: Anticoagulants' section, pages 84-86. Confirmed verbatim: Apixaban (tablets 2.5/5 mg, tablets-for-suspension, starter pack, sprinkle capsule) is marked with '*' (Code I -- per page 4's general provisions, this requires authorization under CCR Title 22 Section 51003 UNLESS dispensed under the conditions specified in the CDL) and 'LR' restricted to NDC labeler code 00003 only; Rivaroxaban (tablets 2.5/10/15/20 mg, starter pack, suspension) carries the identical '*'/LR pattern restricted to NDC labeler code 50458 only; Dabigatran Etexilate Mesylate (capsules 75/110/150 mg) has no restriction codes at all in the UM Type or Code I columns; Warfarin is listed separately, also unrestricted. A full-document keyword search (all 241 pages, extracted with pypdf) confirmed edoxaban/Savaysa does not appear anywhere in the CDL, i.e. it is not a covered formulary agent. Inferred rather than source-stated: the CDL does not rank any one DOAC as 'preferred' -- it is a flat covered/restricted list, consistent with the shape already seen in this repo's ca-ssris/ca-menopause guides -- so apixaban was chosen as preferredAgent per the AHA/ACC guideline first-line-DOAC standard, not because the source itself designates it preferred. The brand names Eliquis/Xarelto are not used anywhere in the CDL (it lists only generic/INN names); genericAvailable reflects known nationwide FDA generic-apixaban availability, not a CDL statement. Because the LR restricts each drug to a single NDC labeler code (00003 = Bristol-Myers Squibb for apixaban, 50458 = Janssen for rivaroxaban) without the document ever using the words 'brand' or 'generic', it was not possible to conclusively determine from this source alone whether the restriction functions as a brand-required rule (BOGL) or a generic-manufacturer-specific rule -- boglActive is left false rather than asserting a brand requirement the document does not explicitly state. Since dispensing under the correct labeler code avoids the Section 51003 authorization trigger entirely, this LR/Code-I pattern was treated as a billing-level restriction rather than a genuine clinical PA barrier, so preferredRestriction is null for apixaban (and the equivalent restriction on rivaroxaban was kept in the alternatives note rather than paRequired). No quantity limit (QL) or class-wide step-therapy criterion was found for any DOAC in this section. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)]",
       "sourceIds": [
         "medi-cal-rx-doac-source-202609"
       ],
@@ -268,21 +268,28 @@
       "payerId": "anthem-bcbs-ca",
       "classId": "doac-anticoagulant",
       "preferredAgent": {
-        "inn": "rivaroxaban",
-        "brand": null,
-        "genericAvailable": true,
-        "strength": "20 mg oral tablet",
-        "sig": "Atrial fibrillation: 20 mg by mouth once daily with the evening meal (15 mg if CrCl 15-50 mL/min). DVT/PE treatment: 15 mg twice daily with food for 21 days, then 20 mg once daily (label).",
-        "sigShort": "20 mg QPM with meal",
-        "plainSig": "One pill a day with your evening meal."
+        "inn": "apixaban",
+        "brand": "Eliquis",
+        "genericAvailable": false,
+        "strength": "5 mg",
+        "sig": "Atrial fibrillation: 5 mg by mouth twice daily (2.5 mg twice daily if 2 of: age 80+, weight 60 kg or less, creatinine 1.5 mg/dL or more). DVT/PE treatment: 10 mg twice daily for 7 days, then 5 mg twice daily (label).",
+        "sigShort": "5 mg BID",
+        "plainSig": "One pill twice a day; do not skip doses."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Quantity limit: 74 tablets per 30 days (5 mg)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "apixaban (Eliquis)",
-          "note": "Tier 3, brand only (no separate generic apixaban entry on this formulary); no PA/step listed, quantity limit applies",
+          "drug": "Xarelto (rivaroxaban) 10 mg and 20 mg tablets",
+          "note": "Tier 3; quantity limit 1 tablet a day (20 mg)",
+          "sourceIds": [
+            "anthem-bcbs-ca-doac-source-202609"
+          ]
+        },
+        {
+          "drug": "rivaroxaban tablet 2.5 mg (generic)",
+          "note": "Tier 2, quantity limit 2 tablets a day; the only strength sold as a generic as of December 2026, so it does not cover a 10, 15 or 20 mg prescription",
           "sourceIds": [
             "anthem-bcbs-ca-doac-source-202609"
           ]
@@ -307,9 +314,9 @@
         }
       ],
       "stepTherapy": null,
-      "tier": "Tier 2 - drugs with a higher cost share than Tier 1 (generic rivaroxaban); Eliquis/apixaban sits at Tier 3",
+      "tier": "Tier 3",
       "verification": "verified",
-      "verificationNote": "Read directly off page 25 (PDF page index 25, printed page 26) of the fetched PDF, under the header '*ANTICOAGULANTS* - DRUGS FOR THE BLOOD' > '*DIRECT FACTOR XA INHIBITORS*** - DRUGS TO PREVENT BLOOD CLOTS'. Confirmed line items: 'rivaroxaban oral tablet — Tier 2 QL (2 tablets per 1 day)', 'ELIQUIS ORAL TABLET 5 MG (apixaban) — Tier 3 QL (74 tablets per 30 days)' plus other Eliquis strengths/forms all at Tier 3, and 'warfarin sodium — Tier 1' under the separate Coumarin Anticoagulants heading (not a DOAC, included for context only). Neither dabigatran/Pradaxa nor edoxaban/Savaysa appear anywhere in the document — confirmed via full-text search of all 116 pages for 'dabigatran', 'pradaxa', 'edoxaban', and 'savaysa' (zero hits) and cross-checked against the document's own alphabetical drug index (pages 96-116), which also has no entries for either drug. Neither the Factor Xa Inhibitors line items nor the section header carry a PA or ST flag in this table (only QL codes appear), consistent with the document's own legend on the same page ('PA=Prior Authorization ... ST=Step Therapy' listed as possible per-line codes, none printed next to rivaroxaban or Eliquis). Document cover page reads 'Last Updated: September 1, 2026' and every content page footer reads 'Effective 09012026', so the effective date is directly confirmed, not inferred. The preferred-agent selection (rivaroxaban over Eliquis) is inferred from tier placement (Tier 2 vs Tier 3, per this plan's own tier definitions on page 9: Tier 1 = lowest cost share, Tier 2 = higher than Tier 1, Tier 3 = higher than Tier 2) rather than an explicit 'preferred agent' label in the source, since ANOC-style commercial formularies of this kind signal preference through tier rather than a named preferred-agent column. Sig/dosing (20 mg once daily with evening meal) is standard rivaroxaban labeling, not stated in the formulary itself, which lists coverage/tier/QL only, not clinical dosing instructions.",
+      "verificationNote": "Read directly off page 25 (PDF page index 25, printed page 26) of the fetched PDF, under the header '*ANTICOAGULANTS* - DRUGS FOR THE BLOOD' > '*DIRECT FACTOR XA INHIBITORS*** - DRUGS TO PREVENT BLOOD CLOTS'. Confirmed line items: 'rivaroxaban oral tablet — Tier 2 QL (2 tablets per 1 day)', 'ELIQUIS ORAL TABLET 5 MG (apixaban) — Tier 3 QL (74 tablets per 30 days)' plus other Eliquis strengths/forms all at Tier 3, and 'warfarin sodium — Tier 1' under the separate Coumarin Anticoagulants heading (not a DOAC, included for context only). Neither dabigatran/Pradaxa nor edoxaban/Savaysa appear anywhere in the document — confirmed via full-text search of all 116 pages for 'dabigatran', 'pradaxa', 'edoxaban', and 'savaysa' (zero hits) and cross-checked against the document's own alphabetical drug index (pages 96-116), which also has no entries for either drug. Neither the Factor Xa Inhibitors line items nor the section header carry a PA or ST flag in this table (only QL codes appear), consistent with the document's own legend on the same page ('PA=Prior Authorization ... ST=Step Therapy' listed as possible per-line codes, none printed next to rivaroxaban or Eliquis). Document cover page reads 'Last Updated: September 1, 2026' and every content page footer reads 'Effective 09012026', so the effective date is directly confirmed, not inferred. The preferred-agent selection (rivaroxaban over Eliquis) is inferred from tier placement (Tier 2 vs Tier 3, per this plan's own tier definitions on page 9: Tier 1 = lowest cost share, Tier 2 = higher than Tier 1, Tier 3 = higher than Tier 2) rather than an explicit 'preferred agent' label in the source, since ANOC-style commercial formularies of this kind signal preference through tier rather than a named preferred-agent column. Sig/dosing (20 mg once daily with evening meal) is standard rivaroxaban labeling, not stated in the formulary itself, which lists coverage/tier/QL only, not clinical dosing instructions. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: only the 2.5 mg rivaroxaban tablet is sold as a generic, and the generic row is not the 20 mg brand row, so the pick is Eliquis] [Audit 2026-12-23: the generic rivaroxaban row is Tier 2 (PDF p. 26); Tier 3 is the brand row]",
       "sourceIds": [
         "anthem-bcbs-ca-doac-source-202609"
       ],

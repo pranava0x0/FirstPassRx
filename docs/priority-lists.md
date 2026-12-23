@@ -67,8 +67,6 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 | Montelukast Sodium | AK, AL, AR, CA, DC, FL, GA, ID, IL, IN, KY, LA, ME, MI, MT, NC, NE, NY, OH, PA, SC, TN, TX, VA, WA, WI, WV | 9,396,776 |
 | Latanoprost | AL, AR, CA, DC, FL, GA, ID, IL, LA, MA, MD, ME, MI, MN, MT, NC, NE, NY, OH, PA, SC, TX, VA, WA, WI | 8,102,762 |
 | Spironolactone | AK, AR, DC, GA, ID, IL, IN, KY, MA, MI, MN, MT, NC, NE, OH, PA, SC, TN, TX, VA, WA, WI, WV | 5,053,699 |
-| Potassium Chloride | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 5,501,427 |
-| Clopidogrel Bisulfate | CA, IL, MD, MI, NC, NY, PA, TN, VA, WA | 4,936,731 |
 | Donepezil Hcl | AL, FL, GA, IL, IN, NY, TN, TX | 3,086,920 |
 | Varicella-Zoster Ge/As01b/Pf | IL, ME, NE | 526,692 |
 | Glipizide | CA, IL | 1,300,531 |
@@ -178,12 +176,12 @@ Topics ranked by how many jurisdictions list one of their drugs as a priority ga
 | 22 | antibiotics | 20 | 0 | 20 | 0 | 20 | 0 | Amoxicillin (20); Amoxicillin/Clavulanate (6); Azithromycin (4); Cefdinir (1) |
 | 23 | antidepressants | 20 | 0 | 20 | 19 | 19 | 0 | Trazodone Hcl (20); Bupropion (16); Duloxetine Hcl (10) |
 | 24 | ssris | 20 | 0 | 20 | 18 | 20 | 0 | Sertraline Hcl (20); Escitalopram (18); Fluoxetine (16) |
-| 25 | potassium | 19 | 7 | 12 | 19 | 0 | 0 | Potassium Chloride (19) |
-| 26 | oral-steroids | 19 | 0 | 19 | 16 | 7 | 0 | Prednisone (18); Dexamethasone (1); Prednisolone (1) |
-| 27 | sleep-anxiety | 19 | 0 | 19 | 8 | 19 | 0 | Hydroxyzine (19); Buspirone (6); Alprazolam (4); Clonazepam (2) |
-| 28 | new topic: Ergocalciferol | 17 | 13 | 4 | 0 | 17 | 0 | Ergocalciferol (17) |
-| 29 | new topic: Lamotrigine | 13 | 6 | 7 | 0 | 13 | 0 | Lamotrigine (13) |
-| 30 | antipsychotics | 13 | 0 | 13 | 0 | 13 | 0 | Quetiapine (11); Aripiprazole (6); Risperidone (1) |
+| 25 | oral-steroids | 19 | 0 | 19 | 16 | 7 | 0 | Prednisone (18); Dexamethasone (1); Prednisolone (1) |
+| 26 | sleep-anxiety | 19 | 0 | 19 | 8 | 19 | 0 | Hydroxyzine (19); Buspirone (6); Alprazolam (4); Clonazepam (2) |
+| 27 | new topic: Ergocalciferol | 17 | 13 | 4 | 0 | 17 | 0 | Ergocalciferol (17) |
+| 28 | new topic: Lamotrigine | 13 | 6 | 7 | 0 | 13 | 0 | Lamotrigine (13) |
+| 29 | antipsychotics | 13 | 0 | 13 | 0 | 13 | 0 | Quetiapine (11); Aripiprazole (6); Risperidone (1) |
+| 30 | potassium | 12 | 0 | 12 | 12 | 0 | 0 | Potassium Chloride (12) |
 
 ## National spending (CMS, before rebates)
 
@@ -506,7 +504,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 18 | N/A | N/A |
 | Ergocalciferol | N/A | 4 | N/A |
 | Ondansetron | N/A | 17 | N/A |
 | Cetirizine | N/A | 20 | N/A |
@@ -622,7 +619,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 24 | N/A | N/A |
 | Ergocalciferol | N/A | 3 | N/A |
 | Cetirizine | N/A | 5 | N/A |
 | Acetaminophen | N/A | 7 | N/A |
@@ -685,7 +681,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 20 | N/A | N/A |
 | Cetirizine | N/A | 1 | N/A |
 | Ondansetron | N/A | 3 | N/A |
 | Buprenorphine/Naloxone | N/A | 23 | N/A |
@@ -801,7 +796,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 21 | N/A | N/A |
 | Cetirizine | N/A | 3 | N/A |
 | Buprenorphine/Naloxone | N/A | 4 | N/A |
 | Ondansetron | N/A | 14 | N/A |
@@ -846,7 +840,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 16 | N/A | N/A |
 | Methadone | N/A | 1 | N/A |
 | Ondansetron | N/A | 3 | N/A |
 | Cetirizine | N/A | 5 | N/A |
@@ -890,7 +883,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 23 | N/A | N/A |
 | Montelukast Sodium | 24 | N/A | N/A |
 | Methadone | N/A | 1 | N/A |
 | Buprenorphine/Naloxone | N/A | 3 | N/A |
@@ -914,7 +906,6 @@ Medicaid top 5 by prescriptions and by amount reimbursed (2025); the three condi
 
 | Gap drug | Part D rank | Medicaid Rx rank | WA PA rank |
 |---|---:|---:|---:|
-| Potassium Chloride | 21 | N/A | N/A |
 | Ondansetron | N/A | 4 | N/A |
 | Buprenorphine/Naloxone | N/A | 5 | N/A |
 | Acetaminophen | N/A | 12 | N/A |
