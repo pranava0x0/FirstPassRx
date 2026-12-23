@@ -129,3 +129,4 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   (2026-12-14).** `/albuterol/` matched "levalbuterol", so the levalbuterol rule below it never
   ran and every levalbuterol cell showed albuterol prices; oral albuterol and Airsupra fell to the
   HFA-inhaler rule too. Write `\balbuterol`, and put the longer name's rule first.
+- **Read one GoodRx page per tool call (2026-12-23).** The in-app browser was blocked again after one page, and a single batch of ten navigations in the Chrome session timed out and left the extension disconnected; a batch of five had worked.
