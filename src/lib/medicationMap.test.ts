@@ -146,6 +146,12 @@ describe('status of one plan', () => {
     expect(uhc(g).status).toBe('nonformulary')
     expect(outcomeOf(uhc(g).status)).toBe('no')
   })
+  it('a pick only some patients need approval for is not shown as PA-free, and keeps its request', () => {
+    const g = tnWith((r) => { r.verification = 'verified'; r.preferredRestriction = 'PA required for members 65 years and older'; r.preferredPaRequired = false; r.preferredPaConditional = true })
+    expect(uhc(g).status).toBe('conditional')
+    expect(uhc(g).cells[0]!.item?.reason).toBe('PA required for members 65 years and older')
+    expect(outcomeOf(uhc(g).status)).toBe('pa')
+  })
   it('a denied pick carries a formulary-exception item, so the state exception clock can show', () => {
     const g = tnWith((r) => { r.verification = 'verified'; r.tier = 'Not covered'; r.preferredRestriction = 'the pick is not covered under this plan' })
     expect(uhc(g).cells[0]!.item?.outcome).toBe('nonformulary')

@@ -43,6 +43,7 @@ interface TopDrugs {
 export const STATUS_GLYPH: Record<MedStatus, string> = {
   preferred: '✓',
   alternative: '+',
+  conditional: '◐',
   pa: '!',
   nonformulary: '✕',
   notListed: '–',
@@ -296,7 +297,7 @@ function TopDrugsStart({ catalog, onPick }: { catalog: Catalog; onPick: (entry: 
  */
 function CellLaw({ stateCode, plan, cell }: { stateCode: string; plan: MedPlan; cell: MedCell }) {
   const rules = usePaRules(stateCode, plan.payer.marketSegment)
-  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'nonformulary')) return null
+  if (!cell.item || (cell.status !== 'pa' && cell.status !== 'conditional' && cell.status !== 'nonformulary')) return null
   // No worksheet on this page, so the default hint ("answer in the drugs-tried rows below") would point at nothing.
   return <PaLawNotes rules={rules} clock={clockFor(rules, cell.item)} stepLaw={stepLawFor(rules, cell.item)} commercial={false} groundsHint="Exception grounds the law lists:" />
 }

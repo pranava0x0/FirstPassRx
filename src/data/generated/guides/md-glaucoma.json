@@ -1,0 +1,773 @@
+{
+  "id": "md-glaucoma",
+  "label": "MD · Glaucoma eye drops",
+  "stateCode": "MD",
+  "region": "Maryland",
+  "topicId": "glaucoma",
+  "topic": "Glaucoma eye drops",
+  "classNoun": "Prescription type",
+  "unitNoun": "eye drop",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "mdmedicaid",
+      "name": "Maryland Medicaid",
+      "shortName": "MD Medicaid",
+      "aka": "Maryland Medical Assistance (Fee-for-Service)",
+      "pbm": "Maryland Pharmacy Program (Conduent)",
+      "formularyUrl": "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf",
+      "paPolicyUrl": "https://health.maryland.gov/mmcp/pap/pages/Clinical-Criteria.aspx",
+      "sourceIds": [
+        "md-pdl-2026"
+      ],
+      "productName": "Maryland Medicaid fee-for-service pharmacy benefit",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Maryland Medicaid Preferred Drug List (PDL), eff. 7/1/2026 (upd. 8/6/2026)"
+    },
+    {
+      "id": "carefirst",
+      "name": "CareFirst BlueCross BlueShield",
+      "shortName": "CareFirst",
+      "pbm": "CVS Caremark",
+      "formularyUrl": "https://member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf",
+      "paPolicyUrl": "https://member.carefirst.com/carefirst-resources/pdf/drugs-requiring-prior-authorization-formulary-2.pdf",
+      "sourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "productName": "CareFirst individual and family Exchange Formulary 2",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "CareFirst Exchange Formulary 2026 (last updated 10/01/26)"
+    },
+    {
+      "id": "kpmidatlantic",
+      "name": "Kaiser Permanente Mid-Atlantic",
+      "shortName": "Kaiser MAS",
+      "pbm": "Kaiser Permanente (in-house)",
+      "formularyUrl": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
+      "sourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "productName": "Kaiser Mid-Atlantic Marketplace formulary",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "District of Columbia, Maryland, and Virginia Marketplace Formulary (last update 10/06/2026)"
+    },
+    {
+      "id": "priority-partners",
+      "name": "Johns Hopkins Priority Partners",
+      "shortName": "Priority Partners",
+      "aka": "Maryland HealthChoice MCO",
+      "pbm": "Johns Hopkins HealthCare",
+      "formularyUrl": "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf",
+      "sourceIds": [
+        "md-pdl-2026"
+      ],
+      "paPolicyUrl": "https://www.hopkinsmedicine.org/johns-hopkins-health-plans/providers-physicians/our-plans/priority-partners/pharmacy",
+      "productName": "Priority Partners HealthChoice MCO",
+      "marketSegment": "medicaid-mco",
+      "formularyId": "Maryland Medicaid Preferred Drug List (PDL), eff. 7/1/2026 (upd. 8/6/2026)"
+    },
+    {
+      "id": "uhc-md",
+      "name": "UnitedHealthcare",
+      "shortName": "UnitedHealthcare",
+      "aka": "Maryland commercial",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)"
+    },
+    {
+      "id": "cigna",
+      "name": "Cigna HealthCare",
+      "shortName": "Cigna",
+      "aka": "Maryland commercial",
+      "pbm": "Express Scripts / Evernorth",
+      "formularyUrl": "https://www.cigna.com/static/www-cigna-com/docs/ifp/value-4-tier-spec.pdf",
+      "sourceIds": [
+        "cigna-value4t-2026"
+      ],
+      "paPolicyUrl": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/cnf/cnf_156_coveragepositioncriteria_estrogen_patches_dqm_per_days.pdf",
+      "productName": "Cigna individual and family Value 4-Tier",
+      "marketSegment": "commercial-exchange",
+      "formularyId": "Cigna Healthcare Value 4-Tier Prescription Drug List — coverage starting January 1, 2027 (last updated 09/01/2026)"
+    },
+    {
+      "id": "aetna",
+      "name": "Aetna",
+      "shortName": "Aetna",
+      "aka": "Maryland commercial",
+      "pbm": "CVS Caremark",
+      "formularyUrl": "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf",
+      "sourceIds": [
+        "aetna-standard-2026"
+      ],
+      "paPolicyUrl": "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026-exclusion-drug-list-standard-control-plan.pdf",
+      "productName": "Aetna Standard Plan",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Aetna Standard Plan Pharmacy Drug Guide (January 2026)"
+    },
+    {
+      "id": "medicare-partd",
+      "name": "Medicare Part D — AARP MedicareRx Preferred (UHC)",
+      "shortName": "Medicare Part D",
+      "aka": "representative MD Part D plan · Region S5921",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001",
+      "sourceIds": [
+        "aarp-medicarerx-2026"
+      ],
+      "paPolicyUrl": "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001",
+      "productName": "AARP MedicareRx Preferred from UHC (Maryland)",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "AARP Medicare Rx Preferred from UHC (PDP) — Complete Drug List (Formulary) 2026, last updated October 1, 2025"
+    }
+  ],
+  "classes": [
+    {
+      "id": "prostaglandin",
+      "name": "Prostaglandin analog eye drops",
+      "shortName": "Prostaglandin drops",
+      "plainName": "Eye pressure drops",
+      "description": "Ophthalmic prostaglandin analogs: latanoprost (Xalatan, Xelpros, Iyuzeh), bimatoprost 0.01% (Lumigan), travoprost (Travatan Z), tafluprost (Zioptan), latanoprostene bunod (Vyzulta). Not beta blockers or combination drops. Not eyelash bimatoprost 0.03% (Latisse).",
+      "plainDescription": "An eye drop used once a day to lower pressure inside the eye.",
+      "indication": "Open-angle glaucoma, ocular hypertension",
+      "sourceIds": [
+        "md-pdl-2026"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Travoprost (Travatan Z)",
+          "note": "Preferred column; no PA or quantity-limit mark (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Tafluprost (Zioptan)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Lumigan 0.01% (bimatoprost)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Xelpros",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Iyuzeh",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 27 (Ophthalmics, Glaucoma). Column assigned by x-position: latanoprost (Xalatan), travoprost (Travatan Z) and brimonidine products at x=172 (Preferred); tafluprost (Zioptan), Lumigan 0.01%, Vyzulta, Xelpros and Iyuzeh at x=366 (Non-Preferred). The PDL prints bimatoprost 0.03% (Lumigan) in the Non-Preferred column; the taxonomy excludes the 0.03% eyelash-strength product, so that row is not recorded. Latanoprost is listed by generic name. The DAW6 list does not name a class drug. Xelpros and Iyuzeh are latanoprost brands, listed under the same column rule.",
+      "sourceIds": [
+        "md-pdl-2026"
+      ],
+      "coverageSourceIds": [
+        "md-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "md-pdl-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "mdmedicaid"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost ophthalmic solution 0.01%",
+          "note": "Tier 1, no notes (PDF p. 159)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Tafluprost preservative free ophthalmic solution 0.0015%",
+          "note": "Tier 1, no notes (PDF p. 159)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Travoprost ophthalmic solution 0.004% (BAK free)",
+          "note": "Tier 1, no notes (PDF p. 160)",
+          "sourceIds": [
+            "carefirst-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 159-160 (PROSTAGLANDINS): latanoprost ophth soln 0.005% is Tier 1 with no notes; bimatoprost 0.01%, tafluprost PF and travoprost 0.004% BAK-free are Tier 1 with no notes. Latanoprostene bunod and the Xelpros, Iyuzeh and Vyzulta brands do not appear in this document (full-text search). Tier legend PDF p. 2: Tier 1 = generic drugs.",
+      "sourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "carefirst-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "carefirst"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost",
+          "note": "Tier 3 (non-preferred); restriction MB (medical benefit) printed (PDF p. 28)",
+          "sourceIds": [
+            "kpmidatlantic-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Tafluprost",
+          "note": "Tier 3 (non-preferred), no restriction printed (PDF p. 28)",
+          "sourceIds": [
+            "kpmidatlantic-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Travoprost",
+          "note": "Tier 3 (non-preferred), no restriction printed (PDF p. 28)",
+          "sourceIds": [
+            "kpmidatlantic-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 28 (ophthalmic prostaglandin rows): latanoprost is printed Tier 1 with no restriction; bimatoprost (MB), tafluprost and travoprost are Tier 3. Latanoprostene bunod and the Xelpros, Iyuzeh and Vyzulta brands do not appear in this document (full-text search). The row prints no strength, so the 0.005% pick is kept.",
+      "sourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "kpmidatlantic-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "kpmidatlantic"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Travoprost (Travatan Z)",
+          "note": "Preferred column; no PA or quantity-limit mark (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Tafluprost (Zioptan)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Lumigan 0.01% (bimatoprost)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod)",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Xelpros",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        },
+        {
+          "drug": "Iyuzeh",
+          "outcome": "pa",
+          "reason": "Listed in the Requires Prior Authorization column (PDL p. 27)",
+          "sourceIds": [
+            "md-pdl-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 27 (Ophthalmics, Glaucoma). Column assigned by x-position: latanoprost (Xalatan), travoprost (Travatan Z) and brimonidine products at x=172 (Preferred); tafluprost (Zioptan), Lumigan 0.01%, Vyzulta, Xelpros and Iyuzeh at x=366 (Non-Preferred). The PDL prints bimatoprost 0.03% (Lumigan) in the Non-Preferred column; the taxonomy excludes the 0.03% eyelash-strength product, so that row is not recorded. Latanoprost is listed by generic name. The DAW6 list does not name a class drug. Xelpros and Iyuzeh are latanoprost brands, listed under the same column rule.",
+      "sourceIds": [
+        "md-pdl-2026"
+      ],
+      "coverageSourceIds": [
+        "md-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "md-pdl-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "priority-partners"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost ophthalmic",
+          "note": "Tier 2, QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "LUMIGAN",
+          "note": "Tier 2, no requirement printed (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "Travoprost (bak free)",
+          "note": "Tier 3, QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "XALATAN",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 46): the plan may exclude it.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "IYUZEH",
+          "outcome": "nonformulary",
+          "reason": "Coded E with no PA or ST flag on its row (PDL p. 46): the plan may exclude it. Listed QL.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRAVATAN Z",
+          "outcome": "step",
+          "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "VYZULTA",
+          "outcome": "step",
+          "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "tafluprost (pf)",
+          "outcome": "step",
+          "reason": "Tier 3; step therapy (ST) and QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ZIOPTAN",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL (PDL p. 46)",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Ophthalmic Agents, Drugs for Glaucoma, PDL p. 46 (rendered). Latanoprost ophthalmic is Tier 1 with no requirement printed; the strength is not printed, so the 0.005% pick is the usual one. ST is the document's step-therapy flag; E is its may-be-excluded code. Latisse is not on this PDL.",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "uhc-md"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": "Prior authorization (PA) on the row (p. 14)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "travoprost (generic) ophthalmic solution",
+          "outcome": "pa",
+          "reason": "Prior authorization (PA) on the row, Tier 1 (p. 14).",
+          "sourceIds": [
+            "cigna-value4t-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDF p. 14 (Eye Conditions). Latanoprost is Tier 1 with a PA flag, and travoprost is Tier 1 with a PA flag. Every class agent printed here carries PA, so the barrier is recorded as the pick's restriction. Brimonidine-timolol, Rhopressa, Rocklatan and Simbrinza are not prostaglandin analogs and are excluded. Bimatoprost, tafluprost, and the brand products are not printed.",
+      "sourceIds": [
+        "cigna-value4t-2026"
+      ],
+      "coverageSourceIds": [
+        "cigna-value4t-2026"
+      ],
+      "restrictionSourceIds": [
+        "cigna-value4t-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "cigna"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Listed on drug guide; no tier printed",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost",
+          "note": "Listed on drug guide, prostaglandins (p. 7); no tier printed",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "Travoprost",
+          "note": "Listed on drug guide, prostaglandins (p. 7); no tier printed",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Lumigan (bimatoprost)",
+          "outcome": "nonformulary",
+          "reason": "Formulary removal; covered only when preferred options are not clinically appropriate (drug guide p. 22). Preferred options: bimatoprost, latanoprost, travoprost.",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "Travatan Z (travoprost)",
+          "outcome": "nonformulary",
+          "reason": "Formulary removal; covered only when preferred options are not clinically appropriate (drug guide p. 29). Preferred options: bimatoprost, latanoprost, travoprost.",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod)",
+          "outcome": "nonformulary",
+          "reason": "Formulary removal; covered only when preferred options are not clinically appropriate (drug guide p. 30). Preferred options: bimatoprost, latanoprost, travoprost.",
+          "sourceIds": [
+            "aetna-standard-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Read PDF p. 7 (Prostaglandins: bimatoprost, latanoprost, travoprost listed as generics), p. 22 (Lumigan removed), p. 29 (Travatan Z removed) and p. 30 (Vyzulta removed). Tafluprost, Xelpros and Iyuzeh are not printed. Bimatoprost 0.03% (eyelash product) is excluded from the class. The guide prints no tier or PA marks; restriction status is not confirmed (see p. 33).",
+      "sourceIds": [
+        "aetna-standard-2026"
+      ],
+      "coverageSourceIds": [
+        "aetna-standard-2026"
+      ],
+      "restrictionSourceIds": [
+        "aetna-standard-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "aetna"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Bimatoprost ophthalmic solution",
+          "note": "Tier 3; no PA, ST or QL on the row (p. 90)",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Lumigan (bimatoprost) ophthalmic solution",
+          "note": "Tier 3; no PA, ST or QL on the row (p. 90)",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Travoprost (BAK free) ophthalmic solution",
+          "note": "Tier 3; no PA, ST or QL on the row (p. 90)",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod) ophthalmic solution",
+          "note": "Tier 4; DL on the row (p. 90)",
+          "sourceIds": [
+            "aarp-medicarerx-2026"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read the Ophthalmic Prostaglandin and Prostamide Analogs rows on PDF p. 90. Latanoprost ophthalmic solution is Tier 1 with no code. Bimatoprost, Lumigan and travoprost are Tier 3 with no code; Vyzulta is Tier 4 with DL only. Tafluprost, Xelpros and Iyuzeh are not printed. Document is 'Last updated October 1, 2025'; label date changed to match.",
+      "sourceIds": [
+        "aarp-medicarerx-2026"
+      ],
+      "coverageSourceIds": [
+        "aarp-medicarerx-2026"
+      ],
+      "restrictionSourceIds": [
+        "aarp-medicarerx-2026"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "medicare-partd"
+    }
+  ],
+  "references": [
+    {
+      "id": "md-pdl-2026",
+      "label": "Maryland Medicaid Preferred Drug List (PDL), eff. 7/1/2026 (upd. 8/6/2026)",
+      "publisher": "Maryland Department of Health, Office of Pharmacy Services",
+      "type": "gov",
+      "url": "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-08-27"
+    },
+    {
+      "id": "carefirst-inhalers-source-2026-07-07",
+      "label": "CareFirst Exchange Formulary 2026 (last updated 10/01/26)",
+      "publisher": "CareFirst BlueCross BlueShield",
+      "type": "payer",
+      "url": "https://member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "kpmidatlantic-inhalers-source-2026-07-07",
+      "label": "District of Columbia, Maryland, and Virginia Marketplace Formulary (last update 10/06/2026)",
+      "publisher": "Kaiser Permanente Mid-Atlantic States",
+      "type": "payer",
+      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
+      "effectiveDate": "2026-10-06",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "cigna-value4t-2026",
+      "label": "Cigna Healthcare Value 4-Tier Prescription Drug List — coverage starting January 1, 2027 (last updated 09/01/2026)",
+      "publisher": "Cigna Healthcare (Express Scripts/Evernorth-administered)",
+      "type": "payer",
+      "url": "https://www.cigna.com/static/www-cigna-com/docs/ifp/value-4-tier-spec.pdf",
+      "accessed": "2026-06-27",
+      "effectiveDate": "2027-01-01"
+    },
+    {
+      "id": "aetna-standard-2026",
+      "label": "2026 Aetna Standard Plan Pharmacy Drug Guide (January 2026)",
+      "publisher": "Aetna (CVS Health); PBM CVS Caremark",
+      "type": "payer",
+      "url": "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf",
+      "accessed": "2026-06-27",
+      "effectiveDate": "2026-01"
+    },
+    {
+      "id": "aarp-medicarerx-2026",
+      "label": "AARP Medicare Rx Preferred from UHC (PDP) — Complete Drug List (Formulary) 2026, last updated October 1, 2025",
+      "publisher": "UnitedHealthcare Insurance Company (AARP-branded Part D plan)",
+      "type": "payer",
+      "url": "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001",
+      "accessed": "2026-06-27",
+      "effectiveDate": "2025-10-01"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

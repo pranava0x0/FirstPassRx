@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, classWideRule, preferredPaItem } from './paRequest'
+import { alternativeBarrier, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -16,6 +16,9 @@ export const ALTERNATIVE_NOT_COVERED = 'Listed as not covered'
 
 /** Opens the class rule in a finding's detail, after the listing's own note. */
 export const CLASS_RULE_PREFIX = 'Class rule: '
+
+/** The pick needs sign-off for some patients only (record.preferredPaConditional). */
+export const CONDITIONAL_REVIEW = 'Approval for some patients'
 
 export function findings(record: FormularyRecord, label: string): Finding[] {
   const result: Finding[] = []
@@ -42,9 +45,12 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       })
     } else {
       const item = preferredPaItem(record)
+      const some = item ? undefined : conditionalPaItem(record)
       result.push({
         label: item
           ? 'Plan review required'
+          : some
+          ? CONDITIONAL_REVIEW
           : record.preferredRestriction
             ? 'Plan restriction'
             : 'First-pass option',
@@ -52,7 +58,7 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
           .filter(Boolean)
           .join(' · '),
         sources: [...new Set([...record.coverageSourceIds, ...record.restrictionSourceIds])],
-        item,
+        item: item ?? some,
       })
     }
   }

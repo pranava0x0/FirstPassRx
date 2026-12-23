@@ -1,0 +1,351 @@
+{
+  "id": "pa-glaucoma",
+  "label": "PA · Glaucoma eye drops",
+  "stateCode": "PA",
+  "region": "Pennsylvania",
+  "topicId": "glaucoma",
+  "topic": "Glaucoma eye drops",
+  "classNoun": "Prescription type",
+  "unitNoun": "eye drop",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "id": "pa-medicaid",
+      "aka": "Statewide PDL binds fee-for-service and every Pennsylvania Medicaid managed care plan statewide (Physical HealthChoices + Community HealthChoices): same preferred/non-preferred status and PA criteria; each MCO runs its own PA intake (DHS MA Bulletin 2022-12-09)",
+      "name": "PA Medical Assistance Statewide Preferred Drug List (Fee-for-Service)",
+      "shortName": "PA Medicaid FFS",
+      "pbm": "OptumRx, Inc. (negotiates supplemental rebates / P&T support for DHS)",
+      "productName": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026 v11",
+      "marketSegment": "medicaid-ffs",
+      "formularyId": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+      "formularyUrl": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ]
+    },
+    {
+      "id": "ibx-commercial",
+      "name": "Independence Blue Cross (Commercial)",
+      "shortName": "Independence Blue Cross",
+      "pbm": "FutureScripts (IBX's PBM subsidiary)",
+      "productName": "Select Drug Program® Formulary",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Select Drug Program Formulary, effective October 1, 2026",
+      "formularyUrl": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+      "sourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ]
+    },
+    {
+      "id": "highmark-bcbs",
+      "name": "Highmark Blue Cross Blue Shield (Commercial)",
+      "shortName": "Highmark BCBS",
+      "pbm": "Prime Therapeutics (Highmark is a Prime owner-member Blue plan)",
+      "productName": "Highmark Comprehensive Formulary (Drug Search)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "Highmark Comprehensive Formulary - Drug Search (therapeutic-class pages; formulary effective 10/30/2026)",
+      "formularyUrl": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260",
+      "sourceIds": [
+        "highmark-bcbs-newtopics-2026-10"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "prostaglandin",
+      "name": "Prostaglandin analog eye drops",
+      "shortName": "Prostaglandin drops",
+      "plainName": "Eye pressure drops",
+      "description": "Ophthalmic prostaglandin analogs: latanoprost (Xalatan, Xelpros, Iyuzeh), bimatoprost 0.01% (Lumigan), travoprost (Travatan Z), tafluprost (Zioptan), latanoprostene bunod (Vyzulta). Not beta blockers or combination drops. Not eyelash bimatoprost 0.03% (Latisse).",
+      "plainDescription": "An eye drop used once a day to lower pressure inside the eye.",
+      "indication": "Open-angle glaucoma, ocular hypertension",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Lumigan (bimatoprost 0.01%) drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 43)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Iyuzeh (latanoprost, preservative free) droperette",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 43)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Xalatan (latanoprost) drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Xelpros (latanoprost) drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Travatan Z (travoprost) drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Travoprost drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tafluprost droperette",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Zioptan (tafluprost) droperette",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod) drop",
+          "outcome": "pa",
+          "reason": "Not preferred column: PA required (PDL p. 44)",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL pp. 43-44 (Ophthalmics, Glaucoma) by column. Latanoprost 0.005% drop is Preferred with no PA or QL, matching the standard pick. Every other prostaglandin analog in the class is in the Non-Preferred column with PA. Bimatoprost 0.03% is printed on p. 43 in the Non-Preferred column but is the eyelash product, which the class excludes, so it is not listed. Rocklatan (latanoprost combination) is outside the class. Durysta is not in the class definition and is not listed. Cross-check against the v11 edition: latanoprost 0.005% is Preferred there too.",
+      "sourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "pa-medicaid-next11-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "pa-medicaid"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "G (generic)",
+      "alternatives": [
+        {
+          "drug": "Lumigan (bimatoprost)",
+          "note": "Preferred brand (PB), no PA marked (formulary p. 67)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Travoprost",
+          "note": "Tier G, no PA marked (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Tafluprost solution",
+          "note": "Tier G, no PA marked (formulary p. 67)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Xalatan (latanoprost)",
+          "note": "Non-preferred drug (NPD), no PA marked (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Travatan Z (travoprost)",
+          "note": "Non-preferred drug (NPD), no PA marked (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Iyuzeh (latanoprost 0.005%, preservative free)",
+          "outcome": "pa",
+          "reason": "Not preferred drug (NPD) with PA required (formulary p. 67)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Vyzulta (latanoprostene bunod)",
+          "outcome": "pa",
+          "reason": "Not preferred drug (NPD) with PA required (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Xelpros (latanoprost)",
+          "outcome": "pa",
+          "reason": "Not preferred drug (NPD) with PA required (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        },
+        {
+          "drug": "Zioptan (tafluprost)",
+          "outcome": "pa",
+          "reason": "Not preferred drug (NPD) with PA required (formulary p. 68)",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read formulary pp. 66-68 (ophthalmic glaucoma agents, PDF pp. 67-69). Latanoprost generic is tier G with no PA marked, so it is the pick; the formulary prints no strength on that row, and the standard 0.005% is kept. Bimatoprost is listed as a generic tier G with no strength printed, so it is not counted as a glaucoma alternative because the strength cannot be confirmed (it may be the eyelash 0.03% product, which the class excludes). Eyelash-only products and combination drops are outside the class. Durysta and Rocklatan are not listed. Page numbers are the printed formulary page numbers (printed page = PDF page minus 1). Tier codes as printed: G generic, LCG low-cost generic, PB preferred brand, NPD non-preferred drug.",
+      "sourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "coverageSourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "restrictionSourceIds": [
+        "ibx-commercial-ssris-source-2026-07"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "ibx-commercial"
+    },
+    {
+      "classId": "prostaglandin",
+      "preferredAgent": {
+        "inn": "Latanoprost ophthalmic solution",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "0.005%",
+        "sig": "1 drop in the affected eye(s) once daily in the evening. Do not use more often or with another prostaglandin eye drop.",
+        "sigShort": "1 gtt QPM",
+        "plainSig": "One drop in the affected eye each evening. Take contact lenses out first and wait 15 minutes to put them back."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not printed in cited sources; coverage not confirmed",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "Cited HTML is the formulary category index only (Formulary ID 24651, effective 10/30/2026); it prints no drug rows for this class. The April 2026 update PDF was searched for every class drug name and prints none of them as a formulary change. Tier and coverage are not printed in the cited sources; the standard pick is copied without a verified tier. The update PDF lists Bimatoprost PF (brand single source) under Table 2, Products Not Added (preferred alternative: prescriber discretion) and a quantity limit of 5 mL per 31 days in the retail table; its strength and whether it is a glaucoma product are not printed, so it is not recorded as a class barrier. The Prostaglandins and Rho Kinase Inhibitors Medicare policy change (02/20/2026, iDose TR removal) is not a class drug in this set. Latanoprost, travoprost and tafluprost are not printed.",
+      "sourceIds": [
+        "highmark-bcbs-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "highmark-bcbs-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "highmark-bcbs-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-12-22",
+      "payerId": "highmark-bcbs"
+    }
+  ],
+  "references": [
+    {
+      "id": "pa-medicaid-next11-2026-10",
+      "label": "Pennsylvania Medical Assistance Statewide Preferred Drug List (PDL), Effective January 2026, v16",
+      "publisher": "Pennsylvania Department of Human Services",
+      "type": "gov",
+      "url": "https://www.papdl.com/content/dam/ffs-medicaid/pa/pdl/penn-statewide-pdl-012026-pdl-v16.pdf",
+      "effectiveDate": "2026-01-20",
+      "accessed": "2026-10-28"
+    },
+    {
+      "id": "ibx-commercial-ssris-source-2026-07",
+      "label": "Select Drug Program Formulary, effective October 1, 2026",
+      "publisher": "Independence Blue Cross",
+      "type": "payer",
+      "url": "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "highmark-bcbs-newtopics-2026-10",
+      "label": "Highmark Comprehensive Formulary - Drug Search (therapeutic-class pages; formulary effective 10/30/2026)",
+      "publisher": "Highmark Blue Cross Blue Shield",
+      "type": "payer",
+      "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260",
+      "effectiveDate": "2026-10-30",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
