@@ -256,7 +256,6 @@ Relative links are written from the repository root.
 - **(low, 2026-12-23) Compact state rows put strength, tier, restriction, payer type and link behind details; check with a prescriber whether tier or restriction should stay visible.**
 - **(low, 2026-12-23) `productKey` still reads "aerosol powder" as both ~mdi and ~dpi, and reads no route from "nebulization solution", so those spellings split catalog entries (route offers in `statedRoutes` are fixed).**
 - **(low, 2026-12-23) Cash: Arizona's "Brand only, Preferred" alternative notes (Farxiga step) are not read as brand-over-generic by `alternativeRequiredBrand`; check the source key first.**
-- **(low, 2026-12-23) Illinois Aetna Better Health's other "Non-Preferred, no PA printed" rows (ADHD, statin, ezetimibe and triptan alternatives; suvorexant and testosterone picks) still read as no barrier, unlike its `paRequired` and PCSK9 rows; reword them from PDL p.2.**
 - **(low, 2026-12-23) Bare "Not a PDL class" tiers (and "(state formulary)") read as unconfirmed though the record's note often quotes the PDL saying unlisted classes stay covered; state the coverage in the tier.**
 
 ### Full text of open entries summarized in backlog.md (still open)
