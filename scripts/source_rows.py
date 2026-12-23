@@ -5,12 +5,14 @@
 
 Writes <out-dir>/<sha256>.json (rows) and <out-dir>/index.json ({url: {sha256, fetched_at, rows, layout}}).
 Raw bytes are cached under <out-dir>/raw/<sha256>.<ext>; a re-run reuses them (no download) and reuses the
-rows file too unless this script changed (signature = sha256 of this file) or --refresh is given.
+rows file too unless the code that produced it changed (see reader_signatures) or --refresh is given.
+--signatures prints the current signature of every reader.
 Layouts are documented in docs/data-audit.md ("Adding a document layout").
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import html
 import json
@@ -21,6 +23,7 @@ import subprocess
 import sys
 import time
 from html.parser import HTMLParser
+from importlib import metadata
 from pathlib import Path
 from typing import Any, Callable, Optional
 from urllib.parse import parse_qs, urlsplit
@@ -33,7 +36,7 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_SIGNATURE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+SCRIPT_SOURCE = Path(__file__).read_text(encoding="utf-8")  # as loaded: an edit mid-run cannot restamp rows
 DEFAULT_OUT = "data-gathering/rows"
 FLAG_RE = re.compile(r"(?<![A-Za-z])(PA|ST|QL|SP|AL|AGE|OTC|HCD|MC|NF|DL|LA|HD|LD|MB)(?![A-Za-z])")
 FORMULARYNAV_JSON = {
@@ -4379,6 +4382,10 @@ RULED_LIST_PROFILES = {
 }
 
 
+# Aetna's note N8 restricts only the higher strengths a row lists; the row prints no PA code.
+HIGH_STRENGTH_PA_RE = re.compile(r"High Strength Requires Prior Auth", re.I)
+
+
 def parse_ruled_list_table(table: list[list[Optional[str]]], profile: RuledProfile, section: str,
                            rows: list[dict[str, Any]], page: int) -> str:
     """Append one table's products to `rows`; return the class heading in force afterwards.
@@ -4413,12 +4420,18 @@ def parse_ruled_list_table(table: list[list[Optional[str]]], profile: RuledProfi
         flags = extract_flags(notes)
         if tier in profile.pa_tiers and "PA" not in flags:
             flags.insert(0, "PA")
-        # Read as a conditional restriction: it supports neither "needs PA" outright nor "no PA".
-        implied = "PA (implied by non-preferred status, no PA code printed)" \
-            if tier in profile.unprinted_pa_tiers and "PA" not in flags else ""
+        # An inferred PA supports neither a PA claim nor a "no PA" claim: the row goes to policy review.
+        unprinted = tier in profile.unprinted_pa_tiers and "PA" not in flags
+        implied = "No PA code printed; PA is only implied by non-preferred status" if unprinted else ""
+        if HIGH_STRENGTH_PA_RE.search(notes):  # conditional: neither "PA for all of it" nor "no PA"
+            implied = "PA (high strength only)"
+            if "PA" not in flags:
+                flags.insert(0, "PA")
         row = {"tier": tier, "status": status, "formularyStatus": formulary,
                "notes": "; ".join(t for t in (status, implied, notes) if t), "restrictions": notes,
                "flags": flags, "section": section, "page": page}
+        if unprinted:
+            row.update(requiresPolicyReview=True, reviewReason=implied)
         _set_name(row, profile, name)
         rows.append(row)
     return section
@@ -4834,81 +4847,92 @@ def detect_state_pdl(path: Path) -> Optional[Callable[[Path], tuple[list[dict[st
     return next((reader for sig, reader in STATE_PDL_SIGNATURES if sig in head), None)
 
 
-def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def pdf_reader(path: Path, source_url: str = "") -> tuple[Callable[..., Any], dict[str, Any]]:
+    """The reader for this document and its extra arguments."""
     state_reader = detect_state_pdl(path)
     if state_reader is not None:
-        return state_reader(path)
+        return state_reader, {}
     if source_url in RULED_LIST_PROFILES:
-        return extract_ruled_list_pdf(path, RULED_LIST_PROFILES[source_url])
+        return extract_ruled_list_pdf, {"profile": RULED_LIST_PROFILES[source_url]}
     if source_url == BCBST_URL:
-        return extract_bcbst_pdf(path)
+        return extract_bcbst_pdf, {}
     if source_url == KAISER_WA_URL:
-        return extract_kaiser_wa_pdf(path)
+        return extract_kaiser_wa_pdf, {}
     if source_url == AETNA_STANDARD_URL:
-        return extract_aetna_guide_pdf(path)
+        return extract_aetna_guide_pdf, {}
     if source_url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
-        return extract_molina_illinois_pdf(path)
+        return extract_molina_illinois_pdf, {}
     if source_url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
-        return extract_illinois_pdf(path)
+        return extract_illinois_pdf, {}
     if source_url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
-        return extract_ibx_pdf(path)
+        return extract_ibx_pdf, {}
     if source_url == "https://fm.formularynavigator.com/FBO/67/2_6T_Enhanced_PDP_Comp_Form_26195.pdf":
-        return extract_wellcare_pdf(path)
+        return extract_wellcare_pdf, {}
     if source_url == "https://contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf":
-        return extract_tenncare_pdf(path)
+        return extract_tenncare_pdf, {}
     if source_url == "https://health.maryland.gov/mmcp/pap/docs/PDL-updated-8-6-2026.pdf":
-        return extract_maryland_pdf(path)
+        return extract_maryland_pdf, {}
     if source_url == "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf":
-        return extract_virginia_pdf(path)
+        return extract_virginia_pdf, {}
     if source_url in {
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q1_2026_Final_2.26.2026.pdf",
         "https://countycare.com/wp-content/uploads/FormularyDocument_Q3_2026_Final_8.27.26.pdf",
     }:
-        return extract_countycare_pdf(path)
+        return extract_countycare_pdf, {}
     if source_url == "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_NC_4T_HealthInsuranceMarketplace.pdf":
-        return extract_prime_pdf(path, north_carolina=True)
+        return extract_prime_pdf, {"north_carolina": True}
     if source_url == "https://dch.georgia.gov/document/document/gme-web-pdl-10-1-26/download":
-        return extract_georgia_pdf(path)
+        return extract_georgia_pdf, {}
     if source_url == "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/PHM/unified-pdl/20260701_UPDL_New_Version_APPROVED-FINAL.pdf":
-        return extract_ohio_pdf(path)
+        return extract_ohio_pdf, {}
     if source_url == "https://www.caresource.com/documents/ga-med-m-2964344-2026-pdl.pdf":
-        return extract_ruled_plan_pdf(path, humana=False, caresource=True)
+        return extract_ruled_plan_pdf, {"humana": False, "caresource": True}
     if source_url == "https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf":
-        return extract_texas_pdf(path)
+        return extract_texas_pdf, {}
     if source_url == "https://ahca.myflorida.com/file/medicaid/PDL_Effective_10.01.2026.pdf":
-        return extract_florida_pdf(path)
+        return extract_florida_pdf, {}
     if source_url in {
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_FL_6T_ValueScript.pdf",
         "https://www.myprime.com/content/dam/prime/memberportal/WebDocs/2026/Formularies/HIM/2026_IL_6T_HIM.pdf",
         "https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf",
     }:
-        return extract_prime_pdf(path)
+        return extract_prime_pdf, {}
     if source_url == "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf":
-        return extract_ruled_plan_pdf(path, humana=True)
+        return extract_ruled_plan_pdf, {"humana": True}
     if source_url == "https://fm.formularynavigator.com/FBO/143/2026_Select_4_Tier_CA_IND.pdf":
-        return extract_ruled_plan_pdf(path, humana=False, california=True)
+        return extract_ruled_plan_pdf, {"humana": False, "california": True}
     if re.fullmatch(r"https://fm\.formularynavigator\.com/FBO/143/2026_Select_[34]_Tier_[A-Z]{2}_(?:ABS_)?IND\.pdf", source_url):
-        return extract_ruled_plan_pdf(path, humana=False)
+        return extract_ruled_plan_pdf, {"humana": False}
     if re.match(r"https://mhdl\.pharmacy\.services\.conduent\.com/MHDL/pubdownloadpdfcurrent\.do\?", source_url):
-        return extract_mhdl_pdf(path)
+        return extract_mhdl_pdf, {}
     if "dc.fhsc.com/" in source_url and "DCRx_PDL_listing.pdf" in source_url:
-        return extract_dc_pdf(path, medicaid=True)
+        return extract_dc_pdf, {"medicaid": True}
     if "amerihealthcaritasdc.com/" in source_url and "drug-formulary.pdf" in source_url:
-        return extract_dc_pdf(path, medicaid=False)
+        return extract_dc_pdf, {"medicaid": False}
     if "myprime.com/" in source_url and "2026_AL_4T_Standardized_Source+Rx_1.0.pdf" in source_url:
-        return extract_sourcerx_pdf(path)
+        return extract_sourcerx_pdf, {}
     if "medicaid.alabama.gov/" in source_url and "PDL_Reference_Tool" in source_url:
-        return extract_alabama_pdf(path, medicaid=True)
+        return extract_alabama_pdf, {"medicaid": True}
     if "bcbsalmedicare.com/" in source_url and "h0104_chf26_c" in source_url:
-        return extract_alabama_pdf(path, medicaid=False)
+        return extract_alabama_pdf, {"medicaid": False}
     if "healthy.kaiserpermanente.org/" in source_url and "/mas/marketplace-formulary-mas-en.pdf" in source_url:
-        return extract_kaiser_pdf(path)
+        return extract_kaiser_pdf, {}
     if source_url == "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/ca/commercial-hmo-formulary-ncal-en.pdf":
-        return extract_kaiser_pdf(path, california=True)
+        return extract_kaiser_pdf, {"california": True}
     if "www.uhcprovider.com/" in source_url and "/commercial-pdl-jan-2026.pdf" in source_url:
-        return extract_uhc_pdf(path)
+        return extract_uhc_pdf, {}
     if source_url == "https://www.uhc.com/medicare/alphadog/PDEX26PD0348627_001":
-        return extract_uhc_pdf(path, part_d=True)
+        return extract_uhc_pdf, {"part_d": True}
+    return extract_generic_pdf, {}
+
+
+def extract_pdf(path: Path, source_url: str = "") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    reader, kwargs = pdf_reader(path, source_url)
+    return reader(path, **kwargs)
+
+
+def extract_generic_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """pypdf table layouts, with a PyMuPDF fallback: every PDF no other reader claims."""
     from pypdf import PdfReader  # type: ignore
 
     reader = PdfReader(str(path))
@@ -5296,6 +5320,80 @@ def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, An
     return rows, {'layouts': {'highmark-results-html': 1}, 'declared_rows': int(counts[0])}
 
 
+# ---------------------------------------------------------------- signatures
+
+# A reader is a top-level function named extract_<list>_pdf, _html or _json. What only one reader
+# reaches is that reader's; everything else (dispatch and its tables, anything two readers reach,
+# imports, loose statements) is shared and stales every cached rows file. Derived from the code.
+READER_NAME_RE = re.compile(r"extract_\w+_(?:pdf|html|json)")
+DYNAMIC_NAMES = {"globals", "locals", "vars", "eval", "exec"}  # lookups no static read can follow
+_SIGNATURES: Optional[dict[str, str]] = None
+
+
+def reader_signatures(source: str, libraries: str = "") -> dict[str, str]:
+    """{reader name: hash of its own code plus all shared code}; "none" is shared code alone."""
+    lines = source.split("\n")
+    texts: list[str] = []
+    refs: list[set[str]] = []
+    defined: dict[str, set[int]] = {}
+    readers: dict[str, int] = {}
+    for i, node in enumerate(ast.parse(source).body):
+        first = min([node.lineno, *(d.lineno for d in getattr(node, "decorator_list", []))])
+        texts.append("\n".join(lines[first - 1:node.end_lineno]))
+        refs.append({n.id for n in ast.walk(node) if isinstance(n, ast.Name)})
+        names: set[str] = set()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names = {node.name}
+            if READER_NAME_RE.fullmatch(node.name):
+                readers[node.name] = i
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            names = {n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = {(a.asname or a.name).split(".")[0] for a in node.names}
+        for name in names:
+            defined.setdefault(name, set()).add(i)
+
+    def closure(roots: set[int], stop: set[int]) -> set[int]:
+        seen, todo = set(roots), list(roots)
+        while todo:
+            for name in refs[todo.pop()]:
+                for j in defined.get(name, set()) - seen - stop:
+                    seen.add(j)
+                    todo.append(j)
+        return seen
+
+    reach = {name: closure({i}, set()) for name, i in readers.items()}
+    reached = [j for units in reach.values() for j in units]
+    every = set(range(len(texts)))
+    shared = closure(every - set(reached), set(readers.values())) | {j for j in every if reached.count(j) > 1}
+    if any(r & DYNAMIC_NAMES for r in refs):
+        shared = every
+
+    def digest(units: set[int]) -> str:
+        return sha256_bytes("\n".join([libraries, *(texts[j] for j in sorted(units))]).encode("utf-8"))[:12]
+
+    return {"none": digest(shared), **{name: digest(shared | units) for name, units in reach.items()}}
+
+
+def library_versions() -> str:
+    """The PDF libraries decide the rows too, so an upgrade stales every cache."""
+    found = []
+    for name in ("pypdf", "PyMuPDF"):
+        try:
+            found.append(f"{name}={metadata.version(name)}")
+        except metadata.PackageNotFoundError:
+            found.append(f"{name}=missing")
+    return ";".join(found)
+
+
+def signatures() -> dict[str, str]:
+    global _SIGNATURES
+    if _SIGNATURES is None:
+        _SIGNATURES = reader_signatures(SCRIPT_SOURCE, library_versions())
+    return _SIGNATURES
+
+
 # ---------------------------------------------------------------- driver
 
 def extract_formulary_json(data: bytes, expected_name: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -5347,40 +5445,54 @@ def process(url: str, out_dir: Path, refresh: bool, index: dict[str, Any], live:
     rows_file = out_dir / f"{sha}.json"
     if rows_file.exists() and not refresh:
         prev = json.loads(rows_file.read_text())
-        if prev.get("script_signature") == SCRIPT_SIGNATURE:
+        reader_name = prev.get("reader")
+        if reader_name in signatures() and prev.get("script_signature") == signatures()[reader_name]:
             LOG.info("cache hit rows %s (%d rows)", url, len(prev["rows"]))
-            index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"]}
+            index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(prev["rows"]), "layout": prev["layout"],
+                          "reader": reader_name, "script_signature": prev["script_signature"]}
             return
     data = path.read_bytes()
+    reader: Optional[Callable[..., Any]] = None
     if url in FORMULARYNAV_JSON:
-        rows, stats = extract_formulary_json(data, FORMULARYNAV_JSON[url])
+        reader = extract_formulary_json
+        rows, stats = reader(data, FORMULARYNAV_JSON[url])
     elif data[:5] == b"%PDF-":
-        rows, stats = extract_pdf(path, source_url=url)
+        reader, kwargs = pdf_reader(path, source_url=url)
+        rows, stats = reader(path, **kwargs)
     elif b"<html" in data[:4096].lower() or b"<!doctype" in data[:200].lower():
         location = urlsplit(url)
         query = parse_qs(location.query)
         if location.hostname == 'client.formularynavigator.com' and location.path == '/Search.aspx' and query.get('siteCode') == ['8103967260'] and query.get('targetScreen') == ['3']:
-            rows, stats = extract_highmark_html(data.decode('utf-8'))
+            reader = extract_highmark_html
+            rows, stats = reader(data.decode('utf-8'))
         else:
-            rows, stats = extract_mhdl_html(path)
+            reader = extract_mhdl_html
+            rows, stats = reader(path)
     else:
         rows, stats = [], {"layouts": {}, "note": "unsupported content type"}
     layout = ",".join(sorted(stats.get("layouts", {}))) or "none"
-    out = {"url": url, "sha256": sha, "fetched_at": fetched_at, "script_signature": SCRIPT_SIGNATURE,
-           "layout": layout, "stats": stats, "rows": rows}
+    reader_name = reader.__name__ if reader else "none"
+    stamp = {"reader": reader_name, "script_signature": signatures()[reader_name]}
+    out = {"url": url, "sha256": sha, "fetched_at": fetched_at, **stamp, "layout": layout, "stats": stats, "rows": rows}
     rows_file.write_text(json.dumps(out, indent=0, ensure_ascii=False))
-    index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(rows), "layout": layout}
+    index[url] = {"sha256": sha, "fetched_at": fetched_at, "rows": len(rows), "layout": layout, **stamp}
     LOG.info("extracted %s: %d rows, layout=%s", url, len(rows), layout)
 
 
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sources", nargs="+")
+    ap.add_argument("sources", nargs="*")
+    ap.add_argument("--signatures", action="store_true", help="print each reader's current signature as JSON")
     ap.add_argument("--out-dir", default=DEFAULT_OUT)
     ap.add_argument("--refresh", action="store_true", help="re-extract (and re-read bytes)")
     ap.add_argument("--live", action="store_true", help="fetch the current edition instead of the archived copy")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if args.signatures:
+        print(json.dumps(signatures(), sort_keys=True))
+        return 0
+    if not args.sources:
+        ap.error("at least one source is required")
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s %(message)s")
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

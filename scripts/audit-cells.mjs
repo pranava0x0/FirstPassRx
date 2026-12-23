@@ -14,12 +14,11 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn } from './audit-row-facts.mjs'
-import { rowCacheProblems } from './source-registry.mjs'
+import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ROWS_DIR = join(ROOT, 'data-gathering/rows')
-const readerPath = join(ROOT, 'scripts/source_rows.py')
-const readerSignature = existsSync(readerPath) ? createHash('sha256').update(readFileSync(readerPath)).digest('hex').slice(0, 12) : null
+let signatures
 const registryPath = join(ROOT, 'scripts/data/source-registry.json')
 const sourcePins = new Map((existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : []).map(entry => [entry.url, entry]))
 const sourceIssues = new Map()
@@ -208,7 +207,7 @@ function loadSource(url, index) {
     const d = JSON.parse(readFileSync(f, 'utf8'))
     if (d.rows?.length) {
       const pin = sourcePins.get(url)
-      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, readerSignature) : ['UNPINNED_SOURCE']
+      const problems = pin?.sha256 ? rowCacheProblems({ ...pin, minRows: Math.max(1, pin.minRows ?? 1) }, d, (signatures ??= readerSignatures(ROOT))) : ['UNPINNED_SOURCE']
       if (pin?.sha256 && pin.sha256 !== e.sha256) problems.unshift('INDEX_EDITION_DRIFT')
       if (problems.length) {
         sourceIssues.set(url, problems)
@@ -301,7 +300,7 @@ function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
-  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: 'source row has an unresolved policy note, change notice or special status' }
+  if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: r.row.reviewReason ?? 'source row has an unresolved policy note, change notice or special status' }
   if (claim.expect === 'nonformulary') {
     if (!f.nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
     if (claimsPaFlagIn(txt) && !f.hasPa) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed PA is not shown' }

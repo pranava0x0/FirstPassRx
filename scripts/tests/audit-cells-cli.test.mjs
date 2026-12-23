@@ -4,9 +4,12 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 
-const readerSignature = createHash('sha256').update(readFileSync(new URL('../source_rows.py', import.meta.url))).digest('hex').slice(0, 12)
+// Fixture rows claim to come from the generic reader, stamped with its real signature.
+const script = fileURLToPath(new URL('../source_rows.py', import.meta.url))
+const reader = 'extract_generic_pdf'
+const readerSignature = JSON.parse(spawnSync('python3', [script, '--signatures'], { encoding: 'utf8' }).stdout)[reader]
 
 test('audit CLI rejects partial, wrong-state and malformed scope before extraction or output', () => {
   const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-scope-'))
@@ -71,7 +74,7 @@ test('nonformulary status and opaque source notes cannot validate clean coverage
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
     for (const [extra, status] of [[{ formularyStatus: 'nonformulary' }, 'AMBIGUOUS'],
       [{ requiresPolicyReview: true }, 'AMBIGUOUS'], [{ formularyStatus: 'formulary' }, 'OK']]) {
-      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'highmark-results-html',
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature, layout: 'highmark-results-html',
         rows: [{ drug: 'clopidogrel tablet 75 mg', genericReference: 'atorvastatin', tier: '3', flags: [], raw: 'fixture row', ...extra }] }))
       const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
       assert.equal(run.status, 0, run.stderr)
@@ -114,7 +117,7 @@ test('nonformulary claims verify their designation, absence and PA assertions in
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
     const products = ['clopidogrel', 'atorvastatin', 'rosuvastatin', 'simvastatin', 'lovastatin', 'pitavastatin', 'fluvastatin']
-    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'highmark-results-html',
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature, layout: 'highmark-results-html',
       rows: products.map(drug => ({ drug: `${drug} tablet 10 mg`, tier: '3', flags: [], raw: drug,
         ...(drug === 'pitavastatin' ? {} : { formularyStatus: drug === 'lovastatin' ? 'formulary' : 'nonformulary' }) })) }))
     const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=PA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
@@ -157,7 +160,7 @@ test('acceptances require the same reviewed claim, parsed facts and source editi
     const writeSource = (edition = 'fixture') => {
       writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: edition } }))
       writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: edition, minRows: 1 }]))
-      writeFileSync(join(root, `data-gathering/rows/${edition}.json`), JSON.stringify({ sha256: edition, script_signature: readerSignature, layout: 'fixture', rows: [row] }))
+      writeFileSync(join(root, `data-gathering/rows/${edition}.json`), JSON.stringify({ sha256: edition, reader, script_signature: readerSignature, layout: 'fixture', rows: [row] }))
     }
     const ledger = join(root, 'scripts/data/audit-accepted.json')
     writeFileSync(ledger, JSON.stringify([{ guide: 'pa-example', payer: 'p', class: 'clopidogrel', kind: 'preferred',
@@ -204,7 +207,7 @@ test('cell audits cannot use stale, unpinned, failed or collapsed source caches'
       ] },
     ] }))
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
-    const fresh = { sha256: 'fixture', script_signature: readerSignature, layout: 'tiered',
+    const fresh = { sha256: 'fixture', reader, script_signature: readerSignature, layout: 'tiered',
       rows: [{ drug: 'clopidogrel tablet 75 mg', tier: '1', flags: [], raw: 'source row' }], stats: {} }
     const write = (data = fresh, pins = [{ url, sha256: 'fixture', minRows: 1 }]) => {
       writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify(data))
@@ -266,7 +269,7 @@ test('Ohio BvG preference does not contradict generic PA or establish missing ge
     const brand = { drug: 'Symbicort (budesonide/formoterol) BvG', status: 'Preferred', flags: [], page: 1 }
     const generic = { drug: 'budesonide/formoterol', status: 'Non-preferred', flags: ['PA'], page: 1 }
     for (const rows of [[brand, generic], [brand]]) {
-      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature, layout: 'ohio-updl-mupdf', rows: [...rows,
+      writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature, layout: 'ohio-updl-mupdf', rows: [...rows,
         { drug: 'Tresiba U-100 (insulin degludec) BvG ST', status: 'Preferred', flags: ['ST'], page: 1, raw: 'U-100 step' },
         { drug: 'Tresiba U-200 (insulin degludec) BvG', status: 'Non-preferred', flags: ['PA'], page: 1, raw: 'U-200 PA' },
       ] }))
@@ -312,7 +315,7 @@ test('route and solid preferences cannot substitute another formulation or hide 
       ['potassium chloride 40 mEq powder packet', ['PA']],
       ['levothyroxine', []],
     ]
-    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', script_signature: readerSignature,
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature,
       layout: 'fixture', rows: products.map(([drug, flags]) => ({ drug, flags, tier: '1', raw: drug })) }))
     const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=MA', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
     assert.equal(run.status, 0, run.stderr)
@@ -367,8 +370,8 @@ test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url: uhc, sha256: 'uhc', minRows: 1 }, { url: other, sha256: 'other', minRows: 1 }]))
     const rows = [['lisinopril', '1'], ['atorvastatin', 'E'], ['rosuvastatin', 'E'], ['simvastatin', '3'], ['pravastatin', 'E']]
       .map(([drug, tier]) => ({ drug: `${drug} tablet 10 mg`, tier, flags: ['QL'], raw: drug }))
-    writeFileSync(join(root, 'data-gathering/rows/uhc.json'), JSON.stringify({ sha256: 'uhc', script_signature: readerSignature, layout: 'uhc-commercial-mupdf', rows }))
-    writeFileSync(join(root, 'data-gathering/rows/other.json'), JSON.stringify({ sha256: 'other', script_signature: readerSignature, layout: 'uhc-md-pdp-mupdf', rows }))
+    writeFileSync(join(root, 'data-gathering/rows/uhc.json'), JSON.stringify({ sha256: 'uhc', reader, script_signature: readerSignature, layout: 'uhc-commercial-mupdf', rows }))
+    writeFileSync(join(root, 'data-gathering/rows/other.json'), JSON.stringify({ sha256: 'other', reader, script_signature: readerSignature, layout: 'uhc-md-pdp-mupdf', rows }))
     const statuses = {}
     for (const state of ['NY', 'KY']) {
       const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', `--state=${state}`, '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
@@ -379,6 +382,57 @@ test('UHC commercial tier E backs a PA claim only in CT, NJ and NY', () => {
     assert.deepEqual(statuses['ny-x'], ['OK', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'OK'], 'E backs PA, not step; tier 3 backs neither; a trailing ", QL" is a flag, not a drug')
     assert.deepEqual(statuses['ky-x'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'outside CT/NJ/NY, E is not PA')
     assert.deepEqual(statuses['ny-y'], ['FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH', 'FLAG_MISMATCH'], 'the rule belongs to the UHC commercial key only')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('an implied PA proves nothing either way; a high-strength-only PA is conditional', () => {
+  const root = mkdtempSync(join(tmpdir(), 'firstpassrx-audit-implied-'))
+  try {
+    mkdirSync(join(root, 'scripts/data'), { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    mkdirSync(join(root, 'data-gathering/rows'), { recursive: true })
+    for (const name of ['audit-cells.mjs', 'audit-names.mjs', 'audit-row-facts.mjs', 'source_rows.py', 'source-registry.mjs', 'source-hosts.mjs', 'redact-secrets.mjs'])
+      copyFileSync(new URL(`../${name}`, import.meta.url), join(root, 'scripts', name))
+    // The rows the real ruled-list reader writes (Aetna Better Health of Illinois, then Aetna ACP).
+    const produced = spawnSync('python3', ['-c', `import json, sys
+sys.path.insert(0, sys.argv[1])
+import source_rows as P
+rows = []
+table = [['Prescription Drug Name', 'Drug Tier', 'Notes'], ['clopidogrel', 'Non \u2013 Preferred', 'QL (1 per day)'],
+         ['prasugrel', 'Non \u2013 Preferred', '']]
+P.parse_ruled_list_table(table, P.ABHIL_PROFILE, '', rows, 1)
+acp = [table[0], ['tramadol hcl er oral tablet extended release 24 hour 200 mg', 'PG', 'N8 (High Strength Requires Prior Auth)'],
+       ['fentanyl transdermal patch 72 hour 100 mcg/hr', 'PG', 'N8 (High Strength Requires Prior Auth)']]
+P.parse_ruled_list_table(acp, P.AETNA_ACP_PROFILE, '', rows, 2)
+print(json.dumps(rows))`, join(root, 'scripts')], { encoding: 'utf8' })
+    assert.equal(produced.status, 0, produced.stderr)
+    const url = 'https://example.com/abhil.pdf'
+    writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [
+      { id: 'il-example', stateCode: 'IL', references: [{ id: 'pdl', url }], records: [
+        { payerId: 'p', classId: 'clopidogrel', verification: 'verified',
+          preferredAgent: { inn: 'clopidogrel' }, coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'],
+          alternatives: [{ drug: 'fentanyl transdermal patch 100 mcg/hr', note: 'PG; no PA', sourceIds: ['pdl'] }],
+          paRequired: [{ drug: 'prasugrel', reason: 'PA required', outcome: 'pa', sourceIds: ['pdl'] },
+            { drug: 'tramadol hcl er tablet 200 mg', reason: 'PA required', outcome: 'pa', sourceIds: ['pdl'] }] },
+      ] },
+    ] }))
+    writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify({ [url]: { sha256: 'fixture' } }))
+    writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify([{ url, sha256: 'fixture', minRows: 1 }]))
+    writeFileSync(join(root, 'data-gathering/rows/fixture.json'), JSON.stringify({ sha256: 'fixture', reader, script_signature: readerSignature,
+      layout: 'aetna-better-health-il-mupdf', rows: JSON.parse(produced.stdout) }))
+    const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=IL', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
+    assert.equal(run.status, 0, run.stderr)
+    const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
+    const by = name => checks.find(c => c.drug.startsWith(name))
+    for (const name of ['clopidogrel', 'prasugrel']) {
+      assert.equal(by(name).status, 'AMBIGUOUS', JSON.stringify(checks))
+      assert.match(by(name).reason, /only implied by non-preferred status/)
+    }
+    assert.equal(by('tramadol').status, 'OK', JSON.stringify(checks))
+    assert.equal(by('fentanyl').status, 'AMBIGUOUS', 'a printed high-strength PA cannot support "no PA"')
+    assert.match(by('fentanyl').reason, /high strength only/)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
