@@ -456,11 +456,14 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
   check.reason = top.reason
   const notFound = results.filter((x) => !x.rows.length && x.via === 'primary')
   // A multi-product string where some products have no source row is not "OK": flag it for review.
-  // "Eletriptan (generic of Relpax)" is answered by the brand row alone.
-  const byBrandRow = perTarget.every((p) => p.verdicts.every((v) => v.reason.startsWith('bold brand')))
-  if (notFound.length && check.status === 'OK' && !byBrandRow) {
+  // "Eletriptan (generic of Relpax)" is answered by the brand row alone, and only that product is.
+  const brandRows = new Set(perTarget.filter((p) => p.verdicts.every((v) => v.reason.startsWith('bold brand'))).map((p) => p.name))
+  const products = drug.split(/(?:\s+(?:and|or|plus)\s+|\s*[;,+]\s*|\s+\/\s+)(?![^()]*\))/i).map((part) => parseTargets(part))
+  const unanswered = notFound.filter((x) => !products.some((p) =>
+    p.primary.some((t) => t.label === x.target.label) && p.fallback.some((t) => brandRows.has(t.label))))
+  if (unanswered.length && check.status === 'OK') {
     check.status = 'AMBIGUOUS'
-    check.reason = `partial match: no source row for ${notFound.map((x) => x.target.label).join(', ')}`
+    check.reason = `partial match: no source row for ${unanswered.map((x) => x.target.label).join(', ')}`
   }
   if (claim.expect === 'absent' && check.status === 'FLAG_MISMATCH') check.reason = 'record says not on list, but a source row lists it'
   return check

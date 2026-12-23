@@ -486,7 +486,8 @@ test('Connecticut rows answer dose limits and bold-brand generics, not unprinted
             { drug: 'Eletriptan tablet (generic of Relpax)', outcome: 'step', reason: 'Not preferred: step therapy PA applies' },
             { drug: 'Frovatriptan', outcome: 'step', reason: 'Not preferred: step therapy PA applies' },
           ],
-          alternatives: [{ drug: 'Lisinopril tablet', note: 'PA required' }],
+          alternatives: [{ drug: 'Lisinopril tablet', note: 'PA required' },
+            { drug: 'Eletriptan tablet (generic of Relpax) / Frovatriptan', note: 'Not preferred: step therapy PA applies' }],
           coverageSourceIds: ['pdl'], restrictionSourceIds: ['pdl'] },
       ] },
     ] }))
@@ -499,7 +500,7 @@ test('Connecticut rows answer dose limits and bold-brand generics, not unprinted
     const run = spawnSync(process.execPath, ['scripts/audit-cells.mjs', '--state=CT', '--no-extract', '--out=output'], { cwd: root, encoding: 'utf8' })
     assert.equal(run.status, 0, run.stderr)
     const checks = JSON.parse(readFileSync(join(root, 'output/report.json'), 'utf8')).cells[0].checks
-    assert.deepEqual(checks.map((c) => c.status), ['OK', 'OK', 'NOT_FOUND', 'FLAG_MISMATCH'], JSON.stringify(checks))
+    assert.deepEqual(checks.map((c) => c.status), ['OK', 'OK', 'NOT_FOUND', 'FLAG_MISMATCH', 'AMBIGUOUS'], JSON.stringify(checks))
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
