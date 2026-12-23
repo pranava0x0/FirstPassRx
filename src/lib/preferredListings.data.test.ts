@@ -10,7 +10,7 @@ import fixture from './preferredListings.fixture.json'
 // preferred product", "same restriction as the preferred pick") and must stay out.
 const records = new Map(
   (data.guides as unknown as { id: string; records: FormularyRecord[] }[]).flatMap((g) =>
-    g.records.map((r) => [`${g.id}/${r.payerId}/${r.classId}`, r] as const),
+    g.records.map((r): [string, FormularyRecord] => [`${g.id}/${r.payerId}/${r.classId}`, r]),
   ),
 )
 const cases = Object.entries(fixture.records)
