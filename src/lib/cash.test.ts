@@ -156,6 +156,14 @@ function coveredDrugNames(): string[] {
   return coveredCashNames(guides)
 }
 
+describe('potassium chloride prices only the captured 20 mEq tablet', () => {
+  it('withholds the price from a 10 mEq product named in the drug text', () => {
+    const name = 'Potassium chloride ER tablet 10 mEq'
+    expect(costPlusPrice(name, name)).toBeNull()
+    expect(costPlusPrice('Potassium chloride extended-release tablet', '20 mEq')?.quantity).toMatch(/20mEq/)
+  })
+})
+
 describe('cash price coverage across the live formulary', () => {
   it('reports the exact new or resolved cash-rule gaps, even when the total is unchanged', () => {
     const unmatched = coveredDrugNames().filter((name) => !hasCashLinkRule(name))

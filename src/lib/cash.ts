@@ -3079,6 +3079,14 @@ export function strengthMismatch(point: PricePoint, strength: string | undefined
     if (wantPercent.includes(havePercent[0]!)) return null
     return wantPercent.length === 1 ? wantPercent[0]! : true
   }
+  // Potassium is dosed in mEq: a 10 mEq product must not borrow the 20 mEq capture.
+  const mEq = (text: string | undefined) => [...(text ?? '').matchAll(/(\d+(?:\.\d+)?)\s*mEq\b/gi)].map(m => `${Number(m[1])}mEq`)
+  const haveMEq = mEq(quantityWithoutPriceNotes(point.quantity))
+  const wantMEq = mEq(strength)
+  if (haveMEq.length === 1 && wantMEq.length) {
+    if (wantMEq.includes(haveMEq[0]!)) return null
+    return wantMEq.length === 1 ? wantMEq[0]! : true
+  }
   // A combination capture ("250/50mcg") only prices a pick naming the same pair; an Advair HFA
   // 115/21 or an estradiol/norethindrone 1/0.5 pick borrowed the 250/50 and 0.5/0.1 prices (PR 28).
   // Ignore pricing commentary, while retaining real captured strengths in parentheses.
