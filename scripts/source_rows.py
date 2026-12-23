@@ -7,10 +7,8 @@ Writes <out-dir>/<sha256>.json (rows) and <out-dir>/index.json ({url: {sha256, f
 Raw bytes are cached under <out-dir>/raw/<sha256>.<ext>; a re-run reuses them (no download) and reuses the
 rows file too unless the code that produced it changed (see reader_signatures) or --refresh is given.
 --signatures prints the current signature of every reader.
-Layouts are documented in docs/data-audit.md ("Adding a document layout").
+Layouts are documented in docs/runbooks/data-audit.md ("Adding a document layout").
 """
-# That file is now docs/runbooks/data-audit.md. The docstring keeps the old path because editing it
-# would mark every cached document STALE_EXTRACTOR.
 from __future__ import annotations
 
 import argparse
