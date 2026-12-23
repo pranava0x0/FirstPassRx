@@ -126,6 +126,14 @@ test('a salt ester, a combo nickname and a biosimilar note do not hide the produ
   ], 'generic')
 })
 
+test('a claim naming two forms of one drug is checked against both', () => {
+  const rows = [['levalbuterol HFA', ['PA']], ['levalbuterol nebulizer solution']]
+  expect([
+    { drug: 'Levalbuterol HFA and nebulizer solution', note: 'PA required', rows, status: 'FLAG_MISMATCH' },
+    { drug: 'Levalbuterol HFA and nebulizer solution', note: 'PA required', rows: [rows[0], ['levalbuterol nebulizer solution', ['PA']]], status: 'OK' },
+  ], 'generic')
+})
+
 test('a form or route word decides which listing answers', () => {
   const xopenex = [['XOPENEX HFA']]
   expect([
