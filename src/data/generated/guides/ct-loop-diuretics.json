@@ -1,0 +1,123 @@
+{
+  "id": "ct-loop-diuretics",
+  "label": "CT · Loop diuretics",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "loop-diuretics",
+  "topic": "Loop diuretics",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "loop-diuretic",
+      "name": "Loop diuretics",
+      "shortName": "Loop",
+      "plainName": "Water pill (loop diuretic)",
+      "description": "Loop diuretics: furosemide (Lasix; tablets, oral solution; Furoscix subcutaneous on-body infusor and Lasix ONYU subcutaneous, alternatives only, never the pick), torsemide (generic; Soaanz), bumetanide (Bumex), ethacrynic acid (Edecrin; for sulfa allergy). Not thiazides.",
+      "plainDescription": "A strong water pill that removes extra fluid, for heart failure, kidney and liver disease and swelling.",
+      "indication": "Edema, heart failure, CKD, cirrhosis",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "loop-diuretic",
+      "preferredAgent": {
+        "inn": "Furosemide tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "20 mg",
+        "sig": "Edema: 20 to 80 mg by mouth as a single dose; if needed, repeat it or raise it by 20 or 40 mg no sooner than 6 to 8 hours later, then give the effective dose once or twice daily, for example 8 am and 2 pm (label). Check potassium.",
+        "sigShort": "20-80 mg QD-BID, titrate",
+        "plainSig": "Take the dose your prescriber sets, once or twice a day; if twice, usually in the morning and early afternoon. Your dose may change with how much fluid you need to lose."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Bumetanide tablet",
+          "note": "Preferred, no PA (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Torsemide tablet",
+          "note": "Preferred, no PA (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Furosemide solution",
+          "note": "Preferred, no PA (PDL p. 4)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 4 DIURETICS: FUROSEMIDE TABLET and FUROSEMIDE SOLUTION, BUMETANIDE TABLET and TORSEMIDE TABLET are unshaded with no PA or step text. No strength is printed; 20 mg is the labeled starting strength for edema. Furoscix, Lasix ONYU, Soaanz and Edecrin (ethacrynic acid) are not printed.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

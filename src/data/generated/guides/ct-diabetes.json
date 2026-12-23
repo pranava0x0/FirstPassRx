@@ -1,0 +1,345 @@
+{
+  "id": "ct-diabetes",
+  "label": "CT · Diabetes",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "diabetes",
+  "topic": "Diabetes",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "metformin-oral",
+      "name": "Metformin (biguanide)",
+      "shortName": "Metformin",
+      "plainName": "First diabetes pill",
+      "description": "Biguanide oral therapy (metformin IR/ER) — guideline first-line pharmacotherapy for type 2 diabetes.",
+      "plainDescription": "The standard first pill for type 2 diabetes. Cheap, effective, decades of use.",
+      "indication": "Type 2 diabetes (first-line)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "glp1",
+      "name": "GLP-1 receptor agonists",
+      "shortName": "GLP-1",
+      "plainName": "Weekly diabetes injection",
+      "description": "GLP-1 receptor agonists (semaglutide, dulaglutide, liraglutide) and the dual GIP/GLP-1 agonist tirzepatide — for type 2 diabetes with weight and cardiovascular benefit.",
+      "plainDescription": "Injectable (usually weekly) diabetes medicines that also help with weight. Most plans require approval first.",
+      "indication": "Type 2 diabetes",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "sglt2",
+      "name": "SGLT2 inhibitors",
+      "shortName": "SGLT2",
+      "plainName": "Daily diabetes pill (SGLT2)",
+      "description": "SGLT2 inhibitors (empagliflozin, dapagliflozin, canagliflozin) — oral therapy with heart-failure and kidney benefit.",
+      "plainDescription": "A once-a-day pill that lowers blood sugar and protects the heart and kidneys.",
+      "indication": "Type 2 diabetes; heart failure & CKD benefit",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "insulin",
+      "name": "Insulins (basal & rapid)",
+      "shortName": "Insulin",
+      "plainName": "Insulin",
+      "description": "Basal (glargine, degludec) and rapid-acting (lispro, aspart) insulins; formulary preference is brand-specific on most plans.",
+      "plainDescription": "Daily long-acting and mealtime insulins. Which exact brand is covered differs plan to plan.",
+      "indication": "Type 2 & type 1 diabetes (dosing individualized)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "metformin-oral",
+      "preferredAgent": {
+        "inn": "Metformin tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "500 mg",
+        "sig": "Start 500 mg by mouth twice daily (or 850 mg once daily) with meals; increase by 500 mg weekly to a usual 2,000 mg/day; max 2,550 mg/day (label).",
+        "sigShort": "500 mg BID with meals",
+        "plainSig": "One pill twice a day with meals; your dose goes up slowly."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Metformin ER 500 mg and 750 mg tablet (Glucophage XR)",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Metformin ER 500 mg and 1000 mg osmotic tablet (Fortamet)",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Metformin HCl 500 mg/5 mL solution",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, METFORMINS' lists metformin tablet, metformin ER products and metformin solution as preferred with no PA marking. Glipizide-metformin, glyburide-metformin and Synjardy, Xigduo XR and Janumet are combination products and are excluded. Strength is the marketed 500 mg tablet; the sig is the label's starting regimen.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (Ozempic pen)",
+        "brand": "Ozempic",
+        "genericAvailable": false,
+        "strength": "0.25 mg (0.25-0.5 mg/dose pen)",
+        "sig": "0.25 mg subcutaneously once weekly for 4 weeks, then 0.5 mg weekly; increase in 4-week steps to 1 mg, then 2 mg, if needed (label).",
+        "sigShort": "0.25 mg SC qwk x4, then 0.5 mg",
+        "plainSig": "One shot under the skin once a week; the dose goes up after a month."
+      },
+      "preferredRestriction": "DX CODE REQUIRED: ICD-10 diabetes diagnosis code needed for reimbursement (PDL p. 5 and p. 1 legend)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Trulicity pen (dulaglutide)",
+          "note": "Preferred; DX CODE REQUIRED (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Victoza pen (liraglutide)",
+          "note": "Preferred brand (bold); its generic is not preferred. DX CODE REQUIRED (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Mounjaro pen (tirzepatide)",
+          "note": "Preferred; DX CODE REQUIRED (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Byetta dose pen (exenatide)",
+          "note": "Preferred brand (bold); DX CODE REQUIRED (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Rybelsus (oral semaglutide)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required under the clinical PA rule for GLP-1 drugs; not printed by name (PDL p. 1, p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Liraglutide pen (generic of Victoza)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; the Victoza brand is preferred over its generic (PDL p. 1, p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, INCRETIN MIMETICS/ENHANCERS' prints Ozempic pens, Trulicity, Victoza (bold), Mounjaro and Byetta (bold), each marked DX CODE REQ (ICD-10 code for reimbursement, p. 1 key). The p. 1 key applies clinical PA only to non-preferred GLP-1 drugs. Rybelsus is not printed. Weight-management products are a separate class. [Review 2026-12-23: DX CODE REQ confirmed on every GLP-1 line (a diagnosis code, not a PA); pick moved from Trulicity to Ozempic as the more commonly prescribed preferred agent; unnamed class-level PA item replaced with named drugs.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "sglt2",
+      "preferredAgent": {
+        "inn": "Dapagliflozin tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "10 mg",
+        "sig": "Type 2 diabetes: 5 or 10 mg by mouth once daily in the morning. Heart failure or chronic kidney disease: 10 mg once daily (label).",
+        "sigShort": "10 mg QAM",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Jardiance tablet (empagliflozin)",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, SGLT2' lists unbranded dapagliflozin tablet and Jardiance tablet with no PA marking. Synjardy, Xigduo XR and similar combinations are excluded. The unbranded dapagliflozin line is the pick; genericAvailable reflects the unbranded product printed on the PDL. Strength is the marketed 10 mg tablet.",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "insulin",
+      "preferredAgent": {
+        "inn": "Insulin glargine (Lantus SoloStar pen)",
+        "brand": "Lantus",
+        "genericAvailable": true,
+        "strength": "100 units/mL (3 mL pen)",
+        "sig": "Type 2 diabetes, insulin-naive: start up to 10 units (or 0.2 units/kg) subcutaneously once daily at the same time each day, then adjust to fasting glucose. Type 1: about one-third of the total daily insulin dose, with a mealtime insulin (label).",
+        "sigShort": "up to 10 units SC QD, titrate",
+        "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
+      },
+      "preferredRestriction": null,
+      "boglActive": true,
+      "boglNote": "Prescribe brand Lantus: the PDL prints Lantus SoloStar and vial in bold (p. 5), which means the brand is preferred and generic insulin glargine is not (p. 1).",
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Tresiba FlexTouch pen (insulin degludec)",
+          "note": "Preferred brand (bold); its generic is not preferred. No PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Toujeo SoloStar pen (insulin glargine 300 units/mL)",
+          "note": "Preferred brand (bold); its generic is not preferred. No PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Humalog KwikPen (insulin lispro)",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Insulin lispro 100 units/mL pen",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "drug": "Insulin aspart 100 units/mL cartridge or pen",
+          "note": "Preferred, no PA printed (PDL p. 5)",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "PDL p. 5 'HYPOGLYCEMICS, INSULIN & RELATED AGENTS' prints Lantus SoloStar and vial, Toujeo, Tresiba FlexTouch and the Humalog vial in bold; Humalog pens, insulin lispro and insulin aspart are unbolded. No PA is printed. 100 units/mL is the marketed concentration and the dose is individualized. [Review 2026-12-23: the gathered note said no bold flags; the rendered page shows Lantus in bold, so brand-over-generic is set.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

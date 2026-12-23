@@ -1,0 +1,147 @@
+{
+  "id": "ct-weight",
+  "label": "CT · Weight loss",
+  "stateCode": "CT",
+  "region": "Connecticut",
+  "topicId": "weight",
+  "topic": "Weight loss",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-23",
+  "capturedAt": "2026-12-23",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "id": "ct-medicaid",
+      "name": "Connecticut Medicaid (HUSKY Health)",
+      "shortName": "CT Medicaid",
+      "aka": "HUSKY A, HUSKY C, HUSKY D; Connecticut Medical Assistance Program (CMAP); Department of Social Services; Gainwell Technologies",
+      "pbm": "Gainwell Technologies (state-administered)",
+      "productName": "Connecticut Medicaid Preferred Drug List",
+      "formularyId": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "formularyUrl": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf"
+    }
+  ],
+  "classes": [
+    {
+      "id": "aom-glp1",
+      "name": "GLP-1-based anti-obesity medications",
+      "shortName": "GLP-1 AOM",
+      "plainName": "GLP-1 for weight loss",
+      "description": "Injectable or oral GLP-1/GIP agents labeled for chronic weight management (NOT their diabetes-labeled versions): semaglutide (Wegovy, including Wegovy tablets), tirzepatide (Zepbound), liraglutide (Saxenda). Many plans exclude weight-loss drugs entirely; an exclusion is a valid finding (outcome nonformulary).",
+      "plainDescription": "A weekly shot (or daily pill) for weight loss, like Wegovy or Zepbound.",
+      "indication": "Chronic weight management (obesity)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    },
+    {
+      "id": "aom-oral",
+      "name": "Oral anti-obesity medications",
+      "shortName": "ORAL AOM",
+      "plainName": "Weight-loss pill",
+      "description": "Oral anti-obesity agents: phentermine (Adipex-P, Lomaira), phentermine/topiramate ER (Qsymia), naltrexone/bupropion ER (Contrave), orlistat (Xenical). Many plans exclude weight-loss drugs; an exclusion is a valid finding (outcome nonformulary).",
+      "plainDescription": "A pill for weight loss, like phentermine or Contrave.",
+      "indication": "Chronic weight management (obesity)",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "aom-glp1",
+      "preferredAgent": {
+        "inn": "Semaglutide (weight management)",
+        "brand": "Wegovy",
+        "genericAvailable": false,
+        "strength": "0.25 mg/0.5 mL pen",
+        "sig": "0.25 mg subcutaneously once weekly (label starting dose; titrate per label)",
+        "sigShort": "0.25 mg weekly",
+        "plainSig": "One shot a week, starting at the lowest dose."
+      },
+      "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed. The PDL p. 1 key scopes the GLP-1 class 'as indicated for Diabetes'.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not listed on PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "No weight-management GLP-1 (Wegovy, Zepbound, Saxenda) is printed on the PDL. PDL p. 1 key lists the GLP-1 class as 'Hypoglycemics-Incretin Mimetics/Enhancers (GLP-1 RA and combinations (as indicated for Diabetes))'. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Ozempic and Mounjaro are printed under diabetes and are not used here. The reference agent is a label starting dose, not a PDL pick. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "noCoveredAgent": true,
+      "payerId": "ct-medicaid"
+    },
+    {
+      "classId": "aom-oral",
+      "preferredAgent": {
+        "inn": "Phentermine (weight management)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "37.5 mg",
+        "sig": "1 tablet (37.5 mg) by mouth once daily before breakfast",
+        "sigShort": "37.5 mg QAM",
+        "plainSig": "One pill each morning."
+      },
+      "preferredRestriction": "Weight-loss use is not printed on this PDL and the document does not say it is covered; coverage is not confirmed.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Not listed on PDL",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "No oral anti-obesity agent (phentermine, phentermine/topiramate, naltrexone/bupropion, orlistat) is printed on the PDL. Bupropion products are printed under antidepressants and are not weight-loss picks. The document does not state that weight-loss drugs are excluded, so the tier is 'Not listed on PDL' and noCoveredAgent is set. Phentermine 37.5 mg once daily before breakfast is the label dose; the PDL prints no strength for this class. [Review 2026-12-23: all pages searched by brand and generic; none printed.]",
+      "sourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "coverageSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "ct-medicaid-pdl-2026-11"
+      ],
+      "lastReviewed": "2026-12-23",
+      "noCoveredAgent": true,
+      "payerId": "ct-medicaid"
+    }
+  ],
+  "references": [
+    {
+      "id": "ct-medicaid-pdl-2026-11",
+      "label": "Connecticut Medicaid Preferred Drug List, last updated 11/11/2026",
+      "publisher": "Connecticut Department of Social Services (Gainwell Technologies, CMAP portal)",
+      "type": "gov",
+      "url": "https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf",
+      "effectiveDate": "2026-11-11",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
