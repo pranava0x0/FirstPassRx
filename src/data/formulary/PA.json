@@ -3031,29 +3031,7 @@
           "preferredRestriction": "PA required (clinical prior authorization) even for this preferred agent -- every preferred GLP-1 receptor agonist on the PA Statewide PDL (Ozempic, Rybelsus, Trulicity, Victoza) carries the PA flag, standard practice for this class due to cost and diabetes-only indication requirements.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Rybelsus (oral semaglutide, R1 formulation, 3/7/14 mg tablet)",
-              "note": "preferred, but PA required even as the preferred oral agent -- same class-wide clinical PA as the injectable preferred agents",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Trulicity (dulaglutide, brand)",
-              "note": "preferred, but PA required",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Victoza (liraglutide, brand)",
-              "note": "preferred, but PA required",
-              "sourceIds": [
-                "pa-medicaid-diabetes-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Exenatide Pen (generic)",
@@ -3094,12 +3072,36 @@
               "sourceIds": [
                 "pa-medicaid-pa-criteria-glp1-2026-10"
               ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide, brand)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Victoza (liraglutide, brand)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide, R1 formulation, 3/7/14 mg tablet)",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required: the class-wide clinical PA applies to this oral agent too",
+              "sourceIds": [
+                "pa-medicaid-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred with clinical PA (brand, PA required)",
           "verification": "verified",
-          "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLP-1 RECEPTOR AGONISTS' section (PDF page 27). Preferred column: Ozempic (semaglutide) Pen [PA, QL], Rybelsus (R1 formulation) (semaglutide) 3mg/7mg/14mg Tablet [PA, QL], Trulicity (dulaglutide) Pen [PA, QL], Victoza (liraglutide) Pen [PA, QL] -- every preferred agent in this class carries the 'PA' superscript, meaning clinical prior authorization is required even for the top-tier preferred products (captured in preferredRestriction). Non-preferred: Exenatide Pen, Liraglutide 2-Pak/3-Pak Pen (generic Victoza), Mounjaro Pen, Wegovy Pen, Zepbound Pen. All statuses and PA flags read verbatim. Semaglutide/Ozempic was selected as the representative preferred pick (most commonly requested/prescribed injectable GLP-1); dulaglutide and liraglutide brand are equally preferred alternatives, all requiring the same clinical PA. The generic-liraglutide-vs-brand-Victoza reversal (brand preferred, generic non-preferred) is a genuine reversed BOGL and is noted. Representative strength/sig/plain-language directions for Ozempic are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing).",
+          "verificationNote": "Read directly from the PA DHS Statewide PDL effective January 2026 v11, 'GLP-1 RECEPTOR AGONISTS' section (PDF page 27). Preferred column: Ozempic (semaglutide) Pen [PA, QL], Rybelsus (R1 formulation) (semaglutide) 3mg/7mg/14mg Tablet [PA, QL], Trulicity (dulaglutide) Pen [PA, QL], Victoza (liraglutide) Pen [PA, QL] -- every preferred agent in this class carries the 'PA' superscript, meaning clinical prior authorization is required even for the top-tier preferred products (captured in preferredRestriction). Non-preferred: Exenatide Pen, Liraglutide 2-Pak/3-Pak Pen (generic Victoza), Mounjaro Pen, Wegovy Pen, Zepbound Pen. All statuses and PA flags read verbatim. Semaglutide/Ozempic was selected as the representative preferred pick (most commonly requested/prescribed injectable GLP-1); dulaglutide and liraglutide brand are equally preferred alternatives, all requiring the same clinical PA. The generic-liraglutide-vs-brand-Victoza reversal (brand preferred, generic non-preferred) is a genuine reversed BOGL and is noted. Representative strength/sig/plain-language directions for Ozempic are standard FDA label dosing, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-diabetes-source-2026-07"
           ],
@@ -3619,48 +3621,6 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "Trulicity (dulaglutide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Rybelsus (oral semaglutide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "liraglutide injection (generic)",
-              "note": "Generic, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Bydureon BCise (exenatide ER)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Byetta (exenatide)",
-              "note": "Preferred Brand, PA + QL required",
-              "sourceIds": [
-                "ibx-commercial-diabetes-source-2026-07"
-              ]
-            },
-            {
               "drug": "Soliqua (insulin glargine/lixisenatide combo)",
               "note": "Preferred Brand, no PA/QL notation listed",
               "sourceIds": [
@@ -3708,12 +3668,60 @@
               "sourceIds": [
                 "ibx-commercial-diabetes-source-2026-07"
               ]
+            },
+            {
+              "drug": "liraglutide injection (generic)",
+              "outcome": "pa",
+              "reason": "Generic, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Bydureon BCise (exenatide ER)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Byetta (exenatide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand, PA + QL required",
+              "sourceIds": [
+                "ibx-commercial-diabetes-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "PA required for every agent in this class, including all Preferred Brand picks; formulary does not appear to require step through a specific agent first, but does gate all GLP-1/dual-agonist products behind PA.",
           "tier": "Preferred Brand",
           "verification": "verified",
-          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 52-57, effective July 1, 2026). Ozempic, Trulicity, Mounjaro, Rybelsus, Zepbound, Wegovy, Bydureon, and Byetta are all Preferred Brand (PB) tier but each explicitly carries PA (+QL, some +R) in the adjacent requirements column. Choosing Ozempic (semaglutide) as the single 'preferred agent' among several equally-tiered PB options reflects clinical convention (most commonly prescribed first-line GLP-1) rather than an explicit formulary ranking among the PB agents; Trulicity/Mounjaro/Rybelsus are equally preferred by tier and listed as alternatives. Adlyxin, Victoza, generic exenatide, Tanzeum, and Xultophy are confirmed NPD+PA directly from the table.",
+          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 52-57, effective July 1, 2026). Ozempic, Trulicity, Mounjaro, Rybelsus, Zepbound, Wegovy, Bydureon, and Byetta are all Preferred Brand (PB) tier but each explicitly carries PA (+QL, some +R) in the adjacent requirements column. Choosing Ozempic (semaglutide) as the single 'preferred agent' among several equally-tiered PB options reflects clinical convention (most commonly prescribed first-line GLP-1) rather than an explicit formulary ranking among the PB agents; Trulicity/Mounjaro/Rybelsus are equally preferred by tier and listed as alternatives. Adlyxin, Victoza, generic exenatide, Tanzeum, and Xultophy are confirmed NPD+PA directly from the table. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "ibx-commercial-diabetes-source-2026-07"
           ],
@@ -4128,29 +4136,7 @@
           "preferredRestriction": "Prior authorization required; quantity limit applies (no clean-covered option exists in this class — every GLP-1 agent needs PA)",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Rybelsus (oral semaglutide tablet)",
-              "note": "Tier 2 formulary brand, QL, PA required",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Trulicity (dulaglutide pen)",
-              "note": "Tier 2 formulary brand, QL, PA required",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            },
-            {
-              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1 agonist pen)",
-              "note": "Tier 2 formulary brand, QL, PA required — separate 'Dual GIP and GLP-1 Receptor Agonists' class",
-              "sourceIds": [
-                "highmark-bcbs-diabetes-glp1-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Victoza (brand liraglutide pen)",
@@ -4191,12 +4177,36 @@
               "sourceIds": [
                 "highmark-bcbs-diabetes-glp1-source-2026-07"
               ]
+            },
+            {
+              "drug": "Rybelsus (oral semaglutide tablet)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Trulicity (dulaglutide pen)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Mounjaro (tirzepatide, dual GIP/GLP-1 agonist pen)",
+              "outcome": "pa",
+              "reason": "Tier 2 formulary brand, QL, PA required",
+              "sourceIds": [
+                "highmark-bcbs-diabetes-glp1-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 / Formulary Brand Drug",
           "verification": "verified",
-          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'ozempic' and 'mounjaro', opened the class listing for 'Endocrine | Antihyperglycemic - Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists' and read all 20 rows, then separately confirmed Mounjaro's own class ('...Dual GIP and GLP-1 Receptor Agonists') carries the same Tier 2/QL/PA profile. No item in the GLP-1 class is clean-covered — every row requires prior authorization. Ozempic (pen and the tool's own 'Ozempic Oral Tablet' listing, likely a data artifact overlapping with the true Rybelsus oral-tablet listing that appears separately at the same tier), Rybelsus, and Trulicity are Tier 2/QL/PA; Victoza, generic liraglutide, generic exenatide, Byetta, and Bydureon BCise are Tier 3/non-formulary/QL/PA. Picked Ozempic (semaglutide pen) as preferredAgent as the most commonly first-line injectable GLP-1, and flagged in preferredRestriction that even the top pick needs PA. Confirmed vs inferred: tiers/PA/QL icons directly read for both classes. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.]",
+          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'ozempic' and 'mounjaro', opened the class listing for 'Endocrine | Antihyperglycemic - Glucagon-Like Peptide-1 (GLP-1) Receptor Agonists' and read all 20 rows, then separately confirmed Mounjaro's own class ('...Dual GIP and GLP-1 Receptor Agonists') carries the same Tier 2/QL/PA profile. No item in the GLP-1 class is clean-covered — every row requires prior authorization. Ozempic (pen and the tool's own 'Ozempic Oral Tablet' listing, likely a data artifact overlapping with the true Rybelsus oral-tablet listing that appears separately at the same tier), Rybelsus, and Trulicity are Tier 2/QL/PA; Victoza, generic liraglutide, generic exenatide, Byetta, and Bydureon BCise are Tier 3/non-formulary/QL/PA. Picked Ozempic (semaglutide pen) as preferredAgent as the most commonly first-line injectable GLP-1, and flagged in preferredRestriction that even the top pick needs PA. Confirmed vs inferred: tiers/PA/QL icons directly read for both classes. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-diabetes-glp1-source-2026-07"
           ],
@@ -7186,15 +7196,7 @@
           "preferredRestriction": "PA required (clinical prior authorization) even for this preferred agent -- both preferred denosumab-bbdz products (Jubbonti, Wyost) carry the PA flag on the PA Statewide PDL.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Wyost (denosumab-bbdz) Vial",
-              "note": "preferred, but PA required -- same biosimilar as Jubbonti in a vial format instead of a prefilled syringe",
-              "sourceIds": [
-                "pa-medicaid-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Prolia (denosumab, brand reference product) Syringe",
@@ -7227,12 +7229,20 @@
               "sourceIds": [
                 "pa-medicaid-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Wyost (denosumab-bbdz) Vial",
+              "outcome": "pa",
+              "reason": "Preferred, but PA required; vial form",
+              "sourceIds": [
+                "pa-medicaid-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "PDL-preferred with clinical PA (biosimilar, PA required)",
           "verification": "verified",
-          "verificationNote": "This entire family (oral bisphosphonates, IV bisphosphonate, RANKL inhibitor, anabolic agents, and SERM) is covered on the PA DHS Statewide PDL under a single combined section, 'BONE DENSITY REGULATORS' (PDF pages 16-17), rather than as separate subclasses. Preferred column: Jubbonti (denosumab-bbdz) Syringe [PA, QL] and Wyost (denosumab-bbdz) Vial [PA, QL] -- both carry the PA superscript even as preferred agents, meaning clinical prior authorization is required even for the top-tier denosumab biosimilar (captured in preferredRestriction). Non-preferred column: Osenvelt (denosumab-bmwo) Vial, Prolia (denosumab) Syringe, Stoboclo (denosumab-bmwo) Syringe, Xgeva Vial. All statuses and PA flags read verbatim. Notably, the reference brand Prolia is NOT the preferred denosumab product on this PDL -- the denosumab-bbdz biosimilar family (Jubbonti/Wyost) is preferred instead, while a different biosimilar family (denosumab-bmwo: Osenvelt/Stoboclo) is non-preferred. Jubbonti was selected as the representative preferred pick (prefilled syringe, matching the standard Prolia dosing route); Wyost is the same biosimilar in vial form. Representative strength/sig/plain-language directions for denosumab 60mg every 6 months are standard FDA label dosing for the osteoporosis indication, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "This entire family (oral bisphosphonates, IV bisphosphonate, RANKL inhibitor, anabolic agents, and SERM) is covered on the PA DHS Statewide PDL under a single combined section, 'BONE DENSITY REGULATORS' (PDF pages 16-17), rather than as separate subclasses. Preferred column: Jubbonti (denosumab-bbdz) Syringe [PA, QL] and Wyost (denosumab-bbdz) Vial [PA, QL] -- both carry the PA superscript even as preferred agents, meaning clinical prior authorization is required even for the top-tier denosumab biosimilar (captured in preferredRestriction). Non-preferred column: Osenvelt (denosumab-bmwo) Vial, Prolia (denosumab) Syringe, Stoboclo (denosumab-bmwo) Syringe, Xgeva Vial. All statuses and PA flags read verbatim. Notably, the reference brand Prolia is NOT the preferred denosumab product on this PDL -- the denosumab-bbdz biosimilar family (Jubbonti/Wyost) is preferred instead, while a different biosimilar family (denosumab-bmwo: Osenvelt/Stoboclo) is non-preferred. Jubbonti was selected as the representative preferred pick (prefilled syringe, matching the standard Prolia dosing route); Wyost is the same biosimilar in vial form. Representative strength/sig/plain-language directions for denosumab 60mg every 6 months are standard FDA label dosing for the osteoporosis indication, inferred (the PDL lists only drug/form/status, not dosing). [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-osteoporosis-source-2026-07"
           ],
@@ -7650,15 +7660,7 @@
           "preferredRestriction": "PA required; Quantity-over-time (Q/T) limit applies; Specialty (SP) drug requiring specialty pharmacy dispensing.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "Tymlos (abaloparatide)",
-              "note": "Preferred Brand Specialty, PA + Q/T required",
-              "sourceIds": [
-                "ibx-commercial-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Forteo (brand teriparatide)",
@@ -7667,12 +7669,20 @@
               "sourceIds": [
                 "ibx-commercial-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Tymlos (abaloparatide)",
+              "outcome": "pa",
+              "reason": "Preferred Brand Specialty, PA + Q/T required",
+              "sourceIds": [
+                "ibx-commercial-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Preferred Brand",
           "verification": "verified",
-          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 56-57, effective July 1, 2026). 'Teriparatide 620mcg/2.48ml inj' is Preferred Brand + Specialty (PB, SP) tier with PA + Q/T; 'Forteo' (brand) is separately listed Non-Preferred + Specialty (NPD, SP) with the same PA + Q/T — confirming the formulary prefers the generic/authorized-generic teriparatide over the reference brand. 'Tymlos' (abaloparatide) is confirmed PB, SP, PA+Q/T. Romosozumab (Evenity) does not appear anywhere in the document (confirmed by full-text search) — like zoledronic acid and denosumab, it is very likely administered via the medical benefit (monthly in-office injection) rather than retail pharmacy, though this specific absence-reason is an inference, not a stated fact in the source.",
+          "verificationNote": "Read verbatim from the 'DIABETES, THYROID, STEROIDS, & OTHER MISCELLANEOUS HORMONES' section (PDF pages 56-57, effective July 1, 2026). 'Teriparatide 620mcg/2.48ml inj' is Preferred Brand + Specialty (PB, SP) tier with PA + Q/T; 'Forteo' (brand) is separately listed Non-Preferred + Specialty (NPD, SP) with the same PA + Q/T — confirming the formulary prefers the generic/authorized-generic teriparatide over the reference brand. 'Tymlos' (abaloparatide) is confirmed PB, SP, PA+Q/T. Romosozumab (Evenity) does not appear anywhere in the document (confirmed by full-text search) — like zoledronic acid and denosumab, it is very likely administered via the medical benefit (monthly in-office injection) rather than retail pharmacy, though this specific absence-reason is an inference, not a stated fact in the source. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "ibx-commercial-osteoporosis-source-2026-07"
           ],
@@ -7869,20 +7879,21 @@
           "preferredRestriction": "Prior authorization required; day supply limit and specialty-pharmacy dispensing apply — no clean-covered option exists in this class",
           "boglActive": false,
           "boglNote": "Denosumab biosimilars exist (Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo — all 60mg/mL, the osteoporosis-dose match to Prolia) but sit at the identical Tier 3/PA/Specialty Tier restriction as brand Prolia, so there is no generic-preferred tier gap to exploit either way.",
-          "alternatives": [
+          "alternatives": [],
+          "paRequired": [
             {
               "drug": "denosumab biosimilars at the osteoporosis dose (Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo — 60mg/mL)",
-              "note": "Tier 3/non-formulary, PA required, Specialty Tier — same restriction level as Prolia, functionally interchangeable",
+              "outcome": "pa",
+              "reason": "Tier 3/non-formulary, PA required, Specialty Tier",
               "sourceIds": [
                 "highmark-bcbs-osteoporosis-rankl-inhibitor-source-2026-07"
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "tier": "Tier 3 / Non-Formulary Drug",
           "verification": "verified",
-          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'prolia', opened the class listing for 'Endocrine | RANK Ligand (RANKL) Inhibitor, MC Antibody' (15 rows) and read every row. Unlike every other class checked, there is NO Tier 1 or Tier 2 item at all — every denosumab product, brand or biosimilar, at the osteoporosis dose (60mg/mL syringe: Prolia, Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo) is Tier 3/non-formulary with an explicit Prior Authorization icon, Day Supply Limit, and Specialty Tier; Prolia additionally shows a Specialty Pharmacy dispensing requirement. The remaining rows (Aukelso, Bilprevda, Bomyntra, Osenvelt, Wyost, Xtrenbo, Xgeva — all 120mg/1.7mL) are the higher oncology-bone-metastasis dose equivalent to Xgeva, not the osteoporosis dose, so they were excluded as out of therapeutic scope rather than forced into paRequired. Picked Prolia as preferredAgent since it is the reference product this class's drugs are biosimilar to. Confirmed vs inferred: all tiers/PA/specialty flags directly read. [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "Read live from the Highmark Comprehensive Formulary search tool (siteCode=8103967260; Formulary Effective Date 07/24/2026). Searched 'prolia', opened the class listing for 'Endocrine | RANK Ligand (RANKL) Inhibitor, MC Antibody' (15 rows) and read every row. Unlike every other class checked, there is NO Tier 1 or Tier 2 item at all — every denosumab product, brand or biosimilar, at the osteoporosis dose (60mg/mL syringe: Prolia, Bildyos, Bosaya, Conexxence, Enoby, Ospomyv, Stoboclo) is Tier 3/non-formulary with an explicit Prior Authorization icon, Day Supply Limit, and Specialty Tier; Prolia additionally shows a Specialty Pharmacy dispensing requirement. The remaining rows (Aukelso, Bilprevda, Bomyntra, Osenvelt, Wyost, Xtrenbo, Xgeva — all 120mg/1.7mL) are the higher oncology-bone-metastasis dose equivalent to Xgeva, not the osteoporosis dose, so they were excluded as out of therapeutic scope rather than forced into paRequired. Picked Prolia as preferredAgent since it is the reference product this class's drugs are biosimilar to. Confirmed vs inferred: all tiers/PA/specialty flags directly read. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-osteoporosis-rankl-inhibitor-source-2026-07"
           ],
@@ -9869,43 +9880,8 @@
           "tier": "Tier 1 / Formulary Generic Drug",
           "alternatives": [
             {
-              "drug": "Concerta Tablet Extended Release 24Hr (18 mg, 27 mg, 36 mg, 54 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Daytrana Transdermal Patch 24 Hour (10 mg/9 hr, 15 mg/9 hr, 20 mg/9 hr, 30 mg/9 hr)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Dexmethylphenidate Capsule,Er Biphasic 50-50 (10 mg, 15 mg, 20 mg, 30 mg, 40 mg, 5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Dexmethylphenidate Tablet (10 mg, 2.5 mg, 5 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Focalin Tablet (10 mg, 2.5 mg, 5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Focalin Xr Capsule,Er Biphasic 50-50 (10 mg, 15 mg, 20 mg, 30 mg, 5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -9918,29 +9894,8 @@
               ]
             },
             {
-              "drug": "Methylin Solution (10 mg/5 mL, 5 mg/5 mL)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Methylphenidate HCl Cap,Er Sprinkle,Biphasic 40-60 (10 mg, 15 mg, 20 mg, 30 mg, 40 mg, 50 mg, 60 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Methylphenidate HCl Capsule, Er Biphasic 30-70 (10 mg, 20 mg, 30 mg, 40 mg, 50 mg, 60 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Methylphenidate HCl Capsule,Er Biphasic 50-50 (10 mg, 20 mg, 30 mg, 40 mg, 60 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -9962,34 +9917,6 @@
             {
               "drug": "Methylphenidate HCl Tablet Extended Release (10 mg, 20 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Methylphenidate Transdermal Patch 24 Hour (10 mg/9 hr, 15 mg/9 hr, 20 mg/9 hr, 30 mg/9 hr)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Relexxii Tablet Extended Release 24Hr (18 mg, 27 mg, 36 mg, 54 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Ritalin La Capsule,Er Biphasic 50-50 (10 mg, 20 mg, 30 mg, 40 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Ritalin Tablet (10 mg, 20 mg, 5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -10059,11 +9986,107 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Concerta Tablet Extended Release 24Hr (18 mg, 27 mg, 36 mg, 54 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Daytrana Transdermal Patch 24 Hour (10 mg/9 hr, 15 mg/9 hr, 20 mg/9 hr, 30 mg/9 hr)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Dexmethylphenidate Capsule,Er Biphasic 50-50 (10 mg, 15 mg, 20 mg, 30 mg, 40 mg, 5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Focalin Tablet (10 mg, 2.5 mg, 5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Focalin Xr Capsule,Er Biphasic 50-50 (10 mg, 15 mg, 20 mg, 30 mg, 5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Methylin Solution (10 mg/5 mL, 5 mg/5 mL)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Methylphenidate HCl Cap,Er Sprinkle,Biphasic 40-60 (10 mg, 15 mg, 20 mg, 30 mg, 40 mg, 50 mg, 60 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Methylphenidate HCl Capsule,Er Biphasic 50-50 (10 mg, 20 mg, 30 mg, 40 mg, 60 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Methylphenidate Transdermal Patch 24 Hour (10 mg/9 hr, 15 mg/9 hr, 20 mg/9 hr, 30 mg/9 hr)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Relexxii Tablet Extended Release 24Hr (18 mg, 27 mg, 36 mg, 54 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Ritalin La Capsule,Er Biphasic 50-50 (10 mg, 20 mg, 30 mg, 40 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Ritalin Tablet (10 mg, 20 mg, 5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the Stimulant-Type ADHD class (CNS Agents), formulary effective 10/16/2026. Generic methylphenidate ER 24-hour tablet (18/27/36/54 mg) is Tier 1 with a quantity limit and no PA; 45/63/72 mg strengths carry PA. Brand Concerta is Tier 3 with a quantity limit, no PA. Strength and sig are the representative 36 mg dose at standard label dosing (the page prints no sig). Plan's Tier 3 legend reads 'Non-Formulary Drug': not covered for members with a closed formulary, covered at a higher copay on open or 3-tier incentive designs (site legend). Brand-over-generic (BOGL) not triggered: generic is Tier 1, brand Tier 3. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the Stimulant-Type ADHD class (CNS Agents), formulary effective 10/16/2026. Generic methylphenidate ER 24-hour tablet (18/27/36/54 mg) is Tier 1 with a quantity limit and no PA; 45/63/72 mg strengths carry PA. Brand Concerta is Tier 3 with a quantity limit, no PA. Strength and sig are the representative 36 mg dose at standard label dosing (the page prints no sig). Plan's Tier 3 legend reads 'Non-Formulary Drug': not covered for members with a closed formulary, covered at a higher copay on open or 3-tier incentive designs (site legend). Brand-over-generic (BOGL) not triggered: generic is Tier 1, brand Tier 3. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -10092,27 +10115,6 @@
           "boglNote": null,
           "tier": "Tier 1 / Formulary Generic Drug",
           "alternatives": [
-            {
-              "drug": "Adderall Tablet (10 mg, 12.5 mg, 15 mg, 20 mg, 30 mg, 5 mg, 7.5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Amphetamine Suspen, Ir - Er, Biphasic 24Hr (1.25 mg/mL)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Dextroamphetamine Sulfate Capsule, Extended Release (10 mg, 15 mg, 5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
             {
               "drug": "Dextroamphetamine Sulfate Tablet (10 mg, 15 mg, 2.5 mg, 20 mg, 30 mg, 5 mg, 7.5 mg)",
               "note": "Tier 1 (generic), Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
@@ -10151,20 +10153,6 @@
             {
               "drug": "Zenzedi Tablet (10 mg, 5 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Dextroamphetamine Sulfate Solution (5 mg/5 mL)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Procentra Solution (5 mg/5 mL)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -10290,11 +10278,51 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Dextroamphetamine Sulfate Solution (5 mg/5 mL)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Adderall Tablet (10 mg, 12.5 mg, 15 mg, 20 mg, 30 mg, 5 mg, 7.5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Amphetamine Suspen, Ir - Er, Biphasic 24Hr (1.25 mg/mL)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Dextroamphetamine Sulfate Capsule, Extended Release (10 mg, 15 mg, 5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Procentra Solution (5 mg/5 mL)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the amphetamine-type ADHD classes (CNS Stimulant - Amphetamines, Amphetamine Combinations, Attention Deficit-Hyperactivity Therapy Stimulant-Type rows for amphetamine products). Generic mixed amphetamine salts IR and ER capsules are Tier 1 with a quantity limit, no PA. Generic lisdexamfetamine capsules and chewable tablets are Tier 1 with a quantity limit, no PA; the Vyvanse brand is Tier 3 with PA. Brand Adderall is Tier 3 with a quantity limit, no PA. Strength and sig are a representative 10 mg dose at standard label dosing (no sig printed on the plan page). [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the amphetamine-type ADHD classes (CNS Stimulant - Amphetamines, Amphetamine Combinations, Attention Deficit-Hyperactivity Therapy Stimulant-Type rows for amphetamine products). Generic mixed amphetamine salts IR and ER capsules are Tier 1 with a quantity limit, no PA. Generic lisdexamfetamine capsules and chewable tablets are Tier 1 with a quantity limit, no PA; the Vyvanse brand is Tier 3 with PA. Brand Adderall is Tier 3 with a quantity limit, no PA. Strength and sig are a representative 10 mg dose at standard label dosing (no sig printed on the plan page). [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -10322,22 +10350,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Tier 1 / Formulary Generic Drug",
-          "alternatives": [
-            {
-              "drug": "Atomoxetine Capsule (10 mg, 100 mg, 18 mg, 25 mg, 40 mg, 60 mg, 80 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Clonidine HCl Tablet Extended Release 12 hr (0.1 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Atomoxetine Solution (4 mg/mL)",
@@ -10394,11 +10407,27 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Clonidine HCl Tablet Extended Release 12 hr (0.1 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Atomoxetine Capsule (10 mg, 100 mg, 18 mg, 25 mg, 40 mg, 60 mg, 80 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the ADHD Nri-Type and Alpha-2 Receptor Agonist classes. Generic guanfacine ER 24-hour tablets (1-4 mg) are Tier 1 with a quantity limit, no PA. Intuniv brand, Strattera brand, Qelbree, Kapvay are PA-flagged (Tier 3). Generic atomoxetine capsules are Tier 3 with a quantity limit and no PA (covered at Tier 3 cost share). Generic clonidine ER 0.1 mg tablet is Tier 3 with no PA or QL flag. Strength and sig are a representative 2 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-11-02: pick strength 2 mg extended-release tablet (24-hour) -> 1 mg extended-release tablet (24-hour): the sig starts at 1 mg (scripts/check-dose-strength.mjs)]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the ADHD Nri-Type and Alpha-2 Receptor Agonist classes. Generic guanfacine ER 24-hour tablets (1-4 mg) are Tier 1 with a quantity limit, no PA. Intuniv brand, Strattera brand, Qelbree, Kapvay are PA-flagged (Tier 3). Generic atomoxetine capsules are Tier 3 with a quantity limit and no PA (covered at Tier 3 cost share). Generic clonidine ER 0.1 mg tablet is Tier 3 with no PA or QL flag. Strength and sig are a representative 2 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-11-02: pick strength 2 mg extended-release tablet (24-hour) -> 1 mg extended-release tablet (24-hour): the sig starts at 1 mg (scripts/check-dose-strength.mjs)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -11305,29 +11334,8 @@
           "tier": "Tier 1 / Formulary Generic Drug",
           "alternatives": [
             {
-              "drug": "Fluvastatin Capsule (20 mg, 40 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Fluvastatin Tablet Extended Release 24 hr (80 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Lovastatin Tablet (10 mg, 20 mg, 40 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Pitavastatin Calcium Tablet (1 mg, 2 mg, 4 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -11349,13 +11357,6 @@
             {
               "drug": "Simvastatin Tablet (10 mg, 20 mg, 40 mg, 5 mg, 80 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Ezetimibe-Simvastatin Tablet (10-10 mg, 10-20 mg, 10-40 mg, 10-80 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -11489,11 +11490,43 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Fluvastatin Capsule (20 mg, 40 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Fluvastatin Tablet Extended Release 24 hr (80 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Pitavastatin Calcium Tablet (1 mg, 2 mg, 4 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Ezetimibe-Simvastatin Tablet (10-10 mg, 10-20 mg, 10-40 mg, 10-80 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the HMG-CoA reductase inhibitor (statin) class and the statin/ezetimibe combination rows. Generic atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are Tier 1 with a quantity limit, no PA. Brand Lipitor, Crestor, Zocor, Livalo, Zypitamag, Altoprev, Vytorin, Roszet, and generic ezetimibe-rosuvastatin are PA-flagged. Generic pitavastatin and fluvastatin are Tier 3 with quantity limit, no PA. Strength and sig are a representative 40 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the HMG-CoA reductase inhibitor (statin) class and the statin/ezetimibe combination rows. Generic atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin are Tier 1 with a quantity limit, no PA. Brand Lipitor, Crestor, Zocor, Livalo, Zypitamag, Altoprev, Vytorin, Roszet, and generic ezetimibe-rosuvastatin are PA-flagged. Generic pitavastatin and fluvastatin are Tier 3 with quantity limit, no PA. Strength and sig are a representative 40 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -11521,15 +11554,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Tier 1 / Formulary Generic Drug",
-          "alternatives": [
-            {
-              "drug": "Zetia Tablet (10 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Nexlizet Tablet (180-10 mg)",
@@ -11546,11 +11571,19 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Zetia Tablet (10 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the selective cholesterol absorption inhibitor class and the ATP-citrate lyase (bempedoic acid) classes. Generic ezetimibe 10 mg is Tier 1 with no PA or QL flag. Brand Zetia is Tier 3 with no PA flag. Nexletol and Nexlizet are Tier 3 with PA. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the selective cholesterol absorption inhibitor class and the ATP-citrate lyase (bempedoic acid) classes. Generic ezetimibe 10 mg is Tier 1 with no PA or QL flag. Brand Zetia is Tier 3 with no PA flag. Nexletol and Nexlizet are Tier 3 with PA. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -12215,43 +12248,8 @@
           "tier": "Tier 1 / Formulary Generic Drug",
           "alternatives": [
             {
-              "drug": "Adipex-P Tablet (37.5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Benzphetamine Tablet (50 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Diethylpropion Tablet (25 mg)",
               "note": "Tier 1 (generic); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Diethylpropion Tablet Extended Release (75 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Lomaira Tablet (8 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Phendimetrazine Tartrate Capsule, Extended Release (105 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
@@ -12311,11 +12309,51 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Adipex-P Tablet (37.5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Benzphetamine Tablet (50 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Diethylpropion Tablet Extended Release (75 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Lomaira Tablet (8 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Phendimetrazine Tartrate Capsule, Extended Release (105 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA or QL flag",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the anorexiant, anorexiant-combination, anti-obesity opioid-antagonist and fat-absorption classes. Generic phentermine 37.5 mg tablet is Tier 1 with no PA or QL flag. Phentermine/topiramate (generic and Qsymia), Contrave, orlistat (generic and Xenical) are PA-flagged (Tier 3). Adipex-P, Lomaira, benzphetamine are Tier 3 with no PA or QL flag. Diethylpropion and phendimetrazine generics are Tier 1 or Tier 3 by strength. Strength and sig are a representative 37.5 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the anorexiant, anorexiant-combination, anti-obesity opioid-antagonist and fat-absorption classes. Generic phentermine 37.5 mg tablet is Tier 1 with no PA or QL flag. Phentermine/topiramate (generic and Qsymia), Contrave, orlistat (generic and Xenical) are PA-flagged (Tier 3). Adipex-P, Lomaira, benzphetamine are Tier 3 with no PA or QL flag. Diethylpropion and phendimetrazine generics are Tier 1 or Tier 3 by strength. Strength and sig are a representative 37.5 mg dose at standard label dosing. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -13311,20 +13349,6 @@
           "tier": "Tier 1 / Formulary Generic Drug",
           "alternatives": [
             {
-              "drug": "Eletriptan Tablet (20 mg, 40 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Naratriptan Tablet (1 mg, 2.5 mg)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
-              "sourceIds": [
-                "highmark-bcbs-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Rizatriptan Tablet (10 mg, 5 mg)",
               "note": "Tier 1 (generic); quantity limit only, no PA",
               "sourceIds": [
@@ -13502,11 +13526,27 @@
               "sourceIds": [
                 "highmark-bcbs-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Eletriptan Tablet (20 mg, 40 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Naratriptan Tablet (1 mg, 2.5 mg)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); quantity limit only, no PA",
+              "sourceIds": [
+                "highmark-bcbs-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the Migraine Therapy selective serotonin agonist 5-HT(1) and 5-HT(1)/NSAID classes. Generic sumatriptan tablet 50 mg is Tier 1 with a quantity limit, no PA. Generic rizatriptan and zolmitriptan tablets are Tier 1 with a quantity limit, no PA. Brands Imitrex, Maxalt, Relpax, Zomig, Frova, Treximet, Tosymra, Zembrace, Onzetra are PA-flagged. Generic eletriptan and naratriptan are Tier 3 with quantity limit, no PA. The April 2026 Formulary Update (p.23) revised the commercial Acute Migraine Therapies policy to remove brand Imitrex nasal spray as off-market; criteria text otherwise not read. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.]",
+          "verificationNote": "Read directly from Highmark Comprehensive Formulary drug-search pages for the Migraine Therapy selective serotonin agonist 5-HT(1) and 5-HT(1)/NSAID classes. Generic sumatriptan tablet 50 mg is Tier 1 with a quantity limit, no PA. Generic rizatriptan and zolmitriptan tablets are Tier 1 with a quantity limit, no PA. Brands Imitrex, Maxalt, Relpax, Zomig, Frova, Treximet, Tosymra, Zembrace, Onzetra are PA-flagged. Generic eletriptan and naratriptan are Tier 3 with quantity limit, no PA. The April 2026 Formulary Update (p.23) revised the commercial Acute Migraine Therapies policy to remove brand Imitrex nasal spray as off-market; criteria text otherwise not read. [Sonnet check 2026-10-21: Highmark legend (re-read on the live site) defines Tier 3 as \"Non-Formulary Drug\" that closed-formulary members do not get, so \"covered, higher cost share\" was overstated and Tier 3 alternatives now carry that caveat. Spot-checked on the live site: Aimovig 140 mg/mL is Tier 2 + QL + PA; Concerta 18 mg is Tier 3 + QL, no PA; both match.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-newtopics-2026-10"
           ],
@@ -14678,48 +14718,6 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-055"
               ]
-            },
-            {
-              "drug": "Asenapine sublingual tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-050"
-              ]
-            },
-            {
-              "drug": "Ziprasidone capsule (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-051"
-              ]
-            },
-            {
-              "drug": "Paliperidone ER tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-052"
-              ]
-            },
-            {
-              "drug": "Quetiapine ER tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-062"
-              ]
-            },
-            {
-              "drug": "Zyprexa tablet (brand olanzapine)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-063"
-              ]
-            },
-            {
-              "drug": "Invega ER tablet (brand paliperidone)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit; Copay Armor",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-052"
-              ]
             }
           ],
           "paRequired": [
@@ -14811,11 +14809,59 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-063"
               ]
+            },
+            {
+              "drug": "Asenapine sublingual tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-050"
+              ]
+            },
+            {
+              "drug": "Ziprasidone capsule (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-051"
+              ]
+            },
+            {
+              "drug": "Paliperidone ER tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-052"
+              ]
+            },
+            {
+              "drug": "Quetiapine ER tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-062"
+              ]
+            },
+            {
+              "drug": "Zyprexa tablet (brand olanzapine)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-063"
+              ]
+            },
+            {
+              "drug": "Invega ER tablet (brand paliperidone)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit; Copay Armor",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-052"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark therapeutic-class pages CNS > Antipsychotic classes (cls-cns-050 to -066, plus -063/-067 for Lybalvi) on the listing that carries tier and PA/QL icons. Generic aripiprazole 5 mg is Tier 1 with QL only; no PA on the generic tablet. QL limits are not printed on the listing. Abilify, Rexulti, Vraylar, Caplyta, Latuda, lurasidone generic, Lybalvi, Saphris and Seroquel XR carry PA. Long-acting injectables are covered separately in antipsychotic-lai. [Sonnet cross-check 2026-10-29: pick strength set to the 10 mg schizophrenia start dose]",
+          "verificationNote": "Read Highmark therapeutic-class pages CNS > Antipsychotic classes (cls-cns-050 to -066, plus -063/-067 for Lybalvi) on the listing that carries tier and PA/QL icons. Generic aripiprazole 5 mg is Tier 1 with QL only; no PA on the generic tablet. QL limits are not printed on the listing. Abilify, Rexulti, Vraylar, Caplyta, Latuda, lurasidone generic, Lybalvi, Saphris and Seroquel XR carry PA. Long-acting injectables are covered separately in antipsychotic-lai. [Sonnet cross-check 2026-10-29: pick strength set to the 10 mg schizophrenia start dose] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-065"
           ],
@@ -14857,19 +14903,21 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-059"
               ]
-            },
+            }
+          ],
+          "paRequired": [
             {
               "drug": "Haldol Decanoate (brand haloperidol decanoate)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-055"
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read Highmark CNS > Antipsychotic - Butyrophenone (cls-cns-055) and Phenothiazines, Piperazine (cls-cns-059). Generic haloperidol decanoate 50 and 100 mg/mL and fluphenazine decanoate are Tier 1 with no PA or QL shown. Abilify Maintena/Asimtufii, Aristada, Invega Sustenna/Trinza/Hafyera, Risperdal Consta, Perseris, Uzedy, Rykindo and Zyprexa Relprevv do not appear on the pharmacy listing for these classes; they are likely provider-administered (medical benefit). Not called non-covered: confirm with plan. Sig is standard label dosing; the plan page does not print a sig.",
+          "verificationNote": "Read Highmark CNS > Antipsychotic - Butyrophenone (cls-cns-055) and Phenothiazines, Piperazine (cls-cns-059). Generic haloperidol decanoate 50 and 100 mg/mL and fluphenazine decanoate are Tier 1 with no PA or QL shown. Abilify Maintena/Asimtufii, Aristada, Invega Sustenna/Trinza/Hafyera, Risperdal Consta, Perseris, Uzedy, Rykindo and Zyprexa Relprevv do not appear on the pharmacy listing for these classes; they are likely provider-administered (medical benefit). Not called non-covered: confirm with plan. Sig is standard label dosing; the plan page does not print a sig. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-055"
           ],
@@ -15950,20 +15998,6 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-030"
               ]
-            },
-            {
-              "drug": "Nefazodone tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-030"
-              ]
-            },
-            {
-              "drug": "Remeron tablet (brand mirtazapine)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-025"
-              ]
             }
           ],
           "paRequired": [
@@ -16006,11 +16040,27 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-028"
               ]
+            },
+            {
+              "drug": "Nefazodone tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-030"
+              ]
+            },
+            {
+              "drug": "Remeron tablet (brand mirtazapine)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-025"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark CNS antidepressant classes for mirtazapine (cls-cns-025), trazodone/nefazodone (cls-cns-030), vilazodone (cls-cns-032), vortioxetine (cls-cns-033) and dextromethorphan/bupropion (cls-cns-028). Generic mirtazapine 15 mg is Tier 1 with no PA shown (low-cost generic flag only). Generic vilazodone is Tier 1 with PA; Trintellix is Tier 2 with PA.",
+          "verificationNote": "Read Highmark CNS antidepressant classes for mirtazapine (cls-cns-025), trazodone/nefazodone (cls-cns-030), vilazodone (cls-cns-032), vortioxetine (cls-cns-033) and dextromethorphan/bupropion (cls-cns-028). Generic mirtazapine 15 mg is Tier 1 with no PA shown (low-cost generic flag only). Generic vilazodone is Tier 1 with PA; Trintellix is Tier 2 with PA. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-025"
           ],
@@ -16462,22 +16512,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, no PA)",
-          "alternatives": [
-            {
-              "drug": "Opzelura (ruxolitinib) cream",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Zoryve 0.3% cream",
-              "note": "Preferred, PA (PDL p.12)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Pimecrolimus cream (Elidel type)",
@@ -16558,11 +16593,27 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
               ]
+            },
+            {
+              "drug": "Zoryve 0.3% cream",
+              "outcome": "pa",
+              "reason": "Preferred, PA (PDL p.12)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Opzelura (ruxolitinib) cream",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)]",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Tacrolimus ointment listed on PDL p.33 (IMMUNOMODULATORS, DERMATOLOGICS) with no flag. Strength not printed; 0.1% is the standard adult strength. [Audit 2026-11-02: pick named \"Tacrolimus ointment\" so cash links match its dosage form (strength says ointment)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -16761,29 +16812,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Adbry (tralokinumab-ldrm) syringe",
-              "note": "Preferred, PA and QL (PDL p.33; autoinjector flag ambiguous in text extraction)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Cibinqo (abrocitinib) tablet",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
-              "note": "Preferred, PA and QL (PDL p.33)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Nemluvio (nemolizumab) pen",
@@ -16824,11 +16853,35 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-derm-immunomodulators-2026-11"
               ]
+            },
+            {
+              "drug": "Cibinqo (abrocitinib) tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Ebglyss (lebrikizumab-lbkz) pen and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Adbry (tralokinumab-ldrm) syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA required; QL (PDL p.33)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Dosing is standard label dosing (not printed in PDL). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -19285,13 +19338,6 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-109"
               ]
-            },
-            {
-              "drug": "Zolpidem ER tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-109"
-              ]
             }
           ],
           "paRequired": [
@@ -19334,11 +19380,19 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-109"
               ]
+            },
+            {
+              "drug": "Zolpidem ER tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA; quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-109"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark CNS > Sedative-Hypnotic - Gaba-Receptor Modulators class (cls-cns-109). Generic zolpidem IR 5 mg is Tier 1 with QL only (the numeric limit is not printed on the listing). Generic eszopiclone and zaleplon are Tier 1 with no PA or QL. Zolpidem is a Schedule IV controlled substance; no day-supply limit is printed for it on this listing. Preferred pick is the 5 mg strength, the labeled starting dose for women.",
+          "verificationNote": "Read Highmark CNS > Sedative-Hypnotic - Gaba-Receptor Modulators class (cls-cns-109). Generic zolpidem IR 5 mg is Tier 1 with QL only (the numeric limit is not printed on the listing). Generic eszopiclone and zaleplon are Tier 1 with no PA or QL. Zolpidem is a Schedule IV controlled substance; no day-supply limit is printed for it on this listing. Preferred pick is the 5 mg strength, the labeled starting dose for women. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-109"
           ],
@@ -19452,13 +19506,6 @@
               ]
             },
             {
-              "drug": "Clorazepate tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-002"
-              ]
-            },
-            {
               "drug": "Buspirone tablet (generic)",
               "note": "Tier 1 generic; no PA; low-cost generic program",
               "sourceIds": [
@@ -19496,11 +19543,19 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-002"
               ]
+            },
+            {
+              "drug": "Clorazepate tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-002"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark CNS > Antianxiety Agent - Benzodiazepines (cls-cns-002), Non-Benzodiazepine (cls-cns-004) and Antihistamine Type (cls-cns-001). Generic lorazepam, diazepam, clonazepam, chlordiazepoxide and buspirone are Tier 1 with no PA. Generic alprazolam IR and brand Xanax carry PA. Lorazepam 0.5 mg is the lowest starting strength; controlled substance, and no day-supply limit is printed.",
+          "verificationNote": "Read Highmark CNS > Antianxiety Agent - Benzodiazepines (cls-cns-002), Non-Benzodiazepine (cls-cns-004) and Antihistamine Type (cls-cns-001). Generic lorazepam, diazepam, clonazepam, chlordiazepoxide and buspirone are Tier 1 with no PA. Generic alprazolam IR and brand Xanax carry PA. Lorazepam 0.5 mg is the lowest starting strength; controlled substance, and no day-supply limit is printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-002"
           ],
@@ -19737,43 +19792,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Enbrel (etanercept) SureClick pen",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Hadlima (adalimumab-bwwd) syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Simlandi (adalimumab-ryvk) autoinjector",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Simponi (golimumab) pen",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Avsola (infliximab-axxq) vial",
-              "note": "Preferred, PA; provider-administered infusion, likely medical benefit (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Humira and Humira (CF) pen and syringe",
@@ -20047,11 +20066,51 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-cytokine-cam-2026-11"
               ]
+            },
+            {
+              "drug": "Enbrel (etanercept) SureClick pen",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Hadlima (adalimumab-bwwd) syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Simlandi (adalimumab-ryvk) autoinjector",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Simponi (golimumab) pen",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Avsola (infliximab-axxq) vial",
+              "outcome": "pa",
+              "reason": "Preferred, PA; provider-administered infusion, likely medical benefit (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Adalimumab-aaty is the unbranded name listed as preferred; brand Yuflyma is non-preferred. Erelzi and Eticovo (etanercept biosimilars) are not listed on the PDL; the PDL is not all-inclusive, so they are not called non-covered. Infliximab IV is provider-administered (likely medical benefit). Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). Adalimumab-aaty is the unbranded name listed as preferred; brand Yuflyma is non-preferred. Erelzi and Eticovo (etanercept biosimilars) are not listed on the PDL; the PDL is not all-inclusive, so they are not called non-covered. Infliximab IV is provider-administered (likely medical benefit). Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -20079,22 +20138,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA)",
-          "alternatives": [
-            {
-              "drug": "Skyrizi (risankizumab-rzaa) pen and syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Taltz (ixekizumab) autoinjector and syringe",
-              "note": "Preferred, PA and QL (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Cosentyx (secukinumab) pens, syringe and vial",
@@ -20326,11 +20370,27 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-cytokine-cam-2026-11"
               ]
+            },
+            {
+              "drug": "Skyrizi (risankizumab-rzaa) pen and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Taltz (ixekizumab) autoinjector and syringe",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). All preferred IL-17/IL-23 items carry PA. Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). All preferred IL-17/IL-23 items carry PA. Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -20358,29 +20418,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (PDL, PA, listed labelers only)",
-          "alternatives": [
-            {
-              "drug": "Xeljanz XR (tofacitinib) 22 mg tablet",
-              "note": "Preferred, PA and QL (PDL p.23)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Tofacitinib ER 11 mg tablet (listed labelers)",
-              "note": "Preferred, PA and QL (PDL p.23)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Otezla (apremilast) tablet",
-              "note": "Preferred, PA and QL; oral PDE4 psoriasis alternative (PDL p.22)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Xeljanz (tofacitinib) tablet, solution and Xeljanz XR 11 mg",
@@ -20478,11 +20516,35 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-antipsoriatics-oral-2026-11"
               ]
+            },
+            {
+              "drug": "Xeljanz XR (tofacitinib) 22 mg tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.23)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Tofacitinib ER 11 mg tablet (listed labelers)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.23)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Otezla (apremilast) tablet",
+              "outcome": "pa",
+              "reason": "Preferred, PA required; QL (PDL p.22)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). The PDL restricts tofacitinib generic PA to the listed labelers only. Dosing is standard label dosing (not printed).",
+          "verificationNote": "PDL v16 (Effective January 2026) read directly by column x-position; left column = Preferred, right column = Non-Preferred (header: non-preferred agents require PA). The PDL restricts tofacitinib generic PA to the listed labelers only. Dosing is standard label dosing (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -23221,13 +23283,6 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-012"
               ]
-            },
-            {
-              "drug": "Neurontin capsule and tablet (brand gabapentin)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-cns-012"
-              ]
             }
           ],
           "paRequired": [
@@ -23281,11 +23336,19 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-cns-104"
               ]
+            },
+            {
+              "drug": "Neurontin capsule and tablet (brand gabapentin)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-cns-012"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark CNS > Anticonvulsant - Gaba Analogs (cls-cns-012), Fibromyalgia Agents (cls-cns-080), Neuropathic Pain Therapy (cls-cns-103) and Postherpetic Neuralgia (cls-cns-104). Generic gabapentin 300 mg capsule is Tier 1 with no PA or QL. Generic pregabalin, Lyrica, Lyrica CR, gabapentin ER and Gralise are Tier 3 with PA. Gabapentin 200 mg capsule is Tier 3 with PA and day-supply limit.",
+          "verificationNote": "Read Highmark CNS > Anticonvulsant - Gaba Analogs (cls-cns-012), Fibromyalgia Agents (cls-cns-080), Neuropathic Pain Therapy (cls-cns-103) and Postherpetic Neuralgia (cls-cns-104). Generic gabapentin 300 mg capsule is Tier 1 with no PA or QL. Generic pregabalin, Lyrica, Lyrica CR, gabapentin ER and Gralise are Tier 3 with PA. Gabapentin 200 mg capsule is Tier 3 with PA and day-supply limit. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-cns-012"
           ],
@@ -23352,13 +23415,6 @@
             {
               "drug": "Chlorzoxazone 500 mg tablet (generic)",
               "note": "Tier 1 generic; no PA",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-cls-loco-010"
-              ]
-            },
-            {
-              "drug": "Orphenadrine ER tablet (generic)",
-              "note": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-loco-010"
               ]
@@ -23484,11 +23540,19 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-cls-loco-009"
               ]
+            },
+            {
+              "drug": "Orphenadrine ER tablet (generic)",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 non-formulary (covered only on open or 3-tier incentive designs; not covered on closed formularies); no PA",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-cls-loco-010"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read Highmark Locomotor System > Skeletal Muscle Relaxant - Central Muscle Relaxants (cls-loco-010) and the combination classes (cls-loco-009, -012, -013). Generic cyclobenzaprine 5 mg is Tier 1 with no PA or QL (low-cost generic flag only). Carisoprodol 350 mg generic is Tier 1 with no flags. Several generic and brand products (Amrix, Fexmid, Lorzone, Soma, metaxalone 800, cyclobenzaprine ER and 7.5 mg, chlorzoxazone 250/375/750) carry PA. The plan page does not print a sig. [Audit 2026-12-23: Highmark search list, central muscle relaxants class: only the Zanaflex 8 mg capsule row carries PA.]",
+          "verificationNote": "Read Highmark Locomotor System > Skeletal Muscle Relaxant - Central Muscle Relaxants (cls-loco-010) and the combination classes (cls-loco-009, -012, -013). Generic cyclobenzaprine 5 mg is Tier 1 with no PA or QL (low-cost generic flag only). Carisoprodol 350 mg generic is Tier 1 with no flags. Several generic and brand products (Amrix, Fexmid, Lorzone, Soma, metaxalone 800, cyclobenzaprine ER and 7.5 mg, chlorzoxazone 250/375/750) carry PA. The plan page does not print a sig. [Audit 2026-12-23: Highmark search list, central muscle relaxants class: only the Zanaflex 8 mg capsule row carries PA.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-cls-loco-010"
           ],
@@ -23782,22 +23846,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred (Statewide PDL; no tiers)",
-          "alternatives": [
-            {
-              "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
-              "note": "Preferred, PA, QL (page 4)",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Testopel (testosterone) implant pellet",
-              "note": "Preferred, PA, QL (page 4); provider-administered",
-              "sourceIds": [
-                "pa-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Testosterone 1% gel packet, pump and tube (generic Androgel 1% and Testim 1%)",
@@ -24018,11 +24067,27 @@
               "criteriaSourceIds": [
                 "pa-medicaid-pa-criteria-androgenic-2026-11"
               ]
+            },
+            {
+              "drug": "Testosterone 1.62% gel pump (generic Androgel 1.62%)",
+              "outcome": "pa",
+              "reason": "Preferred, PA, QL (page 4)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Testopel (testosterone) implant pellet",
+              "outcome": "pa",
+              "reason": "Preferred, PA, QL (page 4); provider-administered",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text.",
+          "verificationNote": "Read from PDL v16 p. 4 (androgenic agents). Testosterone cypionate vial picked: preferred generic injection, PA and QL flags, the standard product in place of oral methyltestosterone. Testopel and Depo-Testosterone are preferred with PA. Aveed and Testopel are provider-administered and may fall under the medical benefit. Testosterone 1.62% gel pump is a preferred alternative with PA. Dosing is standard label, not PDL text. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
           ],
@@ -26665,41 +26730,6 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
               ]
-            },
-            {
-              "drug": "Atacand Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
-              ]
-            },
-            {
-              "drug": "Avapro Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
-              ]
-            },
-            {
-              "drug": "Azilsartan Medoxomil Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
-              ]
-            },
-            {
-              "drug": "Benicar Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
-              ]
-            },
-            {
-              "drug": "Cozaar Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
-              "sourceIds": [
-                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
-              ]
             }
           ],
           "paRequired": [
@@ -26718,11 +26748,51 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
               ]
+            },
+            {
+              "drug": "Atacand Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
+              ]
+            },
+            {
+              "drug": "Azilsartan Medoxomil Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
+              ]
+            },
+            {
+              "drug": "Avapro Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
+              ]
+            },
+            {
+              "drug": "Benicar Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
+              ]
+            },
+            {
+              "drug": "Cozaar Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
+              "sourceIds": [
+                "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Losartan 50 mg tablet is Tier 1 generic with a Quantity Limit flag and a Low-Cost Generic Rx flag. A QL alone is not PA, and the listing does not print the quantity, so none is recorded. Irbesartan, olmesartan and valsartan generics are Tier 1 with QL flags (alternatives). Telmisartan, candesartan, azilsartan and the brand ARBs are Tier 3; valsartan oral solution has a PA flag. ARB-combination products are not listed as alternatives, per the class description. Listing rows read for this class: 43; alternatives shown 13 of 13 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 2. Pick row icons: Tier 1/ Formulary Generic Drug, Quantity Limit, Low-Cost Generic Rx. [Sonnet check 2026-10-28: trimmed lists from 13 alternatives/2 PA items to the first 8/12; full list is in the source pages.] [Audit 2026-12-23: the pick is the formulary generic (Tier 1); brand Cozaar is listed non-formulary, so the pick names no brand]",
+          "verificationNote": "Losartan 50 mg tablet is Tier 1 generic with a Quantity Limit flag and a Low-Cost Generic Rx flag. A QL alone is not PA, and the listing does not print the quantity, so none is recorded. Irbesartan, olmesartan and valsartan generics are Tier 1 with QL flags (alternatives). Telmisartan, candesartan, azilsartan and the brand ARBs are Tier 3; valsartan oral solution has a PA flag. ARB-combination products are not listed as alternatives, per the class description. Listing rows read for this class: 43; alternatives shown 13 of 13 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 2. Pick row icons: Tier 1/ Formulary Generic Drug, Quantity Limit, Low-Cost Generic Rx. [Sonnet check 2026-10-28: trimmed lists from 13 alternatives/2 PA items to the first 8/12; full list is in the source pages.] [Audit 2026-12-23: the pick is the formulary generic (Tier 1); brand Cozaar is listed non-formulary, so the pick names no brand] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-b-angiotensin-ii-receptor-blockers-arbs"
           ],
@@ -27119,26 +27189,29 @@
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-diuretic-thiazides-and-related"
               ]
-            },
+            }
+          ],
+          "paRequired": [
             {
-              "drug": "Hemiclor Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
+              "drug": "Thalitone Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-diuretic-thiazides-and-related"
               ]
             },
             {
-              "drug": "Thalitone Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing",
+              "drug": "Hemiclor Oral Tablet",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-diuretic-thiazides-and-related"
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Hydrochlorothiazide 25 mg tablet is Tier 1 generic with a Low-Cost Generic Rx flag only. Chlorthalidone, indapamide and metolazone generics are Tier 1 without PA flags. Chlorthalidone brand Thalitone and Hemiclor are Tier 3 non-formulary without PA flags. Listing rows read for this class: 14; alternatives shown 7 of 7 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 0. Pick row icons: Tier 1/ Formulary Generic Drug, Low-Cost Generic Rx.",
+          "verificationNote": "Hydrochlorothiazide 25 mg tablet is Tier 1 generic with a Low-Cost Generic Rx flag only. Chlorthalidone, indapamide and metolazone generics are Tier 1 without PA flags. Chlorthalidone brand Thalitone and Hemiclor are Tier 3 non-formulary without PA flags. Listing rows read for this class: 14; alternatives shown 7 of 7 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 0. Pick row icons: Tier 1/ Formulary Generic Drug, Low-Cost Generic Rx. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-b-diuretic-thiazides-and-related"
           ],
@@ -27788,10 +27861,13 @@
                 "highmark-bcbs-next11-2026-10-b-antiretroviral-nucleoside-and-nucleotide-analog-rtis-combinations",
                 "highmark-bcbs-next11-2026-10-b-antiretroviral-pre-exposure-prophylaxis-prep"
               ]
-            },
+            }
+          ],
+          "paRequired": [
             {
               "drug": "Truvada Oral Tablet",
-              "note": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
+              "outcome": "nonformulary",
+              "reason": "Tier 3 / Non-Formulary Drug; no PA flag on listing; quantity limit flag",
               "sourceIds": [
                 "highmark-bcbs-next11-2026-10-b-antiretroviral-capsid-inhibitors",
                 "highmark-bcbs-next11-2026-10-b-antiretroviral-nucleoside-and-nucleotide-analog-rtis-combinations",
@@ -27799,10 +27875,9 @@
               ]
             }
           ],
-          "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Generic emtricitabine/tenofovir DF 200/300 mg is Tier 1 with no PA or QL flag; Truvada brand is Tier 3 non-formulary with a QL flag. Descovy and Yeztugo are Tier 2 with QL flags. Apretude (cabotegravir LA) did not appear on the pharmacy listing; it is likely a provider-administered medical-benefit product and is not inferred as excluded. Partial until Apretude coverage is confirmed. Listing rows read for this class: 12; alternatives shown 3 of 3 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 0. Pick row icons: Tier 1/ Formulary Generic Drug. [Audit 2026-12-23: the pick is the formulary generic (Tier 1); brand Truvada is listed non-formulary, so the pick names no brand]",
+          "verificationNote": "Generic emtricitabine/tenofovir DF 200/300 mg is Tier 1 with no PA or QL flag; Truvada brand is Tier 3 non-formulary with a QL flag. Descovy and Yeztugo are Tier 2 with QL flags. Apretude (cabotegravir LA) did not appear on the pharmacy listing; it is likely a provider-administered medical-benefit product and is not inferred as excluded. Partial until Apretude coverage is confirmed. Listing rows read for this class: 12; alternatives shown 3 of 3 non-PA products (Tier 1/2 first); PA-flagged products listed in paRequired: 0. Pick row icons: Tier 1/ Formulary Generic Drug. [Audit 2026-12-23: the pick is the formulary generic (Tier 1); brand Truvada is listed non-formulary, so the pick names no brand] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "highmark-bcbs-next11-2026-10-b-antiretroviral-capsid-inhibitors",
             "highmark-bcbs-next11-2026-10-b-antiretroviral-nucleoside-and-nucleotide-analog-rtis-combinations",

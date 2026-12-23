@@ -761,26 +761,28 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "F (formulary); ST; QL 2 mL per 28 days",
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
-          "drug": "OZEMPIC (semaglutide) pen, 0.25/0.5 mg, 1 mg, and 2 mg per dose",
-          "note": "F; ST; QL 1.5 to 3 mL per 28 days (PDF p.143)",
+          "drug": "MOUNJARO (tirzepatide) auto-injector",
+          "outcome": "step",
+          "reason": "F; ST; QL 2 mL per 28 days (PDF p.143)",
           "sourceIds": [
             "amerihealth-caritas-dc-newtopics-2026-10"
           ]
         },
         {
-          "drug": "MOUNJARO (tirzepatide) auto-injector",
-          "note": "F; ST; QL 2 mL per 28 days (PDF p.143)",
+          "drug": "OZEMPIC (semaglutide) pen, 0.25/0.5 mg, 1 mg, and 2 mg per dose",
+          "outcome": "step",
+          "reason": "F; ST; QL 1.5 to 3 mL per 28 days (PDF p.143)",
           "sourceIds": [
             "amerihealth-caritas-dc-newtopics-2026-10"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": "ST applies to every covered GLP-1 product on this list (PDF p.143); step criteria not printed.",
       "verification": "verified",
-      "verificationNote": "Read PDF p.143 'Incretin Mimetics'. Diabetes-labeled products only. WEGOVY oral (p.63, NF PA) and ZEPBOUND (p.63, p.144, NF PA) are weight-management products and are excluded from this class per brief. Victoza, Saxenda, Rybelsus not printed; absence not treated as exclusion. Judgment: Trulicity chosen as lowest-barrier of three ST products with a single listing; the document does not rank them. [Strength 2026-11-04: list names no strength (\"Auto-injector (strength not printed on formulary)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDF p.143 'Incretin Mimetics'. Diabetes-labeled products only. WEGOVY oral (p.63, NF PA) and ZEPBOUND (p.63, p.144, NF PA) are weight-management products and are excluded from this class per brief. Victoza, Saxenda, Rybelsus not printed; absence not treated as exclusion. Judgment: Trulicity chosen as lowest-barrier of three ST products with a single listing; the document does not rank them. [Strength 2026-11-04: list names no strength (\"Auto-injector (strength not printed on formulary)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "noCoveredAgent": false,
       "sourceIds": [
         "amerihealth-caritas-dc-newtopics-2026-10"
@@ -809,15 +811,7 @@
       "boglActive": false,
       "boglNote": null,
       "tier": "F (formulary); ST",
-      "alternatives": [
-        {
-          "drug": "SEGLUROMET (ertugliflozin/metformin) combination",
-          "note": "F; ST (PDF p.149)",
-          "sourceIds": [
-            "amerihealth-caritas-dc-newtopics-2026-10"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Dapagliflozin (generic)",
@@ -850,11 +844,19 @@
           "sourceIds": [
             "amerihealth-caritas-dc-newtopics-2026-10"
           ]
+        },
+        {
+          "drug": "SEGLUROMET (ertugliflozin/metformin) combination",
+          "outcome": "step",
+          "reason": "F; ST (PDF p.149)",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10"
+          ]
         }
       ],
       "stepTherapy": "ST applies to STEGLATRO and SEGLUROMET (PDF p.149); step criteria not printed.",
       "verification": "verified",
-      "verificationNote": "Read PDF p.149 'Sodium-Gluc Cotransport 2 (Sglt2) Inhib'. Jardiance (empagliflozin), Farxiga brand, Invokana (canagliflozin) not printed; absence not treated as exclusion. Judgment: STEGLATRO chosen as lowest-barrier covered SGLT2 (ST rather than PA). Generic dapagliflozin is covered but PA-restricted. [Strength 2026-11-04: list names no strength (\"Not printed on formulary (standard label dosing)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDF p.149 'Sodium-Gluc Cotransport 2 (Sglt2) Inhib'. Jardiance (empagliflozin), Farxiga brand, Invokana (canagliflozin) not printed; absence not treated as exclusion. Judgment: STEGLATRO chosen as lowest-barrier covered SGLT2 (ST rather than PA). Generic dapagliflozin is covered but PA-restricted. [Strength 2026-11-04: list names no strength (\"Not printed on formulary (standard label dosing)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "noCoveredAgent": false,
       "sourceIds": [
         "amerihealth-caritas-dc-newtopics-2026-10"
@@ -1007,20 +1009,22 @@
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
           ]
-        },
+        }
+      ],
+      "paRequired": [
         {
           "drug": "alogliptin-metformin hcl combination tablets (12.5-500, 12.5-1000 mg)",
-          "note": "Tier 1, ST; PA** -- DPP-4/metformin combination, step therapy and PA-if-step-not-met apply to the combination product itself",
+          "outcome": "pa",
+          "reason": "Tier 1, step therapy; PA required if the step is not met",
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "tier": "Tier 1 - Generic Drugs ($)",
       "verification": "verified",
-      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 103 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, BIGUANIDE, lists verbatim: metformin hcl tab 500mg (Tier 1, blank Requirements), metformin hcl tab 850mg (Tier 1, '$0 copay for members age 35-70 for prevention of diabetes'), metformin hcl tab 1000mg (Tier 1, blank), and metformin hcl tab er 24hr 500mg/750mg (Tier 1, blank) -- no PA, ST, or QL applies to plain metformin at any strength or release formulation. Selected metformin hcl 500mg IR as the preferred agent as the guideline-standard starting dose/formulation. The metformin-containing combination products (glipizide-metformin, pioglitazone-metformin) are also Tier 1 with no restriction; the alogliptin-metformin combination carries 'ST; PA**' (step therapy, with PA applying if step is not met) per its own line -- this restriction applies to the DPP-4 component of that combination product, not to metformin itself. Confirmed by full-document case-insensitive search that no brand name (Glucophage, Glucophage XR, Fortamet, Glumetza, Riomet) appears anywhere in the document -- fully generic-substituted class with zero brand presence and no molecule/dose absent from the formulary, so paRequired is empty. No class-wide step-therapy applies to metformin monotherapy itself; no BOGL language found near this section. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).]",
+      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 103 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, BIGUANIDE, lists verbatim: metformin hcl tab 500mg (Tier 1, blank Requirements), metformin hcl tab 850mg (Tier 1, '$0 copay for members age 35-70 for prevention of diabetes'), metformin hcl tab 1000mg (Tier 1, blank), and metformin hcl tab er 24hr 500mg/750mg (Tier 1, blank) -- no PA, ST, or QL applies to plain metformin at any strength or release formulation. Selected metformin hcl 500mg IR as the preferred agent as the guideline-standard starting dose/formulation. The metformin-containing combination products (glipizide-metformin, pioglitazone-metformin) are also Tier 1 with no restriction; the alogliptin-metformin combination carries 'ST; PA**' (step therapy, with PA applying if step is not met) per its own line -- this restriction applies to the DPP-4 component of that combination product, not to metformin itself. Confirmed by full-document case-insensitive search that no brand name (Glucophage, Glucophage XR, Fortamet, Glumetza, Riomet) appears anywhere in the document -- fully generic-substituted class with zero brand presence and no molecule/dose absent from the formulary, so paRequired is empty. No class-wide step-therapy applies to metformin monotherapy itself; no BOGL language found near this section. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "carefirst-diabetes-source-2026-07-07"
       ],
@@ -1048,27 +1052,6 @@
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
-        {
-          "drug": "MOUNJARO (tirzepatide) 2.5/5/7.5/10/12.5/15 mg/0.5ml",
-          "note": "Tier 2, brand, PA required; QL (4 pens every 28 days) -- covered dual GIP/GLP-1 agonist, higher tier and PA but not excluded",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "OZEMPIC (semaglutide) 2mg/4mg/8mg per 3ml",
-          "note": "Tier 2, brand, PA required; QL (3 mL every 28 days) -- covered, higher tier and PA but not excluded",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "TRULICITY (dulaglutide) 0.75/1.5/3/4.5 mg per 0.5ml",
-          "note": "Tier 2, brand, PA required; QL (4 pens every 28 days) -- covered, higher tier and PA but not excluded",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        },
         {
           "drug": "SOLIQUA (insulin glargine/lixisenatide combination) 100/33",
           "note": "Tier 2, brand, no PA listed -- GLP-1/basal insulin combination product",
@@ -1140,12 +1123,36 @@
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "OZEMPIC (semaglutide) 2mg/4mg/8mg per 3ml",
+          "outcome": "pa",
+          "reason": "Tier 2, brand, PA required; QL (3 mL every 28 days)",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "MOUNJARO (tirzepatide) 2.5/5/7.5/10/12.5/15 mg/0.5ml",
+          "outcome": "pa",
+          "reason": "Tier 2, brand, PA required; QL (4 pens every 28 days)",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRULICITY (dulaglutide) 0.75/1.5/3/4.5 mg per 0.5ml",
+          "outcome": "pa",
+          "reason": "Tier 2, brand, PA required; QL (4 pens every 28 days)",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 1 - Generic Drugs ($) for generic liraglutide; Tier 2 - Preferred Brand Drugs ($$) for Mounjaro, Ozempic, and Trulicity",
       "verification": "verified",
-      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 104 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, INCRETIN MIMETIC AGENTS, lists verbatim: liraglutide soln pen-injector 18mg/3ml (Tier 1, 'PA, QL (3 pens every 30 days)'), MOUNJARO INJ all six strengths (Tier 2, 'PA, QL (4 pens every 28 days)'), OZEMPIC INJ all three strengths (Tier 2, 'PA, QL (3 mL every 28 days)'), and TRULICITY INJ all four strengths (Tier 2, 'PA, QL (4 pens every 28 days)') -- PA applies even to the Tier 1 generic liraglutide, so this class carries a PA requirement on the preferred agent itself, captured in preferredRestriction. The ANTIDIABETICS, INCRETIN MIMETIC COMBINATION AGENTS subsection immediately below lists SOLIQUA and XULTOPHY (both Tier 2, blank Requirements column -- no PA noted for the combination products themselves). Selected generic liraglutide as the preferred agent since it is the only Tier 1 option in the class, despite carrying its own PA requirement -- this is captured explicitly in preferredRestriction per the task instructions. Confirmed by full-document case-insensitive search that Rybelsus, Wegovy, Zepbound, Victoza, Saxenda, Byetta, and Bydureon do not appear anywhere in the 235-page text; separately confirmed no 'weight loss', 'anti-obesity', or 'obesity agents' section header exists anywhere in the document, meaning CareFirst's Exchange formulary does not cover any anti-obesity-indicated GLP-1/GIP product at all (a hard exclusion, not a brand-vs-generic substitution). No class-wide step-therapy language found; no BOGL note applies since there is no generic-of-a-brand relationship being reversed here (liraglutide is itself the generic). [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).]",
+      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 104 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, INCRETIN MIMETIC AGENTS, lists verbatim: liraglutide soln pen-injector 18mg/3ml (Tier 1, 'PA, QL (3 pens every 30 days)'), MOUNJARO INJ all six strengths (Tier 2, 'PA, QL (4 pens every 28 days)'), OZEMPIC INJ all three strengths (Tier 2, 'PA, QL (3 mL every 28 days)'), and TRULICITY INJ all four strengths (Tier 2, 'PA, QL (4 pens every 28 days)') -- PA applies even to the Tier 1 generic liraglutide, so this class carries a PA requirement on the preferred agent itself, captured in preferredRestriction. The ANTIDIABETICS, INCRETIN MIMETIC COMBINATION AGENTS subsection immediately below lists SOLIQUA and XULTOPHY (both Tier 2, blank Requirements column -- no PA noted for the combination products themselves). Selected generic liraglutide as the preferred agent since it is the only Tier 1 option in the class, despite carrying its own PA requirement -- this is captured explicitly in preferredRestriction per the task instructions. Confirmed by full-document case-insensitive search that Rybelsus, Wegovy, Zepbound, Victoza, Saxenda, Byetta, and Bydureon do not appear anywhere in the 235-page text; separately confirmed no 'weight loss', 'anti-obesity', or 'obesity agents' section header exists anywhere in the document, meaning CareFirst's Exchange formulary does not cover any anti-obesity-indicated GLP-1/GIP product at all (a hard exclusion, not a brand-vs-generic substitution). No class-wide step-therapy language found; no BOGL note applies since there is no generic-of-a-brand relationship being reversed here (liraglutide is itself the generic). [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "carefirst-diabetes-source-2026-07-07"
       ],
@@ -1172,29 +1179,7 @@
       "preferredRestriction": "ST; PA** (PA applies if step therapy is not met); indicated for Diabetes and Heart Failure",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "JARDIANCE 25mg",
-          "note": "Tier 2, ST; PA** -- higher-dose strength, same restriction profile as 10mg",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "GLYXAMBI (empagliflozin/linagliptin combination) 10-5, 25-5 mg",
-          "note": "Tier 2, ST; PA** -- SGLT2/DPP-4 combination, still covered under the same step-therapy criterion",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "SYNJARDY / SYNJARDY XR (empagliflozin/metformin combination) various strengths",
-          "note": "Tier 2, ST; PA** -- SGLT2/metformin combination, still covered under the same step-therapy criterion",
-          "sourceIds": [
-            "carefirst-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Farxiga (dapagliflozin)",
@@ -1235,12 +1220,36 @@
           "sourceIds": [
             "carefirst-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "JARDIANCE 25mg",
+          "outcome": "pa",
+          "reason": "Tier 2; step therapy, with PA required if the step is not met",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "GLYXAMBI (empagliflozin/linagliptin combination) 10-5, 25-5 mg",
+          "outcome": "pa",
+          "reason": "Tier 2; step therapy, with PA required if the step is not met",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "SYNJARDY / SYNJARDY XR (empagliflozin/metformin combination) various strengths",
+          "outcome": "pa",
+          "reason": "Tier 2; step therapy, with PA required if the step is not met",
+          "sourceIds": [
+            "carefirst-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": "ST noted on Jardiance (and its combination products) itself: 'ST; PA** - PA Applies if Step is Not Met' per the document's own abbreviation legend (page 3), meaning the member must first try a lower-cost, equally effective alternative before Jardiance is covered without PA; if that prior step is not documented, PA becomes mandatory.",
       "tier": "Tier 2 - Preferred Brand Drugs ($$)",
       "verification": "verified",
-      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 106 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, SODIUM-GLUCOSE COTRANSPORTER-2 (SGLT2) INHIBITORS, lists verbatim only: 'JARDIANCE TAB 10MG Tier 2 ST; PA**; Indicated for Diabetes and Heart Failure' and 'JARDIANCE TAB 25MG Tier 2 ST; PA**; Indicated for Diabetes and Heart Failure' -- Jardiance is the ONLY SGLT2 monotherapy molecule present in the entire document. The adjacent SGLT2 INHIBITOR COMBINATIONS subsection lists only SYNJARDY/SYNJARDY XR (empagliflozin/metformin, Tier 2, ST;PA**) and the SGLT2/DPP-4 COMBINATIONS subsection lists only GLYXAMBI (empagliflozin/linagliptin, Tier 2, ST;PA**) -- every SGLT2-containing product on this formulary is empagliflozin-based; no dapagliflozin- or canagliflozin- or ertugliflozin-based product of any kind (monotherapy or combination) appears anywhere. Jardiance was selected as the (mandatory, single-option) preferred agent -- there is no Tier 1 generic SGLT2 inhibitor since none is FDA-approved/marketed as generic yet. The restriction is captured on the preferred agent itself (preferredRestriction) since even Jardiance carries ST;PA** per its own line, not just the excluded competitors. Confirmed by full-document case-insensitive search that Farxiga, Invokana, Steglatro, Xigduo, and Qtern do not appear anywhere in the 235-page text -- this is a single-molecule-covered class, an unusually narrow formulary design worth flagging plainly rather than treating as a typical brand/generic pattern. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).]",
+      "verificationNote": "Fetched member.carefirst.com/carefirst-resources/pdf/exchange-formulary-sum7277-2026.pdf via curl and parsed locally with pypdf. Page 1 confirms 'CareFirst Exchange Formulary 2026 ... Last updated 06/01/26'. Page 106 (in-document numbering), under ENDOCRINE AND METABOLIC > ANTIDIABETICS, SODIUM-GLUCOSE COTRANSPORTER-2 (SGLT2) INHIBITORS, lists verbatim only: 'JARDIANCE TAB 10MG Tier 2 ST; PA**; Indicated for Diabetes and Heart Failure' and 'JARDIANCE TAB 25MG Tier 2 ST; PA**; Indicated for Diabetes and Heart Failure' -- Jardiance is the ONLY SGLT2 monotherapy molecule present in the entire document. The adjacent SGLT2 INHIBITOR COMBINATIONS subsection lists only SYNJARDY/SYNJARDY XR (empagliflozin/metformin, Tier 2, ST;PA**) and the SGLT2/DPP-4 COMBINATIONS subsection lists only GLYXAMBI (empagliflozin/linagliptin, Tier 2, ST;PA**) -- every SGLT2-containing product on this formulary is empagliflozin-based; no dapagliflozin- or canagliflozin- or ertugliflozin-based product of any kind (monotherapy or combination) appears anywhere. Jardiance was selected as the (mandatory, single-option) preferred agent -- there is no Tier 1 generic SGLT2 inhibitor since none is FDA-approved/marketed as generic yet. The restriction is captured on the preferred agent itself (preferredRestriction) since even Jardiance carries ST;PA** per its own line, not just the excluded competitors. Confirmed by full-document case-insensitive search that Farxiga, Invokana, Steglatro, Xigduo, and Qtern do not appear anywhere in the 235-page text -- this is a single-molecule-covered class, an unusually narrow formulary design worth flagging plainly rather than treating as a typical brand/generic pattern. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "carefirst-diabetes-source-2026-07-07"
       ],
@@ -1509,15 +1518,7 @@
       "preferredRestriction": "PA required (prior authorization needed even for this class's least-restricted agent)",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "OZEMPIC (semaglutide 0.25 or 0.5 mg/dose only)",
-          "note": "Tier 3, PA required, and only the two lowest starter doses are on formulary (higher maintenance doses not listed)",
-          "sourceIds": [
-            "kpmidatlantic-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "liraglutide (Victoza)",
@@ -1587,7 +1588,7 @@
       "stepTherapy": null,
       "tier": "Tier 2 (liraglutide) / Tier 3 (Ozempic) - both require PA",
       "verification": "verified",
-      "verificationNote": "Read from page 32 ('DIABETIC AGENTS') of the KP Mid-Atlantic Marketplace Formulary, last update 04/07/2026: 'liraglutide 2 PA' and 'OZEMPIC (0.25 OR 0.5 MG/DOSE) 3 PA' are the only GLP-1 receptor agonist entries found anywhere in the document. Targeted searches for 'SEMAGLUTIDE' (as a bare generic term), 'RYBELSUS', 'WEGOVY', 'TRULICITY', 'MOUNJARO', 'ZEPBOUND', 'VICTOZA' (brand), and 'BYETTA' each returned zero matches in the full 47-page text, confirming this GLP-1 class is unusually restricted on this formulary — no full-dose semaglutide, no dulaglutide, no tirzepatide in any form, and even the two agents present (Ozempic starter doses, liraglutide) both carry PA. This is a materially narrower GLP-1 offering than typical commercial formularies and is called out here as verified-but-notable rather than assumed to be a parsing gap. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).]",
+      "verificationNote": "Read from page 32 ('DIABETIC AGENTS') of the KP Mid-Atlantic Marketplace Formulary, last update 04/07/2026: 'liraglutide 2 PA' and 'OZEMPIC (0.25 OR 0.5 MG/DOSE) 3 PA' are the only GLP-1 receptor agonist entries found anywhere in the document. Targeted searches for 'SEMAGLUTIDE' (as a bare generic term), 'RYBELSUS', 'WEGOVY', 'TRULICITY', 'MOUNJARO', 'ZEPBOUND', 'VICTOZA' (brand), and 'BYETTA' each returned zero matches in the full 47-page text, confirming this GLP-1 class is unusually restricted on this formulary — no full-dose semaglutide, no dulaglutide, no tirzepatide in any form, and even the two agents present (Ozempic starter doses, liraglutide) both carry PA. This is a materially narrower GLP-1 offering than typical commercial formularies and is called out here as verified-but-notable rather than assumed to be a parsing gap. [Reused 2026-10-21 for DC: same document as the MD guide (the CareFirst exchange formulary and the Kaiser Mid-Atlantic marketplace formulary cover DC, MD and VA).] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "kpmidatlantic-diabetes-source-2026-07-07"
       ],

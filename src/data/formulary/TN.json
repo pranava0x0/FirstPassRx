@@ -173,13 +173,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Xopenex HFA (levalbuterol)",
-              "note": "Preferred column, PA and QL (PDL p.74)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -228,11 +221,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-inhalers-2026-10"
               ]
+            },
+            {
+              "drug": "Xopenex HFA (levalbuterol)",
+              "outcome": "pa",
+              "reason": "Preferred column, PA and QL (PDL p.74)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.]",
+          "verificationNote": "Read PDL pp.74-75 (layout mode). Preferred albuterol HFA carries QL only, no PA. Strength and sig are standard label dosing; the PDL prints neither. Quantity limit not stated in PDL text beyond 'QL'. [Sonnet check 2026-10-21: Xopenex HFA is printed in the Preferred column with PA, QL (p.74); moved from paRequired to alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -291,20 +292,6 @@
               ]
             },
             {
-              "drug": "Alvesco (ciclesonide)",
-              "note": "Preferred, PA and QL (PDL p.75)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Pulmicort Respules (budesonide)",
-              "note": "Preferred, PA and QL (PDL p.75)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Budesonide inhalation suspension",
               "note": "Preferred, PA for age over 8 and QL (PDL p.75)",
               "sourceIds": [
@@ -342,11 +329,27 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-inhalers-2026-10"
               ]
+            },
+            {
+              "drug": "Alvesco (ciclesonide)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.75)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Pulmicort Respules (budesonide)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.75)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics.",
+          "verificationNote": "Read PDL p.75. Preferred ICS list has no PA on fluticasone HFA. Sig is standard label dosing (not printed). Two ICS brands are preferred alongside generics. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -567,20 +570,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Breztri Aerosphere (triple therapy)",
-              "note": "Preferred, PA and QL; combination (PDL p.74)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Trelegy Ellipta (triple therapy)",
-              "note": "Preferred, PA and QL; combination (PDL p.74)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -742,11 +731,27 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-inhalers-2026-10"
               ]
+            },
+            {
+              "drug": "Breztri Aerosphere (triple therapy)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL; combination (PDL p.74)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Trelegy Ellipta (triple therapy)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL; combination (PDL p.74)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "partial",
-          "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.]",
+          "verificationNote": "Read PDL p.74. LAMA class is COPD-indicated per taxonomy; no LAMA-only product is labeled for asthma. Preferred LAMA is Spiriva HandiHaler capsule (QL only). Excluded ipratropium and Combivent (SAMA-containing, not LAMA). Sig is standard label dosing. [Sonnet check 2026-10-21: boglActive set false: TennCare is a mandatory generic program (PDL p.1) and a brand outranks its generic only if on the Branded Drugs Classified as Generics list, which is not in the PDL and could not be retrieved from the OptumRx TennCare site. The PDL itself prefers the brand and lists the generic with PA/NP, and the criteria document calls it the preferred brand, so the brand stays as the pick. Confirm the list before any BOGL claim.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -1314,13 +1319,6 @@
               "sourceIds": [
                 "uhc-md-inhalers-source-2026-07-07"
               ]
-            },
-            {
-              "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
-              "note": "Marked \"E\" with QL -- listed in class but PA-eligible",
-              "sourceIds": [
-                "uhc-md-inhalers-source-2026-07-07"
-              ]
             }
           ],
           "paRequired": [
@@ -1363,12 +1361,20 @@
               "sourceIds": [
                 "uhc-md-inhalers-source-2026-07-07"
               ]
+            },
+            {
+              "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
+              "outcome": "pa",
+              "reason": "Marked \"E\" with QL: may be excluded from coverage or subject to PA",
+              "sourceIds": [
+                "uhc-md-inhalers-source-2026-07-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat]",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
@@ -2059,13 +2065,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Norethindrone acetate",
-              "note": "Preferred, PA required (PDL p.50)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -2084,11 +2083,19 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Norethindrone acetate",
+              "outcome": "pa",
+              "reason": "Preferred, PA required (PDL p.50)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.50. Generic progesterone is preferred with no marker; Prometrium brand is listed non-preferred. Dose is standard label dosing, not printed in PDL. Megestrol excluded (not an endometrial-protection agent). PDL section header says gender-dysphoria use is subject to PA review; no PA is printed for menopause use.",
+          "verificationNote": "Read PDL p.50. Generic progesterone is preferred with no marker; Prometrium brand is listed non-preferred. Dose is standard label dosing, not printed in PDL. Megestrol excluded (not an endometrial-protection agent). PDL section header says gender-dysphoria use is subject to PA review; no PA is printed for menopause use. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -4362,15 +4369,7 @@
           "boglNote": null,
           "noCoveredAgent": false,
           "tier": "Preferred (PDL is binary; no tier stated)",
-          "alternatives": [
-            {
-              "drug": "Mounjaro (tirzepatide)",
-              "note": "Preferred, PA and QL (PDL p.49)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "exenatide injection",
@@ -4498,11 +4497,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-glp1-2026-10"
               ]
+            },
+            {
+              "drug": "Mounjaro (tirzepatide)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.49)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.49. Diabetes-labeled GLP-1s only. Wegovy and Zepbound are weight-loss products and are scored in aom-glp1, not here. All preferred GLP-1s need PA. Ozempic chosen as the first-listed preferred agent with no generic. Sig is standard label dosing. [Sonnet check 2026-10-21: removed 1 fixed-dose combination products from single-agent alternatives.]",
+          "verificationNote": "Read PDL p.49. Diabetes-labeled GLP-1s only. Wegovy and Zepbound are weight-loss products and are scored in aom-glp1, not here. All preferred GLP-1s need PA. Ozempic chosen as the first-listed preferred agent with no generic. Sig is standard label dosing. [Sonnet check 2026-10-21: removed 1 fixed-dose combination products from single-agent alternatives.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -5420,41 +5427,6 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "TRULICITY (dulaglutide)",
-              "note": "Tier 2, PA required, quantity limit -- covered alternative GLP-1",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
-              "note": "Tier 2, PA required, quantity limit -- covered dual-agonist alternative",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "RYBELSUS (oral semaglutide)",
-              "note": "Tier 2, PA required, quantity limit -- covered oral GLP-1 alternative",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "liraglutide solution pen-injector 18mg/3ml (2-pack)",
-              "note": "Tier 2, PA required, quantity limit -- covered generic-class GLP-1 alternative",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "liraglutide solution pen-injector 18mg/3ml (3-pack)",
-              "note": "Tier 3, PA required, quantity limit -- covered but higher cost-share pack size",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
-            {
               "drug": "SOLIQUA (insulin glargine-lixisenatide combo)",
               "note": "Tier 2, quantity limit -- covered combination product containing a GLP-1 component",
               "sourceIds": [
@@ -5470,12 +5442,52 @@
               "sourceIds": [
                 "uhc-md-diabetes-source-2026-07-07"
               ]
+            },
+            {
+              "drug": "TRULICITY (dulaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "liraglutide solution pen-injector 18mg/3ml (3-pack)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA required, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "MOUNJARO (tirzepatide, dual GIP/GLP-1 agonist)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "liraglutide solution pen-injector 18mg/3ml (2-pack)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
+            },
+            {
+              "drug": "RYBELSUS (oral semaglutide)",
+              "outcome": "pa",
+              "reason": "Tier 2, PA required, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
             }
           ],
           "stepTherapy": null,
           "tier": "Tier 2 (mid-range member cost) for Ozempic and all GLP-1 class members",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'OZEMPIC 2 PA, QL' (page 31), 'TRULICITY 2 PA, QL' (page 31), 'MOUNJARO 2 PA, QL' (page 31), 'RYBELSUS 2 PA, QL' (page 31), 'liraglutide solution pen-injector 18 mg/3ml subcutaneous 2 PA, QL (2-pack)' and '...3 PA, QL (3-pack)' (page 31), 'BYDUREON BCISE AUTOINJECTOR SUBCUTANEOUS AUTO-INJECTOR 2 MG/0.85ML 2 PA, QL' (page 30), 'SOLIQUA 2 QL' (page 31). Every GLP-1 agent on this PDL requires PA regardless of tier -- this is a class-wide pattern, not specific to non-preferred agents, so Ozempic was selected as the preferred/most commonly first-line agent per current ADA/clinical guidance, all sitting at the same Tier 2 with the same PA+QL restriction profile. No agent in this class is PA-free on this PDL. Sig reflects standard Ozempic FDA-label dose-titration schedule, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded]",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'OZEMPIC 2 PA, QL' (page 31), 'TRULICITY 2 PA, QL' (page 31), 'MOUNJARO 2 PA, QL' (page 31), 'RYBELSUS 2 PA, QL' (page 31), 'liraglutide solution pen-injector 18 mg/3ml subcutaneous 2 PA, QL (2-pack)' and '...3 PA, QL (3-pack)' (page 31), 'BYDUREON BCISE AUTOINJECTOR SUBCUTANEOUS AUTO-INJECTOR 2 MG/0.85ML 2 PA, QL' (page 30), 'SOLIQUA 2 QL' (page 31). Every GLP-1 agent on this PDL requires PA regardless of tier -- this is a class-wide pattern, not specific to non-preferred agents, so Ozempic was selected as the preferred/most commonly first-line agent per current ADA/clinical guidance, all sitting at the same Tier 2 with the same PA+QL restriction profile. No agent in this class is PA-free on this PDL. Sig reflects standard Ozempic FDA-label dose-titration schedule, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "uhc-md-diabetes-source-2026-07-07"
           ],
@@ -5503,13 +5515,6 @@
           "boglActive": false,
           "boglNote": null,
           "alternatives": [
-            {
-              "drug": "GLYXAMBI (empagliflozin-linagliptin combo)",
-              "note": "Tier 2, step therapy, quantity limit -- covered combination product",
-              "sourceIds": [
-                "uhc-md-diabetes-source-2026-07-07"
-              ]
-            },
             {
               "drug": "SYNJARDY (empagliflozin-metformin combo)",
               "note": "Tier 2, quantity limit -- covered combination product",
@@ -5573,12 +5578,20 @@
               "sourceIds": [
                 "uhc-md-diabetes-source-2026-07-07"
               ]
+            },
+            {
+              "drug": "GLYXAMBI (empagliflozin-linagliptin combo)",
+              "outcome": "step",
+              "reason": "Tier 2, step therapy, quantity limit",
+              "sourceIds": [
+                "uhc-md-diabetes-source-2026-07-07"
+              ]
             }
           ],
           "stepTherapy": "Step therapy (ST) is explicitly required for dapagliflozin-based products (Farxiga and its generics, Xigduo XR) and for Brenzavvy -- members must generally try Jardiance (empagliflozin) first before these agents are approved.",
           "tier": "Tier 2 (mid-range member cost) for Jardiance, no PA",
           "verification": "verified",
-          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'JARDIANCE 2 QL' (page 31) with no PA or ST symbol, in contrast to 'FARXIGA E ST, QL' (page 30), 'DAPAGLIFLOZIN PRO-METFORMIN ER E ST, QL' (page 30), 'DAPAGLIFLOZIN PROPANEDIOL E ST, QL' (page 30), 'INVOKANA E ST, QL' (page 31), 'XIGDUO XR E ST, QL' (page 31), and 'BRENZAVVY 3 ST, QL' (page 30). 'GLYXAMBI 2 ST, QL' (page 31) confirms even the empagliflozin combination product carries step therapy, distinguishing it from empagliflozin monotherapy (Jardiance) which is the only clean, PA/ST-free option in the class. 'SYNJARDY 2 QL' and 'SYNJARDY XR 2 QL' (page 31) confirmed as clean-covered empagliflozin combinations. Sig reflects standard Jardiance FDA-label dosing, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded]",
+          "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 30-31 (Diabetes - Non-Insulin Agents). Confirmed: 'JARDIANCE 2 QL' (page 31) with no PA or ST symbol, in contrast to 'FARXIGA E ST, QL' (page 30), 'DAPAGLIFLOZIN PRO-METFORMIN ER E ST, QL' (page 30), 'DAPAGLIFLOZIN PROPANEDIOL E ST, QL' (page 30), 'INVOKANA E ST, QL' (page 31), 'XIGDUO XR E ST, QL' (page 31), and 'BRENZAVVY 3 ST, QL' (page 30). 'GLYXAMBI 2 ST, QL' (page 31) confirms even the empagliflozin combination product carries step therapy, distinguishing it from empagliflozin monotherapy (Jardiance) which is the only clean, PA/ST-free option in the class. 'SYNJARDY 2 QL' and 'SYNJARDY XR 2 QL' (page 31) confirmed as clean-covered empagliflozin combinations. Sig reflects standard Jardiance FDA-label dosing, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "uhc-md-diabetes-source-2026-07-07"
           ],
@@ -6223,13 +6236,6 @@
               ]
             },
             {
-              "drug": "Diclofenac 2% solution",
-              "note": "Preferred, PA required (PDL p.4)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
               "drug": "Ketorolac tablets",
               "note": "Preferred, QL only (PDL p.4)",
               "sourceIds": [
@@ -6781,11 +6787,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-nsaids-2026-10"
               ]
+            },
+            {
+              "drug": "Diclofenac 2% solution",
+              "outcome": "pa",
+              "reason": "Preferred, PA required (PDL p.4)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.4 (NSAIDs; layout mode). Meloxicam tablets preferred with no marker. Sig and strength are standard label dosing, not printed. Combination NSAID/anti-ulcer products (p.4) excluded.",
+          "verificationNote": "Read PDL p.4 (NSAIDs; layout mode). Meloxicam tablets preferred with no marker. Sig and strength are standard label dosing, not printed. Combination NSAID/anti-ulcer products (p.4) excluded. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -8099,15 +8113,7 @@
           "preferredRestriction": "Prior authorization is required for every denosumab product, including the preferred Prolia and Stoboclo, per UHC's Commercial Medical Benefit Drug Policy for Denosumab (Policy 2026D0068T, effective 7/1/2026 -- this is a national commercial policy with no state-specific carve-out). Initial authorization is limited to 12 months at a time and requires: diagnosis of osteoporosis (or glucocorticoid-induced osteoporosis), patient at high risk of fracture (history of osteoporotic fracture, multiple risk factors, or failure/intolerance of other available therapy), and FDA-labeled dosing. Reauthorization requires documented positive clinical response, also capped at 12 months per approval.",
           "boglActive": false,
           "boglNote": "Prolia (denosumab) and its FDA-approved biosimilar Stoboclo (denosumab-bmwo) are both named as the co-preferred denosumab products in this policy -- this is not a brand-over-generic scenario since the branded originator (Prolia) is itself one of the two preferred options, on equal footing with its biosimilar.",
-          "alternatives": [
-            {
-              "drug": "Stoboclo (denosumab-bmwo biosimilar)",
-              "note": "Co-preferred with Prolia; same PA criteria and 12-month authorization period",
-              "sourceIds": [
-                "uhc-md-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Jubbonti (denosumab-bbdz biosimilar) and any other non-preferred FDA-approved denosumab product",
@@ -8156,12 +8162,20 @@
               "sourceIds": [
                 "uhc-md-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "Stoboclo (denosumab-bmwo biosimilar)",
+              "outcome": "pa",
+              "reason": "Co-preferred with Prolia; same PA criteria and 12-month authorization period",
+              "sourceIds": [
+                "uhc-md-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred denosumab products (Jubbonti and other biosimilars outside Prolia/Stoboclo) require documented failure/inadequate response or intolerance to Prolia AND Stoboclo before approval -- see paRequired detail above.",
           "tier": null,
           "verification": "verified",
-          "verificationNote": "This drug class is entirely absent from the pharmacy PDL that was the assigned starting source -- a full-document keyword search for 'denosumab' and 'prolia' across all 80 pages of the 2026 Prescription Drug List (fetched directly at the assigned URL; WebFetch's own summarizer returned only a 'corrupted/encoded' message, but the raw PDF bytes it had already saved were read in full with PyMuPDF) returned zero hits, consistent with the PDL's own stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed), and a full-document search for 'maryland' returned zero hits, confirming no MD carve-out language exists anywhere in that document. Per WebSearch, located and fetched UHC's actual 'Denosumab' UnitedHealthcare Commercial Medical Benefit Drug Policy PDF at https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/denosumab-prolia-xgeva.pdf (again via WebFetch's saved raw bytes, opened directly with PyMuPDF). Page 1 confirms verbatim: 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Denosumab, Policy Number: 2026D0068T, Effective Date: July 1, 2026.' Page 2 reads verbatim: 'Prolia and Stoboclo are the preferred denosumab products' and 'members already on Jubbonti or other non-preferred denosumab products will be required to change therapy to Prolia or Stoboclo unless they meet the criteria in this section,' followed by the exact non-preferred-product criteria quoted above (both eligibility paths read verbatim from the Preferred Product Criteria section). The Diagnosis-Specific Criteria section confirms verbatim the 12-month initial-authorization and reauthorization limits and the high-fracture-risk definition. The document names no state carve-out other than CT, NJ and NY. The representative 60mg/6-month dosing is standard FDA-label information for Prolia, not stated in the policy document itself. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: denosumab has biosimilars, not a generic]",
+          "verificationNote": "This drug class is entirely absent from the pharmacy PDL that was the assigned starting source -- a full-document keyword search for 'denosumab' and 'prolia' across all 80 pages of the 2026 Prescription Drug List (fetched directly at the assigned URL; WebFetch's own summarizer returned only a 'corrupted/encoded' message, but the raw PDF bytes it had already saved were read in full with PyMuPDF) returned zero hits, consistent with the PDL's own stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed), and a full-document search for 'maryland' returned zero hits, confirming no MD carve-out language exists anywhere in that document. Per WebSearch, located and fetched UHC's actual 'Denosumab' UnitedHealthcare Commercial Medical Benefit Drug Policy PDF at https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/denosumab-prolia-xgeva.pdf (again via WebFetch's saved raw bytes, opened directly with PyMuPDF). Page 1 confirms verbatim: 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Denosumab, Policy Number: 2026D0068T, Effective Date: July 1, 2026.' Page 2 reads verbatim: 'Prolia and Stoboclo are the preferred denosumab products' and 'members already on Jubbonti or other non-preferred denosumab products will be required to change therapy to Prolia or Stoboclo unless they meet the criteria in this section,' followed by the exact non-preferred-product criteria quoted above (both eligibility paths read verbatim from the Preferred Product Criteria section). The Diagnosis-Specific Criteria section confirms verbatim the 12-month initial-authorization and reauthorization limits and the high-fracture-risk definition. The document names no state carve-out other than CT, NJ and NY. The representative 60mg/6-month dosing is standard FDA-label information for Prolia, not stated in the policy document itself. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "uhc-md-osteoporosis-source-2026-07"
           ],
@@ -8188,15 +8202,7 @@
           "preferredRestriction": "Prior authorization plus specialty pharmacy dispensing required even for TYMLOS, despite its Tier 3 placement on the PDL (flags 'PA, SP'). Per UHC's dedicated Tymlos Prior Authorization/Notification program (2025 P 1222-11, effective 12/1/2025 -- a national commercial pharmacy program with no state-specific carve-out), approval requires a diagnosis of postmenopausal (or male) osteoporosis AND either high fracture risk (recent fracture, multiple risk factors, very low T-score, high fall risk, or high FRAX score) OR documented failure/intolerance/contraindication to another osteoporosis therapy. Cumulative lifetime use is capped at 2 years (24 months) across ALL parathyroid hormone analogs combined (abaloparatide + teriparatide), per UHC policy and AACE/ACE and Endocrine Society guidance cited in the same document.",
           "boglActive": false,
           "boglNote": null,
-          "alternatives": [
-            {
-              "drug": "teriparatide (Bonsity, brand)",
-              "note": "Tier 3, PA, SP -- same restriction tier as Tymlos; approved under UHC's parallel teriparatide PA program (2025 P 1033-17, eff 11/1/2025); shares the same 24-month lifetime cap across all parathyroid hormone analogs",
-              "sourceIds": [
-                "uhc-md-osteoporosis-source-2026-07"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "FORTEO (brand teriparatide)",
@@ -8221,12 +8227,20 @@
               "sourceIds": [
                 "uhc-md-osteoporosis-source-2026-07"
               ]
+            },
+            {
+              "drug": "teriparatide (Bonsity, brand)",
+              "outcome": "pa",
+              "reason": "Tier 3, PA required (specialty), under UHC's teriparatide PA program (2025 P 1033-17, eff 11/1/2025); 24-month lifetime cap across parathyroid hormone analogs",
+              "sourceIds": [
+                "uhc-md-osteoporosis-source-2026-07"
+              ]
             }
           ],
           "stepTherapy": "None of the anabolic agents in this class require a strict 'must-fail-bisphosphonate-first' step. PA criteria for both the teriparatide-group program and the Tymlos program accept EITHER a high-fracture-risk clinical profile (recent fracture, multiple risk factors, very low T-score, high fall risk, high FRAX score) OR documented failure/intolerance/contraindication to another osteoporosis therapy (e.g., alendronate, denosumab, risedronate, zoledronate) -- either path satisfies the medical-necessity criterion, so it functions as medical-necessity gating rather than mandatory sequential step therapy.",
           "tier": "Tier 3 - highest tier among agents actually listed on the pharmacy PDL for this class, plus PA and Specialty Pharmacy (SP) required (abaloparatide/TYMLOS)",
           "verification": "verified",
-          "verificationNote": "Read the PDL's osteoporosis section directly (page footer '44', 0-indexed page 43; fetched at the assigned URL via WebFetch's saved raw PDF bytes, opened with PyMuPDF since the tool's own extraction returned only a 'corrupted/encoded' summary): TYMLOS (Tier 3, PA, SP), BONSITY (Tier 3, PA, SP), FORTEO (E, PA, SP), and generic 'teriparatide solution pen-injector 560mcg/2.24ml subcutaneous' (E, PA, SP) -- all four verbatim from the table. A full-document search for 'maryland' in the PDL returned zero hits, confirming no MD carve-out exists; because the FORTEO and generic-teriparatide lines carry an explicit 'PA' flag (not a bare 'E'), the national PA requirement applies in Tennessee the same as everywhere else -- unlike the bare-'E' items in the oral-bisphosphonate and SERM classes, these are PA-eligible rather than non-formulary. Romosozumab/Evenity does not appear anywhere in the 80-page PDL (zero keyword hits for 'romosozumab' or 'evenity'), consistent with the PDL's stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed); confirmed via WebSearch + WebFetch (again reading saved raw bytes with PyMuPDF) that Evenity is instead governed by a dedicated 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Evenity (Romosozumab-Aqqg), Policy Number: 2025D0080L, Effective Date: December 1, 2025' -- a national commercial policy with zero hits for 'maryland' in its own text. Also fetched and read UHC's dedicated Tymlos PA/Notification document ('2025 P 1222-11', Effective 12/1/2025, at https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/drugs-pharmacy/commercial/r-z/PA-Notification-Tymlos.pdf) and the combined Bonsity/Forteo/Teriparatide-Injection PA/Notification document ('2025 P 1033-17', Effective 11/1/2025, at https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/drugs-pharmacy/commercial/a-g/PA-Notification-Forteo-Bonsity.pdf) directly -- both confirm verbatim the coverage-criteria structure (high fracture risk OR prior therapy failure, 2-year/24-month cumulative lifetime cap across all parathyroid hormone analogs) quoted above. TYMLOS was selected over Bonsity as the single class-level preferred agent because, on the PDL, abaloparatide has one clean Tier-3 listing while teriparatide is split across three entries (Forteo-E, Bonsity-Tier3, generic-E) with no explicit 'preferred' label distinguishing Bonsity from Tymlos in either the PDL or the two dedicated PA-notification documents -- this pick is a judgment call given the genuine near-tie in restriction level between Bonsity and Tymlos, disclosed here rather than presented as an unambiguous single preferred agent. The representative 80mcg/daily Tymlos dosing is standard FDA-label information, not stated in the UHC documents themselves. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded]",
+          "verificationNote": "Read the PDL's osteoporosis section directly (page footer '44', 0-indexed page 43; fetched at the assigned URL via WebFetch's saved raw PDF bytes, opened with PyMuPDF since the tool's own extraction returned only a 'corrupted/encoded' summary): TYMLOS (Tier 3, PA, SP), BONSITY (Tier 3, PA, SP), FORTEO (E, PA, SP), and generic 'teriparatide solution pen-injector 560mcg/2.24ml subcutaneous' (E, PA, SP) -- all four verbatim from the table. A full-document search for 'maryland' in the PDL returned zero hits, confirming no MD carve-out exists; because the FORTEO and generic-teriparatide lines carry an explicit 'PA' flag (not a bare 'E'), the national PA requirement applies in Tennessee the same as everywhere else -- unlike the bare-'E' items in the oral-bisphosphonate and SERM classes, these are PA-eligible rather than non-formulary. Romosozumab/Evenity does not appear anywhere in the 80-page PDL (zero keyword hits for 'romosozumab' or 'evenity'), consistent with the PDL's stated scope exclusion for physician-office-administered drugs (page 3, 0-indexed); confirmed via WebSearch + WebFetch (again reading saved raw bytes with PyMuPDF) that Evenity is instead governed by a dedicated 'UnitedHealthcare Commercial Medical Benefit Drug Policy, Evenity (Romosozumab-Aqqg), Policy Number: 2025D0080L, Effective Date: December 1, 2025' -- a national commercial policy with zero hits for 'maryland' in its own text. Also fetched and read UHC's dedicated Tymlos PA/Notification document ('2025 P 1222-11', Effective 12/1/2025, at https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/drugs-pharmacy/commercial/r-z/PA-Notification-Tymlos.pdf) and the combined Bonsity/Forteo/Teriparatide-Injection PA/Notification document ('2025 P 1033-17', Effective 11/1/2025, at https://www.uhcprovider.com/content/dam/provider/docs/public/prior-auth/drugs-pharmacy/commercial/a-g/PA-Notification-Forteo-Bonsity.pdf) directly -- both confirm verbatim the coverage-criteria structure (high fracture risk OR prior therapy failure, 2-year/24-month cumulative lifetime cap across all parathyroid hormone analogs) quoted above. TYMLOS was selected over Bonsity as the single class-level preferred agent because, on the PDL, abaloparatide has one clean Tier-3 listing while teriparatide is split across three entries (Forteo-E, Bonsity-Tier3, generic-E) with no explicit 'preferred' label distinguishing Bonsity from Tymlos in either the PDL or the two dedicated PA-notification documents -- this pick is a judgment call given the genuine near-tie in restriction level between Bonsity and Tymlos, disclosed here rather than presented as an unambiguous single preferred agent. The representative 80mcg/daily Tymlos dosing is standard FDA-label information, not stated in the UHC documents themselves. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "uhc-md-osteoporosis-source-2026-07"
           ],
@@ -10183,20 +10197,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Quillichew ER chewables",
-              "note": "Preferred, PA and QL (PDL p.27)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Quillivant XR suspension",
-              "note": "Preferred, PA and QL (PDL p.27)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -10448,11 +10448,27 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-adhd-2026-10"
               ]
+            },
+            {
+              "drug": "Quillichew ER chewables",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.27)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Quillivant XR suspension",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.27)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.27 (layout mode). Every preferred stimulant carries PA for age 21 and older (PDL header note 'PA > 21 years old'; per-row 'PA ≥ 21'). Interpreted as PA applying to age 21 and older; criteria in separate Criteria-PDL, not read. Methylphenidate IR tablets chosen as lowest-cost preferred product. Aptensio XR brand is preferred over generic methylphenidate LA capsules (non-preferred, PA), a brand-over-generic pattern noted here, not on the class pick. Concerta brand non-preferred vs preferred generic OSM, not BOGL. [Sonnet check 2026-10-21: methylphenidate IR tabs line prints PA >=21 only, no QL; corrected preferredRestriction.]",
+          "verificationNote": "Read PDL p.27 (layout mode). Every preferred stimulant carries PA for age 21 and older (PDL header note 'PA > 21 years old'; per-row 'PA ≥ 21'). Interpreted as PA applying to age 21 and older; criteria in separate Criteria-PDL, not read. Methylphenidate IR tablets chosen as lowest-cost preferred product. Aptensio XR brand is preferred over generic methylphenidate LA capsules (non-preferred, PA), a brand-over-generic pattern noted here, not on the class pick. Concerta brand non-preferred vs preferred generic OSM, not BOGL. [Sonnet check 2026-10-21: methylphenidate IR tabs line prints PA >=21 only, no QL; corrected preferredRestriction.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -10890,13 +10906,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Qelbree capsules (viloxazine, brand)",
-              "note": "Preferred, PA and QL (PDL p.27)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -10945,11 +10954,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-adhd-2026-10"
               ]
+            },
+            {
+              "drug": "Qelbree capsules (viloxazine, brand)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.27)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.27 (non-stimulants). Generic atomoxetine preferred with QL only; Strattera brand non-preferred. Sig is standard label dosing, weight-based for children (not printed).",
+          "verificationNote": "Read PDL p.27 (non-stimulants). Generic atomoxetine preferred with QL only; Strattera brand non-preferred. Sig is standard label dosing, weight-based for children (not printed). [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -12042,13 +12059,6 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
-            },
-            {
-              "drug": "Simvastatin 80 mg tablets",
-              "note": "Preferred, PA and QL (PDL p.19)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
             }
           ],
           "paRequired": [
@@ -12231,11 +12241,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-lipids-2026-10"
               ]
+            },
+            {
+              "drug": "Simvastatin 80 mg tablets",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.19)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.19 (statins). Generic atorvastatin preferred with QL only, Lipitor brand non-preferred; not BOGL. Statin/CCB combinations (p.19) excluded. Sig is standard label dosing.",
+          "verificationNote": "Read PDL p.19 (statins). Generic atorvastatin preferred with QL only, Lipitor brand non-preferred; not BOGL. Statin/CCB combinations (p.19) excluded. Sig is standard label dosing. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -12296,20 +12314,6 @@
             {
               "drug": "Prevalite (cholestyramine)",
               "note": "Preferred, no marker (PDL p.18)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Niacin ER tablets",
-              "note": "Preferred, PA required (PDL p.18)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Omega-3 acid ethyl esters capsules",
-              "note": "Preferred, PA required (PDL p.18)",
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
@@ -12586,11 +12590,27 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-lipids-2026-10"
               ]
+            },
+            {
+              "drug": "Niacin ER tablets",
+              "outcome": "pa",
+              "reason": "Preferred, PA required (PDL p.18)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Omega-3 acid ethyl esters capsules",
+              "outcome": "pa",
+              "reason": "Preferred, PA required (PDL p.18)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL pp.17-18. Ezetimibe tablets preferred with QL only. Non-statin oral agents from the class's alternative list are recorded; combinations (ezetimibe/simvastatin, Nexlizet) excluded from the pick.",
+          "verificationNote": "Read PDL pp.17-18. Ezetimibe tablets preferred with QL only. Non-statin oral agents from the class's alternative list are recorded; combinations (ezetimibe/simvastatin, Nexlizet) excluded from the pick. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -13446,15 +13466,7 @@
           "boglNote": null,
           "noCoveredAgent": false,
           "tier": "Preferred (PDL is binary; no tier stated)",
-          "alternatives": [
-            {
-              "drug": "Zepbound single-dose prefilled pen (tirzepatide, weight management)",
-              "note": "Preferred, PA and QL (PDL pp.49, 78)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "liraglutide (weight management) injection (generic of Saxenda)",
@@ -13509,11 +13521,19 @@
               "sourceIds": [
                 "tn-medicaid-newtopics-2026-10"
               ]
+            },
+            {
+              "drug": "Zepbound single-dose prefilled pen (tirzepatide, weight management)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL pp.49, 78)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL pp.49 and 78. Weight-loss coverage is explicitly listed: Wegovy injection and Zepbound single-dose pen are PREFERRED with PA and QL; Saxenda, generic liraglutide (weight), Wegovy tablets and Zepbound KwikPen are non-preferred with PA. Criteria (BMI and comorbidity) live in the separate Criteria-PDL, not read. Sig is standard label dosing.",
+          "verificationNote": "Read PDL pp.49 and 78. Weight-loss coverage is explicitly listed: Wegovy injection and Zepbound single-dose pen are PREFERRED with PA and QL; Saxenda, generic liraglutide (weight), Wegovy tablets and Zepbound KwikPen are non-preferred with PA. Criteria (BMI and comorbidity) live in the separate Criteria-PDL, not read. Sig is standard label dosing. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -14446,15 +14466,7 @@
           "boglNote": null,
           "noCoveredAgent": false,
           "tier": "Preferred (PDL is binary; no tier stated)",
-          "alternatives": [
-            {
-              "drug": "Nurtec ODT (rimegepant)",
-              "note": "Preferred, PA and QL; acute and preventive (PDL p.28)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Zavzpret (zavegepant nasal)",
@@ -14488,11 +14500,19 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-migraine-2026-10"
               ]
+            },
+            {
+              "drug": "Nurtec ODT (rimegepant)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL; acute and preventive (PDL p.28)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.28 (CGRP antagonists; ditan under 5-HT1F). Ubrelvy and Nurtec ODT preferred with PA and QL. Zavzpret and Reyvow are non-preferred with PA. Dose is standard label dosing. Ubrelvy chosen as first-listed acute gepant.",
+          "verificationNote": "Read PDL p.28 (CGRP antagonists; ditan under 5-HT1F). Ubrelvy and Nurtec ODT preferred with PA and QL. Zavzpret and Reyvow are non-preferred with PA. Dose is standard label dosing. Ubrelvy chosen as first-listed acute gepant. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -14530,29 +14550,7 @@
           "boglNote": null,
           "noCoveredAgent": false,
           "tier": "Preferred (PDL is binary; no tier stated)",
-          "alternatives": [
-            {
-              "drug": "Emgality pen and syringe (galcanezumab)",
-              "note": "Preferred, PA and QL (PDL p.28)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Qulipta (atogepant, oral)",
-              "note": "Preferred, PA and QL (PDL p.28)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            },
-            {
-              "drug": "Nurtec ODT (rimegepant)",
-              "note": "Preferred, PA and QL; acute and preventive (PDL p.28)",
-              "sourceIds": [
-                "tn-medicaid-newtopics-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Ajovy (fremanezumab)",
@@ -14569,11 +14567,35 @@
               "criteriaSourceIds": [
                 "tn-medicaid-pa-criteria-migraine-2026-10"
               ]
+            },
+            {
+              "drug": "Emgality pen and syringe (galcanezumab)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.28)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Qulipta (atogepant, oral)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL (PDL p.28)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Nurtec ODT (rimegepant)",
+              "outcome": "pa",
+              "reason": "Preferred, PA and QL; acute and preventive (PDL p.28)",
+              "sourceIds": [
+                "tn-medicaid-newtopics-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Non-preferred agents: trial and failure, contraindication, or intolerance of 2 preferred agents (PDL p.1).",
           "verification": "verified",
-          "verificationNote": "Read PDL p.28 (CGRP). Preferred preventives (Aimovig, Emgality, Qulipta) all need PA and QL; Ajovy non-preferred with PA. Vyepti (eptinezumab, IV) is absent from the PDL text; not scored as covered. Sig is standard label dosing.",
+          "verificationNote": "Read PDL p.28 (CGRP). Preferred preventives (Aimovig, Emgality, Qulipta) all need PA and QL; Ajovy non-preferred with PA. Vyepti (eptinezumab, IV) is absent from the PDL text; not scored as covered. Sig is standard label dosing. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-newtopics-2026-10"
           ],
@@ -18634,13 +18656,6 @@
           "tier": "Preferred Drugs; QL",
           "alternatives": [
             {
-              "drug": "Eucrisa®",
-              "note": "Preferred (PDL p.35): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
               "drug": "pimecrolimus",
               "note": "Preferred (PDL p.35): QL",
               "sourceIds": [
@@ -18704,11 +18719,19 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Eucrisa®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.35): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.35 (Eczema/Topical non-steroid rows) and p.34 (antipsoriatic table). The PDL prints 'tacrolimus QL' without a strength or dosage form; the topical ointment is the only topical tacrolimus product, and 0.03%/0.1% are the labeled strengths (standard label dosing, not printed on PDL). Eucrisa (crisaborole) is preferred but PA-restricted, so it sits in alternatives with the PA note. Zoryve, Opzelura, Vtama and Anzupgo are non-preferred with PA. Criteria-PDL not read.",
+          "verificationNote": "Read from PDL p.35 (Eczema/Topical non-steroid rows) and p.34 (antipsoriatic table). The PDL prints 'tacrolimus QL' without a strength or dosage form; the topical ointment is the only topical tacrolimus product, and 0.03%/0.1% are the labeled strengths (standard label dosing, not printed on PDL). Eucrisa (crisaborole) is preferred but PA-restricted, so it sits in alternatives with the PA note. Zoryve, Opzelura, Vtama and Anzupgo are non-preferred with PA. Criteria-PDL not read. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -18775,34 +18798,6 @@
             {
               "drug": "Finacea® foam",
               "note": "Preferred (PDL p.33): QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "adapalene 0.3% gel (Rx)",
-              "note": "Preferred (PDL p.36): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "adapalene/benzoyl peroxide gel",
-              "note": "Preferred (PDL p.36): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "tazarotene 0.1% cream",
-              "note": "Preferred (PDL p.36): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "tretinoin cream",
-              "note": "Preferred (PDL p.36): PA required, QL",
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
@@ -18920,11 +18915,43 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "adapalene 0.3% gel (Rx)",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.36): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "adapalene/benzoyl peroxide gel",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.36): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "tazarotene 0.1% cream",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.36): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "tretinoin cream",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.36): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Not-preferred agents require trial and failure, contraindication, or intolerance of 2 preferred agents unless otherwise indicated (PDL p.1). Criteria-PDL (PA and step detail) not read.",
           "verification": "verified",
-          "verificationNote": "Read from PDL p.32 (Antibiotics/Anti-acne table), p.33 (azelaic acid gel 15% and Finacea foam) and p.36 (retinoids). Pick: clindamycin/benzoyl peroxide gel, preferred with QL only. The PDL does not print the 1%/5% strength or the sig; those are standard label dosing. Preferred adapalene, adapalene/BPO, tazarotene 0.1% cream and tretinoin cream carry 'PA for age 21 and older' (PDL p.36); they are listed in alternatives with that note. Clascoterone (Winlevi) and dapsone are non-preferred with PA. Trifarotene (Aklief) does not appear on the PDL and is not recorded.",
+          "verificationNote": "Read from PDL p.32 (Antibiotics/Anti-acne table), p.33 (azelaic acid gel 15% and Finacea foam) and p.36 (retinoids). Pick: clindamycin/benzoyl peroxide gel, preferred with QL only. The PDL does not print the 1%/5% strength or the sig; those are standard label dosing. Preferred adapalene, adapalene/BPO, tazarotene 0.1% cream and tretinoin cream carry 'PA for age 21 and older' (PDL p.36); they are listed in alternatives with that note. Clascoterone (Winlevi) and dapsone are non-preferred with PA. Trifarotene (Aklief) does not appear on the PDL and is not recorded. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -18952,43 +18979,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred Drugs; PA, QL",
-          "alternatives": [
-            {
-              "drug": "Rinvoq® ER tabs",
-              "note": "Preferred (PDL p.54): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Rinvoq LQ® soln",
-              "note": "Preferred (PDL p.54): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Adbry® injection",
-              "note": "Preferred (PDL p.57): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Ebglyss® injection",
-              "note": "Preferred (PDL p.57): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Nemluvio® injection",
-              "note": "Preferred (PDL p.57): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Cibinqo® tabs",
@@ -18997,11 +18988,51 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Rinvoq® ER tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.54): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Rinvoq LQ® soln",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.54): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Adbry® injection",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.57): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Ebglyss® injection",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.57): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Nemluvio® injection",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.57): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.57 (Interleukin/allergy biologics table) and p.54 (Rinvoq ER and LQ, preferred with PA, listed as an alternative because the taxonomy assigns it to AD; the PDL does not state the AD indication). Every AD systemic agent on the PDL carries PA and QL; PA criteria are in Criteria-PDL, not read. Sig and 600 mg loading dose are standard label dosing, not printed on the PDL. Olumiant and Xeljanz are JAKs without an AD indication on the taxonomy and are excluded here.",
+          "verificationNote": "Read from PDL p.57 (Interleukin/allergy biologics table) and p.54 (Rinvoq ER and LQ, preferred with PA, listed as an alternative because the taxonomy assigns it to AD; the PDL does not state the AD indication). Every AD systemic agent on the PDL carries PA and QL; PA criteria are in Criteria-PDL, not read. Sig and 600 mg loading dose are standard label dosing, not printed on the PDL. Olumiant and Xeljanz are JAKs without an AD indication on the taxonomy and are excluded here. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -21489,57 +21520,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred Drugs; PA, QL",
-          "alternatives": [
-            {
-              "drug": "adalimumab-fkjp",
-              "note": "Preferred (PDL p.55): PA required",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Amjevita®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Cyltezo®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Enbrel®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Hadlima®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Humira®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Simlandi®",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Abrilada®",
@@ -21644,11 +21625,67 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "adalimumab-fkjp",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Amjevita®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Cyltezo®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Enbrel®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Hadlima®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Humira®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Simlandi®",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.55 (Immunomodulators: TNF Inhibitors). Pick: unbranded adalimumab-adaz, a biosimilar, not an AB-rated generic, so genericAvailable is false; it is the preferred TNF product with PA. Strength and sig are standard label dosing (not printed). Infliximab IV (Remicade-type) does not appear on this PDL; it is provider-administered and falls under the medical benefit per PDL preamble p.1, so it is not recorded as covered or excluded. Erelzi and Eticovo (etanercept biosimilars) and Ebglyss-type agents are not on the PDL. Certolizumab (Cimzia), golimumab (Simponi) and Zymfentra are non-preferred with PA. [Audit 2026-11-29: Removed the exact-label duplicate from alternatives; its existing PA/step barrier, restriction text and all source citations are retained. No new benefit claim or source status inferred. Reviewed 2026-11-29.]",
+          "verificationNote": "Read from PDL p.55 (Immunomodulators: TNF Inhibitors). Pick: unbranded adalimumab-adaz, a biosimilar, not an AB-rated generic, so genericAvailable is false; it is the preferred TNF product with PA. Strength and sig are standard label dosing (not printed). Infliximab IV (Remicade-type) does not appear on this PDL; it is provider-administered and falls under the medical benefit per PDL preamble p.1, so it is not recorded as covered or excluded. Erelzi and Eticovo (etanercept biosimilars) and Ebglyss-type agents are not on the PDL. Certolizumab (Cimzia), golimumab (Simponi) and Zymfentra are non-preferred with PA. [Audit 2026-11-29: Removed the exact-label duplicate from alternatives; its existing PA/step barrier, restriction text and all source citations are retained. No new benefit claim or source status inferred. Reviewed 2026-11-29.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -21676,29 +21713,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred Drugs; PA, QL",
-          "alternatives": [
-            {
-              "drug": "Pyzchiva® prefilled syringe & 45 mg/0.5 mL vials",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Taltz® autoinjector, prefilled syringe",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Tremfya® autoinjector, pen, prefilled syringe",
-              "note": "Preferred (PDL p.55): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Bimzelx® autoinjector, prefilled syringe",
@@ -21787,11 +21802,35 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Pyzchiva® prefilled syringe & 45 mg/0.5 mL vials",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Taltz® autoinjector, prefilled syringe",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Tremfya® autoinjector, pen, prefilled syringe",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.55): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.55 (Immunomodulators: Interleukin Inhibitors). Pick: Selarsdi, a preferred ustekinumab biosimilar with PA and QL, chosen as the lowest-cost preferred IL-12/23 option; Pyzchiva is preferred only for NDCs 61314, so it is listed in alternatives with that qualifier. Taltz and Tremfya are preferred IL-17 and IL-23 options with PA. Sig and strength are standard label dosing (not printed). Siliq (brodalumab) and Ilumya (tildrakizumab) do not appear on this PDL; per the PDL preamble, agents not listed may be considered non-preferred, so they are noted here rather than recorded as covered or excluded. Omvoh (mirikizumab, IL-23) is included as a non-preferred PA item by mechanism; the taxonomy description does not name it.",
+          "verificationNote": "Read from PDL p.55 (Immunomodulators: Interleukin Inhibitors). Pick: Selarsdi, a preferred ustekinumab biosimilar with PA and QL, chosen as the lowest-cost preferred IL-12/23 option; Pyzchiva is preferred only for NDCs 61314, so it is listed in alternatives with that qualifier. Taltz and Tremfya are preferred IL-17 and IL-23 options with PA. Sig and strength are standard label dosing (not printed). Siliq (brodalumab) and Ilumya (tildrakizumab) do not appear on this PDL; per the PDL preamble, agents not listed may be considered non-preferred, so they are noted here rather than recorded as covered or excluded. Omvoh (mirikizumab, IL-23) is included as a non-preferred PA item by mechanism; the taxonomy description does not name it. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -21819,29 +21858,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred Drugs; PA, QL",
-          "alternatives": [
-            {
-              "drug": "Rinvoq® ER tabs",
-              "note": "Preferred (PDL p.54): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Rinvoq LQ® soln",
-              "note": "Preferred (PDL p.54): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Otezla® tabs",
-              "note": "Preferred (PDL p.56): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Olumiant® tabs",
@@ -21874,11 +21891,35 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Rinvoq® ER tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.54): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Rinvoq LQ® soln",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.54): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Otezla® tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.56): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.54 (Anti-Rheumatic: Kinase Inhibitors) and p.56 (Immunomodulators: Miscellaneous). Pick: Xeljanz tablets, the preferred oral JAK with PA and QL. Strength and sig are standard label dosing (not printed on PDL). Generic tofacitinib (all forms) is non-preferred with PA. Sotyktu (TYK2) and Otezla XR are non-preferred with PA. Rinvoq ER and Otezla tablets are preferred with PA. Criteria-PDL not read.",
+          "verificationNote": "Read from PDL p.54 (Anti-Rheumatic: Kinase Inhibitors) and p.56 (Immunomodulators: Miscellaneous). Pick: Xeljanz tablets, the preferred oral JAK with PA and QL. Strength and sig are standard label dosing (not printed on PDL). Generic tofacitinib (all forms) is non-preferred with PA. Sotyktu (TYK2) and Otezla XR are non-preferred with PA. Rinvoq ER and Otezla tablets are preferred with PA. Criteria-PDL not read. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -26610,13 +26651,6 @@
               ]
             },
             {
-              "drug": "Norliqva® soln",
-              "note": "Preferred (PDL p.16): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
               "drug": "Cartia XT® caps",
               "note": "Preferred (PDL p.16), no PA or QL printed",
               "sourceIds": [
@@ -26776,11 +26810,19 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Norliqva® soln",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.16): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": "Not-preferred agents require trial and failure, contraindication, or intolerance of 2 preferred agents unless otherwise indicated (PDL p.1). Criteria-PDL (PA and step detail) not read.",
           "verification": "verified",
-          "verificationNote": "Read from PDL p.16 (Calcium channel blockers). Pick: amlodipine tablets, preferred with QL only. Strength and sig are standard label dosing (not printed). Nimodipine (subarachnoid hemorrhage), Cardamyst (nasal etripamil) and Nymalize are outside the taxonomy and excluded. Combination products are excluded. Oral amlodipine solutions (Norliqva, Sdamlo, Katerzia) are preferred or non-preferred with PA as printed.",
+          "verificationNote": "Read from PDL p.16 (Calcium channel blockers). Pick: amlodipine tablets, preferred with QL only. Strength and sig are standard label dosing (not printed). Nimodipine (subarachnoid hemorrhage), Cardamyst (nasal etripamil) and Nymalize are outside the taxonomy and excluded. Combination products are excluded. Oral amlodipine solutions (Norliqva, Sdamlo, Katerzia) are preferred or non-preferred with PA as printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],
@@ -28786,36 +28828,7 @@
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred Drugs; PA, QL",
-          "alternatives": [
-            {
-              "drug": "Epclusa® 200-50 mg tabs",
-              "note": "Preferred (PDL p.10): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "ledipasvir/sofosbuvir tabs",
-              "note": "Preferred (PDL p.10): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Mavyret® pellets",
-              "note": "Preferred (PDL p.10): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            },
-            {
-              "drug": "Mavyret® tabs",
-              "note": "Preferred (PDL p.10): PA required, QL",
-              "sourceIds": [
-                "tn-medicaid-next11-2026-10"
-              ]
-            }
-          ],
+          "alternatives": [],
           "paRequired": [
             {
               "drug": "Epclusa® pellets",
@@ -28872,11 +28885,43 @@
               "sourceIds": [
                 "tn-medicaid-next11-2026-10"
               ]
+            },
+            {
+              "drug": "Epclusa® 200-50 mg tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.10): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "ledipasvir/sofosbuvir tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.10): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Mavyret® pellets",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.10): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Mavyret® tabs",
+              "outcome": "pa",
+              "reason": "Preferred (PDL p.10): PA required, QL",
+              "sourceIds": [
+                "tn-medicaid-next11-2026-10"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL p.10 (Antivirals: Hepatitis C Antivirals). Pick: generic sofosbuvir/velpatasvir 400 mg/100 mg, preferred with PA and QL; the generic is the lowest-cost of the preferred PA agents, and Mavyret (also preferred with PA) is in alternatives. Brand Epclusa 400/100 and Harvoni are non-preferred with PA, and the generic is preferred, so BOGL is not active. Vosevi (non-preferred PA) and Sovaldi are recorded in paRequired. Zepatier (elbasvir/grazoprevir) does not appear on this PDL and is not recorded. Duration (12 weeks) is standard label dosing, not printed.",
+          "verificationNote": "Read from PDL p.10 (Antivirals: Hepatitis C Antivirals). Pick: generic sofosbuvir/velpatasvir 400 mg/100 mg, preferred with PA and QL; the generic is the lowest-cost of the preferred PA agents, and Mavyret (also preferred with PA) is in alternatives. Brand Epclusa 400/100 and Harvoni are non-preferred with PA, and the generic is preferred, so BOGL is not active. Vosevi (non-preferred PA) and Sovaldi are recorded in paRequired. Zepatier (elbasvir/grazoprevir) does not appear on this PDL and is not recorded. Duration (12 weeks) is standard label dosing, not printed. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
           "sourceIds": [
             "tn-medicaid-next11-2026-10"
           ],

@@ -911,13 +911,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "RYBELSUS (oral semaglutide)",
-          "note": "Preferred, PA required — oral route alternative to injectable semaglutide",
-          "sourceIds": [
-            "aetna-better-health-il-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "TRULICITY (dulaglutide)",
           "note": "Preferred, Diagnosis Required (no PA stated) — once-weekly GLP-1 alternative",
           "sourceIds": [
@@ -971,12 +964,20 @@
           "sourceIds": [
             "aetna-better-health-il-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide)",
+          "outcome": "pa",
+          "reason": "Preferred, PA required",
+          "sourceIds": [
+            "aetna-better-health-il-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (with PA)",
       "verification": "partial",
-      "verificationNote": "Read directly from the Aetna Better Health of Illinois PDL (IL-20-09-49, July 2026), page 56, '*Incretin Mimetic Agents (Glp-1 Receptor Agonists)*** - Drugs For Diabetes' section. Confirmed verbatim: liraglutide = Preferred PA; Diagnosis Required; QL (0.6 ML per 1 day); OZEMPIC = Preferred PA; OZEMPIC (0.25 OR 0.5 MG/DOSE) = Non-Preferred; OZEMPIC (1 MG/DOSE) = Non-Preferred; OZEMPIC (2 MG/DOSE) = Non-Preferred; RYBELSUS = Preferred PA; TRULICITY = Preferred Diagnosis Required; VICTOZA = Preferred Diagnosis Required QL (0.6 ML per 1 day); MOUNJARO = Non-Preferred (page 56, separate 'Incretin Mimetic Agents (Gip & Glp-1 Receptor Agonists)' heading). Marked partial rather than verified because the co-existence of a Preferred-with-PA 'OZEMPIC' line alongside three Non-Preferred dose-specific 'OZEMPIC (X MG/DOSE)' lines is not resolved by the source text alone — this could reflect an OCR/table-extraction artifact splitting one drug across multiple NDC rows, or a genuine per-strength coverage split (e.g. only the pen-based delivery device SKU is preferred). The preferred-agent designation (Ozempic requiring PA) and the PA requirement itself are both directly read from the document; the exact per-dose mechanics are inferred. Sig is standard semaglutide weekly titration dosing (not stated in the PDL, which lists coverage/PA/QL only). Effective date confirmed page 1 header. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Audit 2026-12-23: ABH IL PDL p.57: listed as Not preferred rather than non-formulary; the row prints no PA code.] [Audit 2026-12-23: ABH IL PDL p.57: generic liraglutide is Preferred with a diagnosis requirement and quantity limit; the row prints no PA code.]",
+      "verificationNote": "Read directly from the Aetna Better Health of Illinois PDL (IL-20-09-49, July 2026), page 56, '*Incretin Mimetic Agents (Glp-1 Receptor Agonists)*** - Drugs For Diabetes' section. Confirmed verbatim: liraglutide = Preferred PA; Diagnosis Required; QL (0.6 ML per 1 day); OZEMPIC = Preferred PA; OZEMPIC (0.25 OR 0.5 MG/DOSE) = Non-Preferred; OZEMPIC (1 MG/DOSE) = Non-Preferred; OZEMPIC (2 MG/DOSE) = Non-Preferred; RYBELSUS = Preferred PA; TRULICITY = Preferred Diagnosis Required; VICTOZA = Preferred Diagnosis Required QL (0.6 ML per 1 day); MOUNJARO = Non-Preferred (page 56, separate 'Incretin Mimetic Agents (Gip & Glp-1 Receptor Agonists)' heading). Marked partial rather than verified because the co-existence of a Preferred-with-PA 'OZEMPIC' line alongside three Non-Preferred dose-specific 'OZEMPIC (X MG/DOSE)' lines is not resolved by the source text alone — this could reflect an OCR/table-extraction artifact splitting one drug across multiple NDC rows, or a genuine per-strength coverage split (e.g. only the pen-based delivery device SKU is preferred). The preferred-agent designation (Ozempic requiring PA) and the PA requirement itself are both directly read from the document; the exact per-dose mechanics are inferred. Sig is standard semaglutide weekly titration dosing (not stated in the PDL, which lists coverage/PA/QL only). Effective date confirmed page 1 header. [Correction 2026-10-21: \"Ozempic tablets\" (oral semaglutide 1.5/4/9 mg) is listed in several independent 2026 formularies and on GoodRx, so it is a real 2026 product, not a table artifact.] [Audit 2026-12-23: ABH IL PDL p.57: listed as Not preferred rather than non-formulary; the row prints no PA code.] [Audit 2026-12-23: ABH IL PDL p.57: generic liraglutide is Preferred with a diagnosis requirement and quantity limit; the row prints no PA code.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "aetna-better-health-il-diabetes-source-2026-07-07"
       ],
@@ -1397,22 +1398,7 @@
       "preferredRestriction": "DX (diagnosis required), PA, QL (4 pens/28 days)",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "VICTOZA / liraglutide pen-injector",
-          "note": "Preferred, but PA+DX+QL applies even as preferred",
-          "sourceIds": [
-            "bcbs-community-il-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "RYBELSUS (oral semaglutide tab)",
-          "note": "Preferred, but PA+DX+QL applies even as preferred",
-          "sourceIds": [
-            "bcbs-community-il-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "OZEMPIC (semaglutide pen-injector)",
@@ -1429,12 +1415,28 @@
           "sourceIds": [
             "bcbs-community-il-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "VICTOZA / liraglutide pen-injector",
+          "outcome": "pa",
+          "reason": "Preferred, but PA+DX+QL applies even as preferred",
+          "sourceIds": [
+            "bcbs-community-il-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide tab)",
+          "outcome": "pa",
+          "reason": "Preferred, but PA+DX+QL applies even as preferred",
+          "sourceIds": [
+            "bcbs-community-il-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred Drug (P), but preferred agents still require PA",
       "verification": "verified",
-      "verificationNote": "Read directly from ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS) section, effective May 2025. Unlike most other classes, every agent in this class -- preferred or not -- carries at least 'DX, PA' restriction codes. Confirmed TRULICITY, VICTOZA/liraglutide, and RYBELSUS are all 'P' but list 'DX, PA, QL' restrictions directly in the Drug Status/Restriction column. OZEMPIC and MOUNJARO are confirmed 'NP' with 'DX, PA, QL' -- so the practical difference between P and NP in this specific class is preferred-vs-non-preferred formulary tier plus generally tighter quantity limits on NP agents (e.g., Ozempic capped at 1 pen/28 days vs Trulicity 4 pens/28 days), not the presence/absence of PA itself. Selected Trulicity as the representative preferred agent since dulaglutide/Trulicity is the most broadly prescribed weekly GLP-1 in this preferred list.",
+      "verificationNote": "Read directly from ANTIDIABETICS: INCRETIN MIMETIC AGENTS (GLP-1 RECEPTOR AGONISTS) section, effective May 2025. Unlike most other classes, every agent in this class -- preferred or not -- carries at least 'DX, PA' restriction codes. Confirmed TRULICITY, VICTOZA/liraglutide, and RYBELSUS are all 'P' but list 'DX, PA, QL' restrictions directly in the Drug Status/Restriction column. OZEMPIC and MOUNJARO are confirmed 'NP' with 'DX, PA, QL' -- so the practical difference between P and NP in this specific class is preferred-vs-non-preferred formulary tier plus generally tighter quantity limits on NP agents (e.g., Ozempic capped at 1 pen/28 days vs Trulicity 4 pens/28 days), not the presence/absence of PA itself. Selected Trulicity as the representative preferred agent since dulaglutide/Trulicity is the most broadly prescribed weekly GLP-1 in this preferred list. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbs-community-il-diabetes-source-2026-07-07"
       ],
@@ -1751,22 +1753,7 @@
       "preferredRestriction": "Prior authorization required; quantity limit 2 pens every 28 days.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
-        {
-          "drug": "liraglutide (generic of Victoza) subcutaneous pen 6mg/mL",
-          "note": "Preferred, PA required",
-          "sourceIds": [
-            "countycare-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "RYBELSUS (oral semaglutide) tabs 3mg, 7mg, 14mg",
-          "note": "Preferred-PA, PA + QL (1 tab/day) required",
-          "sourceIds": [
-            "countycare-diabetes-source-2026-07-07"
-          ]
-        }
-      ],
+      "alternatives": [],
       "paRequired": [
         {
           "drug": "Ozempic (injectable semaglutide)",
@@ -1799,12 +1786,28 @@
           "sourceIds": [
             "countycare-diabetes-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "liraglutide (generic of Victoza) subcutaneous pen 6mg/mL",
+          "outcome": "pa",
+          "reason": "Preferred, PA required",
+          "sourceIds": [
+            "countycare-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide) tabs 3mg, 7mg, 14mg",
+          "outcome": "pa",
+          "reason": "Preferred-PA, PA + QL (1 tab/day) required",
+          "sourceIds": [
+            "countycare-diabetes-source-2026-07-07"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred, PA required (closed formulary -- no non-preferred tier; Ozempic/Mounjaro/Zepbound are absent from the document entirely, i.e. non-formulary by omission rather than a marked non-preferred/PA status)",
       "verification": "verified",
-      "verificationNote": "Read directly from the CountyCare Health Plan Medicaid Formulary (Q1 2026, updated 01/25/2026), page 34, 'INCRETIN MIMETIC AGENTS' section under 'ANTIDIABETICS - DRUGS TO TREAT DIABETES'. Confirmed verbatim, the ENTIRE incretin-mimetic listing reads: 'liraglutide (generic of VICTOZA) sopn 6mg/ml Preferred PA', 'RYBELSUS TABS 3MG, 7MG, 14MG Preferred-PA PA, QL (1 tab every 1 day)', 'TRULICITY SOAJ .75MG/0.5ML, 1.5MG/0.5ML, 3MG/0.5ML, 4.5MG/0.5ML Preferred PA, QL (2 pens every 28 days)', 'VICTOZA SOPN 18MG/3ML Preferred PA'. This is the complete section -- confirmed by reading the full page text and by running full-document searches for 'semaglutide' (0 matches), 'OZEMPIC' (0 matches), 'tirzepatide' (0 matches), 'MOUNJARO' (0 matches), and 'ZEPBOUND' (0 matches). All three listed GLP-1 products (Trulicity, Victoza/liraglutide, Rybelsus) require PA even as the 'Preferred' listing -- there is no PA-free GLP-1 option in this formulary. This is a materially narrower GLP-1 formulary than the Illinois HFS state PDL and other IL Medicaid MCOs reviewed in this same batch, which do list semaglutide/Ozempic; this directly answers the research prompt's question about whether CountyCare's coverage matches the state PDL -- for this class it does NOT (Ozempic and tirzepatide products are absent from CountyCare's list, a plan-specific gap versus the state PDL baseline). Trulicity was selected as the representative preferred pick since it is the most commonly prescribed of the three covered options and does not require the additional oral daily dosing/food-timing restrictions of Rybelsus. Sig is standard Trulicity weekly-injection titration dosing, inferred (formulary lists drug/form/status/QL only, not clinical directions). Effective date confirmed on cover page.",
+      "verificationNote": "Read directly from the CountyCare Health Plan Medicaid Formulary (Q1 2026, updated 01/25/2026), page 34, 'INCRETIN MIMETIC AGENTS' section under 'ANTIDIABETICS - DRUGS TO TREAT DIABETES'. Confirmed verbatim, the ENTIRE incretin-mimetic listing reads: 'liraglutide (generic of VICTOZA) sopn 6mg/ml Preferred PA', 'RYBELSUS TABS 3MG, 7MG, 14MG Preferred-PA PA, QL (1 tab every 1 day)', 'TRULICITY SOAJ .75MG/0.5ML, 1.5MG/0.5ML, 3MG/0.5ML, 4.5MG/0.5ML Preferred PA, QL (2 pens every 28 days)', 'VICTOZA SOPN 18MG/3ML Preferred PA'. This is the complete section -- confirmed by reading the full page text and by running full-document searches for 'semaglutide' (0 matches), 'OZEMPIC' (0 matches), 'tirzepatide' (0 matches), 'MOUNJARO' (0 matches), and 'ZEPBOUND' (0 matches). All three listed GLP-1 products (Trulicity, Victoza/liraglutide, Rybelsus) require PA even as the 'Preferred' listing -- there is no PA-free GLP-1 option in this formulary. This is a materially narrower GLP-1 formulary than the Illinois HFS state PDL and other IL Medicaid MCOs reviewed in this same batch, which do list semaglutide/Ozempic; this directly answers the research prompt's question about whether CountyCare's coverage matches the state PDL -- for this class it does NOT (Ozempic and tirzepatide products are absent from CountyCare's list, a plan-specific gap versus the state PDL baseline). Trulicity was selected as the representative preferred pick since it is the most commonly prescribed of the three covered options and does not require the additional oral daily dosing/food-timing restrictions of Rybelsus. Sig is standard Trulicity weekly-injection titration dosing, inferred (formulary lists drug/form/status/QL only, not clinical directions). Effective date confirmed on cover page. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "countycare-diabetes-source-2026-07-07"
       ],
@@ -2969,34 +2972,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "OZEMPIC (semaglutide injection pen)",
-          "note": "Tier 3, PA required, QL (1 pen/28 days) -- same tier/restriction as Trulicity",
-          "sourceIds": [
-            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "MOUNJARO (tirzepatide injection pen)",
-          "note": "Tier 3, PA required, QL varies by titration phase (4 pens/28-180 days)",
-          "sourceIds": [
-            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "RYBELSUS (oral semaglutide tablet)",
-          "note": "Tier 3, PA required, QL (30 tablets/30-180 days)",
-          "sourceIds": [
-            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "OZEMPIC (semaglutide oral tablet, newer oral form)",
-          "note": "Tier 3, PA required",
-          "sourceIds": [
-            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
-          ]
-        },
-        {
           "drug": "SOLIQUA 100/33 (insulin glargine-lixisenatide combo pen)",
           "note": "Tier 3, QL (6 pens/30 days), no PA -- combo product with GLP-1 component",
           "sourceIds": [
@@ -3011,11 +2986,44 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "OZEMPIC (semaglutide oral tablet, newer oral form)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required",
+          "sourceIds": [
+            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "OZEMPIC (semaglutide injection pen)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL (1 pen/28 days)",
+          "sourceIds": [
+            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "RYBELSUS (oral semaglutide tablet)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL (30 tablets/30-180 days)",
+          "sourceIds": [
+            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "MOUNJARO (tirzepatide injection pen)",
+          "outcome": "pa",
+          "reason": "Tier 3, PA required, QL varies by titration phase (4 pens/28-180 days)",
+          "sourceIds": [
+            "bcbs-illinois-commercial-diabetes-source-2026-07-07"
+          ]
+        }
+      ],
       "stepTherapy": "All standalone GLP-1 agonist products (Trulicity, Ozempic, Mounjaro, Rybelsus) require PA on this formulary; none is PA-free, so no single agent can be called 'clean-covered' -- captured as preferredRestriction rather than paRequired since all same-class options carry an identical PA burden and none is favored over another by a step edit.",
       "tier": "Tier 3 (all standalone GLP-1 agents, PA required)",
       "verification": "verified",
-      "verificationNote": "Read directly from Blood Glucose Regulators > Antidiabetic Agents section, pages 42-43 (PDF pages 59-60) of the BCBSIL HIM 6-Tier Drug List, last updated 07/01/2026. Confirmed TRULICITY, OZEMPIC (both injection and oral tab forms), MOUNJARO, and RYBELSUS are all Tier 3 with PA and a QL, with no meaningful tier/restriction differentiation among them -- Trulicity is designated preferredAgent here on the basis of once-weekly dosing simplicity and long formulary tenure, not a documented formulary preference signal (the source treats them at parity). No generic/biosimilar GLP-1 agonist exists on the market as of this review. WEGOVY (semaglutide for weight loss) and VICTOZA (liraglutide) do not appear anywhere in the document -- confirmed absent via full-text search, i.e. nonformulary on this plan (weight-loss-indication GLP-1s are commonly excluded from commercial medical/pharmacy benefit plans separately from the diabetes-indicated agents captured here). Sig is standard clinical convention.",
+      "verificationNote": "Read directly from Blood Glucose Regulators > Antidiabetic Agents section, pages 42-43 (PDF pages 59-60) of the BCBSIL HIM 6-Tier Drug List, last updated 07/01/2026. Confirmed TRULICITY, OZEMPIC (both injection and oral tab forms), MOUNJARO, and RYBELSUS are all Tier 3 with PA and a QL, with no meaningful tier/restriction differentiation among them -- Trulicity is designated preferredAgent here on the basis of once-weekly dosing simplicity and long formulary tenure, not a documented formulary preference signal (the source treats them at parity). No generic/biosimilar GLP-1 agonist exists on the market as of this review. WEGOVY (semaglutide for weight loss) and VICTOZA (liraglutide) do not appear anywhere in the document -- confirmed absent via full-text search, i.e. nonformulary on this plan (weight-loss-indication GLP-1s are commonly excluded from commercial medical/pharmacy benefit plans separately from the diabetes-indicated agents captured here). Sig is standard clinical convention. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "bcbs-illinois-commercial-diabetes-source-2026-07-07"
       ],
@@ -3306,34 +3314,37 @@
       "preferredRestriction": "Prior authorization required. Quantity limit: 3 mL per 28 days.",
       "boglActive": false,
       "boglNote": null,
-      "alternatives": [
+      "alternatives": [],
+      "paRequired": [
         {
-          "drug": "TRULICITY (dulaglutide) subcutaneous pen injector 0.75/1.5/3/4.5 mg per 0.5 mL",
-          "note": "Tier 6, PA required; QL 2 mL per 28 days -- same tier and restriction level as Ozempic",
+          "drug": "RYBELSUS (oral semaglutide) oral tablet 3/7/14 mg (and 1.5/4/9 mg)",
+          "outcome": "pa",
+          "reason": "Tier 6, PA required; QL 30 EA per 30 days",
           "sourceIds": [
             "wellcare-value-script-diabetes-source-2026-07-07"
           ]
         },
         {
           "drug": "MOUNJARO (tirzepatide) subcutaneous pen injector 2.5-15 mg/0.5 mL",
-          "note": "Tier 6, PA required; QL 2 mL per 28 days -- dual GIP/GLP-1 agonist, same tier and restriction level",
+          "outcome": "pa",
+          "reason": "Tier 6, PA required; QL 2 mL per 28 days",
           "sourceIds": [
             "wellcare-value-script-diabetes-source-2026-07-07"
           ]
         },
         {
-          "drug": "RYBELSUS (oral semaglutide) oral tablet 3/7/14 mg (and 1.5/4/9 mg)",
-          "note": "Tier 6, PA required; QL 30 EA per 30 days -- oral GLP-1 alternative",
+          "drug": "TRULICITY (dulaglutide) subcutaneous pen injector 0.75/1.5/3/4.5 mg per 0.5 mL",
+          "outcome": "pa",
+          "reason": "Tier 6, PA required; QL 2 mL per 28 days",
           "sourceIds": [
             "wellcare-value-script-diabetes-source-2026-07-07"
           ]
         }
       ],
-      "paRequired": [],
       "stepTherapy": null,
       "tier": "Tier 6 (Specialty Tier) for all GLP-1 agents on this formulary -- no lower-tier or generic option exists in this class.",
       "verification": "verified",
-      "verificationNote": "Read directly from the Wellcare Value Script (PDP) 2026 Formulary (HPMS Submission ID 26195, effective 07/01/2026), DIABETES THERAPY section (PDF pages 117-118, printed pages 103-104). Entries read verbatim: 'OZEMPIC SUBCUTANEOUS PEN INJECTOR 0.25 MG OR 0.5 MG (2 MG/3 ML), 1 MG/DOSE (4 MG/3 ML), 2 MG/DOSE (8 MG/3 ML) 6 PA; QL (3 ML per 28 days)', 'TRULICITY SUBCUTANEOUS PEN INJECTOR ... 6 PA; QL (2 ML per 28 days)', 'MOUNJARO SUBCUTANEOUS PEN INJECTOR ... 6 PA; QL (2 ML per 28 days)', and 'RYBELSUS ORAL TABLET 1.5 MG, 14 MG, 3 MG, 4 MG, 7 MG, 9 MG 6 PA; QL (30 EA per 30 days)'. All GLP-1 products found sit at Tier 6 with mandatory PA -- there is no drug that clears without PA in this class on this formulary, and no generic exists for any GLP-1 agent (patent-protected class). No Wegovy, Zepbound, Victoza, Saxenda, Byetta, or Bydureon entries appear anywhere in the document or index -- this formulary appears to carry only Ozempic, Trulicity, Mounjaro, and Rybelsus for this indication.",
+      "verificationNote": "Read directly from the Wellcare Value Script (PDP) 2026 Formulary (HPMS Submission ID 26195, effective 07/01/2026), DIABETES THERAPY section (PDF pages 117-118, printed pages 103-104). Entries read verbatim: 'OZEMPIC SUBCUTANEOUS PEN INJECTOR 0.25 MG OR 0.5 MG (2 MG/3 ML), 1 MG/DOSE (4 MG/3 ML), 2 MG/DOSE (8 MG/3 ML) 6 PA; QL (3 ML per 28 days)', 'TRULICITY SUBCUTANEOUS PEN INJECTOR ... 6 PA; QL (2 ML per 28 days)', 'MOUNJARO SUBCUTANEOUS PEN INJECTOR ... 6 PA; QL (2 ML per 28 days)', and 'RYBELSUS ORAL TABLET 1.5 MG, 14 MG, 3 MG, 4 MG, 7 MG, 9 MG 6 PA; QL (30 EA per 30 days)'. All GLP-1 products found sit at Tier 6 with mandatory PA -- there is no drug that clears without PA in this class on this formulary, and no generic exists for any GLP-1 agent (patent-protected class). No Wegovy, Zepbound, Victoza, Saxenda, Byetta, or Bydureon entries appear anywhere in the document or index -- this formulary appears to carry only Ozempic, Trulicity, Mounjaro, and Rybelsus for this indication. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, a trial or no formulary coverage moved from the alternatives to the PA list]",
       "sourceIds": [
         "wellcare-value-script-diabetes-source-2026-07-07"
       ],
