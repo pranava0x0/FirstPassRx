@@ -141,13 +141,13 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
-- **Full Virginia Medicaid re-read against the October 2026 PDL, per plan** (high; 2026-12-23). A review read
-  251 of 1,444 barrier-free listings by hand; most errors came from records that repeat the statewide
-  11/1/2026 list instead of the plan's own list, or cite the April 2026 PDL. Read every Medicaid record for
-  all five plans against the 10/1/2026 v2 PDL (closed classes match the state; open classes may add preferred
-  products), then the plan's own export. Also open: the criteria PDF has no reader, so audit-cells skips it;
-  the 11/1/2026 list flags several PDL-preferred products (metformin 500 mg and ER, clonidine ER, acarbose).
-  **Impact: high. Effort: medium.**
+- **Virginia Medicaid: what the 2026-12-23 re-read left.** (high) Flagged listings were read per plan;
+  unflagged ones were not. Open: (1) the FormularyNavigator FBO/4 "11/1/2026" PDF is cited as the
+  fee-for-service list but FBO/4 also serves Anthem's export; confirm whose it is. It prints PA on rows
+  the DMAS PDL prefers (Ventolin HFA, Spiriva HandiHaler, zaleplon, eszopiclone, Mavyret), and those
+  records follow the PDL. (2) Anthem hepatitis C says PA from its own list while the closed class is
+  preferred statewide. (3) UnitedHealthcare tadalafil reads unconfirmed; the PDL sets a step. (4) The
+  estradiol cream pick at UnitedHealthcare needs PA; choose another. **Impact: medium. Effort: low.**
 
 - **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
