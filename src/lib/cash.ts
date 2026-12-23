@@ -3193,6 +3193,48 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxSlug: 'exelon',
     pricesCapturedAt: '2026-12-23',
   },
+  // ---- Constipation and IBS-C (2026-12-23): prices from the Cost Plus price list; GoodRx links only.
+  // Cost Plus lists no linaclotide or PEG 3350, so those carry no price. ----
+  {
+    matches: /^(?!\s*amitiza)(?!.*\bbrand\b).*\blubiprostone\b/i,
+    goodRxSlug: 'lubiprostone',
+    goodRxParams: 'label_override=lubiprostone&form=capsule&dosage=24mcg&quantity=60',
+    costPlusPath: 'lubiprostone-24mcg-capsule-amitiza',
+    costPlusPrice: { price: 16.73, quantity: '60 capsules, 24mcg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!\s*motegrity)(?!.*\bbrand\b).*\bprucalopride\b/i,
+    goodRxSlug: 'prucalopride',
+    goodRxParams: 'label_override=prucalopride&form=tablet&dosage=2mg&quantity=30',
+    costPlusPath: 'prucalopride-succinate-2mg-bottle-of-30-tablets-30',
+    costPlusPrice: { price: 12.25, quantity: '30 tablets, 2mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    // Packets and Kristalose crystals are other products.
+    matches: /^(?!.*(packet|kristalose)).*\blactulose\b/i,
+    goodRxSlug: 'lactulose',
+    costPlusPath: 'lactulose-10g-15ml-bottle-of-solution-473-duphalac',
+    costPlusPrice: { price: 14.01, quantity: '473 mL, 10g/15mL solution' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\bkristalose\b|\blactulose\b.*packet/i,
+    goodRxSlug: 'kristalose',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    // PEG 3350 laxative only; the electrolyte bowel preps are other products.
+    matches: /^(?!.*(electrolyte|sulf|bicarb|\bkcl\b)).*polyethylene glycol 3350/i,
+    goodRxSlug: 'polyethylene-glycol-3350',
+    pricesCapturedAt: '2026-12-23',
+  },
+  { matches: /\b(linzess|linaclotide)\b/i, goodRxSlug: 'linzess', pricesCapturedAt: '2026-12-23' },
+  { matches: /\b(trulance|plecanatide)\b/i, goodRxSlug: 'trulance', pricesCapturedAt: '2026-12-23' },
+  { matches: /^(?!.*xphozah).*\b(ibsrela|tenapanor)\b/i, goodRxSlug: 'ibsrela', pricesCapturedAt: '2026-12-23' },
+  { matches: /\bamitiza\b/i, goodRxSlug: 'amitiza', pricesCapturedAt: '2026-12-23' },
+  { matches: /\bmotegrity\b/i, goodRxSlug: 'motegrity', pricesCapturedAt: '2026-12-23' },
 ]
 // Rivaroxaban (generic) was deliberately NOT priced this session (al-doac gather, 2026-08-21):
 // its generic is stocked on both GoodRx and Cost Plus only at the LOW 2.5mg antiplatelet dose,
