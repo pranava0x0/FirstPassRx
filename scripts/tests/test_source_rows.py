@@ -1960,8 +1960,20 @@ class RuledPlanLists(unittest.TestCase):
     def test_unprinted_pa_on_a_non_preferred_row_stays_conditional(self) -> None:
         rows, _ = self.rows([['methylin', 'Non – Preferred', 'QL (30 ML per 1 day)']], P.ABHIL_PROFILE)
         self.assertNotIn('PA', rows[0]['flags'])
-        self.assertIn('PA (implied by non-preferred status, no PA code printed)', rows[0]['notes'])
+        self.assertIn('No PA code printed; PA is only implied by non-preferred status', rows[0]['notes'])
+        self.assertTrue(rows[0]['requiresPolicyReview'])
+        self.assertEqual(rows[0]['reviewReason'], 'No PA code printed; PA is only implied by non-preferred status')
+        printed, _ = self.rows([['methylin', 'Non – Preferred', 'PA'], ['ritalin', 'Preferred', '']], P.ABHIL_PROFILE)
+        self.assertEqual([r.get('requiresPolicyReview', False) for r in printed], [False, False])
         self.assertEqual(rows[0]['status'], 'Non-preferred')
+
+    def test_a_high_strength_pa_note_is_a_conditional_pa(self) -> None:
+        rows, _ = self.rows([
+            ['tramadol hcl er oral tablet extended release 24 hour 200 mg, 300 mg', 'PG', 'ST; N8 (High Strength Requires Prior Auth)'],
+            ['tramadol hcl oral tablet 50 mg', 'PG', 'ST; N8 (Subject to initial limit)']], P.AETNA_ACP_PROFILE)
+        self.assertEqual([r['flags'] for r in rows], [['PA', 'ST'], ['ST']])
+        self.assertIn('; PA (high strength only); ST; N8', rows[0]['notes'])
+        self.assertNotIn('PA', rows[1]['notes'])
 
     def test_bcbst_reads_one_product_per_ruled_band(self) -> None:
         lines = [text_line(84, 70, 'AMPHETAMINES', True), text_line(99, 90, 'methylphenidate hcl  cp24 10mg;'),
@@ -2000,6 +2012,90 @@ class RuledPlanLists(unittest.TestCase):
             (29, 160, 150, 169, 'isotretinoin capsule 25 mg, 35 mg'), (167, 160, 250, 169, 'isotretinoin')], 12)
         self.assertEqual([r['drug'] for r in removals], ['ACTOS', 'ACTOPLUS MET'])
         self.assertEqual({r['formularyStatus'] for r in removals}, {'nonformulary'})
+
+
+class ReaderSignatures(unittest.TestCase):
+    """An edit stales the reader it belongs to; anything shared or unattributable stales all."""
+    source = Path(P.__file__).read_text(encoding='utf-8')
+
+    def changed(self, old: str, new: str, source: Optional[str] = None) -> set[str]:
+        source = source or self.source
+        self.assertEqual(source.count(old), 1, old)
+        before, after = P.reader_signatures(source), P.reader_signatures(source.replace(old, new))
+        return {name for name in before if before[name] != after.get(name)}
+
+    def all_readers(self) -> set[str]:
+        return set(P.reader_signatures(self.source))
+
+    def test_every_dispatched_reader_is_found(self) -> None:
+        dispatched = set(re.findall(r'return (extract_\w+), \{', self.source))
+        dispatched |= {reader.__name__ for _text, reader in P.STATE_PDL_SIGNATURES}
+        dispatched |= set(re.findall(r'reader = (extract_\w+)\n', self.source))
+        self.assertEqual(dispatched, self.all_readers() - {'none'})
+
+    def test_editing_one_reader_stales_only_that_reader(self) -> None:
+        for name in ['extract_maine_pdf', 'extract_generic_pdf', 'extract_highmark_html', 'extract_formulary_json']:
+            with self.subTest(name):
+                self.assertEqual(self.changed(f'def {name}(', f'def {name}(\n    # edited\n    '), {name})
+
+    def test_a_helper_or_constant_of_one_reader_stays_with_it(self) -> None:
+        self.assertEqual(self.changed('def maine_hidden(', 'def maine_hidden(  # edited\n    '), {'extract_maine_pdf'})
+        self.assertEqual(self.changed('ME_EDGES = [16,', 'ME_EDGES = [17,'), {'extract_maine_pdf'})
+        self.assertEqual(self.changed('def parse_tiered_page(', 'def parse_tiered_page(  # edited\n    '),
+                         {'extract_generic_pdf'})
+
+    def test_editing_a_shared_helper_or_its_constant_stales_all(self) -> None:
+        self.assertEqual(self.changed('return re.sub(r"\\s+", " ", s.replace(', 'return re.sub(r"\\s{1,}", " ", s.replace('),
+                         self.all_readers())
+        self.assertEqual(self.changed('|HD|LD|MB)(?!', '|HD|LD)(?!'), self.all_readers())
+
+    def test_reordering_or_editing_dispatch_stales_all(self) -> None:
+        first = '    ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),\n'
+        second = '    ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),\n'
+        self.assertEqual(self.changed(first + second, second + first), self.all_readers())
+        bcbst = '    if source_url == BCBST_URL:\n        return extract_bcbst_pdf, {}\n'
+        kaiser = '    if source_url == KAISER_WA_URL:\n        return extract_kaiser_wa_pdf, {}\n'
+        self.assertEqual(self.changed(bcbst + kaiser, kaiser + bcbst), self.all_readers())
+        self.assertEqual(self.changed('2026-essential-formulary.pdf', '2027-essential-formulary.pdf'), self.all_readers())
+
+    def test_what_cannot_be_attributed_fails_closed(self) -> None:
+        module = ('TABLE = [1]\nOWN = 2\n\ndef extract_a_pdf():\n    return OWN\n\n'
+                  'def extract_b_pdf():\n    return TABLE\n')
+        every = {'none', 'extract_a_pdf', 'extract_b_pdf'}
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 3', module), {'extract_a_pdf'})
+        # A loose statement, an unused definition, a reader called by another and dynamic lookups.
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 2\nTABLE.append(2)', module), every)
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 2\ndef unused(): pass', module), every)
+        called = module.replace('return TABLE', 'return extract_a_pdf()')
+        self.assertEqual(self.changed('return OWN', 'return -OWN', called), every)
+        dynamic = module.replace('return TABLE', 'return globals()["OWN"]')
+        self.assertEqual(self.changed('OWN = 2', 'OWN = 3', dynamic), every)
+
+    def test_a_library_upgrade_stales_all(self) -> None:
+        old, new = P.reader_signatures(self.source, 'pypdf=1'), P.reader_signatures(self.source, 'pypdf=2')
+        self.assertFalse(set(old.values()) & set(new.values()))
+
+    def test_driver_records_the_reader_and_reuses_rows_only_while_its_signature_holds(self) -> None:
+        url = 'https://fm.formularynavigator.com/FBO/4/VA%20Anthem%20Common%20Core%20Formulary.json'
+        payload = json.dumps({'Profile_Information': {'public_name': 'VA Anthem Cardinal Care Formulary'},
+                              'Drug_Information': [{'ndc': '00000000001', 'ndc_label_name': 'Example', 'drug_tier': 'Preferred',
+                                                    'prior_authorization': False, 'step_therapy': False,
+                                                    'quantity_limit': False, 'otc': False}]}).encode()
+        current = P.signatures()
+        with TemporaryDirectory() as folder:
+            root = Path(folder); source = root / 'source.bin'; source.write_bytes(payload)
+            index: dict = {}
+            with patch.object(P, 'fetch', return_value=(source, 'fixture', 'capture')):
+                P.process(url, root, False, index)
+                stamp = {'reader': 'extract_formulary_json', 'script_signature': current['extract_formulary_json']}
+                self.assertEqual({k: index[url][k] for k in stamp}, stamp)
+                with patch.object(P, 'extract_formulary_json', side_effect=AssertionError('cached')):
+                    P.process(url, root, False, index)
+                    with patch.object(P, '_SIGNATURES', {**current, 'extract_maine_pdf': 'edited'}):
+                        P.process(url, root, False, index)
+                    with patch.object(P, '_SIGNATURES', {**current, 'extract_formulary_json': 'edited'}):
+                        with self.assertRaisesRegex(AssertionError, 'cached'):
+                            P.process(url, root, False, index)
 
 
 if __name__ == '__main__':
