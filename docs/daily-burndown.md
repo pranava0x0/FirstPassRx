@@ -75,11 +75,16 @@ ledger names the stamp so the next run resumes from disk instead of re-gathering
    (modify/delete). Bring its data over before resolving, never by taking the delete:
    `git show <branch>:src/data/formulary.json > /tmp/theirs.json`, merge `main`, re-run the gather's
    merge script or copy the changed guides into the assembled file, then `npm run formulary:save`.
-3. Read the ledger; take the first unchecked queue item (or resume the in-flight one).
-4. Do it. Commit at each green checkpoint.
-5. Before stopping: `npm test`, `npm run data:split` if data changed,
+3. **Every day, before the queue item:** `node scripts/expire-dated-notes.mjs --write`. It drops
+   "until/through <date>" clauses whose date has passed, which the app would otherwise keep reading as
+   today's PA status. If it changed anything: replay the derived files (`docs/formulary-files.md`),
+   `npm test`, commit as `records:`. A line starting `EDIT BY HAND` is a note it could not shorten; fix
+   it the same day. First due: 2027-01-01 (New Mexico).
+4. Read the ledger; take the first unchecked queue item (or resume the in-flight one).
+5. Do it. Commit at each green checkpoint.
+6. Before stopping: `npm test`, `npm run data:split` if data changed,
    `npm run archive-sources` if new references were added, update the ledger.
-6. Push to that one branch. Open a PR only if none exists (title `Daily burndown (rolling)`),
+7. Push to that one branch. Open a PR only if none exists (title `Daily burndown (rolling)`),
    otherwise update its description with today's ledger line. Don't merge a PR younger than 3
    days; older ones merge at the start of the next run (step 2). Disclose models in the PR body per `~/Projects/CLAUDE.md` (no AI
    co-author trailers).

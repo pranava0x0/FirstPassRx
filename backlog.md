@@ -141,6 +141,11 @@ Now: do these next, in this order. High, Medium and Low: by impact on a prescrib
 
 ## High
 
+- **Expire New Mexico's dated notes on 2027-01-01.** (2026-12-23) 21 clauses say "until/through
+  12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
+  on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
+  happening, run it by hand. **Impact: high. Effort: low.**
+
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
   "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
 
