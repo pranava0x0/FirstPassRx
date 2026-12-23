@@ -1225,6 +1225,61 @@ class VirginiaEnglishPdl(unittest.TestCase):
                 P.parse_virginia_words(words, rules)
 
 
+class VirginiaCriteriaPdl(unittest.TestCase):
+    HEADER = [word(87, 112, 'Preferred'), word(223, 112, 'Non-Preferred'), word(755, 545, '|')]
+
+    def parse(self, words: list[tuple], fills: Optional[list[tuple]] = None) -> list[dict]:
+        bars = [((82, 133, 763, 145), (0.55, 0.7, 0.89))]
+        state = P.VaPdlState()
+        P.parse_virginia_pdl_page(self.HEADER + [word(90, 134, '*Growth'), word(130, 134, 'Hormone')] + words,
+                                  bars + (fills or []), state, 2)
+        return P.virginia_pdl_rows(state)
+
+    def test_columns_give_status_and_wrapped_names_join(self) -> None:
+        rows = self.parse([word(87, 150, 'Example\u2122'), word(87, 162, 'sulfate'),
+                           word(223, 150, 'other'), word(250, 150, '(generic'), word(223, 162, 'Brandname)'),
+                           word(375, 150, 'ALL Growth Hormone drugs require a Clinical SA.')])
+        self.assertEqual([(r['drug'], r['status']) for r in rows],
+                         [('Example sulfate', 'Preferred'), ('other (generic Brandname)', 'Non-preferred')])
+        self.assertEqual(rows[0]['flags'], ['PA'])
+        self.assertTrue(rows[0]['classCriteria'])
+        self.assertEqual(rows[1]['flags'], ['PA'])
+
+    def test_conditional_and_subgroup_rules_are_notes_not_pa(self) -> None:
+        for sentence in ('All Growth Hormone drugs require a Clinical SA if the member is under 18.',
+                         'All Antisense Oligonucleotides require submission of a Clinical SA.'):
+            with self.subTest(sentence=sentence):
+                row = self.parse([word(87, 150, 'somatropin'), word(375, 150, sentence)])[0]
+                self.assertEqual(row['flags'], [])
+                self.assertTrue(row['classCriteria'])
+                self.assertIn('Clinical SA', row['notes'])
+
+    def test_blue_highlight_means_brand_over_generic(self) -> None:
+        rows = self.parse([word(87, 150, 'Branded'), word(87, 175, 'plain')],
+                          [((87, 150, 140, 160), (0.0, 1.0, 1.0))])
+        self.assertEqual([r.get('genericNonPreferred', False) for r in rows], [True, False])
+
+    def test_unknown_layout_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            P.parse_virginia_pdl_page([word(87, 112, 'Preferred')], [], P.VaPdlState(), 2)
+        with self.assertRaises(ValueError):
+            self.parse([], [((82, 200, 763, 212), (0.5, 0.1, 0.1))])
+        with self.assertRaises(ValueError):
+            self.parse([word(87, 150, 'A sentence of prose that runs far past the preferred column edge')])
+
+    def test_archived_october_edition(self) -> None:
+        rows = committed_rows(self, 'va-acid-reflux-va-pdl-criteria-2026-10-01.pdf', 'extract_virginia_pdl_pdf')
+        by_name = {r['drug']: r for r in rows}
+        self.assertEqual(len(rows), len({(r['page'], r['raw']) for r in rows}))
+        self.assertEqual(by_name['Butrans (buprenorphine) Transdermal Patch']['status'], 'Preferred')
+        self.assertEqual(by_name['lisdexamfetamine(generic Vyvanse)']['status'], 'Non-preferred')
+        self.assertTrue(by_name['Vyvanse capsule (lisdexamfetamine)']['ownIngredientRow'])
+        self.assertTrue(by_name['Symbicort']['genericNonPreferred'])
+        self.assertIn('All methylphenidate IR generic', by_name)
+        self.assertIn('methylphenidate soln', by_name)
+        self.assertNotIn('Typical', by_name)  # a heading bar in the page-header colour
+
+
 REPO = Path(__file__).parents[2]
 
 
@@ -1757,6 +1812,16 @@ class WisconsinPdl(unittest.TestCase):
         self.assertIn('DR (diagnosis restriction)', amantadine['notes'])
         self.assertIn('monthly change', amantadine['notes'])
 
+    def test_a_starred_age_footnote_makes_the_preferred_row_a_conditional_pa(self) -> None:
+        state = P.WisconsinState()
+        state.footnotes['Antipsychotics'] = ['*PA required for children 8 years of age and younger. Use the form.']
+        state.items = [{'name': 'aripiprazole*', 'status': status, 'marks': [], 'forms': [], 'changed': False,
+                        'section': 'Antipsychotics', 'page': 5} for status in ('P', 'NP')]
+        preferred, nonpreferred = P.wisconsin_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA required for children 8 years of age and younger', preferred['notes'].split('; '))
+        self.assertNotIn('PA required for children 8 years of age and younger', nonpreferred['notes'].split('; '))
+
     def test_a_row_without_a_status_or_an_unknown_colour_fails(self) -> None:
         rects = [(18.0, 20, 204.0, 29, BLACK), (18.0, 39, 204.0, 39.5, BLACK)]
         title = span(20, 20.5, 'Gout Agents', 'Arial-BoldMT', 8)
@@ -1807,6 +1872,18 @@ class WestVirginiaPdl(unittest.TestCase):
         hemangeol = rows['HEMANGEOL (propranolol)']
         self.assertEqual(hemangeol['flags'], ['PA'])
         self.assertTrue(hemangeol['notes'].startswith('Preferred; PA condition: see footnote:'), hemangeol['notes'])
+
+    def test_class_criteria_that_require_pa_by_age_reach_preferred_rows(self) -> None:
+        state = P.WestVirginiaState()
+        section = {'name': 'STIMULANTS', 'codes': [], 'criteria':
+                   'A prior authorization is required for adults 18 years of age or older.'}
+        state.items = [{'text': 'clonidine ER', 'col': col, 'key': (0, ''), 'page': 57, 'sub': None,
+                        'section': section} for col in (0, 1)]
+        preferred, nonpreferred = P.westvirginia_rows(state)
+        self.assertCountEqual(preferred['flags'], ['PA', 'AGE'])
+        self.assertIn('PA condition: A prior authorization is required for adults 18 years of age or older.',
+                      preferred['notes'])
+        self.assertNotIn('PA condition', nonpreferred['notes'])
 
     def test_only_full_width_lines_are_band_colour(self) -> None:
         grey = (0.85, 0.85, 0.85)
@@ -1905,6 +1982,17 @@ class MainePdl(unittest.TestCase):
         self.assertIn('step order 8', rows['BRYNOVIN']['notes'])
         self.assertIn('step order 6', rows['OZEMPIC']['notes'])
         self.assertIn('note 3: PA required', rows['OZEMPIC']['notes'])
+
+    def test_criteria_column_pa_and_see_criteria_footnotes(self) -> None:
+        box = {'name': 'ATYPICALS', 'notes': [], 'footnotes': {'1': 'PA required for members under the age of 5.',
+                                                              '2': 'See criteria section.'},
+               'criteria': ['Prior Authorization will be required for preferred medication to assure indication.']}
+        item = {'col': 0, 'coverage': 'MC', 'step': '', 'sub': '', 'page': 26, 'section': box}
+        row, = P.maine_rows([{**item, 'text': 'OLANZAPINE {1}'}])
+        self.assertEqual(row['flags'], ['PA'])
+        self.assertNotIn('PA only when', row['notes'])
+        row, = P.maine_rows([{**item, 'text': 'AIMOVIG {2}', 'section': {**box, 'criteria': ['Aimovig: age 18.']}}])
+        self.assertEqual((row['flags'], row['classCriteria']), ([], True))
 
     def test_white_text_without_a_dark_background_is_hidden(self) -> None:
         def span(x, y, text, color):

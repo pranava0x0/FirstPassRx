@@ -1,7 +1,8 @@
 import type { FormularyRecord, PaItem, PayerMeta, Reference } from '../types/formulary'
 import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
-import { KEEP_FORM, medicationEntries, preferredLabel, productKey } from './medicationEntries.mjs'
+import { KEEP_FORM, medicationEntries, preferredLabel, productKey, rawProductKey } from './medicationEntries.mjs'
+import { alternativeRequiredBrand, requiredBrand } from './requiredBrand'
 import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
@@ -62,6 +63,9 @@ export interface MedCell {
   /** Tier text, alternative note, or barrier reason, as the source states it. */
   tier: string | null
   restriction: string | null
+  /** Set when the plan takes this product's brand over its generic (the pick, or a listed alternative's own
+   * note says so): the brand it must be bought as. */
+  requiredBrand?: string
   /** A conditional cell where the product is the plan's own pick, not just a listed alternative. */
   ownPick?: boolean
   /** The barrier behind a pa/nonformulary status: its outcome (pa, step, nonformulary) picks the law to cite. */
@@ -82,6 +86,8 @@ export interface MedPlan {
   /** Best status across this plan's cells (a drug can sit in more than one class). */
   status: MedStatus
   cells: MedCell[]
+  /** The documents those cells were read from (a plan can publish one per drug class), each at its best status. */
+  documents: { url: string; name: string; status: MedStatus }[]
 }
 
 export interface MedState {
@@ -170,7 +176,43 @@ export function guidesToLoad(scopes: readonly string[], options: readonly GuideS
 export function cellFor(guide: GuideView, record: FormularyRecord | undefined, classId: string, label: string): MedCell {
   const cell = statusCell(guide, record, classId, label)
   const barred = cell.status === 'pa' || cell.status === 'nonformulary' || cell.status === 'notListed'
-  return { ...cell, pick: record && barred ? planPick(record, label) : null }
+  const brand = record && listedBrand(record, cell.labels)
+  return { ...cell, pick: record && barred ? planPick(record, label) : null, ...(brand ? { requiredBrand: brand } : {}) }
+}
+
+/** The brand one of these listings must be filled as, if the record says so. */
+function listedBrand(record: FormularyRecord, labels: readonly string[]): string | undefined {
+  const pick = labels.includes(preferredLabel(record.preferredAgent)) ? requiredBrand(record) : undefined
+  if (pick) return pick
+  for (const a of record.alternatives ?? []) {
+    const brand = labels.includes(a.drug) ? alternativeRequiredBrand(a.drug, a.note) : undefined
+    if (brand) return brand
+  }
+  return undefined
+}
+
+/** What one cash block over several plans may price (see cashScope). */
+export interface CashScope {
+  /** Listings whose own price may show. */
+  labels: string[]
+  /** Set when a plan requires the brand: the brand's own price or link shows. */
+  brand?: string
+  /** The plans that require it, when other plans list the product without that requirement. */
+  brandPlans?: string[]
+}
+
+/**
+ * A plan that takes the brand over the generic says so about its own fills. The generic's price stays for the
+ * plans that list the product without that rule; only when every plan listing it requires the brand does the
+ * block show the brand alone. A plan that does not list the product says nothing either way.
+ */
+export function cashScope(plans: readonly { name: string; listed: readonly string[]; brand?: string }[]): CashScope {
+  const requiring = plans.filter((p) => p.brand)
+  const open = requiring.length ? plans.filter((p) => !p.brand && p.listed.length) : plans
+  const labels = [...new Set(open.flatMap((p) => p.listed))]
+  const brand = requiring[0]?.brand
+  if (!brand) return { labels }
+  return open.length ? { labels, brand, brandPlans: requiring.map((p) => p.name) } : { labels: [], brand }
 }
 
 /** What one finding (one row of a record) says on its own. */
@@ -255,13 +297,58 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
   }
 }
 
+const DEVICES = ['~mdi', '~dpi', '~smi', '~neb']
+const ON_SURFACE = /^(?:cream|ointment|lotion|gel|foam|shampoo|topical|external)$/
+
+/**
+ * The route or device a label states ('~po', '~neb', '~td', ...), release forms aside. A cream or gel that
+ * names no route is 'surface': it can be for the skin or vaginal. Empty when the label states none.
+ */
+function statedRoutes(label: string): string[] {
+  // The label's own words only: the generated aliases would give "diclofenac gel" an oral form.
+  // The key reads any "powder" as a dry-powder inhaler and any "syringe" as an injection; an oral powder
+  // and an oral syringe are neither.
+  let said = label
+    .replace(/\boral syringes?\b/gi, 'oral')
+    // "Inhalation aerosol powder, breath activated" ("aero powd") is a dry-powder inhaler, not a metered-dose
+    // one. "Breath activated" alone is not: Qvar RediHaler is a breath-activated aerosol.
+    .replace(/\baero(?:sol)?\.?,?\s+powd\w*/gi, 'dpi')
+  // An inhaled capsule (tiotropium for a HandiHaler) is not an oral capsule.
+  if (/inhal|handihaler/i.test(said)) said = said.replace(/\bcap(?:sule)?s?\b/gi, 'dpi')
+  if (!/inhal/i.test(said)) said = said.replace(/\bpowder\b/gi, ' ')
+  const words = rawProductKey(said).split(' ')
+  const forms = words.filter((w) => w.startsWith('~') && w !== '~er' && w !== '~dr')
+  if (forms.includes('~nasal')) return ['~nasal']
+  const devices = forms.filter((w) => DEVICES.includes(w))
+  // A capsule for a HandiHaler is an inhaler, not an oral capsule.
+  if (devices.length) return devices
+  // A nebulizer liquid that names no device: "solution for nebulization", "inhal soln".
+  if (/nebuli[sz]|\binhal(?:ation|\.)?\)?\s+\(?(?:soln|solution|susp)/i.test(said))
+    // one label can list the liquid with tablets, or with the levalbuterol tartrate inhaler
+    return ['~neb', ...(forms.includes('~po') ? ['~po'] : []), ...(/levalbuterol tartrate/i.test(said) ? ['~mdi'] : [])]
+  if (forms.length) return forms
+  if (words.some((w) => ON_SURFACE.test(w))) return ['surface']
+  // The product key drops "oral", so it is read from the label.
+  return /\boral\b|\bchewable\b|\bodt\b|\bsyrup\b|\belixir\b/i.test(said) ? ['~po'] : []
+}
+
+const SURFACE_ROUTES = ['surface', '~td', '~vag']
+
+/** False only when both labels state a route or device and they share none. */
+function sameRoute(asked: readonly string[], other: readonly string[]): boolean {
+  if (!asked.length || !other.length) return true
+  return asked.some((a) => other.some((b) => a === b || (a === 'surface' && SURFACE_ROUTES.includes(b)) || (b === 'surface' && SURFACE_ROUTES.includes(a))))
+}
+
 /**
  * The plan's own pick in a class, or why the pick cannot be offered. `alternatives` are the listed drugs
- * with no barrier, in either case.
+ * with no barrier, in either case, less those in another route or device than the one asked about;
+ * `otherForm` counts the ones left out for that.
  */
-export type PlanPick =
-  | { name: string; tier: string | null; restriction: string | null; alternatives: string[] }
-  | { reason: string; alternatives: string[] }
+export type PlanPick = { alternatives: string[]; otherForm?: number } & (
+  | { name: string; tier: string | null; restriction: string | null }
+  | { reason: string }
+)
 
 const REVIEW_WORDS = { pa: 'prior authorization', step: 'step therapy', nonformulary: 'a formulary exception' } as const
 
@@ -298,15 +385,19 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     .map((a) => a.drug)
   // A rule printed for the whole class leaves no listed alternative clear of it.
   const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
-  const clear = classWide ? [] : [...new Set(alternatives)]
+  const unbarred = classWide ? [] : [...new Set(alternatives)]
+  const routes = drug ? statedRoutes(drug) : []
+  const clear = unbarred.filter((a) => sameRoute(routes, statedRoutes(a)))
+  const otherForm = unbarred.length - clear.length
+  const listed = { alternatives: clear, ...(otherForm ? { otherForm } : {}) }
   if (review && needsReview)
     return {
       reason:
         `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
         (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
-      alternatives: clear,
+      ...listed,
     }
-  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, alternatives: clear }
+  return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, ...listed }
 }
 
 const best = (statuses: MedStatus[]): MedStatus =>
@@ -342,9 +433,17 @@ export function buildMedMap(label: string, scopes: readonly string[], guides: re
     regions.set(guide.stateCode, guide.region)
     for (const payer of guide.payers) {
       const key = `${guide.stateCode}|${payer.id}`
-      const plan = planMap.get(key) ?? { stateCode: guide.stateCode, payer, type: payerType(payer.marketSegment), status: 'unknown' as MedStatus, cells: [] }
-      for (const classId of classIds) plan.cells.push(cellFor(guide, guide.getRecord(payer.id, classId), classId, label))
+      const plan = planMap.get(key) ?? { stateCode: guide.stateCode, payer, type: payerType(payer.marketSegment), status: 'unknown' as MedStatus, cells: [], documents: [] }
+      const cells = classIds.map((classId) => cellFor(guide, guide.getRecord(payer.id, classId), classId, label))
+      plan.cells.push(...cells)
       plan.status = best(plan.cells.map((c) => c.status))
+      const url = payer.formularyUrl
+      if (url) {
+        const status = best(cells.map((c) => c.status))
+        const doc = plan.documents.find((d) => d.url === url)
+        if (doc) doc.status = best([doc.status, status])
+        else plan.documents.push({ url, name: payer.productName || payer.name, status })
+      }
       planMap.set(key, plan)
     }
   }
@@ -447,22 +546,19 @@ export interface PlanDocument {
 
 /**
  * Plans grouped by the list they are read from, so one national list reads once. Only documents used in
- * two or more states, most states first. Counts are plans, as everywhere else.
+ * two or more states, most states first. Counts are plans, as everywhere else; a plan read from two
+ * documents is counted under each, at what that document says.
  */
 export function planDocuments(map: MedMap): PlanDocument[] {
-  const groups = new Map<string, MedPlan[]>()
+  const groups = new Map<string, { stateCode: string; name: string; status: MedStatus }[]>()
   for (const state of map.states)
-    for (const plan of state.plans) {
-      const url = plan.payer.formularyUrl
-      if (url) groups.set(url, [...(groups.get(url) ?? []), plan])
-    }
+    for (const plan of state.plans)
+      for (const { url, name, status } of plan.documents)
+        groups.set(url, [...(groups.get(url) ?? []), { stateCode: plan.stateCode, name, status }])
   return [...groups]
     .map(([url, plans]) => {
       const names = new Map<string, number>()
-      for (const p of plans) {
-        const name = p.payer.productName || p.payer.name
-        names.set(name, (names.get(name) ?? 0) + 1)
-      }
+      for (const p of plans) names.set(p.name, (names.get(p.name) ?? 0) + 1)
       return {
         url,
         // the wording most plans use; states sometimes print the same list under slightly different names

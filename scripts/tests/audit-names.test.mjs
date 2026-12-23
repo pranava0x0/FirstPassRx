@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence } from '../audit-names.mjs'
+import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference } from '../audit-names.mjs'
 
 test('electrolytes survive salt removal without changing losartan potassium into potassium replacement', () => {
   assert.equal(auditDrugText('potassium chloride oral er tablet'), 'potassiumchloride oral er tablet')
@@ -131,4 +131,34 @@ test('Connecticut bracketed routes stay on the name; reference brands do not', (
   assert.ok(names('HYDROCODONE / APAP TABLET (ORAL)').includes('HYDROCODONE BITARTRATE / ACETAMINOPHEN TABLET oral'))
   assert.ok(names('FLUTICASONE HFA (INHALATION)').includes('FLUTICASONE PROPIONATE HFA inhalation'))
   assert.ok(names('SELARSDI 130 MG/26 ML VIAL (INTRAVENOUS)').some((n) => n.endsWith(' IV')))
+})
+
+test('Virginia criteria rows do not turn a reference brand or a separately listed ingredient into an alias', () => {
+  const layout = 'virginia-pdl-criteria-mupdf'
+  assert.ok(!auditRowNames({ drug: 'methylphenidate ER (Concerta)', layout }).includes('Concerta'))
+  assert.ok(!auditRowNames({ drug: 'Breyna (generic Symbicort)', layout }).includes('generic Symbicort'))
+  assert.ok(!auditRowNames({ drug: 'Vyvanse (lisdexamfetamine)', layout, ownIngredientRow: true }).includes('lisdexamfetamine'))
+  assert.ok(auditRowNames({ drug: 'Vemlidy (tenofovir alafenamide)', layout }).includes('tenofovir alafenamide'))
+  assert.deepEqual(auditRowNames({ drug: 'sertraline conc, cr, CR tab', layout }), ['sertraline concentrate, cream, CR tab'])
+  assert.ok(auditRowNames({ drug: 'amphetamine salts combo XR', layout })[0].startsWith('amphetamine-dextroamphetamine'))
+  const onlyAg = auditRowNames({ drug: 'quetiapine ER (authorized generic only)', layout })
+  assert.deepEqual(onlyAg, ['quetiapine ER (authorized generic only)'])
+})
+
+test('the "(generic X)" brand tells apart rows that share a molecule', () => {
+  assert.deepEqual(claimedReferences('tretinoin (generic Avita, Retin- A) cream'), ['avita', 'retin-a'])
+  assert.deepEqual(claimedReferences('Albuterol HFA 90 mcg'), [])
+  const row = (genericReference) => ({ row: { genericReference } })
+  const match = { exact: [row('Proventil HFA'), row('ProAir HFA and Ventolin HFA'), row(undefined)], form: [], partial: [] }
+  assert.deepEqual(narrowByReference(match, claimedReferences('albuterol HFA (generic Proventil HFA)')).exact, [match.exact[0]])
+  assert.deepEqual(narrowByReference(match, claimedReferences('albuterol HFA (generic of Ventolin HFA)')).exact, [match.exact[1]])
+  // "Ventolin" is not the listed "Ventolin HFA", so nothing is dropped.
+  assert.deepEqual(narrowByReference(match, ['ventolin']), match)
+  const onlyPartial = { exact: [row('Proventil HFA')], form: [], partial: [row('Ventolin HFA')] }
+  assert.deepEqual(narrowByReference(onlyPartial, ['ventolin hfa']), onlyPartial)
+})
+
+test('a Nebraska form list ending in "GEL PUMP" still names the plain gel', () => {
+  const names = auditRowNames({ drug: 'adapalene GEL (OTC/Rx), GEL PUMP', layout: 'nebraska-pdl-mupdf' })
+  assert.ok(names.some((name) => name.replace(/\s+/g, ' ').trim() === 'adapalene GEL'))
 })

@@ -42,6 +42,34 @@ describe('planPick', () => {
   it('leaves the looked-up product out of the alternatives', () => {
     expect(planPick(record(), 'simvastatin')).toMatchObject({ alternatives: ['lovastatin'] })
   })
+  it('offers only alternatives in the looked-up product’s route or device, when labels say it', () => {
+    const inhalers = record({
+      alternatives: ['Levalbuterol nebulizer solution', 'ProAir RespiClick (albuterol DPI)', 'Xopenex HFA', 'levalbuterol'].map((drug) => ({ drug, sourceIds: ['a'] })),
+      paRequired: [],
+    })
+    expect(planPick(inhalers, 'Ventolin HFA (albuterol)')).toMatchObject({ alternatives: ['Xopenex HFA', 'levalbuterol'], otherForm: 2 })
+    expect(planPick(inhalers, 'Albuterol nebulizer solution')).toMatchObject({ alternatives: ['Levalbuterol nebulizer solution', 'levalbuterol'], otherForm: 2 })
+    // no route stated by the looked-up name: nothing is filtered
+    const all = planPick(inhalers, 'Zzzz')!
+    expect(all.alternatives).toHaveLength(4)
+    expect(all).not.toHaveProperty('otherForm')
+  })
+  it.each([
+    ['Metformin tablet', 'metformin ER tablet', true],
+    ['estradiol vaginal insert', 'Premarin cream', true],
+    ['estradiol patch', 'estradiol gel', true],
+    ['diclofenac tablet', 'diclofenac gel', false],
+    ['sumatriptan tablet', 'sumatriptan injection', false],
+    ['sumatriptan tablet', 'sumatriptan nasal spray', false],
+    ['tiotropium capsules for HandiHaler', 'ipratropium HFA', false],
+    ['prednisolone oral solution', 'prednisone tablet', true],
+    ['colestipol tablet', 'cholestyramine powder', true],
+    ['morphine oral solution', 'morphine sulfate oral syringe', true],
+    ['vancomycin capsule', 'vancomycin powder for oral solution', true],
+  ])('%s beside %s: kept %s', (asked, other, kept) => {
+    const rec = record({ alternatives: [{ drug: other, sourceIds: ['a'] }], paRequired: [] })
+    expect(planPick(rec, asked)!.alternatives).toEqual(kept ? [other] : [])
+  })
   it('says nothing when the looked-up product is the pick', () => {
     expect(planPick(record(), 'atorvastatin')).toBeNull()
   })

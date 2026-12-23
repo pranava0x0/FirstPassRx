@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, type ComponentType } from 'react'
 import type { ClassId, PayerId } from './types/formulary'
 import {
   GuideProvider,
@@ -16,27 +16,31 @@ import {
 import { Disclaimer } from './components/Disclaimer'
 import { Controls } from './components/Controls'
 import { ResultCard } from './components/ResultCard'
-import { MedicationLookup, PlanComparison, type CompareStart } from './components/MedicationLookup'
+import type { CompareStart } from './components/MedicationLookup'
 import { PaDraftProvider } from './lib/paDrafts'
-import { MedicationMap } from './components/MedicationMap'
 
-// Loaded when the lane opens. A chunk that cannot load (offline, or replaced by a deploy) must not blank the app.
-const StateView = lazy(() =>
-  import('./components/StateView').then(
-    (m) => ({ default: m.StateView }),
-    (e: unknown) => {
-      console.error(e)
-      return { default: StateViewFailed }
-    },
-  ),
-)
-function StateViewFailed(_: { onOpenDrug: (med: string, state: string) => void }) {
-  return (
-    <p role="alert">
-      By state could not load. <button className="desk-action" onClick={() => window.location.reload()}>Reload the page</button>
-    </p>
+// Loaded when its lane opens. A chunk that cannot load (offline, or replaced by a deploy) must not blank the app.
+function lazyLane<P extends object>(name: string, load: () => Promise<ComponentType<P>>) {
+  return lazy(() =>
+    load().then(
+      (component) => ({ default: component }),
+      (e: unknown) => {
+        console.error(e)
+        const Failed: ComponentType<P> = () => (
+          <p role="alert">
+            {name} could not load. <button className="desk-action" onClick={() => window.location.reload()}>Reload the page</button>
+          </p>
+        )
+        return { default: Failed }
+      },
+    ),
   )
 }
+const StateView = lazyLane('By state', () => import('./components/StateView').then((m) => m.StateView))
+const MedicationLookup = lazyLane('By medication', () => import('./components/MedicationLookup').then((m) => m.MedicationLookup))
+const PlanComparison = lazyLane('The comparison', () => import('./components/MedicationLookup').then((m) => m.PlanComparison))
+const MedicationMap = lazyLane('Across states', () => import('./components/MedicationMap').then((m) => m.MedicationMap))
+const loading = <p role="status">Loading…</p>
 
 const PANEL_ID = 'result-panel'
 const LAST_PICK_KEY = 'fprx:last-pick'
@@ -403,11 +407,11 @@ function CoverageDesk() {
           )}
           </div>
           <div id="med-panel" tabIndex={-1} hidden={lane!=='drug' && !comparison}>
-            {visitedLookup && <div hidden={lane!=='drug' || !!comparison}><MedicationLookup compare={openComparison}/></div>}
-            {comparison && <PlanComparison start={comparison} back={closeComparison}/>}
+            {visitedLookup && <div hidden={lane!=='drug' || !!comparison}><Suspense fallback={loading}><MedicationLookup compare={openComparison}/></Suspense></div>}
+            {comparison && <Suspense fallback={loading}><PlanComparison start={comparison} back={closeComparison}/></Suspense>}
           </div>
-          {lane==='state' && !comparison && <div id="state-panel" tabIndex={-1}><Suspense fallback={<p role="status">Loading…</p>}><StateView key={popped} onOpenDrug={(med,state)=>setLane('map',{med,state},true)}/></Suspense></div>}
-          {lane==='map' && !comparison && <div id="map-panel" tabIndex={-1}><MedicationMap key={popped}/></div>}
+          {lane==='state' && !comparison && <div id="state-panel" tabIndex={-1}><Suspense fallback={loading}><StateView key={popped} onOpenDrug={(med,state)=>setLane('map',{med,state},true)}/></Suspense></div>}
+          {lane==='map' && !comparison && <div id="map-panel" tabIndex={-1}><Suspense fallback={loading}><MedicationMap key={popped}/></Suspense></div>}
         </main>
 
         <section className="disclaimer-group">

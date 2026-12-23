@@ -168,7 +168,9 @@ it('beside a barrier, names the plan’s own pick with a link to it, and says no
   expect(within(card).getByText(/This plan’s pick in this class:/).parentElement).toHaveTextContent(
     'Ventolin HFA (Albuterol sulfate HFA) · 90 mcg · Brand Preferred, PA-exempt',
   )
-  expect(within(card).getByText(/Also listed with no PA or step: ProAir RespiClick/)).toBeVisible()
+  // an HFA inhaler was asked about: the dry-powder inhaler and the nebulizer solution are not offered
+  expect(within(card).getByText(/2 more with no PA or step are listed in another form or device/)).toBeVisible()
+  expect(within(card).queryByText(/Also listed with no PA or step/)).toBeNull()
   expect(within(card).getByRole('link', { name: /^Open this class in By plan\s*:\s*MassHealth/ })).toHaveAttribute(
     'href',
     '?guide=ma-inhalers&plan=masshealth&class=saba',

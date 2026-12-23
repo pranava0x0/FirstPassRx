@@ -18,7 +18,7 @@
       "shortName": "Virginia Medicaid FFS",
       "aka": "Cardinal Care FFS / Common Core Formulary",
       "pbm": "Conduent (DMAS fiscal agent)",
-      "formularyUrl": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+      "formularyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
       "productName": "Cardinal Care Fee-for-Service",
       "marketSegment": "medicaid-ffs",
       "formularyId": "VA Cardinal Care Medicaid-Approved Preferred Drug List, effective 2026-05-01",
@@ -391,9 +391,9 @@
       "alternatives": [
         {
           "drug": "ibandronate sodium (oral tablet, generic)",
-          "note": "Also listed with no PA/ST/QL notes in the same Bisphosphonates section — clean-covered oral option alongside alendronate; standard dosing is 150 mg once monthly.",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.17); no service authorization required.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -401,9 +401,9 @@
         {
           "drug": "risedronate (generic and all brands, e.g. Actonel, Atelvia)",
           "outcome": "pa",
-          "reason": "Not listed anywhere in the 153-page PDL (searched full text for 'risedronate,' 'Actonel,' 'Atelvia,' 'Boniva' — zero hits). Per DMAS's own Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, p.10): a new drug in a class the P&T Committee has already reviewed is immediately classified as requiring Service Authorization to dispense. Bisphosphonates are a reviewed PDL class (alendronate/ibandronate appear in it), so an absent oral bisphosphonate defaults to requiring Service Authorization (SA).",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.17).",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -411,24 +411,24 @@
           "outcome": "pa",
           "reason": "The PDL's own 'Reference' column names Fosamax only as the brand cross-reference for the preferred GENERIC alendronate sodium tablet entry; the brand itself carries no separate clean listing. Per Virginia Medicaid's standard generic-first policy (confirmed via UnitedHealthcare Community Plan of Virginia Cardinal Care member materials: 'covers generic drugs first, and if a doctor feels a brand name drug is medically necessary, prior approval will be needed'), the brand would need SA if the generic isn't tried/is not appropriate.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Listed as preferred (no PA/ST/QL flag) on the VA Cardinal Care Medicaid-Approved PDL; this PDL does not use numbered cost tiers, only PA/ST/QL/SP/AL/DO/GR footnote flags — an unflagged entry is payable without Service Authorization.",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "partial",
-      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' directly via curl with a browser User-Agent (a plain WebFetch call was not attempted first given this session's prior confirmed pattern of fm.formularynavigator.com blocking WebFetch but not curl; curl returned HTTP 200, 153 pages, verified with pypdf). Page 82, under the header '*ENDOCRINE AND METABOLIC AGENTS - MISC.*' > '*BISPHOSPHONATES***', reads verbatim (Drug Name / Reference / Notes columns): 'alendronate sodium oral tablet | Fosamax | [no notes]' and 'ibandronate sodium oral tablet | [no reference] | [no notes]' — both directly confirmed clean-covered (no PA/ST/QL/SP/AL flag) with the document's own Effective May 1, 2026 date on the cover page (page 1), which also supplies the flag legend (PA/AL/DO/GR/OTC/QL/SP/ST). Full-text search across all 153 pages for 'risedronate,' 'Actonel,' 'Atelvia,' and 'Boniva' returned zero hits — risedronate is absent from the Bisphosphonates section and the entire document. The PA-required conclusion for risedronate and for brand Fosamax is inferred: from DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov, page 10) describing that absent-from-a-reviewed-PDL-class drugs are non-preferred and require Service Authorization, plus a WebSearch-sourced UHC Cardinal Care member-facing statement on generic-first policy — neither is a risedronate-specific or Fosamax-specific verbatim PA line inside the PDL itself. Alendronate/ibandronate's own clean (no-restriction) status is the directly-verified core fact for this class.",
+      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' directly via curl with a browser User-Agent (a plain WebFetch call was not attempted first given this session's prior confirmed pattern of fm.formularynavigator.com blocking WebFetch but not curl; curl returned HTTP 200, 153 pages, verified with pypdf). Page 82, under the header '*ENDOCRINE AND METABOLIC AGENTS - MISC.*' > '*BISPHOSPHONATES***', reads verbatim (Drug Name / Reference / Notes columns): 'alendronate sodium oral tablet | Fosamax | [no notes]' and 'ibandronate sodium oral tablet | [no reference] | [no notes]' — both directly confirmed clean-covered (no PA/ST/QL/SP/AL flag) with the document's own Effective May 1, 2026 date on the cover page (page 1), which also supplies the flag legend (PA/AL/DO/GR/OTC/QL/SP/ST). Full-text search across all 153 pages for 'risedronate,' 'Actonel,' 'Atelvia,' and 'Boniva' returned zero hits — risedronate is absent from the Bisphosphonates section and the entire document. The PA-required conclusion for risedronate and for brand Fosamax is inferred: from DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov, page 10) describing that absent-from-a-reviewed-PDL-class drugs are non-preferred and require Service Authorization, plus a WebSearch-sourced UHC Cardinal Care member-facing statement on generic-first policy — neither is a risedronate-specific or Fosamax-specific verbatim PA line inside the PDL itself. Alendronate/ibandronate's own clean (no-restriction) status is the directly-verified core fact for this class. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -448,9 +448,9 @@
       "alternatives": [
         {
           "drug": "Reclast (brand zoledronic acid)",
-          "note": "Brand available; generic zoledronic acid is the standard clinical/cost choice. Also billed under the medical benefit, outside this pharmacy PDL's scope.",
+          "note": "Not listed on the Virginia PDL; billed under the medical benefit. Generic zoledronic acid is the standard choice.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
@@ -458,17 +458,17 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, verified 153 pages with pypdf) for 'zoledronic,' 'Reclast,' and 'IV bisphosphonate' — zero hits anywhere; the document's only Bisphosphonates section (page 82, under Endocrine and Metabolic Agents - Misc.) covers oral agents (alendronate, ibandronate) exclusively. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched directly via curl from vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20(updated%203.4.26)_Final.pdf), whose 'Requirements for Physician Administered Drugs (PADs)' section (page 10-11) states verbatim that non-self-administered drugs are billed as a medical claim, and that 'DMAS allows select physician administered drugs (PADs) to be billed by pharmacies' — implying only PADs actually listed on the PDL get pharmacy-benefit billing. Zoledronic acid's total absence from the PDL therefore means it is billed under the medical benefit (buy-and-bill/infusion), consistent with standard national practice for a once-yearly IV bisphosphonate infusion. This confirms the correct, current source for this payer's retail pharmacy PDL but this specific class is confirmed out of scope for it; the 'preferred agent = generic zoledronic acid' determination reflects standard clinical/market fact (dominant generic, no competing branded-only product), not a verbatim VA-PDL-specific statement.",
+      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, verified 153 pages with pypdf) for 'zoledronic,' 'Reclast,' and 'IV bisphosphonate' — zero hits anywhere; the document's only Bisphosphonates section (page 82, under Endocrine and Metabolic Agents - Misc.) covers oral agents (alendronate, ibandronate) exclusively. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched directly via curl from vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20(updated%203.4.26)_Final.pdf), whose 'Requirements for Physician Administered Drugs (PADs)' section (page 10-11) states verbatim that non-self-administered drugs are billed as a medical claim, and that 'DMAS allows select physician administered drugs (PADs) to be billed by pharmacies' — implying only PADs actually listed on the PDL get pharmacy-benefit billing. Zoledronic acid's total absence from the PDL therefore means it is billed under the medical benefit (buy-and-bill/infusion), consistent with standard national practice for a once-yearly IV bisphosphonate infusion. This confirms the correct, current source for this payer's retail pharmacy PDL but this specific class is confirmed out of scope for it; the 'preferred agent = generic zoledronic acid' determination reflects standard clinical/market fact (dominant generic, no competing branded-only product), not a verbatim VA-PDL-specific statement. [Audit 2026-12-23: PR 61 record review. Reclast is not on the PDL; pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -490,7 +490,6 @@
           "drug": "Xtrenbo (denosumab-qbde, 120 mg/1.7 mL)",
           "note": "Preferred 120 mg oncology dose, not for osteoporosis; clinical service authorization required (Virginia PDL p.17)",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07",
             "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
@@ -501,7 +500,6 @@
           "outcome": "pa",
           "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07",
             "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
@@ -510,7 +508,6 @@
           "outcome": "pa",
           "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17). Enoby is the preferred 60 mg product.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07",
             "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
@@ -519,7 +516,6 @@
           "outcome": "pa",
           "reason": "Clinical service authorization required (Virginia PDL p.17); 120 mg oncology dose, not for osteoporosis.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07",
             "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
@@ -527,19 +523,16 @@
       "stepTherapy": null,
       "tier": "Preferred on the Virginia PDL; clinical service authorization required",
       "verification": "partial",
-      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*RANK LIGAND (RANKL) INHIBITORS***', reads verbatim: 'BILDYOS SUBCUTANEOUS SOLUTION PREFILLED SYRINGE | SP; AL' and 'BILPREVDA SUBCUTANEOUS SOLUTION | SP; AL' — both directly confirmed with no PA/ST/QL flag, under the document's own Effective May 1, 2026 date (page 1) and flag legend. Neither entry spells out the generic name 'denosumab' or references brand Prolia/Xgeva in the Drug Name/Reference columns; confirmed via WebSearch (Cancer Therapy Advisor, Organon press release) that Bildyos (denosumab-nxxp injection 60 mg/mL) is the FDA-approved biosimilar to Prolia (osteoporosis indication) and Bilprevda (denosumab-nxxp injection 120 mg/1.7 mL) is the FDA-approved biosimilar to Xgeva (oncology bone-disease indication) — this molecule identification came from external biosimilar-approval reporting, not from the PDL document itself, which is the one inferred element here. Full-text search of all 153 pages for 'Prolia' and 'Xgeva' returned zero hits, confirming the reference brands are absent; per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), an absent drug in a reviewed PDL class is non-preferred and requires Service Authorization — applied here to conclude Prolia itself would need SA, which is inferred rather than a verbatim Prolia-specific statement. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization]",
+      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*RANK LIGAND (RANKL) INHIBITORS***', reads verbatim: 'BILDYOS SUBCUTANEOUS SOLUTION PREFILLED SYRINGE | SP; AL' and 'BILPREVDA SUBCUTANEOUS SOLUTION | SP; AL' — both directly confirmed with no PA/ST/QL flag, under the document's own Effective May 1, 2026 date (page 1) and flag legend. Neither entry spells out the generic name 'denosumab' or references brand Prolia/Xgeva in the Drug Name/Reference columns; confirmed via WebSearch (Cancer Therapy Advisor, Organon press release) that Bildyos (denosumab-nxxp injection 60 mg/mL) is the FDA-approved biosimilar to Prolia (osteoporosis indication) and Bilprevda (denosumab-nxxp injection 120 mg/1.7 mL) is the FDA-approved biosimilar to Xgeva (oncology bone-disease indication) — this molecule identification came from external biosimilar-approval reporting, not from the PDL document itself, which is the one inferred element here. Full-text search of all 153 pages for 'Prolia' and 'Xgeva' returned zero hits, confirming the reference brands are absent; per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), an absent drug in a reviewed PDL class is non-preferred and requires Service Authorization — applied here to conclude Prolia itself would need SA, which is inferred rather than a verbatim Prolia-specific statement. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07",
         "va-osteoporosis-va-pdl-criteria-2026-10-01",
         "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07",
         "va-osteoporosis-va-pdl-criteria-2026-10-01",
         "va-osteoporosis-dmas-bulletin-2026-07"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07",
         "va-osteoporosis-va-pdl-criteria-2026-10-01",
         "va-osteoporosis-dmas-bulletin-2026-07"
       ],
@@ -558,7 +551,7 @@
         "sigShort": "20 mcg SC QD",
         "plainSig": "One shot under the skin each day."
       },
-      "preferredRestriction": "No anabolic bone-building agent (teriparatide, abaloparatide, or romosozumab) appears anywhere in the 153-page PDL. Per DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026), a drug absent from a P&T-Committee-reviewed PDL class is non-preferred and requires Service Authorization (SA) to dispense — so teriparatide, chosen here as the conventional first-line anabolic (oldest, has a generic), is inferred to require SA rather than being confirmed clean-covered by an explicit PDL line.",
+      "preferredRestriction": "Service authorization required: teriparatide is listed as not preferred and needs the clinical SA form (Virginia PDL 10/1/2026, p.17).",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
@@ -566,9 +559,9 @@
         {
           "drug": "abaloparatide (Tymlos)",
           "outcome": "pa",
-          "reason": "Not listed anywhere in the 153-page PDL. Inferred to require Service Authorization under DMAS's general policy that an FDA-approved drug absent from a reviewed PDL class defaults to requiring SA; no abaloparatide-specific PDL line exists to confirm this directly.",
+          "reason": "Service authorization required, with the clinical SA form (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
@@ -576,24 +569,24 @@
           "outcome": "pa",
           "reason": "Not listed anywhere in the 153-page PDL. Romosozumab is dosed as a monthly in-office subcutaneous injection and is frequently billed under the medical benefit nationally (buy-and-bill), so this could alternatively reflect medical-benefit billing rather than a pharmacy-benefit PA; the PDL and the fetched DMAS Pharmacy Manual do not state which applies specifically for this drug, so requiring Service Authorization is used as the more conservative default per the general PDL policy, with the medical-benefit possibility flagged here rather than asserted as fact.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
-      "stepTherapy": "The DMAS Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, p.10) states the P&T Committee and DUR Board have approved step-therapy criteria for 'several drug classes included on the PDL' and directs providers to virginiamedicaidpharmacyservices.com for the specific list — this manual page does not itself name anabolic bone agents as one of those classes, and no anabolic agent appears in the PDL at all, so no anabolic-specific class-wide step-therapy criterion could be confirmed for this record.",
-      "tier": null,
+      "stepTherapy": null,
+      "tier": "Not preferred; clinical service authorization required",
       "verification": "partial",
-      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, 153 pages verified with pypdf) for 'teriparatide,' 'Forteo,' 'Bonsity,' 'abaloparatide,' 'Tymlos,' 'romosozumab,' and 'Evenity' — zero hits for any of these terms anywhere in the document, including the Endocrine and Metabolic Agents - Misc. section (pages 82-83) that houses the Bisphosphonates, Calcitonins, Vitamin D analogs, and RANKL inhibitor headings. No 'Anabolic' or 'Parathyroid Hormone Analog' or 'Sclerostin Inhibitor' heading exists anywhere in the PDL's table of contents-equivalent section headers. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), whose 'Requirements for Physician Administered Drugs (PADs)' section and 'Process for Reviewing New Drugs in Classes Subject to the PDL' section together establish that an FDA-approved drug in a class the P&T Committee has reviewed, but which is absent from the posted PDL, defaults to non-preferred requiring Service Authorization — this is the basis for marking all three agents 'pa' rather than assuming the whole class is untouched by any coverage program. However, this manual does not name 'anabolic agents' or 'parathyroid hormone analogs' as a specifically-reviewed class, so it is possible this class instead falls under practitioner/medical-benefit billing (as is common nationally for romosozumab specifically) rather than a pharmacy-benefit SA process — this record could not distinguish between those two outcomes from the sources fetched, and both are flagged as the class-wide inference rather than a verbatim, drug-specific statement.",
+      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, 153 pages verified with pypdf) for 'teriparatide,' 'Forteo,' 'Bonsity,' 'abaloparatide,' 'Tymlos,' 'romosozumab,' and 'Evenity' — zero hits for any of these terms anywhere in the document, including the Endocrine and Metabolic Agents - Misc. section (pages 82-83) that houses the Bisphosphonates, Calcitonins, Vitamin D analogs, and RANKL inhibitor headings. No 'Anabolic' or 'Parathyroid Hormone Analog' or 'Sclerostin Inhibitor' heading exists anywhere in the PDL's table of contents-equivalent section headers. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov), whose 'Requirements for Physician Administered Drugs (PADs)' section and 'Process for Reviewing New Drugs in Classes Subject to the PDL' section together establish that an FDA-approved drug in a class the P&T Committee has reviewed, but which is absent from the posted PDL, defaults to non-preferred requiring Service Authorization — this is the basis for marking all three agents 'pa' rather than assuming the whole class is untouched by any coverage program. However, this manual does not name 'anabolic agents' or 'parathyroid hormone analogs' as a specifically-reviewed class, so it is possible this class instead falls under practitioner/medical-benefit billing (as is common nationally for romosozumab specifically) rather than a pharmacy-benefit SA process — this record could not distinguish between those two outcomes from the sources fetched, and both are flagged as the class-wide inference rather than a verbatim, drug-specific statement. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17: Bonsity, Forteo, teriparatide and Tymlos are listed] [Audit 2026-12-23: cite Virginia PDL 10/1/2026 v2] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "va-medicaid-ffs",
@@ -617,24 +610,24 @@
           "outcome": "pa",
           "reason": "The PDL's own 'Reference' column names Evista only as the brand cross-reference for the preferred GENERIC raloxifene hcl tablet entry; the brand itself carries no separate clean listing. Per Virginia Medicaid's standard generic-first policy (confirmed via UnitedHealthcare Community Plan of Virginia Cardinal Care member materials: 'covers generic drugs first, and if a doctor feels a brand name drug is medically necessary, prior approval will be needed'), the brand would need SA if the generic isn't tried/is not appropriate.",
           "sourceIds": [
-            "va-medicaid-ffs-osteoporosis-source-2026-07"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Listed as preferred (no PA/ST/QL flag) on the VA Cardinal Care Medicaid-Approved PDL; this PDL does not use numbered cost tiers, only PA/ST/QL/SP/AL/DO/GR footnote flags — an unflagged entry is payable without Service Authorization.",
+      "tier": "Preferred on the Virginia PDL",
       "verification": "verified",
-      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*SELECTIVE ESTROGEN RECEPTOR MODULATORS (SERMS)***', reads verbatim (Drug Name / Reference / Notes): 'raloxifene hcl oral tablet | Evista | [no notes]' — directly confirmed clean-covered with no PA/ST/QL/SP/AL flag, under the document's own Effective May 1, 2026 date (page 1) and its flag legend. This is the sole entry in the SERMs section; no other SERM (e.g., bazedoxifene, tamoxifen for this indication) is listed nearby. The one inferred element is that brand Evista would require SA/PA if prescribed instead of the generic — this is not a verbatim Evista-specific PDL statement but follows from Virginia Medicaid's generic-first policy as described in UnitedHealthcare Community Plan of Virginia Cardinal Care member-facing pharmacy materials (found via WebSearch), consistent with DMAS's general non-preferred/SA framework in its Pharmacy Provider Manual Chapter IV (rev. 3/4/2026).",
+      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' via curl with a browser User-Agent (HTTP 200, 153 pages verified with pypdf). Page 83, under '*SELECTIVE ESTROGEN RECEPTOR MODULATORS (SERMS)***', reads verbatim (Drug Name / Reference / Notes): 'raloxifene hcl oral tablet | Evista | [no notes]' — directly confirmed clean-covered with no PA/ST/QL/SP/AL flag, under the document's own Effective May 1, 2026 date (page 1) and its flag legend. This is the sole entry in the SERMs section; no other SERM (e.g., bazedoxifene, tamoxifen for this indication) is listed nearby. The one inferred element is that brand Evista would require SA/PA if prescribed instead of the generic — this is not a verbatim Evista-specific PDL statement but follows from Virginia Medicaid's generic-first policy as described in UnitedHealthcare Community Plan of Virginia Cardinal Care member-facing pharmacy materials (found via WebSearch), consistent with DMAS's general non-preferred/SA framework in its Pharmacy Provider Manual Chapter IV (rev. 3/4/2026). [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "restrictionSourceIds": [
-        "va-medicaid-ffs-osteoporosis-source-2026-07"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
-      "lastReviewed": "2026-07-21"
+      "lastReviewed": "2026-12-23"
     },
     {
       "payerId": "anthem-healthkeepers-plus",
@@ -1002,15 +995,15 @@
         "sigShort": "5 mg IV q12mo",
         "plainSig": "One IV drip once a year."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Not on Sentara's 10/26/2026 pharmacy list; an IV infusion usually billed under the medical benefit, so coverage is not confirmed. Confirm with the plan.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
-      "tier": null,
+      "tier": "Not listed on plan document",
       "verification": "partial",
-      "verificationNote": "Zoledronic acid / Reclast does not appear anywhere in the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) — searched the full extracted text of all 160 pages plus the alphabetical index (pages ~126-159) for 'zoledronic', 'reclast', and 'zometa' with zero hits. This is consistent with the document's own scope statement (page 4): the formulary governs retail-pharmacy point-of-sale drugs and lists a separate 'Specialty Drugs' channel; IV zoledronic acid is a physician office/infusion-center administered drug that is virtually always billed under the medical benefit (HCPCS J3489), not through retail pharmacy claims, which is likely why it is absent from this document entirely rather than listed with a restriction. No supplementary Sentara medical-policy or precertification document was located to confirm PA status under the medical benefit. The preferred-agent designation (zoledronic acid/Reclast as the standard IV bisphosphonate for osteoporosis) and its dosing/sig reflect standard clinical convention, not text read verbatim from this source, so this record is marked partial. No tier applies because the drug is not on the retail pharmacy PDL at all.",
+      "verificationNote": "Zoledronic acid / Reclast does not appear anywhere in the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) — searched the full extracted text of all 160 pages plus the alphabetical index (pages ~126-159) for 'zoledronic', 'reclast', and 'zometa' with zero hits. This is consistent with the document's own scope statement (page 4): the formulary governs retail-pharmacy point-of-sale drugs and lists a separate 'Specialty Drugs' channel; IV zoledronic acid is a physician office/infusion-center administered drug that is virtually always billed under the medical benefit (HCPCS J3489), not through retail pharmacy claims, which is likely why it is absent from this document entirely rather than listed with a restriction. No supplementary Sentara medical-policy or precertification document was located to confirm PA status under the medical benefit. The preferred-agent designation (zoledronic acid/Reclast as the standard IV bisphosphonate for osteoporosis) and its dosing/sig reflect standard clinical convention, not text read verbatim from this source, so this record is marked partial. No tier applies because the drug is not on the retail pharmacy PDL at all. [Audit 2026-12-23: Zoledronic acid is not printed on Sentara Community formulary updated 10/26/2026; the card showed no barrier and no coverage caveat]",
       "sourceIds": [
         "sentara-community-osteoporosis-source-2026-07"
       ],
@@ -1100,13 +1093,6 @@
       "boglNote": null,
       "alternatives": [
         {
-          "drug": "abaloparatide (Tymlos)",
-          "note": "No generic available; not addressed in this retail pharmacy formulary — likely covered as a specialty-pharmacy self-injected product, coverage/PA status not confirmed from this source",
-          "sourceIds": [
-            "sentara-community-osteoporosis-source-2026-07"
-          ]
-        },
-        {
           "drug": "romosozumab (Evenity)",
           "note": "No biosimilar available; not addressed in this retail pharmacy formulary — coverage/PA status not confirmed from this source",
           "sourceIds": [
@@ -1114,11 +1100,20 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "abaloparatide (Tymlos)",
+          "outcome": "pa",
+          "reason": "Clinical service authorization required (Tymlos SA form): not a preferred agent on the Virginia PDL (10/1/2026, p.17); not printed on Sentara's list.",
+          "sourceIds": [
+            "sentara-community-osteoporosis-source-2026-07"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary. [Audit 2026-12-23: teriparatide is non-preferred on the Virginia PDL (p.17) and Sentara's 10/26/2026 formulary does not list it]",
+      "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary. [Audit 2026-12-23: teriparatide is non-preferred on the Virginia PDL (p.17) and Sentara's 10/26/2026 formulary does not list it] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists Tymlos as non-preferred; not on Sentara Community formulary updated 10/26/2026]",
       "sourceIds": [
         "sentara-community-osteoporosis-source-2026-07",
         "va-osteoporosis-va-pdl-criteria-2026-04-01"
@@ -1439,7 +1434,7 @@
         {
           "drug": "abaloparatide (TYMLOS)",
           "outcome": "pa",
-          "reason": "Tier 2, PA + Step Therapy + Quantity Limit + Specialty Medication flags; distinct anabolic agent, not the class's preferred pick.",
+          "reason": "PA required, with quantity limit and specialty pharmacy (UHC list 10/1/2026, PDF p.207).",
           "sourceIds": [
             "uhc-community-osteoporosis-source-2026-07"
           ]
@@ -1456,7 +1451,7 @@
       "stepTherapy": "Abaloparatide (TYMLOS) carries an explicit Step Therapy (ST) flag on the pharmacy PDL. Romosozumab (Evenity) requires documented failure, contraindication, or intolerance to oral or IV bisphosphonate therapy before approval, per its separate UHC Community Plan medical benefit drug policy, and cannot be used together with teriparatide, abaloparatide, or a RANKL inhibitor.",
       "tier": "Tier 1 (generic teriparatide pen-injector); PA required regardless of tier",
       "verification": "verified",
-      "verificationNote": "Teriparatide and abaloparatide (TYMLOS) were read directly from the cited PDL, page 187 (PDF page 209), under 'Miscellaneous Therapeutic Agents' within the Metabolic Bone Disease Agents section: confirmed verbatim 'teriparatide solution pen-injector 560 mcg/2.24ml subcutaneous (generic for BONSITY) - Tier 1; PA', 'BONSITY (brand for teriparatide) - Tier 2; PA', 'FORTEO (brand for teriparatide) - Tier 2; PA', and 'TYMLOS - Tier 2; PA; SP; QL'. Romosozumab/Evenity does not appear anywhere in the 370-page PDL (confirmed by full-text search), consistent with it being a physician-administered medical-benefit-only drug; the PA/step criteria for it were instead read verbatim from UnitedHealthcare's 'Evenity (Romosozumab-Aqqg) Community Plan Medical Benefit Drug Policy' (Policy Number CS2026D0080R, effective 04/01/2026), fetched directly from uhcprovider.com - confirmed the Application section does not list Virginia among the excluded states (Florida, Indiana, Kansas, North Carolina, Ohio, Pennsylvania, Washington), so this default policy governs VA, and confirmed verbatim the coverage criteria (BMD/fracture history, oral/IV bisphosphonate failure requirement, no concurrent PTH-analog or RANKL-inhibitor use, 12-month cap). The 20 mcg daily teriparatide sig is standard FDA-labeled dosing, not printed verbatim in the PDL (which lists drug/tier/restriction only, not sig instructions).",
+      "verificationNote": "Teriparatide and abaloparatide (TYMLOS) were read directly from the cited PDL, page 187 (PDF page 209), under 'Miscellaneous Therapeutic Agents' within the Metabolic Bone Disease Agents section: confirmed verbatim 'teriparatide solution pen-injector 560 mcg/2.24ml subcutaneous (generic for BONSITY) - Tier 1; PA', 'BONSITY (brand for teriparatide) - Tier 2; PA', 'FORTEO (brand for teriparatide) - Tier 2; PA', and 'TYMLOS - Tier 2; PA; SP; QL'. Romosozumab/Evenity does not appear anywhere in the 370-page PDL (confirmed by full-text search), consistent with it being a physician-administered medical-benefit-only drug; the PA/step criteria for it were instead read verbatim from UnitedHealthcare's 'Evenity (Romosozumab-Aqqg) Community Plan Medical Benefit Drug Policy' (Policy Number CS2026D0080R, effective 04/01/2026), fetched directly from uhcprovider.com - confirmed the Application section does not list Virginia among the excluded states (Florida, Indiana, Kansas, North Carolina, Ohio, Pennsylvania, Washington), so this default policy governs VA, and confirmed verbatim the coverage criteria (BMD/fracture history, oral/IV bisphosphonate failure requirement, no concurrent PTH-analog or RANKL-inhibitor use, 12-month cap). The 20 mcg daily teriparatide sig is standard FDA-labeled dosing, not printed verbatim in the PDL (which lists drug/tier/restriction only, not sig instructions). [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.207: Tymlos is printed PA, SP, QL with no step therapy flag]",
       "sourceIds": [
         "uhc-community-osteoporosis-source-2026-07"
       ],

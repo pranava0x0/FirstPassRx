@@ -290,30 +290,26 @@ function ClassBlock({ view, complete }: { view: ClassView; complete: boolean }) 
       <p className="state-summary">{summaryLine(view.summary, view.plans.length, complete)}</p>
       <ul className="med-plans">
         {view.plans.map((p) => (
-          <li key={p.payer.id} className="med-plan">
-            <p>
-              <strong>{p.payer.name}</strong> · {PAYER_TYPE_LABEL[p.type]}
-            </p>
-            <p>
-              {p.pick ? (
-                <>
-                  {p.pick}
-                  {p.strength && <span className="med-note"> · {p.strength}</span>}
-                </>
-              ) : (
-                'No pick named'
-              )}
-            </p>
-            <p>
-              <PickStatusWord status={p.status} />
-              <span className="med-note"> · Tier: {p.tier ?? '—'}</span>
-            </p>
-            {p.status !== 'clear' && p.restriction && <p className="med-note">{p.restriction}</p>}
-            <p className="med-sources">
-              <a href={`?${new URLSearchParams({ guide: view.guideId, plan: p.payer.id, class: view.classId })}`}>
-                Open in By plan<span className="sr-only">: {p.payer.name}, {view.name}</span>
-              </a>
-            </p>
+          <li key={p.payer.id} className="med-plan state-row-item">
+            <details className="state-row">
+              <summary>
+                <span className="state-row__main">
+                  <strong>{p.payer.name}</strong>
+                  <span>{p.pick ?? 'No pick named'}</span>
+                </span>
+                <PickStatusWord status={p.status} />
+              </summary>
+              <p className="med-note">
+                {PAYER_TYPE_LABEL[p.type]}
+                {p.strength && ` · ${p.strength}`} · Tier: {p.tier ?? '—'}
+              </p>
+              {p.status !== 'clear' && p.restriction && <p className="med-note">{p.restriction}</p>}
+              <p className="med-sources">
+                <a href={`?${new URLSearchParams({ guide: view.guideId, plan: p.payer.id, class: view.classId })}`}>
+                  Open in By plan<span className="sr-only">: {p.payer.name}, {view.name}</span>
+                </a>
+              </p>
+            </details>
           </li>
         ))}
       </ul>
