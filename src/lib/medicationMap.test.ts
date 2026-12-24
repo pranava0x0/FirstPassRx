@@ -499,6 +499,14 @@ describe('forms of one product the plan treats differently (Illinois Medicaid)',
     ['il-diabetes', 'insulin', 'Humulin R U-500 KwikPen', 'alternative'],
     ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 6-day dose pack', 'alternative'],
     ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 10-day dose pack', 'unknown'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 55/14 (fluticasone/salmeterol)', 'alternative'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 113/14 (fluticasone/salmeterol)', 'unknown'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 232/14 (fluticasone/salmeterol)', 'unknown'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole capsule 375 mg', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole capsule', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole tablet 125 mg', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole tablet 500 mg', 'alternative'],
+    ['il-pain', 'muscle-relaxant', 'Tizanidine HCl capsules', 'pa'],
   ])('%s %s: %s reads %s', (guideId, classId, drug, status) => {
     expect(read(guideId, classId, drug).map).toBe(status)
   })

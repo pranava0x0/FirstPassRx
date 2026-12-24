@@ -127,16 +127,24 @@ function strengths(label: string): Strength[] {
   return out
 }
 
-// A pen and a vial of one product share a key, yet a plan can prefer one and not the other.
-const VIAL = /\bvials?\b/i
-const PEN = /\b(?:pens?|kwikpens?|flexpens?|flextouch|solostar)\b/i
-function device(label: string): 'vial' | 'pen' | undefined {
-  const vial = VIAL.test(label)
-  return vial === PEN.test(label) ? undefined : vial ? 'vial' : 'pen'
+// Forms of one product can share a key (a pen and a vial, a tablet and a capsule), yet a plan can treat them
+// differently. A label counts as naming a form only when it names exactly one.
+const FORMS = {
+  vial: /\bvials?\b/i,
+  pen: /\b(?:pens?|kwikpens?|flexpens?|flextouch|solostar)\b/i,
+  tablet: /\b(?:tablets?|tabs?)\b/i,
+  capsule: /\b(?:capsules?|caps?)\b/i,
 }
-
-// Nor does the key tell a 6-day dose pack from a 10-day one: the count is stripped with the strengths.
-const days = (label: string): string[] => [...label.split(' · ')[0]!.matchAll(/(\d+)[- ]day\b/gi)].map((m) => m[1]!)
+function namedForm(label: string): string | undefined {
+  const named = Object.entries(FORMS).filter(([, pattern]) => pattern.test(label))
+  return named.length === 1 ? named[0]![0] : undefined
+}
+// Nor does the key tell a 6-day dose pack from a 10-day one, or AirDuo 55/14 from 113/14: the numbers are
+// stripped, and strengths() reads only those with a unit.
+const variants = (label: string): string[] =>
+  [...label.split(' · ')[0]!.matchAll(/(\d+)[- ]day\b|(?<![\d./])(\d+\/\d+)(?![\d./])(?!\s*(?:mg|mcg|ml|g\b|%|units?))/gi)].map(
+    (m) => m[1] ?? m[2]!,
+  )
 
 // The key is regex work and labels repeat across thousands of records, so it is computed once per label.
 const keys = new Map<string, string>()
@@ -154,14 +162,13 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   // A named strength belongs to that finding in every role and plan. If all of a plan's
   // named strengths differ from the request, return no findings (coverage remains unknown).
   // A listing with no named strength remains visible under the plan's own wording.
-  // When the request names a pen or a vial and the plan lists that one by name, the other's listing is not about
-  // this request.
-  const want = device(label)
-  const byDevice = want && all.some((f) => device(f.matched) === want) ? all.filter((f) => (device(f.matched) ?? want) === want) : all
-  // The same for a pack's day count.
-  const count = days(label)
-  const shares = (f: { matched: string }) => days(f.matched).some((n) => count.includes(n))
-  const sameForm = byDevice.some(shares) ? byDevice.filter((f) => !days(f.matched).length || shares(f)) : byDevice
+  // When the request names a form and the plan lists that one by name, listings of other forms are not about
+  // this request. The same for a day count or a ratio.
+  const want = namedForm(label)
+  const byForm = want && all.some((f) => namedForm(f.matched) === want) ? all.filter((f) => (namedForm(f.matched) ?? want) === want) : all
+  const count = variants(label)
+  const shares = (f: { matched: string }) => variants(f.matched).some((n) => count.includes(n))
+  const sameForm = byForm.some(shares) ? byForm.filter((f) => !variants(f.matched).length || shares(f)) : byForm
   const asked = strengths(label)
   if (!asked.length) return sameForm
   return sameForm.filter(f => {

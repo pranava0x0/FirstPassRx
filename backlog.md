@@ -154,12 +154,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   this edition). Not added: Kaiser "KIRSTY" (p. 32), and the Illinois rows for atomoxetine solution,
   methylphenidate ER ODT, Awiqli, Lipfendra and sitagliptin/metformin ER. Settles: read each row and
   add or correct the listing.
-- **A lookup can borrow a sibling form's status** (2026-12-24, medium). A tablet and a capsule, or an IR
-  and an ER row, can share one product key, so the best status wins: Illinois sertraline capsule,
-  methylphenidate ER capsules, gabapentin 200 mg capsules, tizanidine capsules and cephalexin 500 mg
-  tablet read better than their own listing (nine in Illinois; not swept elsewhere). Pen and vial
-  requests are now matched by name. Settles: the same match for tablet and capsule, after a sweep of
-  all states. **Impact: high. Effort: medium.**
+- **A lookup can borrow a sibling row's status** (2026-12-24, low). Pen, vial, tablet, capsule, pack
+  day count and ratio strength are now matched by name. Three Illinois rows still read better than their
+  own listing, because the better row names no form or differs only in release: sertraline capsule,
+  bupropion SR tablets and gabapentin tablets. Not swept in other states. Settles: name the form on those
+  picks, and sweep all states.
 - **Two record links are dead** (2026-12-24, medium). `ma-weight` cites MassHealth form id=11559, which
   returns 0 bytes (the current form is id=11819), and `il-osteoporosis` cites a Molina Illinois IV
   bisphosphonate criteria PDF that returns 404. Settles: re-cite from the current documents.
