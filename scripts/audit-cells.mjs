@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
   onlyFillerAdded, insulinMarks, deliveryOf, swallowedTabletOnly, oralGranules, looseCore, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -48,7 +48,7 @@ const wantGuides = args.guides ? String(args.guides).split(',') : null
 const SALTS = new Set(
   ('calcium sodium potassium hcl hydrochloride hydrobromide besylate maleate fumarate tartrate succinate mesylate ' +
     'phosphate phos sulfate bromide acetate citrate magnesium dihydrate monohydrate anhydrous hemihydrate mal sod ' +
-    'chloride nacl hbr hydrobrom pot').split(' '),
+    'chloride nacl hbr hydrobrom pot bitartrate').split(' '),
 )
 const NOISE = new Set(
   ('tablet tablets tab tabs capsule capsules cap caps oral solution soln solr sol susp suspension susr sus injection ' +
@@ -59,7 +59,9 @@ const NOISE = new Set(
     'the of with for plain combination combo product products agent agents formulation formulations immediate ir ' +
     'tier pa no covered mg mcg ml gm g unit units iu meq hr hour hours day days dose doses act actuation ut mm l w in or and ' +
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
-    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx').split(' '),
+    'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx ' +
+    // words about a dose, device or pack that no list uses to tell products apart
+    'once single standard label dosing strength strengths with to prescription').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -83,7 +85,12 @@ const MOD_MAP = { er: 'er', xr: 'er', xl: 'er', cr: 'er', sr: 'er', la: 'er', dr
 
 function normText(s) {
   return String(s ?? '')
+    // "TrulicityTM": the state list's reader glues the mark to the brand
+    .replace(/(?<=[a-z0-9®])TM\b/g, '')
     .toLowerCase()
+    // Sentara's and Wellcare's readers keep the list's cut-off ingredient names
+    .replace(/\bemtricitab(?:in)?\b/g, 'emtricitabine')
+    .replace(/\btenofov?\b/g, 'tenofovir')
     .replace(/\b(?:df|tdf)\b/g, ' disoproxil ')
     .replace(/plus[\s-]*d\b/g, ' plusd ')
     .replace(/immediate[\s-]*release/g, ' ir ')
@@ -136,6 +143,8 @@ const NONSPECIFIC_RE = /\b(all other|any other|other (?:brand|generic|agents?)|r
  */
 function parseTargets(text) {
   const t = String(text ?? '').replace(/\bplus[\s-]*d\b/gi, 'PlusD') // Fosamax Plus D is one product, not two
+    // "risedronate tablet, delayed release" is one product: the release qualifies the name before the comma
+    .replace(/,\s*((?:extended|delayed)[\s-]*release(?:\s+(?:tablet|capsule)s?)?)\s*(?=\(|$)/i, ' $1')
   const parens = [...t.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
   const base = t.replace(/\([^)]*\)/g, ' ')
   const split = (s) =>
@@ -148,7 +157,7 @@ function parseTargets(text) {
     let prevCore = null
     for (const seg of segs) {
       // a bare restriction code ("Latuda (lurasidone brand), QL") annotates the drug before it
-      if (/^(?:QL|ST|PA|SP|RS)$/.test(seg)) continue
+      if (/^(?:QL|ST|PA|SP|RS)$/.test(seg) || /^quantity limit\b/i.test(seg)) continue
       const k = nameKey(seg)
       const own = deliveryOf(seg)
       // "nebulizer solution" after "levalbuterol HFA and" is that drug in another form
@@ -156,7 +165,8 @@ function parseTargets(text) {
         out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir, own })
         continue
       }
-      if (!k.core.size) continue
+      // "pen and syringe kits" splits off a pack and ", once daily" a dose, not a second drug
+      if (!k.core.size || (k.core.size === 1 && (k.core.has('kits') || k.core.has('daily')))) continue
       prevCore = k.core
       out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir, own })
     }
@@ -345,10 +355,12 @@ const UHC_E_PA_STATES = new Set(['CT', 'NJ', 'NY'])
 function evalRow(claim, r, ctx = {}) {
   const f = r.facts
   const txt = claim.text
+  // Aetna's commercial list prints the drugs it does not cover, marked NF.
+  const nonformulary = f.nonformulary || r.row.tier === 'NF'
   if (claim.expect === 'absent') return { status: 'FLAG_MISMATCH', reason: 'record says not on list, but a source row lists it' }
   if (f.requiresPolicyReview) return { status: 'AMBIGUOUS', reason: r.row.reviewReason ?? 'source row has an unresolved policy note, change notice or special status' }
   if (claim.expect === 'nonformulary') {
-    if (!f.nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
+    if (!nonformulary) return { status: f.formulary ? 'FLAG_MISMATCH' : 'AMBIGUOUS', reason: 'source row does not establish the claimed non-formulary designation' }
     if (claimsPaFlagIn(txt) && !f.hasPa) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed PA is not shown' }
     if (claimsStepIn(txt) && !f.step) return { status: 'FLAG_MISMATCH', reason: 'non-formulary designation matches, but claimed step therapy is not shown' }
     return { status: 'OK', reason: 'non-formulary designation and claimed PA/ST flags match the source' }
@@ -422,7 +434,7 @@ function slimRow(r, src) {
 }
 
 /** Run one claim against every extractable source for the item. */
-function runCheck({ kind, drug, claim, urls, index, stateCode }) {
+function runCheck({ kind, drug, claim, urls, index, stateCode, managedCare = false }) {
   const check = { kind, drug, claim: claim.expect, claimFingerprint: fingerprint([claim.expect, claim.text ?? '', claim.tier ?? null]),
     sourceFingerprint: null, sources: urls, status: 'SKIPPED', reason: '', matched: [], fingerprint: [], targets: [] }
   if (NONSPECIFIC_RE.test(drug)) return { ...check, reason: 'non-specific drug text (class/other)' }
@@ -500,6 +512,14 @@ function runCheck({ kind, drug, claim, urls, index, stateCode }) {
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
+    const bySource = verdicts.map((v) => ({ status: v.status, url: v.row.source, planMayAdd: openClassNonPreferred(v.row.raw) || genericRowForBrand(v.row.raw, drug) }))
+    if (managedCare && uniq.size > 1 && planListDecides(bySource, claim.text, claim.expect)) {
+      status = 'OK'
+      reason = "the plan's own list agrees and the record says how the state list differs"
+    } else if (managedCare && stateRequiresMore(bySource, claim.expect)) {
+      status = 'FLAG_MISMATCH'
+      reason = 'the state list requires an authorization or step the record leaves out'
+    }
     // Agreement with another strength or a fuzzy alias cannot prove this claim,
     // even when that other row happens to carry the expected designation/flags.
     if (res.conf === 'low') {
@@ -555,8 +575,10 @@ const cells = []
 for (const g of guides) {
   const refUrl = Object.fromEntries(g.references.map((r) => [r.id, r.url]))
   const urlsFor = (ids) => [...new Set((ids ?? []).map((id) => refUrl[id]).filter(Boolean))]
+  const managed = new Set((g.payers ?? []).filter((p) => p.marketSegment === 'medicaid-mco').map((p) => p.id))
   for (const rec of g.records) {
     const checks = []
+    const managedCare = managed.has(rec.payerId)
     const recSources = urlsFor([...(rec.coverageSourceIds ?? []), ...(rec.restrictionSourceIds ?? [])])
     const pa = rec.preferredAgent
     const prefText = `${rec.preferredRestriction ?? ''} ${rec.tier ?? ''} ${rec.boglNote ?? ''} ${rec.stepTherapy ?? ''}`
@@ -570,11 +592,12 @@ for (const g of guides) {
     // brand-first when a brand is prescribed, else generic; the other name is the alias
     const prefDrug = pa.brand ? `${pa.brand} (${pa.inn})` : pa.inn
     checks.push(
-      runCheck({ stateCode: g.stateCode,
+      runCheck({ stateCode: g.stateCode, managedCare,
         kind: 'preferred',
         drug: `${prefDrug} ${pa.strength ?? ''}`.trim(),
         claim: {
-          expect: rec.noCoveredAgent ? 'absent' : nonformularyTier ? 'nonformulary' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
+          // a tier of "NF" says the list prints the drug and marks it, which is not absence
+          expect: rec.noCoveredAgent ? (/^NF\b/.test(rec.tier ?? '') ? 'nonformulary' : 'absent') : nonformularyTier ? 'nonformulary' : prefNeedsPa ? (claimsStepIn(rec.preferredRestriction) && !claimsPaIn(rec.preferredRestriction) ? 'step' : 'pa') : 'covered-nopa',
           text: prefText,
           tier: tierMatch ? tierMatch[1] : null,
         },
@@ -585,7 +608,7 @@ for (const g of guides) {
     for (const it of rec.paRequired ?? []) {
       const urls = urlsFor(it.sourceIds).length ? urlsFor(it.sourceIds) : recSources
       checks.push(
-        runCheck({ stateCode: g.stateCode,
+        runCheck({ stateCode: g.stateCode, managedCare,
           kind: 'paRequired',
           drug: it.drug,
           claim: { expect: it.outcome === 'nonformulary' && claimsAbsenceIn(it.reason) ? 'absent' : it.outcome, text: `${it.reason} ${(it.criteria ?? []).join(' ')}` },
@@ -598,7 +621,7 @@ for (const g of guides) {
       const urls = urlsFor(it.sourceIds).length ? urlsFor(it.sourceIds) : recSources
       const note = it.note ?? ''
       checks.push(
-        runCheck({ stateCode: g.stateCode,
+        runCheck({ stateCode: g.stateCode, managedCare,
           kind: 'alternative',
           drug: it.drug,
           claim: { expect: claimsPaIn(note) ? 'pa' : 'covered-nopa', text: note },

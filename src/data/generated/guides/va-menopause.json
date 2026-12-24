@@ -804,13 +804,13 @@
         "sigShort": "1-2 mg QD",
         "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": null,
+      "preferredRestriction": "Anthem's list prints AL (age limit restriction) (11/1/2026, p.85)",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [],
       "paRequired": [],
       "stepTherapy": null,
-      "tier": null,
+      "tier": "Preferred Drug List, no PA (PDL states no tiers)",
       "verification": "verified",
       "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 83 'ESTROGENS' subsection. The only oral single-ingredient estrogen line item is 'estradiol oral tablet' -- lowercase generic per the document's legend, with no brand name given and no trailing restriction code (no PA/QL/AL/ST). No conjugated estrogens (Premarin oral tablet) or estropipate appear anywhere in this PDL -- confirmed via a targeted search for 'conjugated estrogen' returning zero matches -- meaning generic oral estradiol is the sole oral single-ingredient estrogen product on this formulary, unrestricted. Strength (1 mg, the standard starting/common oral estradiol dose) and sig are standard clinical convention, not stated in this PDL (drug/tier notes only, no dosing directions or specific strength breakdown). No class-wide step-therapy criterion or BOGL note appears in or near this section.",
       "sourceIds": [
@@ -889,7 +889,7 @@
       "alternatives": [
         {
           "drug": "PREMARIN VAGINAL CREAM (conjugated estrogens)",
-          "note": "Listed with no PA/QL/AL notes -- covered, no restriction; alternative vaginal estrogen formulation (cream vs. tablet)",
+          "note": "Listed with AL (age limit restriction) and no PA or QL (p.169); alternative vaginal estrogen formulation (cream vs. tablet)",
           "sourceIds": [
             "va-medicaid-ffs-menopause-ht-source-2026-07-07"
           ]
@@ -994,39 +994,44 @@
         "plainSig": "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
         "boglActive": true
       },
-      "preferredRestriction": "Write brand Vivelle-Dot.",
+      "preferredRestriction": "PA only for age under 18 (Sentara list p.97). Write brand Vivelle-Dot. The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
       "boglActive": true,
       "boglNote": "Virginia Medicaid prefers brand Vivelle-Dot (or Climara); the generic patch needs service authorization (10/1/2026 PDL, p.52).",
       "alternatives": [
         {
           "drug": "Climara (estradiol once-weekly patch, brand)",
-          "note": "Covered; age edit (p.96)",
+          "note": "Covered; PA only for age under 18 (p.96). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
+            "sentara-community-menopause-ht-source-2026-07-07",
+            "va-menopause-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
           "drug": "Elestrin (estradiol gel pump, brand)",
-          "note": "Covered; age edit (p.96)",
+          "note": "Covered; PA only for age under 18 (p.96). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01",
-            "va-menopause-sentara-community-formulary-2026-11"
+            "va-menopause-sentara-community-formulary-2026-11",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
           "drug": "Divigel (estradiol gel packet, brand)",
-          "note": "Covered; age edit (p.96)",
+          "note": "Covered; PA only for age under 18 (p.96). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01",
-            "va-menopause-sentara-community-formulary-2026-11"
+            "va-menopause-sentara-community-formulary-2026-11",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
           "drug": "Evamist (estradiol transdermal spray)",
-          "note": "Covered; age edit (p.96)",
+          "note": "Covered; PA only for age under 18 (p.96). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01",
-            "va-menopause-sentara-community-formulary-2026-11"
+            "va-menopause-sentara-community-formulary-2026-11",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         }
       ],
@@ -1034,29 +1039,32 @@
         {
           "drug": "estradiol transdermal patch once-weekly (generic for Climara)",
           "outcome": "pa",
-          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only. The Virginia PDL (10/1/2026, p.52) asks for the same.",
           "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
+            "sentara-community-menopause-ht-source-2026-07-07",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "estradiol transdermal patch twice-weekly (generic)",
           "outcome": "pa",
-          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only.",
+          "reason": "Service authorization required: not on Sentara's 10/26/2026 formulary (p.96), which lists brand patches only. The Virginia PDL (10/1/2026, p.52) asks for the same.",
           "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
+            "sentara-community-menopause-ht-source-2026-07-07",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Covered; age edit (p.97)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two transdermal estradiol patch lines appear: 'estradiol transdermal patch semiweekly' (Generic, no restriction) and 'estradiol transdermal patch weekly' (Generic, no restriction) -- both are unrestricted generic listings. No transdermal estradiol gel or spray product (e.g. Divigel, Estrogel, Evamist) appears in this section of the table, so only the patch forms are confirmed covered here. No brand-name patch (e.g. Climara, Vivelle-Dot, Alora) is separately listed, consistent with generic patches being the standard covered form. Strength (0.05 mg/day) and sig are standard clinical convention for the semiweekly patch, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [INN 2026-11-04: list names \"estradiol transdermal patch\"; twice-weekly added from the strength text so the cash price is a twice-weekly patch's] [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: the Virginia PDL (p.52) closed transdermal estrogen class prefers brand Climara, Divigel, Elestrin, Evamist and Vivelle-Dot, so the prescription is written for the brand patch] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: closed class check: plan age rule the state list does not print] [Audit 2026-12-23: closed class check: unlisted by the plan, so the state list governs]",
       "sourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07",
         "va-menopause-va-pdl-criteria-2026-10-01",
         "va-menopause-dmas-bulletin-2026-10",
-        "va-menopause-sentara-community-formulary-2026-11"
+        "va-menopause-sentara-community-formulary-2026-11",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07",
@@ -1068,10 +1076,12 @@
         "sentara-community-menopause-ht-source-2026-07-07",
         "va-menopause-va-pdl-criteria-2026-10-01",
         "va-menopause-dmas-bulletin-2026-10",
-        "va-menopause-sentara-community-formulary-2026-11"
+        "va-menopause-sentara-community-formulary-2026-11",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "preferredPaRequired": false
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "payerId": "sentara-community",
@@ -1085,15 +1095,17 @@
         "sigShort": "1-2 mg QD",
         "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": "PA only for age under 18 (Sentara list p.96).",
+      "preferredRestriction": "PA only for age under 18 (Sentara list p.96). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
         {
           "drug": "Premarin oral (conjugated estrogens, brand)",
-          "note": "Covered; age edit (p.97)",
+          "note": "Covered; PA only for age under 18 (p.97). The Virginia PDL (10/1/2026, p.52) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
+            "sentara-community-menopause-ht-source-2026-07-07",
+            "va-menopause-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         }
       ],
@@ -1101,24 +1113,29 @@
         {
           "drug": "conjugated estrogens",
           "outcome": "pa",
-          "reason": "Service authorization required: generic conjugated estrogens are not on Sentara's 10/26/2026 formulary; brand Premarin is.",
+          "reason": "Service authorization required: generic conjugated estrogens are not on Sentara's 10/26/2026 formulary; brand Premarin is. The Virginia PDL (10/1/2026, p.52) asks for the same.",
           "sourceIds": [
-            "sentara-community-menopause-ht-source-2026-07-07"
+            "sentara-community-menopause-ht-source-2026-07-07",
+            "va-menopause-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Generic",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96: PA for age less than 18 years on estradiol oral] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF page 96 (printed page 90), 'OBSTETRICS / GYNECOLOGY > ESTROGENS / PROGESTINS' section. Two oral estrogen monotherapy lines appear: 'conjugated estrogens' (Generic, no restriction) and 'estradiol oral' (Generic, no restriction) -- both unrestricted. No brand-name oral estrogen product (e.g. PREMARIN oral, ESTRACE) appears as a separate line in this section -- only PREMARIN VAGINAL (a different route) is listed later under the same heading. This is consistent with generic oral estradiol/conjugated estrogens being the standard covered forms and brand oral tablets not being separately listed. Strength (1 mg) and sig (once daily) are standard clinical convention, not stated verbatim in this table (which lists drug/tier/requirements only, no dosing directions or specific mg strengths). No class-wide step-therapy criterion or BOGL note appears in or near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.96: PA for age less than 18 years on estradiol oral] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: closed class check: plan age rule the state list does not print] [Audit 2026-12-23: closed class check: unlisted by the plan, so the state list governs]",
       "sourceIds": [
-        "sentara-community-menopause-ht-source-2026-07-07"
+        "sentara-community-menopause-ht-source-2026-07-07",
+        "va-menopause-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "sentara-community-menopause-ht-source-2026-07-07"
       ],
       "restrictionSourceIds": [
-        "sentara-community-menopause-ht-source-2026-07-07"
+        "sentara-community-menopause-ht-source-2026-07-07",
+        "va-menopause-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "preferredPaRequired": false,
@@ -1319,28 +1336,28 @@
       "alternatives": [
         {
           "drug": "Vivelle-Dot (estradiol twice-weekly patch, brand)",
-          "note": "In UHC's preferred column (pp.150-155); limits may apply",
+          "note": "In UHC's preferred column (pp.150-155); limits may apply. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "DIVIGEL (brand estradiol gel)",
-          "note": "In UHC's preferred column (pp.150-155); limits may apply",
+          "note": "In UHC's preferred column (pp.150-155); limits may apply. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "ELESTRIN (estradiol gel)",
-          "note": "In UHC's preferred column (pp.150-155); limits may apply",
+          "note": "In UHC's preferred column (pp.150-155); limits may apply. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
         },
         {
           "drug": "EVAMIST (estradiol transdermal spray)",
-          "note": "In UHC's preferred column (pp.150-155); limits may apply",
+          "note": "In UHC's preferred column (pp.150-155); limits may apply. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-menopause-ht-source-2026-07-07"
           ]
@@ -1462,7 +1479,7 @@
         "sigShort": "1-2 mg QD",
         "plainSig": "One pill a day; you also need a progestogen if you still have your uterus."
       },
-      "preferredRestriction": "QL (quantity limit) applies; no PA required",
+      "preferredRestriction": "QL (quantity limit) applies; no PA required; AL on the list: limited to members of a certain age",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [

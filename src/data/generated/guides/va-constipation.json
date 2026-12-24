@@ -625,7 +625,7 @@
         "sigShort": "24 mcg BID with food (IBS-C 8 mcg BID)",
         "plainSig": "One capsule twice a day with food and water."
       },
-      "preferredRestriction": "The list prints this capsule both with and without prior authorization, with quantity and age limits (PDF p.196)",
+      "preferredRestriction": "Service authorization required: the Virginia PDL (10/1/2026, p.57) requires a clinical service authorization for every GI motility drug, preferred or not, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list prints this capsule both with and without prior authorization, with quantity and age limits (PDF p.196).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -659,20 +659,23 @@
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDF p.196: generic lubiprostone 8 and 24 mcg are preferred, each printed twice (with and without PA); the legend ties age limits to members of a set age. The statewide Virginia PDL requires clinical service authorization for every GI motility drug (10/1/2026, p.57), so it differs from the lubiprostone row here that prints no PA. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4).",
+      "verificationNote": "Read PDF p.196: generic lubiprostone 8 and 24 mcg are preferred, each printed twice (with and without PA); the legend ties age limits to members of a set age. The statewide Virginia PDL requires clinical service authorization for every GI motility drug (10/1/2026, p.57), so it differs from the lubiprostone row here that prints no PA. Dosing from the Amitiza label (DailyMed set 164a2b47-0a52-4bb4-9e71-5342c2e951f4). [Audit 2026-12-23: the plan list prints a lubiprostone row with no PA (PDF p.196); the Virginia PDL (p.57) requires a clinical service authorization and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so the status follows the state]",
       "sourceIds": [
         "uhc-community-pdl-2026",
-        "dailymed-amitiza"
+        "dailymed-amitiza",
+        "va-diabetes-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "uhc-community-pdl-2026"
       ],
       "restrictionSourceIds": [
-        "uhc-community-pdl-2026"
+        "uhc-community-pdl-2026",
+        "va-diabetes-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23",
-      "preferredPaRequired": false,
-      "preferredPaConditional": true,
+      "preferredPaRequired": true,
       "payerId": "uhc-community"
     },
     {
@@ -1746,7 +1749,7 @@
         {
           "drug": "Movantik (naloxegol)",
           "outcome": "nonformulary",
-          "reason": "Marked NF, not on the formulary (PDF p.162)",
+          "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
           "sourceIds": [
             "aetna-acp-2026"
           ]
@@ -1754,7 +1757,7 @@
         {
           "drug": "Relistor injection (methylnaltrexone)",
           "outcome": "nonformulary",
-          "reason": "Marked NF, not on the formulary (PDF p.162)",
+          "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
           "sourceIds": [
             "aetna-acp-2026"
           ]
@@ -1762,7 +1765,7 @@
         {
           "drug": "Relistor tablet (methylnaltrexone)",
           "outcome": "nonformulary",
-          "reason": "Marked NF, not on the formulary (PDF p.162)",
+          "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
           "sourceIds": [
             "aetna-acp-2026"
           ]
@@ -1930,6 +1933,15 @@
       "type": "fda",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
       "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-medicaid-ffs-pa-intake-2026-10",
+      "label": "Pharmacy Manual Chapter IV: Covered Services and Limitations (Pharmacy)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20%28updated%203.4.26%29_Final.pdf",
+      "accessed": "2026-10-21",
+      "effectiveDate": "2026-03-04"
     }
   ],
   "glossary": [
