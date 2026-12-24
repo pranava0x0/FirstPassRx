@@ -380,7 +380,8 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
       (a) =>
         !alternativeNeedsReview(a.note) &&
         productKey(a.drug, aliases) !== asked &&
-        !productFindings(record, a.drug).some((f) => f.item),
+        // A request on the pick or a blocked listing, or one only some patients need.
+        !productFindings(record, a.drug).some((f) => f.item && (!f.listed || f.label === CONDITIONAL_REVIEW)),
     )
     .map((a) => a.drug)
   // A rule printed for the whole class leaves no listed alternative clear of it.

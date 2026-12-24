@@ -118,3 +118,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   holds that age per product with a DailyMed quote, and `labelMinAge.data.test.ts` fails a barrier-free listing that
   starts later. Labels differ by form (tretinoin gel 10, cream 12) and between generics of one product (omeprazole
   capsule GERD: 1 month, 1 year or 2 years), so read the label and do not carry an age over.
+- **A view that badges an alternative asks `alternativeRequest` in `paRequest.ts` (2026-12-24).** The lookup
+  and map views read each alternative's note; the result card read only `paRequired` and showed 1,219
+  alternatives with no badge or request. A new barrier pattern also moves two reviewed lists
+  (`alternativeBarriers.reviewed.txt`, `barrierWordings.reviewed.txt`), so run all of `src/lib`.

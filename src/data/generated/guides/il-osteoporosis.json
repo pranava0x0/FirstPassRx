@@ -1499,15 +1499,15 @@
       "classId": "iv-bisphosphonate",
       "preferredAgent": {
         "inn": "zoledronic acid",
-        "brand": "Reclast",
+        "brand": null,
         "genericAvailable": true,
         "strength": "5 mg/100 mL ready-to-infuse solution",
         "sig": "5 mg by intravenous infusion over at least 15 minutes once a year; drink fluids first (label).",
         "sigShort": "5 mg IV q12mo",
         "plainSig": "One IV drip once a year."
       },
-      "boglActive": true,
-      "boglNote": "Generic zoledronic acid 5 mg/100 mL ready-to-infuse solution is the same formulation/device (IV bag, no proprietary delivery hardware) as brand Reclast; the clinical policy explicitly requires brand Reclast requests be redirected to the generic unless contraindicated or not tolerated.",
+      "boglActive": false,
+      "boglNote": null,
       "paRequired": [
         {
           "drug": "zoledronic acid (Reclast) — brand or generic",
@@ -1520,7 +1520,7 @@
       ],
       "stepTherapy": true,
       "verification": "partial",
-      "verificationNote": "Zoledronic acid/Reclast does NOT appear anywhere in Meridian's own Preferred Drug List (Meridian_PDL_Dec24.pdf) — confirmed via exhaustive search of the full 104-page document body and its complete alphabetical index (checked 'zoledronic', 'Reclast', and 'Zometa'). This is a genuine structural gap in that single source, not a fetch failure (the PDL itself was read completely and successfully) — IV bisphosphonates are typically carved out to a separate provider-administered/medical-policy pathway rather than the retail pharmacy PDL. A follow-up WebSearch located Meridian's own clinical pharmacy policy, 'Clinical Policy: Zoledronic Acid (Reclast),' Reference Number CP.PHAR.59, hosted directly on ilmeridian.com and explicitly scoped to 'Line of Business: Commercial, HIM, Medicaid.' WebFetch again mis-flagged this PDF as 'corrupted/binary'; the raw bytes it had saved locally were read directly and parsed cleanly (all 11 pages). That policy verbatim requires a documented 12-month trial-and-failure of an oral bisphosphonate (generic alendronate preferred) before Reclast is approved for osteoporosis, and requires generic zoledronic acid over brand Reclast when not contraindicated. Marked 'partial' rather than 'verified' because the preferred-agent/PA criteria come from this separate clinical-policy PDF rather than from the payer's own retail PDL (which is silent on this drug entirely), and because CP.PHAR.59 is a Centene-wide policy template (not printed with a Meridian-specific plan name on its cover) even though it is hosted on Meridian's own domain and explicitly lists Medicaid as a covered line of business.",
+      "verificationNote": "Zoledronic acid/Reclast does NOT appear anywhere in Meridian's own Preferred Drug List (Meridian_PDL_Dec24.pdf) — confirmed via exhaustive search of the full 104-page document body and its complete alphabetical index (checked 'zoledronic', 'Reclast', and 'Zometa'). This is a genuine structural gap in that single source, not a fetch failure (the PDL itself was read completely and successfully) — IV bisphosphonates are typically carved out to a separate provider-administered/medical-policy pathway rather than the retail pharmacy PDL. A follow-up WebSearch located Meridian's own clinical pharmacy policy, 'Clinical Policy: Zoledronic Acid (Reclast),' Reference Number CP.PHAR.59, hosted directly on ilmeridian.com and explicitly scoped to 'Line of Business: Commercial, HIM, Medicaid.' WebFetch again mis-flagged this PDF as 'corrupted/binary'; the raw bytes it had saved locally were read directly and parsed cleanly (all 11 pages). That policy verbatim requires a documented 12-month trial-and-failure of an oral bisphosphonate (generic alendronate preferred) before Reclast is approved for osteoporosis, and requires generic zoledronic acid over brand Reclast when not contraindicated. Marked 'partial' rather than 'verified' because the preferred-agent/PA criteria come from this separate clinical-policy PDF rather than from the payer's own retail PDL (which is silent on this drug entirely), and because CP.PHAR.59 is a Centene-wide policy template (not printed with a Meridian-specific plan name on its cover) even though it is hosted on Meridian's own domain and explicitly lists Medicaid as a covered line of business. [Audit 2026-12-24: brand-over-generic flag removed, it was inverted: CP.PHAR.59 p.2 says a brand Reclast request must first use generic zoledronic acid 5 mg/100 mL. The pick is now the generic]",
       "sourceIds": [
         "meridian-osteoporosis-iv-bisphosphonate-source-2026-07"
       ],
@@ -1530,7 +1530,7 @@
       "restrictionSourceIds": [
         "meridian-osteoporosis-iv-bisphosphonate-source-2026-07"
       ],
-      "lastReviewed": "2026-07-22",
+      "lastReviewed": "2026-12-24",
       "preferredRestriction": "PA required. Step therapy: member must fail a 12-month trial of an oral bisphosphonate (generic alendronate preferred) at up to maximally indicated doses, unless all are contraindicated or cause clinically significant adverse effects. If the request is specifically for brand Reclast, member must first use generic zoledronic acid 5 mg/100 mL unless contraindicated or intolerant. Approval duration: 12 months (treatment) / 24 months (prevention) for Medicaid.",
       "tier": "Not on the retail PDL — managed via separate PA clinical policy (medical/specialty-administered IV infusion)"
     },
