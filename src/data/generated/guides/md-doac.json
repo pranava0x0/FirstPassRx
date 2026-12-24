@@ -9,7 +9,7 @@
   "unitNoun": "medication",
   "tagline": "",
   "dataStatus": "mixed",
-  "lastUpdated": "2026-09-21",
+  "lastUpdated": "2026-12-24",
   "capturedAt": "2026-09-21",
   "payers": [
     {
@@ -52,13 +52,13 @@
       "name": "Kaiser Permanente Mid-Atlantic",
       "shortName": "Kaiser MAS",
       "pbm": "Kaiser Permanente (in-house)",
-      "formularyUrl": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
+      "formularyUrl": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf#edition-2026-12-01",
       "sourceIds": [
-        "kpmidatlantic-doac-source-202609"
+        "kpmidatlantic-marketplace-2026-12-01"
       ],
       "productName": "District of Columbia, Maryland, and Virginia Marketplace Formulary",
       "marketSegment": "commercial-exchange",
-      "formularyId": "District of Columbia, Maryland, and Virginia Marketplace Formulary, effective 2026-08-04"
+      "formularyId": "Kaiser Permanente Mid-Atlantic Marketplace Formulary 2026 & 2027, last update 12/01/2026"
     },
     {
       "id": "priority-partners",
@@ -163,7 +163,7 @@
       "sourceIds": [
         "mdmedicaid-doac-source-202609",
         "carefirst-doac-source-202609",
-        "kpmidatlantic-doac-source-202609",
+        "kpmidatlantic-marketplace-2026-12-01",
         "priority-partners-doac-source-202609",
         "uhc-md-doac-source-202609",
         "cigna-doac-source-202609",
@@ -192,13 +192,13 @@
       "accessed": "2026-09-21"
     },
     {
-      "id": "kpmidatlantic-doac-source-202609",
-      "label": "District of Columbia, Maryland, and Virginia Marketplace Formulary",
+      "id": "kpmidatlantic-marketplace-2026-12-01",
+      "label": "Kaiser Permanente Mid-Atlantic Marketplace Formulary 2026 & 2027, last update 12/01/2026",
       "publisher": "Kaiser Permanente",
       "type": "payer",
-      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf",
-      "effectiveDate": "2026-08-04",
-      "accessed": "2026-09-21"
+      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/formularies/mas/marketplace-formulary-mas-en.pdf#edition-2026-12-01",
+      "effectiveDate": "2026-12-01",
+      "accessed": "2026-12-24"
     },
     {
       "id": "priority-partners-doac-source-202609",
@@ -477,14 +477,14 @@
           "drug": "dabigatran etexilate mesylate (generic; brand reference Pradaxa) capsule, all strengths",
           "note": "Tier 1, no PA/ST/QL notation shown -- fully covered, but twice-daily dosing and strict moisture-sensitive storage make it a less convenient second-line pick behind once-daily rivaroxaban",
           "sourceIds": [
-            "kpmidatlantic-doac-source-202609"
+            "kpmidatlantic-marketplace-2026-12-01"
           ]
         },
         {
           "drug": "warfarin sodium tablet (generic), all strengths",
           "note": "Tier 1, no PA/ST/QL notation shown -- legacy vitamin K antagonist still clean-covered, requires routine INR monitoring unlike the DOACs",
           "sourceIds": [
-            "kpmidatlantic-doac-source-202609"
+            "kpmidatlantic-marketplace-2026-12-01"
           ]
         }
       ],
@@ -494,7 +494,7 @@
           "outcome": "nonformulary",
           "reason": "Does not appear anywhere in the COAGULANTS AND ANTICOAGULANTS section (pages 15-16) or anywhere else across all 47 pages of this document (confirmed via full-text search of every page) -- absent from a formulary that otherwise lists numerous medical-benefit-only specialty anticoagulant and hemophilia-factor products (e.g., ANDEXXA, PRAXBIND, KCENTRA, ELOCTATE), so the omission reflects exclusion from this plan's drug benefit rather than a gap in the outpatient-only section. A member would need a formulary exception to obtain it.",
           "sourceIds": [
-            "kpmidatlantic-doac-source-202609"
+            "kpmidatlantic-marketplace-2026-12-01"
           ]
         },
         {
@@ -502,24 +502,24 @@
           "outcome": "nonformulary",
           "reason": "Does not appear anywhere in the COAGULANTS AND ANTICOAGULANTS section or anywhere else across all 47 pages of this document (confirmed via full-text search) -- excluded from the DOAC class entirely under this formulary; a member would need a formulary exception to obtain it.",
           "sourceIds": [
-            "kpmidatlantic-doac-source-202609"
+            "kpmidatlantic-marketplace-2026-12-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Tier 1, 2 (one \"rivaroxaban\" line; the list does not say which strength is on which tier)",
       "verification": "partial",
-      "verificationNote": "WebFetch's own summarizer initially reported the PDF as 'corrupted or improperly rendered,' but its tool result named the local path where it had already saved the raw 2.2MB file; that file was re-parsed directly with PyMuPDF (fitz), 47 pages total. Page 1 confirms document identity verbatim: 'District of Columbia, Maryland, and Virginia Marketplace Formulary,' 'Last Update: 08/04/2026,' PDF metadata author 'Kaiser Permanente,' matching the source URL's own path (marketplace-formulary-mas-en.pdf, 'mas' = Mid-Atlantic States). The 'COAGULANTS AND ANTICOAGULANTS' section spans pages 15-16 under the 'BLOOD FORMATION, COAGULATION, AND THROMBOSIS' category header. Confirmed verbatim from the two-column (Name of drug | Drug Tier | Restrictions/Limits) table: 'dabigatran etexilate mesylate' is Tier 1 with no Restrictions/Limits entry; 'rivaroxaban' is Tier '1, 2' with no Restrictions/Limits entry; 'warfarin sodium' is Tier 1 with no Restrictions/Limits entry. A full-text keyword search across all 47 extracted pages confirmed 'apixaban', 'eliquis', 'edoxaban', and 'savaysa' each occur zero times anywhere in the document -- there is no separate drug index to cross-check against, so this 47-page full-text search is the complete verification surface. Because the source treats dabigatran and rivaroxaban as equally clean-covered Tier-1-or-below generics with no PA and does not itself designate a single 'preferred' DOAC between them, rivaroxaban was selected as this schema's single preferredAgent on clinical-convenience grounds (once-daily dosing vs. dabigatran's twice-daily regimen and stricter storage requirements) given that apixaban -- this project's usual first-line DOAC pick per AHA/ACC guidance -- is not covered on this formulary at all; that specific preferred-vs-alternative ranking between rivaroxaban and dabigatran is inferred, not source-stated, so it is 'partial'-grade even though every tier/restriction/coverage fact itself was read verbatim off the cited document with its effective date visible. No class-wide step-therapy criterion (e.g., a concurrent-agent PA trigger) appears anywhere in the ANTICOAGULANTS section. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: the list prints one rivaroxaban line with no strength or brand, and no 20 mg generic is sold]",
+      "verificationNote": "WebFetch's own summarizer initially reported the PDF as 'corrupted or improperly rendered,' but its tool result named the local path where it had already saved the raw 2.2MB file; that file was re-parsed directly with PyMuPDF (fitz), 47 pages total. Page 1 confirms document identity verbatim: 'District of Columbia, Maryland, and Virginia Marketplace Formulary,' 'Last Update: 08/04/2026,' PDF metadata author 'Kaiser Permanente,' matching the source URL's own path (marketplace-formulary-mas-en.pdf, 'mas' = Mid-Atlantic States). The 'COAGULANTS AND ANTICOAGULANTS' section spans pages 15-16 under the 'BLOOD FORMATION, COAGULATION, AND THROMBOSIS' category header. Confirmed verbatim from the two-column (Name of drug | Drug Tier | Restrictions/Limits) table: 'dabigatran etexilate mesylate' is Tier 1 with no Restrictions/Limits entry; 'rivaroxaban' is Tier '1, 2' with no Restrictions/Limits entry; 'warfarin sodium' is Tier 1 with no Restrictions/Limits entry. A full-text keyword search across all 47 extracted pages confirmed 'apixaban', 'eliquis', 'edoxaban', and 'savaysa' each occur zero times anywhere in the document -- there is no separate drug index to cross-check against, so this 47-page full-text search is the complete verification surface. Because the source treats dabigatran and rivaroxaban as equally clean-covered Tier-1-or-below generics with no PA and does not itself designate a single 'preferred' DOAC between them, rivaroxaban was selected as this schema's single preferredAgent on clinical-convenience grounds (once-daily dosing vs. dabigatran's twice-daily regimen and stricter storage requirements) given that apixaban -- this project's usual first-line DOAC pick per AHA/ACC guidance -- is not covered on this formulary at all; that specific preferred-vs-alternative ranking between rivaroxaban and dabigatran is inferred, not source-stated, so it is 'partial'-grade even though every tier/restriction/coverage fact itself was read verbatim off the cited document with its effective date visible. No class-wide step-therapy criterion (e.g., a concurrent-agent PA trigger) appears anywhere in the ANTICOAGULANTS section. [Audit 2026-12-22: no generic of this tablet is in the CMS acquisition cost survey (docs/generic-switch-audit.md)] [Audit 2026-12-23: the list prints one rivaroxaban line with no strength or brand, and no 20 mg generic is sold] [Audit 2026-12-24: moved to the edition last updated 12/01/2026 (47 pages); rows were compared with the 10/06/2026 edition. Page numbers are the 12/01/2026 edition's; any earlier edition date above is when the note was written]",
       "sourceIds": [
-        "kpmidatlantic-doac-source-202609"
+        "kpmidatlantic-marketplace-2026-12-01"
       ],
       "coverageSourceIds": [
-        "kpmidatlantic-doac-source-202609"
+        "kpmidatlantic-marketplace-2026-12-01"
       ],
       "restrictionSourceIds": [
-        "kpmidatlantic-doac-source-202609"
+        "kpmidatlantic-marketplace-2026-12-01"
       ],
-      "lastReviewed": "2026-09-21"
+      "lastReviewed": "2026-12-24"
     },
     {
       "payerId": "priority-partners",
