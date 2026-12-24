@@ -3,6 +3,26 @@
 Entries moved out of backlog.md, unchanged apart from a closing note. Newest batch first.
 Relative links are written from the repository root.
 
+## Moved 2026-12-24 after the three record items
+
+- **Kaiser Mid-Atlantic furosemide reads as covered on an MB row.** (2026-12-24, medium) The DC
+  and Maryland loop-diuretic records pick the tablet, and the list's only furosemide row is "1, 3"
+  marked MB (medical benefit) with no dosage form (PDF p.25), as hydralazine's is. The plan's
+  pharmacy benefit or a call settles both.
+  *Done, checked 2026-12-24:* the DC and Maryland records read "coverage not confirmed", as hydralazine's
+  does; the bumetanide listing, marked MB the same way (p.25), does too.
+- **Texas Duplicate Therapy criteria not read** (2026-12-24, medium). Eight Texas Medicaid records now
+  read "PA for some" from the PDL's "Duplicate Therapy" edit name (pp.15, 19, 36, 38, 42, 58, 61). The
+  linked criteria PDF (`duptherapy_pnd.pdf`) is not archived. Settles: archive it and confirm the edit
+  fires only on overlapping therapy.
+  *Done, checked 2026-12-24:* the criteria (9/30/2026) are archived and deny on 2 or more drugs
+  overlapping more than 35 days in 60. Albuterol, fluticasone, budesonide-formoterol, ibuprofen,
+  dabigatran and atorvastatin stay "PA for some"; losartan moved from PA to "PA for some". The edit has
+  no tiotropium and no lisinopril without HCTZ, so those two cards read no PA.
+- **QHP report: 10 BCBS Tennessee quantity limits.** (2026-12-24, medium) The Tennessee report found
+  limits the `bcbst` records did not state.
+  *Done, checked 2026-12-24:* all 10 were found in the November 2026 guide and written with their pages.
+
 ## Moved 2026-12-24 after the worksheet source list
 
 - **PA worksheet guidance panel showed two sources as bare hostnames.** (2026-12-24) "What reviewers

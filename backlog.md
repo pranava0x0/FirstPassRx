@@ -122,10 +122,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   non-preferred drug keep filling it until April 2027. The FAQ address it gives returned 404, the
   "PDL FAQs" file linked from HCA's page is about provider enrollment, and the 1/1/2027 PDL prints no
   such rule. A readable HCA FAQ, or the pharmacy help desk (PDL p.1), would settle it.
-- **Kaiser Mid-Atlantic furosemide reads as covered on an MB row.** (2026-12-24, medium) The DC
-  and Maryland loop-diuretic records pick the tablet, and the list's only furosemide row is "1, 3"
-  marked MB (medical benefit) with no dosage form (PDF p.25), as hydralazine's is. The plan's
-  pharmacy benefit or a call settles both.
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22, re-read 2026-12-24). The Mid-Atlantic
   list updated 12/01/2026 still prints one "rivaroxaban 1, 2" line (p.16), and p.2 says strengths of
   one drug may sit on different tiers, so the 20 mg tier is not settled. NADAC 2026 (as of 2026-12-23)
@@ -140,10 +136,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
-- **Texas Duplicate Therapy criteria not read** (2026-12-24, medium). Eight Texas Medicaid records now
-  read "PA for some" from the PDL's "Duplicate Therapy" edit name (pp.15, 19, 36, 38, 42, 58, 61). The
-  linked criteria PDF (`duptherapy_pnd.pdf`) is not archived. Settles: archive it and confirm the edit
-  fires only on overlapping therapy.
+- **Texas Duplicate Therapy on the thiazide and raloxifene picks** (2026-12-24, low). The criteria
+  (9/30/2026, p.10) also have thiazide-diuretic and raloxifene/HRT edits, and the Texas Medicaid
+  hydrochlorothiazide and raloxifene records state neither. Settles: confirm each product on its drug
+  table and decide whether the two cards read "PA for some". The estradiol cards are unconfirmed
+  coverage and stay as they are.
 - **Alaska Medicaid GLP-1 row name** (2026-12-24, low). The list shows "Ozempic tablet (oral
   semaglutide) 1.5, 4, 9 mg" beside Rybelsus. Settles: check the row name on PDL p.7.
 - **Guidance links that no longer load** (2026-12-24, medium). On an automated fetch: the Missouri
@@ -203,12 +200,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. Settles: the
   owner reads and accepts it; then fetch the monthly file (2.29 GB zip, formulary members only).
   **Impact: high. Effort: medium.**
-- **QHP fetcher: act on its first reports.** (2026-12-24, medium) `scripts/fetch-qhp.mjs` and
-  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Left: add the 10 quantity limits the Tennessee
-  report found on `bcbst` records; Ohio's one dapagliflozin tier "contradiction" is two plan-PDF rows
-  under one RxCUI, so the matcher needs the ingredient salt or an accepted entry; Florida (406 MB) was
-  not run; step therapy is never set true in Tennessee's file and Michigan's sends no flags, so both
-  read "not reported". **Impact: medium. Effort: low.**
+- **QHP fetcher: what its first reports left.** (2026-12-24, low) `scripts/fetch-qhp.mjs` and
+  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Ohio's one dapagliflozin tier "contradiction" is
+  two plan-PDF rows under one RxCUI, so the matcher needs the ingredient salt or an accepted entry;
+  Florida (406 MB) was not run; step therapy is never set true in Tennessee's file and Michigan's sends
+  no flags, so both read "not reported". **Impact: low. Effort: low.**
 - **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/research/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
 - **Drug-aware ICD-10 for every class** (medium). `icd10For(classId, drug)` with DRUG_ICD10 now
   covers JAK, IL-17/23, TNF and antipsychotics (test-enforced for the biologic classes); extend

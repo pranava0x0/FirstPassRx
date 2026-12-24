@@ -2,6 +2,11 @@
 
 Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
 
+- **2026-12-24 · Texas lisinopril and tiotropium cards read "PA for some" from an edit's name · Fixed.**
+  Data bug. The PDL names "Duplicate Therapy" on the whole section; the edit's criteria (9/30/2026)
+  have no ACE inhibitor or single anticholinergic class. Losartan read full PA from the same name and
+  is now "PA for some". No general test: read the criteria before a status follows an edit's name.
+
 - **2026-12-24 · Result card gave no badge or request on a gated alternative · Fixed.** Code bug. The
   card read only `paRequired`; the lookup and map views read each alternative's note. All three now ask
   `alternativeRequest` in `paRequest.ts`. Tests: `PrescribeOptions.test.tsx`, `paRequest.test.ts`.
