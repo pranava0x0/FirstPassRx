@@ -116,6 +116,12 @@ const stepCoded = (note: string) => /\bST\b/.test(note.replace(/\b(?:no|without)
 // Not when an age follows: "no PA under 21" beside "PA only for members 21 and older" still means PA for adults.
 const NO_PA_STATED = /\b(?:no|without)\s+(?:a\s+)?(?:PA|prior[- ]auth\w*)\b(?!\s+(?:under \d|for (?:younger|members under)|printed for younger))|\bPA\s+(?:is\s+)?not\s+required\b(?!\s+(?:age|ages|for|under|if|when|up to|through)\b)/i
 
+// "No PA for members under 18", "no PA unless ..." and "no PA when ..." still ask it of someone.
+const NO_PA_FOR_SOME = /(?:\b(?:no|without)\s+(?:a\s+)?(?:PA|prior[- ]auth\w*)(?:\s+(?:required|needed))?|\bPA\s+(?:is\s+)?not\s+required)\s+(?:only\s+)?(?:if|when|unless|until|up to|through|under|over|before|after|at|ages?|for|in\s+(?:members|patients|adults|children))\b/i
+
+/** The note says outright, for everyone, that this listing needs no PA. */
+export const statesNoPa = (note: string | undefined): boolean => !!note && NO_PA_STATED.test(note) && !NO_PA_FOR_SOME.test(note)
+
 // The note opens by saying the listing itself is off the formulary ("Tier 3 non-formulary (covered only on open
 // designs...)", "Tier 3 / Non-Formulary Drug"). A later mention usually speaks of another row, strength or program
 // ("one Xanax XR row is non-formulary", "SeniorCare not covered"), so only the opening counts.
@@ -196,8 +202,9 @@ export interface AlternativeRequest {
 
 /**
  * The sign-off a listed alternative needs before the plan pays, from its own note or else from the rule the plan
- * prints for the whole class. Undefined when neither applies. Every view that badges an alternative or offers a
- * request on it asks here.
+ * prints for the whole class. Undefined when neither applies. A note that says "no PA" outright is not overridden
+ * by a class rule; a rule for some patients still reads "PA for some". Every view that badges an alternative or
+ * offers a request on it asks here.
  */
 export function alternativeRequest(record: FormularyRecord, alt: AltItem): AlternativeRequest | undefined {
   const barrier = alternativeBarrier(alt.note)
@@ -208,7 +215,7 @@ export function alternativeRequest(record: FormularyRecord, alt: AltItem): Alter
     const some = !classRule && alternativeConditional(alt.note)
     return request(some ? 'some' : 'own', barrier, alt.note!, alt.sourceIds)
   }
-  if (classRule) {
+  if (classRule && !statesNoPa(alt.note)) {
     const asks = preferredOutcome(record)
     return request('class', asks === 'nonformulary' ? 'pa' : asks, classRule, record.restrictionSourceIds)
   }

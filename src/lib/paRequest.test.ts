@@ -666,6 +666,18 @@ describe('alternativeRequest', () => {
     }))
   it('reaches a clean listing with the class rule, citing the rule\'s source', () =>
     expect(alternativeRequest(classWide, alt('Preferred'))).toMatchObject({ scope: 'class', item: { outcome: 'pa', sourceIds: ['x'] } }))
+  it('does not override a note that says no PA with the class rule', () => {
+    for (const note of ['Preferred, no PA (p. 4)', 'Preferred; PA not required (p.4)'])
+      expect(alternativeRequest(classWide, alt(note)), note).toBeUndefined()
+  })
+  it('keeps the class rule where "no PA" holds for some patients only', () => {
+    for (const note of ['Preferred, no PA for members under 18', 'Preferred, no PA unless the dose is high'])
+      expect(alternativeRequest(classWide, alt(note))?.scope, note).toBe('class')
+  })
+  it('reads a conditional class rule as PA for some, "no PA" note or not', () => {
+    const conditional = { ...classWide, preferredPaRequired: false, preferredPaConditional: true }
+    expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope).toBe('some')
+  })
   it('marks a requirement only some patients meet', () =>
     expect(alternativeRequest(open, alt('Preferred, no PA at 18 and older (PA under 18)'))?.scope).toBe('some'))
   it('asks for nothing on a listing with no requirement', () =>

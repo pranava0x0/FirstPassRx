@@ -140,6 +140,12 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
+- **Texas Duplicate Therapy criteria not read** (2026-12-24, medium). Eight Texas Medicaid records now
+  read "PA for some" from the PDL's "Duplicate Therapy" edit name (pp.15, 19, 36, 38, 42, 58, 61). The
+  linked criteria PDF (`duptherapy_pnd.pdf`) is not archived. Settles: archive it and confirm the edit
+  fires only on overlapping therapy.
+- **Alaska Medicaid GLP-1 row name** (2026-12-24, low). The list shows "Ozempic tablet (oral
+  semaglutide) 1.5, 4, 9 mg" beside Rybelsus. Settles: check the row name on PDL p.7.
 - **Guidance links that no longer load** (2026-12-24, medium). On an automated fetch: the Missouri
   ADHD amphetamine PDF (404, `stimulant-amph`), Cigna `ip_0245` (404, `jak-inhibitor` and
   `tnf-inhibitor`) and KDHE document 60015 (403, the only source for
