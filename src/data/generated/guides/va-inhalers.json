@@ -969,7 +969,7 @@
         {
           "drug": "SPIRIVA HANDIHALER (tiotropium, capsule/inhaler device)",
           "outcome": "pa",
-          "reason": "PA printed on Anthem's list (p.18), which prints the Respimat spray without it. The Virginia PDL (10/1/2026, p.70) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, p.9), so the prescriber can contest the requirement.",
+          "reason": "PA printed on Anthem's list (p.18), which prints the Respimat spray without it. The Virginia PDL (10/1/2026, p.70) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07",
             "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -979,7 +979,7 @@
         {
           "drug": "ATROVENT HFA (ipratropium, short-acting)",
           "outcome": "pa",
-          "reason": "PA flag on Anthem's list (p.18). Short-acting, not a LAMA. The Virginia PDL (10/1/2026, p.69) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, p.9), so the prescriber can contest the requirement.",
+          "reason": "PA flag on Anthem's list (p.18). Short-acting, not a LAMA. The Virginia PDL (10/1/2026, p.69) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "va-medicaid-ffs-inhalers-source-2026-07-07",
             "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -1113,7 +1113,7 @@
         {
           "drug": "ASMANEX HFA INHALATION HFA AEROSOL INHALER 50 MCG/ACTUATION",
           "outcome": "pa",
-          "reason": "PA required for age greater than 12 years per this specific strength's line item. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, p.9), so the prescriber can contest the requirement.",
+          "reason": "PA required for age greater than 12 years per this specific strength's line item. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "sentara-community-inhalers-source-2026-07-07",
             "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -1123,7 +1123,7 @@
         {
           "drug": "budesonide inhalation (generic, nebulizer suspension)",
           "outcome": "pa",
-          "reason": "PA for age less than 1 year or age greater than 8 years. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, p.9), so the prescriber can contest the requirement.",
+          "reason": "PA for age less than 1 year or age greater than 8 years. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
             "sentara-community-inhalers-source-2026-07-07",
             "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -1525,22 +1525,13 @@
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
-        },
-        {
-          "drug": "FLUTICASONE PROPIONATE HFA INHALATION AEROSOL 110 MCG/ACT, 220 MCG/ACT",
-          "note": "Preferred on UnitedHealthcare's list with a quantity limit and no PA (10/1/2026, PDF p.69). The Virginia PDL (10/1/2026, p.71) differs: it asks for service authorization for fluticasone HFA in this closed class, so confirm with the plan.",
-          "sourceIds": [
-            "uhc-community-inhalers-source-2026-07-07",
-            "va-medicaid-ffs-pa-intake-2026-10",
-            "va-inhalers-va-pdl-criteria-2026-10-01"
-          ]
         }
       ],
       "paRequired": [
         {
           "drug": "fluticasone propionate HFA 44 mcg/act",
           "outcome": "pa",
-          "reason": "The Virginia PDL (10/1/2026, p.71) requires authorization for fluticasone HFA in a closed class, which DMAS says managed-care plans must cover exactly as posted (Pharmacy Manual Chapter IV, p.9). UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
+          "reason": "Service authorization required: the Virginia PDL (10/1/2026, p.71) requires it for fluticasone HFA in a closed class, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07",
             "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -1586,15 +1577,26 @@
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
+        },
+        {
+          "drug": "FLUTICASONE PROPIONATE HFA INHALATION AEROSOL 110 MCG/ACT, 220 MCG/ACT",
+          "outcome": "pa",
+          "reason": "Service authorization required: the Virginia PDL (10/1/2026, p.71) requires it for fluticasone HFA in a closed class, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list (10/1/2026, PDF p.69) prints only a quantity limit.",
+          "sourceIds": [
+            "uhc-community-inhalers-source-2026-07-07",
+            "va-medicaid-ffs-pa-intake-2026-10",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred brand (Tier 2)",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Arnuity 50, 100 and 200 mcg are preferred with QL and AL only; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Asmanex Twisthaler and HFA are preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.71, closed class) lists fluticasone HFA as not preferred and QVAR RediHaler as preferred; UnitedHealthcare's list prints QVAR without authorization (PDF p.69)] [Audit 2026-12-23: closed class check: the plan list prints the 110 and 220 mcg inhalers with a quantity limit only, and the plan list governs the status]",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Arnuity 50, 100 and 200 mcg are preferred with QL and AL only; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Asmanex Twisthaler and HFA are preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.71, closed class) lists fluticasone HFA as not preferred and QVAR RediHaler as preferred; UnitedHealthcare's list prints QVAR without authorization (PDF p.69)] [Audit 2026-12-23: the plan list prints the 110 and 220 mcg inhalers with a quantity limit only (PDF p.69); the Virginia PDL (p.71) requires authorization and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so the status follows the state]",
       "sourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
-        "va-inhalers-va-pdl-criteria-2026-10-01"
+        "va-inhalers-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
@@ -1602,7 +1604,8 @@
       ],
       "restrictionSourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
-        "va-inhalers-va-pdl-criteria-2026-10-01"
+        "va-inhalers-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23"
     },
