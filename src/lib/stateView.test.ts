@@ -6,7 +6,7 @@ import topFile from '../data/generated/state-top-drugs.json'
 import type { FormularyRecord, Guide, PayerMeta } from '../types/formulary'
 import { buildGuideView, findGuideId, guideOptions, loadGuideView, stateOptions, type GuideView } from './formulary'
 import { buildMedMap } from './medicationMap'
-import { classViews, missingPlans, pickStatus, planRows, productsClearingEveryPlan, scopesFor, summaryLine, topDrugRows } from './stateView'
+import { classViews, missingPlans, pickStatus, planRows, productsClearingEveryPlan, scopesFor, summaryLine, someNeedSignOff, topDrugRows } from './stateView'
 
 const base = tnHiv as unknown as Guide
 const src = [base.references[0]!.id]
@@ -152,14 +152,14 @@ describe('topDrugRows', () => {
   it('drops a name with no catalog entry and a product no guide lists', () => {
     const g = guide([record('a', 'lisinopril'), record('b', 'lisinopril', { preferredRestriction: 'PA required' }), record('c', 'ramipril')])
     expect(topDrugRows([['Lisinopril', 9, 'lisinopril'], ['Zzz', 5, null], ['Other', 4, 'other']], [g])).toEqual([
-      { drug: 'Lisinopril', claims: 9, entry: 'lisinopril', clear: 1, unconfirmed: 1, plans: 3 },
+      { drug: 'Lisinopril', claims: 9, entry: 'lisinopril', clear: 1, conditional: 0, unconfirmed: 1, plans: 3 },
     ])
     expect(scopesFor('', [g])).toEqual([])
   })
 })
 
 describe('summaryLine', () => {
-  const s = { product: 'X', molecule: 'x', molecules: 1, picks: 1, noPick: 0, clearPlans: 3, clears: [] as string[] }
+  const s = { product: 'X', molecule: 'x', molecules: 1, picks: 1, noPick: 0, clearPlans: 3, conditionalPlans: 0, clears: [] as string[] }
   it('words each summary when the guide holds all of the state’s plans', () => {
     expect(summaryLine({ ...s, kind: 'same' }, 3, true)).toBe('Same pick on every plan: X.')
     expect(summaryLine({ ...s, kind: 'sameBarrier', clearPlans: 2, clears: ['Y'] }, 3, true)).toBe('Every plan picks X, with no barrier on 2 of 3. Clears every plan without PA: Y.')
@@ -211,7 +211,7 @@ it(`builds every state from the real data without an unsafe line${allStates ? ''
     for (const r of rows) {
       expect(r.payer.name, code).toBeTruthy()
       expect(r.documents[0]?.url, `${code} ${r.payer.id}`).toMatch(/^https?:\/\//)
-      expect(r.clear + r.barrier + r.noAgent + r.unconfirmed).toBe(r.classes)
+      expect(r.clear + r.conditional + r.barrier + r.noAgent + r.unconfirmed).toBe(r.classes)
     }
     const statePlans = rows.map((r) => r.payer.id).sort()
     for (const g of guides) {
@@ -240,11 +240,42 @@ it(`builds every state from the real data without an unsafe line${allStates ? ''
         }),
       )
       const map = buildMedMap(r.entry, [...scopes], guides)
-      expect([r.clear, r.plans], `${code} ${r.entry}`).toEqual([map.totals.preferred + map.totals.alternative, map.plans])
+      expect([r.clear, r.plans], `${code} ${r.entry}`).toEqual([map.totals.preferred + map.totals.alternative + map.totals.conditional, map.plans])
     }
   }
   // guides that hold fewer plans than their state do exist, so the rule above was exercised
   // one state may hold every plan in each of its guides
   if (allStates) expect(subsets).toBeGreaterThan(0)
   expect(built).toBe(runnerEnv.TEST_STATES ? builtStates.length : stateOptions.length)
+})
+
+describe('a pick that needs sign-off for some patients only', () => {
+  const byState = async (code: string) => Promise.all(guideOptions.filter((g) => g.stateCode === code).map((g) => loadGuideView(g.id)))
+
+  it('gets its own status, keeps the other listings and is named beside the count', () => {
+    const g = guide([
+      record('a', 'omeprazole', { preferredRestriction: 'Age 1 and older. Covered only from age 1; the label starts at age 1 month.', preferredPaConditional: true, preferredPaRequired: false, alternatives: [alt('pantoprazole', 'Preferred, no PA')] }),
+      record('b', 'omeprazole', { alternatives: [alt('pantoprazole', 'Preferred, no PA')] }),
+      record('c', 'omeprazole', { preferredRestriction: 'PA required', alternatives: [] }),
+    ])
+    const [view] = classViews(g)
+    expect(view!.plans.map((p) => p.status)).toEqual(['conditional', 'clear', 'pa'])
+    expect(view!.summary).toMatchObject({ kind: 'sameBarrier', clearPlans: 2, conditionalPlans: 1 })
+    expect(summaryLine(view!.summary, 3, true)).toBe('Every plan picks omeprazole, with no barrier on 2 of 3, sign-off for some patients on 1.')
+    expect(planRows([g]).map((r) => [r.clear, r.conditional, r.barrier])).toEqual([[0, 1, 0], [1, 0, 0], [0, 0, 1]])
+    const two = guide(g.records.filter((r) => r.payerId !== 'c'))
+    expect(productsClearingEveryPlan(two, 'c1')).toEqual(['pantoprazole'])
+    // A PA condition may be the class's own rule, so it still holds the other listings back.
+    const classRule = 'PA required for members under 18 (all agents)'
+    const held = guide([record('a', 'zolpidem', { preferredRestriction: classRule, preferredPaConditional: true, preferredPaRequired: false, alternatives: [alt('ramelteon', 'Preferred, no PA')] })])
+    expect(pickStatus(held, held.getRecord('a', 'c1'))).toBe('conditional')
+    expect(productsClearingEveryPlan(held, 'c1')).toEqual([])
+  })
+
+  it('counts the Florida omeprazole line as no barrier and says the condition', async () => {
+    const [row] = topDrugRows([['Omeprazole', 1, 'Omeprazole (delayed-release capsule)']], await byState('FL'))
+    expect(row!.clear).toBe(row!.plans)
+    expect(row!.conditional).toBe(1)
+    expect(someNeedSignOff(row!.conditional)).toBe(', sign-off for some patients on 1')
+  })
 })
