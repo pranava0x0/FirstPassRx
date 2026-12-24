@@ -31415,7 +31415,7 @@
           "name": "Secretagogues for CIC and IBS-C",
           "shortName": "Secretagogue",
           "plainName": "Prescription constipation pill",
-          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Naloxegol, naldemedine and methylnaltrexone, for opioid-induced constipation, are in their own class.",
           "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
           "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
           "sourceIds": [
@@ -31433,6 +31433,21 @@
           "indication": "Chronic idiopathic constipation",
           "sourceIds": [
             "dc-medicaid-common6-2026-11"
+          ]
+        },
+        {
+          "id": "constipation-opioid",
+          "name": "Peripheral opioid antagonists for opioid-induced constipation",
+          "shortName": "Opioid constipation",
+          "plainName": "Medicine for constipation from opioids",
+          "description": "Naloxegol (Movantik), naldemedine (Symproic) and methylnaltrexone (Relistor), approved for opioid-induced constipation in adults. Lubiprostone, also used for it, is in the secretagogue class.",
+          "plainDescription": "A medicine that stops opioids from slowing the bowel, without blocking pain relief.",
+          "indication": "Opioid-induced constipation in adults",
+          "sourceIds": [
+            "dailymed-movantik",
+            "dailymed-symproic",
+            "dailymed-relistor",
+            "dailymed-amitiza"
           ]
         }
       ],
@@ -31918,6 +31933,178 @@
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "kpmidatlantic"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Prior authorization required (PDF p.45)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Requires prior authorization",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Listed under the Requires Prior Authorization column (PDF p.45)",
+              "sourceIds": [
+                "dc-medicaid-common6-2026-11"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.45: Movantik and Symproic require PA. Relistor is not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "dc-medicaid-common6-2026-11",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ],
+          "restrictionSourceIds": [
+            "dc-medicaid-common6-2026-11"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "dc-medicaid"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Prior authorization required (PDF p.126)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "F (formulary)",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Prior authorization required (PDF p.127)",
+              "sourceIds": [
+                "amerihealth-caritas-dc-newtopics-2026-10",
+                "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11"
+              ]
+            },
+            {
+              "drug": "Relistor (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization: 2 laxative classes failed, then two of Symproic, Movantik and lubiprostone, or a medical reason (criteria PDF p.32)",
+              "sourceIds": [
+                "amerihealth-caritas-dc-newtopics-2026-10",
+                "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read formulary PDF p.126-128 (Movantik and Symproic formulary with PA) and criteria PDF p.32. The criteria list Relistor among drugs needing PA. The District's Medicaid PDL also requires PA for Movantik and Symproic (District PDL p.45). Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10",
+            "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10",
+            "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11"
+          ],
+          "restrictionSourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10",
+            "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "amerihealth-caritas-dc",
+          "preferredCriteria": [
+            "Opioid-induced constipation",
+            "Tried and failed 2 laxatives from 2 different classes (bulk-forming, osmotic, stimulant)"
+          ],
+          "preferredCriteriaMode": "all",
+          "preferredCriteriaSourceIds": [
+            "amerihealth-caritas-dc-newtopics-2026-10",
+            "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11"
+          ]
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 2",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.132: Movantik 12.5 and 25 mg are Tier 2 with no flags. Relistor and Symproic are not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "carefirst-exchange-2026",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "carefirst-exchange-2026"
+          ],
+          "restrictionSourceIds": [
+            "carefirst-exchange-2026"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "carefirst"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Naloxegol is not printed on this drug list; coverage is not confirmed (confirm with plan).",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not listed on plan list",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "Searched every page for naloxegol, Movantik, methylnaltrexone, Relistor, naldemedine and Symproic: none is printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "kp-mas-marketplace-2026",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "kp-mas-marketplace-2026"
+          ],
+          "restrictionSourceIds": [
+            "kp-mas-marketplace-2026"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "kpmidatlantic",
+          "noCoveredAgent": true
         }
       ],
       "references": [
@@ -31996,6 +32183,39 @@
           "type": "gov",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f19e4ed-c90a-4330-a7fa-bf911aa98f09",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-movantik",
+          "label": "DailyMed: Movantik (naloxegol) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28596788-b73f-4247-85fc-3105f51fff5a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-symproic",
+          "label": "DailyMed: Symproic (naldemedine) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1a1256c-a1eb-4abe-ab1e-30e4711afd16",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-relistor",
+          "label": "DailyMed: Relistor (methylnaltrexone) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "amerihealth-caritas-dc-pa-criteria-testo-preferred-2026-11",
+          "label": "AmeriHealth Caritas DC Pharmacy Prior Authorization Criteria: agents to treat constipation (PDF p.32)",
+          "publisher": "AmeriHealth Caritas DC (PerformRx)",
+          "type": "payer",
+          "url": "https://www.amerihealthcaritasdc.com/pdf/provider/pharmacy-prior-authorization-criteria.pdf",
+          "accessed": "2026-11-02",
+          "effectiveDate": "2026-04-01"
         }
       ],
       "glossary": [
@@ -32018,6 +32238,11 @@
           "term": "IBS-C",
           "short": "Irritable bowel syndrome with constipation",
           "definition": "Belly pain that comes with hard or infrequent stools."
+        },
+        {
+          "term": "Opioid-induced constipation (OIC)",
+          "short": "Constipation caused by opioid pain medicine",
+          "definition": "Constipation that starts or gets worse while taking an opioid."
         }
       ]
     }

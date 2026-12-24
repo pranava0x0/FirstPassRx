@@ -3253,6 +3253,26 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxPrice: { price: 320.21, quantity: '30 capsules, 145mcg' },
     pricesCapturedAt: '2026-12-23',
   },
+  // Opioid-induced constipation: link only. Cost Plus lists none of the three (price list read 2026-12-23).
+  {
+    matches: /\b(movantik|naloxegol)\b/i,
+    goodRxSlug: 'movantik',
+    brand: /\bmovantik\b/i,
+    goodRxParams: 'label_override=movantik&form=tablet&dosage=25mg&quantity=30',
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(symproic|naldemedine)\b/i,
+    goodRxSlug: 'symproic',
+    brand: /\bsymproic\b/i,
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(relistor|methylnaltrexone)\b/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    pricesCapturedAt: '2026-12-23',
+  },
   {
     matches: /\b(trulance|plecanatide)\b/i,
     goodRxSlug: 'trulance',
