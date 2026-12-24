@@ -1099,6 +1099,24 @@ class WellcarePdp(unittest.TestCase):
             self.assertEqual(row['requiresPolicyReview'], review)
 
 
+class WellcareRowRules(unittest.TestCase):
+    @staticmethod
+    def rule(y: float, height: float, width: float = 548) -> dict:
+        start = SimpleNamespace(x=30, y=y)
+        return {'rect': SimpleNamespace(height=height), 'items': [('l', start, SimpleNamespace(x=30 + width, y=y))]}
+
+    def test_closing_rule_stroked_on_its_own_keeps_the_last_row(self) -> None:
+        drawings = [self.rule(106, 500), self.rule(145, 500), self.rule(180, 0)]
+        self.assertEqual(P.wellcare_boundaries(drawings), [76.0, 106, 145, 180])
+
+    def test_other_thin_lines_are_not_row_rules(self) -> None:
+        # above the table, a short underline below it, and a second line under the closing rule
+        drawings = [self.rule(60, 0), self.rule(106, 500), self.rule(145, 500), self.rule(150, 0, 90),
+                    self.rule(180, 0), self.rule(700, 0)]
+        self.assertEqual(P.wellcare_boundaries(drawings), [76.0, 106, 145, 180])
+        self.assertEqual(P.wellcare_boundaries([self.rule(180, 0)]), [76.0])
+
+
 class TennCarePdl(unittest.TestCase):
     def fixture(self, annotation: str = 'PA < 18 years, QL') -> list[dict]:
         return [{'bbox': (42, 90, 130, 99), 'origin': (42, 97), 'size': 9,

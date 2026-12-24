@@ -1878,6 +1878,16 @@ def parse_wellcare_words(words: list[tuple], boundaries: list[float]) -> list[di
     return rows
 
 
+def wellcare_boundaries(drawings: list[dict[str, Any]]) -> list[float]:
+    """The row rules of one page: the table's own full-width lines, and the closing rule under the
+    last row, which is stroked on its own as a zero-height drawing."""
+    lines = [(it[1].y, d["rect"].height > 20) for d in drawings for it in d["items"]
+             if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+    table = [y for y, framed in lines if framed]
+    closing = sorted(y for y, framed in lines if not framed and table and y > max(table))
+    return [76.0] + table + closing[:1]
+
+
 def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # installed physical PDF reader
     rows: list[dict[str, Any]] = []
@@ -1891,8 +1901,7 @@ def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
             if not text.startswith("Drug Name") and "what the symbols and abbreviations" not in text:
                 stats["skipped_pages"].append(pn)
                 continue
-            boundaries = [76.0] + [it[1].y for d in page.get_drawings() if d["rect"].height > 20
-                for it in d["items"] if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            boundaries = wellcare_boundaries(page.get_drawings())
             found = parse_wellcare_words(page.get_text("words"), boundaries)
             if not found:
                 raise ValueError(f"Empty Wellcare table page {pn}")
