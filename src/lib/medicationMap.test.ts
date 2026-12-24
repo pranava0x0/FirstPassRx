@@ -452,3 +452,22 @@ describe('planPick routes', () => {
     expect(offered('beclomethasone inhalation aerosol, breath activated', ...inhalers)).toEqual(['Albuterol HFA inhaler'])
   })
 })
+
+describe('a listed alternative whose own note says coverage is not confirmed', () => {
+  const read = (note: string) => {
+    const g = tnWith((r) => { r.alternatives = [{ drug: 'Bumetanide', note, sourceIds: r.coverageSourceIds }]; r.paRequired = [] })
+    const record = g.getRecord('uhc-tn', 'hiv-art')!
+    return {
+      status: cellFor(g, record, 'hiv-art', 'Bumetanide').status,
+      offered: planPick(record, 'Some other drug')!.alternatives,
+    }
+  }
+
+  it('is unknown, and is not offered as a barrier-free alternative', () => {
+    expect(read('Tier 3, marked MB (medical benefit); coverage not confirmed')).toEqual({ status: 'unknown', offered: [] })
+  })
+
+  it('stays covered when the note states how the plan covers it', () => {
+    expect(read('Carved out to fee-for-service Medicaid; no PA printed')).toEqual({ status: 'alternative', offered: ['Bumetanide'] })
+  })
+})

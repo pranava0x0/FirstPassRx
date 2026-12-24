@@ -93,6 +93,13 @@ export function coverageUnconfirmed(record: FormularyRecord): boolean {
   )
 }
 
+// Narrower than coverageUnconfirmed: an alternative's note saying a drug is carved out, billed medically or missing
+// from one list often goes on to say how it is covered, so only a stated doubt about coverage counts.
+const ALTERNATIVE_DOUBTED = /\bcover(?:age|ed status)(?:\/PA status)? (?:is )?(?:not confirmed|unconfirmed)\b/i
+
+/** The listed alternative's own note says its coverage is not confirmed. */
+export const alternativeUnconfirmed = (note: string | undefined): boolean => ALTERNATIVE_DOUBTED.test(note ?? '')
+
 export function preferredNeedsPa(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false
   if (record.preferredPaRequired !== undefined) return record.preferredPaRequired
