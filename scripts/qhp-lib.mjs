@@ -213,9 +213,11 @@ const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 function wantsBrand(record) {
   const { brand, genericAvailable } = record.preferredAgent
   if (!brand || /\(generic\)/i.test(brand)) return false
-  if (record.boglActive) return true
+  // With no generic on the market the pick is the brand, whatever a tier name such as "High-Cost Generic,
+  // Preferred Brand" says.
+  if (record.boglActive || genericAvailable === false) return true
   if (/generic/i.test(record.tier ?? '')) return false
-  return /brand|specialty/i.test(record.tier ?? '') || genericAvailable === false
+  return /brand|specialty/i.test(record.tier ?? '')
 }
 
 /** What the record's pick asks the source for, or { skip: why }. */
