@@ -149,6 +149,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   bulletins start 1/4/2027. BCBS Tennessee also serves a December guide with new page numbers. A full
   `sources:archive` prunes the archived files until a record cites them.
   **Impact: high. Effort: medium.**
+- **Left over from the Illinois and Kaiser editions** (2026-12-24, medium). The Illinois ADHD class
+  note says PA applies under 6 and from 19, while sibling listings read "Preferred, no PA" (older than
+  this edition). Not added: Kaiser "KIRSTY" (p. 32), and the Illinois rows for atomoxetine solution,
+  methylphenidate ER ODT, Awiqli, Lipfendra and sitagliptin/metformin ER. Settles: read each row and
+  add or correct the listing.
 - **Two record links are dead** (2026-12-24, medium). `ma-weight` cites MassHealth form id=11559, which
   returns 0 bytes (the current form is id=11819), and `il-osteoporosis` cites a Molina Illinois IV
   bisphosphonate criteria PDF that returns 404. Settles: re-cite from the current documents.
