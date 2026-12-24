@@ -231,3 +231,11 @@ test('a glued trademark, a release after a comma, and dose or pack words do not 
     { drug: 'Hydrocodone bitartrate and acetaminophen tablet', note: 'PA required', rows: [['hydrocodone-acetaminophen oral tablet', ['PA']], ['acetaminophen oral tablet']], status: 'OK' },
   ], 'fixture')
 })
+
+test('a strength range and a cut-off ingredient name still name the product', () => {
+  expect([
+    { drug: 'Quetiapine tablets 25 to 400 mg', rows: [['quetiapine oral tablet 100 mg, 25 mg, 400 mg']], status: 'OK' },
+    { drug: 'Efavirenz-emtricitabine-tenofovir DF', rows: [['efavirenz-emtricitabin-tenofov df oral tablet']], status: 'OK' },
+    { drug: 'Lansoprazole prescription capsule', rows: [['lansoprazole oral capsule']], status: 'OK' },
+  ], 'fixture')
+})
