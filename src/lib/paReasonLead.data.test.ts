@@ -23,3 +23,18 @@ describe('opioid-induced constipation PA reasons', () => {
     expect(reasons.filter((x) => OPENS_WITH_STANDING.test(x.reason)).map((x) => `${x.at}: ${x.reason}`)).toEqual([])
   })
 })
+
+// The medication views match a product by its label and form, so a Relistor label with no form matches neither.
+describe('Relistor labels', () => {
+  const labels = (data as unknown as { guides: Guide[] }).guides.flatMap((g) =>
+    g.records
+      .filter((r) => r.classId === 'constipation-opioid')
+      .flatMap((r) => [...(r.alternatives ?? []), ...r.paRequired].map((x) => x.drug))
+      .filter((drug) => /relistor|methylnaltrexone/i.test(drug)),
+  )
+
+  it('names the injection or the tablet every time', () => {
+    expect(labels.length).toBeGreaterThan(0)
+    expect(labels.filter((drug) => !/\b(injection|tablet)\b/i.test(drug))).toEqual([])
+  })
+})
