@@ -8,9 +8,8 @@ import {
   coverageDenied,
   coverageUnconfirmed,
   alternativeBarrier,
-  classWideConditionalRule,
   classWideRule,
-  alternativeNeedsReview,
+  alternativeRequest,
   preferredPaItem,
   statesPaRequired,
 } from './paRequest'
@@ -378,15 +377,13 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
   const alternatives = (record.alternatives ?? [])
     .filter(
       (a) =>
-        !alternativeNeedsReview(a.note) &&
+        !alternativeRequest(record, a) &&
         productKey(a.drug, aliases) !== asked &&
         // A request on the pick or a blocked listing, or one only some patients need.
         !productFindings(record, a.drug).some((f) => f.item && (!f.listed || f.label === CONDITIONAL_REVIEW)),
     )
     .map((a) => a.drug)
-  // A rule printed for the whole class leaves no listed alternative clear of it.
-  const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
-  const unbarred = classWide ? [] : [...new Set(alternatives)]
+  const unbarred = [...new Set(alternatives)]
   const routes = drug ? statedRoutes(drug) : []
   const clear = unbarred.filter((a) => sameRoute(routes, statedRoutes(a)))
   const otherForm = unbarred.length - clear.length
@@ -395,7 +392,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     return {
       reason:
         `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
-        (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
+        (classWideRule(record) && !unbarred.length ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
       ...listed,
     }
   return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, ...listed }

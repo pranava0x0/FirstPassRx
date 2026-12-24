@@ -213,7 +213,7 @@
       "alternatives": [
         {
           "drug": "Ibuprofen",
-          "note": "Preferred (no PA) on the NYRx PDL alongside naproxen.",
+          "note": "Preferred on the NYRx PDL alongside naproxen.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
@@ -227,49 +227,49 @@
         },
         {
           "drug": "Meloxicam (tablet)",
-          "note": "Preferred (no PA); only the tablet form — meloxicam capsule requires PA.",
+          "note": "Preferred; only the tablet form — meloxicam capsule requires PA.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Diclofenac sodium (oral)",
-          "note": "Preferred (no PA); distinct from diclofenac potassium and diclofenac sodium ER, which require PA.",
+          "note": "Preferred; diclofenac potassium and diclofenac sodium ER are listed apart, as non-preferred (p.4).",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Indomethacin (capsule)",
-          "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+          "note": "Preferred on the NYRx PDL oral NSAID table.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Ketorolac",
-          "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+          "note": "Preferred on the NYRx PDL oral NSAID table.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Nabumetone",
-          "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+          "note": "Preferred on the NYRx PDL oral NSAID table.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Piroxicam",
-          "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+          "note": "Preferred on the NYRx PDL oral NSAID table.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
         },
         {
           "drug": "Sulindac",
-          "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+          "note": "Preferred on the NYRx PDL oral NSAID table.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ]
@@ -512,7 +512,7 @@
       "stepTherapy": null,
       "tier": "Preferred Drug List — preferred generic, no PA required",
       "verification": "verified",
-      "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions.",
+      "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions. [Audit 2026-12-24: PDL p.4 asks for PA only when two or more NSAIDs are used together] [Audit 2026-12-24: dropped \"no PA\" from 8 listings the class rule covers]",
       "sourceIds": [
         "ny-medicaid-nyrx-pdl-2026-06",
         "dailymed-naproxen-tablet"
@@ -523,7 +523,9 @@
       "restrictionSourceIds": [
         "ny-medicaid-nyrx-pdl-2026-06"
       ],
-      "lastReviewed": "2026-12-24"
+      "lastReviewed": "2026-12-24",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "payerId": "ny-excellus-bcbs",

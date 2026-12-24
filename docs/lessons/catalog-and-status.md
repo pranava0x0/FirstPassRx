@@ -122,3 +122,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   and map views read each alternative's note; the result card read only `paRequired` and showed 1,219
   alternatives with no badge or request. A new barrier pattern also moves two reviewed lists
   (`alternativeBarriers.reviewed.txt`, `barrierWordings.reviewed.txt`), so run all of `src/lib`.
+- **A class rule never overrides a listing's outright "no PA", and a rule for some patients is a record
+  flag (2026-12-24).** Where the plan's page shows the rule does cover the listing, take "no PA" out of its
+  note. Concurrent-use, duplicate-therapy, age and day-supply rules need `preferredPaConditional` with
+  `preferredPaRequired: false`, or every listing in the class reads "Class PA rule".
