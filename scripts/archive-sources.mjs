@@ -2,7 +2,8 @@
 // Archives every cited source document with provenance metadata, so we track where/when/how each
 // formulary was scraped — and have a frozen copy to extract from even after the live site changes.
 //
-// For each reference in src/data/formulary.json (+ src/data/state-index.json) it fetches the URL,
+// For each reference in src/data/formulary.json (+ src/data/state-index.json, and each source in
+// src/data/pa-guidance.json) it fetches the URL,
 // saves the body under sources/ (committed -- not under public/ and never imported by app code, so
 // Vite's build never ships these to the deployed site), one file per content hash (usually
 // sources/<id>.<ext>; see source-store.mjs), and records a provenance entry
@@ -26,7 +27,7 @@ import { tmpdir } from 'node:os'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { stateSourceId, guideSourceTargets, sourceOption } from './source-id.mjs'
+import { stateSourceId, guideSourceTargets, addGuidanceTargets, sourceOption } from './source-id.mjs'
 import { hostPolicy } from './source-hosts.mjs'
 import { redactSecrets } from './redact-secrets.mjs'
 import { archivedByHash, storeDownload } from './source-store.mjs'
@@ -65,6 +66,7 @@ try {
 } catch {
   /* state-index optional */
 }
+addGuidanceTargets(targets, JSON.parse(readFileSync(join(ROOT, 'src/data/pa-guidance.json'), 'utf8')).classes)
 
 if (!existsSync(SRC_DIR)) mkdirSync(SRC_DIR, { recursive: true })
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { entries: {} }
