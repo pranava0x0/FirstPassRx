@@ -5,15 +5,15 @@ import type { Guide } from '../types/formulary'
 // UnitedHealthcare commercial list, p. 5: E means "May be excluded from coverage or subject to Prior
 // Authorization in Connecticut, New Jersey and New York". Outside those states a listing that rests on
 // an E row has to say the drug may be excluded: a bare "PA" sends a prescriber to paperwork for a drug
-// the member's plan may not cover at all.
+// the member's plan may not cover at all. A printed PA or ST does not change that: the reason names it
+// for the plans that do cover the drug.
 const PA_STATES = ['CT', 'NJ', 'NY']
 const UHC_COMMERCIAL = /^(uhc-[a-z]{2}|ny-uhc-commercial)$/
 const CODE_E =
   /\bcoded E\b|\bE[- ](?:coded|flag(?:ged)?|symbol)\b|\b(?:marked|listed as|codes? it|carr(?:y|ies) the) ["']?E\b|["']E(?=["' ,])/i
-const SAYS_EXCLUDED = /\bmay be excluded\b|\bmay not be covered\b/i
 
 const readsAsPlainPa = (outcome: string, reason: string) =>
-  CODE_E.test(reason) && outcome !== 'nonformulary' && !SAYS_EXCLUDED.test(reason)
+  CODE_E.test(reason) && outcome !== 'nonformulary'
 
 const records = (data as unknown as { guides: Guide[] }).guides
   .filter((g) => !PA_STATES.includes(g.stateCode))
@@ -35,7 +35,8 @@ describe('UnitedHealthcare commercial code E outside CT, NJ and NY', () => {
     expect(readsAsPlainPa('pa', 'Marked "E QL" -- brand long-acting insulin requires PA/exclusion review')).toBe(true)
     expect(readsAsPlainPa('step', "Marked 'E ST, QL' -- step therapy required")).toBe(true)
     expect(readsAsPlainPa('pa', 'E symbol (PA); PA, QL and SP flagged (p.42)')).toBe(true)
-    expect(readsAsPlainPa('pa', "May be excluded under the member's plan: coded E with PA")).toBe(false)
+    expect(readsAsPlainPa('pa', "May be excluded under the member's plan: coded E with PA")).toBe(true)
+    expect(readsAsPlainPa('nonformulary', "May be excluded under the member's plan: coded E with PA")).toBe(false)
   })
 
   it('never reads an E listing as plain PA or step therapy', () => {
