@@ -114,3 +114,7 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   `alternatives` to `paRequired` drops it from `preferredAlternatives` unless its reason opens "Preferred".
   The word alone misleads: SAYS_NOT_PREFERRED misses "not a preferred product" and "off the preferred
   list", and "same restriction as the preferred pick" speaks of another drug. Read the note before flagging.
+- **A minimum age is no barrier only when it equals the label's youngest (2026-12-23).** `src/data/label-min-ages.json`
+  holds that age per product with a DailyMed quote, and `labelMinAge.data.test.ts` fails a barrier-free listing that
+  starts later. Labels differ by form (tretinoin gel 10, cream 12) and between generics of one product (omeprazole
+  capsule GERD: 1 month, 1 year or 2 years), so read the label and do not carry an age over.
