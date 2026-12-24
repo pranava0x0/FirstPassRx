@@ -61,7 +61,7 @@ const NOISE = new Set(
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
     'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx ' +
     // words about a dose, device or pack that no list uses to tell products apart
-    'once single standard label dosing with to prescription').split(' '),
+    'once single standard label dosing strength strengths with to prescription').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -165,8 +165,8 @@ function parseTargets(text) {
         out.push({ label: seg, core: prevCore, mods: k.mods, forms: k.forms, ir: k.ir, own })
         continue
       }
-      // "pen and syringe kits" splits off a pack, not a second drug
-      if (!k.core.size || (k.core.size === 1 && k.core.has('kits'))) continue
+      // "pen and syringe kits" splits off a pack and ", once daily" a dose, not a second drug
+      if (!k.core.size || (k.core.size === 1 && (k.core.has('kits') || k.core.has('daily')))) continue
       prevCore = k.core
       out.push({ label: seg, core: k.core, mods: k.mods, forms: k.forms, ir: k.ir, own })
     }
