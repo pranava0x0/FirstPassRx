@@ -43,6 +43,9 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
   Pimecrolimus prints twice, with and without PA (p.25), and tolterodine and fesoterodine print twice,
   one copy brand-only (p.34): a test claim settles each. **Impact: low to medium. Effort: low.**
+- **UnitedHealthcare reviewer notes still call E a PA flag.** (2026-12-24) Outside CT, NJ and NY
+  the verification notes under many cards quote E rows as "PA-flagged" or "PA-eligible", while the
+  card says the drug may be excluded. Reword the notes to match. **Impact: low to medium. Effort: low.**
 - **UnitedHealthcare inhaler cards that block a listed drug.** (2026-12-24) Anoro Ellipta and Atrovent HFA are Tier 3 with
   a quantity limit and no PA (PDL p.48), yet the UnitedHealthcare commercial LAMA records file both as
   `nonformulary`. **Impact: medium. Effort: low.**
