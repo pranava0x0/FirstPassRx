@@ -172,6 +172,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
+- **Guidance sources now all on screen: two need another look.** (2026-12-24, low) `antipsychotic-oral`
+  cites Illinois's long-acting injectable form. Some links that did not load when archived (Missouri,
+  Mississippi, Louisiana, Kansas, Cigna adalimumab) are labelled from search results only and are now
+  visible to users. Settles: replace or drop each with the claims that rest on it.
 - **UI acceptance gate before further states** (high; 2026-12-24) Alternatives that need sign-off, the
   brand-required candidates, the two-drug listings with one shared rule and the worksheet branches were
   handled 2026-12-24. The alternatives' notes and the other brand flags were not re-read against
