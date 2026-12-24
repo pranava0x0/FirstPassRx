@@ -3,6 +3,21 @@
 Entries moved out of backlog.md, unchanged apart from a closing note. Newest batch first.
 Relative links are written from the repository root.
 
+## Moved 2026-12-24 after the audit pass
+
+- **UnitedHealthcare reviewer notes still call E a PA flag.** (2026-12-24) Outside CT, NJ and NY
+  the verification notes under many cards quote E rows as "PA-flagged" or "PA-eligible", while the
+  card says the drug may be excluded. Reword the notes to match. **Impact: low to medium. Effort: low.**
+  *Done, checked 2026-12-24:* commit 910761ed reworded the notes on 1,176 records.
+- **UnitedHealthcare inhaler cards that block a listed drug.** (2026-12-24) Anoro Ellipta and Atrovent HFA are Tier 3 with
+  a quantity limit and no PA (PDL p.48), yet the UnitedHealthcare commercial LAMA records file both as
+  `nonformulary`. **Impact: medium. Effort: low.**
+  *Done, checked 2026-12-24:* commit 1a9dd42e lists Anoro Ellipta, Atrovent HFA and six more drugs filed as blocked.
+- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
+  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
+  as a current PA claim. **Impact: low. Effort: low.**
+  *Done, checked 2026-12-24:* the row audit reports no New Mexico Medicaid flag mismatch.
+
 ## Moved 2026-12-23 to trim backlog.md
 
 ### Done (checked against the code, data or git log)
