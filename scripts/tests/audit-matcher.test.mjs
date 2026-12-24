@@ -63,6 +63,13 @@ test('column-list brand and generic rows each answer only for the product they n
     ['CYLTEZO', 'CYLTEZO adalimumab-adbm'])
 })
 
+test('a Vermont brand row beside its own generic answers for the brand only', () => {
+  const row = { layout: 'vermont-pdl-mupdf', drug: 'Klonopin (clonazepam)' }
+  const names = (extra) => auditRowNames({ ...row, ...extra }).map((n) => n.trim())
+  assert.ok(names({}).includes('clonazepam'), 'with no generic row the ingredient still finds the brand row')
+  assert.ok(!names({ ownIngredientRow: true }).includes('clonazepam'))
+})
+
 test('Fosamax Plus D is not answered by the Fosamax row', () => {
   const rows = [['FOSAMAX (brand for alendronate sodium) - Tier 2; PA', ['PA']], ['FOSAMAX PLUS D - Tier 2']]
   expect([{ drug: 'FOSAMAX PLUS D', note: 'PA required', rows, status: 'FLAG_MISMATCH' }], 'pdlcols')

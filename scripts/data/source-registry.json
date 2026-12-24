@@ -163,6 +163,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -211,6 +212,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -240,6 +242,7 @@
       "AR/humana-premier-rx-pdp",
       "AZ/humana-premier-rx-pdp",
       "CO/humana-premier-rx-pdp",
+      "DE/humana-premier-rx-pdp",
       "FL/humana-premier-rx-pdp",
       "GA/humana-premier-rx-pdp",
       "ID/humana-premier-rx-pdp",
@@ -3720,6 +3723,7 @@
       "AZ",
       "CO",
       "DC",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -3763,6 +3767,8 @@
       "DC/carefirst",
       "DC/dc-medicaid",
       "DC/kpmidatlantic",
+      "DE/humana-premier-rx-pdp",
+      "DE/uhc-de",
       "FL/fl-medicaid",
       "FL/florida-blue",
       "FL/humana-premier-rx-pdp",
@@ -4930,6 +4936,24 @@
     "minRows": 0
   },
   {
+    "url": "https://dhss.delaware.gov/wp-content/uploads/sites/11/2026/10/2024-MSA.pdf",
+    "ids": [
+      "de-medicaid-msa-2024"
+    ],
+    "states": [
+      "DE"
+    ],
+    "payers": [
+      "DE/de-medicaid"
+    ],
+    "fetchTier": "node/curl",
+    "savedPath": null,
+    "sha256": null,
+    "bytes": null,
+    "layout": "unknown",
+    "minRows": 0
+  },
+  {
     "url": "https://docs.emedny.org/ReimbursableDrugs/MedReimbDrugsFormulary.pdf",
     "ids": [
       "ny-medicaid-reimbursable-drugs-2026-12"
@@ -4964,10 +4988,10 @@
     "savedPath": "sources/vt-medicaid-pdl-2026-11.pdf",
     "sha256": "cb3ea96a9c63beadb1e1626f537e5f703f8aa7b4305f0956dda81bdd00da4f66",
     "bytes": 2385559,
-    "layout": "pdlcols",
-    "reader": "extract_generic_pdf",
-    "readerSignature": "ea26eba96ef3",
-    "minRows": 1
+    "layout": "vermont-pdl-mupdf",
+    "reader": "extract_vermont_pdf",
+    "readerSignature": "e28e62c829f0",
+    "minRows": 2576
   },
   {
     "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
@@ -6336,6 +6360,26 @@
     "minRows": 1
   },
   {
+    "url": "https://medicaidpublications.dhss.delaware.gov/docs/Search?Command=Core_Download&EntryId=940",
+    "ids": [
+      "de-medicaid-pdl-2026-12"
+    ],
+    "states": [
+      "DE"
+    ],
+    "payers": [
+      "DE/de-medicaid"
+    ],
+    "fetchTier": "node/curl",
+    "savedPath": "sources/de-medicaid-pdl-2026-12.pdf",
+    "sha256": "9ddc928a2bd9c71eade2c70234e87b1f76a1b2a534557fc06562646c9ea95659",
+    "bytes": 837562,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
+    "minRows": 1
+  },
+  {
     "url": "https://medpolicy.ibx.com/ibc/pps/Pages/PolicyBulletin.aspx?policyID=705",
     "ids": [
       "ibx-commercial-pa-criteria-androgens-aveed-2026-11",
@@ -7628,10 +7672,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-acl-criteria-2026-11-18.pdf",
+    "sha256": "c90382a4c6155be255c059312548785f1cbea058f15aeb076f259b767a73c527",
+    "bytes": 192165,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7646,10 +7692,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-antipsychotic-polypharmacy-criteria-2026-05-12.pdf",
+    "sha256": "71314bfbd9055e2a0ad4a70a90dcfa3224adbd3aafefb1ade1c20b8113d408d8",
+    "bytes": 136837,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7664,10 +7712,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-bph-criteria-2026-11-18.pdf",
+    "sha256": "ac2b5cd4300121bde331763748cce13a86d6e5be2049832eb194891057c05334",
+    "bytes": 162619,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7682,10 +7732,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-cgrp-criteria-2025-11-17.pdf",
+    "sha256": "fa0088861f8e49442615d06cf799e9f371d276876f660867eb89fb110896671a",
+    "bytes": 242165,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7700,10 +7752,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-stimulant-criteria-2026-11-18.pdf",
+    "sha256": "b15fa7e0ed9dc509b534425d7413a31f5e3e3ee40a4d41f92fbbd99c45370957",
+    "bytes": 268043,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7718,10 +7772,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-carisoprodol-criteria-2026-11-18.pdf",
+    "sha256": "7e3519f477584e7b23b5b91e9e336491a9a7537afab980fee50b5bce80ac0be9",
+    "bytes": 181031,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7736,10 +7792,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-dupixent-criteria-2026-11-18.pdf",
+    "sha256": "4354bfd181a6d98083b446e47abdf6584391ae18fcb18910f8ea2992d88474c5",
+    "bytes": 201970,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7754,10 +7812,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-glp1-criteria-2026-05-12.pdf",
+    "sha256": "288c841b478d11a27f92024367330e04a4d5f6f4f6fd2eec6460febf4cb151f2",
+    "bytes": 191811,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7772,10 +7832,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-hepatitis-c-criteria-2026-05-12.pdf",
+    "sha256": "b42daf679529b44d0b969551055698b92fa1aad7de1c2b3fa9876f6a3d10af53",
+    "bytes": 340214,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7790,10 +7852,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-long-acting-opioid-criteria-2024-11-21.pdf",
+    "sha256": "edc6d4ffdfcfc3482912acfe4d0a9272d6dc70acb53332e7d7a4347d1b743200",
+    "bytes": 205693,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7808,10 +7872,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-pcsk9-criteria-2026-05-12.pdf",
+    "sha256": "debf21d3604e2ed3d29667f2bc3ad0c966d7bf99eee31381bfc0b252581b3b34",
+    "bytes": 201437,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7826,10 +7892,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-psychoactive-under6-2026-11-18.pdf",
+    "sha256": "bcb8b59a306380642ef3a6765020a19a829154200b98b03795611c79fde2b9b1",
+    "bytes": 146233,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7844,10 +7912,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-psychotropic-duplicate-criteria-2026-11-18.pdf",
+    "sha256": "576307dee365b69609cb2dd922feae8a792ffb97caf7174cfd03bd2f4048d9ec",
+    "bytes": 143457,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7862,10 +7932,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-skin-disorders-criteria-2026-05-12.pdf",
+    "sha256": "36e0ee4680259b1f4e23cd527685983e7ea32e7a77b5e46d9abc58a4da4652a5",
+    "bytes": 232035,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7880,10 +7952,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-immunomodulator-criteria-2026-11-18.pdf",
+    "sha256": "4ea426e753ad578ac353b9cc927d340f7f32911df6b478596ee50139d72ee0a2",
+    "bytes": 294297,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7898,10 +7972,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-topical-retinoid-criteria-2026-05-12.pdf",
+    "sha256": "8821808f126ece5ff8753672df201792dfc27ff146229bee71124b24f15bfea6",
+    "bytes": 176929,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7916,10 +7992,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-weight-criteria-2025-10-01.pdf",
+    "sha256": "5179f4e6a9d1c69a4bd94ff7eced12fc064d28893e7956f6c3ee5dc1f3663c86",
+    "bytes": 238192,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7934,10 +8012,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-notice-2026-06-01.pdf",
+    "sha256": "7dc2f8c4054c50b2e7e7db1afc6bb8f62de039955599ded47a3bf99c5e08f79e",
+    "bytes": 390004,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7952,10 +8032,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-notice-2026-09-01.pdf",
+    "sha256": "7453b910af8ec5c6bab7a8cdd9fb4589e3e13b82b2c90abc157ecb08bdd92d7a",
+    "bytes": 356718,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7970,10 +8052,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-notice-2026-10-01.pdf",
+    "sha256": "ae20581009822e0e9e716865150c0842b8e5496455f9ee9832f8d08859513588",
+    "bytes": 367841,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -7988,10 +8072,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-glp1-weight-notice-2025-10-09.pdf",
+    "sha256": "756d60a70d70a3b0583f5167d1ee94f3fcbb5a94f33ff0a5d82eb580299290ef",
+    "bytes": 241829,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -8006,10 +8092,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-bog-2026-10-01.pdf",
+    "sha256": "4ea6c85078291f318d25833143e181fbc6d6d628e52b418cc9988e6c25def201",
+    "bytes": 149597,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -8024,10 +8112,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-pdl-2026-07.pdf",
+    "sha256": "4e2de37060e25ba989ddf502662c654efff18afd3b49f553e2a27d23f60c4e4a",
+    "bytes": 628188,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -8042,10 +8132,12 @@
       "NH/nh-medicaid"
     ],
     "fetchTier": "node/curl",
-    "savedPath": null,
-    "sha256": null,
-    "bytes": null,
-    "layout": "unknown",
+    "savedPath": "sources/nh-medicaid-notice-2019-08-01.pdf",
+    "sha256": "4ec098af68bd3fa83fdc1245780d64ea82984591ea9eb2118e9da487cf85eb91",
+    "bytes": 479578,
+    "layout": "none",
+    "reader": "extract_generic_pdf",
+    "readerSignature": "ea26eba96ef3",
     "minRows": 1
   },
   {
@@ -10859,6 +10951,7 @@
       "AZ",
       "CO",
       "DC",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -10902,6 +10995,8 @@
       "DC/carefirst",
       "DC/dc-medicaid",
       "DC/kpmidatlantic",
+      "DE/humana-premier-rx-pdp",
+      "DE/uhc-de",
       "FL/fl-medicaid",
       "FL/florida-blue",
       "FL/humana-premier-rx-pdp",
@@ -12525,6 +12620,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12570,6 +12666,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12615,6 +12712,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12660,6 +12758,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12705,6 +12804,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12750,6 +12850,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12795,6 +12896,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12840,6 +12942,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12885,6 +12988,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12930,6 +13034,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -12975,6 +13080,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13020,6 +13126,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13065,6 +13172,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13110,6 +13218,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13155,6 +13264,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13200,6 +13310,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13246,6 +13357,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13291,6 +13403,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13336,6 +13449,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13381,6 +13495,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13426,6 +13541,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13472,6 +13588,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13517,6 +13634,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13562,6 +13680,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13607,6 +13726,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13652,6 +13772,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13697,6 +13818,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13742,6 +13864,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13787,6 +13910,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13859,6 +13983,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13889,6 +14014,7 @@
       "AR/uhc-ar",
       "AZ/uhc-az",
       "CO/uhc-co",
+      "DE/uhc-de",
       "FL/uhc-fl",
       "GA/uhc-ga",
       "ID/uhc-id",
@@ -13934,6 +14060,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",
@@ -13979,6 +14106,7 @@
       "AR",
       "AZ",
       "CO",
+      "DE",
       "FL",
       "GA",
       "ID",

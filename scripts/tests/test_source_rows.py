@@ -2251,6 +2251,87 @@ class RuledPlanLists(unittest.TestCase):
         self.assertEqual({r['formularyStatus'] for r in removals}, {'nonformulary'})
 
 
+class VermontPdl(unittest.TestCase):
+    """Fixture modelled on pp.28, 31, 57 and 90 of the 2026-11-13 Vermont PDL."""
+
+    @staticmethod
+    def span(x: float, y: float, text: str, bold: bool = True, size: float = 12.0) -> tuple:
+        return (x, y, x + len(text) * 5, y + 10, text, 'Arial-BoldMT' if bold else 'ArialMT', size)
+
+    @staticmethod
+    def table(top: float, *ys: float) -> list[tuple]:
+        """Left border from the header down, and a rule across both columns at the top, the header foot and each row."""
+        rects = [(72.0, top, 72.5, ys[-1])]
+        for y in (top, *ys):
+            rects += [(72.5, y, 346.4, y + 0.5), (346.9, y, 719.6, y + 0.5)]
+        return rects
+
+    def header(self, y: float, subtitle: str = '(No PA required unless otherwise noted)') -> list[tuple]:
+        return [self.span(78, y, 'Preferred Agents'), self.span(352, y, 'Non-Preferred Agents'),
+                self.span(78, y + 16, subtitle), self.span(352, y + 16, '(PA required)')]
+
+    def rows(self, spans: list[tuple], rects: list[tuple], state: object = None, page: int = 1) -> dict:
+        state = state or P.VermontState()
+        P.parse_vermont_page(spans, rects, state, page)
+        return {r['drug']: r for r in P.vermont_rows(state.items)}
+
+    def test_columns_criteria_marks_and_limits(self) -> None:
+        span = self.span
+        spans = [span(285, 70, 'Anti-Diabetics', size=18), span(72, 90, 'GLP-1 Receptor Agonists:', size=16),
+                 *self.header(132),
+                 span(78, 170, 'Trulicity '), span(130, 170, '(dulaglutide)', False), span(78, 184, 'QTY Limit: 12 pens/84 days', False),
+                 span(340, 170, ' Liraglutide'), span(420, 170, '(compare to Victoza)', False),
+                 span(78, 204, 'Mounjaro (tirzepatide)'), span(78, 218, '(Preferred after clinical criteria are met)'),
+                 span(78, 238, 'All products require PA'), span(352, 238, 'Enalapril oral solution (age \u2264 12 years old)'),
+                 span(72, 270, 'PA Criteria', size=14), span(72, 290, 'Liraglutide: patient has had a trial.', False),
+                 span(72, 310, 'All preferred agents are preferred after clinical criteria are met'),
+                 *self.header(330, '(Preferred after clinical criteria are met)'), span(78, 370, 'Nurtec ODT (rimegepant)')]
+        rows = self.rows(spans, self.table(130, 164, 200, 234, 254) + self.table(328, 362, 390))
+        self.assertEqual(sorted(rows), ['Enalapril oral solution', 'Liraglutide (compare to Victoza)', 'Mounjaro (tirzepatide)',
+                                        'Nurtec ODT (rimegepant)', 'Trulicity (dulaglutide)'])
+        self.assertEqual(rows['Trulicity (dulaglutide)']['flags'], ['QL'])
+        self.assertEqual(rows['Liraglutide (compare to Victoza)']['flags'], ['PA'])
+        self.assertEqual(rows['Liraglutide (compare to Victoza)']['genericReference'], 'Victoza')
+        self.assertEqual(rows['Mounjaro (tirzepatide)']['flags'], ['PA'])
+        self.assertEqual(rows['Enalapril oral solution']['flags'], ['PA', 'AGE'])
+        self.assertNotIn('PA outside', rows['Enalapril oral solution']['notes'])
+        self.assertEqual(rows['Nurtec ODT (rimegepant)']['flags'], ['PA'])
+        self.assertEqual(rows['Trulicity (dulaglutide)']['section'], 'Anti-Diabetics \u2013 GLP-1 Receptor Agonists:')
+
+    def test_a_cell_cut_by_the_page_break_rejoins_and_an_age_note_stays_conditional(self) -> None:
+        state = P.VermontState()
+        self.rows([*self.header(132), self.span(352, 170, 'Ketorolac tablet')], self.table(130, 164, 184), state)
+        rows = self.rows([self.span(72, 60, 'All preferred medications are considered preferred after clinical criteria are met'),
+                          self.span(72, 74, 'and require prior authorization for those under 18 years of age'),
+                          *self.header(132), self.span(352, 170, 'Qty limit: 29 tablets/14 days', False),
+                          self.span(78, 190, 'Lurasidone (compare to Latuda)')],
+                         self.table(130, 164, 184, 204), state, page=2)
+        self.assertEqual(rows['Ketorolac tablet']['flags'], ['PA', 'QL'])
+        self.assertIn('; PA required for those under 18 years of age', rows['Lurasidone (compare to Latuda)']['notes'])
+
+    def test_age_caps_short_names_and_brand_rows_beside_their_generic(self) -> None:
+        span = self.span
+        rows = self.rows([*self.header(132), span(78, 170, 'Tretinoin 0.025% C (age \u2264 24 years)'),
+                          span(352, 170, 'Klonopin (clonazepam)'), span(78, 190, 'Clonazepam tablet (compare to Klonopin)'),
+                          span(352, 190, 'Xeljanz (tofacitinib)'), span(78, 210, 'Valsartan/amlodipine/HCTZ')],
+                         self.table(130, 164, 184, 204, 224))
+        tretinoin = rows['Tretinoin 0.025% C']
+        self.assertEqual(tretinoin['flags'], ['AGE', 'PA'])
+        self.assertIn('; PA outside the printed age (age \u2264 24 years)', tretinoin['notes'])
+        self.assertIn('Valsartan/amlodipine/hydrochlorothiazide', rows)
+        self.assertTrue(rows['Klonopin (clonazepam)']['ownIngredientRow'])
+        self.assertNotIn('ownIngredientRow', rows['Xeljanz (tofacitinib)'])
+
+    def test_a_nameless_cell_and_a_one_column_table_stop_the_run(self) -> None:
+        orphan = [*self.header(132), self.span(78, 170, 'QTY Limit: 1 tablet/day', False)]
+        with self.assertRaisesRegex(ValueError, 'without a product name'):
+            self.rows(orphan, self.table(130, 164, 184))
+        with self.assertRaisesRegex(ValueError, 'without a Non-Preferred column'):
+            self.rows([self.span(78, 132, 'Preferred Agents')], self.table(130, 164, 184))
+        with self.assertRaisesRegex(ValueError, 'outside a table row'):
+            self.rows([*self.header(132), self.span(78, 182, 'Stray (under no rule)')], self.table(130, 164, 180) + [(72.0, 180, 72.5, 200)])
+
+
 class ReaderSignatures(unittest.TestCase):
     """An edit stales the reader it belongs to; anything shared or unattributable stales all."""
     source = Path(P.__file__).read_text(encoding='utf-8')
