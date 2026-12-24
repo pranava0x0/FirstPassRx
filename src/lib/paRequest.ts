@@ -98,7 +98,7 @@ export function coverageUnconfirmed(record: FormularyRecord): boolean {
 const ALTERNATIVE_DOUBTED = /\bcover(?:age|ed status)(?:\/PA status)? (?:is )?(?:not confirmed|unconfirmed)\b/i
 
 /** The listed alternative's own note says its coverage is not confirmed. */
-export const alternativeUnconfirmed = (note: string | undefined): boolean => ALTERNATIVE_DOUBTED.test(note ?? '')
+export const alternativeUnconfirmed = (note: string | undefined): boolean => UNCONFIRMED.test(note ?? '') || ALTERNATIVE_DOUBTED.test(note ?? '')
 
 export function preferredNeedsPa(record: FormularyRecord): boolean {
   if (record.noCoveredAgent) return false

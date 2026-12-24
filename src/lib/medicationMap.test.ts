@@ -471,3 +471,11 @@ describe('a listed alternative whose own note says coverage is not confirmed', (
     expect(read('Carved out to fee-for-service Medicaid; no PA printed')).toEqual({ status: 'alternative', offered: ['Bumetanide'] })
   })
 })
+
+describe('the Kaiser Mid-Atlantic bumetanide listing, marked medical benefit', () => {
+  it.each(['dc-loop-diuretics', 'md-loop-diuretics'])('is unknown in %s, not a covered alternative', (id) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === id)!)
+    const record = g.getRecord('kpmidatlantic', 'loop-diuretic')!
+    expect(cellFor(g, record, record.classId, 'Bumetanide').status).toBe('unknown')
+  })
+})
