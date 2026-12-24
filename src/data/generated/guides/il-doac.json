@@ -9,14 +9,14 @@
   "unitNoun": "medication",
   "tagline": "",
   "dataStatus": "verified",
-  "lastUpdated": "2026-09-24",
+  "lastUpdated": "2026-12-24",
   "capturedAt": "2026-09-24",
   "payers": [
     {
       "id": "il-medicaid",
       "name": "Illinois Medicaid (HFS) Fee-for-Service",
       "shortName": "IL Medicaid FFS",
-      "formularyUrl": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
+      "formularyUrl": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
       "paSubmission": {
         "fax": "217-524-7264",
         "phone": "1-800-252-8942",
@@ -26,11 +26,11 @@
         ]
       },
       "sourceIds": [
-        "il-medicaid-doac-source-202609"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "productName": "Illinois Medicaid Preferred Drug List, Effective July 1, 2026 (pp. 16-17, Anticoagulants)",
+      "productName": "Illinois Medicaid Preferred Drug List, Effective October 20, 2026 (p. 16, Anticoagulants)",
       "marketSegment": "medicaid-ffs",
-      "formularyId": "Illinois Medicaid Preferred Drug List, Effective July 1, 2026 (pp. 16-17, Anticoagulants), effective 2026-07-01"
+      "formularyId": "Illinois Medicaid Preferred Drug List, Effective October 20, 2026 (p. 16, Anticoagulants), effective 2026-10-20"
     },
     {
       "id": "aetna-better-health-il",
@@ -135,7 +135,7 @@
       "plainDescription": "A daily pill that prevents dangerous blood clots and stroke.",
       "indication": "Atrial fibrillation & venous thromboembolism (DVT/PE) prevention and treatment",
       "sourceIds": [
-        "il-medicaid-doac-source-202609",
+        "il-hfs-pdl-2026-10-20",
         "aetna-better-health-il-doac-source-202609",
         "bcbs-community-il-doac-source-202609",
         "countycare-doac-source-202609",
@@ -148,13 +148,13 @@
   ],
   "references": [
     {
-      "id": "il-medicaid-doac-source-202609",
-      "label": "Illinois Medicaid Preferred Drug List, Effective July 1, 2026 (pp. 16-17, Anticoagulants)",
+      "id": "il-hfs-pdl-2026-10-20",
+      "label": "Illinois Medicaid Preferred Drug List, effective October 20, 2026 (p. 16, Anticoagulants)",
       "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
       "type": "gov",
-      "url": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-09-24"
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
+      "effectiveDate": "2026-10-20",
+      "accessed": "2026-12-24"
     },
     {
       "id": "aetna-better-health-il-doac-source-202609",
@@ -253,7 +253,7 @@
         "sigShort": "5 mg BID",
         "plainSig": "One pill twice a day; do not skip doses."
       },
-      "preferredRestriction": "Prior authorization required: the July 2026 Illinois HFS PDL lists Eliquis (tablets, capsule sprinkle, starter pack, oral pellets/suspension) in the 'Preferred With PA' column, so it is the favored DOAC but is not dispensed without an approved prior authorization request. The PDL does not state the PA criteria.",
+      "preferredRestriction": "Prior authorization required: the Illinois HFS PDL effective October 20, 2026 lists Eliquis (tablets, capsule sprinkle, starter pack, oral pellets/suspension) in the 'Preferred With PA' column, so it is the favored DOAC but is not dispensed without an approved prior authorization request. The PDL does not state the PA criteria.",
       "boglActive": false,
       "boglNote": null,
       "alternatives": [
@@ -261,7 +261,7 @@
           "drug": "warfarin sodium tablets / Jantoven",
           "note": "Listed 'Preferred' (no PA) under ANTICOAGULANTS : COUMARIN; older vitamin K antagonist comparator that needs INR monitoring, the only oral anticoagulant here with no PA flag",
           "sourceIds": [
-            "il-medicaid-doac-source-202609"
+            "il-hfs-pdl-2026-10-20"
           ]
         }
       ],
@@ -271,7 +271,7 @@
           "outcome": "pa",
           "reason": "Listed 'Preferred With PA' alongside Eliquis, so it is favored but still requires prior authorization; co-preferred with apixaban, not chosen as the headline agent because apixaban is the guideline-first-line DOAC.",
           "sourceIds": [
-            "il-medicaid-doac-source-202609"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
@@ -279,7 +279,7 @@
           "outcome": "pa",
           "reason": "Generic rivaroxaban is not on the preferred list; requires prior authorization. The PDL does not state strengths (generic tablets on the US market are 2.5 mg).",
           "sourceIds": [
-            "il-medicaid-doac-source-202609"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
@@ -287,7 +287,7 @@
           "outcome": "pa",
           "reason": "Not on the preferred list; requires prior authorization.",
           "sourceIds": [
-            "il-medicaid-doac-source-202609"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
@@ -295,24 +295,24 @@
           "outcome": "pa",
           "reason": "Not on the preferred list, including the generic capsule; requires prior authorization.",
           "sourceIds": [
-            "il-medicaid-doac-source-202609"
+            "il-hfs-pdl-2026-10-20"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Illinois HFS uses a three-status PDL (Preferred / Preferred With PA / Non-Preferred), not cost-sharing tiers; Eliquis and Xarelto are 'Preferred With PA' and warfarin is 'Preferred'.",
       "verification": "verified",
-      "verificationNote": "Read directly off the Illinois Medicaid Preferred Drug List PDF (150 pages, downloaded via curl with a browser UA, sha256 95523c7f7e17...9adb, saved to raw/il-medicaid/pdl07012026.pdf), whose page 1 caption reads 'Illinois Medicaid Preferred Drug List, Effective July 1, 2026' (publisher: HFS, Illinois). Class rows are on pages 16-17 (ANTICOAGULANTS : COUMARIN on p16; ANTICOAGULANTS : DIRECT FACTOR XA INHIBITORS & MISC on p17); page 17 was also rendered and inspected visually to confirm which column (Preferred / Preferred With PA / Non-Preferred) each row sits in, not just the text extraction. Confirmed: ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = preferred with PA; XARELTO TABS, SUSR, STARTER PACK = preferred with PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = non-preferred; p16: DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = non-preferred; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row exists, consistent with no US generic on the market (launch delayed to 2028 per the task brief; not independently re-checked). Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent, so preferredRestriction is set. Eliquis and Xarelto are co-preferred (both Preferred With PA); apixaban chosen as headline as the guideline-first-line agent for AF stroke prevention, Xarelto recorded in paRequired since it also needs PA. The PDL lists product/dosage form only, not strengths, so 5 mg is the standard AF-dose convention, and the sig/sigShort/plainSig are standard dosing convention, not sourced from the PDL. NOT read: the actual HFS PA clinical criteria for DOACs (they live on the JS-rendered ilpriorauth.com formal-criteria pages, which did not yield text via curl), so any step or diagnosis requirements are unknown and stepTherapy is null (unstated, not confirmed absent). A WebSearch showed the July 1, 2026 PDL as the newest full PDL (an earlier Jan 27, 2026 version also exists); no later version was found.",
+      "verificationNote": "Read off the Illinois Medicaid Preferred Drug List, effective October 20, 2026 (HFS), page 16, rendered to confirm which status column each row sits in. ELIQUIS TABS, CPSP, STARTER PACK TBPK, TBSO = preferred with PA; XARELTO TABS, SUSR, STARTER PACK = preferred with PA; SAVAYSA TABS, RIVAROXABAN (generic) TABS and SUSR = non-preferred; DABIGATRAN ETEXILATE CAPS, PRADAXA CAPS, PRADAXA PACK = non-preferred; WARFARIN SODIUM TABS and JANTOVEN TABS = PREFERRED. No generic apixaban row is printed. Because the PDL is a three-status list where 'Preferred With PA' means the drug is favored but needs PA, apixaban is a real PA-barrier preferred agent. Eliquis and Xarelto are co-preferred; apixaban is the headline as the guideline-first-line agent for AF stroke prevention. The PDL lists product and dosage form only, so 5 mg and the sig are standard dosing convention, not sourced from the PDL. HFS PA clinical criteria for DOACs were not read, so any step or diagnosis requirement is unknown. [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-doac-source-202609"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-doac-source-202609"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-doac-source-202609"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-09-24"
+      "lastReviewed": "2026-12-24"
     },
     {
       "payerId": "aetna-better-health-il",

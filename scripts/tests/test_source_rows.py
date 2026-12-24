@@ -624,6 +624,28 @@ class KaiserRows(unittest.TestCase):
         self.assertEqual(stats['table_pages'], 1)
 
 
+    def test_a_narrower_table_reads_and_a_short_rule_does_not_split_a_row(self) -> None:
+        # The 12/01/2026 Mid-Atlantic edition draws its row rules 455 points wide; earlier ones drew 501.
+        words = [word(170, 70, 'Name of drug'), word(380, 70, 'Drug Tier'),
+                 word(455, 70, 'Restrictions/Limits'), word(56, 90, 'first drug'),
+                 word(56, 102, 'oral tablet'), word(358, 90, '1'),
+                 word(56, 128, 'second drug'), word(358, 128, '2')]
+        def drawing(x: float, y: float, width: float, height: float) -> dict:
+            return {'rect': SimpleNamespace(x0=x, y0=y, x1=x+width, y1=y+height,
+                                            width=width, height=height)}
+        drawings = [drawing(54, 84, 455, 0), drawing(54, 100, 200, 0), drawing(54, 118, 455, 0),
+                    drawing(54, 150, 455, 0), drawing(356, 65, .8, 19), drawing(447, 65, .8, 19)]
+        page = SimpleNamespace(get_text=lambda _kind: words, get_drawings=lambda: drawings)
+        document = MagicMock()
+        document.__enter__.return_value = document
+        document.__len__.return_value = 1
+        document.__iter__.return_value = iter([page])
+        with patch.dict('sys.modules', {'fitz': SimpleNamespace(open=lambda _path: document)}):
+            rows, _ = P.extract_kaiser_pdf(Path('fixture.pdf'))
+        self.assertEqual([r['drug'] for r in rows], ['first drug oral tablet', 'second drug'])
+        self.assertEqual([r['tier'] for r in rows], ['1', '2'])
+
+
 class UhcRows(unittest.TestCase):
     def test_independent_halves_wrapping_and_class_boundaries(self) -> None:
         def line(x: float, y: float, text: str, bold: bool = False) -> tuple:

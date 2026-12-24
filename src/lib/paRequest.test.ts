@@ -840,3 +840,27 @@ describe('a preferred product', () => {
     expect(wrong).toEqual([])
   })
 })
+
+describe('preferredAlternatives leaves out what a note does not make preferred', () => {
+  const tresiba = () => {
+    const record = (data as unknown as Formulary).guides
+      .find((g) => g.id === 'il-diabetes')!.records.find((r) => r.payerId === 'il-medicaid' && r.classId === 'insulin')!
+    return preferredAlternatives(record, record.paRequired.find((p) => p.drug.startsWith('Tresiba'))!)
+  }
+
+  it('a Tresiba appeal on Illinois Medicaid names the U-500 KwikPen and not the unconfirmed vial', () => {
+    expect(tresiba()).toContain('Humulin R U-500 KwikPen')
+    expect(tresiba()).not.toContain('Humulin R U-500 vial')
+  })
+
+  it.each([
+    'Covered without PA (no preferred designation printed)',
+    'Listed; no PA or preferred status printed (PDL p. 33)',
+    'No requirements. The state list does not rank it preferred (PDL p.48).',
+    'Tier 4, QL, no PA; higher tier than the preferred generic',
+    'Brand; no PA when written as such, because the equivalent generic is preferred',
+  ])('"%s"', (note) => {
+    const record = { preferredAgent: { inn: 'A' }, alternatives: [{ drug: 'B', note, sourceIds: [] }], paRequired: [] }
+    expect(preferredAlternatives(record as unknown as FormularyRecord, { drug: 'C' } as PaItem)).toEqual(['A'])
+  })
+})

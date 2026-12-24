@@ -6,7 +6,7 @@ import { alternativeRequiredBrand } from '../lib/requiredBrand'
 import { appealWindow, buildAppealLetter, buildPrescriberAppeal } from '../lib/appealLetter'
 import { useCopyToClipboard } from '../lib/clipboard'
 import { paDraftKey, usePaDraft } from '../lib/paDrafts'
-import { alternativeRequest, buildPeerToPeer, emptyPaRequest, type AlternativeRequest, type PaRequestInput } from '../lib/paRequest'
+import { alternativeRequest, alternativeUnconfirmed, buildPeerToPeer, emptyPaRequest, type AlternativeRequest, type PaRequestInput } from '../lib/paRequest'
 import { usePrescriber } from '../lib/prescriber'
 import { usePaRules } from '../lib/paRules'
 import { LetterOutput } from './LetterOutput'
@@ -76,7 +76,8 @@ export function PrescribeOptions({
   const alternates: Row[] = (record.alternatives ?? []).map((alt) => ({
     drug: alt.drug,
     // A note saying the plan takes the brand names the generic too; the badge follows the brand.
-    role: alternativeRequiredBrand(alt.drug, alt.note) ? 'Brand' : roleOf(`${alt.drug} ${alt.note ?? ''}`),
+    role: alternativeUnconfirmed(alt.note) ? 'Coverage unconfirmed'
+      : alternativeRequiredBrand(alt.drug, alt.note) ? 'Brand' : roleOf(`${alt.drug} ${alt.note ?? ''}`),
     cost: alt.note ?? 'covered',
     cashName: alt.drug,
     type: 'alternative',
