@@ -693,7 +693,15 @@
           ]
         },
         {
-          "drug": "Xenical (brand) and orlistat oral (brand)",
+          "drug": "Xenical (brand)",
+          "outcome": "pa",
+          "reason": "PA required; age limit (PDF p.76)",
+          "sourceIds": [
+            "uhc-community-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "orlistat oral (brand)",
           "outcome": "pa",
           "reason": "PA required; age limit (PDF p.76)",
           "sourceIds": [
@@ -881,28 +889,28 @@
         {
           "drug": "Phentermine-topiramate ER capsule (generic Qsymia type)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
             "aetna-better-health-newtopics-2026-10",
-            "va-weight-va-pdl-criteria-2026-04-01"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Lomaira (phentermine 8 mg tablet, brand)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.55).",
           "sourceIds": [
             "aetna-better-health-newtopics-2026-10",
-            "va-weight-va-pdl-criteria-2026-04-01"
+            "va-weight-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Every phentermine, orlistat and Xenical row carries prior_authorization=true. Preferred pick is phentermine 37.5 mg tablet as the common pill strength. Qsymia generic and Lomaira are listed non-preferred with no PA flag. Contrave (naltrexone/bupropion) and Adipex-P are not in this export. Naltrexone HCl tablet and bupropion rows are not weight-loss combinations and are excluded. Absence of Contrave and Adipex-P is not inferred as exclusion. Verification partial: PA criteria not in export. [Sonnet check 2026-10-21: re-queried export: benzphetamine, diethylpropion (IR/ER), phendimetrazine (IR/ER) and phentermine tablet rows are all Preferred with prior_authorization=true; they were missing from paRequired and are added. Lomaira and generic Qsymia stay in alternatives (State PDL Non-Preferred, PA flag false) because the plan-preferred phentermine is the pick.] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "NDC export: ABH VA V2 v35, effective 09/01/2026; rows read by ndc_label_name with drug_tier, prior_authorization, step_therapy, quantity_limit flags. Export has no page numbers; fields cited instead. Every phentermine, orlistat and Xenical row carries prior_authorization=true. Preferred pick is phentermine 37.5 mg tablet as the common pill strength. Qsymia generic and Lomaira are listed non-preferred with no PA flag. Contrave (naltrexone/bupropion) and Adipex-P are not in this export. Naltrexone HCl tablet and bupropion rows are not weight-loss combinations and are excluded. Absence of Contrave and Adipex-P is not inferred as exclusion. Verification partial: PA criteria not in export. [Sonnet check 2026-10-21: re-queried export: benzphetamine, diethylpropion (IR/ER), phendimetrazine (IR/ER) and phentermine tablet rows are all Preferred with prior_authorization=true; they were missing from paRequired and are added. Lomaira and generic Qsymia stay in alternatives (State PDL Non-Preferred, PA flag false) because the plan-preferred phentermine is the pick.] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
         "aetna-better-health-newtopics-2026-10",
-        "va-weight-va-pdl-criteria-2026-04-01"
+        "va-weight-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
         "aetna-better-health-newtopics-2026-10"
@@ -1315,14 +1323,6 @@
       "type": "payer",
       "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/form-doc-drug-list-standard-formulary?v=bc1e43fc",
       "accessed": "2026-10-21"
-    },
-    {
-      "id": "va-weight-va-pdl-criteria-2026-04-01",
-      "label": "Virginia Medicaid PDL / Common Core Formulary with SA criteria (2026-04-01)",
-      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20260401-v1.pdf",
-      "publisher": "Virginia Department of Medical Assistance Services",
-      "accessed": "2026-12-23",
-      "effectiveDate": "2026-04-01"
     },
     {
       "id": "va-weight-va-pdl-criteria-2026-10-01",

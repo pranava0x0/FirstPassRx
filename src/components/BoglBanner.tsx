@@ -8,7 +8,8 @@ interface Props {
   unitNoun: string
 }
 
-/** Brand-Over-Generic caution. Rendered only when the plan forces the brand. */
+/** Brand-Over-Generic caution. Rendered only when the plan favours the brand:
+ * the generic needs approval, or (some commercial lists) sits on a costlier tier. */
 export function BoglBanner({ brand, payerName, genericBase, unitNoun }: Props) {
   return (
     <div className="bogl">
@@ -18,8 +19,8 @@ export function BoglBanner({ brand, payerName, genericBase, unitNoun }: Props) {
       <div>
         <h4>Ask for the brand name</h4>
         <p className="bogl__body">
-          For {payerName}, ask for <b>{brand}</b>. The generic {genericBase} {unitNoun} may need
-          extra insurance approval first.
+          For {payerName}, ask for <b>{brand}</b>. The generic {genericBase} {unitNoun} may cost
+          more or need extra insurance approval first.
         </p>
         <p className="bogl__subtext">
           {payerName} has a <GlossaryTerm match="BOGL">brand-over-generic rule</GlossaryTerm> for

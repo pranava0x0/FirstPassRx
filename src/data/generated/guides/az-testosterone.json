@@ -81,7 +81,7 @@
         "sigShort": "Apply QAM, dose per labs",
         "plainSig": "Rub the gel on your shoulders each morning, let it dry, and wash your hands. Keep it away from children and partners."
       },
-      "preferredRestriction": "PA required for all ages (PDL p. 3)",
+      "preferredRestriction": "PA required (PDL p. 3)",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -90,7 +90,7 @@
         {
           "drug": "Testosterone cypionate solution (Depo-Testosterone)",
           "outcome": "pa",
-          "reason": "PA required for all ages (PDL p. 3)",
+          "reason": "PA required (PDL p. 3)",
           "sourceIds": [
             "az-medicaid-pdl-2026-11"
           ]
@@ -98,7 +98,7 @@
         {
           "drug": "Testosterone enanthate solution",
           "outcome": "pa",
-          "reason": "PA required for all ages (PDL p. 3)",
+          "reason": "PA required (PDL p. 3)",
           "sourceIds": [
             "az-medicaid-pdl-2026-11"
           ]
@@ -106,7 +106,7 @@
         {
           "drug": "Testosterone patch (Androderm)",
           "outcome": "pa",
-          "reason": "PA required for all ages (PDL p. 3)",
+          "reason": "PA required (PDL p. 3)",
           "sourceIds": [
             "az-medicaid-pdl-2026-11"
           ]
@@ -114,7 +114,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read directly from PDL p. 3 (Androgens; testosterone rows). The preferred agent is the AndroGel authorized generic 1.62% pump (preferred status, but PA required for all ages), so the PA sits in preferredRestriction. Every testosterone row is PA-restricted. The 40.5 mg dose is the label starting dose for the 1.62% gel. Jatenzo, Tlando, Kyzatrex, Xyosted, Aveed, Natesto, Testopel, Fortesta, Testim and Vogelxo are not printed. Aveed, Xyosted and Testopel are provider-administered products and may sit under the medical benefit; not checked. [Review 2026-12-22: corrected the starting dose to 2 pump actuations (20.25 mg each, 40.5 mg; label), not 3.]",
+      "verificationNote": "Read directly from PDL p. 3 (Androgens; testosterone rows). The preferred agent is the AndroGel authorized generic 1.62% pump (preferred status, but PA required), so the PA sits in preferredRestriction. Every testosterone row is PA-restricted. The 40.5 mg dose is the label starting dose for the 1.62% gel. Jatenzo, Tlando, Kyzatrex, Xyosted, Aveed, Natesto, Testopel, Fortesta, Testim and Vogelxo are not printed. Aveed, Xyosted and Testopel are provider-administered products and may sit under the medical benefit; not checked. [Review 2026-12-22: corrected the starting dose to 2 pump actuations (20.25 mg each, 40.5 mg; label), not 3.] [Audit 2026-12-23: the list prints 'PA REQUIRED' with no age wording; 'all ages' removed]",
       "sourceIds": [
         "az-medicaid-pdl-2026-11"
       ],
@@ -124,7 +124,7 @@
       "restrictionSourceIds": [
         "az-medicaid-pdl-2026-11"
       ],
-      "lastReviewed": "2026-12-22",
+      "lastReviewed": "2026-12-23",
       "preferredPaRequired": true,
       "payerId": "az-medicaid"
     },
@@ -204,6 +204,24 @@
           ]
         },
         {
+          "drug": "Testosterone gel 20.25 mg/act (1.62%) transdermal · (second line, coded E)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: this line is coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). The same page prints the same name and strength at Tier 2 with PA and gives no maker or package to tell the two apart, so confirm which product the plan pays. Where the plan covers this one, prior authorization is required.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ],
+          "criteria": [
+            "Bilateral orchiectomy, panhypopituitarism, or a genetic cause of hypogonadism (e.g., Klinefelter), male at birth, and not on growth hormone (unless panhypopituitarism) or an aromatase inhibitor",
+            "Two pretreatment total testosterone levels below 300 ng/dL, male at birth, no growth hormone or aromatase inhibitor, and one of: weight under 90% IBW, osteopenia, low bone density or libido, or organic cause",
+            "SHBG-altering condition (e.g., thyroid, HIV, liver, diabetes, obesity) and one free or bioavailable testosterone below 50 pg/mL (or below lab range), with the same added requirements as the prior statement",
+            "Gender dysphoria (DSM diagnosis) and hormone use to align physical characteristics with gender expression, with no growth hormone (unless panhypopituitarism) or aromatase inhibitor"
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "uhc-ga-pa-criteria-testosterone-topical-oral-2026-11"
+          ]
+        },
+        {
           "drug": "Testim (testosterone gel brand)",
           "outcome": "pa",
           "reason": "PA and QL required; Tier 2 (p.41)",
@@ -241,8 +259,8 @@
         },
         {
           "drug": "Androgel pump (testosterone gel brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -259,8 +277,8 @@
         },
         {
           "drug": "Fortesta (testosterone gel brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -277,8 +295,8 @@
         },
         {
           "drug": "Jatenzo (testosterone undecanoate oral), QL",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 41). Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA), Kyzatrex (Tier 4, PA). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -295,16 +313,16 @@
         },
         {
           "drug": "Natesto (testosterone nasal)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Tlando (testosterone undecanoate oral)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA), Kyzatrex (Tier 4, PA).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -321,8 +339,8 @@
         },
         {
           "drug": "Xyosted (testosterone enanthate auto-injector)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone enanthate IM (Tier 1), testosterone cypionate IM (Tier 1).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -338,8 +356,8 @@
         },
         {
           "drug": "Vogelxo and Undecatrex (testosterone gel and oral)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA, QL on the UnitedHealthcare list (PDL p. 41). Where the plan covers it, prior authorization is required. Listed without E in this class: testosterone cypionate IM (Tier 1), generic AndroGel 1.62% pump (Tier 2, PA), Kyzatrex (Tier 4, PA).",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ],
@@ -356,8 +374,8 @@
         },
         {
           "drug": "Testosterone cypionate injection (listed as Tier E)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.41)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 41). Listed without E in this class: testosterone cypionate IM (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
@@ -365,7 +383,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read p.41 from rendered page image. Generic testosterone cypionate and enanthate intramuscular are Tier 1 with no flags; cypionate chosen as the standard product. Strength and sig not printed; standard label dosing used. Aveed, Testopel and Androderm are not listed; likely provider-administered or absent, not confirmed as non-coverage. Controlled substance flags: none printed for the Tier 1 injections. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer says E and ST drugs are subject to PA, so E items stay as PA-type with that wording.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"Intramuscular injection (strength not printed in document)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
+      "verificationNote": "Read p.41 from rendered page image. Generic testosterone cypionate and enanthate intramuscular are Tier 1 with no flags; cypionate chosen as the standard product. Strength and sig not printed; standard label dosing used. Aveed, Testopel and Androderm are not listed; likely provider-administered or absent, not confirmed as non-coverage. Controlled substance flags: none printed for the Tier 1 injections. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer limits PA for E and ST drugs to CT, NJ and NY, so elsewhere an E drug may be excluded under the member's plan.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"Intramuscular injection (strength not printed in document)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
       "sourceIds": [
         "uhc-oh-next11-2026-10"
       ],

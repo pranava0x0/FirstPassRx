@@ -334,3 +334,10 @@ screenshots inspected; synthetic answers cleared. Five component regressions als
 multiple open requests, selected-radio focus and request isolation. Full suite: 5,855 app,
 59 JavaScript script and 82 Python tests. This is a functional follow-up; the existing
 18-case interaction-budget matrix was not regenerated.
+
+## 2026-12-24 worksheet branches as data tests
+
+`src/lib/paWorksheet.data.test.ts` opens every request in the data for all three request types: a blank
+worksheet has nothing done, a filled one completes (criteria stay open only where none are transcribed),
+and the letter keeps every character in the PDF font. Still by hand: exports at each device size and
+staff acceptance.

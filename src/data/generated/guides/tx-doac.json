@@ -94,7 +94,7 @@
         "sigShort": "150 mg BID",
         "plainSig": "One capsule twice a day, swallowed whole."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 19).",
+      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 19). It is refused when 2 different anticoagulants overlap for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
       "boglActive": false,
       "boglNote": "Generic dabigatran is preferred and brand Pradaxa capsules/pellet pack is not, so the plan does not prefer brand over generic here. No BOGL flag.",
       "tier": "Preferred",
@@ -102,28 +102,28 @@
       "alternatives": [
         {
           "drug": "Eliquis (apixaban) tablets",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Eliquis (apixaban) tablet suspension",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Xarelto (rivaroxaban) tablets, Dosepak, suspension",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Jantoven (warfarin)",
-          "note": "Preferred, no PA (page 19). Vitamin K antagonist, not a DOAC",
+          "note": "Preferred (page 19). Vitamin K antagonist, not a DOAC",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
@@ -201,18 +201,22 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs.",
+      "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (anticoagulant checks anticoagulant); dabigatran on p.12. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "doac-anticoagulant",
@@ -437,6 +441,15 @@
       "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-07-24"
+    },
+    {
+      "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+      "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+      "publisher": "Texas Prior Authorization Program (Acentra Health)",
+      "type": "gov",
+      "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+      "accessed": "2026-12-24",
+      "effectiveDate": "2026-09-30"
     }
   ],
   "glossary": [

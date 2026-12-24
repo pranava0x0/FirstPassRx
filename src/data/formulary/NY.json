@@ -1001,7 +1001,7 @@
           "alternatives": [
             {
               "drug": "Ibuprofen",
-              "note": "Preferred (no PA) on the NYRx PDL alongside naproxen.",
+              "note": "Preferred on the NYRx PDL alongside naproxen.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1015,49 +1015,49 @@
             },
             {
               "drug": "Meloxicam (tablet)",
-              "note": "Preferred (no PA); only the tablet form — meloxicam capsule requires PA.",
+              "note": "Preferred; only the tablet form — meloxicam capsule requires PA.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Diclofenac sodium (oral)",
-              "note": "Preferred (no PA); distinct from diclofenac potassium and diclofenac sodium ER, which require PA.",
+              "note": "Preferred; diclofenac potassium and diclofenac sodium ER are listed apart, as non-preferred (p.4).",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Indomethacin (capsule)",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Ketorolac",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Nabumetone",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Piroxicam",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Sulindac",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1067,7 +1067,7 @@
             {
               "drug": "Celecoxib oral solution (Elyxyb)",
               "outcome": "pa",
-              "reason": "Quantity limit: max 9 bottles (4.8 mL/120mg) per 30 days",
+              "reason": "PA required (NYRx PDL pp.1 and 4). Also limited to 9 bottles (4.8 mL/120 mg) per 30 days (p.4)",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1300,7 +1300,7 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List — preferred generic, no PA required",
           "verification": "verified",
-          "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions.",
+          "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions. [Audit 2026-12-24: PDL p.4 asks for PA only when two or more NSAIDs are used together] [Audit 2026-12-24: dropped \"no PA\" from 8 listings the class rule covers]",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06",
             "dailymed-naproxen-tablet"
@@ -1311,7 +1311,9 @@
           "restrictionSourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ],
-          "lastReviewed": "2026-07-05"
+          "lastReviewed": "2026-12-24",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "payerId": "ny-excellus-bcbs",
@@ -6912,8 +6914,8 @@
             "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
           },
           "preferredRestriction": "PV (on the Preventive Drug List); Tier 2 for brand pens/vials (no Tier 1 exists for insulin in this document)",
-          "boglActive": true,
-          "boglNote": "Brand-over-generic is effectively active for this class: Novo Nordisk's insulin line (Novolog/aspart, Tresiba/degludec, Fiasp) is entirely absent from this formulary -- a full-text search of the whole 143-page document for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero matches for the insulin products themselves (only the InPen smart-pen device references Novolog/Fiasp compatibility, the insulin itself is not separately listed as covered). Coverage is steered entirely to the Lilly (Humalog, Humulin) and Sanofi (Lantus, Toujeo, Basaglar) product families plus an unbranded insulin glargine biosimilar.",
+          "boglActive": false,
+          "boglNote": null,
           "alternatives": [
             {
               "drug": "Insulin glargine-yfgn (biosimilar to Lantus)",
@@ -7044,7 +7046,7 @@
           "stepTherapy": "Apidra (insulin glulisine) requires step therapy (ST flag) -- a preferred rapid-acting insulin (e.g., Humalog/insulin lispro) must be tried first.",
           "tier": "Tier 2 -- preferred brand/biosimilar tier (no Tier 1 generic insulin exists in this document)",
           "verification": "verified",
-          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'HUMAN INSULINS' and 'INSULIN ANALOGS' subsections span document page 73: HUMULIN 70/30 U-100 (vial and KwikPen) Tier 2 PV, HUMULIN N NPH (KwikPen and vial) Tier 2 PV, HUMULIN R Regular U-100 Tier 2 PV, HUMULIN R U-500 (CONC) KwikPen Tier 2 PV, HUMALOG MIX 50-50/75-25 KwikPen and vial Tier 2 PV, insulin lispro protamin-lispro Tier 2 PV, BASAGLAR KwikPen U-100 Tier 3 PV, insulin glargine U-300 conc Tier 2 PV, insulin glargine-yfgn Tier 2 PV, LANTUS SoloStar/U-100 Tier 2 PV, TOUJEO Max/SoloStar U-300 Tier 2 PV, APIDRA 100 unit/mL vial Tier 3 ST;PV, HUMALOG Junior/KwikPen/Tempo Pen/U-100 Tier 2 PV, insulin lispro Tier 2 PV. A full-text search of the entire 143-page PDF for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero direct-product matches -- NovoLog/Fiasp are mentioned only as compatible pen options for the InPen smart insulin pen device (pages 93, 110), not as separately covered insulin products, and Xultophy (degludec-liraglutide) contains degludec within a combination product even though standalone Tresiba/degludec does not appear. This is treated as a real formulary gap (Novo Nordisk insulin non-preferred/absent) rather than an extraction error, confirmed by the repeated, consistent absence across a full-document search. Insulin glargine (Lantus) + insulin lispro (Humalog) are used as the representative basal+rapid preferred pair, both Tier 2 with only PV flag (no PA). Apidra carries a step-therapy (ST) flag; Basaglar sits at Tier 3 despite being a glargine biosimilar, likely reflecting a rebate/contracting decision rather than a clinical one. Not verified: the exact ST criteria for Apidra (which agents must be tried first, for how long) are not disclosed in this member-facing guide; whether the plan's exception/PA process would still grant Novolog/Tresiba coverage on a case-by-case basis despite their absence from this document. [Audit 2026-12-11: Soliqua 100/33: the cited Metal Plans list (same edition since July) prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-11: Xultophy 100/3.6: the cited Metal Plans list prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.]",
+          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'HUMAN INSULINS' and 'INSULIN ANALOGS' subsections span document page 73: HUMULIN 70/30 U-100 (vial and KwikPen) Tier 2 PV, HUMULIN N NPH (KwikPen and vial) Tier 2 PV, HUMULIN R Regular U-100 Tier 2 PV, HUMULIN R U-500 (CONC) KwikPen Tier 2 PV, HUMALOG MIX 50-50/75-25 KwikPen and vial Tier 2 PV, insulin lispro protamin-lispro Tier 2 PV, BASAGLAR KwikPen U-100 Tier 3 PV, insulin glargine U-300 conc Tier 2 PV, insulin glargine-yfgn Tier 2 PV, LANTUS SoloStar/U-100 Tier 2 PV, TOUJEO Max/SoloStar U-300 Tier 2 PV, APIDRA 100 unit/mL vial Tier 3 ST;PV, HUMALOG Junior/KwikPen/Tempo Pen/U-100 Tier 2 PV, insulin lispro Tier 2 PV. A full-text search of the entire 143-page PDF for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero direct-product matches -- NovoLog/Fiasp are mentioned only as compatible pen options for the InPen smart insulin pen device (pages 93, 110), not as separately covered insulin products, and Xultophy (degludec-liraglutide) contains degludec within a combination product even though standalone Tresiba/degludec does not appear. This is treated as a real formulary gap (Novo Nordisk insulin non-preferred/absent) rather than an extraction error, confirmed by the repeated, consistent absence across a full-document search. Insulin glargine (Lantus) + insulin lispro (Humalog) are used as the representative basal+rapid preferred pair, both Tier 2 with only PV flag (no PA). Apidra carries a step-therapy (ST) flag; Basaglar sits at Tier 3 despite being a glargine biosimilar, likely reflecting a rebate/contracting decision rather than a clinical one. Not verified: the exact ST criteria for Apidra (which agents must be tried first, for how long) are not disclosed in this member-facing guide; whether the plan's exception/PA process would still grant Novolog/Tresiba coverage on a case-by-case basis despite their absence from this document. [Audit 2026-12-11: Soliqua 100/33: the cited Metal Plans list (same edition since July) prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-11: Xultophy 100/3.6: the cited Metal Plans list prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-24: brand-over-generic flag removed: insulin glargine-yfgn and insulin lispro are tier 2 like Lantus and Humalog, with no PA or ST (PDF p.74)]",
           "sourceIds": [
             "ny-excellus-bcbs-diabetes-source-2026-07"
           ],
@@ -7054,7 +7056,7 @@
           "restrictionSourceIds": [
             "ny-excellus-bcbs-diabetes-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-12-24"
         },
         {
           "payerId": "ny-uhc-commercial",
@@ -11208,70 +11210,70 @@
             "sigShort": "18 mg QAM, titrate",
             "plainSig": "One pill each morning, swallowed whole."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "PA for initial stimulant therapy under age 3, and to start a stimulant while on an opioid or benzodiazepine (NYRx PDL p.20).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred generic (NYRx PDL status 1), no PA listed",
           "alternatives": [
             {
               "drug": "Methylphenidate tablet (generic Ritalin)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Methylphenidate ER (generic Aptensio XR)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Methylphenidate ER (generic Metadate CD)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Methylphenidate ER (generic Ritalin LA)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Ritalin LA (brand)",
-              "note": "Preferred brand, dose-optimization flag (page 20)",
+              "note": "Preferred brand, dose-optimization flag (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Methylphenidate solution (generic Methylin)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Methylphenidate CD (dose-optimization flag)",
-              "note": "Preferred, no PA listed (page 20)",
+              "note": "Preferred, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Dexmethylphenidate IR (generic Focalin)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Dexmethylphenidate ER (generic Focalin XR)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
@@ -11539,7 +11541,7 @@
               ]
             }
           ],
-          "stepTherapy": "Class-wide conditions apply, not a step: CNS stimulant class conditions (pages 19-20): confirm FDA-approved or compendia-supported indication; PA for initial stimulant under age 3; PA for initiation while on an opioid or benzodiazepine.",
+          "stepTherapy": "Class conditions, not a step: confirm an FDA-approved or compendia-supported indication; PA for initial stimulant therapy under age 3; PA to start while on an opioid or benzodiazepine (p.20).",
           "verification": "verified",
           "verificationNote": "Read NYRx PDL pages 19-21 (CNS Stimulants, layout-mode column read) for methylphenidate and dexmethylphenidate; generic methylphenidate ER (Concerta generic) is the Preferred agent chosen as the most commonly used once-daily MPH. Strength 18 mg is the Concerta-generic entry on the Dose Optimization chart (page 82); the sig is FDA-label dosing, not a PDL field. PDL status labels are 'as of 10/22/2026' (the day after this run). No tier field in the PDL. Daytrana patch and Azstarys are listed as Non-Preferred.",
           "sourceIds": [
@@ -11552,7 +11554,9 @@
             "ny-medicaid-newtopics-2026-10"
           ],
           "lastReviewed": "2026-10-21",
-          "payerId": "ny-medicaid"
+          "payerId": "ny-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "stimulant-amph",
@@ -11565,35 +11569,35 @@
             "sigShort": "5 mg QD-BID, titrate",
             "plainSig": "One pill in the morning (and sometimes one more 4 to 6 hours later); the dose goes up slowly."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "PA for initial stimulant therapy under age 3, and to start a stimulant while on an opioid or benzodiazepine (NYRx PDL p.20).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred generic (NYRx PDL status 1), no PA listed",
           "alternatives": [
             {
               "drug": "Amphetamine salt combo ER (generic Adderall XR)",
-              "note": "Preferred generic, dose-optimization flag (page 19)",
+              "note": "Preferred generic, dose-optimization flag (page 19); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Dextroamphetamine tablet (generic Dexedrine)",
-              "note": "Listed in both Preferred and Non-Preferred columns on page 20 (extraction/table collision); verify at point of prescribing",
+              "note": "Listed in both Preferred and Non-Preferred columns on page 20 (extraction/table collision); verify at point of prescribing; PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Lisdexamfetamine chewable tablet (generic Vyvanse chewable)",
-              "note": "Preferred generic, no PA listed (page 20)",
+              "note": "Preferred generic, no PA listed (page 20); PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Vyvanse capsule (brand)",
-              "note": "Preferred brand under Brand Less Than Generic program (page 20); generic lisdexamfetamine capsule requires PA",
+              "note": "Preferred brand under Brand Less Than Generic program (page 20); generic lisdexamfetamine capsule requires PA; PA for initial therapy under age 3, or with an opioid or benzodiazepine (p.20)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
@@ -11821,7 +11825,7 @@
               ]
             }
           ],
-          "stepTherapy": "Class-wide conditions apply, not a step: CNS stimulant class conditions (pages 19-20): confirm FDA-approved or compendia-supported indication; PA for initial stimulant under age 3; PA for initiation while on an opioid or benzodiazepine.",
+          "stepTherapy": "Class conditions, not a step: confirm an FDA-approved or compendia-supported indication; PA for initial stimulant therapy under age 3; PA to start while on an opioid or benzodiazepine (p.20).",
           "verification": "verified",
           "verificationNote": "Read NYRx PDL pages 19-21 for amphetamine products. Preferred generic amphetamine salts IR chosen as cheapest, most-used no-PA agent. Brand Vyvanse capsule is Preferred while generic lisdexamfetamine capsule is Non-Preferred (BLTG, page 20); the preferred pick here is not that product, so boglActive is false. Zenzedi brand is not on the PDL (generic dextroamphetamine tablet is). Sig and 5 mg strength are FDA-label starting dose, not a PDL field. [Sonnet check 2026-10-21: Preferred INN corrected: amphetamine sulfate is Evekeo (a PA product, page 19), not the mixed salts; read page 19: amphetamine salt combo IR is in the Preferred column. Generic dextroamphetamine tablet appears in both columns on page 20, so its alternative note now flags the conflict. Spot-checked Vyvanse capsule DO/BLTG preferred, generic capsule non-preferred (page 20).]",
           "sourceIds": [
@@ -11834,7 +11838,9 @@
             "ny-medicaid-newtopics-2026-10"
           ],
           "lastReviewed": "2026-10-21",
-          "payerId": "ny-medicaid"
+          "payerId": "ny-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "adhd-nonstimulant",
@@ -11847,21 +11853,21 @@
             "sigShort": "0.5 mg/kg QD (40 mg if 70 kg+), titrate",
             "plainSig": "One capsule a day; the dose goes up after a few days."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "PA for an initial non-stimulant prescription under age 6 (NYRx PDL p.23).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred generic (NYRx PDL status 1), no PA listed",
           "alternatives": [
             {
               "drug": "Clonidine ER (generic)",
-              "note": "Preferred generic, no PA listed (page 22)",
+              "note": "Preferred generic, no PA listed (page 23); PA for an initial prescription under age 6 (p.23)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Guanfacine ER (generic)",
-              "note": "Preferred generic, dose-optimization flag, no PA listed (page 22)",
+              "note": "Preferred generic, dose-optimization flag, no PA listed (page 23); PA for an initial prescription under age 6 (p.23)",
               "sourceIds": [
                 "ny-medicaid-newtopics-2026-10"
               ]
@@ -11933,7 +11939,7 @@
               ]
             }
           ],
-          "stepTherapy": "Conditional PA (page 22): initial non-stimulant prescription for patients under age 6; FDA-approved indication must be confirmed for patients under age 18.",
+          "stepTherapy": "Class conditions, not a step: PA for an initial non-stimulant prescription under age 6; confirm an FDA-approved or compendia-supported indication under age 18 (p.23).",
           "verification": "verified",
           "verificationNote": "Read NYRx PDL page 22 'Other Agents for ADHD' block. Preferred generics: atomoxetine, clonidine ER, guanfacine ER. Atomoxetine chosen as the most-used no-PA agent. Strength and sig are FDA-label starting dose. Kapvay brand is not on the PDL; the generic clonidine ER is Preferred.",
           "sourceIds": [
@@ -11946,7 +11952,9 @@
             "ny-medicaid-newtopics-2026-10"
           ],
           "lastReviewed": "2026-10-21",
-          "payerId": "ny-medicaid"
+          "payerId": "ny-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "stimulant-mph",
@@ -15334,7 +15342,15 @@
               ]
             },
             {
-              "drug": "Orlistat (generic), Xenical",
+              "drug": "Orlistat (generic)",
+              "outcome": "nonformulary",
+              "reason": "Not on list (completeness statement p. 2).",
+              "sourceIds": [
+                "ny-anthem-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Xenical",
               "outcome": "nonformulary",
               "reason": "Not on list (completeness statement p. 2).",
               "sourceIds": [
@@ -18066,7 +18082,7 @@
             {
               "drug": "Abilify (aripiprazole brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18074,7 +18090,7 @@
             {
               "drug": "Zyprexa (olanzapine brand) and Zyprexa Zydis",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18082,7 +18098,7 @@
             {
               "drug": "Seroquel and Seroquel XR (quetiapine brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18090,7 +18106,7 @@
             {
               "drug": "Risperdal (risperidone brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18098,7 +18114,7 @@
             {
               "drug": "Geodon oral (ziprasidone brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18106,7 +18122,7 @@
             {
               "drug": "Latuda (lurasidone brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18114,7 +18130,7 @@
             {
               "drug": "Invega (paliperidone brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -18122,7 +18138,7 @@
             {
               "drug": "Saphris (asenapine brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.17)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19333,7 +19349,7 @@
             {
               "drug": "Cymbalta (duloxetine brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19341,7 +19357,7 @@
             {
               "drug": "Duloxetine hcl delayed-release capsule 40 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19349,7 +19365,7 @@
             {
               "drug": "Effexor XR (venlafaxine brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19357,7 +19373,7 @@
             {
               "drug": "Venlafaxine hcl ER oral tablet (generic), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19365,7 +19381,7 @@
             {
               "drug": "Pristiq (desvenlafaxine brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19428,7 +19444,7 @@
             {
               "drug": "Wellbutrin SR, XL (bupropion brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19436,7 +19452,7 @@
             {
               "drug": "Forfivo XL, QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19444,7 +19460,7 @@
             {
               "drug": "Bupropion hcl ER (XL) 450 mg tablet, QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.12)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.12)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19536,7 +19552,7 @@
             {
               "drug": "Viibryd (vilazodone brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19544,7 +19560,7 @@
             {
               "drug": "Remeron (mirtazapine brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -19552,7 +19568,7 @@
             {
               "drug": "Remeron SolTab (mirtazapine ODT brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.13)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.13)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -21477,7 +21493,7 @@
             {
               "drug": "Adapalene gel",
               "outcome": "pa",
-              "reason": "PA and QL flagged",
+              "reason": "Coded E with PA, QL (PDL p. 24). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: tretinoin cream (Tier 3), adapalene-benzoyl peroxide gel (Tier 3).",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -21485,7 +21501,7 @@
             {
               "drug": "Tretinoin gel 0.05%",
               "outcome": "pa",
-              "reason": "PA and QL flagged",
+              "reason": "Coded E with PA, QL (PDL p. 27). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: tretinoin cream (Tier 3).",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -21501,7 +21517,7 @@
             {
               "drug": "Clascoterone (Winlevi)",
               "outcome": "pa",
-              "reason": "PA and QL flagged",
+              "reason": "Coded E with PA, QL (PDL p. 27). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: clindamycin solution (Tier 1), tretinoin cream (Tier 3).",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -23154,7 +23170,7 @@
             {
               "drug": "Ambien (zolpidem brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23162,7 +23178,7 @@
             {
               "drug": "Ambien CR (zolpidem brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23170,7 +23186,7 @@
             {
               "drug": "Lunesta (eszopiclone brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23178,7 +23194,7 @@
             {
               "drug": "Doxepin hcl oral tablet (low-dose), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23186,7 +23202,7 @@
             {
               "drug": "Rozerem (ramelteon brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23227,7 +23243,7 @@
             {
               "drug": "Dayvigo (lemborexant), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23235,7 +23251,7 @@
             {
               "drug": "Quviviq (daridorexant), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23333,7 +23349,7 @@
             {
               "drug": "Xanax (alprazolam brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.18)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.18)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23341,7 +23357,7 @@
             {
               "drug": "Xanax XR (alprazolam brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.18)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.18)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23349,7 +23365,7 @@
             {
               "drug": "Ativan (lorazepam brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.18)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.18)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23357,7 +23373,7 @@
             {
               "drug": "Klonopin (clonazepam brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.18)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.18)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -23365,7 +23381,7 @@
             {
               "drug": "Valium (diazepam brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.18)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.18)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -26971,7 +26987,7 @@
             {
               "drug": "Percocet (oxycodone-acetaminophen brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.8)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.8)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -26979,7 +26995,7 @@
             {
               "drug": "Roxicodone (oxycodone brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.8)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.8)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -26987,7 +27003,7 @@
             {
               "drug": "Dilaudid (hydromorphone brand), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.7)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.7)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -26995,7 +27011,7 @@
             {
               "drug": "Hydrocodone-acetaminophen 10-300 mg oral tablet, QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.7)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.7)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27074,7 +27090,7 @@
             {
               "drug": "Gabapentin oral tablet 25 mg, 50 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) and PA (p.11)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) and PA (p.11)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27082,7 +27098,7 @@
             {
               "drug": "Gabarone (brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) and PA (p.11)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) and PA (p.11)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27180,7 +27196,7 @@
             {
               "drug": "Fexmid (cyclobenzaprine brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27188,7 +27204,7 @@
             {
               "drug": "Soma (carisoprodol brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27196,7 +27212,7 @@
             {
               "drug": "Cyclobenzaprine hcl oral tablet 7.5 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27204,7 +27220,7 @@
             {
               "drug": "Baclofen oral tablet 15 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.49)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.49)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27212,7 +27228,7 @@
             {
               "drug": "Carisoprodol oral tablet 250 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.49)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.49)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27220,7 +27236,7 @@
             {
               "drug": "Chlorzoxazone oral tablet 250, 375, 750 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27228,7 +27244,7 @@
             {
               "drug": "Methocarbamol oral tablet 1000 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27236,7 +27252,7 @@
             {
               "drug": "Metaxalone oral tablet 640 mg",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -27244,7 +27260,7 @@
             {
               "drug": "Vanadom 350 mg (brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.50)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.50)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -28298,6 +28314,24 @@
               ]
             },
             {
+              "drug": "Testosterone gel 20.25 mg/act (1.62%) transdermal · (second line, coded E)",
+              "outcome": "pa",
+              "reason": "PA and QL required. PDL p.41 prints this name and strength twice, at Tier 2 and coded E. In New York an E line is subject to PA or may be excluded, and the list gives no maker or package to tell the two apart.",
+              "sourceIds": [
+                "ny-uhc-commercial-next11-2026-10"
+              ],
+              "criteria": [
+                "Bilateral orchiectomy, panhypopituitarism, or a genetic cause of hypogonadism (e.g., Klinefelter), male at birth, and not on growth hormone (unless panhypopituitarism) or an aromatase inhibitor",
+                "Two pretreatment total testosterone levels below 300 ng/dL, male at birth, no growth hormone or aromatase inhibitor, and one of: weight under 90% IBW, osteopenia, low bone density or libido, or organic cause",
+                "SHBG-altering condition (e.g., thyroid, HIV, liver, diabetes, obesity) and one free or bioavailable testosterone below 50 pg/mL (or below lab range), with the same added requirements as the prior statement",
+                "Gender dysphoria (DSM diagnosis) and hormone use to align physical characteristics with gender expression, with no growth hormone (unless panhypopituitarism) or aromatase inhibitor"
+              ],
+              "criteriaMode": "any",
+              "criteriaSourceIds": [
+                "uhc-ga-pa-criteria-testosterone-topical-oral-2026-11"
+              ]
+            },
+            {
               "drug": "Testim (testosterone gel brand)",
               "outcome": "pa",
               "reason": "PA and QL required; Tier 2 (p.41)",
@@ -28336,7 +28370,7 @@
             {
               "drug": "Androgel pump (testosterone gel brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28354,7 +28388,7 @@
             {
               "drug": "Fortesta (testosterone gel brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28372,7 +28406,7 @@
             {
               "drug": "Jatenzo (testosterone undecanoate oral), QL",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28390,7 +28424,7 @@
             {
               "drug": "Natesto (testosterone nasal)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -28398,7 +28432,7 @@
             {
               "drug": "Tlando (testosterone undecanoate oral)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28416,7 +28450,7 @@
             {
               "drug": "Xyosted (testosterone enanthate auto-injector)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28433,7 +28467,7 @@
             {
               "drug": "Vogelxo and Undecatrex (testosterone gel and oral)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA), PA and QL (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY), PA and QL (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ],
@@ -28451,7 +28485,7 @@
             {
               "drug": "Testosterone cypionate injection (listed as Tier E)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.41)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.41)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -29308,7 +29342,7 @@
             {
               "drug": "Myrbetriq (mirabegron brand)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.36)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.36)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -29316,7 +29350,7 @@
             {
               "drug": "Gemtesa (vibegron)",
               "outcome": "pa",
-              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.36)",
+              "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: drugs listed as E or ST are subject to PA in CT, NJ and NY) (p.36)",
               "sourceIds": [
                 "ny-uhc-commercial-next11-2026-10"
               ]
@@ -31921,13 +31955,6 @@
           "tier": "Tier 1",
           "alternatives": [
             {
-              "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
-              "note": "Tier 4, QL",
-              "sourceIds": [
-                "ny-uhc-commercial-next11-2026-10"
-              ]
-            },
-            {
               "drug": "Descovy (emtricitabine-tenofovir alafenamide)",
               "note": "Tier 4, QL, H",
               "sourceIds": [
@@ -31935,7 +31962,16 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
+              "outcome": "pa",
+              "reason": "Coded E with QL (PDL p. 18). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic emtricitabine-tenofovir DF 200-300 mg (Tier 1). Only the 200-300 mg brand row is coded E.",
+              "sourceIds": [
+                "ny-uhc-commercial-next11-2026-10"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "partial",
           "verificationNote": "Read PDL pp.17-18 (Antivirals). Generic emtricitabine-tenofovir DF is Tier 1 with QL (p.17). Descovy and Truvada are Tier 4 with QL. Apretude (cabotegravir LA) and Cabenuva are provider-administered and not listed as oral agents; likely medical benefit, not inferred nonformulary. Yeztugo (lenacapavir) does not appear on this PDL. Partial because injectable and newest PrEP products are absent. [Strength 2026-11-04: list names no strength (\"standard label dosing (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
@@ -33408,7 +33444,7 @@
             {
               "drug": "Dexilant (dexlansoprazole) delayed-release capsule",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33416,7 +33452,7 @@
             {
               "drug": "Dexlansoprazole (generic capsule)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33424,7 +33460,7 @@
             {
               "drug": "ACIPHEX (rabeprazole)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1), generic rabeprazole (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33432,7 +33468,7 @@
             {
               "drug": "NEXIUM (esomeprazole magnesium) delayed-release capsule",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33440,7 +33476,7 @@
             {
               "drug": "PREVACID (lansoprazole) delayed-release capsule",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33448,7 +33484,7 @@
             {
               "drug": "Lansoprazole delayed-release capsule",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 34).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: omeprazole capsule (Tier 1), pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33456,7 +33492,7 @@
             {
               "drug": "PROTONIX (pantoprazole) delayed-release tablet",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 34). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: pantoprazole tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33561,26 +33597,19 @@
         {
           "classId": "h2ra",
           "preferredAgent": {
-            "inn": "Famotidine (tablet)",
+            "inn": "Famotidine (oral suspension)",
             "brand": null,
             "genericAvailable": true,
-            "strength": "20 mg tablet",
-            "sig": "GERD: 20 mg by mouth twice daily for up to 6 weeks. Duodenal ulcer: 40 mg once daily at bedtime or 20 mg twice daily for up to 8 weeks. Gastric ulcer: 40 mg once daily at bedtime (label).",
-            "sigShort": "20 mg BID (GERD)",
-            "plainSig": "One pill twice a day for reflux, or as your prescriber directs for an ulcer."
+            "strength": "40 mg/5 mL oral suspension",
+            "sig": "GERD: 20 mg (2.5 mL) by mouth twice daily for up to 6 weeks. Duodenal ulcer: 40 mg (5 mL) once daily at bedtime or 20 mg twice daily for up to 8 weeks. Gastric ulcer: 40 mg once daily at bedtime (label).",
+            "sigShort": "20 mg (2.5 mL) BID (GERD)",
+            "plainSig": "2.5 mL of liquid twice a day for reflux, or as your prescriber directs for an ulcer."
           },
-          "preferredRestriction": "The 20 mg and 40 mg famotidine tablets are coded E. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". Covered Tier 1 options on this list: famotidine oral suspension and cimetidine tablets. New York is one of the named states, so the tablet may need prior authorization; confirm before prescribing or use a Tier 1 option.",
+          "preferredRestriction": "No PA or quantity limit on the suspension (Tier 1, PDL p. 34). The 20 mg and 40 mg famotidine tablets are coded E: in New York they may be excluded or need prior authorization.",
           "boglActive": false,
           "boglNote": null,
-          "tier": "E (may be excluded from coverage)",
+          "tier": "Tier 1",
           "alternatives": [
-            {
-              "drug": "Famotidine oral suspension, reconstituted (40 mg/5 mL)",
-              "note": "Tier 1, no PA or QL; same molecule, liquid form (PDL p. 34)",
-              "sourceIds": [
-                "uhc-commercial-pdl-2026"
-              ]
-            },
             {
               "drug": "Cimetidine oral tablet",
               "note": "Tier 1, no PA (PDL p. 34)",
@@ -33591,9 +33620,17 @@
           ],
           "paRequired": [
             {
+              "drug": "Famotidine tablet 20 mg, 40 mg",
+              "outcome": "pa",
+              "reason": "Coded E (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. The generic tablet has no Tier 1 row: use the famotidine oral suspension (Tier 1) or cimetidine tablet (Tier 1).",
+              "sourceIds": [
+                "uhc-commercial-pdl-2026"
+              ]
+            },
+            {
               "drug": "PEPCID (famotidine) tablet",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 34). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 34). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: famotidine oral suspension (Tier 1), cimetidine (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -33601,7 +33638,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read from p. 34. The famotidine suspension is the Tier 1 covered famotidine product. The 20 mg and 40 mg famotidine tablets, the usual prescription form, are coded E on this list, so the pick is the covered suspension rather than the tablet. Suspension strength 40 mg/5 mL is the label strength; the PDL prints no strength. [Sonnet check 2026-11-06: Pick changed from the suspension to the 20 mg tablet, the form prescribers write for adults. Row \"famotidine oral tablet 20 mg, 40 mg\" is Tier cell E (p. 34); the suspension and cimetidine are Tier 1. The PDL gives no reason for the E code. Separately, p. 5 says benefit designs \"allow us to exclude a medication if determined to be Therapeutically Equivalent to another covered product or OTC option\", and famotidine 20 mg is sold OTC, but this is an inference and does not explain the 40 mg strength. A human should confirm tablet coverage.] [Reused: same national UHC commercial PDL] [NY 2026-11-17: E-coded items remapped from excluded to PA, since the PDL key names New York as a state where E means excluded or subject to PA.] [Opus review 2026-11-17: famotidine E code read as PA for New York.] [Audit 2026-11-22: note states an assumption or an unread criterion, so the cell is partial]",
+          "verificationNote": "Read from p. 34. The famotidine suspension is the Tier 1 covered famotidine product. The 20 mg and 40 mg famotidine tablets, the usual prescription form, are coded E on this list, so the pick is the covered suspension rather than the tablet. Suspension strength 40 mg/5 mL is the label strength; the PDL prints no strength. [Sonnet check 2026-11-06: Pick changed from the suspension to the 20 mg tablet, the form prescribers write for adults. Row \"famotidine oral tablet 20 mg, 40 mg\" is Tier cell E (p. 34); the suspension and cimetidine are Tier 1. The PDL gives no reason for the E code. Separately, p. 5 says benefit designs \"allow us to exclude a medication if determined to be Therapeutically Equivalent to another covered product or OTC option\", and famotidine 20 mg is sold OTC, but this is an inference and does not explain the 40 mg strength. A human should confirm tablet coverage.] [Reused: same national UHC commercial PDL] [NY 2026-11-17: E-coded items remapped from excluded to PA, since the PDL key names New York as a state where E means excluded or subject to PA.] [Opus review 2026-11-17: famotidine E code read as PA for New York.] [Audit 2026-11-22: note states an assumption or an unread criterion, so the cell is partial] Reviewed 2026-12-24: the famotidine tablet rows are coded E, so the default is now the Tier 1 oral suspension on the same list.",
           "sourceIds": [
             "uhc-commercial-pdl-2026"
           ],
@@ -34373,7 +34410,7 @@
             {
               "drug": "SYNTHROID (levothyroxine, brand tablet)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 41). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 41). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: levothyroxine tablet (Tier 1), Unithroid (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -34381,7 +34418,7 @@
             {
               "drug": "TIROSINT (levothyroxine, brand capsule)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 41). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 41). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: levothyroxine tablet (Tier 1), Unithroid (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -34389,7 +34426,7 @@
             {
               "drug": "Levothyroxine sodium (oral capsule)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 41). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 41). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: levothyroxine tablet (Tier 1), Unithroid (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -34490,7 +34527,7 @@
             {
               "drug": "CYTOMEL (liothyronine, brand tablet)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 41). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 41). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic liothyronine (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -34498,7 +34535,7 @@
             {
               "drug": "ADTHYZA (desiccated thyroid)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 41). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 41). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: NP Thyroid (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35261,7 +35298,7 @@
             {
               "drug": "HEMADY (dexamethasone 20 mg tablet)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 40). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: dexamethasone tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35269,7 +35306,7 @@
             {
               "drug": "DEXABLISS (dexamethasone therapy pack)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 40). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: dexamethasone tablet (Tier 1), generic dexamethasone therapy pack (Tier 3).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35277,7 +35314,7 @@
             {
               "drug": "DXEVO 11-day (dexamethasone therapy pack)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 40). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: dexamethasone tablet (Tier 1), generic dexamethasone therapy pack (Tier 3).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35285,7 +35322,7 @@
             {
               "drug": "HIDEX 6-day (dexamethasone therapy pack)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 40). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: dexamethasone tablet (Tier 1), generic dexamethasone therapy pack (Tier 3).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35293,7 +35330,7 @@
             {
               "drug": "Prednisolone sodium phosphate oral solution 10 mg/5 mL, 25 mg/5 mL, 5 mg/5 mL",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 40). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: prednisolone sodium phosphate 15 mg/5 mL (Tier 1), prednisolone oral solution (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -35301,7 +35338,7 @@
             {
               "drug": "Prednisolone sodium phosphate oral solution 20 mg/5 mL",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 40).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 40). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: prednisolone sodium phosphate 15 mg/5 mL (Tier 1), prednisolone oral solution (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -36739,7 +36776,7 @@
             {
               "drug": "AUGMENTIN (amoxicillin-clavulanate, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic amoxicillin-clavulanate (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -36747,7 +36784,7 @@
             {
               "drug": "AUGMENTIN ES-600 (brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic amoxicillin-clavulanate (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37030,7 +37067,7 @@
             {
               "drug": "TARGADOX (doxycycline hyclate, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 11). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 11). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: doxycycline hyclate capsule (Tier 2), doxycycline hyclate 100 mg tablet (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37038,7 +37075,7 @@
             {
               "drug": "Doxycycline hyclate oral tablet 150 mg, 50 mg, 75 mg",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: doxycycline hyclate 100 mg tablet (Tier 2), doxycycline hyclate capsule (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37046,7 +37083,7 @@
             {
               "drug": "Doxycycline monohydrate oral capsule 150 mg, 75 mg",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: doxycycline monohydrate 50/100 mg capsule (Tier 1), doxycycline monohydrate tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37054,7 +37091,7 @@
             {
               "drug": "SEYSARA (sarecycline)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: doxycycline monohydrate 50/100 mg capsule (Tier 1), doxycycline monohydrate tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37062,7 +37099,7 @@
             {
               "drug": "MONDOXYNE NL (doxycycline hyclate, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 10). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: doxycycline monohydrate 50/100 mg capsule (Tier 1), doxycycline monohydrate tablet (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -37275,7 +37312,7 @@
             {
               "drug": "DIFICID (fidaxomicin) oral tablet",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 10).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 10). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: vancomycin capsule (Tier 1), generic fidaxomicin (Tier 3).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38871,7 +38908,7 @@
             {
               "drug": "FLOMAX (tamsulosin, brand capsule 0.4 mg)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 36). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 36). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: tamsulosin (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38879,7 +38916,7 @@
             {
               "drug": "UROXATRAL (alfuzosin, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 36). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 36). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: alfuzosin ER (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38887,7 +38924,7 @@
             {
               "drug": "RAPAFLO (silodosin, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 36). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 36). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic silodosin (Tier 3).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38936,7 +38973,7 @@
             {
               "drug": "AVODART (dutasteride, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 36). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 36). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic dutasteride (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38944,7 +38981,7 @@
             {
               "drug": "PROSCAR (finasteride, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". No PA is printed for this row, so it is recorded as excluded from coverage, matching earlier UHC records (PDL p. 36). New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception.",
+              "reason": "Coded E on the UnitedHealthcare list (PDL p. 36). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: finasteride 5 mg (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -38985,7 +39022,7 @@
             {
               "drug": "CIALIS (tadalafil, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 32).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 32). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic tadalafil (Tier 2).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -39608,7 +39645,7 @@
             {
               "drug": "SOAANZ (torsemide, brand)",
               "outcome": "pa",
-              "reason": "Coded E with no PA or ST flag on its row. PDL symbol key (p. 5): \"May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York\". New York is one of the named states, so it is recorded as PA: request prior authorization or a formulary exception; QL also listed (PDL p. 21).",
+              "reason": "Coded E with QL on the UnitedHealthcare list (PDL p. 21). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: torsemide (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -39823,7 +39860,7 @@
       "unitNoun": "medication",
       "tagline": "",
       "dataStatus": "mixed",
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-24",
       "capturedAt": "2026-12-22",
       "payers": [
         {
@@ -39923,25 +39960,26 @@
           "preferredRestriction": null,
           "boglActive": false,
           "boglNote": null,
-          "tier": "Not a PDL class; coverage not confirmed",
+          "tier": "Covered (not a PDL class; on the Medicaid List of Reimbursable Drugs)",
           "alternatives": [],
           "paRequired": [],
           "stepTherapy": null,
-          "verification": "partial",
-          "verificationNote": "The NYRx PDL (revised October 22, 2026) has no potassium chloride row; its potassium matches are diclofenac potassium (p. 4) and a potassium-competitive acid blocker (p. 40). The NYRx program page prints no potassium entry, and the Medicaid list of reimbursable drugs was not read, so coverage is not confirmed. No barrier is inferred.",
+          "verification": "verified",
+          "verificationNote": "The NYRx preferred drug list has no potassium chloride row. The Medicaid Pharmacy List of Reimbursable Drugs (12/24/2026) lists \"POTASSIUM CL ER 20 MEQ TABLET\" with PA code 0 (PDF pp.2992-2994), which its legend (p.1) defines as \"PA not required\". eMedNY says only drugs on that list are reimbursable under fee-for-service Medicaid.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-pharmacy-program-info",
+            "ny-medicaid-reimbursable-drugs-2026-12",
+            "ny-emedny-formulary-file"
           ],
           "coverageSourceIds": [
-            "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-reimbursable-drugs-2026-12",
+            "ny-emedny-formulary-file"
           ],
           "restrictionSourceIds": [
-            "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-reimbursable-drugs-2026-12"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-24",
           "payerId": "ny-medicaid"
         },
         {
@@ -40341,6 +40379,23 @@
           "url": "https://fm.formularynavigator.com/FBO/251/Excellus_Medicare_5T_DP_even.pdf",
           "effectiveDate": "2026-11-01",
           "accessed": "2026-07-06"
+        },
+        {
+          "id": "ny-medicaid-reimbursable-drugs-2026-12",
+          "label": "NY Medicaid Pharmacy List of Reimbursable Drugs, prices effective December 24, 2026",
+          "publisher": "New York State Department of Health / eMedNY",
+          "type": "gov",
+          "url": "https://docs.emedny.org/ReimbursableDrugs/MedReimbDrugsFormulary.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-12-24"
+        },
+        {
+          "id": "ny-emedny-formulary-file",
+          "label": "eMedNY Pharmacy Formulary File page: only listed drugs are reimbursable",
+          "publisher": "New York State Department of Health / eMedNY",
+          "type": "gov",
+          "url": "https://www.emedny.org/info/formfile.aspx",
+          "accessed": "2026-12-24"
         }
       ],
       "glossary": [
@@ -40545,8 +40600,8 @@
           "paRequired": [
             {
               "drug": "Plavix (clopidogrel) 75 mg",
-              "outcome": "nonformulary",
-              "reason": "Tier E (may be excluded from coverage) on the UnitedHealthcare commercial drug list (p. 17)",
+              "outcome": "pa",
+              "reason": "Coded E (PDL p. 17). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: clopidogrel (Tier 1).",
               "sourceIds": [
                 "uhc-commercial-pdl-2026"
               ]
@@ -40805,8 +40860,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -40870,8 +40925,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -40910,8 +40965,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -40974,8 +41029,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": "Quantity limit (QL) on allopurinol 100 mg and 300 mg (PDF p. 56)",
@@ -41015,8 +41070,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -41386,6 +41441,13 @@
               "sourceIds": [
                 "uhc-md-inhalers-source-2026-07-07"
               ]
+            },
+            {
+              "drug": "ACCOLATE (zafirlukast) tablet",
+              "note": "Tier 4, no PA printed (PDL p. 47)",
+              "sourceIds": [
+                "uhc-md-inhalers-source-2026-07-07"
+              ]
             }
           ],
           "paRequired": [
@@ -41408,7 +41470,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly on the Drugs for Asthma and COPD table, PDL p. 48-49 (rendered). Montelukast sodium oral tablet is Tier 1 with no requirement printed; no strength is printed on that row, so the 10 mg pick is the taxonomy's pick. Zileuton (Zyflo) does not appear anywhere in this PDL. The boxed neuropsychiatric warning and the allergic rhinitis restriction come from the pick sig, not from this document.",
+          "verificationNote": "Read directly on the Drugs for Asthma and COPD table, PDL p. 48-49 (rendered). Montelukast sodium oral tablet is Tier 1 with no requirement printed; no strength is printed on that row, so the 10 mg pick is the taxonomy's pick. Zileuton (Zyflo) does not appear anywhere in this PDL. The boxed neuropsychiatric warning and the allergic rhinitis restriction come from the pick sig, not from this document. [Audit 2026-12-23: ACCOLATE is printed Tier 4 on p. 47 and was missing; added]",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
@@ -41418,7 +41480,7 @@
           "restrictionSourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-23",
           "payerId": "ny-uhc-commercial"
         },
         {
@@ -41777,11 +41839,19 @@
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
+            },
+            {
+              "drug": "Zolymbus (bimatoprost)",
+              "outcome": "pa",
+              "reason": "Not preferred brand or strength: PA required under the PDL's not preferred rule (PDL p. 52)",
+              "sourceIds": [
+                "ny-medicaid-nyrx-pdl-2026-06"
+              ]
             }
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Document is revised October 22, 2026 (cover and every page header). Read PDL p. 52 (XII Ophthalmics, Prostaglandin Agonists). Latanoprost (no brand named) is Preferred with no marks; picked 0.005%, the marketed strength; the PDL prints none. Every other prostaglandin in the class is Non-Preferred. Rocklatan and Rhopressa carry step therapy but are outside the class. Zolymbus (bimatoprost) is printed as Non-Preferred but is not named for this class and is not recorded. Alternatives: none Preferred beyond the pick.",
+          "verificationNote": "Document is revised October 22, 2026 (cover and every page header). Read PDL p. 52 (XII Ophthalmics, Prostaglandin Agonists). Latanoprost (no brand named) is Preferred with no marks; picked 0.005%, the marketed strength; the PDL prints none. Every other prostaglandin in the class is Non-Preferred. Rocklatan and Rhopressa carry step therapy but are outside the class. Zolymbus (bimatoprost) is printed as Non-Preferred but is not named for this class and is not recorded. Alternatives: none Preferred beyond the pick. [Audit 2026-12-23: Zolymbus was printed in the class and missing from the record; added]",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ],
@@ -41791,7 +41861,7 @@
           "restrictionSourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-23",
           "payerId": "ny-medicaid"
         },
         {
@@ -41922,7 +41992,7 @@
             {
               "drug": "TRAVATAN Z",
               "outcome": "step",
-              "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+              "reason": "Coded E with step therapy (ST) and QL: in New York the list subjects E and ST drugs to PA (PDL p. 46).",
               "sourceIds": [
                 "uhc-md-inhalers-source-2026-07-07"
               ]
@@ -41930,7 +42000,7 @@
             {
               "drug": "VYZULTA",
               "outcome": "step",
-              "reason": "Coded E, with step therapy (ST) and QL flags on its row (PDL p. 46)",
+              "reason": "Coded E with step therapy (ST) and QL: in New York the list subjects E and ST drugs to PA (PDL p. 46).",
               "sourceIds": [
                 "uhc-md-inhalers-source-2026-07-07"
               ]
@@ -41954,7 +42024,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Ophthalmic Agents, Drugs for Glaucoma, PDL p. 46 (rendered). Latanoprost ophthalmic is Tier 1 with no requirement printed; the strength is not printed, so the 0.005% pick is the usual one. ST is the document's step-therapy flag; E is its may-be-excluded code. Latisse is not on this PDL.",
+          "verificationNote": "Ophthalmic Agents, Drugs for Glaucoma, PDL p. 46 (rendered). Latanoprost ophthalmic is Tier 1 with no requirement printed; the strength is not printed, so the 0.005% pick is the usual one. ST is the document's step-therapy flag; E is its may-be-excluded code. Latisse is not on this PDL. [Audit 2026-12-23: code E on TRAVATAN Z and VYZULTA read as the list defines it (p.5), matching the other E rows here]",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
@@ -41964,7 +42034,7 @@
           "restrictionSourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-23",
           "payerId": "ny-uhc-commercial"
         },
         {
@@ -42254,8 +42324,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -42286,8 +42356,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -42335,8 +42405,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -42344,13 +42414,6 @@
           "boglNote": null,
           "tier": "Tier 1",
           "alternatives": [
-            {
-              "drug": "Spironolactone-hydrochlorothiazide tablet",
-              "note": "Tier 1, no PA printed (PDL p. 21)",
-              "sourceIds": [
-                "uhc-md-inhalers-source-2026-07-07"
-              ]
-            },
             {
               "drug": "Eplerenone tablet",
               "note": "Tier 2, no PA printed (PDL p. 19)",
@@ -42387,7 +42450,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read directly on the Cardiovascular Agents table: spironolactone oral tablet and spironolactone-HCTZ at Tier 1 with no requirement (PDL p. 21), eplerenone at Tier 2 with no requirement (PDL p. 19), ALDACTONE and INSPRA marked E (PDL p. 18, 20), KERENDIA Tier 4 with PA, QL (PDL p. 20). The 25 mg strength is not printed on the spironolactone row; the taxonomy's 25 mg pick is kept. Potassium and kidney monitoring and the hyperkalemia contraindication come from the pick sig.",
+          "verificationNote": "Read directly on the Cardiovascular Agents table: spironolactone oral tablet and spironolactone-HCTZ at Tier 1 with no requirement (PDL p. 21), eplerenone at Tier 2 with no requirement (PDL p. 19), ALDACTONE and INSPRA marked E (PDL p. 18, 20), KERENDIA Tier 4 with PA, QL (PDL p. 20). The 25 mg strength is not printed on the spironolactone row; the taxonomy's 25 mg pick is kept. Potassium and kidney monitoring and the hyperkalemia contraindication come from the pick sig. [Audit 2026-12-23: spironolactone-hydrochlorothiazide is a combination outside this class (the class is spironolactone and eplerenone); removed from the alternatives]",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
@@ -42397,7 +42460,7 @@
           "restrictionSourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-23",
           "payerId": "ny-uhc-commercial"
         },
         {
@@ -42407,8 +42470,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -42447,8 +42510,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -43199,7 +43262,7 @@
           "name": "Secretagogues for CIC and IBS-C",
           "shortName": "Secretagogue",
           "plainName": "Prescription constipation pill",
-          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Naloxegol, naldemedine and methylnaltrexone, for opioid-induced constipation, are in their own class.",
           "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
           "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
           "sourceIds": [
@@ -43217,6 +43280,21 @@
           "indication": "Chronic idiopathic constipation",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
+          ]
+        },
+        {
+          "id": "constipation-opioid",
+          "name": "Peripheral opioid antagonists for opioid-induced constipation",
+          "shortName": "Opioid constipation",
+          "plainName": "Medicine for constipation from opioids",
+          "description": "Naloxegol (Movantik), naldemedine (Symproic) and methylnaltrexone (Relistor), approved for opioid-induced constipation in adults. Lubiprostone, also used for it, is in the secretagogue class.",
+          "plainDescription": "A medicine that stops opioids from slowing the bowel, without blocking pain relief.",
+          "indication": "Opioid-induced constipation in adults",
+          "sourceIds": [
+            "dailymed-movantik",
+            "dailymed-symproic",
+            "dailymed-relistor",
+            "dailymed-amitiza"
           ]
         }
       ],
@@ -43843,6 +43921,231 @@
           "lastReviewed": "2026-12-23",
           "noCoveredAgent": true,
           "payerId": "ny-excellus-medicare"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Step therapy: an osmotic laxative, a stimulant laxative and a stool softener first; 1 tablet a day (PDF p.68)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Covered (not a PDL class; NYRx review rules apply)",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "step",
+              "reason": "Same three laxative trials first; 1 tablet a day (PDF p.68)",
+              "sourceIds": [
+                "ny-medicaid-nyrx-pdl-2026-06"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "Read PDF p.68 (NYRx drug utilization review table): naloxegol and naldemedine carry step therapy and a limit. Methylnaltrexone is not in the table. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ],
+          "restrictionSourceIds": [
+            "ny-medicaid-nyrx-pdl-2026-06"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ny-medicaid"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Quantity limit applies (PDF p.11)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 2",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.11: Movantik is Tier 2 with a quantity limit. Relistor and Symproic are not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ny-excellus-bcbs-formulary-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ny-excellus-bcbs"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naldemedine tablet",
+            "brand": "Symproic",
+            "genericAvailable": false,
+            "strength": "0.2 mg",
+            "sig": "0.2 mg by mouth once daily, with or without food. Contraindicated with known or suspected bowel obstruction or a past allergic reaction to naldemedine. Avoid strong CYP3A inducers such as rifampin, and avoid in severe liver impairment. Stop when the opioid is stopped.",
+            "sigShort": "0.2 mg daily",
+            "plainSig": "One tablet a day, with or without food."
+          },
+          "preferredRestriction": "Prior authorization and quantity limit required (PDF p.35)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 2",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.35 and the legend on p.5: Symproic is Tier 2 with PA and a quantity limit. Movantik and Relistor are not printed. Dosing from the Symproic label (DailyMed set b1a1256c-a1eb-4abe-ab1e-30e4711afd16).",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026",
+            "dailymed-symproic"
+          ],
+          "coverageSourceIds": [
+            "uhc-commercial-pdl-2026"
+          ],
+          "restrictionSourceIds": [
+            "uhc-commercial-pdl-2026"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ny-uhc-commercial"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Naloxegol is not printed on this drug list; coverage is not confirmed. Your doctor can ask the plan to review coverage by prior authorization (PDF p.3).",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not listed on plan list",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Movantik (naloxegol)",
+              "outcome": "pa",
+              "reason": "Not listed; your doctor can ask the plan to review coverage by prior authorization (PDF p.3)",
+              "sourceIds": [
+                "ny-anthem-bcbs-select-drug-list-2026-07"
+              ]
+            },
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Not listed; your doctor can ask the plan to review coverage by prior authorization (PDF p.3)",
+              "sourceIds": [
+                "ny-anthem-bcbs-select-drug-list-2026-07"
+              ]
+            },
+            {
+              "drug": "Relistor (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Not listed; your doctor can ask the plan to review coverage by prior authorization (PDF p.3)",
+              "sourceIds": [
+                "ny-anthem-bcbs-select-drug-list-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "Searched every page for naloxegol, Movantik, methylnaltrexone, Relistor, naldemedine and Symproic: none is printed. Only alvimopan is printed under peripheral opioid antagonists (PDF p.55). The list says a doctor can ask for a coverage review, by prior authorization, of a drug it does not cover (PDF p.3). Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ny-anthem-bcbs-select-drug-list-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ny-anthem-bcbs",
+          "noCoveredAgent": true
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Quantity limit: 30 tablets per 30 days (PDF p.67)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 3",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Prior authorization and 30 per 30 days on the list, Tier 4 (PDF p.68)",
+              "sourceIds": [
+                "ny-excellus-medicare-formulary-2026-07"
+              ]
+            },
+            {
+              "drug": "Relistor tablet (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization and 90 per 30 days on the list, Tier 5 (PDF p.67)",
+              "sourceIds": [
+                "ny-excellus-medicare-formulary-2026-07"
+              ]
+            },
+            {
+              "drug": "Relistor injection (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization and quantity limit on the list, Tier 5 (PDF p.67)",
+              "sourceIds": [
+                "ny-excellus-medicare-formulary-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.67-68: Movantik is Tier 3 with a quantity limit; Symproic and Relistor need PA. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ny-excellus-medicare-formulary-2026-07",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ny-excellus-medicare-formulary-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ny-excellus-medicare"
         }
       ],
       "references": [
@@ -43938,6 +44241,30 @@
           "type": "gov",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09beda19-56d6-4a56-afdc-9a77b70b2ef3",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-movantik",
+          "label": "DailyMed: Movantik (naloxegol) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28596788-b73f-4247-85fc-3105f51fff5a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-symproic",
+          "label": "DailyMed: Symproic (naldemedine) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1a1256c-a1eb-4abe-ab1e-30e4711afd16",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-relistor",
+          "label": "DailyMed: Relistor (methylnaltrexone) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -43960,6 +44287,11 @@
           "term": "IBS-C",
           "short": "Irritable bowel syndrome with constipation",
           "definition": "Belly pain that comes with hard or infrequent stools."
+        },
+        {
+          "term": "Opioid-induced constipation (OIC)",
+          "short": "Constipation caused by opioid pain medicine",
+          "definition": "Constipation that starts or gets worse while taking an opioid."
         }
       ]
     }

@@ -8,51 +8,92 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
-- **Finish the constipation GoodRx prices.** (2026-12-23, high) 288 of 390 cells have one; 48 PEG 3350 cells still show none (54 have no covered agent). Unread: the PEG 3350 510 g bottle (the default page prices a 14-packet carton, $46.73), Trulance, Ibsrela, Amitiza, Motegrity and Kristalose. Read them in the Chrome session (`docs/lessons/cash-prices.md`); the extension was disconnected. **Impact: medium. Effort: low.**
-- **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
+- **Opioid-induced constipation class: what stays open.** (2026-12-23, medium) The class is in all
+  34 constipation guides (130 records). Still unread: the Texas GI Motility clinical PA, the Arkansas
+  starred-drug criteria, Washington policy 52550000, and criteria files for plans whose record cites
+  only the list. Highmark's
+  class search pages load over plain GET, so its other constipation cells, recorded as not read, can
+  be read the same way. **Impact: medium. Effort: low.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
-- **Montana and Idaho audit output to review.** (2026-12-23, medium) Montana has 8 new age-qualified
-  antipsychotic audit rows and some Idaho claims moved to ambiguous; records unchanged.
-- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) 731 checks are
-  ambiguous and 288 not found. Batch 9's three reviewers read the Virginia Medicaid ones.
-  Open from that read: UnitedHealthcare prints fluticasone HFA both with and without PA (state PDL
-  followed); Sentara and Anthem need PA for Vraylar though the state PDL prefers it.
-- **Outcome-row leftovers.** (2026-12-23, low) Virginia's "unlisted means not preferred" rule is
-  quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
+- **Virginia audit residue still undecided by the matcher.** (2026-12-24, medium) Open: 673
+  ambiguous, 221 not found, 9 skipped, 1 flag mismatch (Zegerid OTC, below); 8 cells are accepted
+  with reasons. Ambiguous: 359 weak name, form or strength match (215 where the row agrees), 180
+  matched rows disagree, 62 combined claims with one product unfound, 56 class criteria the row does
+  not print, 15 policy notes, 1 non-formulary. A listing that follows the state rule against its
+  plan's list reads as "rows disagree". 60 ambiguous cells are in the stimulant classes, whose age
+  rule is printed once (PDL p.36) and on no plan row. Not found: Medicaid fee-for-service 72, Sentara
+  commercial 42, Anthem commercial 37, Sentara Community 18, Wellcare 17, HealthKeepers 15,
+  UnitedHealthcare 12, Aetna Better Health 8. These were not read by hand. Settles: read each plan's
+  not-found names on its list, then decide the class-rule and state-rule cases once for all of them.
+  **Impact: medium. Effort: medium.**
+- **Indiana Medicaid: do preferred stimulants need PA?** (2026-12-24, medium) The records say PA only
+  past the age or quantity limits, following the class note on PDL p.29. The preferred column on the
+  same page is headed "PA criteria must be met for the following". The row audit flags the preferred
+  stimulant listings, Vyvanse capsule among them. Settles: the Stimulants PA criteria linked from that
+  page (`20260101_Public-Facing_Stimulants_PA_Final.pdf`, not yet archived) or a test claim.
+  **Impact: medium. Effort: low.**
+- **UnitedHealthcare testosterone rows coded E that no record lists.** (2026-12-24) PDL p.41 prints a
+  packet row ("10 mg/act (2%), 20.25 mg/1.25gm (1.62%), ...") and a "12.5 mg/act (1%)" row as E with
+  PA and a quantity limit. Settles: decide whether the testosterone cards list them, then file them as
+  "may be excluded" outside Connecticut, New Jersey and New York. **Impact: low. Effort: low.**
+- **Virginia managed-care authorization rules: confirm by test claim.** (2026-12-23, medium) These
+  follow the state rule although the plan's own list prints no flag (DMAS Pharmacy Manual Chapter
+  IV, PDF p.12): UnitedHealthcare Aimovig, lubiprostone 24 mcg, fluticasone HFA 110/220, Emflaza
+  suspension, deflazacort 6 and 18 mg, and 20 antipsychotic listings under age 18; Aetna Ubrelvy
+  and celecoxib; Anthem PriLOSEC OTC, Zegerid OTC and lansoprazole 15 mg past 90 days. A paid or
+  rejected claim, or the plan, settles each. Also to confirm: the stricter plan edits (Sentara age
+  limits, Anthem Mavyret), and that Trulicity and Victoza pay at UnitedHealthcare and Aetna on a
+  diagnosis alone. The row audit reports Zegerid OTC as a flag mismatch, since Anthem's list prints
+  no PA on it. **Impact: medium. Effort: low.**
+- **Outcome-row leftovers.** (2026-12-23, low) West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
   step rules in its criteria documents were not compared.
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) 34 jurisdictions have guides (NM and CT landed 2026-12-23, without the dementia, glaucoma, gout, leukotriene and MRA topics). Left: VT (needs its own row reader); scouted UT, NH, ND, DE; blocked OK, SD, KS (in-app browser); not scouted NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D). Utah and Delaware MCO binding rules are in the full text. [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a state.** *Full text: archive.*
-- **Arizona open questions.** (2026-12-22) The Drug List has no legend for a blank status cell
-  (read as covered without PA); antipsychotic PA for adults seen by non-psychiatrists is not stated;
-  pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
-  of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
-  **Impact: low to medium. Effort: low.**
-- **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Tier wording for "not a PDL class", opioid and citalopram restriction omissions, stale TNF and muscle-relaxant notes, Arizona note/record conflicts, brand names on generic picks. **Impact: low. Effort: low each.** *Full text: archive.*
-- **Five-topic omissions and wording.** (2026-12-22) Missing Zunveyl, Zolymbus, zileuton ER, Accolate, montelukast and donepezil 23 mg rows; UnitedHealthcare code E read as step; spironolactone-HCTZ classing; allopurinol and spironolactone sig gaps. **Impact: low. Effort: low each.** *Full text: archive.*
-- **An age-only coverage limit reads as no barrier.** (2026-12-22) "Approved only for ages ...",
-  "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
-  MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
-  every note before and after. **Impact: medium. Effort: low.**
-- **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
-  `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
-- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Aetna Virginia JSON fails extraction, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
+- **Arizona open questions.** (2026-12-23) The 11/1/2026 Drug List does not settle these. A blank
+  PA cell has no legend (p.1 covers only generic over brand and unlisted drugs), and PA for adults on
+  antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
+  Pimecrolimus prints twice, with and without PA (p.25), and tolterodine and fesoterodine print twice,
+  one copy brand-only (p.34): a test claim settles each. **Impact: low to medium. Effort: low.**
+- **Flags left from the new row readers (PR 57).** (2026-12-24) Illinois flag mismatches still to
+  read: Meridian 31 (brand items filed as PA where the list prints NF "Use X": decide the outcome),
+  CountyCare 16 (records say PA, the row shows none), BCBS Illinois commercial 9, Molina 5, BCBS
+  Community 3, Aetna Better Health 2. Sentara flags are unreviewed. Aetna Better Health
+  of Illinois's non-preferred PA rule is uncited. Settles: read each row, then fix the record or the
+  reader. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
-- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
-  Virginia 432, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
-  the brand row, a matcher fault. **Impact: medium. Effort: medium.**
-- **Age limits printed without a range.** (2026-12-23) `barrierWordings.reviewed.txt` allows "Age limit
-  (AL) printed; the age range is not stated. No PA." as no barrier. Find each such plan's age-limit
-  range and mark the pick conditional where the range leaves out adults or children. **Impact: medium.
-  Effort: medium.**
-- **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100 classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header and the linked PA bulletin was not opened. Re-check the new agent-written sigs. Row readers for both states landed after this was written. **Impact: medium. Effort: medium.** *Full text: archive.*
-- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
-  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
-  as a current PA claim. **Impact: low. Effort: low.**
-- **Colorado open questions.** (2026-12-22) Confirm AB ratings behind five brand-over-generic flags, the Sunharbo PA row, the antipsychotic pick, weight-loss coverage, PDL Appendix P and three picks above the sig's start dose. **Impact: medium. Effort: low.** *Full text: archive.*
-- **Records whose step text the app reads as no approval.** (2026-12-22) About 450 records set
-  `stepTherapy` while the pick reads as needing no approval; most describe other products. Read
-  them and set `preferredPaRequired` or `preferredPaConditional` where the step binds the pick.
+- **The audit reads a conditional pick as "no PA".** (2026-12-24) `in-adhd / in-medicaid /
+  stimulant-amph` is flagged because the pick needs PA only for members over 19 and the SUPDL heading
+  (p.29) says PA criteria must be met. Teach `audit-row-facts` to read `preferredPaConditional`.
+  **Impact: low. Effort: low.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-24) Skips are lists with no row reader:
+  Washington Medicaid 907 checks (the HCA list is xlsx), Michigan Medicaid 653, Medi-Cal Rx 508,
+  Highmark 161 (search pages return no rows), and under 30 each elsewhere. A reader per list settles
+  them. Matcher faults, each needing a test pair:
+  (a) Humana PDP "Zoledronic acid (5 mg/100 mL) ... (piggyback)" reads not found in 24 states; the
+  list prints "zoledronic acid-mannitol-water 5 mg/100 ml PIGGYBACK" (p.74). Fix: treat diluent
+  words as wording unless the claim is that diluent.
+  (b) Arkansas "Metoprolol succinate (TOPROL XL)" passes on the KAPSPARGO and LOPRESSOR tablet rows
+  (p.31) and never reads TOPROL XL (p.32); the verdict is the same today. Fix: read a bracketed brand
+  that a row prints before the ingredient rows.
+  (c) Humana "Paliperidone palmitate 3-month and 6-month (INVEGA TRINZA, ...)" flags on ELIGARD
+  (3 MONTH) rows (p.68). Fix: treat "N-month" as wording.
+  (d) Therapy-pack and starter-pack wording: treating it as noise made plain tablet claims match pack
+  rows (Virginia rivaroxaban), so it was not kept. Fix: make "pack" a form of its own.
   **Impact: medium. Effort: medium.**
+- **Age limits printed without a range.** (2026-12-23) Ranges and minimums are now read (PR 74). Eleven
+  listings print an age limit with no numbers and read as no barrier: New York Medicaid inhalers
+  ("age restriction per CC"), Virginia Anthem, Aetna and UnitedHealthcare rows, Nebraska tramadol.
+  Find each range in the plan's criteria and mark the listing where it starts later than the label or
+  stops short of adults. **Impact: medium. Effort: medium.**
+- **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100 classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header and the linked PA bulletin was not opened. Re-check the new agent-written sigs. Row readers for both states landed after this was written. **Impact: medium. Effort: medium.** *Full text: archive.*
+- **Colorado open questions.** (2026-12-23) Ventolin HFA, Advair Diskus, Spiriva HandiHaler,
+  Xeljanz and Myrbetriq are printed brand-required; whether each generic is AB rated needs the FDA
+  Orange Book. Sunharbo sits under "No PA Required" with approval criteria beside it (PDL p.90) and is
+  recorded as PA: test claim. Oral weight-loss drugs are not printed: ask Colorado Medicaid. Injectable
+  bone drug and PCSK9 rules are in PDL Appendix P, not yet fetched. Owner's call: haloperidol
+  decanoate as the long-acting antipsychotic pick (preferred, p.40), and the levothyroxine 50 mcg and
+  prednisone 10 mg pick strengths, which sit above the lowest dose in their sigs.
+  **Impact: medium. Effort: low.**
 - **Gap-topic review leftovers.** (2026-12-22) Source checks left for Kentucky latanoprost, Cigna's 2027 list, BCBSMA's guide, Anthem California donepezil, Highmark, Montana and Illinois PA rules, generic bimatoprost 0.03%. **Impact: low to medium.** *Full text: archive.*
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/research/pa-design/prescriber-test-script.md); acceptance gates: [docs/research/pa-design](docs/research/pa-design/README.md). *Full text: archive.*
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** Data errors are fixed. Left in `medicationEntries.mjs`: tablet/capsule share `~po`, digits dropped from keys, strengths in some names, metformin IR/ER tie, three wrong joins (Ditropan, Adderall, Depo-Provera), Synjardy/XR; some combined labels stay unsplit. *Full text: archive.*
@@ -61,7 +102,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
   atenolol tablet, and West Virginia's "Estradiol (transdermal patch)"-style spellings (rename or
   add `\W+` rows). `node scripts/apply-label-sigs.mjs --dry-run`. **Impact: medium. Effort: low.**
-- **Aetna VA JSON has contradictory NDC coverage** (high; 2026-11-29) Two dapagliflozin NDCs are listed both Preferred and Non-Preferred; the reader fails closed (v38 too). Blocked on Aetna or the publisher; do not re-gather or choose a variant. See data-sources.md. *Full text: archive.*
 
 ## High
 
@@ -69,23 +109,73 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
   happening, run it by hand. **Impact: high. Effort: low.**
-- **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
-  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
-- **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
-  `statin` entries cite a document that does not support them; the Washington bone-density link is
-  dead (404). Not verified: the CGRP neurologist claim, the GLP-1 A1c 7.0-7.5 claim, the weight-loss
-  comorbidity and 5/10/15% claims, and the nizatidine supply remark.
-- **Medicaid potassium in NY, IL and PA stays unconfirmed** (low). Their PDLs do not list the class.
-- **Hydralazine is missing in DC and GA** (from the common-drug gap item, 2026-11-28). **Impact: low.**
+  Texts checked 2026-12-24 against the [PDL effective 1/1/2027](sources/nm-medicaid-pdl-2027-01.pdf):
+  all 21 are correct as the script writes them, so none needs replacement wording. Each row's Notes
+  column is blank. Pages: Spravato p.24; Perseris p.44; alprazolam ER, alprazolam ODT, clorazepate and
+  oxazepam p.47; ProAir RespiClick p.54; Cibinqo, generic tofacitinib (the class note), tofacitinib ER
+  and Olumiant p.60; adalimumab-adbm (BI) 50 mg/mL syringe kit p.61; Xeljanz and Xeljanz XR p.65;
+  Breztri p.72; Steglatro p.89; diclofenac potassium 25 mg, diclofenac SR 100 mg, etodolac ER and
+  naproxen EC p.106; methocarbamol 1,000 mg p.132. Five (ProAir RespiClick and the four p.106 NSAIDs)
+  will read "PA required (PDL p. N); not preferred from 1/1/2027", which repeats itself and stays true.
+  HCA's PDL page listed no later list on 2026-12-24.
+  Unverified: a web search summary reports an HCA FAQ that lets members already taking a
+  non-preferred drug keep filling it until April 2027. The FAQ address it gives returned 404, the
+  "PDL FAQs" file linked from HCA's page is about provider enrollment, and the 1/1/2027 PDL prints no
+  such rule. A readable HCA FAQ, or the pharmacy help desk (PDL p.1), would settle it.
+- **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22, re-read 2026-12-24). The Mid-Atlantic
+  list updated 12/01/2026 still prints one "rivaroxaban 1, 2" line (p.16), and p.2 says strengths of
+  one drug may sit on different tiers, so the 20 mg tier is not settled. NADAC 2026 (as of 2026-12-23)
+  prices generic rivaroxaban only as 2.5 mg tablets and 1 mg/mL suspension. Would settle it: Kaiser
+  Mid-Atlantic pharmacy or Member Services, a list that prints strengths, or a 20 mg generic on the
+  market. From [the generic-switch audit](docs/generic-switch-audit.md).
+- **Illinois Medicaid potassium stays unconfirmed** (low; 2026-12-24). The HFS PDL effective
+  10/20/2026 has no potassium chloride row. The HFS pharmacy handbook (P-204.2) says non-preferred
+  drugs generally need prior approval, and 89 Ill. Adm. Code 140.442 lets the department decide which
+  drugs outside the PDL need it; neither settles potassium chloride. Would settle it: the MEDI drug
+  prior approval search (provider login) or the Drug Prior Approval hotline, 1-800-252-8942.
 
 ## Medium
 
+- **Texas Duplicate Therapy on the thiazide and raloxifene picks** (2026-12-24, low). The criteria
+  (9/30/2026, p.10) also have thiazide-diuretic and raloxifene/HRT edits, and the Texas Medicaid
+  hydrochlorothiazide and raloxifene records state neither. Settles: confirm each product on its drug
+  table and decide whether the two cards read "PA for some". The estradiol cards are unconfirmed
+  coverage and stay as they are.
+- **Alaska Medicaid GLP-1 row name** (2026-12-24, low). The list shows "Ozempic tablet (oral
+  semaglutide) 1.5, 4, 9 mg" beside Rybelsus. Settles: check the row name on PDL p.7.
+- **Newer editions: New York, Pennsylvania, BCBS Tennessee** (2026-12-24, medium). The proposed record
+  changes are in [newer-editions-2026-12-24.md](docs/research/newer-editions-2026-12-24.md); Illinois and
+  Kaiser Mid-Atlantic are applied. New York 11/19/2026 needs a reader for its new layout, and Pennsylvania's
+  bulletins start 1/4/2027. BCBS Tennessee also serves a December guide with new page numbers. A full
+  `sources:archive` prunes the archived files until a record cites them.
+  **Impact: high. Effort: medium.**
+- **Left over from the Illinois and Kaiser editions** (2026-12-24, medium). The Illinois ADHD class
+  note says PA applies under 6 and from 19, while sibling listings read "Preferred, no PA" (older than
+  this edition). Not added: Kaiser "KIRSTY" (p. 32), and the Illinois rows for atomoxetine solution,
+  methylphenidate ER ODT, Awiqli, Lipfendra and sitagliptin/metformin ER. Settles: read each row and
+  add or correct the listing.
+- **A lookup can borrow a sibling row's status** (2026-12-24, low). Pen, vial, tablet, capsule, pack
+  day count and ratio strength are now matched by name. Three Illinois rows still read better than their
+  own listing, because the better row names no form or differs only in release: sertraline capsule,
+  bupropion SR tablets and gabapentin tablets. Not swept in other states. Settles: name the form on those
+  picks, and sweep all states.
+- **Two record links are dead** (2026-12-24, medium). `ma-weight` cites MassHealth form id=11559, which
+  returns 0 bytes (the current form is id=11819), and `il-osteoporosis` cites a Molina Illinois IV
+  bisphosphonate criteria PDF that returns 404. Settles: re-cite from the current documents.
+- **Unsourced "commonly" lines in other guidance classes** (2026-12-24, medium). About 30 lines in 17
+  classes whose links load, some with a number and no payer. Settles: source each line or drop it.
+- **Partial rows left by the 2026-12-24 High pass** (low). DC and Georgia Medicaid hydralazine: neither
+  PDL lists it; the plan's covered-drug lookup or a rule for unlisted drugs would settle PA status.
+  Kaiser Mid-Atlantic hydralazine in DC carries an "MB" mark with no dosage form (p.17). New York and
+  Pennsylvania Medicaid still read "coverage not confirmed" for polyethylene glycol; the unlisted-drug
+  rules used for potassium may settle it.
 - **HFS Perseris is preferred but its criteria mention a non-preferred product.** (2026-12-23, low) `il-antipsychotics` / `il-medicaid` / `antipsychotic-lai`: check the criteria source and drop the sentence if it applies to other products. **Impact: low. Effort: low.**
 - **Some Aetna Illinois references are still labelled July 2026.** (2026-12-23) Menopause, NSAIDs,
   inhalers, ACE, diabetes, SSRI and constipation guides cite the file `sources/` now holds as the
   November edition. Check their page numbers against November, then relabel. **Impact: low. Effort: low.**
 - **Constipation guide follow-ups** (2026-12-23, low). Read Highmark's GI drug-search pages (its 3 cells are unread); add `pa-guidance.json` entries for the three constipation classes.
 - **(low, 2026-12-22) Tab build-out leftovers** Open: (9) confirm California's standard PA form link in a browser; measure By state at 375px and compact "Plans in our data" if still long. **Impact: low. Effort: low.** *Full text: archive.*
+- **Aetna VA JSON has contradictory NDC coverage** (low; 2026-12-23) Version 38 (effective 2026-12-01) still files NDCs 33342058607 and 33342058507 as Preferred with a quantity limit and as State PDL Non-Preferred without one. The reader reads the rest of the file and sends the rows holding those NDCs to review. Needs an edition from Aetna or Formulary Navigator that gives each NDC one reading. See data-sources.md. *Full text: archive.*
 - **Unsettled barrier notes left as alternatives** (2026-12-23, low). 289 listings whose wording says
   "may apply", "contingent", depends on plan design or is otherwise open; reasons are grouped in
   `src/lib/alternativeBarriers.reviewed.txt`. Settle the Arkansas "may apply" and Washington
@@ -95,24 +185,34 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   the December PDL, the claim limitations file (12/1/2026), the PA process and PDL guideline sheets,
   the claims submission manual and 471 NAC 16. None says whether the diagnosis goes on the claim or
   in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
-- **Idaho picks that need only a diagnosis code still read as a review.** (2026-12-23) Ozempic,
-  lubiprostone and others say "Clinical criteria", which the app counts as a barrier, while the PDL
-  (p.1) asks for an ICD-10 code on record or on the claim. Decide the wording and status. **Impact:
-  medium. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
-- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
-  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
-  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
-  because their labels have not been checked against the FY2027 order file. Download
-  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
-  the same test the other codes have.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
-- **UI acceptance gate before further states** (high; 2026-11-29) Most findings are fixed. Open: source review of gated-looking alternatives, other BOGL and quantity-only `pa` items, the all-state audit queues, grouped-label matching and more deterministic UAT ([uat.md](uat.md#2026-11-29-acceptance-audit)). New states were added after this was written. *Full text: archive.*
-- **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
-  medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
-  108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn
-  commercial and Medicare cells into deterministic reads, and the first run doubles as an audit of the
-  agent-gathered UHC/Humana/Anthem cells. [Plan §1](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
+- **UI acceptance gate before further states** (high; 2026-12-24) Alternatives that need sign-off, the
+  brand-required candidates, the two-drug listings with one shared rule and the worksheet branches were
+  handled 2026-12-24. The alternatives' notes and the other brand flags were not re-read against
+  their pages. Left:
+  (1) Row-audit queues. The latest reports on disk (2026-12-22/23, 28 jurisdictions) hold 1,938 flag
+  mismatches, 2,564 not found, 14,264 ambiguous, 1,436 skipped and 75 age-qualified checks. Virginia and
+  Illinois have their own items above. Settles: read one state's rows at a time, or make one reader or matcher fix
+  per class of finding.
+  (2) BCBS Illinois commercial files Evenity and the denosumab biosimilars as `pa`; its list prints
+  neither. Settles: the plan's medical policy, else "coverage not confirmed".
+  (3) 39 listings still name two drugs: combination products and "X and the other biosimilars (...)"
+  descriptions. Settles: decide whether the second kind expands to one listing per biosimilar.
+  (4) Exports at each device size need a browser pass; staff acceptance is its own item above.
+  *Full text: archive.*
+- **Part D PUF fetcher: waiting on the owner.** (2026-12-24, high) Both CMS releases (monthly and
+  quarterly) sit behind a
+  [use agreement](https://data.cms.gov/sites/default/files/2023-10/4eeb19e1-525b-4a4e-9766-b33ff084fc5c/AGREEMENT-FOR-USE.pdf)
+  that a person has to accept, so no release file was downloaded and no code written. The documented
+  layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. Settles: the
+  owner reads and accepts it; then fetch the monthly file (2.29 GB zip, formulary members only).
+  **Impact: high. Effort: medium.**
+- **QHP fetcher: what its first reports left.** (2026-12-24, low) `scripts/fetch-qhp.mjs` and
+  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Ohio's one dapagliflozin tier "contradiction" is
+  two plan-PDF rows under one RxCUI, so the matcher needs the ingredient salt or an accepted entry;
+  Florida (406 MB) was not run; step therapy is never set true in Tennessee's file and Michigan's sends
+  no flags, so both read "not reported". **Impact: low. Effort: low.**
 - **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/research/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
 - **Drug-aware ICD-10 for every class** (medium). `icd10For(classId, drug)` with DRUG_ICD10 now
   covers JAK, IL-17/23, TNF and antipsychotics (test-enforced for the biologic classes); extend
@@ -216,4 +316,4 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 Parked Low entries are in [the archive](docs/logs/backlog-archive.md). Add new ones here.
 
-- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Four exist: `fda-breyna.html`, `meridian-ace-inhibitors-source-2026-07-07.pdf`, `nm-medicaid-pdl-2026-07.pdf`, `state-ca-fc007fe870ad6572.html`. Add a check that lists files no id names. **Impact: low. Effort: low.**
+- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Six such files were removed on 2026-12-24. Add a check that lists files no id names. **Impact: low. Effort: low.**

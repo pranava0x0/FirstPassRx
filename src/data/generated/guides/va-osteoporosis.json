@@ -45,7 +45,7 @@
       "paPolicyUrl": "https://www.virginiamedicaidpharmacyservices.com/provider/preferred-drug-list/",
       "productName": "Anthem HealthKeepers Plus — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
-      "formularyId": "VA Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-04-01; Anthem printable formulary eff. 2026-05-01)",
+      "formularyId": "Virginia Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-10-01; Anthem printable formulary eff. 2026-11-01)",
       "sourceIds": [
         "anthem-healthkeepers-plus-osteoporosis-source-2026-07"
       ]
@@ -298,14 +298,6 @@
       "accessed": "2026-10-21"
     },
     {
-      "id": "va-osteoporosis-va-pdl-criteria-2026-04-01",
-      "label": "Virginia Medicaid PDL / Common Core Formulary with SA criteria (2026-04-01)",
-      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20260401-v1.pdf",
-      "publisher": "Virginia Department of Medical Assistance Services",
-      "accessed": "2026-12-23",
-      "effectiveDate": "2026-04-01"
-    },
-    {
       "id": "va-osteoporosis-va-pdl-criteria-2026-10-01",
       "label": "Virginia's Medicaid Preferred Drug List / Common Core Formulary, 10/1/2026 (v2)",
       "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
@@ -418,7 +410,7 @@
       "stepTherapy": null,
       "tier": "Preferred on the Virginia PDL",
       "verification": "partial",
-      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' directly via curl with a browser User-Agent (a plain WebFetch call was not attempted first given this session's prior confirmed pattern of fm.formularynavigator.com blocking WebFetch but not curl; curl returned HTTP 200, 153 pages, verified with pypdf). Page 82, under the header '*ENDOCRINE AND METABOLIC AGENTS - MISC.*' > '*BISPHOSPHONATES***', reads verbatim (Drug Name / Reference / Notes columns): 'alendronate sodium oral tablet | Fosamax | [no notes]' and 'ibandronate sodium oral tablet | [no reference] | [no notes]' — both directly confirmed clean-covered (no PA/ST/QL/SP/AL flag) with the document's own Effective May 1, 2026 date on the cover page (page 1), which also supplies the flag legend (PA/AL/DO/GR/OTC/QL/SP/ST). Full-text search across all 153 pages for 'risedronate,' 'Actonel,' 'Atelvia,' and 'Boniva' returned zero hits — risedronate is absent from the Bisphosphonates section and the entire document. The PA-required conclusion for risedronate and for brand Fosamax is inferred: from DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov, page 10) describing that absent-from-a-reviewed-PDL-class drugs are non-preferred and require Service Authorization, plus a WebSearch-sourced UHC Cardinal Care member-facing statement on generic-first policy — neither is a risedronate-specific or Fosamax-specific verbatim PA line inside the PDL itself. Alendronate/ibandronate's own clean (no-restriction) status is the directly-verified core fact for this class. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Fetched the full 153-page 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' directly via curl with a browser User-Agent (a plain WebFetch call was not attempted first given this session's prior confirmed pattern of fm.formularynavigator.com blocking WebFetch but not curl; curl returned HTTP 200, 153 pages, verified with pypdf). Page 82, under the header '*ENDOCRINE AND METABOLIC AGENTS - MISC.*' > '*BISPHOSPHONATES***', reads verbatim (Drug Name / Reference / Notes columns): 'alendronate sodium oral tablet | Fosamax | [no notes]' and 'ibandronate sodium oral tablet | [no reference] | [no notes]' — both directly confirmed clean-covered (no PA/ST/QL/SP/AL flag) with the document's own Effective May 1, 2026 date on the cover page (page 1), which also supplies the flag legend (PA/AL/DO/GR/OTC/QL/SP/ST). Full-text search across all 153 pages for 'risedronate,' 'Actonel,' 'Atelvia,' and 'Boniva' returned zero hits — risedronate is absent from the Bisphosphonates section and the entire document. The PA-required conclusion for risedronate and for brand Fosamax is inferred: from DMAS's Pharmacy Provider Manual Chapter IV (rev. 3/4/2026, fetched via curl from vamedicaid.dmas.virginia.gov, PDF p.13) describing that absent-from-a-reviewed-PDL-class drugs are non-preferred and require Service Authorization, plus a WebSearch-sourced UHC Cardinal Care member-facing statement on generic-first policy — neither is a risedronate-specific or Fosamax-specific verbatim PA line inside the PDL itself. Alendronate/ibandronate's own clean (no-restriction) status is the directly-verified core fact for this class. [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists it in the right-hand column; the stored reason said it was absent from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
       "sourceIds": [
         "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
@@ -458,7 +450,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, verified 153 pages with pypdf) for 'zoledronic,' 'Reclast,' and 'IV bisphosphonate' — zero hits anywhere; the document's only Bisphosphonates section (page 82, under Endocrine and Metabolic Agents - Misc.) covers oral agents (alendronate, ibandronate) exclusively. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched directly via curl from vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20(updated%203.4.26)_Final.pdf), whose 'Requirements for Physician Administered Drugs (PADs)' section (page 10-11) states verbatim that non-self-administered drugs are billed as a medical claim, and that 'DMAS allows select physician administered drugs (PADs) to be billed by pharmacies' — implying only PADs actually listed on the PDL get pharmacy-benefit billing. Zoledronic acid's total absence from the PDL therefore means it is billed under the medical benefit (buy-and-bill/infusion), consistent with standard national practice for a once-yearly IV bisphosphonate infusion. This confirms the correct, current source for this payer's retail pharmacy PDL but this specific class is confirmed out of scope for it; the 'preferred agent = generic zoledronic acid' determination reflects standard clinical/market fact (dominant generic, no competing branded-only product), not a verbatim VA-PDL-specific statement. [Audit 2026-12-23: PR 61 record review. Reclast is not on the PDL; pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
+      "verificationNote": "Searched all 153 pages of the 'VA Cardinal Care Formulary Medicaid-Approved Preferred Drug List, Effective May 1, 2026' (fetched via curl with a browser User-Agent, HTTP 200, verified 153 pages with pypdf) for 'zoledronic,' 'Reclast,' and 'IV bisphosphonate' — zero hits anywhere; the document's only Bisphosphonates section (page 82, under Endocrine and Metabolic Agents - Misc.) covers oral agents (alendronate, ibandronate) exclusively. Cross-checked DMAS's Pharmacy Provider Manual Chapter IV (Revision Date 3/4/2026, fetched directly via curl from vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20(updated%203.4.26)_Final.pdf), whose 'Requirements for Physician Administered Drugs (PADs)' section (PDF pp.10-11) states verbatim that non-self-administered drugs are billed as a medical claim, and that 'DMAS allows select physician administered drugs (PADs) to be billed by pharmacies' — implying only PADs actually listed on the PDL get pharmacy-benefit billing. Zoledronic acid's total absence from the PDL therefore means it is billed under the medical benefit (buy-and-bill/infusion), consistent with standard national practice for a once-yearly IV bisphosphonate infusion. This confirms the correct, current source for this payer's retail pharmacy PDL but this specific class is confirmed out of scope for it; the 'preferred agent = generic zoledronic acid' determination reflects standard clinical/market fact (dominant generic, no competing branded-only product), not a verbatim VA-PDL-specific statement. [Audit 2026-12-23: PR 61 record review. Reclast is not on the PDL; pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
       "sourceIds": [
         "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
@@ -1113,10 +1105,10 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "partial",
-      "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary. [Audit 2026-12-23: teriparatide is non-preferred on the Virginia PDL (p.17) and Sentara's 10/26/2026 formulary does not list it] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists Tymlos as non-preferred; not on Sentara Community formulary updated 10/26/2026]",
+      "verificationNote": "Searched the full extracted text of all 160 pages of the 'Sentara Community Plan Prescription Drug Formulary (July-September 2026)' (SHP_MD_MEM_OMSC_230005, effective 07/01/2026) plus its alphabetical index (pages ~126-159) for 'teriparatide', 'forteo', 'abaloparatide', 'tymlos', 'romosozumab', and 'evenity' — zero hits for any of the three anabolic agents. None appear in the OSTEOPOROSIS THERAPY category or elsewhere. This is consistent with anabolic osteoporosis agents commonly being dispensed through a specialty pharmacy channel (the document notes on page 4 that 'Specialty Drugs are only available from a Plan Specialty Pharmacy') rather than itemized individually in the retail PDL, or potentially requiring a medical-necessity exception process not documented here. Teriparatide was selected as the preferred pick because a generic teriparatide (Teva and Ambio, FDA-approved November/December 2023; Amphastar approved December 2025) now exists, making it the lowest-cost option in the class by clinical convention — abaloparatide and romosozumab have no generic/biosimilar equivalent as of this review. No PA/tier/restriction language for any of the three agents could be confirmed from this source; strength/sig reflect standard clinical dosing, not text read from the formulary. [Audit 2026-12-23: teriparatide is non-preferred on the Virginia PDL (p.17) and Sentara's 10/26/2026 formulary does not list it] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.17 lists Tymlos as non-preferred; not on Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
         "sentara-community-osteoporosis-source-2026-07",
-        "va-osteoporosis-va-pdl-criteria-2026-04-01"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
         "sentara-community-osteoporosis-source-2026-07"
@@ -1547,65 +1539,65 @@
         {
           "drug": "risedronate sodium (all generic tablet strengths: 5 mg, 30 mg, 35 mg, 150 mg, and the delayed-release 35 mg)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Fosamax Plus D (brand alendronate + vitamin D combination)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Actonel (brand risedronate, 35 mg and 150 mg)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Atelvia (delayed-release risedronate, brand)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Fosamax (brand alendronate 70 mg)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "alendronate sodium oral solution (70 mg/75 mL)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1); liquid for patients who cannot swallow tablets",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17); liquid for patients who cannot swallow tablets.",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (State PDL)",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator machine-readable NDC export (fetched via curl with a browser User-Agent from https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json; the file's own Profile_Information confirms public_name 'Aetna_Better_Health_of_Virginia', formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026). Parsed all 102,529 Drug_Information rows in Python and filtered by drug name for every named agent in this class. Confirmed verbatim per-NDC drug_tier + prior_authorization + step_therapy flags: generic alendronate tablets (10/35/70 mg, every NDC) = 'Preferred', prior_authorization=false, step_therapy=false; generic ibandronate 150 mg tablet and 3 mg/3 mL IV solution (every NDC) = 'Preferred', PA=false (IV has quantity_limit=true); generic risedronate (every strength/NDC including delayed-release) = 'State PDL Non-Preferred', PA=false, step=false; Fosamax, Fosamax Plus D, Actonel, and Atelvia brand NDCs = 'State PDL Non-Preferred', PA=false; alendronate oral solution NDC = 'State PDL Non-Preferred', PA=false. No agent in this class carries a PA or step-therapy flag in this payer's own data, so paRequired is genuinely empty -- risedronate and the brand products are higher cost-share tier only, not access barriers, which is why they are classified as alternatives rather than PA-required per this payer's own boolean flags (not an assumption). The sig/plainSig text is standard alendronate weekly-dosing clinical convention, not itself stated in the payer's export, which carries NDC-level coverage flags only, no dosing text. No class-wide step-therapy criterion is exposed by this data source (boolean flags only, no underlying PA-criteria narrative). [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator machine-readable NDC export (fetched via curl with a browser User-Agent from https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json; the file's own Profile_Information confirms public_name 'Aetna_Better_Health_of_Virginia', formulary_type 'State Medicaid', formulary_name 'ABH VA V2', formulary_id 22791, formulary_version 33, formulary_effective_date 07/01/2026). Parsed all 102,529 Drug_Information rows in Python and filtered by drug name for every named agent in this class. Confirmed verbatim per-NDC drug_tier + prior_authorization + step_therapy flags: generic alendronate tablets (10/35/70 mg, every NDC) = 'Preferred', prior_authorization=false, step_therapy=false; generic ibandronate 150 mg tablet and 3 mg/3 mL IV solution (every NDC) = 'Preferred', PA=false (IV has quantity_limit=true); generic risedronate (every strength/NDC including delayed-release) = 'State PDL Non-Preferred', PA=false, step=false; Fosamax, Fosamax Plus D, Actonel, and Atelvia brand NDCs = 'State PDL Non-Preferred', PA=false; alendronate oral solution NDC = 'State PDL Non-Preferred', PA=false. No agent in this class carries a PA or step-therapy flag in this payer's own data, so paRequired is genuinely empty -- risedronate and the brand products are higher cost-share tier only, not access barriers, which is why they are classified as alternatives rather than PA-required per this payer's own boolean flags (not an assumption). The sig/plainSig text is standard alendronate weekly-dosing clinical convention, not itself stated in the payer's export, which carries NDC-level coverage flags only, no dosing text. No class-wide step-therapy criterion is exposed by this data source (boolean flags only, no underlying PA-criteria narrative). [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07",
-        "va-osteoporosis-va-pdl-criteria-2026-04-01"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07"
@@ -1677,53 +1669,53 @@
         {
           "drug": "Osenvelt (denosumab-bnht biosimilar, 120 mg/1.7 mL)",
           "outcome": "pa",
-          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17)",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL 10/1/2026, pp.17-18).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Bomyntra (denosumab biosimilar, 120 mg/1.7 mL)",
           "outcome": "pa",
-          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17)",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL 10/1/2026, pp.17-18).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Jubbonti (denosumab-bbdz biosimilar, 60 mg/mL prefilled syringe)",
           "outcome": "pa",
-          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17)",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL 10/1/2026, pp.17-18).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Conexxence (denosumab-bnht biosimilar, 60 mg/mL prefilled syringe)",
           "outcome": "pa",
-          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17)",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL 10/1/2026, pp.17-18).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         },
         {
           "drug": "Wyost (denosumab-bbdz biosimilar, 120 mg/1.7 mL)",
           "outcome": "pa",
-          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL p.17)",
+          "reason": "Clinical service authorization required, as for every RANK ligand inhibitor (Virginia PDL 10/1/2026, pp.17-18).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' = 'State PDL Non-Preferred', prior_authorization=false, step_therapy=false, quantity_limit=false; identical tier/PA/QL flags confirmed for every denosumab biosimilar present in the file at the same 60 mg/mL osteoporosis strength ('Jubbonti', 'Conexxence') and the 120 mg/1.7 mL oncology-dose strength ('Wyost', 'Osenvelt', 'Bomyntra'). 'Xgeva Solution 120 MG/1.7ML Subcutaneous' (also State PDL Non-Preferred, PA=false) is present in the same export but deliberately excluded from this osteoporosis-class cell, since Xgeva is denosumab's oncology-indication dose form (bone metastases / giant cell tumor of bone), a different FDA indication and dosing regimen than the osteoporosis-labeled Prolia/biosimilar 60 mg/mL product -- consistent with how a same-molecule oncology-dose product was excluded from the IV-bisphosphonate cell in a sibling payer's gather. Brand Prolia is designated the preferred/reference agent here as the original, most commonly prescribed reference product; all biosimilars share its exact tier and PA status per this payer's own data, so this is a verified, not inferred, choice. No PA or step-therapy restriction applies to any denosumab product in this payer's own file, so paRequired is genuinely empty. Dosing instructions are standard clinical convention for the twice-yearly osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only). No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: 'Prolia Solution Prefilled Syringe 60 MG/ML Subcutaneous' = 'State PDL Non-Preferred', prior_authorization=false, step_therapy=false, quantity_limit=false; identical tier/PA/QL flags confirmed for every denosumab biosimilar present in the file at the same 60 mg/mL osteoporosis strength ('Jubbonti', 'Conexxence') and the 120 mg/1.7 mL oncology-dose strength ('Wyost', 'Osenvelt', 'Bomyntra'). 'Xgeva Solution 120 MG/1.7ML Subcutaneous' (also State PDL Non-Preferred, PA=false) is present in the same export but deliberately excluded from this osteoporosis-class cell, since Xgeva is denosumab's oncology-indication dose form (bone metastases / giant cell tumor of bone), a different FDA indication and dosing regimen than the osteoporosis-labeled Prolia/biosimilar 60 mg/mL product -- consistent with how a same-molecule oncology-dose product was excluded from the IV-bisphosphonate cell in a sibling payer's gather. Brand Prolia is designated the preferred/reference agent here as the original, most commonly prescribed reference product; all biosimilars share its exact tier and PA status per this payer's own data, so this is a verified, not inferred, choice. No PA or step-therapy restriction applies to any denosumab product in this payer's own file, so paRequired is genuinely empty. Dosing instructions are standard clinical convention for the twice-yearly osteoporosis regimen, not text pulled from the payer's tier export (NDC-level coverage flags only). No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: denosumab has biosimilars, not a generic] [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: the Virginia PDL (p.17) prefers Enoby and Xtrenbo, and every RANK ligand inhibitor needs clinical authorization] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07",
         "va-osteoporosis-va-pdl-criteria-2026-10-01",
@@ -1822,20 +1814,20 @@
         {
           "drug": "Evista (brand raloxifene, 60 mg tablet)",
           "outcome": "pa",
-          "reason": "Service authorization required (Virginia PDL p.1)",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.17).",
           "sourceIds": [
             "aetna-better-health-osteoporosis-source-2026-07",
-            "va-osteoporosis-va-pdl-criteria-2026-04-01"
+            "va-osteoporosis-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred (State PDL)",
       "verification": "verified",
-      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: generic 'Raloxifene HCl Tablet 60 MG Oral' (every NDC found) = drug_tier 'Preferred', prior_authorization=false, step_therapy=false; 'Evista Tablet 60 MG Oral' (brand, every NDC) = 'State PDL Non-Preferred', PA=false, step=false. No PA or step-therapy restriction applies to either the generic or the brand in this payer's own data, so paRequired is empty and Evista is classified as a higher-tier-but-covered alternative rather than a PA-required item, consistent with this payer's own boolean flags. This is the only SERM-class agent found in the export; no other SERMs (e.g., bazedoxifene, which in the US is only marketed in a combination product with conjugated estrogens, not as a standalone SERM) appear under this drug name search. Dosing text is standard raloxifene clinical convention (once-daily, no food restriction), not itself stated in the payer's export, which carries NDC-level coverage flags only, no dosing text. No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read directly from Aetna Better Health of Virginia's own FormularyNavigator NDC export (https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json, formulary_id 22791, v33, effective 07/01/2026). Confirmed per-NDC: generic 'Raloxifene HCl Tablet 60 MG Oral' (every NDC found) = drug_tier 'Preferred', prior_authorization=false, step_therapy=false; 'Evista Tablet 60 MG Oral' (brand, every NDC) = 'State PDL Non-Preferred', PA=false, step=false. No PA or step-therapy restriction applies to either the generic or the brand in this payer's own data, so paRequired is empty and Evista is classified as a higher-tier-but-covered alternative rather than a PA-required item, consistent with this payer's own boolean flags. This is the only SERM-class agent found in the export; no other SERMs (e.g., bazedoxifene, which in the US is only marketed in a combination product with conjugated estrogens, not as a standalone SERM) appear under this drug name search. Dosing text is standard raloxifene clinical convention (once-daily, no food restriction), not itself stated in the payer's export, which carries NDC-level coverage flags only, no dosing text. No class-wide step-therapy criterion is exposed by this data source. [Audit 2026-12-23: Virginia PDL p.1 says non-preferred drugs require a service authorization; the plan export names these as State PDL Non-Preferred without its own PA flag (pages read)] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07",
-        "va-osteoporosis-va-pdl-criteria-2026-04-01"
+        "va-osteoporosis-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
         "aetna-better-health-osteoporosis-source-2026-07"
@@ -1917,7 +1909,7 @@
       "alternatives": [
         {
           "drug": "pamidronate disodium intravenous solution",
-          "note": "Tier 4, specialty pharmacy, no PA noted on the pharmacy drug list — but this agent's typical clinical use in Anthem's own criteria is hypercalcemia of malignancy, Paget's disease, and oncology-related bone loss rather than first-line postmenopausal osteoporosis; not a true substitute for zoledronic acid in this class",
+          "note": "Tier 4, specialty pharmacy, no PA noted on the pharmacy drug list. Its usual uses are hypercalcemia of malignancy, Paget's disease and cancer-related bone loss, so it is not a true substitute for zoledronic acid in this class",
           "sourceIds": [
             "anthem-commercial-osteoporosis-source-2026-07"
           ]

@@ -6,6 +6,7 @@ import aliases from '../data/generated/medication-aliases.json'
 import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
 import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { productFindings } from './medicationLookup'
 import { statesPaRequired } from './paRequest'
 import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
@@ -227,15 +228,27 @@ describe('status of one plan', () => {
     const g = tnWith((r) => {
       biktarvyPick(r)
       r.preferredRestriction = RULE
-      r.alternatives = [{ drug: DOVATO, note: 'Preferred generic, no PA (page 58)', sourceIds: r.coverageSourceIds }]
+      r.alternatives = [{ drug: DOVATO, note: 'Preferred generic (page 58)', sourceIds: r.coverageSourceIds }]
     })
     const cell = uhc(g, DOVATO)
     expect(cell.status).toBe('pa')
-    expect(cell.cells[0]!.restriction).toBe(`Preferred generic, no PA (page 58) · Class rule: ${RULE}`)
+    expect(cell.cells[0]!.restriction).toBe(`Preferred generic (page 58) · Class rule: ${RULE}`)
     const record = g.getRecord('uhc-tn', cell.cells[0]!.classId)!
     const pick = planPick(record, 'Some other drug')!
     expect(pick.alternatives).toEqual([])
     expect('reason' in pick && pick.reason).toMatch(/every drug in the class/)
+  })
+  it('a listing whose own note says no PA is not held by the class rule, on the map or in the plan line', () => {
+    const g = tnWith((r) => {
+      biktarvyPick(r)
+      r.preferredRestriction = 'PA required. Clinical criteria apply to all drugs in this class.'
+      r.paRequired = []
+      r.alternatives = [{ drug: DOVATO, note: 'Preferred, no PA', sourceIds: r.coverageSourceIds }]
+    })
+    expect(uhc(g, DOVATO).status).toBe('alternative')
+    const pick = planPick(g.getRecord('uhc-tn', 'hiv-art')!, 'Some other drug')!
+    expect(pick.alternatives).toEqual([DOVATO])
+    expect('reason' in pick && pick.reason).not.toMatch(/every drug in the class/)
   })
   it('the Texas Medicaid statin record offers no alternative as barrier-free', () => {
     const tx = (formulary as { guides: Guide[] }).guides.find((x) => x.id === 'tx-lipids')!
@@ -438,5 +451,63 @@ describe('planPick routes', () => {
   })
   it('still reads a breath-activated aerosol as a metered-dose inhaler', () => {
     expect(offered('beclomethasone inhalation aerosol, breath activated', ...inhalers)).toEqual(['Albuterol HFA inhaler'])
+  })
+})
+
+describe('a listed alternative whose own note says coverage is not confirmed', () => {
+  const read = (note: string) => {
+    const g = tnWith((r) => { r.alternatives = [{ drug: 'Bumetanide', note, sourceIds: r.coverageSourceIds }]; r.paRequired = [] })
+    const record = g.getRecord('uhc-tn', 'hiv-art')!
+    return {
+      status: cellFor(g, record, 'hiv-art', 'Bumetanide').status,
+      offered: planPick(record, 'Some other drug')!.alternatives,
+    }
+  }
+
+  it('is unknown, and is not offered as a barrier-free alternative', () => {
+    expect(read('Tier 3, marked MB (medical benefit); coverage not confirmed')).toEqual({ status: 'unknown', offered: [] })
+  })
+
+  it('stays covered when the note states how the plan covers it', () => {
+    expect(read('Carved out to fee-for-service Medicaid; no PA printed')).toEqual({ status: 'alternative', offered: ['Bumetanide'] })
+  })
+})
+
+describe('the Kaiser Mid-Atlantic bumetanide listing, marked medical benefit', () => {
+  it.each(['dc-loop-diuretics', 'md-loop-diuretics'])('is unknown in %s, not a covered alternative', (id) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === id)!)
+    const record = g.getRecord('kpmidatlantic', 'loop-diuretic')!
+    expect(cellFor(g, record, record.classId, 'Bumetanide').status).toBe('unknown')
+  })
+})
+
+describe('forms of one product the plan treats differently (Illinois Medicaid)', () => {
+  const read = (guideId: string, classId: string, drug: string) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === guideId)!)
+    const record = g.getRecord('il-medicaid', classId)!
+    return { map: cellFor(g, record, classId, drug).status, rows: productFindings(record, drug).map((f) => f.matched) }
+  }
+
+  it('answers "Insulin Glargine-yfgn vial" with its PA row and the pen with its own', () => {
+    expect(read('il-diabetes', 'insulin', 'Insulin Glargine-yfgn vial')).toEqual({ map: 'pa', rows: ['Insulin Glargine-yfgn vial'] })
+    expect(read('il-diabetes', 'insulin', 'Insulin Glargine-yfgn pen')).toEqual({ map: 'alternative', rows: ['Insulin Glargine-yfgn pen'] })
+    expect(read('il-diabetes', 'insulin', 'Insulin glargine-yfgn').rows).toHaveLength(2)
+  })
+
+  it.each([
+    ['il-diabetes', 'insulin', 'Humulin R U-500 vial', 'unknown'],
+    ['il-diabetes', 'insulin', 'Humulin R U-500 KwikPen', 'alternative'],
+    ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 6-day dose pack', 'alternative'],
+    ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 10-day dose pack', 'unknown'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 55/14 (fluticasone/salmeterol)', 'alternative'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 113/14 (fluticasone/salmeterol)', 'unknown'],
+    ['il-inhalers', 'icslaba', 'AirDuo RespiClick 232/14 (fluticasone/salmeterol)', 'unknown'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole capsule 375 mg', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole capsule', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole tablet 125 mg', 'pa'],
+    ['il-antibiotics', 'abx-cdiff', 'Metronidazole tablet 500 mg', 'alternative'],
+    ['il-pain', 'muscle-relaxant', 'Tizanidine HCl capsules', 'pa'],
+  ])('%s %s: %s reads %s', (guideId, classId, drug, status) => {
+    expect(read(guideId, classId, drug).map).toBe(status)
   })
 })

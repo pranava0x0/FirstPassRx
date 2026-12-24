@@ -93,63 +93,63 @@
         "sigShort": "2 mg/day, titrate per indication",
         "plainSig": "A pill once or twice a day; your prescriber adjusts the dose."
       },
-      "preferredRestriction": "FDA-approved diagnosis required for oral therapies; PA required for members 8 and under (class notes, PDL p. 13)",
+      "preferredRestriction": "PA required for members 8 and under; FDA-approved diagnosis required for oral therapies (class notes, PDL p. 13)",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
       "alternatives": [
         {
           "drug": "aripiprazole tablets",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "clozapine tablet",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "lurasidone (generic)",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "olanzapine tablet",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "paliperidone ER",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "quetiapine tablet",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "quetiapine ER",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
         },
         {
           "drug": "ziprasidone HCl",
-          "note": "Preferred, no code (p. 13)",
+          "note": "Preferred (p. 13); PA required for members 8 and under (class note)",
           "sourceIds": [
             "mt-medicaid-pdl-2026-07"
           ]
@@ -297,7 +297,7 @@
       ],
       "stepTherapy": "Oral agents need an FDA-approved diagnosis. Not-preferred agents also need a trial of 2 preferred agents approved for the same diagnosis (PDL p. 13).",
       "verification": "verified",
-      "verificationNote": "Read PDL p. 13 (ATYPICAL ANTIPSYCHOTICS) by x-position: Preferred column x~37, Non-Preferred x~217, Non-Preferred Cont. x~343. Risperidone tablet is in the Preferred column with no code. Limitations column (p. 13) prints: oral therapies require an FDA-approved diagnosis and trial of 2 preferred agents for the same diagnosis; dose optimization edits apply to many in class; PA for class required for members eight and under. Pick restriction carries the FDA-diagnosis and age notes. PA list capped at 15; further Not preferred items on p. 13 not listed (Zyprexa Zydis, Symbyax, Secuado, Cobenfy, Nuplazid, Fazaclo, Adasuve, Opipza, Abilify Mycite, risperidone rapid-dissolve). [Audit 2026-12-22: PDL p. 13: the diagnosis rule covers oral therapies; the 2-agent trial is the route to a not-preferred product] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read PDL p. 13 (ATYPICAL ANTIPSYCHOTICS) by x-position: Preferred column x~37, Non-Preferred x~217, Non-Preferred Cont. x~343. Risperidone tablet is in the Preferred column with no code. Limitations column (p. 13) prints: oral therapies require an FDA-approved diagnosis and trial of 2 preferred agents for the same diagnosis; dose optimization edits apply to many in class; PA for class required for members eight and under. Pick restriction carries the FDA-diagnosis and age notes. PA list capped at 15; further Not preferred items on p. 13 not listed (Zyprexa Zydis, Symbyax, Secuado, Cobenfy, Nuplazid, Fazaclo, Adasuve, Opipza, Abilify Mycite, risperidone rapid-dissolve). [Audit 2026-12-22: PDL p. 13: the diagnosis rule covers oral therapies; the 2-agent trial is the route to a not-preferred product] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-23: the class PA on PDL p. 13 applies to members 8 and under only; added to each preferred alternative, and the pick reads as PA for some patients]",
       "sourceIds": [
         "mt-medicaid-pdl-2026-07"
       ],
@@ -307,8 +307,10 @@
       "restrictionSourceIds": [
         "mt-medicaid-pdl-2026-07"
       ],
-      "lastReviewed": "2026-12-22",
-      "payerId": "mt-medicaid"
+      "lastReviewed": "2026-12-23",
+      "payerId": "mt-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "antipsychotic-lai",
@@ -573,64 +575,64 @@
         },
         {
           "drug": "Abilify (aripiprazole brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: aripiprazole (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Zyprexa (olanzapine brand) and Zyprexa Zydis",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: olanzapine tablet (Tier 1), olanzapine ODT (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Seroquel and Seroquel XR (quetiapine brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: quetiapine (Tier 1), quetiapine ER (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Risperdal (risperidone brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: risperidone (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Geodon oral (ziprasidone brand)",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: ziprasidone (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Latuda (lurasidone brand), QL",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: lurasidone (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Invega (paliperidone brand), QL",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: generic paliperidone ER (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
         },
         {
           "drug": "Saphris (asenapine brand), QL",
-          "outcome": "pa",
-          "reason": "E symbol (legend p.5: may be excluded or subject to PA; footer: E and ST drugs are subject to PA) (p.17)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: generic asenapine (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-oh-next11-2026-10"
           ]
@@ -638,7 +640,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read the antipsychotic table on p.17 from the rendered page image. Quetiapine fumarate IR is Tier 1 with no PA, ST or QL flag. Strength and sig are not printed in the document; standard label dosing used. Caplyta carries PA, ST and QL (p.17); no ST criteria printed. Lybalvi and iloperidone are not listed. The PDL states it lists only the most commonly prescribed medications (p.5), so absence is not treated as non-coverage. Olanzapine/samidorphan not listed. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer says E and ST drugs are subject to PA, so E items stay as PA-type with that wording.] [Sonnet check 2026-10-22: confirmed Vraylar Tier 4 with QL and no PA/ST flag (p.17); Tier 4 only in select benefits (T4 symbol, p.5). Caplyta Tier 4 PA, ST, QL confirmed.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"Immediate-release tablet (strength not printed in document)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
+      "verificationNote": "Read the antipsychotic table on p.17 from the rendered page image. Quetiapine fumarate IR is Tier 1 with no PA, ST or QL flag. Strength and sig are not printed in the document; standard label dosing used. Caplyta carries PA, ST and QL (p.17); no ST criteria printed. Lybalvi and iloperidone are not listed. The PDL states it lists only the most commonly prescribed medications (p.5), so absence is not treated as non-coverage. Olanzapine/samidorphan not listed. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer limits PA for E and ST drugs to CT, NJ and NY, so elsewhere an E drug may be excluded under the member's plan.] [Sonnet check 2026-10-22: confirmed Vraylar Tier 4 with QL and no PA/ST flag (p.17); Tier 4 only in select benefits (T4 symbol, p.5). Caplyta Tier 4 PA, ST, QL confirmed.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"Immediate-release tablet (strength not printed in document)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
       "sourceIds": [
         "uhc-oh-next11-2026-10"
       ],

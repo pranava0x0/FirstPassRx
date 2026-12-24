@@ -36,10 +36,11 @@ export const oralGranules = (drug) => /\bgranules?\b/i.test(drug ?? '') && !/\b(
 /**
  * Spellings tried only when the names as written find no row at all: propionate is the fluticasone or
  * clobetasol a list means when it names no ester (furoate stays), and "mixed amphetamine salts" is
- * amphetamine-dextroamphetamine.
+ * amphetamine-dextroamphetamine. An ester a molecule is sold only as ("olmesartan medoxomil") may be left off.
  */
 export function looseCore(core) {
   const out = new Set(core)
+  for (const ester of ['medoxomil', 'cilexetil', 'etexilate', 'axetil']) if (out.size > 1) out.delete(ester)
   if (out.has('fluticasone') || out.has('clobetasol')) out.delete('propionate')
   if (out.has('amphetamine') && (out.has('salt') || out.has('mixed'))) {
     for (const word of ['salt', 'mixed']) out.delete(word)
@@ -150,7 +151,7 @@ export function inheritAuditForms(alias, original) {
 export function auditFormsCompatible(a, b) {
   if (!a.size || !b.size) return true
   if (a.has('vaginal') !== b.has('vaginal')) return false
-  const routes = new Set(['oral', 'vaginal', 'eye', 'nasal', 'inhal'])
+  const routes = new Set(['oral', 'vaginal', 'eye', 'nasal', 'inhal', 'rectal'])
   const routeA = [...a].filter(f => routes.has(f))
   const routeB = [...b].filter(f => routes.has(f))
   if (routeA.length && routeB.length && !routeA.some(f => routeB.includes(f))) return false
@@ -255,3 +256,62 @@ export const openExtendedRelease = (claimedForms, mods, drug) => mods.has('er') 
 /** A row for the chewable tablet alone. "tablet, chewable tablet" and "tabs/chewable tabs" list both. */
 export const chewableOnly = (drug) => /\bchew/i.test(drug ?? '') &&
   !/(?:tab(?:let)?s?|cap)\s*(?:,\s|\/|&|\band\b)\s*chew|chew\w*(?:\s+tab(?:let)?s?)?\s*(?:\/|&|\band\b|,\s)\s*(?:tab|cap)/i.test(drug)
+
+// Salts that are separate products with their own listings. A name or row that gives no salt stays open.
+const DISTINCT_SALTS = [
+  ['diclofenac', ['potassium', 'sodium', 'epolamine']],
+  ['metoprolol', ['tartrate', 'succinate']],
+  ['paroxetine', ['mesylate', 'hcl|hydrochloride']],
+  ['hydroxyzine', ['pamoate', 'hcl|hydrochloride']],
+  ['doxycycline', ['hyclate', 'monohydrate']],
+]
+
+/** True when the claim and the row both name a salt of the same drug and share none. */
+export function saltConflict(claimed, listed) {
+  return DISTINCT_SALTS.some(([drug, salts]) => {
+    const named = (text) => (new RegExp(`\\b${drug}\\b`, 'i').test(text ?? '')
+      ? salts.filter((salt) => new RegExp(`\\b(?:${salt})\\b`, 'i').test(text)) : [])
+    const a = named(claimed)
+    const b = named(listed)
+    return a.length > 0 && b.length > 0 && !a.some((salt) => b.includes(salt))
+  })
+}
+
+/** "Estrace (generic) (estradiol) 1 mg" is the generic of Estrace: the ingredient name, or null. */
+export function genericPickName(drug) {
+  const match = /^[^()]*\(\s*generic\s*\)\s*\(((?:[^()]|\([^()]*\))*)\)(.*)$/i.exec(drug ?? '')
+  return match && `${match[1].replace(/\s*\([^()]*\)/g, '')}${match[2]}`.trim()
+}
+
+/** The brand a claim says it is about: "... (Cipro suspension, brand)" or "Pregabalin brand (LYRICA)". */
+export function namedBrand(drug) {
+  const text = String(drug ?? '')
+  return (/\(([A-Z][^(),]*),\s*brand\)/.exec(text) ?? /^[^()]*\bbrand\s*\(([A-Z][^()]*)\)/.exec(text))?.[1] ?? null
+}
+
+const AUTHORIZED_WORDS = /\bauthori[sz]ed generics?\b/i
+export const marksAuthorizedGeneric = (text) => AUTHORIZED_WORDS.test(text ?? '') || /\(AG\)/.test(text ?? '')
+
+/**
+ * A claim that spells out "authorized generic", as the molecule's name plus the brand it copies. A
+ * claim printing "(AG)" already matches the row's own mark, and "other than the authorized generic"
+ * names the other version.
+ */
+export function authorizedGeneric(drug) {
+  if (!AUTHORIZED_WORDS.test(drug ?? '') || /\b(?:other than|not|except)(?: the| an)? authori[sz]ed/i.test(drug)) return null
+  // Read the brand once the words are gone: "(Concerta authorized generic)" copies Concerta.
+  const plain = drug.replace(new RegExp(AUTHORIZED_WORDS, 'gi'), ' ').replace(/\s+/g, ' ').replace(/\s+\)/g, ')').trim()
+  const brand = /\(\s*(?!AG\))([A-Z][A-Za-z -]+?)\s*\)/.exec(plain)?.[1] ?? null
+  return { drug: plain, brand }
+}
+
+/** Whether a row is marked (AG) and, when the claim names a brand, names that brand. */
+export const isAuthorizedGenericOf = (text, brand) =>
+  marksAuthorizedGeneric(text) && (!brand || text.toLowerCase().includes(brand.toLowerCase()))
+
+/** Only the (AG) rows of the claimed brand; unchanged when none is, so another brand's AG row decides nothing. */
+export function narrowByAuthorizedGeneric(match, brand) {
+  const marked = Object.fromEntries(Object.entries(match).map(([tier, list]) =>
+    [tier, list.filter((e) => isAuthorizedGenericOf(e.row.drug ?? '', brand))]))
+  return Object.values(marked).some((list) => list.length) ? marked : match
+}

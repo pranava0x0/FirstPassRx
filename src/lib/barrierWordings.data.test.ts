@@ -7,17 +7,9 @@
 // wording or paRequest.ts is wrong. Do not add it to the list.
 import { describe, expect, it } from 'vitest'
 import data from '../data/formulary.json'
-import type { Formulary, FormularyRecord } from '../types/formulary'
+import type { Formulary } from '../types/formulary'
 import reviewedText from './barrierWordings.reviewed.txt?raw'
-import {
-  alternativeBarrier,
-  classWideConditionalRule,
-  classWideRule,
-  conditionalPaItem,
-  coverageDenied,
-  coverageUnconfirmed,
-  preferredPaItem,
-} from './paRequest'
+import { barrierFreeNotes } from './barrierFree'
 import { wordingKey } from './wordingKey'
 
 // Uses of "only" that limit no patient: the listing's only flag, its only brand, its only role.
@@ -41,24 +33,6 @@ export function statesCondition(text: string): boolean {
   const note = text.replace(CRITERIA_PAGE, ' ')
   if (OTHER.test(note) || AGE.some((re) => re.test(note))) return true
   return /\bonly\b/i.test(PLAIN_ONLY.reduce((text, re) => text.replace(re, ' '), note))
-}
-
-/** The notes on this record that the app shows as free of PA, step therapy and conditions. */
-function barrierFreeNotes(record: FormularyRecord): { drug: string; note: string }[] {
-  if (record.verification === 'example') return []
-  const notes: { drug: string; note: string }[] = []
-  // A class-wide rule reaches every alternative, so none of them reads as barrier-free.
-  if (!classWideRule(record) && !classWideConditionalRule(record))
-    for (const alt of record.alternatives ?? [])
-      if (alt.note && !alternativeBarrier(alt.note)) notes.push({ drug: alt.drug, note: alt.note })
-  if (
-    !record.noCoveredAgent && !preferredPaItem(record) && !conditionalPaItem(record) &&
-    !coverageDenied(record) && !coverageUnconfirmed(record)
-  )
-    // The card prints the tier beside the restriction, and a tier sometimes holds the condition.
-    for (const note of [record.preferredRestriction, record.tier])
-      if (note) notes.push({ drug: record.preferredAgent.inn, note })
-  return notes
 }
 
 describe('a note that states a condition does not read as no barrier', () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeRequest, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -443,6 +443,16 @@ describe('ICD-10 suggestions', () => {
       }
     expect([...unmapped]).toEqual([])
   })
+  // Long titles as printed in icd10cm_order_2027.txt (billable flag 1).
+  it('offers clopidogrel the disease codes, then old MI, past TIA or stroke and coronary stent', () => {
+    expect(icd10For('clopidogrel', 'Clopidogrel 75 mg tablet').map((o) => [o.code, o.label])).toEqual([
+      ['I25.10', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'],
+      ['I73.9', 'Peripheral vascular disease, unspecified'],
+      ['I25.2', 'Old myocardial infarction'],
+      ['Z86.73', 'Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits'],
+      ['Z95.5', 'Presence of coronary angioplasty implant and graft'],
+    ])
+  })
   it('records which official release the list was checked against', () => {
     expect(ICD10_RELEASE.version).toMatch(/FY20\d\d/)
     expect(ICD10_RELEASE.source).toMatch(/^https:\/\/www\.cms\.gov\//)
@@ -562,7 +572,7 @@ describe('alternativeNeedsReview', () => {
     // the PA belongs to another form or to the brand, or is only a quantity limit
     'Preferred, no PA for tablets; naproxen suspension carries a PA for age 12 and older (AR edit, p.15)',
     "No PA; '#' means the brand needs PA when the generic exists",
-    'Preferred, no PA; age 6-18 (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
+    'Preferred, no PA (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
     'Covered without PA up to 2 units/day; PA above (MHDL p. 64)',
     'Tier 1 (PDF p.51); $0 copay only via exception process for primary prevention',
     'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
@@ -596,6 +606,10 @@ describe('alternativeBarrier', () => {
     expect(alternativeBarrier('Preferred; criteria apply: may be approved after failure of one preferred agent (p. 38-39, *)')).toBe('step')
     expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
     expect(alternativeBarrier('Preferred; AutoPA diagnosis criteria apply (p. 56)')).toBeUndefined()
+  })
+  it('does not read the drug a step starts with as one that needs a step', () => {
+    expect(alternativeBarrier('Covered OTC product, preferred (step product for members over 25)')).toBeUndefined()
+    expect(alternativeBarrier('Step Therapy list — covered as an allowed first-step brand option, though generic metformin is preferred for cost')).toBeUndefined()
   })
   it('names the kind of barrier', () => {
     expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
@@ -639,6 +653,35 @@ describe('classWideRule', () => {
   ])('is the pick\'s own: %s', (text) => expect(classWideRule(pick(text))).toBeUndefined())
   it('says nothing when the pick has no barrier', () =>
     expect(classWideRule(pick('Preferred, no PA required for all strengths'))).toBeUndefined())
+})
+
+describe('alternativeRequest', () => {
+  const alt = (note: string) => ({ drug: 'Other', note, sourceIds: ['a'] })
+  const open = { ...record, preferredRestriction: undefined }
+  const classWide = { ...record, preferredRestriction: 'PA required. Clinical criteria apply to all drugs in this class.' }
+  it('reads the listing\'s own note first', () =>
+    expect(alternativeRequest(classWide, alt('Tier 3, PA required'))).toEqual({
+      scope: 'own',
+      item: { drug: 'Other', outcome: 'pa', reason: 'Tier 3, PA required', sourceIds: ['a'] },
+    }))
+  it('reaches a clean listing with the class rule, citing the rule\'s source', () =>
+    expect(alternativeRequest(classWide, alt('Preferred'))).toMatchObject({ scope: 'class', item: { outcome: 'pa', sourceIds: ['x'] } }))
+  it('does not override a note that says no PA with the class rule', () => {
+    for (const note of ['Preferred, no PA (p. 4)', 'Preferred; PA not required (p.4)'])
+      expect(alternativeRequest(classWide, alt(note)), note).toBeUndefined()
+  })
+  it('keeps the class rule where "no PA" holds for some patients only', () => {
+    for (const note of ['Preferred, no PA for members under 18', 'Preferred, no PA unless the dose is high'])
+      expect(alternativeRequest(classWide, alt(note))?.scope, note).toBe('class')
+  })
+  it('reads a conditional class rule as PA for some, "no PA" note or not', () => {
+    const conditional = { ...classWide, preferredPaRequired: false, preferredPaConditional: true }
+    expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope).toBe('some')
+  })
+  it('marks a requirement only some patients meet', () =>
+    expect(alternativeRequest(open, alt('Preferred, no PA at 18 and older (PA under 18)'))?.scope).toBe('some'))
+  it('asks for nothing on a listing with no requirement', () =>
+    expect(alternativeRequest(open, alt('Preferred, no PA'))).toBeUndefined())
 })
 
 describe('preferredOutcome', () => {
@@ -795,5 +838,29 @@ describe('a preferred product', () => {
       }),
     )
     expect(wrong).toEqual([])
+  })
+})
+
+describe('preferredAlternatives leaves out what a note does not make preferred', () => {
+  const tresiba = () => {
+    const record = (data as unknown as Formulary).guides
+      .find((g) => g.id === 'il-diabetes')!.records.find((r) => r.payerId === 'il-medicaid' && r.classId === 'insulin')!
+    return preferredAlternatives(record, record.paRequired.find((p) => p.drug.startsWith('Tresiba'))!)
+  }
+
+  it('a Tresiba appeal on Illinois Medicaid names the U-500 KwikPen and not the unconfirmed vial', () => {
+    expect(tresiba()).toContain('Humulin R U-500 KwikPen')
+    expect(tresiba()).not.toContain('Humulin R U-500 vial')
+  })
+
+  it.each([
+    'Covered without PA (no preferred designation printed)',
+    'Listed; no PA or preferred status printed (PDL p. 33)',
+    'No requirements. The state list does not rank it preferred (PDL p.48).',
+    'Tier 4, QL, no PA; higher tier than the preferred generic',
+    'Brand; no PA when written as such, because the equivalent generic is preferred',
+  ])('"%s"', (note) => {
+    const record = { preferredAgent: { inn: 'A' }, alternatives: [{ drug: 'B', note, sourceIds: [] }], paRequired: [] }
+    expect(preferredAlternatives(record as unknown as FormularyRecord, { drug: 'C' } as PaItem)).toEqual(['A'])
   })
 })

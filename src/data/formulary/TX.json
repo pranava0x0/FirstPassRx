@@ -756,7 +756,7 @@
             "sigShort": "2 puffs q4-6h PRN",
             "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 36).",
+          "preferredRestriction": "The PDL prints a Clinical PA (Duplicate Therapy) on this class, preferred agents included (PDL page 36). It is refused when 2 different short-acting beta agonists overlap for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
           "boglActive": true,
           "boglNote": "Plan lists brand Ventolin HFA as preferred; generic albuterol HFA is listed as not preferred (PA required, page 36). AB-rated generic status is from FDA listing knowledge, not stated in this document.",
           "tier": "Preferred",
@@ -764,23 +764,26 @@
           "alternatives": [
             {
               "drug": "Xopenex HFA (levalbuterol)",
-              "note": "Preferred, no PA (page 36)",
+              "note": "Preferred (page 36). PA only for duplicate therapy with another short-acting beta agonist (Duplicate Therapy criteria p.9 and p.39)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             },
             {
               "drug": "Albuterol inhalation solution",
-              "note": "Preferred, no PA (page 36)",
+              "note": "Preferred (page 36). PA only for duplicate therapy with another short-acting beta agonist (Duplicate Therapy criteria p.9 and p.39)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             },
             {
               "drug": "Albuterol syrup",
-              "note": "Preferred, no PA (page 36)",
+              "note": "Preferred, no PA (page 36); not in the Duplicate Therapy drug table (p.39)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             }
           ],
@@ -873,18 +876,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL page 36 (Bronchodilators, beta agonist; short-acting inhalers). Preferred vs non-preferred assigned by column position. Strength and sig are standard label dosing, not printed on the PDL. Long-acting beta agonists (Serevent, Brovana, Perforomist, Striverdi) excluded from the SABA class.",
+          "verificationNote": "Read PDL page 36 (Bronchodilators, beta agonist; short-acting inhalers). Preferred vs non-preferred assigned by column position. Strength and sig are standard label dosing, not printed on the PDL. Long-acting beta agonists (Serevent, Brovana, Perforomist, Striverdi) excluded from the SABA class. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 3 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (SABA checks SABA); albuterol HFA on p.39. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"] [2026-12-24: albuterol syrup is not on the SABA drug table (p.39), so its listing reads no PA.]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "ics",
@@ -897,7 +904,7 @@
             "sigShort": "2 puffs BID",
             "plainSig": "A daily steroid inhaler that calms airway inflammation."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42).",
+          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42). It is refused when an inhaled corticosteroid overlaps a different ICS, ICS/LABA or triple inhaler for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.10).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
@@ -905,42 +912,42 @@
           "alternatives": [
             {
               "drug": "Qvar (beclomethasone)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Pulmicort Flexhaler (budesonide)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Arnuity Ellipta (fluticasone furoate)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Asmanex HFA (mometasone)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Asmanex (mometasone)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Budesonide respules",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
@@ -1035,18 +1042,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pages 42-43 (Glucocorticoids, inhaled). Preferred 'fluticasone HFA' is the generic fluticasone propionate HFA. Strength and sig are standard label dosing, not on the PDL.",
+          "verificationNote": "Read PDL pages 42-43 (Glucocorticoids, inhaled). Preferred 'fluticasone HFA' is the generic fluticasone propionate HFA. Strength and sig are standard label dosing, not on the PDL. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 6 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.10 (ICS checks ICS, ICS/LABA, ICS/LABA/AM); fluticasone HFA on p.45. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "icslaba",
@@ -1059,7 +1070,7 @@
             "sigShort": "2 puffs BID",
             "plainSig": "Two puffs twice a day; rinse your mouth after."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42).",
+          "preferredRestriction": "The PDL prints a Clinical PA (Duplicate Therapy) on this class, preferred agents included (PDL page 42). It is refused when an ICS/LABA overlaps a different ICS/LABA, triple inhaler, ICS, LABA or LABA/anticholinergic for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
           "boglActive": true,
           "boglNote": "Plan lists brand Symbicort (MDI) as preferred; generic budesonide-formoterol and Breyna (budesonide/formoterol) are listed as not preferred (PA required, page 43). The AB-rated same-MDI generic relationship is from FDA listing knowledge, not stated in this document.",
           "tier": "Preferred",
@@ -1067,30 +1078,34 @@
           "alternatives": [
             {
               "drug": "Advair (fluticasone/salmeterol)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             },
             {
               "drug": "Breo Ellipta (fluticasone/vilanterol)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             },
             {
               "drug": "Dulera (mometasone/formoterol)",
-              "note": "Preferred, no PA (page 43)",
+              "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             },
             {
               "drug": "Airsupra (albuterol/budesonide)",
-              "note": "Preferred, no PA (page 43). Rescue combination, not a maintenance ICS/LABA",
+              "note": "Preferred, no PA (page 43). Rescue combination, not a maintenance ICS/LABA; the Duplicate Therapy drug tables do not list it",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             }
           ],
@@ -1216,18 +1231,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pages 42-43. Column positions on page 43 confirmed Symbicort, Advair, Breo, Dulera, Airsupra as preferred and Breyna, AirDuo, Wixela, Breztri, Trelegy as not preferred. Triple-therapy products are listed as not preferred but are outside the strict ICS/LABA definition; they are kept so the barrier is visible. Strength and sig are standard label dosing.",
+          "verificationNote": "Read PDL pages 42-43. Column positions on page 43 confirmed Symbicort, Advair, Breo, Dulera, Airsupra as preferred and Breyna, AirDuo, Wixela, Breztri, Trelegy as not preferred. Triple-therapy products are listed as not preferred but are outside the strict ICS/LABA definition; they are kept so the barrier is visible. Strength and sig are standard label dosing. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (ICS/LABA row); budesonide-formoterol on p.41, Symbicort on p.42. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"] [2026-12-24: Airsupra is on none of the edit's drug tables, so its listing reads no PA.]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "lama",
@@ -1240,7 +1259,7 @@
             "sigShort": "1 cap inh QD",
             "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 38).",
+          "preferredRestriction": "No PA for tiotropium. The PDL names a Duplicate Therapy edit for COPD agents (PDL page 38); the drug tables of that edit (9/30/2026) list no tiotropium.",
           "boglActive": false,
           "boglNote": "Plan lists brand Spiriva HandiHaler as preferred. The generic tiotropium is not on this PDL, so no brand-over-generic preference is shown here. A generic tiotropium HandiHaler capsule exists in the market (FDA listing knowledge, not in this document), so verify before treating as BOGL.",
           "tier": "Preferred",
@@ -1255,9 +1274,10 @@
             },
             {
               "drug": "Anoro Ellipta (umeclidinium/vilanterol)",
-              "note": "Preferred, no PA (page 38). LAMA/LABA combination, not single-agent LAMA",
+              "note": "Preferred (page 38). LAMA/LABA combination, not single-agent LAMA. PA only for duplicate therapy with another long-acting bronchodilator or ICS/LABA (Duplicate Therapy criteria p.10 and p.46)",
               "sourceIds": [
-                "tx-medicaid-newtopics-2026-10"
+                "tx-medicaid-newtopics-2026-10",
+                "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
               ]
             }
           ],
@@ -1333,18 +1353,21 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL page 38 (COPD agents, anticholinergics). Atrovent HFA and ipratropium (short-acting antimuscarinics) are preferred but are not LAMAs, so they are excluded from this class. Tiotropium Respimat is a proprietary soft-mist device with no AB-rated generic per general knowledge.",
+          "verificationNote": "Read PDL page 38 (COPD agents, anticholinergics). Atrovent HFA and ipratropium (short-acting antimuscarinics) are preferred but are not LAMAs, so they are excluded from this class. Tiotropium Respimat is a proprietary soft-mist device with no AB-rated generic per general knowledge. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 2 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: the class table (pp.9-10) has SABA, LABA, ICS/LABA, ICS/LABA/AM, ICS and LABA/AM but no single anticholinergic, and no drug table in the 85 pages names tiotropium or Spiriva. LABA/AM products are listed (p.46).]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false
         },
         {
           "classId": "saba",
@@ -1847,6 +1870,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-10-21",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -2870,7 +2902,7 @@
             "sigShort": "10 mg QD",
             "plainSig": "One pill a day."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 15).",
+          "preferredRestriction": "No PA for lisinopril. The PDL names a Duplicate Therapy edit for angiotensin modulators (PDL page 15); that edit checks ARBs there (9/30/2026, p.9), and its drug tables list no lisinopril without HCTZ (p.49).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
@@ -3090,18 +3122,21 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pages 15-16 (ACE inhibitors). Lisinopril is listed as preferred (generic). Strength and sig are standard label dosing. ARB and combination products are outside this class.",
+          "verificationNote": "Read PDL pages 15-16 (ACE inhibitors). Lisinopril is listed as preferred (generic). Strength and sig are standard label dosing. ARB and combination products are outside this class. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 8 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: \"Angiotensin Modulators\" has the trigger drug ARB, checking for ARB (p.9); no ACE inhibitor class, and lisinopril, enalapril and benazepril appear only as HCTZ combinations in the thiazide diuretic table (pp.47-49).]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false
         },
         {
           "classId": "ace-inhibitor",
@@ -3364,6 +3399,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-10-21",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -4963,7 +5007,7 @@
             "sigShort": "400 mg q6-8h PRN w/ food",
             "plainSig": "A pain and swelling pill, taken with food when needed."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 61-62).",
+          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 61-62). It is refused when an NSAID overlaps a different NSAID or a COX-2 inhibitor for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.10).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred",
@@ -4971,28 +5015,28 @@
           "alternatives": [
             {
               "drug": "Naproxen tablets",
-              "note": "Preferred, no PA (page 61)",
+              "note": "Preferred (page 61)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Naproxen EC",
-              "note": "Preferred, no PA (page 61)",
+              "note": "Preferred (page 61)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Diclofenac potassium tablets",
-              "note": "Preferred, no PA (page 61)",
+              "note": "Preferred (page 61)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Diclofenac sodium",
-              "note": "Preferred, no PA (page 61)",
+              "note": "Preferred (page 61)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
@@ -5505,18 +5549,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pages 61-62 (Non-narcotic analgesics, NSAIDs). Oral NSAIDs only; topical diclofenac, NSAID/GI protectant combinations (Arthrotec, Vimovo, ibuprofen/famotidine) and rectal indomethacin are excluded. Ibuprofen is listed without a strength; standard label dosing is shown. Duplicate Therapy and Cox II clinical PAs apply to the class. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+          "verificationNote": "Read PDL pages 61-62 (Non-narcotic analgesics, NSAIDs). Oral NSAIDs only; topical diclofenac, NSAID/GI protectant combinations (Arthrotec, Vimovo, ibuprofen/famotidine) and rectal indomethacin are excluded. Ibuprofen is listed without a strength; standard label dosing is shown. Duplicate Therapy and Cox II clinical PAs apply to the class. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.10 (NSAIDs check NSAIDs and COX-2 inhibitors); ibuprofen on p.63. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "nsaid-oral",
@@ -5783,6 +5831,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-10-21",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -6846,7 +6903,7 @@
             "sigShort": "150 mg BID",
             "plainSig": "One capsule twice a day, swallowed whole."
           },
-          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 19).",
+          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 19). It is refused when 2 different anticoagulants overlap for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
           "boglActive": false,
           "boglNote": "Generic dabigatran is preferred and brand Pradaxa capsules/pellet pack is not, so the plan does not prefer brand over generic here. No BOGL flag.",
           "tier": "Preferred",
@@ -6854,28 +6911,28 @@
           "alternatives": [
             {
               "drug": "Eliquis (apixaban) tablets",
-              "note": "Preferred, no PA (page 19)",
+              "note": "Preferred (page 19)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Eliquis (apixaban) tablet suspension",
-              "note": "Preferred, no PA (page 19)",
+              "note": "Preferred (page 19)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Xarelto (rivaroxaban) tablets, Dosepak, suspension",
-              "note": "Preferred, no PA (page 19)",
+              "note": "Preferred (page 19)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Jantoven (warfarin)",
-              "note": "Preferred, no PA (page 19). Vitamin K antagonist, not a DOAC",
+              "note": "Preferred (page 19). Vitamin K antagonist, not a DOAC",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
@@ -6953,18 +7010,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs.",
+          "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (anticoagulant checks anticoagulant); dabigatran on p.12. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "doac-anticoagulant",
@@ -7189,6 +7250,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-10-21",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -8601,42 +8671,42 @@
             "sigShort": "10-80 mg QD",
             "plainSig": "One pill a day, at any time of day."
           },
-          "preferredRestriction": "Clinical PA 'Duplicate Therapy' applies to all drugs in the statin class (page 58), so preferred status does not waive it. Confirm with the plan.",
+          "preferredRestriction": "Clinical PA 'Duplicate Therapy' applies to all drugs in the statin class (page 58). It is refused when a statin overlaps a statin combination product for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.10).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred on PDL (no tier stated)",
           "alternatives": [
             {
               "drug": "Rosuvastatin (generic)",
-              "note": "Preferred generic, no PA (page 58)",
+              "note": "Preferred generic (page 58)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Simvastatin (generic)",
-              "note": "Preferred generic, no PA (page 58)",
+              "note": "Preferred generic (page 58)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Pravastatin (generic)",
-              "note": "Preferred generic, no PA (page 58)",
+              "note": "Preferred generic (page 58)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "Lovastatin (generic)",
-              "note": "Preferred generic, no PA (page 58)",
+              "note": "Preferred generic (page 58)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
             },
             {
               "drug": "LIPITOR (atorvastatin) brand",
-              "note": "Preferred brand, no PA (page 58)",
+              "note": "Preferred brand (page 58)",
               "sourceIds": [
                 "tx-medicaid-newtopics-2026-10"
               ]
@@ -8902,18 +8972,22 @@
           "stepTherapy": null,
           "noCoveredAgent": false,
           "verification": "verified",
-          "verificationNote": "Read PDL p.58 (lipotropics, statins; statin PA criteria listed above the table: treatment failure with at least two preferred drugs for 120+ days combined, contraindication, allergic reaction, stage-four cancer, duplicate therapy, or no preferred option in class). Preferred statins with no PA: atorvastatin, LIPITOR, lovastatin, pravastatin, rosuvastatin, simvastatin. Preferred pick is generic atorvastatin (judgment call on cost and volume; PDL states no tiers). All statin combinations (CADUET, VYTORIN, and generics) are non-preferred. Roszet is not on the PDL and is not inferred excluded. [Sonnet check 2026-10-21: PDL p.58 states the 'Duplicate Therapy' clinical PA applies to all drugs in the statin class; added to preferredRestriction.] [Strength 2026-11-04: list names no strength (\"standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+          "verificationNote": "Read PDL p.58 (lipotropics, statins; statin PA criteria listed above the table: treatment failure with at least two preferred drugs for 120+ days combined, contraindication, allergic reaction, stage-four cancer, duplicate therapy, or no preferred option in class). Preferred statins with no PA: atorvastatin, LIPITOR, lovastatin, pravastatin, rosuvastatin, simvastatin. Preferred pick is generic atorvastatin (judgment call on cost and volume; PDL states no tiers). All statin combinations (CADUET, VYTORIN, and generics) are non-preferred. Roszet is not on the PDL and is not inferred excluded. [Sonnet check 2026-10-21: PDL p.58 states the 'Duplicate Therapy' clinical PA applies to all drugs in the statin class; added to preferredRestriction.] [Strength 2026-11-04: list names no strength (\"standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 5 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.10 (statins check statin combos); atorvastatin on p.68. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-21",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "ezetimibe",
@@ -9468,6 +9542,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-10-21",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -17710,49 +17793,49 @@
           "alternatives": [
             {
               "drug": "APAP/codeine (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Oxycodone/APAP tablets (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Oxycodone tablets (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Morphine tablets (generic, IR)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Hydromorphone tablets (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Tramadol 50 mg (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Tramadol/APAP tablets (generic)",
-              "note": "Preferred generic, no PA (p.14)",
+              "note": "Preferred generic (p.14)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
@@ -18000,7 +18083,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Pick read directly from the Analgesics, Narcotics Short Acting table (p.14): hydrocodone/APAP is a preferred generic, no PA printed for preferred agents. Partial because the class-wide Opioid Policy Criteria (p.13) apply to all drugs in the class and the criteria text was not opened. The PDL prints no quantity or day-supply limit. Tramadol 50 mg is preferred while tramadol 25/75/100 mg is non-preferred (p.14). Strength and sig are standard label dosing, not printed on the PDL. Combination products outside the class description (hydrocodone/ibuprofen, butalbital, carisoprodol/codeine) omitted.",
+          "verificationNote": "Pick read directly from the Analgesics, Narcotics Short Acting table (p.14): hydrocodone/APAP is a preferred generic, no PA printed for preferred agents. Partial because the class-wide Opioid Policy Criteria (p.13) apply to all drugs in the class and the criteria text was not opened. The PDL prints no quantity or day-supply limit. Tramadol 50 mg is preferred while tramadol 25/75/100 mg is non-preferred (p.14). Strength and sig are standard label dosing, not printed on the PDL. Combination products outside the class description (hydrocodone/ibuprofen, butalbital, carisoprodol/codeine) omitted. [Audit 2026-12-24: dropped \"no PA\" from 7 listings the class rule covers]",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
           ],
@@ -19105,28 +19188,28 @@
           "alternatives": [
             {
               "drug": "ANDROGEL (testosterone) pump",
-              "note": "Preferred brand, no PA (p.15)",
+              "note": "Preferred brand (p.15)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "TESTIM (testosterone)",
-              "note": "Preferred brand, no PA (p.15)",
+              "note": "Preferred brand (p.15)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Testosterone gel packet (generic, Androgel 1% packet, Vogelxo)",
-              "note": "Preferred generic, no PA (p.15)",
+              "note": "Preferred generic (p.15)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
             },
             {
               "drug": "Testosterone gel tube (Testim, Vogelxo)",
-              "note": "Preferred, no PA (p.15)",
+              "note": "Preferred (p.15)",
               "sourceIds": [
                 "tx-medicaid-next11-2026-10"
               ]
@@ -19204,7 +19287,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Partial. Only topical testosterone appears on the PDL (Androgenic Agents, Topical, p.14-15). Injectables (cypionate, enanthate, Xyosted, Aveed), Androderm patch, oral undecanoate (Jatenzo, Tlando, Kyzatrex) and Testopel pellets are not printed anywhere in the PDL, so they are not claimed as covered or excluded. Pick and status read directly from p.15. The Androgenic Agents and Hormonal Therapy clinical criteria are printed as applying to all drugs in the class (p.14); criteria text not opened. Pump strength is not printed. [Sonnet check 2026-10-27: chosen pick is the topical gel because it is the only preferred product. Testosterone cypionate/enanthate injections, the most common generic, are not on the PDL (formulary coverage to confirm), not claimed either way.]",
+          "verificationNote": "Partial. Only topical testosterone appears on the PDL (Androgenic Agents, Topical, p.14-15). Injectables (cypionate, enanthate, Xyosted, Aveed), Androderm patch, oral undecanoate (Jatenzo, Tlando, Kyzatrex) and Testopel pellets are not printed anywhere in the PDL, so they are not claimed as covered or excluded. Pick and status read directly from p.15. The Androgenic Agents and Hormonal Therapy clinical criteria are printed as applying to all drugs in the class (p.14); criteria text not opened. Pump strength is not printed. [Sonnet check 2026-10-27: chosen pick is the topical gel because it is the only preferred product. Testosterone cypionate/enanthate injections, the most common generic, are not on the PDL (formulary coverage to confirm), not claimed either way.] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers]",
           "sourceIds": [
             "tx-medicaid-next11-2026-10"
           ],
@@ -20187,7 +20270,7 @@
             "sigShort": "50 mg QD",
             "plainSig": "One pill a day for blood pressure."
           },
-          "preferredRestriction": "A Duplicate Therapy clinical PA is printed for the angiotensin modulator section (PDL p.15), which contains the ARB single agents; the criteria are in the linked DUR document. Applicability to single-agent losartan is a judgment call.",
+          "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 15). It is refused when 2 different ARBs overlap for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
           "boglActive": false,
           "boglNote": null,
           "tier": "Preferred on PDL (no tier stated)",
@@ -20355,18 +20438,22 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read from PDL pp.15-16 (Angiotensin Modulators; ARBs). Losartan generic is preferred and is the lowest-barrier pick. Restriction is a judgment call on the duplicate-therapy clinical PA block printed on p.15. Thiazide combination ARB products are listed as alternatives only, per the class description.",
+          "verificationNote": "Read from PDL pp.15-16 (Angiotensin Modulators; ARBs). Losartan generic is preferred and is the lowest-barrier pick. Restriction is a judgment call on the duplicate-therapy clinical PA block printed on p.15. Thiazide combination ARB products are listed as alternatives only, per the class description. [2026-12-24: Duplicate Therapy criteria read: p.9 (ARB checks ARB); losartan on p.20. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
           "sourceIds": [
-            "tx-medicaid-next11-2026-10"
+            "tx-medicaid-next11-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
           "coverageSourceIds": [
             "tx-medicaid-next11-2026-10"
           ],
           "restrictionSourceIds": [
-            "tx-medicaid-next11-2026-10"
+            "tx-medicaid-next11-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ],
-          "lastReviewed": "2026-10-27",
-          "payerId": "tx-medicaid"
+          "lastReviewed": "2026-12-24",
+          "payerId": "tx-medicaid",
+          "preferredPaConditional": true,
+          "preferredPaRequired": false
         },
         {
           "classId": "ccb",
@@ -21719,6 +21806,15 @@
           "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
           "accessed": "2026-11-02",
           "effectiveDate": "2026-07-24"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+          "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+          "publisher": "Texas Prior Authorization Program (Acentra Health)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-09-30"
         }
       ],
       "glossary": [
@@ -22812,42 +22908,42 @@
           "alternatives": [
             {
               "drug": "Pantoprazole sodium (tablet)",
-              "note": "Preferred, no PA (PDL p. 82)",
+              "note": "Preferred (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
             },
             {
               "drug": "PROTONIX (pantoprazole) tablets",
-              "note": "Preferred brand, no PA (PDL p. 82)",
+              "note": "Preferred brand (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
             },
             {
               "drug": "PROTONIX (pantoprazole) suspension",
-              "note": "Preferred brand, no PA (PDL p. 82)",
+              "note": "Preferred brand (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
             },
             {
               "drug": "NEXIUM (esomeprazole) suspension packet",
-              "note": "Preferred brand, no PA (PDL p. 82)",
+              "note": "Preferred brand (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
             },
             {
               "drug": "PREVACID (lansoprazole) OTC",
-              "note": "Preferred brand, no PA (PDL p. 82)",
+              "note": "Preferred brand (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
             },
             {
               "drug": "ZEGERID (omeprazole/sodium bicarbonate)",
-              "note": "Preferred brand, no PA (PDL p. 82)",
+              "note": "Preferred brand (PDL p. 82)",
               "sourceIds": [
                 "tx-medicaid-pdl-2026-07"
               ]
@@ -22937,7 +23033,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL p.81-82 by x-position. Preferred: 'omeprazole RX', pantoprazole tablets, PROTONIX tablets and suspension, NEXIUM suspension packet, PREVACID OTC, ZEGERID. Non-preferred: DEXILANT, KONVOMEP, lansoprazole, PREVACID RX, NEXIUM capsules, esomeprazole, rabeprazole, PRILOSEC suspension, omeprazole/sodium bicarbonate, dexlansoprazole. Judgment: PDL prints 'omeprazole RX' with no form, so the DR capsule is assumed. p.81 has a clinical PA block ('treatment failure after no less than a 30-day trial of each preferred drug', 'applies to all drugs in the class: Proton Pump Inhibitor'). Read as reaching only non-preferred PPIs, since PDL p.2 says preferred drugs need no PA unless a clinical PA is attached to the drug. Not confirmed. [Sonnet check 2026-11-14: p.81 reads 'The following Clinical Prior Authorization applies to all drugs in the class: Proton Pump Inhibitor'; the left-hand '30-day trial of each preferred drug' list is the non-preferred route. PDL p.2-3 say clinical PA can attach to preferred drugs, so the block is recorded as a restriction on the pick instead of being read as non-preferred only. Linked criteria not read; confirm against the PPI clinical PA. Omeprazole/pantoprazole/Zegerid etc. preferred cols re-read by x on p.82: match.]",
+          "verificationNote": "Read PDL p.81-82 by x-position. Preferred: 'omeprazole RX', pantoprazole tablets, PROTONIX tablets and suspension, NEXIUM suspension packet, PREVACID OTC, ZEGERID. Non-preferred: DEXILANT, KONVOMEP, lansoprazole, PREVACID RX, NEXIUM capsules, esomeprazole, rabeprazole, PRILOSEC suspension, omeprazole/sodium bicarbonate, dexlansoprazole. Judgment: PDL prints 'omeprazole RX' with no form, so the DR capsule is assumed. p.81 has a clinical PA block ('treatment failure after no less than a 30-day trial of each preferred drug', 'applies to all drugs in the class: Proton Pump Inhibitor'). Read as reaching only non-preferred PPIs, since PDL p.2 says preferred drugs need no PA unless a clinical PA is attached to the drug. Not confirmed. [Sonnet check 2026-11-14: p.81 reads 'The following Clinical Prior Authorization applies to all drugs in the class: Proton Pump Inhibitor'; the left-hand '30-day trial of each preferred drug' list is the non-preferred route. PDL p.2-3 say clinical PA can attach to preferred drugs, so the block is recorded as a restriction on the pick instead of being read as non-preferred only. Linked criteria not read; confirm against the PPI clinical PA. Omeprazole/pantoprazole/Zegerid etc. preferred cols re-read by x on p.82: match.] [Audit 2026-12-24: dropped \"no PA\" from 6 listings the class rule covers]",
           "sourceIds": [
             "tx-medicaid-pdl-2026-07"
           ],
@@ -27945,8 +28041,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -28002,8 +28098,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -28034,8 +28130,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -28790,8 +28886,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -28822,8 +28918,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -28872,8 +28968,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -29417,7 +29513,7 @@
           "name": "Secretagogues for CIC and IBS-C",
           "shortName": "Secretagogue",
           "plainName": "Prescription constipation pill",
-          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Naloxegol, naldemedine and methylnaltrexone, for opioid-induced constipation, are in their own class.",
           "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
           "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
           "sourceIds": [
@@ -29435,6 +29531,21 @@
           "indication": "Chronic idiopathic constipation",
           "sourceIds": [
             "tx-medicaid-ssris-source-2026-08"
+          ]
+        },
+        {
+          "id": "constipation-opioid",
+          "name": "Peripheral opioid antagonists for opioid-induced constipation",
+          "shortName": "Opioid constipation",
+          "plainName": "Medicine for constipation from opioids",
+          "description": "Naloxegol (Movantik), naldemedine (Symproic) and methylnaltrexone (Relistor), approved for opioid-induced constipation in adults. Lubiprostone, also used for it, is in the secretagogue class.",
+          "plainDescription": "A medicine that stops opioids from slowing the bowel, without blocking pain relief.",
+          "indication": "Opioid-induced constipation in adults",
+          "sourceIds": [
+            "dailymed-movantik",
+            "dailymed-symproic",
+            "dailymed-relistor",
+            "dailymed-amitiza"
           ]
         }
       ],
@@ -29787,6 +29898,145 @@
           "lastReviewed": "2026-12-23",
           "noCoveredAgent": true,
           "payerId": "humana-premier-rx-pdp"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Clinical prior authorization (GI Motility) applies to all drugs in the class (PDF p.42)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Preferred",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Clinical prior authorization (GI Motility) applies to all drugs in the class (PDF p.42)",
+              "sourceIds": [
+                "tx-medicaid-ssris-source-2026-08",
+                "tx-medicaid-pa-criteria-hcv-daa-2026-11"
+              ],
+              "planPreferred": true
+            },
+            {
+              "drug": "Relistor injection (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "PA: a failed 30-day trial of at least one preferred agent, OTC motility agents counted (PDL criteria guide PDF p.284), plus the clinical PA (PDF p.42)",
+              "sourceIds": [
+                "tx-medicaid-ssris-source-2026-08",
+                "tx-medicaid-pa-criteria-hcv-daa-2026-11"
+              ]
+            },
+            {
+              "drug": "Relistor tablet (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "PA: a failed 30-day trial of at least one preferred agent, OTC motility agents counted (PDL criteria guide PDF p.284), plus the clinical PA (PDF p.42)",
+              "sourceIds": [
+                "tx-medicaid-ssris-source-2026-08",
+                "tx-medicaid-pa-criteria-hcv-daa-2026-11"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.42 as an image and criteria guide p.284: Movantik and Symproic are preferred; Relistor injection and oral are not. The clinical PA criteria were not read. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "tx-medicaid-ssris-source-2026-08",
+            "tx-medicaid-pa-criteria-hcv-daa-2026-11",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "tx-medicaid-ssris-source-2026-08",
+            "tx-medicaid-pa-criteria-hcv-daa-2026-11"
+          ],
+          "restrictionSourceIds": [
+            "tx-medicaid-ssris-source-2026-08",
+            "tx-medicaid-pa-criteria-hcv-daa-2026-11"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "tx-medicaid"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Quantity limit: 30 tablets per 30 days (PDF p.53)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "P (preferred brand)",
+          "alternatives": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "note": "Preferred brand, 30 per 30 days (PDF p.53)",
+              "sourceIds": [
+                "bcbs-tx-commercial-ssris-source-2026-08"
+              ]
+            }
+          ],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.53 and the tier legend on p.3: Movantik and Symproic are preferred brands with quantity limits. Relistor is not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ],
+          "restrictionSourceIds": [
+            "bcbs-tx-commercial-ssris-source-2026-08"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "bcbs-tx-commercial"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Quantity limit: 30 tablets per 30 days (PDF p.59)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 3",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.59: Movantik is Tier 3 with a quantity limit. Relistor and Symproic are not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "humana-premier-rx-pdp-ssris-source-2026-08",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "humana-premier-rx-pdp-ssris-source-2026-08"
+          ],
+          "restrictionSourceIds": [
+            "humana-premier-rx-pdp-ssris-source-2026-08"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "humana-premier-rx-pdp"
         }
       ],
       "references": [
@@ -29856,6 +30106,39 @@
           "type": "gov",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f19e4ed-c90a-4330-a7fa-bf911aa98f09",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-movantik",
+          "label": "DailyMed: Movantik (naloxegol) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28596788-b73f-4247-85fc-3105f51fff5a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-symproic",
+          "label": "DailyMed: Symproic (naldemedine) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1a1256c-a1eb-4abe-ab1e-30e4711afd16",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-relistor",
+          "label": "DailyMed: Relistor (methylnaltrexone) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "tx-medicaid-pa-criteria-hcv-daa-2026-11",
+          "label": "Texas Prior Authorization Program PDL Criteria Guide, effective July 24, 2026: GI Motility, Chronic (PDF p.284)",
+          "publisher": "Texas HHSC Prior Authorization Program (Acentra Health; Gainwell PA system)",
+          "type": "gov",
+          "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
+          "accessed": "2026-11-02",
+          "effectiveDate": "2026-07-24"
         }
       ],
       "glossary": [
@@ -29878,6 +30161,11 @@
           "term": "IBS-C",
           "short": "Irritable bowel syndrome with constipation",
           "definition": "Belly pain that comes with hard or infrequent stools."
+        },
+        {
+          "term": "Opioid-induced constipation (OIC)",
+          "short": "Constipation caused by opioid pain medicine",
+          "definition": "Constipation that starts or gets worse while taking an opioid."
         }
       ]
     }

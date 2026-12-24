@@ -608,8 +608,8 @@
       "tier": "Preferred on the Virginia PDL",
       "alternatives": [
         {
-          "drug": "Vancomycin oral solution reconstituted (Firvanq)",
-          "note": "Preferred on the Virginia PDL (10/1/2026, p.55); no service authorization required.",
+          "drug": "Vancomycin for reconstitution oral solution kit (generic of Firvanq)",
+          "note": "Preferred on the Virginia PDL (10/1/2026, p.55); no service authorization required. Write the generic kit: the same page lists brand Firvanq solution and ready-made vancomycin solution as not preferred.",
           "sourceIds": [
             "va-antibiotics-va-pdl-criteria-2026-10-01"
           ]
@@ -622,10 +622,19 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Firvanq (brand vancomycin oral solution)",
+          "outcome": "pa",
+          "reason": "Service authorization required (Virginia PDL 10/1/2026, p.55). The preferred form is the generic reconstitution kit.",
+          "sourceIds": [
+            "va-antibiotics-va-pdl-criteria-2026-10-01"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL p.33 (Anti-infective misc. and glycopeptides). Vancomycin HCl oral capsule (reference Vancocin) listed with no flags, used as the pick. Vancomycin oral solution (Firvanq) listed with no flags. Dificid (fidaxomicin) and Vowst are not on the PDL text; no status recorded for them. Rebyota and bezlotoxumab are provider-administered and outside this class. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Read PDL p.33 (Anti-infective misc. and glycopeptides). Vancomycin HCl oral capsule (reference Vancocin) listed with no flags, used as the pick. Vancomycin oral solution (Firvanq) listed with no flags. Dificid (fidaxomicin) and Vowst are not on the PDL text; no status recorded for them. Rebyota and bezlotoxumab are provider-administered and outside this class. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: p.55 prints brand Firvanq solution as not preferred and the generic reconstitution kit as preferred]",
       "sourceIds": [
         "va-antibiotics-va-pdl-criteria-2026-10-01"
       ],
@@ -3238,7 +3247,7 @@
       ],
       "paRequired": [
         {
-          "drug": "Erythromycin ethylsuccinate (oral suspension for reconstitution)",
+          "drug": "Erythromycin ethylsuccinate oral suspension for reconstitution",
           "outcome": "pa",
           "reason": "PA for age 18 and older; Tier 2 (PDF p.16)",
           "sourceIds": [

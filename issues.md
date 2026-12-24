@@ -2,6 +2,23 @@
 
 Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
 
+- **2026-12-24 · Texas lisinopril and tiotropium cards read "PA for some" from an edit's name · Fixed.**
+  Data bug. The PDL names "Duplicate Therapy" on the whole section; the edit's criteria (9/30/2026)
+  have no ACE inhibitor or single anticholinergic class. Losartan read full PA from the same name and
+  is now "PA for some". No general test: read the criteria before a status follows an edit's name.
+
+- **2026-12-24 · Result card gave no badge or request on a gated alternative · Fixed.** Code bug. The
+  card read only `paRequired`; the lookup and map views read each alternative's note. All three now ask
+  `alternativeRequest` in `paRequest.ts`. Tests: `PrescribeOptions.test.tsx`, `paRequest.test.ts`.
+
+- **2026-12-24 · Card asked for brand Reclast where the policy requires the generic · Fixed.** Data bug,
+  Meridian Illinois (CP.PHAR.59 p.2). Test: `requiredBrand.data.test.ts`.
+
+- **2026-12-24 · Stale or wrong brand-required flags · Fixed.** Data bugs: Molina Illinois called the
+  generic Advair Diskus free (October list p.47 says PA); NY Excellus insulin and two BCBS Texas cells
+  set the flag where the generic fills without PA; TennCare budesonide-formoterol lacked it; MassHealth
+  insulin asked for brand Humalog. No general test: each was read on the plan's page.
+
 - **2026-12-22 · Across-states entry renamed each time a state landed · Fixed.** Code bug.
   `split-formulary.mjs` named a product by its most-listed spelling, counted per record, so every
   new state that reused the UnitedHealthcare and Humana picks moved Dovato to a national list's
@@ -223,7 +240,8 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   Non-Preferred read "no PA flag" and showed as unrestricted; the Virginia PDL p.1 requires a service
   authorization for non-preferred drugs. Notes corrected; Farxiga, insulin lispro, Pulmicort
   suspension and progesterone left as the statewide list files them preferred. Data bug.
-- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side.** Pinned v37 gives the
+- **2026-11-29 · Aetna VA JSON contradictions · Open, source-side (checked 2026-12-23, v38).** Since commit 231bedc4 the
+  reader keeps both readings and marks the rows holding either NDC for review. As first filed: pinned v37 gives the
   same dapagliflozin NDCs 33342058607 / 33342058507 incompatible preferred and QL statuses.
   The new reader refuses these bytes rather than deleting a variant. Keep unreviewed until a
   corrected publisher edition is obtained and pins deliberately updated. Evidence/stop rule:

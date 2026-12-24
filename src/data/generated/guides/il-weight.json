@@ -9,18 +9,18 @@
   "unitNoun": "medication",
   "tagline": "",
   "dataStatus": "mixed",
-  "lastUpdated": "2026-10-21",
+  "lastUpdated": "2026-12-24",
   "capturedAt": "2026-10-21",
   "payers": [
     {
       "id": "il-medicaid",
       "name": "Illinois Medicaid (HFS) Fee-for-Service",
       "shortName": "IL Medicaid FFS",
-      "formularyUrl": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
+      "formularyUrl": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
       "paPolicyUrl": "https://hfs.illinois.gov/medicalproviders/pharmacy/preferreddruglistprocess.html",
       "productName": "Illinois Medicaid Fee-for-Service Preferred Drug List",
       "marketSegment": "medicaid-ffs",
-      "formularyId": "Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyId": "Illinois Medicaid Preferred Drug List, effective October 20, 2026",
       "paSubmission": {
         "fax": "217-524-7264",
         "phone": "1-800-252-8942",
@@ -30,7 +30,7 @@
         ]
       },
       "sourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     },
     {
@@ -136,7 +136,7 @@
       "plainDescription": "A weekly shot (or daily pill) for weight loss, like Wegovy or Zepbound.",
       "indication": "Chronic weight management (obesity)",
       "sourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     },
     {
@@ -148,7 +148,7 @@
       "plainDescription": "A pill for weight loss, like phentermine or Contrave.",
       "indication": "Chronic weight management (obesity)",
       "sourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     }
   ],
@@ -164,25 +164,42 @@
         "sigShort": "0.25 mg SC qwk, titrate q4wk to 2.4 mg",
         "plainSig": "One shot under the skin once a week. The dose goes up every 4 weeks until you reach your regular dose."
       },
-      "preferredRestriction": "Not covered as listed: no weight-management GLP-1 (Wegovy, Zepbound, Saxenda) appears on the July 2026 HFS PDL, and the PDL states no weight-loss exclusion; the drug is simply not listed (PDL is a class list, not stated as complete). Confirm with HFS.",
+      "preferredRestriction": "Excluded for weight loss alone: the HFS PDL covers Wegovy for MACE and MASH only and Zepbound for OSA only, and says neither is covered for weight loss alone (page 36). Both are listed as not preferred, so a covered use needs prior approval.",
       "boglActive": false,
       "boglNote": null,
-      "tier": "Not listed on PDL",
+      "tier": "Not covered for weight loss (page 36)",
       "alternatives": [],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Wegovy (semaglutide, weight management)",
+          "outcome": "nonformulary",
+          "reason": "Excluded for weight loss alone; covered for MACE and MASH only, with prior approval (page 36)",
+          "sourceIds": [
+            "il-hfs-pdl-2026-10-20"
+          ]
+        },
+        {
+          "drug": "Zepbound (tirzepatide, weight management)",
+          "outcome": "nonformulary",
+          "reason": "Excluded for weight loss alone; covered for OSA only, with prior approval (page 36)",
+          "sourceIds": [
+            "il-hfs-pdl-2026-10-20"
+          ]
+        }
+      ],
       "stepTherapy": null,
-      "verification": "partial",
-      "verificationNote": "Text-searched all 150 pages for Wegovy, Zepbound, Saxenda, semaglutide, tirzepatide and liraglutide weight-management names, and for 'weight' and 'obesity'. Only diabetes-labeled GLP-1 products appear: Ozempic (page 24), Rybelsus (page 24), Victoza and generic liraglutide SOPN (page 24), Trulicity (page 24), Mounjaro (page 24). Those are listed under antidiabetics and are not counted as weight-management coverage. The PDL does not say it is a complete list of covered drugs, so absence is not treated as exclusion. Verification is partial; confirm with the plan. [Sonnet check 2026-10-21: restriction reworded to say not listed, not a stated exclusion; grep of PDL for weight/obes/anorex/Wegovy/Zepbound/Saxenda confirms no hits]",
+      "verification": "verified",
+      "verificationNote": "PDL page 36 (Anti-Obesity: GIP and GLP-1 receptor agonists) lists Wegovy tablets and pens and Zepbound pens and vials as not preferred, with the footnotes \"Wegovy covered for MACE & MASH only\", \"Zepbound covered for OSA only\" and \"Wegovy and Zepbound will not be covered for weight loss alone\". Saxenda is not printed on any page. Prior approval for a covered use follows the Department rule for drugs listed as not preferred; the PDL prints no criteria. [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-24",
       "noCoveredAgent": true,
       "payerId": "il-medicaid"
     },
@@ -197,7 +214,7 @@
         "sigShort": "1 tab QD",
         "plainSig": "One pill, once a day, before breakfast."
       },
-      "preferredRestriction": "Not covered as listed: no weight-loss oral agent (phentermine, Qsymia, Contrave, orlistat) appears on the July 2026 HFS PDL, and the PDL states no weight-loss exclusion; the drug is simply not listed. Confirm with HFS.",
+      "preferredRestriction": "Not covered as listed: no weight-loss oral agent (phentermine, Qsymia, Contrave, orlistat) appears on the HFS PDL effective October 20, 2026, and its weight-loss footnotes name only Wegovy and Zepbound (page 36). Confirm with HFS.",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not listed on PDL",
@@ -205,17 +222,17 @@
       "paRequired": [],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Text-searched all 150 pages for phentermine, Adipex-P, Lomaira, Qsymia, Contrave, orlistat and Xenical. None appear. Bupropion ER (page 22) and topiramate tablets (page 21) and naltrexone tablets (page 144) are listed for other indications and are not Contrave or Qsymia. The PDL does not say it is complete, so absence is not treated as exclusion. Verification is partial; confirm with the plan. [Sonnet check 2026-10-21: restriction reworded to say not listed, not a stated exclusion]",
+      "verificationNote": "Text-searched all 146 pages of the HFS PDL effective October 20, 2026 for phentermine, Adipex-P, Lomaira, Qsymia, Contrave, orlistat and Xenical. None appear. Bupropion ER (page 21), topiramate tablets (page 20) and naltrexone tablets (page 140) are listed for other indications and are not Contrave or Qsymia. The PDL does not say it is complete, so absence is not treated as exclusion. Verification is partial; confirm with the plan. [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-newtopics-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-10-21",
+      "lastReviewed": "2026-12-24",
       "noCoveredAgent": true,
       "payerId": "il-medicaid"
     },
@@ -626,7 +643,15 @@
           ]
         },
         {
-          "drug": "Xenical and orlistat",
+          "drug": "Xenical",
+          "outcome": "nonformulary",
+          "reason": "Excluded: PDL excludes weight-loss drugs (PDF p.2); not listed",
+          "sourceIds": [
+            "meridian-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Orlistat",
           "outcome": "nonformulary",
           "reason": "Excluded: PDL excludes weight-loss drugs (PDF p.2); not listed",
           "sourceIds": [
@@ -992,13 +1017,13 @@
   ],
   "references": [
     {
-      "id": "il-medicaid-newtopics-2026-10",
-      "label": "Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "id": "il-hfs-pdl-2026-10-20",
+      "label": "Illinois Medicaid Preferred Drug List, effective October 20, 2026",
       "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
       "type": "gov",
-      "url": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-10-21"
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
+      "effectiveDate": "2026-10-20",
+      "accessed": "2026-12-24"
     },
     {
       "id": "aetna-better-health-il-newtopics-2026-10",
