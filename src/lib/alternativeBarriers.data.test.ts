@@ -58,6 +58,8 @@ describe('no record blocks the same product twice under one rule', () => {
     // immediate and extended release
     'mt-sleep-anxiety/mt-medicaid/z-drug',
     'me-oab/me-medicaid/oab-antimuscarinic',
+    // a tablet strength beside a capsule: in one label the strength would drop the capsule from a capsule request
+    'il-antibiotics/il-medicaid/abx-cdiff',
     // forms or strengths with their own cash price, which one merged card could not show
     'ak-pain/ak-medicaid/muscle-relaxant',
     'ar-antidepressants/ar-medicaid/snri',
