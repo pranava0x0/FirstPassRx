@@ -59,3 +59,16 @@ describe('every PA worksheet in the data', () => {
     expect([...problems].slice(0, 20)).toEqual([])
   }, 120_000)
 })
+
+describe('trial rows', () => {
+  // MassHealth lists generic lispro with no PA and no preferred mark, and its rapid-insulin criteria require it.
+  it('lists insulin lispro on a MassHealth Fiasp or Novolog request and not on a basal one', () => {
+    const record = (data as unknown as Formulary).guides
+      .find((g) => g.id === 'ma-diabetes')!
+      .records.find((r) => r.payerId === 'masshealth' && r.classId === 'insulin')!
+    const rows = (drug: string) => emptyPaRequest(record, record.paRequired.find((p) => p.drug === drug)!).steps.map((s) => s.drug)
+    const lispro = 'Insulin lispro (generic) prefilled syringe or vial; Humalog cartridge'
+    for (const drug of ['insulin aspart (Fiasp)', 'insulin aspart (Novolog)']) expect(rows(drug)).toContain(lispro)
+    expect(rows('insulin degludec (Tresiba)')).not.toContain(lispro)
+  })
+})
