@@ -143,7 +143,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 - **Guidance links that no longer load** (2026-12-24, medium). On an automated fetch: the Missouri
   ADHD amphetamine PDF (404, `stimulant-amph`), Cigna `ip_0245` (404, `jak-inhibitor` and
-  `tnf-inhibitor`), Caremark C23650 (404, `glp1`) and KDHE document 60015 (403, the only source for
+  `tnf-inhibitor`) and KDHE document 60015 (403, the only source for
   `aom-oral`). Not tried in a browser. Replace each with a document that supports the entry.
 - **Newer editions than the records cite** (2026-12-24, medium). Illinois HFS PDL 10/20/2026 (cited:
   7/1/2026); New York's Clinical Criteria and Coverage Guide revised 11/19/2026 (cited: 10/22/2026);
