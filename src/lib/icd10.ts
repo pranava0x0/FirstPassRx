@@ -232,6 +232,7 @@ export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
   ccb: [HTN, { code: 'I20.9', label: 'Angina pectoris, unspecified' }],
   'beta-blocker': [HTN, { code: 'I50.9', label: 'Heart failure, unspecified' }, { code: 'I25.10', label: 'Atherosclerotic heart disease of native coronary artery without angina pectoris' }],
   thiazide: [HTN, { code: 'R60.9', label: 'Edema, unspecified' }],
+  vasodilator: [HTN],
   'hiv-prep': [
     { code: 'Z29.81', label: 'Encounter for HIV pre-exposure prophylaxis' },
     { code: 'Z20.6', label: 'Contact with and (suspected) exposure to human immunodeficiency virus [HIV]' },
