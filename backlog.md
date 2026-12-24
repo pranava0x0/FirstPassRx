@@ -15,15 +15,16 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   class search pages load over plain GET, so its other constipation cells, recorded as not read, can
   be read the same way. **Impact: medium. Effort: low.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
-- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) No unreviewed
-  flag mismatch or age-qualified cell is left (9 are accepted with reasons). Open: 677 ambiguous,
-  249 not found, 11 skipped. Ambiguous: 374 weak name, form or strength match (228 where the row
-  agrees), 167 matched rows disagree, 64 combined claims with one product unfound, 56 class criteria
-  the row does not print, 15 Wellcare policy notes, 1 non-formulary. 35 of the ambiguous cells are
-  stimulants: the age rule is printed once for the class (PDL p.36) and no plan row carries it. Not
-  found: Medicaid fee-for-service 72, Sentara commercial 42, Anthem commercial 40, Wellcare 39,
-  HealthKeepers 18, Sentara Community 17, UnitedHealthcare 12, Aetna Better Health 9. None of the
-  677 or 249 was read by hand in this pass. **Impact: medium. Effort: medium.**
+- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) No age-qualified
+  cell is left and one flag mismatch is unreviewed (Zegerid OTC, below); 9 cells are accepted with
+  reasons. Open: 699 ambiguous, 250 not found, 11 skipped. Ambiguous: 373 weak name, form or
+  strength match (231 where the row agrees), 190 matched rows disagree, 64 combined claims with one
+  product unfound, 56 class criteria the row does not print, 15 policy notes, 1 non-formulary. A
+  listing that follows the state rule against its plan's list reads as "rows disagree". 58 of the
+  ambiguous cells are in the stimulant classes, whose age rule is printed once (PDL p.36) and on no
+  plan row. Not found: Medicaid fee-for-service 72, Sentara commercial 42, Anthem commercial 40,
+  Wellcare 39, HealthKeepers 18, Sentara Community 18, UnitedHealthcare 12, Aetna Better Health 9.
+  None of the 699 or 250 was read by hand in this pass. **Impact: medium. Effort: medium.**
 - **Virginia managed-care authorization rules: confirm by test claim.** (2026-12-23, medium) These
   follow the state rule although the plan's own list prints no flag (DMAS Pharmacy Manual Chapter
   IV, PDF p.12): UnitedHealthcare Aimovig, lubiprostone 24 mcg, fluticasone HFA 110/220, Emflaza
