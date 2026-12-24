@@ -90,7 +90,9 @@ export function affirmative(txt) {
     )
 }
 export const claimsPaFlagIn = (txt) => /\b(PA|prior auth\w*)\b/i.test(affirmative(txt))
-export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(txt))
+// "$0 copay for PrEP through an exception" changes the copay, not whether the plan pays.
+const COPAY_EXCEPTION = /\$0 (?:copay|cost[- ]shar\w+)[^;.()]*\bexception\b[^;.()]*/gi
+export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(String(txt ?? '').replace(COPAY_EXCEPTION, ' ')))
 // A limit on the daily count is not prior authorization for the product itself.
 export const claimsOnlyDoseLimitPa = (txt) => /\bPA only above \d+\/day\b/i.test(txt) && !claimsPaIn(String(txt).replace(/\bPA only above \d+\/day\b/gi, ' '))
 // "service authorization required under age 18 only" asks nothing of an adult.
@@ -103,3 +105,46 @@ export const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
 // "Not listed as preferred" describes preference, not absence from the document.
 export const claimsAbsenceIn = (txt) => /\bnot (?:listed|printed|found)\b(?!\s+as\s+(?:a\s+)?(?:preferred|covered|non[ -]?preferred))|\bnot on (?:the )?(?:PDL|formulary|list)\b|\babsent from\b/i.test(String(txt ?? ''))
 
+
+// State preferred drug lists whose managed-care plans keep a list of their own.
+const STATE_LIST = /virginiamedicaidpharmacyservices\.com/i
+const NAMES_STATE_LIST = /\b(?:Virginia|state|statewide) PDL\b/i
+
+const edition = (url) => /\d{8}/.exec(url)?.[0] ?? ''
+
+/**
+ * Virginia managed-care plans use the state's authorization criteria for PDL drugs
+ * (docs/lessons/gathering.md). True when the claim says no PA or step and the newest state edition
+ * that prints the drug requires one. An older edition's requirement is superseded. A row marked
+ * planMayAdd asks nothing of a plan: in an open class the manual lets it add preferred drugs.
+ */
+export function stateRequiresMore(verdicts, expect) {
+  if (expect !== 'covered-nopa') return false
+  const state = verdicts.filter((v) => STATE_LIST.test(v.url))
+  const newest = state.map((v) => edition(v.url)).sort().at(-1)
+  const current = state.filter((v) => edition(v.url) === newest)
+  return current.some((v) => v.status === 'FLAG_MISMATCH' && !v.planMayAdd) && !current.some((v) => v.status === 'OK')
+}
+
+/** A state-list row that is only "not preferred" in a class the list does not mark closed. */
+export const openClassNonPreferred = (raw) => /^Non-preferred \|/.test(String(raw ?? '')) && !/CLOSED CLASS/i.test(String(raw))
+
+/**
+ * A managed-care plan's own list wins over the statewide list, and the record says where they differ
+ * (AGENTS.md). So when every row from the plan's own documents agrees with the claim, a disagreeing
+ * state row is expected, provided the record's text names the state list and the state does not
+ * require more than the claim says.
+ */
+export function planListDecides(verdicts, text, expect) {
+  if (stateRequiresMore(verdicts, expect)) return false
+  const own = verdicts.filter((v) => !STATE_LIST.test(v.url))
+  return own.length > 0 && own.length < verdicts.length && own.every((v) => v.status === 'OK') && NAMES_STATE_LIST.test(String(text ?? ''))
+}
+
+/** A generic's "not preferred" row answering a claim written for the brand (write-the-brand classes). */
+export function genericRowForBrand(raw, drug) {
+  const product = String(raw ?? '').split(' | ')[2] ?? ''
+  const first = (t) => /[a-z]+/i.exec(t)?.[0].toLowerCase()
+  const claimed = String(drug ?? '').replace(/^generic\s+/i, '')
+  return /^Non-preferred \|/.test(String(raw)) && /^[a-z]/.test(product) && /^[A-Z]/.test(claimed) && first(claimed) !== first(product)
+}

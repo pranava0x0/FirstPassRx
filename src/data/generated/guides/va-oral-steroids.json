@@ -432,21 +432,6 @@
           "sourceIds": [
             "va-oral-steroids-uhc-community-pdl-2026-10"
           ]
-        },
-        {
-          "drug": "Emflaza (deflazacort) oral suspension",
-          "note": "Preferred; specialty pharmacy, quantity and age limits (UHC list 10/1/2026, PDF p.179).",
-          "sourceIds": [
-            "va-oral-steroids-uhc-community-pdl-2026-10"
-          ]
-        },
-        {
-          "drug": "Deflazacort 6 mg and 18 mg tablets (generic)",
-          "note": "Listed as preferred by UHC; specialty pharmacy, quantity and age limits (PDF p.179). The Virginia PDL does not list the generic as preferred (p.32).",
-          "sourceIds": [
-            "va-oral-steroids-uhc-community-pdl-2026-10",
-            "va-oral-steroids-va-pdl-criteria-2026-10-01"
-          ]
         }
       ],
       "paRequired": [
@@ -465,19 +450,62 @@
           "sourceIds": [
             "va-oral-steroids-uhc-community-pdl-2026-10"
           ]
+        },
+        {
+          "drug": "Emflaza (deflazacort) oral suspension",
+          "outcome": "pa",
+          "reason": "Service authorization criteria apply: the Virginia PDL (10/1/2026, pp.32-33) sets them for oral Duchenne drugs, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list (10/1/2026, PDF p.179) prints specialty pharmacy, quantity and age limits and no PA.",
+          "criteria": [
+            "Age 2 years or older",
+            "Diagnosis of Duchenne muscular dystrophy",
+            "Tried and failed, or cannot tolerate, prednisone or prednisolone"
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "va-oral-steroids-va-pdl-criteria-2026-10-01"
+          ],
+          "sourceIds": [
+            "va-oral-steroids-uhc-community-pdl-2026-10",
+            "va-oral-steroids-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
+          ]
+        },
+        {
+          "drug": "Deflazacort 6 mg and 18 mg tablets (generic)",
+          "outcome": "pa",
+          "reason": "Service authorization required: the Virginia PDL (10/1/2026, pp.32-33) sets criteria for deflazacort in a closed class, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list (10/1/2026, PDF p.179) prints specialty pharmacy, quantity and age limits and no PA.",
+          "criteria": [
+            "Age 5 years or older",
+            "Diagnosis of Duchenne muscular dystrophy",
+            "Tried and failed, or cannot tolerate, prednisone or prednisolone",
+            "Tried and failed, or cannot tolerate, Emflaza"
+          ],
+          "criteriaMode": "all",
+          "criteriaSourceIds": [
+            "va-oral-steroids-va-pdl-criteria-2026-10-01"
+          ],
+          "sourceIds": [
+            "va-oral-steroids-uhc-community-pdl-2026-10",
+            "va-oral-steroids-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL p.53 (Glucocorticosteroids). Prednisone oral tablet and oral solution listed with no flags. Medrol, Cortef and dexamethasone listed with no flags. Emflaza is PA-restricted and is recorded as a PA item. Rayos, Hemady, Alkindi Sprinkle, Khindivi, TaperDex/Dxevo packs and Agamree are not on the PDL text; no status is recorded for them. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.180-181: methylprednisolone 4 mg and the therapy pack are preferred; 8, 16 and 32 mg need PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.179: brand Emflaza tablet needs PA; Emflaza suspension and deflazacort 6 and 18 mg tablets do not] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Read PDL p.53 (Glucocorticosteroids). Prednisone oral tablet and oral solution listed with no flags. Medrol, Cortef and dexamethasone listed with no flags. Emflaza is PA-restricted and is recorded as a PA item. Rayos, Hemady, Alkindi Sprinkle, Khindivi, TaperDex/Dxevo packs and Agamree are not on the PDL text; no status is recorded for them. [Copied 2026-11-19 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for these six topics, so verification is partial.] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF pp.180-181: methylprednisolone 4 mg and the therapy pack are preferred; 8, 16 and 32 mg need PA] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.179: brand Emflaza tablet needs PA; Emflaza suspension and deflazacort 6 and 18 mg tablets do not] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: the plan list prints Emflaza suspension and deflazacort 6 and 18 mg with no PA (PDF p.179); the Virginia PDL (pp.32-33) sets authorization criteria and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to them, so the status follows the state]",
       "sourceIds": [
-        "va-oral-steroids-uhc-community-pdl-2026-10"
+        "va-oral-steroids-uhc-community-pdl-2026-10",
+        "va-oral-steroids-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "va-oral-steroids-uhc-community-pdl-2026-10"
       ],
       "restrictionSourceIds": [
-        "va-oral-steroids-uhc-community-pdl-2026-10"
+        "va-oral-steroids-uhc-community-pdl-2026-10",
+        "va-oral-steroids-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "uhc-community"
@@ -1030,6 +1058,15 @@
       "url": "https://fm.formularynavigator.com/FBO/111/Aetna_Better_Health_of_Virginia.json",
       "effectiveDate": "2026-11-01",
       "accessed": "2026-12-23"
+    },
+    {
+      "id": "va-medicaid-ffs-pa-intake-2026-10",
+      "label": "Pharmacy Manual Chapter IV: Covered Services and Limitations (Pharmacy)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
+      "type": "gov",
+      "url": "https://vamedicaid.dmas.virginia.gov/sites/default/files/2026-03/Pharmacy%20Chapter%204%20%28updated%203.4.26%29_Final.pdf",
+      "accessed": "2026-10-21",
+      "effectiveDate": "2026-03-04"
     }
   ],
   "glossary": [
