@@ -34,38 +34,41 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   limits, Anthem Mavyret), and that Trulicity and Victoza pay at UnitedHealthcare and Aetna on a
   diagnosis alone. The row audit reports Zegerid OTC as a flag mismatch, since Anthem's list prints
   no PA on it. **Impact: medium. Effort: low.**
-- **Outcome-row leftovers.** (2026-12-23, low) Virginia's "unlisted means not preferred" rule is
-  quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
+- **Outcome-row leftovers.** (2026-12-23, low) West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
   step rules in its criteria documents were not compared.
 - **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) 34 jurisdictions have guides (NM and CT landed 2026-12-23, without the dementia, glaucoma, gout, leukotriene and MRA topics). Left: VT (needs its own row reader); scouted UT, NH, ND, DE; blocked OK, SD, KS (in-app browser); not scouted NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D). Utah and Delaware MCO binding rules are in the full text. [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a state.** *Full text: archive.*
-- **Arizona open questions.** (2026-12-22) The Drug List has no legend for a blank status cell
-  (read as covered without PA); antipsychotic PA for adults seen by non-psychiatrists is not stated;
-  pimecrolimus prints twice with and without PA; tolterodine and fesoterodine are brand-only in one
-  of two printed copies (p. 34); whether an AB-rated teriparatide makes Forteo brand-over-generic.
-  **Impact: low to medium. Effort: low.**
-- **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Tier wording for "not a PDL class", opioid and citalopram restriction omissions, stale TNF and muscle-relaxant notes, Arizona note/record conflicts, brand names on generic picks. **Impact: low. Effort: low each.** *Full text: archive.*
-- **Five-topic omissions and wording.** (2026-12-22) Missing Zunveyl, Zolymbus, zileuton ER, Accolate, montelukast and donepezil 23 mg rows; UnitedHealthcare code E read as step; spironolactone-HCTZ classing; allopurinol and spironolactone sig gaps. **Impact: low. Effort: low each.** *Full text: archive.*
-- **An age-only coverage limit reads as no barrier.** (2026-12-22) "Approved only for ages ...",
-  "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
-  MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
-  every note before and after. **Impact: medium. Effort: low.**
-- **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
-  `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
+- **Arizona open questions.** (2026-12-23) The 11/1/2026 Drug List does not settle these. A blank
+  PA cell has no legend (p.1 covers only generic over brand and unlisted drugs), and PA for adults on
+  antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
+  Pimecrolimus prints twice, with and without PA (p.25), and tolterodine and fesoterodine print twice,
+  one copy brand-only (p.34): a test claim settles each. **Impact: low to medium. Effort: low.**
+- **UnitedHealthcare code E read two ways.** (2026-12-23) The commercial list's footer limits prior
+  authorization for E drugs to Connecticut, New Jersey and New York (PDL p.46). 1,584 rows in 408
+  records outside those states still read E as PA; others read it as not covered. Settle on not covered
+  and move them together. **Impact: medium. Effort: low.**
 - **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
 - **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
   Virginia 11, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
   the brand row, a matcher fault. **Impact: medium. Effort: medium.**
-- **Age limits printed without a range.** (2026-12-23) `barrierWordings.reviewed.txt` allows "Age limit
-  (AL) printed; the age range is not stated. No PA." as no barrier. Find each such plan's age-limit
-  range and mark the pick conditional where the range leaves out adults or children. **Impact: medium.
-  Effort: medium.**
+- **Age limits printed without a range.** (2026-12-23) Ranges and minimums are now read (PR 74). Eleven
+  listings print an age limit with no numbers and read as no barrier: New York Medicaid inhalers
+  ("age restriction per CC"), Virginia Anthem, Aetna and UnitedHealthcare rows, Nebraska tramadol.
+  Find each range in the plan's criteria and mark the listing where it starts later than the label or
+  stops short of adults. **Impact: medium. Effort: medium.**
 - **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100 classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header and the linked PA bulletin was not opened. Re-check the new agent-written sigs. Row readers for both states landed after this was written. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
   an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
   as a current PA claim. **Impact: low. Effort: low.**
-- **Colorado open questions.** (2026-12-22) Confirm AB ratings behind five brand-over-generic flags, the Sunharbo PA row, the antipsychotic pick, weight-loss coverage, PDL Appendix P and three picks above the sig's start dose. **Impact: medium. Effort: low.** *Full text: archive.*
+- **Colorado open questions.** (2026-12-23) Ventolin HFA, Advair Diskus, Spiriva HandiHaler,
+  Xeljanz and Myrbetriq are printed brand-required; whether each generic is AB rated needs the FDA
+  Orange Book. Sunharbo sits under "No PA Required" with approval criteria beside it (PDL p.90) and is
+  recorded as PA: test claim. Oral weight-loss drugs are not printed: ask Colorado Medicaid. Injectable
+  bone drug and PCSK9 rules are in PDL Appendix P, not yet fetched. Owner's call: haloperidol
+  decanoate as the long-acting antipsychotic pick (preferred, p.40), and the levothyroxine 50 mcg and
+  prednisone 10 mg pick strengths, which sit above the lowest dose in their sigs.
+  **Impact: medium. Effort: low.**
 - **Gap-topic review leftovers.** (2026-12-22) Source checks left for Kentucky latanoprost, Cigna's 2027 list, BCBSMA's guide, Anthem California donepezil, Highmark, Montana and Illinois PA rules, generic bimatoprost 0.03%. **Impact: low to medium.** *Full text: archive.*
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/research/pa-design/prescriber-test-script.md); acceptance gates: [docs/research/pa-design](docs/research/pa-design/README.md). *Full text: archive.*
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** Data errors are fixed. Left in `medicationEntries.mjs`: tablet/capsule share `~po`, digits dropped from keys, strengths in some names, metformin IR/ER tie, three wrong joins (Ditropan, Adderall, Depo-Provera), Synjardy/XR; some combined labels stay unsplit. *Full text: archive.*
