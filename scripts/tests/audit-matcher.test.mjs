@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { auditRowNames, chewableOnly, formlessRowAnswers, headingForm, insulinMarks, listedReference, listsImmediate, strengthsFor } from '../audit-names.mjs'
+import { auditRowNames, authorizedGeneric, chewableOnly, formlessRowAnswers, genericPickName, headingForm, insulinMarks, listedReference, listsImmediate, namedBrand, saltConflict, strengthsFor } from '../audit-names.mjs'
 
 // Fixture rows claim to come from the generic reader, stamped with its real signature.
 const script = fileURLToPath(new URL('../source_rows.py', import.meta.url))
@@ -246,4 +246,122 @@ test('a strength range and a cut-off ingredient name still name the product', ()
     // the word "strength" names no product, so an aspirin "low strength" row cannot answer for meloxicam
     { drug: 'Meloxicam tablet (standard label strengths 7.5 mg and 15 mg)', rows: [['aspirin adult low strength tablet']], status: 'NOT_FOUND' },
   ], 'fixture')
+})
+
+test('a "(generic)" pick is answered by the ingredient row when the list prints one', () => {
+  const brand = ['ESTRACE - estradiol tab 1 mg', ['PA']]
+  const drug = 'Estrace (generic) (estradiol) oral tablet 1 mg'
+  expect([
+    { drug, rows: [brand, ['estradiol tab 1 mg']], status: 'OK' },
+    // the generic row carries its own PA, and no generic row leaves the brand row to answer
+    { drug, rows: [brand, ['estradiol tab 1 mg', ['PA']]], status: 'FLAG_MISMATCH' },
+    { drug, rows: [brand, ['estradiol transdermal gel']], status: 'FLAG_MISMATCH' },
+    // the brand itself still reads the brand row
+    { drug: 'Estrace (estradiol) oral tablet 1 mg', rows: [brand, ['estradiol tab 1 mg']], status: 'FLAG_MISMATCH' },
+  ], 'generic')
+  assert.equal(genericPickName('Prometrium (generic) (progesterone (micronized)) oral capsule 100 mg'), 'progesterone oral capsule 100 mg')
+  assert.equal(genericPickName('Wixela Inhub (generic Advair Diskus) (fluticasone-salmeterol)'), null)
+})
+
+test('an authorized-generic claim reads the (AG) row of that brand', () => {
+  const layout = 'newmexico-pdl-mupdf'
+  const brand = ['Arnuity Ellipta (inhalation)']
+  const flovent = ['fluticasone (Flovent Diskus) (AG) (inhalation)']
+  const arnuity = ['fluticasone (Arnuity Ellipta) (AG) inhalation', ['PA']]
+  const drug = 'Fluticasone (Arnuity Ellipta) authorized generic 50, 100, 200 mcg'
+  expect([
+    { drug, note: 'PA required', rows: [brand, flovent, arnuity], status: 'OK' },
+    // that AG row decides, so a no-PA claim about it fails
+    { drug, rows: [brand, flovent, arnuity], status: 'FLAG_MISMATCH' },
+    // no (AG) row on the list: read as written, and the brand row contradicts the PA claim
+    { drug, note: 'PA required', rows: [brand], status: 'FLAG_MISMATCH' },
+  ], layout)
+  assert.deepEqual(authorizedGeneric('venlafaxine ER authorized generic tablet'), { drug: 'venlafaxine ER tablet', brand: null })
+  assert.equal(authorizedGeneric('venlafaxine ER tablet'), null)
+  assert.equal(authorizedGeneric('venlafaxine ER (AG) tablet'), null)
+  assert.equal(authorizedGeneric('Doxycycline capsule (generic other than the authorized generic)'), null)
+})
+
+test('SolTab is the orally disintegrating tablet, and on-body is device wording', () => {
+  const generic = ['mirtazapine ODT (oral)']
+  expect([
+    { drug: 'Remeron SolTab (mirtazapine ODT)', note: 'PA required', rows: [generic, ['Remeron ODT (oral)', ['PA']]], status: 'OK' },
+    // the swallowed tablet is another listing
+    { drug: 'Remeron SolTab (mirtazapine ODT)', note: 'PA required', rows: [generic, ['Remeron tablet (oral)', ['PA']]], status: 'AMBIGUOUS' },
+    { drug: 'Furoscix on-body kit (furosemide)', note: 'PA required', rows: [['furosemide tablet (oral)'], ['Furoscix kit (subcutaneous)', ['PA']]], status: 'OK' },
+    { drug: 'Furoscix on-body kit (furosemide)', note: 'PA required', rows: [['furosemide tablet (oral)'], ['Lasix tablet (oral)', ['PA']]], status: 'FLAG_MISMATCH' },
+  ], 'newmexico-pdl-mupdf')
+})
+
+test('a brand named in brackets as "brand" is the product claimed, over generic listings', () => {
+  const generic = ['ciprofloxacin suspension (oral)', ['PA']]
+  const drug = 'Ciprofloxacin oral suspension (Cipro suspension, brand) 250 mg/5 mL'
+  expect([
+    { drug, rows: [generic, ['Cipro suspension (oral)']], status: 'OK' },
+    { drug, rows: [generic], status: 'FLAG_MISMATCH' },
+    { drug: 'Pregabalin brand (LYRICA and LYRICA CR)', outcome: 'nonformulary', note: 'Not listed', rows: [['pregabalin cap 25 mg']], status: 'OK' },
+    { drug: 'Pregabalin brand (LYRICA and LYRICA CR)', outcome: 'nonformulary', note: 'Not listed', rows: [['LYRICA cap 25 mg']], status: 'FLAG_MISMATCH' },
+  ], 'generic')
+  assert.equal(namedBrand('Crestor (rosuvastatin, brand) 5 mg'), null)
+})
+
+test('salts that are separate products do not answer for each other', () => {
+  expect([
+    { drug: 'Diclofenac potassium tablet', rows: [['diclofenac potassium tab'], ['diclofenac sodium tab DR', ['PA']]], status: 'OK' },
+    { drug: 'Diclofenac potassium tablet', rows: [['diclofenac sodium tab', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Metoprolol succinate ER', rows: [['metoprolol tartrate ER']], status: 'NOT_FOUND' },
+    // a row giving no salt still answers
+    { drug: 'Paroxetine HCl tablet', rows: [['paroxetine tab'], ['paroxetine mesylate tab', ['PA']]], status: 'OK' },
+  ], 'generic')
+  assert.equal(saltConflict('Potassium chloride ER', 'potassium citrate'), false)
+  // a claim naming both salts takes both
+  assert.equal(saltConflict('diclofenac potassium and diclofenac sodium', 'diclofenac sodium tab DR'), false)
+})
+
+test('a rectal product does not answer for an inhaled one', () => {
+  const rectal = ['budesonide rectal', ['PA']]
+  expect([
+    { drug: 'Budesonide inhalation suspension', rows: [['budesonide inhalation suspension'], rectal], status: 'OK' },
+    { drug: 'Budesonide inhalation suspension', rows: [rectal], status: 'NOT_FOUND' },
+  ], 'generic')
+})
+
+test('a route word rules out the swallowed form, and a row need not name one', () => {
+  expect([
+    { drug: 'Ibandronate IV (3 mg)', rows: [['ibandronate']], status: 'OK' },
+    { drug: 'Ibandronate IV (3 mg)', rows: [['ibandronate tablet 150 mg']], status: 'NOT_FOUND' },
+    { drug: 'Vyepti (eptinezumab, IV)', note: 'PA required', rows: [['VYEPTI SOLN 100MG/ML', ['PA']]], status: 'OK' },
+    // the route word is not a product: a list's other IV rows answer for nothing
+    { drug: 'Vyepti (eptinezumab, IV)', note: 'PA required', rows: [['vancomycin IV', ['PA']]], status: 'NOT_FOUND' },
+    { drug: 'Levofloxacin tablet 250, 500 mg', rows: [['levofloxacin oral tablet 250 mg'], ['levofloxacin in d5w 250 mg/50 ml, 500 mg/100 ml piggyback']], status: 'OK' },
+    // one route does not answer for another, or for a claim that names no injection
+    { drug: 'Xyosted (testosterone enanthate SC autoinjector)', outcome: 'nonformulary', note: 'Not listed', rows: [['testosterone enanthate im inj in oil']], status: 'OK' },
+    { drug: 'Xyosted (testosterone enanthate SC autoinjector)', outcome: 'nonformulary', note: 'Not listed', rows: [['testosterone enanthate sc autoinjector']], status: 'AMBIGUOUS' },
+    // the route holds for the whole row, including the half of it that repeats the ingredient without one
+    { drug: 'Xyosted (testosterone enanthate SC autoinjector)', outcome: 'nonformulary', note: 'Not listed', rows: [['TESTOSTERONE ENANTHATE - testosterone enanthate im inj in oil 200 mg/ml']], status: 'OK' },
+    { drug: 'Ziprasidone capsules', rows: [['ziprasidone'], ['ziprasidone IM', ['PA']]], status: 'OK' },
+    // a claim listing tablets and IM is still answered by the list's plain row
+    { drug: 'Olanzapine (tablets, IM)', note: 'PA required', rows: [['olanzapine', ['PA']]], status: 'OK' },
+    { drug: 'Famotidine piggyback, vial', note: 'PA required', rows: [['Famotidine Piggyback, Vial', ['PA']], ['Famotidine 40mg Tablet']], status: 'OK' },
+  ], 'generic')
+})
+
+test('device, route and strength wording lists use for the same product', () => {
+  expect([
+    { drug: 'Tudorza Pressair (aclidinium)', rows: [['Tudorza']], status: 'OK' },
+    { drug: 'Tudorza Pressair (aclidinium)', rows: [['Duaklir Pressair']], status: 'NOT_FOUND' },
+    { drug: 'Ibandronate sodium IV solution (3 mg/3 mL)', rows: [['Ibandronate Sodium Solution 3 MG/3ML Intravenous']], status: 'OK' },
+    { drug: 'Ibandronate sodium IV solution (3 mg/3 mL)', rows: [['Ibandronate Sodium Tablet 150 MG Oral']], status: 'NOT_FOUND' },
+    { drug: 'Betamethasone dipropionate augmented cream', rows: [['betamethasone dipropionate aug external cream']], status: 'OK' },
+    { drug: 'Betamethasone dipropionate augmented cream', rows: [['betamethasone dipropionate external cream']], status: 'NOT_FOUND' },
+    { drug: 'Teriparatide 20 mcg/80 mcL daily dose pen-injector', rows: [['teriparatide subcutaneous solution pen-injector']], status: 'OK' },
+    { drug: 'Teriparatide 20 mcg/80 mcL daily dose pen-injector', rows: [['abaloparatide subcutaneous solution pen-injector']], status: 'NOT_FOUND' },
+    { drug: 'Teriparatide multidose pen-injector', rows: [['teriparatide subcutaneous solution pen-injector']], status: 'OK' },
+    { drug: 'Teriparatide multidose pen-injector', rows: [['abaloparatide subcutaneous solution pen-injector']], status: 'NOT_FOUND' },
+    { drug: 'Methotrexate SubQ autoinjector', rows: [['methotrexate subcutaneous solution auto-injector']], status: 'OK' },
+    { drug: 'Methotrexate SubQ autoinjector', rows: [['methotrexate im solution']], status: 'NOT_FOUND' },
+    { drug: 'Tiotropium inhalation capsule, for use with HandiHaler', rows: [['tiotropium inhalation capsule']], status: 'OK' },
+    // a second drug after the comma is still looked for
+    { drug: 'Tiotropium inhalation capsule, formoterol', rows: [['tiotropium inhalation capsule']], status: 'AMBIGUOUS' },
+  ], 'generic')
 })
