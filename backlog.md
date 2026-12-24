@@ -66,10 +66,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
   as a current PA claim. **Impact: low. Effort: low.**
 - **Colorado open questions.** (2026-12-22) Confirm AB ratings behind five brand-over-generic flags, the Sunharbo PA row, the antipsychotic pick, weight-loss coverage, PDL Appendix P and three picks above the sig's start dose. **Impact: medium. Effort: low.** *Full text: archive.*
-- **Records whose step text the app reads as no approval.** (2026-12-22) About 450 records set
-  `stepTherapy` while the pick reads as needing no approval; most describe other products. Read
-  them and set `preferredPaRequired` or `preferredPaConditional` where the step binds the pick.
-  **Impact: medium. Effort: medium.**
 - **Gap-topic review leftovers.** (2026-12-22) Source checks left for Kentucky latanoprost, Cigna's 2027 list, BCBSMA's guide, Anthem California donepezil, Highmark, Montana and Illinois PA rules, generic bimatoprost 0.03%. **Impact: low to medium.** *Full text: archive.*
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/research/pa-design/prescriber-test-script.md); acceptance gates: [docs/research/pa-design](docs/research/pa-design/README.md). *Full text: archive.*
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** Data errors are fixed. Left in `medicationEntries.mjs`: tablet/capsule share `~po`, digits dropped from keys, strengths in some names, metformin IR/ER tie, three wrong joins (Ditropan, Adderall, Depo-Provera), Synjardy/XR; some combined labels stay unsplit. *Full text: archive.*
