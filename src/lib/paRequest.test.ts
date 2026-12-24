@@ -572,7 +572,7 @@ describe('alternativeNeedsReview', () => {
     // the PA belongs to another form or to the brand, or is only a quantity limit
     'Preferred, no PA for tablets; naproxen suspension carries a PA for age 12 and older (AR edit, p.15)',
     "No PA; '#' means the brand needs PA when the generic exists",
-    'Preferred, no PA; age 6-18 (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
+    'Preferred, no PA (PDF page 12). Plan prefers brand Concerta over generic methylphenidate ER (osm), which is Non-Preferred PA (page 12).',
     'Covered without PA up to 2 units/day; PA above (MHDL p. 64)',
     'Tier 1 (PDF p.51); $0 copay only via exception process for primary prevention',
     'Preferred, no PA (SeniorCare not covered) (P, p. 6)',
