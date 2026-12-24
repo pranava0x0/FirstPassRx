@@ -143,13 +143,22 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   coverage and stay as they are.
 - **Alaska Medicaid GLP-1 row name** (2026-12-24, low). The list shows "Ozempic tablet (oral
   semaglutide) 1.5, 4, 9 mg" beside Rybelsus. Settles: check the row name on PDL p.7.
-- **Newer editions: apply the report** (2026-12-24, medium). The editions are archived and the record
-  changes each would make are in [newer-editions-2026-12-24.md](docs/research/newer-editions-2026-12-24.md);
-  no record is changed yet. Illinois HFS 10/20/2026 and Kaiser Mid-Atlantic 12/01/2026 are in force
-  (Kaiser needs `width > 490` in `extract_kaiser_pdf` lowered to 440), New York 11/19/2026 needs a reader
-  for its new layout, and Pennsylvania's bulletins start 1/4/2027. BCBS Tennessee also serves a December
-  guide with new page numbers. A full `sources:archive` prunes the new files until a record cites them.
+- **Newer editions: New York, Pennsylvania, BCBS Tennessee** (2026-12-24, medium). The proposed record
+  changes are in [newer-editions-2026-12-24.md](docs/research/newer-editions-2026-12-24.md); Illinois and
+  Kaiser Mid-Atlantic are applied. New York 11/19/2026 needs a reader for its new layout, and Pennsylvania's
+  bulletins start 1/4/2027. BCBS Tennessee also serves a December guide with new page numbers. A full
+  `sources:archive` prunes the archived files until a record cites them.
   **Impact: high. Effort: medium.**
+- **Left over from the Illinois and Kaiser editions** (2026-12-24, medium). The Illinois ADHD class
+  note says PA applies under 6 and from 19, while sibling listings read "Preferred, no PA" (older than
+  this edition). Not added: Kaiser "KIRSTY" (p. 32), and the Illinois rows for atomoxetine solution,
+  methylphenidate ER ODT, Awiqli, Lipfendra and sitagliptin/metformin ER. Settles: read each row and
+  add or correct the listing.
+- **A lookup can borrow a sibling row's status** (2026-12-24, low). Pen, vial, tablet, capsule, pack
+  day count and ratio strength are now matched by name. Three Illinois rows still read better than their
+  own listing, because the better row names no form or differs only in release: sertraline capsule,
+  bupropion SR tablets and gabapentin tablets. Not swept in other states. Settles: name the form on those
+  picks, and sweep all states.
 - **Two record links are dead** (2026-12-24, medium). `ma-weight` cites MassHealth form id=11559, which
   returns 0 bytes (the current form is id=11819), and `il-osteoporosis` cites a Molina Illinois IV
   bisphosphonate criteria PDF that returns 404. Settles: re-cite from the current documents.

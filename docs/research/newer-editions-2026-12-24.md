@@ -1,12 +1,14 @@
 # Newer source editions: what would change (2026-12-24)
 
-A proposal. No record was changed. The editions are archived in `sources/`.
+Illinois and Kaiser Mid-Atlantic were applied to the records on 2026-12-24. New York and Pennsylvania are still proposals. The editions are archived in `sources/`.
 
-Nothing in `src/data/formulary/` was changed; each table is a proposal. The new editions are archived under URLs that no record cites (same-URL reissues carry an `#edition-YYYY-MM-DD` suffix), so a full `npm run sources:archive` prunes their manifest entries until records cite them.
+The tables below are the report as first written; the "Applied" note under Illinois and Kaiser says what the records now carry. The editions not yet applied are archived under URLs that no record cites (same-URL reissues carry an `#edition-YYYY-MM-DD` suffix), so a full `npm run sources:archive` prunes their manifest entries until records cite them.
 
 Order of work for the record writer: Illinois and Kaiser are in force now, New York needs a reader change first, and the Pennsylvania bulletins start 1/4/2027.
 
 ### Illinois HFS PDL, 10/20/2026 (`sources/il-hfs-pdl-2026-10-20.pdf`; cited edition 7/1/2026)
+
+**Applied 2026-12-24.** Every row in the two tables below is in the records, checked on the new edition's pages. Products the edition no longer prints now read "coverage is not confirmed", whether they were preferred or not. Beyond the tables: the TNF pick is Simlandi (adalimumab-ryvk, p. 142); brand Lantus is no longer preferred over the glargine-yfgn pen, so the brand-over-generic flag is off; Enbrel, Cimzia and Rinvoq carry `planPreferred`. New rows left off the records: atomoxetine solution (preferred), methylphenidate ER ODT, Awiqli (p. 25), Lipfendra (p. 29) and sitagliptin/metformin ER (not preferred).
 
 Single-state audit on IL, old then new: 5,696 checks both times; FLAG_MISMATCH 62 and 62, NOT_FOUND 200 to 203 (degludec, Repatha Pushtronex, levamlodipine). Most `il-medicaid` checks come back AMBIGUOUS in both runs, so the changes below come from comparing extracted rows, then matching them to records. All records are `payerId: il-medicaid`; id is guide / class / item.
 
@@ -46,6 +48,8 @@ Non-preferred items the new edition no longer prints, so "listed as not preferre
 Every other IL record citing this PDL needs only the edition date, URL and page numbers (150 pages to 146).
 
 ### Kaiser Permanente Mid-Atlantic Marketplace Formulary, 12/01/2026 (`sources/kpmidatlantic-marketplace-2026-12-01.pdf`; cited 10/06/2026)
+
+**Applied 2026-12-24.** Every row in the table below is in the records. The same pass found errors that were already there on 10/06/2026 and fixed them in `md-` and `dc-`: Humalog Mix 50/50 and the aspart protamine FlexPen were listed as needing PA (p. 32 prints none); Crinone was an open alternative (p. 33 prints "PA, HC"); the brand "DICLOFENAC 3" line was recorded as not on the list (p. 19); dapagliflozin read Tier 3 (p. 32 prints "1, 3"); and four verification notes named the wrong page (ICS/LABA, LAMA, ACE, NSAID). Still open: "KIRSTY 2" (p. 32, no PA) is on neither insulin record.
 
 The project reader returns 0 rows on this edition as it stands (the table is narrower than its `width > 490` rule in `extract_kaiser_pdf`; MD audit SKIPPED 4 to 478). With that one number set to 440 in a scratch copy it reads 1,844 rows, and on the cited edition gives the same 1,841 rows as before. The audits below use that scratch patch; the repo script is unchanged. MD and DC: 74 guides, 179 `kpmidatlantic` records. Ids are guide / class / item; `md-` and `dc-` both apply.
 
