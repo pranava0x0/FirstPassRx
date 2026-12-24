@@ -122,10 +122,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   non-preferred drug keep filling it until April 2027. The FAQ address it gives returned 404, the
   "PDL FAQs" file linked from HCA's page is about provider enrollment, and the 1/1/2027 PDL prints no
   such rule. A readable HCA FAQ, or the pharmacy help desk (PDL p.1), would settle it.
-- **Kaiser Mid-Atlantic furosemide reads as covered on an MB row.** (2026-12-24, medium) The DC
-  and Maryland loop-diuretic records pick the tablet, and the list's only furosemide row is "1, 3"
-  marked MB (medical benefit) with no dosage form (PDF p.25), as hydralazine's is. The plan's
-  pharmacy benefit or a call settles both.
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22, re-read 2026-12-24). The Mid-Atlantic
   list updated 12/01/2026 still prints one "rivaroxaban 1, 2" line (p.16), and p.2 says strengths of
   one drug may sit on different tiers, so the 20 mg tier is not settled. NADAC 2026 (as of 2026-12-23)
@@ -140,21 +136,25 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
-- **Texas Duplicate Therapy criteria not read** (2026-12-24, medium). Eight Texas Medicaid records now
-  read "PA for some" from the PDL's "Duplicate Therapy" edit name (pp.15, 19, 36, 38, 42, 58, 61). The
-  linked criteria PDF (`duptherapy_pnd.pdf`) is not archived. Settles: archive it and confirm the edit
-  fires only on overlapping therapy.
+- **Texas Duplicate Therapy on the thiazide and raloxifene picks** (2026-12-24, low). The criteria
+  (9/30/2026, p.10) also have thiazide-diuretic and raloxifene/HRT edits, and the Texas Medicaid
+  hydrochlorothiazide and raloxifene records state neither. Settles: confirm each product on its drug
+  table and decide whether the two cards read "PA for some". The estradiol cards are unconfirmed
+  coverage and stay as they are.
 - **Alaska Medicaid GLP-1 row name** (2026-12-24, low). The list shows "Ozempic tablet (oral
   semaglutide) 1.5, 4, 9 mg" beside Rybelsus. Settles: check the row name on PDL p.7.
-- **Guidance links that no longer load** (2026-12-24, medium). On an automated fetch: the Missouri
-  ADHD amphetamine PDF (404, `stimulant-amph`), Cigna `ip_0245` (404, `jak-inhibitor` and
-  `tnf-inhibitor`) and KDHE document 60015 (403, the only source for
-  `aom-oral`). Not tried in a browser. Replace each with a document that supports the entry.
-- **Newer editions than the records cite** (2026-12-24, medium). Illinois HFS PDL 10/20/2026 (cited:
-  7/1/2026); New York's Clinical Criteria and Coverage Guide revised 11/19/2026 (cited: 10/22/2026);
-  Kaiser Mid-Atlantic list updated 12/01/2026 (cited: 10/06/2026). Pennsylvania's bone, GLP-1 and
-  obesity-agent bulletins have editions effective 1/4/2027, so records citing the 2026 ones need a
-  re-read on that date.
+- **Newer editions: apply the report** (2026-12-24, medium). The editions are archived and the record
+  changes each would make are in [newer-editions-2026-12-24.md](docs/research/newer-editions-2026-12-24.md);
+  no record is changed yet. Illinois HFS 10/20/2026 and Kaiser Mid-Atlantic 12/01/2026 are in force
+  (Kaiser needs `width > 490` in `extract_kaiser_pdf` lowered to 440), New York 11/19/2026 needs a reader
+  for its new layout, and Pennsylvania's bulletins start 1/4/2027. BCBS Tennessee also serves a December
+  guide with new page numbers. A full `sources:archive` prunes the new files until a record cites them.
+  **Impact: high. Effort: medium.**
+- **Two record links are dead** (2026-12-24, medium). `ma-weight` cites MassHealth form id=11559, which
+  returns 0 bytes (the current form is id=11819), and `il-osteoporosis` cites a Molina Illinois IV
+  bisphosphonate criteria PDF that returns 404. Settles: re-cite from the current documents.
+- **Unsourced "commonly" lines in other guidance classes** (2026-12-24, medium). About 30 lines in 17
+  classes whose links load, some with a number and no payer. Settles: source each line or drop it.
 - **Partial rows left by the 2026-12-24 High pass** (low). DC and Georgia Medicaid hydralazine: neither
   PDL lists it; the plan's covered-drug lookup or a rule for unlisted drugs would settle PA status.
   Kaiser Mid-Atlantic hydralazine in DC carries an "MB" mark with no dosage form (p.17). New York and
@@ -178,10 +178,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
-- **Guidance sources now all on screen: two need another look.** (2026-12-24, low) `antipsychotic-oral`
-  cites Illinois's long-acting injectable form. Some links that did not load when archived (Missouri,
-  Mississippi, Louisiana, Kansas, Cigna adalimumab) are labelled from search results only and are now
-  visible to users. Settles: replace or drop each with the claims that rest on it.
 - **UI acceptance gate before further states** (high; 2026-12-24) Alternatives that need sign-off, the
   brand-required candidates, the two-drug listings with one shared rule and the worksheet branches were
   handled 2026-12-24. The alternatives' notes and the other brand flags were not re-read against
@@ -203,12 +199,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. Settles: the
   owner reads and accepts it; then fetch the monthly file (2.29 GB zip, formulary members only).
   **Impact: high. Effort: medium.**
-- **QHP fetcher: act on its first reports.** (2026-12-24, medium) `scripts/fetch-qhp.mjs` and
-  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Left: add the 10 quantity limits the Tennessee
-  report found on `bcbst` records; Ohio's one dapagliflozin tier "contradiction" is two plan-PDF rows
-  under one RxCUI, so the matcher needs the ingredient salt or an accepted entry; Florida (406 MB) was
-  not run; step therapy is never set true in Tennessee's file and Michigan's sends no flags, so both
-  read "not reported". **Impact: medium. Effort: low.**
+- **QHP fetcher: what its first reports left.** (2026-12-24, low) `scripts/fetch-qhp.mjs` and
+  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Ohio's one dapagliflozin tier "contradiction" is
+  two plan-PDF rows under one RxCUI, so the matcher needs the ingredient salt or an accepted entry;
+  Florida (406 MB) was not run; step therapy is never set true in Tennessee's file and Michigan's sends
+  no flags, so both read "not reported". **Impact: low. Effort: low.**
 - **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/research/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
 - **Drug-aware ICD-10 for every class** (medium). `icd10For(classId, drug)` with DRUG_ICD10 now
   covers JAK, IL-17/23, TNF and antipsychotics (test-enforced for the biologic classes); extend

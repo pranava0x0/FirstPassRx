@@ -452,3 +452,30 @@ describe('planPick routes', () => {
     expect(offered('beclomethasone inhalation aerosol, breath activated', ...inhalers)).toEqual(['Albuterol HFA inhaler'])
   })
 })
+
+describe('a listed alternative whose own note says coverage is not confirmed', () => {
+  const read = (note: string) => {
+    const g = tnWith((r) => { r.alternatives = [{ drug: 'Bumetanide', note, sourceIds: r.coverageSourceIds }]; r.paRequired = [] })
+    const record = g.getRecord('uhc-tn', 'hiv-art')!
+    return {
+      status: cellFor(g, record, 'hiv-art', 'Bumetanide').status,
+      offered: planPick(record, 'Some other drug')!.alternatives,
+    }
+  }
+
+  it('is unknown, and is not offered as a barrier-free alternative', () => {
+    expect(read('Tier 3, marked MB (medical benefit); coverage not confirmed')).toEqual({ status: 'unknown', offered: [] })
+  })
+
+  it('stays covered when the note states how the plan covers it', () => {
+    expect(read('Carved out to fee-for-service Medicaid; no PA printed')).toEqual({ status: 'alternative', offered: ['Bumetanide'] })
+  })
+})
+
+describe('the Kaiser Mid-Atlantic bumetanide listing, marked medical benefit', () => {
+  it.each(['dc-loop-diuretics', 'md-loop-diuretics'])('is unknown in %s, not a covered alternative', (id) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === id)!)
+    const record = g.getRecord('kpmidatlantic', 'loop-diuretic')!
+    expect(cellFor(g, record, record.classId, 'Bumetanide').status).toBe('unknown')
+  })
+})

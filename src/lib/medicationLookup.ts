@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeRequest, conditionalPaItem, preferredPaItem } from './paRequest'
+import { alternativeRequest, alternativeUnconfirmed, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -15,6 +15,9 @@ export interface Finding {
 export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
 /** Finding label for a listing whose own note says the plan does not cover it (non-formulary, not covered). */
 export const ALTERNATIVE_NOT_COVERED = 'Listed as not covered'
+
+/** Finding label for a listing whose own note says its coverage is not confirmed. */
+export const ALTERNATIVE_DOUBTFUL = 'Alternative, coverage not confirmed'
 
 /** Opens the class rule in a finding's detail, after the listing's own note. */
 export const CLASS_RULE_PREFIX = 'Class rule: '
@@ -45,6 +48,7 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
           request?.item.outcome === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
           : request?.scope === 'some' ? CONDITIONAL_REVIEW
           : request ? ALTERNATIVE_WITH_REVIEW
+          : alternativeUnconfirmed(alt.note) ? ALTERNATIVE_DOUBTFUL
           : 'Alternative',
         detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
