@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createReadStream, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { runnerImport } from 'vite'
-import {
+import { assertListedHost,
   arrayItems, compareRecord, decodeJson, entriesFor, fileVerdict, needsDownload, parseDrugName, pickQuery, readDrugs,
   recordTier, sourceTier,
 } from '../qhp-lib.mjs'
@@ -117,6 +117,12 @@ test('a pick with no generic asks for the brand even on a tier that names generi
   const pick = (genericAvailable) => pickQuery({ tier, preferredAgent: { inn: 'daridorexant', brand: 'Quviviq', genericAvailable, strength: '25 mg tablet' } })
   assert.equal(pick(false).brand, 'Quviviq')
   assert.equal(pick(true).brand, null)
+})
+
+test('a response that ended on an unlisted host is refused', () => {
+  const hosts = ['www.example.org']
+  assert.doesNotThrow(() => assertListedHost('https://www.example.org/moved/index.json', 'https://www.example.org/index.json', hosts))
+  assert.throws(() => assertListedHost('https://other.example.net/index.json', 'https://www.example.org/index.json', hosts), /host not listed/)
 })
 
 test('plans outside the state or year are ignored', () => {
