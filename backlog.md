@@ -110,17 +110,47 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   12/31/2026" and the app reads them as PA today. Run `node scripts/expire-dated-notes.mjs --write`
   on or after that date (a daily step in [the burndown](docs/daily-burndown.md)); if no daily run is
   happening, run it by hand. **Impact: high. Effort: low.**
-- **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22). Both lists print one
-  "rivaroxaban 1, 2" line with no strength or brand. From [the generic-switch audit](docs/generic-switch-audit.md).
-- **PA guidance sources to replace** (medium; 2026-12-22). The `ad-biologic`, `ezetimibe` and
-  `statin` entries cite a document that does not support them; the Washington bone-density link is
-  dead (404). Not verified: the CGRP neurologist claim, the GLP-1 A1c 7.0-7.5 claim, the weight-loss
-  comorbidity and 5/10/15% claims, and the nizatidine supply remark.
-- **Medicaid potassium in NY, IL and PA stays unconfirmed** (low). Their PDLs do not list the class.
-- **Hydralazine is missing in DC and GA** (from the common-drug gap item, 2026-11-28). **Impact: low.**
+  Texts checked 2026-12-24 against the [PDL effective 1/1/2027](sources/nm-medicaid-pdl-2027-01.pdf):
+  all 21 are correct as the script writes them, so none needs replacement wording. Each row's Notes
+  column is blank. Pages: Spravato p.24; Perseris p.44; alprazolam ER, alprazolam ODT, clorazepate and
+  oxazepam p.47; ProAir RespiClick p.54; Cibinqo, generic tofacitinib (the class note), tofacitinib ER
+  and Olumiant p.60; adalimumab-adbm (BI) 50 mg/mL syringe kit p.61; Xeljanz and Xeljanz XR p.65;
+  Breztri p.72; Steglatro p.89; diclofenac potassium 25 mg, diclofenac SR 100 mg, etodolac ER and
+  naproxen EC p.106; methocarbamol 1,000 mg p.132. Five (ProAir RespiClick and the four p.106 NSAIDs)
+  will read "PA required (PDL p. N); not preferred from 1/1/2027", which repeats itself and stays true.
+  HCA's PDL page listed no later list on 2026-12-24.
+  Unverified: a web search summary reports an HCA FAQ that lets members already taking a
+  non-preferred drug keep filling it until April 2027. The FAQ address it gives returned 404, the
+  "PDL FAQs" file linked from HCA's page is about provider enrollment, and the 1/1/2027 PDL prints no
+  such rule. A readable HCA FAQ, or the pharmacy help desk (PDL p.1), would settle it.
+- **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22, re-read 2026-12-24). The Mid-Atlantic
+  list updated 12/01/2026 still prints one "rivaroxaban 1, 2" line (p.16), and p.2 says strengths of
+  one drug may sit on different tiers, so the 20 mg tier is not settled. NADAC 2026 (as of 2026-12-23)
+  prices generic rivaroxaban only as 2.5 mg tablets and 1 mg/mL suspension. Would settle it: Kaiser
+  Mid-Atlantic pharmacy or Member Services, a list that prints strengths, or a 20 mg generic on the
+  market. From [the generic-switch audit](docs/generic-switch-audit.md).
+- **Illinois Medicaid potassium stays unconfirmed** (low; 2026-12-24). The HFS PDL effective
+  10/20/2026 has no potassium chloride row. The HFS pharmacy handbook (P-204.2) says non-preferred
+  drugs generally need prior approval, and 89 Ill. Adm. Code 140.442 lets the department decide which
+  drugs outside the PDL need it; neither settles potassium chloride. Would settle it: the MEDI drug
+  prior approval search (provider login) or the Drug Prior Approval hotline, 1-800-252-8942.
 
 ## Medium
 
+- **Guidance links that no longer load** (2026-12-24, medium). On an automated fetch: the Missouri
+  ADHD amphetamine PDF (404, `stimulant-amph`), Cigna `ip_0245` (404, `jak-inhibitor` and
+  `tnf-inhibitor`), Caremark C23650 (404, `glp1`) and KDHE document 60015 (403, the only source for
+  `aom-oral`). Not tried in a browser. Replace each with a document that supports the entry.
+- **Newer editions than the records cite** (2026-12-24, medium). Illinois HFS PDL 10/20/2026 (cited:
+  7/1/2026); New York's Clinical Criteria and Coverage Guide revised 11/19/2026 (cited: 10/22/2026);
+  Kaiser Mid-Atlantic list updated 12/01/2026 (cited: 10/06/2026). Pennsylvania's bone, GLP-1 and
+  obesity-agent bulletins have editions effective 1/4/2027, so records citing the 2026 ones need a
+  re-read on that date.
+- **Partial rows left by the 2026-12-24 High pass** (low). DC and Georgia Medicaid hydralazine: neither
+  PDL lists it; the plan's covered-drug lookup or a rule for unlisted drugs would settle PA status.
+  Kaiser Mid-Atlantic hydralazine in DC carries an "MB" mark with no dosage form (p.17). New York and
+  Pennsylvania Medicaid still read "coverage not confirmed" for polyethylene glycol; the unlisted-drug
+  rules used for potassium may settle it.
 - **HFS Perseris is preferred but its criteria mention a non-preferred product.** (2026-12-23, low) `il-antipsychotics` / `il-medicaid` / `antipsychotic-lai`: check the criteria source and drop the sentence if it applies to other products. **Impact: low. Effort: low.**
 - **Some Aetna Illinois references are still labelled July 2026.** (2026-12-23) Menopause, NSAIDs,
   inhalers, ACE, diabetes, SSRI and constipation guides cite the file `sources/` now holds as the
