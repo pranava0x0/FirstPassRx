@@ -510,6 +510,12 @@ export const EMPTY_PRESCRIBER: Prescriber = { name: '', credentials: '', npi: ''
 
 const SAYS_PREFERRED = /\bpreferred\b/i
 const SAYS_NOT_PREFERRED = /\bnon-?\s?preferred\b|\bnot preferred\b/i
+// "preferred" that says the opposite ("no preferred status printed", "does not rank it preferred") or is about
+// another listing ("higher tier than the preferred generic", "the equivalent generic is preferred").
+const PREFERENCE_ELSEWHERE = /\bno (?:PA or )?preferred(?: or PA)? (?:status|designation)\b|\bnot (?:rank it |chosen as |a |the |guideline-)preferred\b|\bthan the preferred\b|\b(?:equivalent generic|line above) is preferred\b/i
+// A listing the plan is not confirmed to cover, or says it does not, is no step to name whatever else its note says.
+const listedPreferred = (note = ''): boolean =>
+  SAYS_PREFERRED.test(note) && !SAYS_NOT_PREFERRED.test(note) && !PREFERENCE_ELSEWHERE.test(note)
 // A paRequired reason often names the preferred drugs to try first, so only its opening counts;
 // a drug whose preferred status is stated elsewhere carries planPreferred instead.
 const OPENS_PREFERRED = /^(?:(?:co-|second-line |pdl |pharmacy )?preferred)\b/i
@@ -528,8 +534,9 @@ export function preferredAlternatives(record: FormularyRecord, item: PaItem): st
     ...(record.alternatives ?? [])
       .filter(
         (a) =>
-          (SAYS_PREFERRED.test(a.note ?? '') && !SAYS_NOT_PREFERRED.test(a.note ?? '')) ||
-          (!!a.trialDrug && !!item.criteria?.some((c) => c.toLowerCase().includes(a.trialDrug!.toLowerCase()))),
+          !alternativeUnconfirmed(a.note) && alternativeBarrier(a.note) !== 'nonformulary' &&
+          (listedPreferred(a.note) ||
+            (!!a.trialDrug && !!item.criteria?.some((c) => c.toLowerCase().includes(a.trialDrug!.toLowerCase())))),
       )
       .map((a) => a.drug),
     ...record.paRequired.filter((p) => p.planPreferred || OPENS_PREFERRED.test(p.reason)).map((p) => p.drug),
