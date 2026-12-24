@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, alternativeConditional, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
+import { alternativeRequest, alternativeUnconfirmed, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -15,6 +15,9 @@ export interface Finding {
 export const ALTERNATIVE_WITH_REVIEW = 'Alternative, plan review required'
 /** Finding label for a listing whose own note says the plan does not cover it (non-formulary, not covered). */
 export const ALTERNATIVE_NOT_COVERED = 'Listed as not covered'
+
+/** Finding label for a listing whose own note says its coverage is not confirmed. */
+export const ALTERNATIVE_DOUBTFUL = 'Alternative, coverage not confirmed'
 
 /** Opens the class rule in a finding's detail, after the listing's own note. */
 export const CLASS_RULE_PREFIX = 'Class rule: '
@@ -36,25 +39,21 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       })
     } else if (entry.kind === 'alternative') {
       const alt = record.alternatives![entry.index]!
-      // An alternative whose own note asks for sign-off is covered, but not a first-pass option.
-      const barrier = alternativeBarrier(alt.note)
-      // A rule the plan prints for the whole class reaches this listing too, whatever its own note says.
-      const classRule = barrier ? undefined : classWideRule(record)
-      const someRule = barrier || classRule ? undefined : classWideConditionalRule(record)
-      const rule = classRule ?? someRule
-      // PA for some patients: by the listing's own note, or by a class rule that reaches it.
-      const some = someRule ?? (alternativeConditional(alt.note) && !classWideRule(record) ? alt.note : undefined)
+      // An alternative whose own note, or a rule for its whole class, asks for sign-off is covered, but not a
+      // first-pass option.
+      const request = alternativeRequest(record, alt)
+      const rule = request && request.item.reason !== alt.note ? request.item.reason : undefined
       result.push({
         label:
-          barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
-          : some ? CONDITIONAL_REVIEW
-          : barrier || classRule ? ALTERNATIVE_WITH_REVIEW
+          request?.item.outcome === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
+          : request?.scope === 'some' ? CONDITIONAL_REVIEW
+          : request ? ALTERNATIVE_WITH_REVIEW
+          : alternativeUnconfirmed(alt.note) ? ALTERNATIVE_DOUBTFUL
           : 'Alternative',
         detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
         listed: true,
-        // The worksheet is for this listing, under its own note or the class's rule.
-        ...(some ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: some, sourceIds: someRule ? record.restrictionSourceIds : alt.sourceIds } } : {}),
+        ...(request ? { item: request.item } : {}),
       })
     } else {
       const item = preferredPaItem(record)
@@ -128,6 +127,25 @@ function strengths(label: string): Strength[] {
   return out
 }
 
+// Forms of one product can share a key (a pen and a vial, a tablet and a capsule), yet a plan can treat them
+// differently. A label counts as naming a form only when it names exactly one.
+const FORMS = {
+  vial: /\bvials?\b/i,
+  pen: /\b(?:pens?|kwikpens?|flexpens?|flextouch|solostar)\b/i,
+  tablet: /\b(?:tablets?|tabs?)\b/i,
+  capsule: /\b(?:capsules?|caps?)\b/i,
+}
+function namedForm(label: string): string | undefined {
+  const named = Object.entries(FORMS).filter(([, pattern]) => pattern.test(label))
+  return named.length === 1 ? named[0]![0] : undefined
+}
+// Nor does the key tell a 6-day dose pack from a 10-day one, or AirDuo 55/14 from 113/14: the numbers are
+// stripped, and strengths() reads only those with a unit.
+const variants = (label: string): string[] =>
+  [...label.split(' · ')[0]!.matchAll(/(\d+)[- ]day\b|(?<![\d./])(\d+\/\d+)(?![\d./])(?!\s*(?:mg|mcg|ml|g\b|%|units?))/gi)].map(
+    (m) => m[1] ?? m[2]!,
+  )
+
 // The key is regex work and labels repeat across thousands of records, so it is computed once per label.
 const keys = new Map<string, string>()
 export function labelKey(label: string): string {
@@ -144,9 +162,16 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   // A named strength belongs to that finding in every role and plan. If all of a plan's
   // named strengths differ from the request, return no findings (coverage remains unknown).
   // A listing with no named strength remains visible under the plan's own wording.
+  // When the request names a form and the plan lists that one by name, listings of other forms are not about
+  // this request. The same for a day count or a ratio.
+  const want = namedForm(label)
+  const byForm = want && all.some((f) => namedForm(f.matched) === want) ? all.filter((f) => (namedForm(f.matched) ?? want) === want) : all
+  const count = variants(label)
+  const shares = (f: { matched: string }) => variants(f.matched).some((n) => count.includes(n))
+  const sameForm = byForm.some(shares) ? byForm.filter((f) => !variants(f.matched).length || shares(f)) : byForm
   const asked = strengths(label)
-  if (!asked.length) return all
-  return all.filter(f => {
+  if (!asked.length) return sameForm
+  return sameForm.filter(f => {
     const listed = strengths(f.matched)
     return !listed.length || listed.some(s => asked.some(a => {
       const epsilon = 1e-9 * Math.max(1, a.upper ?? a.amount, s.upper ?? s.amount)

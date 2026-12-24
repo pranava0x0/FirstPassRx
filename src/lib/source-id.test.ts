@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error Node-only archive helper intentionally has no browser TypeScript declaration.
-import { stateSourceId, guideSourceTargets, sourceOption } from '../../scripts/source-id.mjs'
+import { stateSourceId, guideSourceTargets, addGuidanceTargets, sourceOption } from '../../scripts/source-id.mjs'
 
 describe('state source archive ids', () => {
   it('preserves a complete URL selector including multiple query parameters', () => {
@@ -30,5 +30,16 @@ describe('state source archive ids', () => {
     expect(new Set([...targets.values()].map((t: { url: string }) => t.url))).toEqual(new Set(['https://example.gov/a', 'https://example.gov/b']))
     expect(targets.get('same').url).toBe('https://example.gov/a')
     expect([...guideSourceTargets(guides).keys()]).toEqual([...targets.keys()])
+  })
+
+  it('adds PA guidance sources as targets, once each, and leaves a covered URL with its own id', () => {
+    const targets = new Map([['ref', { id: 'ref', label: 'A', url: 'https://example.gov/a' }]])
+    addGuidanceTargets(targets, {
+      statin: { sources: [{ url: 'https://example.gov/a', label: 'A' }, { url: 'https://example.gov/b', label: 'B' }] },
+      ezetimibe: { sources: [{ url: 'https://example.gov/b', label: 'B' }] },
+    })
+    const added = [...targets.values()].filter((t) => t.id !== 'ref')
+    expect(targets.size).toBe(2)
+    expect(added).toEqual([{ id: expect.stringMatching(/^pa-guidance-[0-9a-f]{16}$/), label: 'PA guidance: statin', url: 'https://example.gov/b' }])
   })
 })

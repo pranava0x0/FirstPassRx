@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ResultCard } from './ResultCard'
 import type { FormularyRecord, PayerMeta } from '../types/formulary'
+import data from '../data/formulary.json'
 
 function record(over: Partial<FormularyRecord> = {}): FormularyRecord {
   return {
@@ -195,5 +196,46 @@ describe('ResultCard cash on a brand-over-generic pick', () => {
     expect(screen.getByRole('link', { name: /GoodRx/ })).toHaveAttribute('href', 'https://www.goodrx.com/vivelle-dot')
     expect(screen.queryByRole('link', { name: /Cost\+/ })).toBeNull()
     expect(container.querySelector('.price-box__amount')).toBeNull()
+  })
+})
+
+// A diagnosis code on the claim is something the prescriber acts on, so it cannot sit in a closed section.
+describe('ResultCard plan note on the hero', () => {
+  const hero = (r: FormularyRecord) =>
+    render(<ResultCard record={r} payer={payer} panelId="panel" labelId="label" />).container.querySelector('.recommendation-hero')
+  const idaho = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+    .find((g) => g.id === 'id-diabetes')!
+    .records.find((r) => r.payerId === 'id-medicaid' && r.classId === 'glp1')!
+
+  it('shows the Idaho Ozempic diagnosis-code rule beside "In plan"', () => {
+    expect(hero(idaho)?.textContent).toContain('Plan note: Diagnosis code required')
+  })
+
+  it('adds no line when coverage is not confirmed, where the card has its own wording', () => {
+    const kaiser = (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+      .find((g) => g.id === 'md-osteoporosis')!
+      .records.find((r) => r.payerId === 'kpmidatlantic' && r.classId === 'rankl-inhibitor')!
+    expect(kaiser.preferredRestriction).toBeTruthy()
+    expect(hero(kaiser)?.textContent ?? '').not.toContain('Plan note:')
+  })
+
+  it('adds no line when the pick has no restriction', () => {
+    expect(hero(record())?.textContent).not.toContain('Plan note:')
+    expect(hero(record())?.textContent).not.toContain('Needs plan sign-off:')
+  })
+
+  const find = (guide: string, plan: string, cls: string) =>
+    (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+      .find((g) => g.id === guide)!
+      .records.find((r) => r.payerId === plan && r.classId === cls)!
+
+  it('says why a pick needs a request', () => {
+    const text = hero(find('wv-constipation', 'wv-medicaid', 'constipation-opioid'))?.textContent
+    expect(text).toContain('Needs plan sign-off:')
+    expect(text).toContain('90 days of opioid use')
+  })
+
+  it('does not repeat a tier that already says so', () => {
+    expect(hero(find('va-constipation', 'va-medicaid-ffs', 'constipation-opioid'))?.textContent).not.toContain('Needs plan sign-off:')
   })
 })

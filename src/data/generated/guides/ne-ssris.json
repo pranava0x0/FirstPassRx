@@ -151,13 +151,20 @@
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
+        },
+        {
+          "drug": "fluoxetine HCl oral tablet 10mg",
+          "note": "Tier 3 with a quantity limit and no PA printed (PDL p.13). The capsule is Tier 1.",
+          "sourceIds": [
+            "uhc-md-ssris-source-2026-07"
+          ]
         }
       ],
       "paRequired": [
         {
           "drug": "CELEXA (brand citalopram)",
           "outcome": "nonformulary",
-          "reason": "Marked 'E' on the PDL -- excluded from coverage as a brand product with a covered Tier 1 generic (citalopram) equivalent; footnote states E items 'may be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York', implying a straight exclusion for Nebraska.",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 12). Listed without E in this class: citalopram tablet (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -165,7 +172,7 @@
         {
           "drug": "LEXAPRO (brand escitalopram)",
           "outcome": "nonformulary",
-          "reason": "Marked 'E' -- excluded, generic escitalopram is the Tier 1 covered product.",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 13). Listed without E in this class: escitalopram tablet (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -173,7 +180,7 @@
         {
           "drug": "PROZAC (brand fluoxetine)",
           "outcome": "nonformulary",
-          "reason": "Marked 'E' -- excluded, generic fluoxetine capsule/solution is the Tier 1 covered product.",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 13). Listed without E in this class: fluoxetine capsule (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -181,7 +188,7 @@
         {
           "drug": "ZOLOFT (brand sertraline)",
           "outcome": "nonformulary",
-          "reason": "Marked 'E' -- excluded, generic sertraline tablet/concentrate is the Tier 1 covered product.",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 13). Listed without E in this class: sertraline tablet (Tier 1), sertraline oral concentrate (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -189,7 +196,7 @@
         {
           "drug": "sertraline HCl oral capsule",
           "outcome": "nonformulary",
-          "reason": "Listed separately from the Tier 1 sertraline tablet/concentrate lines and marked 'E, QL' -- the capsule dosage form itself is excluded/PA-gated even though it is a generic name, likely because it is a discontinued or brand-only-manufactured capsule form; the tablet and oral concentrate forms of the same molecule remain Tier 1 with no restriction.",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 13). Listed without E in this class: sertraline tablet (Tier 1), sertraline oral concentrate (Tier 1). Prescribe one of those, or confirm the member's plan covers this one. The E is on the capsule only; the tablet and oral concentrate have their own Tier 1 rows.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -197,15 +204,7 @@
         {
           "drug": "PAXIL / PAXIL CR (brand paroxetine)",
           "outcome": "nonformulary",
-          "reason": "Both marked 'E' (PAXIL CR also 'QL') -- excluded, generic paroxetine tablet is the Tier 1 covered product.",
-          "sourceIds": [
-            "uhc-md-ssris-source-2026-07"
-          ]
-        },
-        {
-          "drug": "fluoxetine HCl oral tablet 10mg",
-          "outcome": "pa",
-          "reason": "This specific tablet strength/form carries a QL restriction distinct from the clean Tier 1 capsule/solution forms of the same molecule -- flagged here rather than in alternatives since it carries an explicit utilization-management code, not just a higher cost tier.",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 13). Listed without E in this class: paroxetine tablet (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-ssris-source-2026-07"
           ]
@@ -214,7 +213,7 @@
       "stepTherapy": null,
       "tier": "Tier 1 (lowest member cost)",
       "verification": "verified",
-      "verificationNote": "Fetched the cited PDF (WebFetch's built-in extraction returned only binary/metadata on this 80-page/3.7MB file, consistent with this repo's known large-PDF extraction gap -- the saved binary was re-read locally via the PDF-tools MCP's page-range and search functions instead). Page 1 confirms the document title '2026 Prescription Drug List, Effective: January 1, 2026, UnitedHealthcare & affiliated companies' -- used as effectiveDate and matches the payer/PBM (OptumRx, named explicitly on page 6 under 'How to obtain prior authorization': 'optumrx.com' and 'Optum Rx prior authorization team'). Pages 4-6 confirm the 3-tier legend (Tier 1 lowest cost / Tier 2 mid-range / Tier 3 highest cost) and the symbol legend: E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York', PA = prior authorization required, QL = quantity limit, ST = step therapy, SP = specialty. The Antidepressants -- Drugs for Depression section (PDF pages 12-13) was located via a direct text search for 'Antidepressants' rather than reading the whole 80-page document, then read in full. All six oral SSRI molecules were confirmed verbatim: citalopram hydrobromide oral tablet (Tier 1, no code), CELEXA brand (marked E), escitalopram oxalate oral tablet (Tier 1) and oral solution 5mg/5ml (Tier 2), LEXAPRO brand (marked E), fluoxetine HCl oral capsule and oral solution (Tier 1, no code), fluoxetine HCl oral tablet 10mg (Tier 3, QL) and 20mg/60mg (Tier 3), PROZAC brand (marked E), fluvoxamine maleate immediate-release (Tier 1) and ER (Tier 3, QL), paroxetine HCl oral tablet (Tier 1) and ER (Tier 3, QL), PAXIL and PAXIL CR brands (marked E, PAXIL CR also QL), sertraline HCl oral tablet and oral concentrate (Tier 1, no code) but a separately-listed 'sertraline hcl oral capsule' line marked E and QL, and ZOLOFT brand (marked E). Sertraline tablet was selected as the representative preferred agent because it is the most broadly first-line-prescribed generic SSRI in clinical practice and reads cleanest (Tier 1, no code) among the six Tier-1 no-restriction options -- this single-agent selection among clinically-tied, equally-covered options is an inference, consistent with the convention used across every other payer in this dataset's ssri-oral class. The 50 mg strength and once-daily sig are standard prescribing convention, not stated in the PDL itself (which lists drug name, tier, and restriction codes only, no dosing guidance). No class-wide step-therapy or PA criterion appears anywhere in the Antidepressants section that applies across all SSRI molecules as a group (the ST codes present in this section attach only to non-SSRI agents: AUVELITY, FETZIMA, TRINTELLIX, VIIBRYD). The anomalous 'sertraline hcl oral capsule' E/QL line item is flagged rather than silently omitted or merged into the clean tablet/concentrate entries, since it carries a distinct restriction code the tablet/concentrate forms do not. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "verificationNote": "Fetched the cited PDF (WebFetch's built-in extraction returned only binary/metadata on this 80-page/3.7MB file, consistent with this repo's known large-PDF extraction gap -- the saved binary was re-read locally via the PDF-tools MCP's page-range and search functions instead). Page 1 confirms the document title '2026 Prescription Drug List, Effective: January 1, 2026, UnitedHealthcare & affiliated companies' -- used as effectiveDate and matches the payer/PBM (OptumRx, named explicitly on page 6 under 'How to obtain prior authorization': 'optumrx.com' and 'Optum Rx prior authorization team'). Pages 4-6 confirm the 3-tier legend (Tier 1 lowest cost / Tier 2 mid-range / Tier 3 highest cost) and the symbol legend: E = 'May be excluded from coverage or subject to Prior Authorization in Connecticut, New Jersey and New York', PA = prior authorization required, QL = quantity limit, ST = step therapy, SP = specialty. The Antidepressants -- Drugs for Depression section (PDF pages 12-13) was located via a direct text search for 'Antidepressants' rather than reading the whole 80-page document, then read in full. All six oral SSRI molecules were confirmed verbatim: citalopram hydrobromide oral tablet (Tier 1, no code), CELEXA brand (marked E), escitalopram oxalate oral tablet (Tier 1) and oral solution 5mg/5ml (Tier 2), LEXAPRO brand (marked E), fluoxetine HCl oral capsule and oral solution (Tier 1, no code), fluoxetine HCl oral tablet 10mg (Tier 3, QL) and 20mg/60mg (Tier 3), PROZAC brand (marked E), fluvoxamine maleate immediate-release (Tier 1) and ER (Tier 3, QL), paroxetine HCl oral tablet (Tier 1) and ER (Tier 3, QL), PAXIL and PAXIL CR brands (marked E, PAXIL CR also QL), sertraline HCl oral tablet and oral concentrate (Tier 1, no code) but a separately-listed 'sertraline hcl oral capsule' line marked E and QL, and ZOLOFT brand (marked E). Sertraline tablet was selected as the representative preferred agent because it is the most broadly first-line-prescribed generic SSRI in clinical practice and reads cleanest (Tier 1, no code) among the six Tier-1 no-restriction options -- this single-agent selection among clinically-tied, equally-covered options is an inference, consistent with the convention used across every other payer in this dataset's ssri-oral class. The 50 mg strength and once-daily sig are standard prescribing convention, not stated in the PDL itself (which lists drug name, tier, and restriction codes only, no dosing guidance). No class-wide step-therapy or PA criterion appears anywhere in the Antidepressants section that applies across all SSRI molecules as a group (the ST codes present in this section attach only to non-SSRI agents: AUVELITY, FETZIMA, TRINTELLIX, VIIBRYD). The anomalous 'sertraline hcl oral capsule' E/QL line item is flagged rather than silently omitted or merged into the clean tablet/concentrate entries, since it carries a distinct restriction code the tablet/concentrate forms do not. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL] [Audit 2026-12-24: fluoxetine 10 mg tablet prints Tier 3 with a quantity limit and no PA (p.13), so it is listed with the covered alternatives]",
       "sourceIds": [
         "uhc-md-ssris-source-2026-07"
       ],

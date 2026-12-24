@@ -9,20 +9,20 @@
   "unitNoun": "medication",
   "tagline": "",
   "dataStatus": "mixed",
-  "lastUpdated": "2026-10-31",
+  "lastUpdated": "2026-12-24",
   "capturedAt": "2026-10-31",
   "payers": [
     {
       "id": "il-medicaid",
       "name": "Illinois Medicaid (HFS) Fee-for-Service",
       "shortName": "IL Medicaid FFS",
-      "formularyUrl": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
+      "formularyUrl": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
       "paPolicyUrl": "https://hfs.illinois.gov/medicalproviders/pharmacy/preferreddruglistprocess.html",
       "productName": "Illinois Medicaid Fee-for-Service Preferred Drug List",
       "marketSegment": "medicaid-ffs",
-      "formularyId": "Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyId": "Illinois Medicaid Preferred Drug List, effective October 20, 2026",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     },
     {
@@ -128,7 +128,7 @@
       "plainDescription": "A shot for rheumatoid arthritis, psoriasis, psoriatic arthritis or Crohn's/colitis.",
       "indication": "RA, PsA, AS, psoriasis, Crohn's, UC",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     },
     {
@@ -140,7 +140,7 @@
       "plainDescription": "A shot for psoriasis, psoriatic arthritis or Crohn's/colitis.",
       "indication": "Psoriasis, PsA, Crohn's, UC",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     },
     {
@@ -152,7 +152,7 @@
       "plainDescription": "A daily pill for rheumatoid arthritis, psoriasis or colitis.",
       "indication": "RA, PsA, UC, psoriasis",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ]
     }
   ],
@@ -160,138 +160,158 @@
     {
       "classId": "tnf-inhibitor",
       "preferredAgent": {
-        "inn": "Adalimumab-adbm (unbranded Cyltezo)",
-        "brand": null,
-        "genericAvailable": true,
+        "inn": "Adalimumab-ryvk",
+        "brand": "Simlandi",
+        "genericAvailable": false,
         "strength": "40 mg/0.4 mL (strength not printed on PDL)",
         "sig": "RA/PsA/AS: 40 mg subcutaneously every 2 weeks. Psoriasis: 80 mg once, then 40 mg every 2 weeks starting 1 week later. Crohn's/UC: 160 mg, then 80 mg 2 weeks later, then 40 mg every 2 weeks (label).",
         "sigShort": "40 mg SC q2wk (per indication)",
         "plainSig": "A shot every 2 weeks; starting doses depend on the condition."
       },
-      "preferredRestriction": "PA required (Preferred With PA), page 146; PA criteria not printed in the PDL",
+      "preferredRestriction": "PA required (Preferred With PA), page 142; PA criteria not printed in the PDL. Write Simlandi by name: unbranded adalimumab-ryvk is not on the preferred list",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred with PA",
       "alternatives": [],
       "paRequired": [
         {
-          "drug": "Simlandi (adalimumab-ryvk)",
+          "drug": "Adalimumab-ryvk pen and syringe (unbranded)",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 146",
+          "reason": "PA required (not on the preferred list), page 142; write Simlandi",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
+          ]
+        },
+        {
+          "drug": "Adalimumab-adbm 40 mg pen and syringe (unbranded Cyltezo)",
+          "outcome": "pa",
+          "reason": "PA required (not on the preferred list), page 142; only the 10 mg/0.2 mL syringe is preferred with PA",
+          "sourceIds": [
+            "il-hfs-pdl-2026-10-20"
+          ]
+        },
+        {
+          "drug": "Adalimumab-adbm 10 mg/0.2 mL syringe",
+          "outcome": "pa",
+          "reason": "PA required (Preferred With PA), page 142",
+          "planPreferred": true,
+          "sourceIds": [
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Enbrel (etanercept)",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 147",
+          "reason": "PA required (Preferred With PA), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
+            "il-hfs-pdl-2026-10-20"
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Cimzia (certolizumab pegol)",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 145",
+          "reason": "PA required (Preferred With PA), page 141",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
+            "il-hfs-pdl-2026-10-20"
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Humira (adalimumab) pen",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 145",
+          "reason": "PA required (not on the preferred list), page 141",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Cyltezo (adalimumab-adbm) pen",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Hyrimoz (adalimumab-adaz)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Adalimumab-aacf",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 145",
+          "reason": "PA required (not on the preferred list), page 141",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Adalimumab-aaty (Yuflyma)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 145",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Adalimumab-fkjp",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Yusimry (adalimumab-aqvh)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Amjevita (adalimumab-atto)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Hadlima (adalimumab-bwwd)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (Preferred With PA), page 142",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
+            "il-hfs-pdl-2026-10-20"
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Simponi (golimumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 146",
+          "reason": "PA required (not on the preferred list), pages 142-143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pp. 145-147. Unbranded adalimumab-adbm (Cyltezo) is PREFERRED WITH PA, same status as Simlandi, Enbrel and Cimzia; it is the adalimumab product with the same PA tier as the other PA-gated TNFs and the lowest-cost named option, so it is the pick. Infliximab (Remicade) is non-preferred on the pharmacy PDL and is infusion/medical-benefit, so it is excluded from this class. Erelzi and Eticovo are not on the PDL and are not inferred nonformulary. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: verified on PDL p. 146: adalimumab-adbm unbranded pen/syringe kits are preferred with PA; Cyltezo brand and Humira not preferred.]",
+      "verificationNote": "Read PDL pp. 141-143. Simlandi (adalimumab-ryvk), Hadlima, the adalimumab-adbm 10 mg/0.2 mL syringe, Cimzia and Enbrel are PREFERRED WITH PA. Adalimumab-adbm 40 mg pens and syringes, Cyltezo, Humira and unbranded adalimumab-ryvk are not preferred. Simlandi is the pick because it keeps the adalimumab molecule at the preferred status. The pick changed from unbranded adalimumab-adbm, which this edition no longer lists as preferred at adult strengths. Infliximab (Remicade) is not preferred on the pharmacy PDL and is infusion/medical-benefit, so it is excluded from this class. Erelzi and Eticovo are not on the PDL and no status is recorded for them. PA criteria text is not in the PDL; confirm with HFS. [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-10-30",
+      "lastReviewed": "2026-12-24",
       "payerId": "il-medicaid"
     },
     {
@@ -305,7 +325,7 @@
         "sigShort": "300 mg SC wk 0-4, then q4wk (PsO)",
         "plainSig": "A shot under the skin once a week for the first 5 weeks, then once a month."
       },
-      "preferredRestriction": "PA required (Preferred With PA), page 62; PA criteria not printed in the PDL",
+      "preferredRestriction": "PA required (Preferred With PA), page 61; PA criteria not printed in the PDL",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred with PA",
@@ -314,113 +334,115 @@
         {
           "drug": "Taltz (ixekizumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Bimzelx (bimekizumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Tremfya (guselkumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (Preferred With PA), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
+            "il-hfs-pdl-2026-10-20"
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Skyrizi (risankizumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (Preferred With PA), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
-          ]
+            "il-hfs-pdl-2026-10-20"
+          ],
+          "planPreferred": true
         },
         {
           "drug": "Ilumya (tildrakizumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Stelara (ustekinumab)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Selarsdi (ustekinumab-aekn)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Pyzchiva (ustekinumab-ttwe)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Steqeyma (ustekinumab-stba)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Yesintek (ustekinumab-kfce)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Otulfi (ustekinumab-aauz)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Imuldosa (ustekinumab-srlf)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 63",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pp. 62-63 and 144-145. Secukinumab (Cosentyx) is the only IL-17 or IL-23 product that is PREFERRED WITH PA. Brodalumab (Siliq) is not on the PDL and is not inferred nonformulary. Cosentyx dosing is the standard psoriasis maintenance schedule. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS.",
+      "verificationNote": "Read PDL pp. 61 and 141. Cosentyx, Tremfya and Skyrizi are PREFERRED WITH PA; the other IL-17 and IL-23 products recorded here are not preferred. Cosentyx stays the pick. Brodalumab (Siliq) is not on the PDL and no status is recorded for it. Cosentyx dosing is the standard psoriasis maintenance schedule. PA criteria text is not in the PDL; confirm with HFS. [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-10-30",
+      "lastReviewed": "2026-12-24",
       "payerId": "il-medicaid"
     },
     {
@@ -434,106 +456,106 @@
         "sigShort": "5 mg BID (RA); 10 mg BID x8 wk (UC)",
         "plainSig": "One 5 mg pill twice a day for arthritis; for colitis, one 10 mg pill twice a day for the first 8 weeks."
       },
-      "preferredRestriction": "PA required (Preferred With PA), page 147; PA criteria not printed in the PDL",
+      "preferredRestriction": "PA required (Preferred With PA), page 143; PA criteria not printed in the PDL",
       "boglActive": true,
-      "boglNote": "Preferred Xeljanz tablets and generic tofacitinib citrate tablets are the same product and form; the generic is listed not preferred on the same PDL (p. 147). AB-rating is not printed on the PDL; confirm in the FDA Orange Book.",
+      "boglNote": "Preferred Xeljanz tablets and generic tofacitinib citrate tablets are the same product and form; the generic is listed not preferred on the same PDL (p. 143). AB-rating is not printed on the PDL; confirm in the FDA Orange Book.",
       "tier": "Preferred with PA",
       "alternatives": [],
       "paRequired": [
         {
           "drug": "Xeljanz XR (tofacitinib extended-release)",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 147",
+          "reason": "PA required (Preferred With PA), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Xeljanz oral solution",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 147",
+          "reason": "PA required (Preferred With PA), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Rinvoq (upadacitinib) extended-release tablets",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 147",
+          "reason": "PA required (Preferred With PA), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Rinvoq (upadacitinib) oral solution",
           "outcome": "pa",
-          "reason": "PA required (Preferred With PA), page 147",
+          "reason": "PA required (Preferred With PA), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Olumiant (baricitinib)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 147",
+          "reason": "PA required (not on the preferred list), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Tofacitinib citrate tablets (generic)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 147",
+          "reason": "PA required (not on the preferred list), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Tofacitinib citrate extended-release tablets (generic)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 147",
+          "reason": "PA required (not on the preferred list), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Sotyktu (deucravacitinib)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 62",
+          "reason": "PA required (not on the preferred list), page 61",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Otezla (apremilast) tablets",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 147",
+          "reason": "PA required (not on the preferred list), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         },
         {
           "drug": "Otezla XR (apremilast extended-release)",
           "outcome": "pa",
-          "reason": "PA required (not on the preferred list), page 147",
+          "reason": "PA required (not on the preferred list), page 143",
           "sourceIds": [
-            "il-medicaid-next11-2026-10"
+            "il-hfs-pdl-2026-10-20"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "partial",
-      "verificationNote": "Read PDL pp. 62, 147. Xeljanz tablets are PREFERRED WITH PA; the generic tofacitinib citrate tablets are listed non-preferred, so the plan favors the brand. The PDL does not print AB-rating, so the BOGL flag is a judgment from the status pattern and needs Sonnet/HFS confirmation. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: BOGL kept: generic is the same tablet form as the preferred brand; genericAvailable corrected to true (generic tablets appear on the PDL). Stays partial until AB-rating is confirmed.]",
+      "verificationNote": "Read PDL pp. 61, 143. Xeljanz tablets are PREFERRED WITH PA; the generic tofacitinib citrate tablets are listed non-preferred, so the plan favors the brand. The PDL does not print AB-rating, so the BOGL flag is a judgment from the status pattern and needs Sonnet/HFS confirmation. non-preferred read as PA-gated, the same convention as the other IL records: PDL page 1 lists PA exemptions only for specific non-preferred agents. PA criteria text is not in the PDL; confirm with HFS. [Sonnet check 2026-10-30: BOGL kept: generic is the same tablet form as the preferred brand; genericAvailable corrected to true (generic tablets appear on the PDL). Stays partial until AB-rating is confirmed.] [Audit 2026-12-24: moved to the HFS PDL effective October 20, 2026 (146 pages); rows were compared with the July 2026 edition and page numbers are the new edition's]",
       "sourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "coverageSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
       "restrictionSourceIds": [
-        "il-medicaid-next11-2026-10"
+        "il-hfs-pdl-2026-10-20"
       ],
-      "lastReviewed": "2026-10-30",
+      "lastReviewed": "2026-12-24",
       "payerId": "il-medicaid"
     },
     {
@@ -960,7 +982,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF pp.15-17, 20-21, 174. Adalimumab-adbm (unbranded Cyltezo) is printed Preferred PA with several presentations; the 40 mg/0.4 mL syringe is the standard maintenance strength (PDF p.16). Every Preferred TNF item carries a PA flag; no Preferred TNF is PA-free. The PDL lists Simlandi (adalimumab-ryvk brand) as Preferred PA while unbranded adalimumab-ryvk is Not preferred; biosimilars are not AB-rated generics, so BOGL is not set. Infliximab is infusion (medical benefit) and is listed Not preferred on the pharmacy PDL (PDF p.174); flagged, not called nonformulary. Etanercept biosimilars Erelzi and Eticovo are not on the text layer; absence not read as exclusion. Dose is label dosing, not printed. [Sonnet check 2026-10-31: 10 unflagged not-preferred row(s) reworded: no PA flag printed on the row.] [Sonnet check 2026-10-31: Simlandi vs adalimumab-ryvk is not a conflict: brand SIMLANDI (1 pen, 2 pen, 2 syringe) is Preferred PA (p.17) while unbranded adalimumab-ryvk (1 pen, 2 pen, 2 syringe) is Not preferred with PA printed (p.16). Preferred pick adalimumab-adbm 40 mg/0.4 mL syringe confirmed Preferred PA (p.16). Cyltezo 10/20 mg syringes print PA; Cyltezo 40 mg rows and Humira print no PA flag. Infliximab/Avsola are listed on the PDL without PA flag; medical-benefit billing likely, coverage via pharmacy not confirmed.] [Audit 2026-12-23: request rule cited to this list's page 2. Page numbers in the card are PDF pages of the archived November 2026 edition; \"Read PDF pp.\" numbers above may follow October's.] [Audit 2026-12-23: November edition moved adalimumab-adbm 20 and 40 mg to Non-Preferred (p.16); the pick is now Simlandi (Preferred PA, p.17), whose row prints no strength, so 40 mg/0.4 mL is the label's maintenance dose. Hadlima is now Preferred PA (p.17).]",
+      "verificationNote": "November 2026 edition, PDF pp.2, 16-17, 21, 177-178. Simlandi (1 pen, 2 pen, 2 syringe), Hadlima and Hadlima PushTouch are Preferred with PA (p.17). Unbranded adalimumab-adbm (unbranded Cyltezo) is Preferred with PA only as the 10 mg/0.2 mL syringe; its 20 mg and 40 mg pens and syringes are Non-Preferred (p.16). Unbranded adalimumab-ryvk is Non-Preferred with PA printed (p.16). The pick is Simlandi; its row prints no strength, so 40 mg/0.4 mL is the label maintenance dose. Every Preferred TNF row on pp.16-17, 21 and 178 (adalimumab, Enbrel, Cimzia) prints PA. Infliximab, Avsola, Inflectra, Remicade and Renflexis are Non-Preferred with no PA printed (pp.177-178); p.2 says to switch or request prior authorization for a drug that is not preferred. They are infusions, likely billed under the medical benefit; pharmacy coverage is not confirmed. Erelzi and Eticovo are not in the PDF text; absence is not read as exclusion. Biosimilars are not AB-rated generics, so BOGL is not set. Dose is label dosing, not printed. [Sonnet check 2026-10-31: Superseded by the November 2026 reading above; this describes the October edition. 10 unflagged not-preferred row(s) reworded: no PA flag printed on the row.] [Sonnet check 2026-10-31: Superseded by the November 2026 reading above; this describes the October edition. Simlandi vs adalimumab-ryvk is not a conflict: brand SIMLANDI (1 pen, 2 pen, 2 syringe) is Preferred PA (p.17) while unbranded adalimumab-ryvk (1 pen, 2 pen, 2 syringe) is Not preferred with PA printed (p.16). Preferred pick adalimumab-adbm 40 mg/0.4 mL syringe confirmed Preferred PA (p.16). Cyltezo 10/20 mg syringes print PA; Cyltezo 40 mg rows and Humira print no PA flag. Infliximab/Avsola are listed on the PDL without PA flag; medical-benefit billing likely, coverage via pharmacy not confirmed.] [Audit 2026-12-23: The remark below about October page numbers is superseded; the opening now cites November pages. Request rule cited to this list's page 2. Page numbers in the card are PDF pages of the archived November 2026 edition; \"Read PDF pp.\" numbers above may follow October's.] [Audit 2026-12-23: November edition moved adalimumab-adbm 20 and 40 mg to Non-Preferred (p.16); the pick is now Simlandi (Preferred PA, p.17), whose row prints no strength, so 40 mg/0.4 mL is the label's maintenance dose. Hadlima is now Preferred PA (p.17).]",
       "sourceIds": [
         "aetna-better-health-il-next11-2026-10"
       ],
@@ -1078,7 +1100,15 @@
           "planPreferred": true
         },
         {
-          "drug": "Stelara (ustekinumab) and unbranded ustekinumab",
+          "drug": "Stelara (ustekinumab)",
+          "outcome": "pa",
+          "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 136-137, 176).",
+          "sourceIds": [
+            "aetna-better-health-il-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Ustekinumab (unbranded)",
           "outcome": "pa",
           "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 136-137, 176).",
           "sourceIds": [
@@ -2894,13 +2924,13 @@
   ],
   "references": [
     {
-      "id": "il-medicaid-next11-2026-10",
-      "label": "Illinois Medicaid Preferred Drug List, effective July 1, 2026",
+      "id": "il-hfs-pdl-2026-10-20",
+      "label": "Illinois Medicaid Preferred Drug List, effective October 20, 2026",
       "publisher": "Illinois Department of Healthcare and Family Services (HFS)",
       "type": "gov",
-      "url": "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
-      "effectiveDate": "2026-07-01",
-      "accessed": "2026-10-30"
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
+      "effectiveDate": "2026-10-20",
+      "accessed": "2026-12-24"
     },
     {
       "id": "aetna-better-health-il-next11-2026-10",

@@ -67,6 +67,20 @@ describe('PrescribeOptions role badges', () => {
     expect(card).toHaveTextContent('Alternative')
   })
 
+  it('tags a listing whose coverage is not confirmed as such, not as an alternative', () => {
+    render(
+      <PrescribeOptions
+        record={record({
+          alternatives: [{ drug: 'Levemir', note: 'Not printed on the list; coverage is not confirmed', sourceIds: ['x'] }],
+        })}
+        payer={payer}
+      />,
+    )
+    const card = screen.getByText('Levemir').closest('.rx-option-card')
+    expect(card).toHaveTextContent('Coverage unconfirmed')
+    expect(card).not.toHaveTextContent('Alternative')
+  })
+
   it('still tags a genuinely generic alternative "Generic"', () => {
     render(
       <PrescribeOptions
@@ -154,5 +168,29 @@ describe('nonformulary next steps', () => {
     expect(card).toHaveTextContent('A routine PA does not establish coverage')
     expect(screen.getByRole('button', { name: /Hide PA request/ })).toBeInTheDocument()
     expect(screen.getByText('Restricted product').closest('.rx-option-card')?.querySelector('.pa-builder')).not.toBeNull()
+  })
+})
+
+describe('alternatives that need sign-off', () => {
+  const card = (name: string) => screen.getByText(name).closest('.rx-option-card') as HTMLElement
+  it('badges them and offers the request, and leaves a clean listing alone', () => {
+    render(<PrescribeOptions record={record({ alternatives: [
+      { drug: 'Gated product', note: 'Tier 3, PA required', sourceIds: ['x'] },
+      { drug: 'Teen product', note: 'Preferred; PA only for members under 6', sourceIds: ['x'] },
+      { drug: 'Clean product', note: 'Preferred, no PA', sourceIds: ['x'] },
+    ] })} payer={payer} />)
+    expect(card('Gated product')).toHaveTextContent('Plan review')
+    expect(within(card('Gated product')).getByRole('button', { name: /Request PA/ })).toBeInTheDocument()
+    expect(card('Teen product')).toHaveTextContent('PA for some')
+    expect(within(card('Clean product')).queryByRole('button', { name: /Request PA|appeal/ })).not.toBeInTheDocument()
+    expect(card('Clean product')).not.toHaveTextContent('Plan review')
+  })
+  it('carries a class-wide rule onto a listing whose own note states none', () => {
+    render(<PrescribeOptions record={record({
+      preferredRestriction: 'PA required. Clinical criteria apply to all drugs in this class.',
+      alternatives: [{ drug: 'Clean product', note: 'Preferred', sourceIds: ['x'] }],
+    })} payer={payer} />)
+    expect(card('Clean product')).toHaveTextContent('Class PA rule')
+    expect(within(card('Clean product')).getByRole('button', { name: /Request PA/ })).toBeInTheDocument()
   })
 })

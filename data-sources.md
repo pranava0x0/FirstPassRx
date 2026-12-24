@@ -604,3 +604,32 @@ NYRx PDL (1,530 rows), Aetna Better Health VA export (13,828 product groups), Se
 (3,412) and Priority Partners (3,915) now read into rows; floors are 80% of the distinct counts.
 This replaces the 2026-11-29 "rejects this archive" note: the export's two contradictory
 dapagliflozin NDCs are marked for review instead of blocking the file.
+
+### ICD-10-CM FY2027 order file — clopidogrel codes, 2026-12-23
+
+`icd10cm_order_2027.txt` (14,724,229 bytes, sha256
+`38981fb2c1226e2b92393cef7d921d2293494dd184b5ad039dde08e4b364265f`), from
+[2027-code-descriptions-tabular-order.zip](https://www.cms.gov/files/zip/2027-code-descriptions-tabular-order.zip)
+(2,208,022 bytes, sha256 `91c6c9d1117764ce72375a0f3a5493b1725dafbc1ab283b55799076c9e194965`).
+I25.2, Z86.73 and Z95.5 carry billable flag 1; their long titles are copied into `src/lib/icd10.ts`.
+I25.10 and I73.9 match the file. `node scripts/check-icd10.mjs <order file>`: 163 entries, 0 problems.
+The file is a public reference, kept out of `sources/`.
+
+### Aetna Better Health VA JSON v38 — 2026-12-23
+
+Version 38 (effective 2026-12-01, 27,755,560 bytes, sha256
+`51f6135f30ec0141badc7e9c61a7bda9c0264130566ffe9254e56b95b260109b`) still lists NDCs
+33342058607 and 33342058507 twice: "Dapagliflozin Tablet" as Preferred with a quantity limit and
+"Dapagliflozin Propanediol Tablet" as State PDL Non-Preferred without one. Not archived; the pin
+stays v37. The reader keeps both readings and marks the product groups holding either NDC for
+review, so the audit returns AMBIGUOUS for generic dapagliflozin. Resolving it needs an edition
+from Aetna or Formulary Navigator that gives each of the two NDCs one tier and one quantity-limit
+value.
+
+## CMS machine-readable formularies (2026-12-24)
+
+| Source | What it gives | Status |
+| --- | --- | --- |
+| [Marketplace (QHP) JSON](https://github.com/CMSgov/QHP-provider-formulary-APIs), index list from data.healthcare.gov | Tier per RxCUI per plan; PA, step and quantity-limit flags are optional. Federal-platform states only. Updated at least monthly | fetcher: `scripts/fetch-qhp.mjs` |
+| [Medicare Part D formulary PUF](https://data.cms.gov/) | Tier, PA, step, quantity limit per RxCUI per plan | blocked: a use agreement needs a person's acceptance |
+

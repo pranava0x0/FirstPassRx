@@ -296,6 +296,9 @@ describe('cash price coverage across the live formulary', () => {
       // 2026-12-23: constipation topic. Cost Plus's price list carries no linaclotide, plecanatide,
       // PEG 3350 or brand Amitiza; link only.
       /linaclotide|linzess|plecanatide|trulance|^\s*amitiza|polyethylene glycol 3350 powder/i,
+      // 2026-12-23: opioid-induced constipation. Relistor is sold as a syringe and as tablets, so a
+      // name with neither form gets the link alone.
+      /methylnaltrexone|relistor/i,
     ]
     const matched = coveredDrugNames().filter((name) => hasCashLinkRule(name))
     const missingPrice = matched.filter((name) => !goodRxPrice(name) && !costPlusPrice(name))
@@ -941,5 +944,14 @@ describe('a brand-over-generic pick never shows its generic price', () => {
     }
     expect(checked).toBeGreaterThan(150)
     expect(wrong).toEqual([])
+  })
+})
+
+// A cash price is looked up by name, so a packet pick has to say "packet" to show the packet price.
+describe('polyethylene glycol packets', () => {
+  it('shows the packet price for a packet pick and the bottle price for powder', () => {
+    const pick = (inn: string) => pickCash({ boglActive: false, preferredAgent: { inn, strength: '17 g' } }).goodRx?.quantity
+    expect(pick('Polyethylene glycol 3350 powder packet')).toBe('14 packets, 17g')
+    expect(pick('Polyethylene glycol 3350 powder')).toBe('1 bottle, 255g powder')
   })
 })

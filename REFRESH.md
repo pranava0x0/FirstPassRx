@@ -61,6 +61,31 @@ year means a new URL there, then `--refresh`. `docs/research/prescribing-priorit
 --src=<dir with pdl.pdf>` → five Haiku batches and two Sonnet reviews → `node scripts/land-state.mjs
 --state=XX --dir=data-gathering/xx-all-<date>`. The `formulary-data` skill has the whole loop.
 
+### ACA Marketplace formularies (QHP JSON; monthly, and after open enrollment opens)
+
+Issuers in federal-platform states publish tier, PA, step and quantity limit per RxCUI. Configured
+payers (FL, MI, OH, TN) are in `scripts/data/qhp/states.json`. Nothing here writes a record.
+
+```bash
+node scripts/fetch-qhp.mjs --state=TN --check   # asks each file's ETag/date; exit 0 nothing new, 3 fetch needed
+node scripts/fetch-qhp.mjs --state=TN           # downloads only what changed, into data-gathering/qhp/TN/
+node scripts/qhp-report.mjs --state=TN --year=2026 --out=data-gathering/qhp/TN/report.md
+```
+
+- Check every "contradicts" line against the plan's formulary PDF before changing a record. One RxCUI
+  can stand for two rows of the PDF (Anthem Ohio prints dapagliflozin at Tier 1 and dapagliflozin
+  propanediol at Tier 2; the JSON has one `dapagliflozin 10 MG Oral Tablet`, at Tier 2).
+- "Not reported" means the issuer omits a flag or never sets it: BCBS Michigan sets none of PA, step
+  or QL; BCBS Tennessee never sets step. It is not evidence of "no requirement".
+- Anthem's files (`fm.formularynavigator.com`) carry no ETag or date, so a change cannot be seen
+  without downloading. They are fetched again after 31 days (`--force` sooner).
+- Florida Blue's file is 406 MB and uses house drug names (`OLM MED/AMLO TAB /HCTZ`), which the name
+  matcher skips. It has not been downloaded or reported on.
+- Blue Cross NC answers with a bot challenge, so North Carolina is not configured.
+- A new plan year: update `indexList` in `states.json` to the new Machine-readable URL PUF and re-check
+  each `indexUrl` against it (`https://data.healthcare.gov/datafile/py<year>/machine_readable_PUF.xlsx`).
+- Tests: `node --test scripts/tests/qhp.test.mjs`.
+
 ## 3. Gap report (the actual deliverable)
 
 Per guide (`ma-inhalers`, `md-menopause`, …), report:

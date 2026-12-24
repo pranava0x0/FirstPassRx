@@ -114,3 +114,15 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   `alternatives` to `paRequired` drops it from `preferredAlternatives` unless its reason opens "Preferred".
   The word alone misleads: SAYS_NOT_PREFERRED misses "not a preferred product" and "off the preferred
   list", and "same restriction as the preferred pick" speaks of another drug. Read the note before flagging.
+- **A minimum age is no barrier only when it equals the label's youngest (2026-12-23).** `src/data/label-min-ages.json`
+  holds that age per product with a DailyMed quote, and `labelMinAge.data.test.ts` fails a barrier-free listing that
+  starts later. Labels differ by form (tretinoin gel 10, cream 12) and between generics of one product (omeprazole
+  capsule GERD: 1 month, 1 year or 2 years), so read the label and do not carry an age over.
+- **A view that badges an alternative asks `alternativeRequest` in `paRequest.ts` (2026-12-24).** The lookup
+  and map views read each alternative's note; the result card read only `paRequired` and showed 1,219
+  alternatives with no badge or request. A new barrier pattern also moves two reviewed lists
+  (`alternativeBarriers.reviewed.txt`, `barrierWordings.reviewed.txt`), so run all of `src/lib`.
+- **A class rule never overrides a listing's outright "no PA", and a rule for some patients is a record
+  flag (2026-12-24).** Where the plan's page shows the rule does cover the listing, take "no PA" out of its
+  note. Concurrent-use, duplicate-therapy, age and day-supply rules need `preferredPaConditional` with
+  `preferredPaRequired: false`, or every listing in the class reads "Class PA rule".

@@ -48,7 +48,7 @@
       ],
       "productName": "Anthem HealthKeepers Plus — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
-      "formularyId": "VA Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-04-01; Anthem printable formulary eff. 2026-05-01)"
+      "formularyId": "Virginia Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-10-01; Anthem printable formulary eff. 2026-11-01)"
     },
     {
       "id": "sentara-community",
@@ -1147,14 +1147,6 @@
           ]
         },
         {
-          "drug": "celecoxib capsule (generic)",
-          "note": "Preferred on Aetna's own list (11/1/2026). The Virginia PDL (10/1/2026, p.4) does not list it as preferred. This is an open class, so Aetna's listing applies to its members.",
-          "sourceIds": [
-            "va-nsaids-aetna-better-health-export-2026-11",
-            "va-nsaids-va-pdl-criteria-2026-10-01"
-          ]
-        },
-        {
           "drug": "etodolac immediate-release capsule and tablet",
           "note": "Preferred on Aetna's own list (11/1/2026). The Virginia PDL (10/1/2026, pp.4-5) does not list it as preferred. This is an open class, so Aetna's listing applies to its members.",
           "sourceIds": [
@@ -1242,22 +1234,46 @@
           "sourceIds": [
             "aetna-better-health-va-pdl-2026"
           ]
+        },
+        {
+          "drug": "celecoxib capsule (generic)",
+          "outcome": "step",
+          "reason": "Step edit required: the Virginia PDL (10/1/2026, p.4) requires it for celecoxib, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). Aetna's list (11/1/2026 export, no page numbers) prints the capsules as preferred with no flag.",
+          "criteria": [
+            "Tried at least two different non-COX-2 NSAIDs in the past year",
+            "Takes an anticoagulant, methotrexate or an oral corticosteroid at the same time",
+            "Previous GI bleed, or GI toxicity risk factors such as peptic ulcer disease or GERD",
+            "A specific indication for celecoxib that preferred drugs do not cover"
+          ],
+          "criteriaMode": "any",
+          "criteriaSourceIds": [
+            "va-nsaids-va-pdl-criteria-2026-10-01"
+          ],
+          "sourceIds": [
+            "va-nsaids-aetna-better-health-export-2026-11",
+            "va-nsaids-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
+          ]
         }
       ],
       "stepTherapy": null,
       "tier": "State PDL Preferred; no PA",
       "verification": "verified",
-      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The naproxen tablet is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): celecoxib 50-400 mg Preferred, no step or PA flag; Virginia PDL 10/1/2026 v2 p.4 non-preferred with step edit] [Audit 2026-12-23: generic is what Aetna prefers] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Celebrex State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): etodolac immediate-release capsule and tablet Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: only these forms are preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): nabumetone Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): piroxicam Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): indomethacin capsule (immediate and extended release) Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): naproxen sodium 275 mg and 550 mg tablets Preferred, no flag] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): oxaprozin State PDL Non-Preferred, not absent] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Verified against Aetna Better Health of Virginia's own 2026 formulary (FormularyNavigator NDC export FBO/111, formulary_id 22791 'ABH VA V2', version 33, effective 07/01/2026, fetched via curl with a browser User-Agent, 200 OK, 27 MB JSON, 102,529 NDC entries). The naproxen tablet is listed drug_tier 'Preferred' with prior_authorization=false and step_therapy=false. This is the payer-branded confirmation the prior 'partial' note said was missing (previously only the statewide DMAS PDL, which Aetna follows, had been read). [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): celecoxib 50-400 mg Preferred, no step or PA flag; Virginia PDL 10/1/2026 v2 p.4 non-preferred with step edit] [Audit 2026-12-23: generic is what Aetna prefers] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): Celebrex State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): etodolac immediate-release capsule and tablet Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: only these forms are preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): nabumetone Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): piroxicam Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): indomethacin capsule (immediate and extended release) Preferred; Virginia PDL 10/1/2026 v2 pp.4-5 non-preferred column] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): State PDL Non-Preferred] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): naproxen sodium 275 mg and 550 mg tablets Preferred, no flag] [Audit 2026-12-23: Aetna Better Health of Virginia export (FBO/111, ABH VA V2 v37, eff. 11/1/2026): oxaprozin State PDL Non-Preferred, not absent] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: Aetna's export prints celecoxib with no flag; the Virginia PDL (p.4) sets a step edit and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so the status follows the state]",
       "sourceIds": [
         "aetna-better-health-va-pdl-2026",
-        "va-nsaids-aetna-better-health-export-2026-11"
+        "va-nsaids-aetna-better-health-export-2026-11",
+        "va-nsaids-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "aetna-better-health-va-pdl-2026",
         "va-nsaids-aetna-better-health-export-2026-11"
       ],
       "restrictionSourceIds": [
-        "va-nsaids-aetna-better-health-export-2026-11"
+        "va-nsaids-aetna-better-health-export-2026-11",
+        "va-nsaids-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23"
     },

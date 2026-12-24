@@ -23,6 +23,9 @@ function readableGenericName(name: string): string {
   return name.replace(/\s+HFA\b/g, ' inhaler')
 }
 
+// Tier wording such as "service authorization required" or "PA required".
+const TIER_SAYS_SIGN_OFF = /authorization|\bPA\b|step therapy/i
+
 export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props) {
   const { resolveSources, capturedAt, unitNoun, getClass } = useGuide()
   const drugClass = getClass(record.classId)
@@ -123,6 +126,20 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               <b>PA for some patients:</b> {record.preferredRestriction}
             </p>
           )}
+          {/* Say why the pick needs a request, unless the tier beside "In plan" already does. */}
+          {record.preferredRestriction && preferredNeedsPa(record)
+            && !TIER_SAYS_SIGN_OFF.test(record.tier ?? '') && (
+            <p className="pa-summary pa-summary--clamp">
+              <b>Needs plan sign-off:</b> {record.preferredRestriction}
+            </p>
+          )}
+          {/* A rule with no request still binds the claim (an ICD-10 code, a quantity or age limit). */}
+          {record.preferredRestriction && !record.preferredPaConditional && !preferredNeedsPa(record)
+            && !coverageDenied(record) && !coverageUnconfirmed(record) && (
+            <p className="pa-summary pa-summary--clamp">
+              <b>Plan note:</b> {record.preferredRestriction}
+            </p>
+          )}
           {blocked.length > 0 ? (
             <p className="pa-summary">
               <b>Coverage barriers:</b> {blocked.slice(0, 3).join(', ')}
@@ -195,7 +212,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                 ) : record.boglActive ? (
                   <li>
                     <b>Doctor:</b> write <strong>{displayName}</strong> on the prescription, not
-                    generic {genericBase} (the generic may need approval).
+                    generic {genericBase} (the generic may cost more or need approval).
                   </li>
                 ) : record.preferredRestriction && preferredNeedsPa(record) ? (
                   <li>

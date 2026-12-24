@@ -48,7 +48,7 @@
       ],
       "productName": "Anthem HealthKeepers Plus — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
-      "formularyId": "VA Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-04-01; Anthem printable formulary eff. 2026-05-01)"
+      "formularyId": "Virginia Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-10-01; Anthem printable formulary eff. 2026-11-01)"
     },
     {
       "id": "sentara-community",
@@ -558,7 +558,15 @@
       ],
       "paRequired": [
         {
-          "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
+          "drug": "Fluticasone-salmeterol (generic, any manufacturer)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
+          "sourceIds": [
+            "va-inhalers-va-pdl-criteria-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Budesonide-formoterol (generic, any manufacturer)",
           "outcome": "pa",
           "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
           "sourceIds": [
@@ -921,7 +929,7 @@
         {
           "drug": "BREZTRI AEROSPHERE (budesonide-glycopyrrolate-formoterol triple combo)",
           "outcome": "step",
-          "reason": "Service authorization criteria: asthma or COPD with a 30-day trial of a preferred ICS/LABA and a preferred LAMA (Virginia PDL 10/1/2026, p.71)",
+          "reason": "Service authorization criteria: asthma or COPD with a 30-day trial of a preferred ICS/LABA and a preferred LAMA (Virginia PDL 10/1/2026, p.71). Anthem's list prints Breztri without PA and marks no step therapy on any drug, so the state rule stands.",
           "sourceIds": [
             "va-inhalers-va-pdl-criteria-2026-10-01",
             "va-inhalers-dmas-bulletin-2026-10"
@@ -931,7 +939,7 @@
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.17: no PA flag; Virginia PDL 10/1/2026 v2 pp.70-71 preferred]",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 17 'ADRENERGIC COMBINATIONS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection mixes true ICS/LABA combos with LAMA/LABA and triple-therapy combos in one heading; the ICS/LABA-specific entries are: ADVAIR DISKUS (AL), ADVAIR HFA (AL), DULERA 100-5/200-5 mcg (AL), DULERA 50-5 mcg (AL), and SYMBICORT INHALATION AEROSOL (no notes listed -- confirmed by absence of any trailing restriction code on that line, unlike every other ICS/LABA entry in the section). ANORO ELLIPTA, COMBIVENT RESPIMAT, and STIOLTO RESPIMAT in the same subsection are LAMA/LABA (not ICS-containing) combinations and were excluded from this class's data; TRELEGY ELLIPTA (page 18, no notes) is a triple ICS/LABA/LAMA therapy and was also excluded as out-of-scope for a pure ICS/LABA class. No generic budesonide-formoterol, fluticasone-salmeterol, or mometasone-formoterol combination product appears anywhere in this PDL, consistent with brand=Symbicort/genericAvailable=false. SYMBICORT was selected as the preferred agent because it is the only unrestricted (no PA/AL/QL note) ICS/LABA combination in the section; this is a direct read of the notes column, not an inference. Strength and sig are standard clinical convention for Symbicort, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [Audit 2026-12-23: brand Symbicort is preferred and generic budesonide-formoterol is not (Virginia PDL p.71; Anthem and Aetna exports), so write the brand] [Audit 2026-12-23: Breztri is the preferred triple inhaler, but the Virginia PDL (p.71) asks for a 30-day trial of a preferred ICS/LABA and a LAMA first] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.17: no PA flag; Virginia PDL 10/1/2026 v2 pp.70-71 preferred] [Audit 2026-12-23: closed class check: the plan list marks no step therapy, so the state rule stands]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07",
         "va-inhalers-va-pdl-criteria-2026-10-01",
@@ -969,24 +977,28 @@
         {
           "drug": "SPIRIVA HANDIHALER (tiotropium, capsule/inhaler device)",
           "outcome": "pa",
-          "reason": "Listed with PA note; the Respimat spray form of the same molecule is unrestricted, so Handihaler is the more-restricted device format",
+          "reason": "PA printed on Anthem's list (p.18), which prints the Respimat spray without it. The Virginia PDL (10/1/2026, p.70) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "va-medicaid-ffs-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
           "drug": "ATROVENT HFA (ipratropium, short-acting)",
           "outcome": "pa",
-          "reason": "PA flag on Anthem's list (p.18). Short-acting, not a LAMA.",
+          "reason": "PA flag on Anthem's list (p.18). Short-acting, not a LAMA. The Virginia PDL (10/1/2026, p.69) lists it as preferred with no service authorization; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "va-medicaid-ffs-inhalers-source-2026-07-07"
+            "va-medicaid-ffs-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": null,
       "verification": "verified",
-      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 18 'BRONCHODILATORS - ANTICHOLINERGICS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection lists exactly three agents: ATROVENT HFA (ipratropium, brand, PA), ipratropium bromide inhalation solution (generic, no notes -- but this is a short-acting agent, nebulized ipratropium, not a LAMA), SPIRIVA HANDIHALER (PA), and SPIRIVA RESPIMAT (no notes). No other long-acting muscarinic antagonist (umeclidinium/Incruse Ellipta, glycopyrrolate/Seebri, revefenacin/Yupelri, aclidinium/Tudorza) appears anywhere in this document -- confirmed via targeted searches for 'tiotropium' and 'umeclidinium' returning only the Spiriva entries above. Searched separately for other LAMA-only brand names not found in this PDL at all, meaning Virginia's Cardinal Care PDL covers only tiotropium (as Spiriva, both device forms) for standalone LAMA therapy; other LAMAs would only be reachable via the LAMA/LABA combination products in the ADRENERGIC COMBINATIONS section (Anoro Ellipta, Stiolto Respimat, Combivent Respimat), which are out of scope for this pure-LAMA class per the task definition. SPIRIVA RESPIMAT was selected as the preferred agent because it is the only unrestricted (no PA note) LAMA entry -- a direct read of the notes column. Strength and sig are standard clinical convention for Spiriva Respimat, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.18: Atrovent HFA is listed with a PA flag, so it is not nonformulary]",
+      "verificationNote": "Read directly from the Virginia Cardinal Care Medicaid-Approved Preferred Drug List, effective May 1, 2026 (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf), page 18 'BRONCHODILATORS - ANTICHOLINERGICS' subsection under 'ANTIASTHMATIC AND BRONCHODILATOR AGENTS'. This subsection lists exactly three agents: ATROVENT HFA (ipratropium, brand, PA), ipratropium bromide inhalation solution (generic, no notes -- but this is a short-acting agent, nebulized ipratropium, not a LAMA), SPIRIVA HANDIHALER (PA), and SPIRIVA RESPIMAT (no notes). No other long-acting muscarinic antagonist (umeclidinium/Incruse Ellipta, glycopyrrolate/Seebri, revefenacin/Yupelri, aclidinium/Tudorza) appears anywhere in this document -- confirmed via targeted searches for 'tiotropium' and 'umeclidinium' returning only the Spiriva entries above. Searched separately for other LAMA-only brand names not found in this PDL at all, meaning Virginia's Cardinal Care PDL covers only tiotropium (as Spiriva, both device forms) for standalone LAMA therapy; other LAMAs would only be reachable via the LAMA/LABA combination products in the ADRENERGIC COMBINATIONS section (Anoro Ellipta, Stiolto Respimat, Combivent Respimat), which are out of scope for this pure-LAMA class per the task definition. SPIRIVA RESPIMAT was selected as the preferred agent because it is the only unrestricted (no PA note) LAMA entry -- a direct read of the notes column. Strength and sig are standard clinical convention for Spiriva Respimat, not stated in this PDL (drug/tier/PA/QL/AL notes only, no dosing directions). No class-wide step-therapy criterion is stated for this class. [2026-07-11 correction: an interim BOGL flag on this cell was reverted -- the generic tiotropium is a capsule device, not AB-substitutable for the preferred Respimat soft-mist inhaler.] [Audit 2026-12-23: Anthem Virginia Cardinal Care formulary eff. 11/1/2026 p.18: Atrovent HFA is listed with a PA flag, so it is not nonformulary] [Audit 2026-12-23: closed class check: plan PA on a state-preferred drug]",
       "sourceIds": [
         "va-medicaid-ffs-inhalers-source-2026-07-07"
       ],
@@ -1109,24 +1121,28 @@
         {
           "drug": "ASMANEX HFA INHALATION HFA AEROSOL INHALER 50 MCG/ACTUATION",
           "outcome": "pa",
-          "reason": "PA required for age greater than 12 years per this specific strength's line item",
+          "reason": "PA required for age greater than 12 years per this specific strength's line item. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "sentara-community-inhalers-source-2026-07-07"
+            "sentara-community-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
           "drug": "budesonide inhalation (generic, nebulizer suspension)",
           "outcome": "pa",
-          "reason": "PA for age less than 1 year or age greater than 8 years",
+          "reason": "PA for age less than 1 year or age greater than 8 years. The Virginia PDL (10/1/2026, p.71) prints no age-based authorization for it; DMAS requires managed-care plans to cover this closed class as posted (Pharmacy Manual Chapter IV, PDF p.12), so the prescriber can contest the requirement.",
           "sourceIds": [
-            "sentara-community-inhalers-source-2026-07-07"
+            "sentara-community-inhalers-source-2026-07-07",
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Brand",
       "verification": "verified",
-      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-112 (printed pages 105-106), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. This table lists ICS monotherapy inhalers as: ASMANEX HFA (100/200mcg, Brand, no restriction), ASMANEX HFA (50mcg, Brand, 'PA for Age greater than 12 year(s)'), ASMANEX TWISTHALER (Brand, no restriction), budesonide inhalation (Generic, 'PA for Age less than 1 year(s); PA for Age greater than 8 year(s)'), PULMICORT FLEXHALER (Brand, no restriction), and QVAR REDIHALER (Brand, no restriction). ARNUITY ELLIPTA (fluticasone furoate, Brand) also appears with no restriction note -- an additional ICS-monotherapy alternative not separately listed above but present in the same section. No single agent is explicitly marked as the class 'preferred' in this table format (the document does not use a preferred/non-preferred column, only Brand/Generic tier + PA/QL/ST notes) -- PULMICORT FLEXHALER is selected as the representative preferred pick here because it is a widely-used low-cost, no-restriction ICS with a long generic-budesonide track record, consistent with this project's convention of selecting the cleanest-covered, most commonly prescribed agent as 'preferred' when the source itself does not designate one. The document's own effective date (July-September 2026, updated 07/01/2026) is confirmed on PDF page 1. Strength/sig for budesonide/Pulmicort Flexhaler (180 mcg/actuation, 1-2 puffs BID) is standard clinical dosing convention, not stated in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. [Audit 2026-12-23: no generic Flexhaler is sold]",
+      "verificationNote": "Read directly from the Sentara Community Plan Prescription Drug Formulary (July-September 2026), updated 07/01/2026, PDF pages 111-112 (printed pages 105-106), 'RESPIRATORY AND ALLERGY > PULMONARY AGENTS' section. This table lists ICS monotherapy inhalers as: ASMANEX HFA (100/200mcg, Brand, no restriction), ASMANEX HFA (50mcg, Brand, 'PA for Age greater than 12 year(s)'), ASMANEX TWISTHALER (Brand, no restriction), budesonide inhalation (Generic, 'PA for Age less than 1 year(s); PA for Age greater than 8 year(s)'), PULMICORT FLEXHALER (Brand, no restriction), and QVAR REDIHALER (Brand, no restriction). ARNUITY ELLIPTA (fluticasone furoate, Brand) also appears with no restriction note -- an additional ICS-monotherapy alternative not separately listed above but present in the same section. No single agent is explicitly marked as the class 'preferred' in this table format (the document does not use a preferred/non-preferred column, only Brand/Generic tier + PA/QL/ST notes) -- PULMICORT FLEXHALER is selected as the representative preferred pick here because it is a widely-used low-cost, no-restriction ICS with a long generic-budesonide track record, consistent with this project's convention of selecting the cleanest-covered, most commonly prescribed agent as 'preferred' when the source itself does not designate one. The document's own effective date (July-September 2026, updated 07/01/2026) is confirmed on PDF page 1. Strength/sig for budesonide/Pulmicort Flexhaler (180 mcg/actuation, 1-2 puffs BID) is standard clinical dosing convention, not stated in this table (which lists drug/tier/requirements only, no dosing directions). No class-wide step-therapy criterion appears in or near this section. [Audit 2026-12-23: no generic Flexhaler is sold] [Audit 2026-12-23: closed class check: plan age rule the state list does not print]",
       "sourceIds": [
         "sentara-community-inhalers-source-2026-07-07"
       ],
@@ -1485,7 +1501,7 @@
       "alternatives": [
         {
           "drug": "budesonide inhalation suspension 0.25 mg/2ml (generic for Pulmicort, nebulized)",
-          "note": "Preferred, Tier 1, QL, no PA",
+          "note": "Preferred, Tier 1, QL, no PA. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
@@ -1523,10 +1539,11 @@
         {
           "drug": "fluticasone propionate HFA 44 mcg/act",
           "outcome": "pa",
-          "reason": "The Virginia PDL (10/1/2026, p.71) lists fluticasone HFA as not preferred; UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
+          "reason": "Service authorization required: the Virginia PDL (10/1/2026, p.71) requires it for fluticasone HFA in a closed class, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list prints the 44 mcg inhaler both with and without authorization (PDF p.69).",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07",
-            "va-inhalers-va-pdl-criteria-2026-10-01"
+            "va-inhalers-va-pdl-criteria-2026-10-01",
+            "va-medicaid-ffs-pa-intake-2026-10"
           ]
         },
         {
@@ -1572,19 +1589,22 @@
         {
           "drug": "FLUTICASONE PROPIONATE HFA INHALATION AEROSOL 110 MCG/ACT, 220 MCG/ACT",
           "outcome": "pa",
-          "reason": "Service authorization expected: the Virginia PDL (10/1/2026, p.71) lists fluticasone HFA as not preferred, though UnitedHealthcare's list prints only a quantity limit (PDF p.69).",
+          "reason": "Service authorization required: the Virginia PDL (10/1/2026, p.71) requires it for fluticasone HFA in a closed class, and managed-care plans must use the fee-for-service authorization criteria for drugs on the PDL (Pharmacy Manual Chapter IV, PDF p.12). UnitedHealthcare's list (10/1/2026, PDF p.69) prints only a quantity limit.",
           "sourceIds": [
-            "uhc-community-inhalers-source-2026-07-07"
+            "uhc-community-inhalers-source-2026-07-07",
+            "va-medicaid-ffs-pa-intake-2026-10",
+            "va-inhalers-va-pdl-criteria-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred brand (Tier 2)",
       "verification": "verified",
-      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Arnuity 50, 100 and 200 mcg are preferred with QL and AL only; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Asmanex Twisthaler and HFA are preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.71, closed class) lists fluticasone HFA as not preferred and QVAR RediHaler as preferred; UnitedHealthcare's list prints QVAR without authorization (PDF p.69)]",
+      "verificationNote": "Read directly off the UnitedHealthcare Community Plan of Virginia (Cardinal Care) Preferred Drug List PDF (same document as SABA/LAMA classes; fetched via curl, 200 OK, 370 pages, effective 7/1/2026, publisher UnitedHealthcare Community Plan). Section header 'Anti-Inflammatories, Inhaled Corticosteroids - Asthma/Lung Drugs' appears on PDF pages 70-71 (printed pages 48-49), under the broader 'Respiratory Tract/Pulmonary Agents' category. This PDL section combines true asthma-maintenance ICS inhalers (Pulmicort, Asmanex, QVAR, Arnuity, fluticasone HFA, Alveso, beclomethasone) together with nasal allergy corticosteroid sprays (Nasacort, Flonase generic, Nasonex generic, Xhance, Omnaris, Qnasl) under one PDL category -- confirmed via layout-mode extraction showing both drug types interleaved in the same two-column table. Preferred column (no PA) for asthma ICS specifically: budesonide inhalation suspension both strengths (Tier 1, QL), fluticasone propionate HFA aerosol 44 mcg/act (Tier 1, QL, first listing only), PULMICORT FLEXHALER brand (Tier 2, QL), and QVAR REDIHALER (Tier 2, no QL listed). Non-preferred/PA column includes Arnuity Ellipta, all Asmanex configurations, a second/duplicate listing of the same 44mcg fluticasone HFA product now tagged PA (likely different package size/NDC -- the PDL lists the identical drug name twice with different restriction codes, which the source itself does not explain further), Fluticasone Diskus, Alvesco, beclomethasone HFA, and brand Pulmicort suspension. Chose fluticasone propionate HFA 44mcg/act as 'the' single preferred agent (most commonly prescribed low-dose ICS MDI for asthma maintenance) over budesonide nebulized (typically pediatric/nebulizer-dependent patients) or the brand inhalers; sig/dosing (2 puffs BID) is standard clinical convention, not stated verbatim in the PDL (which lists drug/tier/PA/QL flags only, no dosing directions). No ST (step-therapy) tag or class-wide step-therapy criterion appears in this section. No BOGL policy found anywhere in the document. [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Arnuity 50, 100 and 200 mcg are preferred with QL and AL only; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: UHC Virginia Cardinal Care list 10/1/2026 PDF p.69: Asmanex Twisthaler and HFA are preferred with no PA; Virginia PDL 10/1/2026 v2 p.71 agrees] [Audit 2026-12-23: the Virginia PDL (10/1/2026, p.71, closed class) lists fluticasone HFA as not preferred and QVAR RediHaler as preferred; UnitedHealthcare's list prints QVAR without authorization (PDF p.69)] [Audit 2026-12-23: the plan list prints the 110 and 220 mcg inhalers with a quantity limit only (PDF p.69); the Virginia PDL (p.71) requires authorization and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so the status follows the state]",
       "sourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
-        "va-inhalers-va-pdl-criteria-2026-10-01"
+        "va-inhalers-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "coverageSourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
@@ -1592,7 +1612,8 @@
       ],
       "restrictionSourceIds": [
         "uhc-community-inhalers-source-2026-07-07",
-        "va-inhalers-va-pdl-criteria-2026-10-01"
+        "va-inhalers-va-pdl-criteria-2026-10-01",
+        "va-medicaid-ffs-pa-intake-2026-10"
       ],
       "lastReviewed": "2026-12-23"
     },
@@ -1768,7 +1789,7 @@
         },
         {
           "drug": "SPIRIVA HANDIHALER (brand tiotropium bromide)",
-          "note": "Preferred column, Tier 2, QL, no PA",
+          "note": "Preferred column, Tier 2, QL, no PA. AL on the list: limited to members of a certain age",
           "sourceIds": [
             "uhc-community-inhalers-source-2026-07-07"
           ]
@@ -2091,7 +2112,15 @@
       ],
       "paRequired": [
         {
-          "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
+          "drug": "Fluticasone-salmeterol (generic, any manufacturer)",
+          "outcome": "pa",
+          "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+          "sourceIds": [
+            "va-inhalers-aetna-better-health-export-2026-11"
+          ]
+        },
+        {
+          "drug": "Budesonide-formoterol (generic, any manufacturer)",
           "outcome": "pa",
           "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
           "sourceIds": [

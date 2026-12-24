@@ -130,7 +130,7 @@
         "sigShort": "2 puffs q4-6h PRN",
         "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 36).",
+      "preferredRestriction": "The PDL prints a Clinical PA (Duplicate Therapy) on this class, preferred agents included (PDL page 36). It is refused when 2 different short-acting beta agonists overlap for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
       "boglActive": true,
       "boglNote": "Plan lists brand Ventolin HFA as preferred; generic albuterol HFA is listed as not preferred (PA required, page 36). AB-rated generic status is from FDA listing knowledge, not stated in this document.",
       "tier": "Preferred",
@@ -138,23 +138,26 @@
       "alternatives": [
         {
           "drug": "Xopenex HFA (levalbuterol)",
-          "note": "Preferred, no PA (page 36)",
+          "note": "Preferred (page 36). PA only for duplicate therapy with another short-acting beta agonist (Duplicate Therapy criteria p.9 and p.39)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         },
         {
           "drug": "Albuterol inhalation solution",
-          "note": "Preferred, no PA (page 36)",
+          "note": "Preferred (page 36). PA only for duplicate therapy with another short-acting beta agonist (Duplicate Therapy criteria p.9 and p.39)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         },
         {
           "drug": "Albuterol syrup",
-          "note": "Preferred, no PA (page 36)",
+          "note": "Preferred, no PA (page 36); not in the Duplicate Therapy drug table (p.39)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         }
       ],
@@ -247,18 +250,22 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 36 (Bronchodilators, beta agonist; short-acting inhalers). Preferred vs non-preferred assigned by column position. Strength and sig are standard label dosing, not printed on the PDL. Long-acting beta agonists (Serevent, Brovana, Perforomist, Striverdi) excluded from the SABA class.",
+      "verificationNote": "Read PDL page 36 (Bronchodilators, beta agonist; short-acting inhalers). Preferred vs non-preferred assigned by column position. Strength and sig are standard label dosing, not printed on the PDL. Long-acting beta agonists (Serevent, Brovana, Perforomist, Striverdi) excluded from the SABA class. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 3 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (SABA checks SABA); albuterol HFA on p.39. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"] [2026-12-24: albuterol syrup is not on the SABA drug table (p.39), so its listing reads no PA.]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "ics",
@@ -271,7 +278,7 @@
         "sigShort": "2 puffs BID",
         "plainSig": "A daily steroid inhaler that calms airway inflammation."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42).",
+      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42). It is refused when an inhaled corticosteroid overlaps a different ICS, ICS/LABA or triple inhaler for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.10).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -279,42 +286,42 @@
       "alternatives": [
         {
           "drug": "Qvar (beclomethasone)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Pulmicort Flexhaler (budesonide)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Arnuity Ellipta (fluticasone furoate)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Asmanex HFA (mometasone)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Asmanex (mometasone)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Budesonide respules",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
@@ -409,18 +416,22 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pages 42-43 (Glucocorticoids, inhaled). Preferred 'fluticasone HFA' is the generic fluticasone propionate HFA. Strength and sig are standard label dosing, not on the PDL.",
+      "verificationNote": "Read PDL pages 42-43 (Glucocorticoids, inhaled). Preferred 'fluticasone HFA' is the generic fluticasone propionate HFA. Strength and sig are standard label dosing, not on the PDL. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 6 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.10 (ICS checks ICS, ICS/LABA, ICS/LABA/AM); fluticasone HFA on p.45. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "icslaba",
@@ -433,7 +444,7 @@
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 42).",
+      "preferredRestriction": "The PDL prints a Clinical PA (Duplicate Therapy) on this class, preferred agents included (PDL page 42). It is refused when an ICS/LABA overlaps a different ICS/LABA, triple inhaler, ICS, LABA or LABA/anticholinergic for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.9).",
       "boglActive": true,
       "boglNote": "Plan lists brand Symbicort (MDI) as preferred; generic budesonide-formoterol and Breyna (budesonide/formoterol) are listed as not preferred (PA required, page 43). The AB-rated same-MDI generic relationship is from FDA listing knowledge, not stated in this document.",
       "tier": "Preferred",
@@ -441,30 +452,34 @@
       "alternatives": [
         {
           "drug": "Advair (fluticasone/salmeterol)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         },
         {
           "drug": "Breo Ellipta (fluticasone/vilanterol)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         },
         {
           "drug": "Dulera (mometasone/formoterol)",
-          "note": "Preferred, no PA (page 43)",
+          "note": "Preferred (page 43). PA only for duplicate therapy with another inhaled corticosteroid or long-acting beta agonist (Duplicate Therapy criteria p.9 and p.41)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         },
         {
           "drug": "Airsupra (albuterol/budesonide)",
-          "note": "Preferred, no PA (page 43). Rescue combination, not a maintenance ICS/LABA",
+          "note": "Preferred, no PA (page 43). Rescue combination, not a maintenance ICS/LABA; the Duplicate Therapy drug tables do not list it",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         }
       ],
@@ -590,18 +605,22 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pages 42-43. Column positions on page 43 confirmed Symbicort, Advair, Breo, Dulera, Airsupra as preferred and Breyna, AirDuo, Wixela, Breztri, Trelegy as not preferred. Triple-therapy products are listed as not preferred but are outside the strict ICS/LABA definition; they are kept so the barrier is visible. Strength and sig are standard label dosing.",
+      "verificationNote": "Read PDL pages 42-43. Column positions on page 43 confirmed Symbicort, Advair, Breo, Dulera, Airsupra as preferred and Breyna, AirDuo, Wixela, Breztri, Trelegy as not preferred. Triple-therapy products are listed as not preferred but are outside the strict ICS/LABA definition; they are kept so the barrier is visible. Strength and sig are standard label dosing. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.9 (ICS/LABA row); budesonide-formoterol on p.41, Symbicort on p.42. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"] [2026-12-24: Airsupra is on none of the edit's drug tables, so its listing reads no PA.]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "lama",
@@ -614,7 +633,7 @@
         "sigShort": "1 cap inh QD",
         "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 38).",
+      "preferredRestriction": "No PA for tiotropium. The PDL names a Duplicate Therapy edit for COPD agents (PDL page 38); the drug tables of that edit (9/30/2026) list no tiotropium.",
       "boglActive": false,
       "boglNote": "Plan lists brand Spiriva HandiHaler as preferred. The generic tiotropium is not on this PDL, so no brand-over-generic preference is shown here. A generic tiotropium HandiHaler capsule exists in the market (FDA listing knowledge, not in this document), so verify before treating as BOGL.",
       "tier": "Preferred",
@@ -629,9 +648,10 @@
         },
         {
           "drug": "Anoro Ellipta (umeclidinium/vilanterol)",
-          "note": "Preferred, no PA (page 38). LAMA/LABA combination, not single-agent LAMA",
+          "note": "Preferred (page 38). LAMA/LABA combination, not single-agent LAMA. PA only for duplicate therapy with another long-acting bronchodilator or ICS/LABA (Duplicate Therapy criteria p.10 and p.46)",
           "sourceIds": [
-            "tx-medicaid-newtopics-2026-10"
+            "tx-medicaid-newtopics-2026-10",
+            "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
           ]
         }
       ],
@@ -707,18 +727,21 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 38 (COPD agents, anticholinergics). Atrovent HFA and ipratropium (short-acting antimuscarinics) are preferred but are not LAMAs, so they are excluded from this class. Tiotropium Respimat is a proprietary soft-mist device with no AB-rated generic per general knowledge.",
+      "verificationNote": "Read PDL page 38 (COPD agents, anticholinergics). Atrovent HFA and ipratropium (short-acting antimuscarinics) are preferred but are not LAMAs, so they are excluded from this class. Tiotropium Respimat is a proprietary soft-mist device with no AB-rated generic per general knowledge. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 2 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: the class table (pp.9-10) has SABA, LABA, ICS/LABA, ICS/LABA/AM, ICS and LABA/AM but no single anticholinergic, and no drug table in the 85 pages names tiotropium or Spiriva. LABA/AM products are listed (p.46).]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "saba",
@@ -1221,6 +1244,15 @@
       "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-07-24"
+    },
+    {
+      "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+      "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+      "publisher": "Texas Prior Authorization Program (Acentra Health)",
+      "type": "gov",
+      "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+      "accessed": "2026-12-24",
+      "effectiveDate": "2026-09-30"
     }
   ],
   "glossary": [

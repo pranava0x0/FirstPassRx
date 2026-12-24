@@ -3194,7 +3194,7 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     pricesCapturedAt: '2026-12-23',
   },
   // ---- Constipation and IBS-C (2026-12-23): Cost Plus price list, and GoodRx pages read the same day.
-  // Cost Plus lists no linaclotide or PEG 3350. ----
+  // Cost Plus lists no linaclotide or PEG 3350. Ibsrela is a specialty drug with no GoodRx price. ----
   {
     matches: /^(?!\s*amitiza)(?!.*\bbrand\b).*\blubiprostone\b/i,
     goodRxSlug: 'lubiprostone',
@@ -3225,12 +3225,24 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
   {
     matches: /\bkristalose\b|\blactulose\b.*packet/i,
     goodRxSlug: 'kristalose',
+    brand: /\bkristalose\b/i,
+    // GoodRx counts cartons: quantity=1 is 30 packets.
+    goodRxParams: 'label_override=kristalose&form=carton&dosage=20g&quantity=1',
+    goodRxPrice: { price: 185.3, quantity: '1 carton of 30 packets, 20g' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /^(?!.*(electrolyte|sulf|bicarb|\bkcl\b)).*polyethylene glycol 3350.*packet/i,
+    goodRxSlug: 'polyethylene-glycol-3350',
+    goodRxPrice: { price: 46.73, quantity: '14 packets, 17g' },
     pricesCapturedAt: '2026-12-23',
   },
   {
     // PEG 3350 laxative only; the electrolyte bowel preps are other products.
     matches: /^(?!.*(electrolyte|sulf|bicarb|\bkcl\b)).*polyethylene glycol 3350/i,
     goodRxSlug: 'polyethylene-glycol-3350',
+    goodRxParams: 'label_override=polyethylene-glycol-3350&form=bottle-of-powder',
+    goodRxPrice: { price: 27.3, quantity: '1 bottle, 255g powder' },
     pricesCapturedAt: '2026-12-23',
   },
   {
@@ -3241,10 +3253,72 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxPrice: { price: 320.21, quantity: '30 capsules, 145mcg' },
     pricesCapturedAt: '2026-12-23',
   },
-  { matches: /\b(trulance|plecanatide)\b/i, goodRxSlug: 'trulance', pricesCapturedAt: '2026-12-23' },
+  // Opioid-induced constipation (GoodRx pages read 2026-12-23). Cost Plus lists none of the three.
+  {
+    matches: /\b(movantik|naloxegol)\b/i,
+    goodRxSlug: 'movantik',
+    brand: /\bmovantik\b/i,
+    goodRxParams: 'label_override=movantik&form=tablet&dosage=25mg&quantity=30',
+    goodRxPrice: { price: 475.68, quantity: '30 tablets, 25mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(symproic|naldemedine)\b/i,
+    goodRxSlug: 'symproic',
+    brand: /\bsymproic\b/i,
+    goodRxParams: 'label_override=symproic&form=tablet&dosage=0.2mg&quantity=30',
+    goodRxPrice: { price: 526.82, quantity: '30 tablets, 0.2mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  // Relistor is sold as a syringe and as tablets; a name with neither gets the link alone.
+  {
+    matches: /\b(relistor|methylnaltrexone)\b.*(injection|syringe|subcutaneous|vial)/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    goodRxParams: 'label_override=relistor&form=syringe&dosage=12mg&quantity=1',
+    goodRxPrice: { price: 252.15, quantity: '1 syringe, 12mg/0.6mL' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(relistor|methylnaltrexone)\b.*tablet/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    goodRxParams: 'label_override=relistor&form=tablet&dosage=150mg&quantity=90',
+    goodRxPrice: { price: 3321, quantity: '90 tablets, 150mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(relistor|methylnaltrexone)\b/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(trulance|plecanatide)\b/i,
+    goodRxSlug: 'trulance',
+    brand: /\btrulance\b/i,
+    // GoodRx counts Trulance in dose packs: quantity=1 is 30 tablets, quantity=30 is 30 packs.
+    goodRxParams: 'label_override=trulance&form=tablet&dosage=3mg&quantity=1',
+    goodRxPrice: { price: 638.63, quantity: '1 dose pack of 30 tablets, 3mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
   { matches: /^(?!.*xphozah).*\b(ibsrela|tenapanor)\b/i, goodRxSlug: 'ibsrela', pricesCapturedAt: '2026-12-23' },
-  { matches: /\bamitiza\b/i, goodRxSlug: 'amitiza', pricesCapturedAt: '2026-12-23' },
-  { matches: /\bmotegrity\b/i, goodRxSlug: 'motegrity', pricesCapturedAt: '2026-12-23' },
+  {
+    matches: /\bamitiza\b/i,
+    goodRxSlug: 'amitiza',
+    brand: /\bamitiza\b/i,
+    goodRxParams: 'label_override=amitiza&form=capsule&dosage=24mcg&quantity=60',
+    goodRxPrice: { price: 422.83, quantity: '60 capsules, 24mcg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\bmotegrity\b/i,
+    goodRxSlug: 'motegrity',
+    brand: /\bmotegrity\b/i,
+    goodRxParams: 'label_override=motegrity&form=tablet&dosage=2mg&quantity=30',
+    goodRxPrice: { price: 573.08, quantity: '30 tablets, 2mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
 ]
 // Rivaroxaban (generic) was deliberately NOT priced this session (al-doac gather, 2026-08-21):
 // its generic is stocked on both GoodRx and Cost Plus only at the LOW 2.5mg antiplatelet dose,

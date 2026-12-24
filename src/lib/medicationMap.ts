@@ -3,14 +3,14 @@ import type { GuideSummary, GuideView } from './formulary'
 import aliases from '../data/generated/medication-aliases.json'
 import { KEEP_FORM, medicationEntries, preferredLabel, productKey, rawProductKey } from './medicationEntries.mjs'
 import { alternativeRequiredBrand, requiredBrand } from './requiredBrand'
-import { ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
+import { ALTERNATIVE_DOUBTFUL, ALTERNATIVE_NOT_COVERED, ALTERNATIVE_WITH_REVIEW, CLASS_RULE_PREFIX, labelKey, productFindings, CONDITIONAL_REVIEW, type Finding } from './medicationLookup'
 import {
   coverageDenied,
   coverageUnconfirmed,
   alternativeBarrier,
-  classWideConditionalRule,
   classWideRule,
-  alternativeNeedsReview,
+  alternativeRequest,
+  alternativeUnconfirmed,
   preferredPaItem,
   statesPaRequired,
 } from './paRequest'
@@ -222,6 +222,7 @@ export function readFinding(record: FormularyRecord, f: Finding & { matched: str
   if (f.label === 'Alternative') return { status: 'alternative' as MedStatus, tier: f.detail, restriction: null, item: null }
   // Listed as an alternative, but its own note asks for PA, step therapy or clinical criteria: a barrier,
   // with the note as the reason so the state's decision clock shows beside it.
+  if (f.label === ALTERNATIVE_DOUBTFUL) return { status: 'unknown' as MedStatus, tier: f.detail, restriction: null, item: null }
   if (f.label === ALTERNATIVE_WITH_REVIEW || f.label === ALTERNATIVE_NOT_COVERED) {
     // The listing's own note decides the kind; a class rule appended to it is a plan review.
     const outcome = alternativeBarrier(f.detail.split(` · ${CLASS_RULE_PREFIX}`)[0]) ?? 'pa'
@@ -378,14 +379,14 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
   const alternatives = (record.alternatives ?? [])
     .filter(
       (a) =>
-        !alternativeNeedsReview(a.note) &&
+        !alternativeRequest(record, a) &&
+        !alternativeUnconfirmed(a.note) &&
         productKey(a.drug, aliases) !== asked &&
-        !productFindings(record, a.drug).some((f) => f.item),
+        // A request on the pick or a blocked listing, or one only some patients need.
+        !productFindings(record, a.drug).some((f) => f.item && (!f.listed || f.label === CONDITIONAL_REVIEW)),
     )
     .map((a) => a.drug)
-  // A rule printed for the whole class leaves no listed alternative clear of it.
-  const classWide = !!(classWideRule(record) ?? classWideConditionalRule(record))
-  const unbarred = classWide ? [] : [...new Set(alternatives)]
+  const unbarred = [...new Set(alternatives)]
   const routes = drug ? statedRoutes(drug) : []
   const clear = unbarred.filter((a) => sameRoute(routes, statedRoutes(a)))
   const otherForm = unbarred.length - clear.length
@@ -394,7 +395,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
     return {
       reason:
         `This plan's pick in this class, ${name}, needs ${REVIEW_WORDS[review.outcome]}.` +
-        (classWide ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
+        (classWideRule(record) && !unbarred.length ? ' The plan prints that rule for every drug in the class, so no listed alternative avoids it.' : ''),
       ...listed,
     }
   return { name, tier: record.tier ?? null, restriction: record.preferredRestriction ?? null, ...listed }

@@ -3,6 +3,49 @@
 Entries moved out of backlog.md, unchanged apart from a closing note. Newest batch first.
 Relative links are written from the repository root.
 
+## Moved 2026-12-24 after the three record items
+
+- **Kaiser Mid-Atlantic furosemide reads as covered on an MB row.** (2026-12-24, medium) The DC
+  and Maryland loop-diuretic records pick the tablet, and the list's only furosemide row is "1, 3"
+  marked MB (medical benefit) with no dosage form (PDF p.25), as hydralazine's is. The plan's
+  pharmacy benefit or a call settles both.
+  *Done, checked 2026-12-24:* the DC and Maryland records read "coverage not confirmed", as hydralazine's
+  does; the bumetanide listing, marked MB the same way (p.25), does too.
+- **Texas Duplicate Therapy criteria not read** (2026-12-24, medium). Eight Texas Medicaid records now
+  read "PA for some" from the PDL's "Duplicate Therapy" edit name (pp.15, 19, 36, 38, 42, 58, 61). The
+  linked criteria PDF (`duptherapy_pnd.pdf`) is not archived. Settles: archive it and confirm the edit
+  fires only on overlapping therapy.
+  *Done, checked 2026-12-24:* the criteria (9/30/2026) are archived and deny on 2 or more drugs
+  overlapping more than 35 days in 60. Albuterol, fluticasone, budesonide-formoterol, ibuprofen,
+  dabigatran and atorvastatin stay "PA for some"; losartan moved from PA to "PA for some". The edit has
+  no tiotropium and no lisinopril without HCTZ, so those two cards read no PA.
+- **QHP report: 10 BCBS Tennessee quantity limits.** (2026-12-24, medium) The Tennessee report found
+  limits the `bcbst` records did not state.
+  *Done, checked 2026-12-24:* all 10 were found in the November 2026 guide and written with their pages.
+
+## Moved 2026-12-24 after the worksheet source list
+
+- **PA worksheet guidance panel showed two sources as bare hostnames.** (2026-12-24) "What reviewers
+  usually look for" linked the first two URLs of an entry that can cite ten. **Impact: medium. Effort: low.**
+  *Done, checked 2026-12-24:* `src/data/pa-guidance.json` stores `{url, label}` per source, the panel
+  lists every one in a collapsed "Sources" list, and `PaGuideSources.test.tsx` checks each class. 31 of
+  the 86 documents have no copy under `sources/`; their labels were read from the live page or a search result.
+
+## Moved 2026-12-24 after the audit pass
+
+- **UnitedHealthcare reviewer notes still call E a PA flag.** (2026-12-24) Outside CT, NJ and NY
+  the verification notes under many cards quote E rows as "PA-flagged" or "PA-eligible", while the
+  card says the drug may be excluded. Reword the notes to match. **Impact: low to medium. Effort: low.**
+  *Done, checked 2026-12-24:* commit 910761ed reworded the notes on 1,176 records.
+- **UnitedHealthcare inhaler cards that block a listed drug.** (2026-12-24) Anoro Ellipta and Atrovent HFA are Tier 3 with
+  a quantity limit and no PA (PDL p.48), yet the UnitedHealthcare commercial LAMA records file both as
+  `nonformulary`. **Impact: medium. Effort: low.**
+  *Done, checked 2026-12-24:* commit 1a9dd42e lists Anoro Ellipta, Atrovent HFA and six more drugs filed as blocked.
+- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
+  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
+  as a current PA claim. **Impact: low. Effort: low.**
+  *Done, checked 2026-12-24:* the row audit reports no New Mexico Medicaid flag mismatch.
+
 ## Moved 2026-12-23 to trim backlog.md
 
 ### Done (checked against the code, data or git log)
@@ -353,6 +396,8 @@ Relative links are written from the repository root.
   Do not re-gather the same archive or choose a variant. See data-sources.md for the exact seam.
   **Still blocked (2026-12-22):** version 38 (effective 2026-12-01, sha256 `51f6135f30ec…`)
   lists the same two NDCs both ways. Only Aetna or the file's publisher can fix it.
+  **2026-12-23:** the reader no longer refuses the file (commit 231bedc4): it keeps both readings and
+  marks the rows holding either NDC for review. v38 fetched again the same day, same hash.
 - **Virginia Medicaid leftovers from the PR 61 record review.** (2026-12-23) Hydroxyzine shows no
   PA on the Aetna, Sentara and UnitedHealthcare benzodiazepine records, but the audit reads a PA row
   for it (p. 16); fix with the alternative-only picks. Fee-for-service rows for classes the PDL does
@@ -1755,3 +1800,17 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   excerpt cannot satisfy initial-policy readiness. Dataset guard covers every labeled clause;
   Illinois LAI checked live at mobile/desktop and its two-page PDF independently read. A full
   renewal workflow and unlabeled conditional policy branches still need separate curation.
+
+- **Check the three clopidogrel ICD-10 codes against the CMS order file** (high; 2026-11-29).
+  `src/lib/icd10.ts` offers I25.10 and I73.9 for clopidogrel. I25.2 (old MI), Z86.73 (prior
+  TIA/stroke) and Z95.5 (coronary stent) are the common real indications and are not offered,
+  because their labels have not been checked against the FY2027 order file. Download
+  `icd10cm-order-2027.txt` from cms.gov, confirm code and long description, then add them with
+  the same test the other codes have.
+  **Done 2026-12-23:** all five codes confirmed billable in `icd10cm_order_2027.txt`; I25.2, Z86.73 and
+  Z95.5 added to `src/lib/icd10.ts` with a test. See data-sources.md.
+
+- **Guidance links that no longer load, and two flagged sources — DONE 2026-12-24.** Dead or unreadable
+  links were replaced with archived current documents, or dropped with the lines that rested on them;
+  `antipsychotic-oral` no longer cites the long-acting injectable form.
+

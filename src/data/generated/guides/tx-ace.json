@@ -94,7 +94,7 @@
         "sigShort": "10 mg QD",
         "plainSig": "One pill a day."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 15).",
+      "preferredRestriction": "No PA for lisinopril. The PDL names a Duplicate Therapy edit for angiotensin modulators (PDL page 15); that edit checks ARBs there (9/30/2026, p.9), and its drug tables list no lisinopril without HCTZ (p.49).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -314,18 +314,21 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pages 15-16 (ACE inhibitors). Lisinopril is listed as preferred (generic). Strength and sig are standard label dosing. ARB and combination products are outside this class.",
+      "verificationNote": "Read PDL pages 15-16 (ACE inhibitors). Lisinopril is listed as preferred (generic). Strength and sig are standard label dosing. ARB and combination products are outside this class. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 8 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: \"Angiotensin Modulators\" has the trigger drug ARB, checking for ARB (p.9); no ACE inhibitor class, and lisinopril, enalapril and benazepril appear only as HCTZ combinations in the thiazide diuretic table (pp.47-49).]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false
     },
     {
       "classId": "ace-inhibitor",
@@ -588,6 +591,15 @@
       "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-07-24"
+    },
+    {
+      "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+      "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+      "publisher": "Texas Prior Authorization Program (Acentra Health)",
+      "type": "gov",
+      "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+      "accessed": "2026-12-24",
+      "effectiveDate": "2026-09-30"
     }
   ],
   "glossary": [

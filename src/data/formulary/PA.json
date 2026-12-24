@@ -6301,7 +6301,15 @@
               ]
             },
             {
-              "drug": "Naprosyn Suspension, Naproxen Suspension",
+              "drug": "Naprosyn Suspension",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (PDL p.41); naproxen tablets are preferred",
+              "sourceIds": [
+                "pa-medicaid-nsaids-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Naproxen Suspension",
               "outcome": "pa",
               "reason": "Not preferred: PA required (PDL p.41); naproxen tablets are preferred",
               "sourceIds": [
@@ -11896,7 +11904,27 @@
               ]
             },
             {
-              "drug": "Orlistat capsule (generic) and Xenical (orlistat) capsule",
+              "drug": "Orlistat capsule (generic)",
+              "outcome": "pa",
+              "reason": "PA required (not on the preferred list)",
+              "sourceIds": [
+                "pa-medicaid-newtopics-2026-10"
+              ],
+              "criteria": [
+                "Age 18 or older: BMI 30 or greater, OR BMI 27 to under 30 (or prescriber-judged candidate by adiposity) plus at least one weight-related comorbidity.",
+                "Under age 18: BMI at or above the 95th percentile for age and sex per CDC charts.",
+                "Counseled on lifestyle changes and behavioral modification (healthy diet, increased physical activity).",
+                "Age, weight, and dose appropriate per FDA labeling, compendia, or peer-reviewed literature; no contraindication to the drug.",
+                "If non-preferred: failure, contraindication, or intolerance to the preferred obesity treatment agents approved for the diagnosis.",
+                "If quantity exceeds the limit: Quantity Limits chapter also applies."
+              ],
+              "criteriaMode": "all",
+              "criteriaSourceIds": [
+                "pa-medicaid-pa-criteria-obesity-oral-2026-10"
+              ]
+            },
+            {
+              "drug": "Xenical (orlistat) capsule",
               "outcome": "pa",
               "reason": "PA required (not on the preferred list)",
               "sourceIds": [
@@ -26024,7 +26052,24 @@
               ]
             },
             {
-              "drug": "Lopressor (metoprolol tartrate) tablet and Toprol XL (metoprolol succinate) tablet",
+              "drug": "Lopressor (metoprolol tartrate) tablet",
+              "outcome": "pa",
+              "reason": "Not preferred; PA required (PDL p.15)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ],
+              "criteria": [
+                "Non-preferred beta blocker: failed, contraindicated, or intolerant to the preferred beta blockers approved for the diagnosis.",
+                "Therapeutic duplication with another beta blocker: titrating or tapering from it, or a literature-supported medical reason.",
+                "Quantity above the quantity limit: Quantity Limits chapter criteria also apply."
+              ],
+              "criteriaMode": "all",
+              "criteriaSourceIds": [
+                "pa-medicaid-pa-criteria-beta-blockers-2026-11"
+              ]
+            },
+            {
+              "drug": "Toprol XL (metoprolol succinate) tablet",
               "outcome": "pa",
               "reason": "Not preferred; PA required (PDL p.15)",
               "sourceIds": [
@@ -35204,7 +35249,7 @@
       "unitNoun": "medication",
       "tagline": "",
       "dataStatus": "mixed",
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-24",
       "capturedAt": "2026-12-22",
       "payers": [
         {
@@ -35277,22 +35322,26 @@
           "preferredRestriction": null,
           "boglActive": false,
           "boglNote": null,
-          "tier": "Not a PDL class; coverage not confirmed",
+          "tier": "Covered (not a PDL class; Medicaid-covered drugs off the Statewide PDL stay covered)",
           "alternatives": [],
           "paRequired": [],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Pennsylvania Statewide PDL v16 (Jan 2026) prints no potassium chloride line. Potassium hits on pp. 36, 38 are diclofenac potassium; p. 46 is the potassium-removing class (Lokelma, Veltassa), out of scope. FFS and MCO rules for drugs off the PDL are on separate pages not in the cited file. No barrier inferred. Pick is the label ER tablet from the brief; strength not printed, 20 mEq is the label prevention dose.",
+          "verificationNote": "The Statewide PDL v16 has no potassium chloride line. DHS says Medicaid-covered drugs in classes outside the Statewide PDL \"remain covered drugs for beneficiaries\". For fee-for-service, a drug off the PDL needs prior authorization where a clinical guideline says so, and the Non-PDL guideline list names no potassium product. Limits for quantity, early refill and duplicate therapy still apply. Managed care plans may require prior authorization of their own and were not read, so this stays partial.",
           "sourceIds": [
-            "pa-medicaid-next11-2026-10"
+            "pa-medicaid-next11-2026-10",
+            "pa-medicaid-pdl-scope-page",
+            "pa-medicaid-pa-intake-2026-10",
+            "pa-medicaid-clinical-guidelines-index"
           ],
           "coverageSourceIds": [
-            "pa-medicaid-next11-2026-10"
+            "pa-medicaid-pdl-scope-page"
           ],
           "restrictionSourceIds": [
-            "pa-medicaid-next11-2026-10"
+            "pa-medicaid-pa-intake-2026-10",
+            "pa-medicaid-clinical-guidelines-index"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-24",
           "payerId": "pa-medicaid"
         },
         {
@@ -35452,6 +35501,30 @@
           "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&drugSortBy=brand&drugSortOrder=asc&targetScreen=3&drugBrandListBaseTC=electrolyte+balance-nutritional+products%7cminerals+and+electrolytes+-+potassium%2c+oral",
           "effectiveDate": null,
           "accessed": "2026-12-22"
+        },
+        {
+          "id": "pa-medicaid-pdl-scope-page",
+          "label": "Statewide Preferred Drug List page: drugs not included on the Statewide PDL",
+          "publisher": "Pennsylvania Department of Human Services",
+          "type": "gov",
+          "url": "https://www.pa.gov/agencies/dhs/resources/pharmacy-services/preferred-drug-list",
+          "accessed": "2026-12-24"
+        },
+        {
+          "id": "pa-medicaid-pa-intake-2026-10",
+          "label": "Pharmacy Prior Authorization General Requirements",
+          "publisher": "Pennsylvania Department of Human Services",
+          "type": "gov",
+          "url": "https://www.pa.gov/agencies/dhs/resources/pharmacy-services/pharmacy-prior-authorization-general-requirements",
+          "accessed": "2026-12-24"
+        },
+        {
+          "id": "pa-medicaid-clinical-guidelines-index",
+          "label": "Prior Authorization Clinical Guidelines, including the Fee-for-Service Non-PDL list",
+          "publisher": "Pennsylvania Department of Human Services",
+          "type": "gov",
+          "url": "https://www.pa.gov/agencies/dhs/resources/pharmacy-services/clinical-guidelines",
+          "accessed": "2026-12-24"
         }
       ],
       "glossary": [
@@ -35798,8 +35871,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -35855,8 +35928,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -35920,8 +35993,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "100 mg",
-            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
-            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD)",
+            "sig": "Start 100 mg by mouth once daily; raise by 100 mg each week until uric acid is 6 mg/dL or less (maximum 800 mg a day; give doses over 300 mg a day in divided doses). Impaired kidney function: start 50 mg once daily. Give flare prophylaxis when starting. Consider HLA-B*58:01 testing where ancestry raises risk.",
+            "sigShort": "100 mg QD, titrate weekly to urate ≤6 (50 mg if CKD); divide doses >300 mg/day",
             "plainSig": "One pill a day to start. Your prescriber raises the dose using blood tests. Stop and call right away for a rash."
           },
           "preferredRestriction": null,
@@ -36729,8 +36802,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -36761,8 +36834,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -36833,8 +36906,8 @@
             "brand": null,
             "genericAvailable": true,
             "strength": "25 mg",
-            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
-            "sigShort": "25 mg QD (HF); 25-100 mg/day (HTN); check K",
+            "sig": "Heart failure (potassium 5.0 or less and eGFR over 50): 25 mg by mouth once daily. With eGFR 30 to 50, consider starting at 25 mg every other day. Hypertension: 25 to 100 mg daily. Check potassium and kidney function. Contraindicated with hyperkalemia, Addison's disease or eplerenone.",
+            "sigShort": "25 mg QD (HF; QOD if eGFR 30-50); 25-100 mg/day (HTN); check K",
             "plainSig": "Take as directed, the same way with food each time. You will need blood tests for potassium."
           },
           "preferredRestriction": null,
@@ -37345,7 +37418,7 @@
           "name": "Secretagogues for CIC and IBS-C",
           "shortName": "Secretagogue",
           "plainName": "Prescription constipation pill",
-          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Naloxegol, naldemedine and methylnaltrexone, for opioid-induced constipation, are in their own class.",
           "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
           "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
           "sourceIds": [
@@ -37363,6 +37436,21 @@
           "indication": "Chronic idiopathic constipation",
           "sourceIds": [
             "pa-medicaid-next11-2026-10"
+          ]
+        },
+        {
+          "id": "constipation-opioid",
+          "name": "Peripheral opioid antagonists for opioid-induced constipation",
+          "shortName": "Opioid constipation",
+          "plainName": "Medicine for constipation from opioids",
+          "description": "Naloxegol (Movantik), naldemedine (Symproic) and methylnaltrexone (Relistor), approved for opioid-induced constipation in adults. Lubiprostone, also used for it, is in the secretagogue class.",
+          "plainDescription": "A medicine that stops opioids from slowing the bowel, without blocking pain relief.",
+          "indication": "Opioid-induced constipation in adults",
+          "sourceIds": [
+            "dailymed-movantik",
+            "dailymed-symproic",
+            "dailymed-relistor",
+            "dailymed-amitiza"
           ]
         }
       ],
@@ -37749,6 +37837,163 @@
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "highmark-bcbs"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Prior authorization and quantity limit required (PDF p.25)",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Preferred",
+          "alternatives": [],
+          "paRequired": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "outcome": "pa",
+              "reason": "Requires prior authorization and has a quantity limit (PDF p.25)",
+              "sourceIds": [
+                "pa-medicaid-next11-2026-10"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.25: Movantik is preferred with PA and QL; Symproic is non-preferred with QL. Relistor is not printed. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "pa-medicaid-next11-2026-10",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "restrictionSourceIds": [
+            "pa-medicaid-next11-2026-10"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "pa-medicaid"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "PB (preferred brand)",
+          "alternatives": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "note": "Preferred brand, no PA mark (PDF p.60)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "paRequired": [
+            {
+              "drug": "Relistor injection (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization on the list (PDF p.60)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            },
+            {
+              "drug": "Relistor tablet (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization on the list (PDF p.60)",
+              "sourceIds": [
+                "ibx-commercial-ssris-source-2026-07"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read PDF p.59-60: Movantik and Symproic are preferred brands; Relistor is a non-preferred drug with PA. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ibx-commercial-ssris-source-2026-07",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "restrictionSourceIds": [
+            "ibx-commercial-ssris-source-2026-07"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ibx-commercial"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Quantity limit applies",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Tier 2 (formulary brand)",
+          "alternatives": [
+            {
+              "drug": "Symproic (naldemedine)",
+              "note": "Tier 2, quantity limit",
+              "sourceIds": [
+                "highmark-bcbs-constipation-oic-2026-12"
+              ]
+            }
+          ],
+          "paRequired": [
+            {
+              "drug": "Relistor injection (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization and quantity limit; listed as Tier 3 non-formulary (syringes 8 and 12 mg)",
+              "sourceIds": [
+                "highmark-bcbs-constipation-oic-2026-12"
+              ]
+            },
+            {
+              "drug": "Relistor tablet (methylnaltrexone)",
+              "outcome": "pa",
+              "reason": "Prior authorization and quantity limit; listed as Tier 3 non-formulary (tablet 150 mg)",
+              "sourceIds": [
+                "highmark-bcbs-constipation-oic-2026-12"
+              ]
+            }
+          ],
+          "stepTherapy": null,
+          "verification": "verified",
+          "verificationNote": "Read the Highmark drug search class page for peripherally acting mu-opioid antagonists: Movantik and Symproic are Tier 2 with quantity limits; Relistor is Tier 3 with PA. The page says a member's plan may exclude listed drugs. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "highmark-bcbs-constipation-oic-2026-12",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "highmark-bcbs-constipation-oic-2026-12"
+          ],
+          "restrictionSourceIds": [
+            "highmark-bcbs-constipation-oic-2026-12"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "highmark-bcbs"
         }
       ],
       "references": [
@@ -37818,6 +38063,38 @@
           "type": "gov",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f19e4ed-c90a-4330-a7fa-bf911aa98f09",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-movantik",
+          "label": "DailyMed: Movantik (naloxegol) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28596788-b73f-4247-85fc-3105f51fff5a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-symproic",
+          "label": "DailyMed: Symproic (naldemedine) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1a1256c-a1eb-4abe-ab1e-30e4711afd16",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-relistor",
+          "label": "DailyMed: Relistor (methylnaltrexone) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "highmark-bcbs-constipation-oic-2026-12",
+          "label": "Highmark Comprehensive Formulary drug search: peripherally acting mu-opioid receptor antagonists",
+          "publisher": "Highmark",
+          "type": "payer",
+          "url": "https://client.formularynavigator.com/Search.aspx?siteCode=8103967260&drugSortBy=brand&drugSortOrder=asc&targetScreen=3&drugBrandListBaseTC=antidotes+and+other+reversal+agents%7cmu-opioid+receptor+antagonists%2c+peripherally-acting",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -37840,6 +38117,11 @@
           "term": "IBS-C",
           "short": "Irritable bowel syndrome with constipation",
           "definition": "Belly pain that comes with hard or infrequent stools."
+        },
+        {
+          "term": "Opioid-induced constipation (OIC)",
+          "short": "Constipation caused by opioid pain medicine",
+          "definition": "Constipation that starts or gets worse while taking an opioid."
         }
       ]
     }

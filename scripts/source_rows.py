@@ -805,7 +805,7 @@ def extract_kaiser_pdf(path: Path, california: bool = False) -> tuple[list[dict[
             header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
             drawings = page.get_drawings()
             # Shaded class headings replace thin rules; both edges separate adjacent drugs.
-            boundaries = [y for d in drawings if d["rect"].width > 490
+            boundaries = [y for d in drawings if d["rect"].width > 440
                           for y in (d["rect"].y0, d["rect"].y1)]
             if california:
                 boundaries = [(d["rect"].y0 + d["rect"].y1)/2 for d in drawings
@@ -1878,6 +1878,16 @@ def parse_wellcare_words(words: list[tuple], boundaries: list[float]) -> list[di
     return rows
 
 
+def wellcare_boundaries(drawings: list[dict[str, Any]]) -> list[float]:
+    """The row rules of one page: the table's own full-width lines, and the closing rule under the
+    last row, which is stroked on its own as a zero-height drawing."""
+    lines = [(it[1].y, d["rect"].height > 20) for d in drawings for it in d["items"]
+             if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+    table = [y for y, framed in lines if framed]
+    closing = sorted(y for y, framed in lines if not framed and table and y > max(table))
+    return [76.0] + table + closing[:1]
+
+
 def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import fitz  # type: ignore  # installed physical PDF reader
     rows: list[dict[str, Any]] = []
@@ -1891,8 +1901,7 @@ def extract_wellcare_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
             if not text.startswith("Drug Name") and "what the symbols and abbreviations" not in text:
                 stats["skipped_pages"].append(pn)
                 continue
-            boundaries = [76.0] + [it[1].y for d in page.get_drawings() if d["rect"].height > 20
-                for it in d["items"] if it[0] == "l" and abs(it[1].y - it[2].y) < .2 and abs(it[1].x - it[2].x) > 500]
+            boundaries = wellcare_boundaries(page.get_drawings())
             found = parse_wellcare_words(page.get_text("words"), boundaries)
             if not found:
                 raise ValueError(f"Empty Wellcare table page {pn}")
@@ -5705,7 +5714,10 @@ def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]],
         return extract_aetna_guide_pdf, {}
     if url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
         return extract_molina_illinois_pdf, {}
-    if url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+    if url in {
+        "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
+        "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
+    }:
         return extract_illinois_pdf, {}
     if url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
         return extract_ibx_pdf, {}

@@ -26,3 +26,16 @@ export function guideSourceTargets(guides) {
   }
   return targets
 }
+
+/** PA class guidance cites documents that no formulary record does. Archive them too, or a full
+ * run would prune their manifest entries. A URL already covered by another target keeps that id. */
+export function addGuidanceTargets(targets, classes) {
+  const urls = new Set([...targets.values()].map((t) => t.url))
+  for (const [classId, { sources }] of Object.entries(classes)) for (const { url } of sources) {
+    if (urls.has(url)) continue
+    urls.add(url)
+    const id = `pa-guidance-${createHash('sha256').update(url).digest('hex').slice(0, 16)}`
+    targets.set(id, { id, label: `PA guidance: ${classId}`, url })
+  }
+  return targets
+}

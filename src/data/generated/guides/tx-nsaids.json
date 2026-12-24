@@ -94,7 +94,7 @@
         "sigShort": "400 mg q6-8h PRN w/ food",
         "plainSig": "A pain and swelling pill, taken with food when needed."
       },
-      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 61-62).",
+      "preferredRestriction": "Clinical PA (Duplicate Therapy) applies to all drugs in this class, including preferred agents (PDL page 61-62). It is refused when an NSAID overlaps a different NSAID or a COX-2 inhibitor for more than 35 days in the last 60 (Duplicate Therapy criteria, 9/30/2026, p.10).",
       "boglActive": false,
       "boglNote": null,
       "tier": "Preferred",
@@ -102,28 +102,28 @@
       "alternatives": [
         {
           "drug": "Naproxen tablets",
-          "note": "Preferred, no PA (page 61)",
+          "note": "Preferred (page 61)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Naproxen EC",
-          "note": "Preferred, no PA (page 61)",
+          "note": "Preferred (page 61)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Diclofenac potassium tablets",
-          "note": "Preferred, no PA (page 61)",
+          "note": "Preferred (page 61)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Diclofenac sodium",
-          "note": "Preferred, no PA (page 61)",
+          "note": "Preferred (page 61)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
@@ -636,18 +636,22 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL pages 61-62 (Non-narcotic analgesics, NSAIDs). Oral NSAIDs only; topical diclofenac, NSAID/GI protectant combinations (Arthrotec, Vimovo, ibuprofen/famotidine) and rectal indomethacin are excluded. Ibuprofen is listed without a strength; standard label dosing is shown. Duplicate Therapy and Cox II clinical PAs apply to the class. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
+      "verificationNote": "Read PDL pages 61-62 (Non-narcotic analgesics, NSAIDs). Oral NSAIDs only; topical diclofenac, NSAID/GI protectant combinations (Arthrotec, Vimovo, ibuprofen/famotidine) and rectal indomethacin are excluded. Ibuprofen is listed without a strength; standard label dosing is shown. Duplicate Therapy and Cox II clinical PAs apply to the class. [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers] [2026-12-24: Duplicate Therapy criteria read: p.10 (NSAIDs check NSAIDs and COX-2 inhibitors); ibuprofen on p.63. p.9: \"Duplicate therapy is defined as greater than (>) 35 days of overlapping therapy between different agents in the last 60 days.\"]",
       "sourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
       "coverageSourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
       "restrictionSourceIds": [
-        "tx-medicaid-newtopics-2026-10"
+        "tx-medicaid-newtopics-2026-10",
+        "tx-medicaid-pa-criteria-duplicate-therapy-2026-12"
       ],
-      "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "lastReviewed": "2026-12-24",
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "nsaid-oral",
@@ -914,6 +918,15 @@
       "url": "https://paxpress-txpa.acentra.com/pdl_crit_guide.pdf",
       "accessed": "2026-10-21",
       "effectiveDate": "2026-07-24"
+    },
+    {
+      "id": "tx-medicaid-pa-criteria-duplicate-therapy-2026-12",
+      "label": "Texas PA Program clinical criteria: Duplicate Therapy (September 30, 2026)",
+      "publisher": "Texas Prior Authorization Program (Acentra Health)",
+      "type": "gov",
+      "url": "https://paxpress-txpa.acentra.com/duptherapy_pnd.pdf",
+      "accessed": "2026-12-24",
+      "effectiveDate": "2026-09-30"
     }
   ],
   "glossary": [
