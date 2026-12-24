@@ -224,6 +224,8 @@ const AGE_CEILING = new RegExp(
     String.raw`\bmax(?:imum)?\.?\s*(?:age\s*)?(?:limit\s*)?(?:of\s*)?\d+\s*(?:years?|yrs?)\b|\b(?:maximum age(?: limit)?|max age)\s*\d+`,
     String.raw`\b(?:ages?|AL|AR)\b.{0,15}?\b\d+\s*(?:-|–|to|through)\s*\d+\b`,
     String.raw`\bup to age \d+|\bage\s*<=?\s*\d+`,
+    // CountyCare writes the ceiling as "AGE (Max 20)".
+    String.raw`\b(?:AGE|AL)\b\s*\(\s*max(?:imum)?\.?\s*\d+\s*\)`,
   ].join('|'),
   'i',
 )
