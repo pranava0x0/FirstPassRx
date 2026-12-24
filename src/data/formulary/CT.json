@@ -8461,7 +8461,7 @@
           "name": "Secretagogues for CIC and IBS-C",
           "shortName": "Secretagogue",
           "plainName": "Prescription constipation pill",
-          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Not drugs for opioid-induced constipation (naloxegol, naldemedine, methylnaltrexone).",
+          "description": "Linaclotide (Linzess), lubiprostone (Amitiza), plecanatide (Trulance) and tenapanor (Ibsrela). Tenapanor is an NHE3 inhibitor, not a secretagogue, and is approved for IBS-C in adults only. Naloxegol, naldemedine and methylnaltrexone, for opioid-induced constipation, are in their own class.",
           "plainDescription": "A prescription pill that adds fluid to the bowel to help it move.",
           "indication": "Chronic idiopathic constipation, irritable bowel syndrome with constipation",
           "sourceIds": [
@@ -8479,6 +8479,21 @@
           "indication": "Chronic idiopathic constipation",
           "sourceIds": [
             "ct-medicaid-pdl-2026-11"
+          ]
+        },
+        {
+          "id": "constipation-opioid",
+          "name": "Peripheral opioid antagonists for opioid-induced constipation",
+          "shortName": "Opioid constipation",
+          "plainName": "Medicine for constipation from opioids",
+          "description": "Naloxegol (Movantik), naldemedine (Symproic) and methylnaltrexone (Relistor), approved for opioid-induced constipation in adults. Lubiprostone, also used for it, is in the secretagogue class.",
+          "plainDescription": "A medicine that stops opioids from slowing the bowel, without blocking pain relief.",
+          "indication": "Opioid-induced constipation in adults",
+          "sourceIds": [
+            "dailymed-movantik",
+            "dailymed-symproic",
+            "dailymed-relistor",
+            "dailymed-amitiza"
           ]
         }
       ],
@@ -8589,6 +8604,40 @@
           ],
           "lastReviewed": "2026-12-23",
           "payerId": "ct-medicaid"
+        },
+        {
+          "classId": "constipation-opioid",
+          "preferredAgent": {
+            "inn": "Naloxegol tablet",
+            "brand": "Movantik",
+            "genericAvailable": false,
+            "strength": "25 mg",
+            "sig": "25 mg by mouth once daily on an empty stomach, at least 1 hour before the first meal or 2 hours after it; 12.5 mg if 25 mg is not tolerated. Creatinine clearance under 60 mL/min: start at 12.5 mg. Stop maintenance laxatives first; they may be resumed if symptoms persist after 3 days. Contraindicated with known or suspected bowel obstruction or a strong CYP3A4 inhibitor. Stop when the opioid is stopped.",
+            "sigShort": "25 mg daily on an empty stomach",
+            "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
+          },
+          "preferredRestriction": "Naloxegol is not listed on the Connecticut Medicaid PDL; coverage is not confirmed.",
+          "boglActive": false,
+          "boglNote": null,
+          "tier": "Not listed on PDL; coverage is not confirmed",
+          "alternatives": [],
+          "paRequired": [],
+          "stepTherapy": null,
+          "verification": "partial",
+          "verificationNote": "Searched every page for naloxegol, Movantik, methylnaltrexone, Relistor, naldemedine and Symproic: none is printed. The GI Motility, Chronic list (PDF p.4) names Linzess, lubiprostone and prucalopride. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+          "sourceIds": [
+            "ct-medicaid-pdl-2026-11",
+            "dailymed-movantik"
+          ],
+          "coverageSourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ],
+          "restrictionSourceIds": [
+            "ct-medicaid-pdl-2026-11"
+          ],
+          "lastReviewed": "2026-12-23",
+          "payerId": "ct-medicaid",
+          "noCoveredAgent": true
         }
       ],
       "references": [
@@ -8632,6 +8681,30 @@
           "type": "gov",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bca1e4c6-4b2b-4876-8ab3-654629c4ff1b",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-movantik",
+          "label": "DailyMed: Movantik (naloxegol) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28596788-b73f-4247-85fc-3105f51fff5a",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-symproic",
+          "label": "DailyMed: Symproic (naldemedine) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1a1256c-a1eb-4abe-ab1e-30e4711afd16",
+          "accessed": "2026-12-23"
+        },
+        {
+          "id": "dailymed-relistor",
+          "label": "DailyMed: Relistor (methylnaltrexone) FDA label",
+          "publisher": "U.S. National Library of Medicine (DailyMed)",
+          "type": "fda",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+          "accessed": "2026-12-23"
         }
       ],
       "glossary": [
@@ -8654,6 +8727,11 @@
           "term": "IBS-C",
           "short": "Irritable bowel syndrome with constipation",
           "definition": "Belly pain that comes with hard or infrequent stools."
+        },
+        {
+          "term": "Opioid-induced constipation (OIC)",
+          "short": "Constipation caused by opioid pain medicine",
+          "definition": "Constipation that starts or gets worse while taking an opioid."
         }
       ]
     }
