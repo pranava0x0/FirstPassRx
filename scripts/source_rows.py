@@ -805,7 +805,7 @@ def extract_kaiser_pdf(path: Path, california: bool = False) -> tuple[list[dict[
             header = next((w for w in words if w[4] == label and (not california or w[1] < 100)), None)
             drawings = page.get_drawings()
             # Shaded class headings replace thin rules; both edges separate adjacent drugs.
-            boundaries = [y for d in drawings if d["rect"].width > 490
+            boundaries = [y for d in drawings if d["rect"].width > 440
                           for y in (d["rect"].y0, d["rect"].y1)]
             if california:
                 boundaries = [(d["rect"].y0 + d["rect"].y1)/2 for d in drawings
