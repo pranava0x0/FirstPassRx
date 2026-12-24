@@ -20,9 +20,9 @@ const records = (data as unknown as { guides: Guide[] }).guides
   .flatMap((g) =>
     g.records.filter((r) => UHC_COMMERCIAL.test(r.payerId)).map((r) => ({ at: `${g.id} ${r.payerId}`, r })),
   )
-const paItems = records.flatMap(({ at, r }) => r.paRequired.map((p) => ({ at: `${at} ${p.drug}`, ...p })))
+const paItems = records.flatMap(({ at, r }) => (r.paRequired ?? []).map((p) => ({ at: `${at} ${p.drug}`, ...p })))
 const alternatives = records.flatMap(({ at, r }) =>
-  r.alternatives.map((a) => ({ at: `${at} ${a.drug}`, note: a.note ?? '' })),
+  (r.alternatives ?? []).map((a) => ({ at: `${at} ${a.drug}`, note: a.note ?? '' })),
 )
 
 describe('UnitedHealthcare commercial code E outside CT, NJ and NY', () => {
