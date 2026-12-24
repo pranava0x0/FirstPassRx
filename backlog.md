@@ -24,12 +24,15 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   found: Medicaid fee-for-service 72, Sentara commercial 42, Anthem commercial 40, Wellcare 39,
   HealthKeepers 18, Sentara Community 17, UnitedHealthcare 12, Aetna Better Health 9. None of the
   677 or 249 was read by hand in this pass. **Impact: medium. Effort: medium.**
-- **Virginia closed classes: what a reviewer should check.** (2026-12-23, medium) The plan's own
-  list wins and the note names the state rule (DMAS Pharmacy Manual Chapter IV). That removed PA
-  from UnitedHealthcare and Aetna Trulicity picks, the UnitedHealthcare Aimovig pick, the Aetna
-  Ubrelvy pick, Aetna Victoza and UnitedHealthcare fluticasone HFA 110/220. Confirm those six with
-  a test claim or the plan. Abx classes and other open classes were not compared.
-  **Impact: medium. Effort: low.**
+- **Virginia managed-care authorization rules: confirm by test claim.** (2026-12-23, medium) These
+  follow the state rule although the plan's own list prints no flag (DMAS Pharmacy Manual Chapter
+  IV, PDF p.12): UnitedHealthcare Aimovig, lubiprostone 24 mcg, fluticasone HFA 110/220, Emflaza
+  suspension, deflazacort 6 and 18 mg, and 20 antipsychotic listings under age 18; Aetna Ubrelvy
+  and celecoxib; Anthem PriLOSEC OTC, Zegerid OTC and lansoprazole 15 mg past 90 days. A paid or
+  rejected claim, or the plan, settles each. Also to confirm: the stricter plan edits (Sentara age
+  limits, Anthem Mavyret), and that Trulicity and Victoza pay at UnitedHealthcare and Aetna on a
+  diagnosis alone. The row audit reports Zegerid OTC as a flag mismatch, since Anthem's list prints
+  no PA on it. **Impact: medium. Effort: low.**
 - **Outcome-row leftovers.** (2026-12-23, low) Virginia's "unlisted means not preferred" rule is
   quoted from the 4/1 QuickList, not the 10/1 PDL; West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
