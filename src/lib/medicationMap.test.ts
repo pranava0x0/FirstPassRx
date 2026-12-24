@@ -227,15 +227,27 @@ describe('status of one plan', () => {
     const g = tnWith((r) => {
       biktarvyPick(r)
       r.preferredRestriction = RULE
-      r.alternatives = [{ drug: DOVATO, note: 'Preferred generic, no PA (page 58)', sourceIds: r.coverageSourceIds }]
+      r.alternatives = [{ drug: DOVATO, note: 'Preferred generic (page 58)', sourceIds: r.coverageSourceIds }]
     })
     const cell = uhc(g, DOVATO)
     expect(cell.status).toBe('pa')
-    expect(cell.cells[0]!.restriction).toBe(`Preferred generic, no PA (page 58) · Class rule: ${RULE}`)
+    expect(cell.cells[0]!.restriction).toBe(`Preferred generic (page 58) · Class rule: ${RULE}`)
     const record = g.getRecord('uhc-tn', cell.cells[0]!.classId)!
     const pick = planPick(record, 'Some other drug')!
     expect(pick.alternatives).toEqual([])
     expect('reason' in pick && pick.reason).toMatch(/every drug in the class/)
+  })
+  it('a listing whose own note says no PA is not held by the class rule, on the map or in the plan line', () => {
+    const g = tnWith((r) => {
+      biktarvyPick(r)
+      r.preferredRestriction = 'PA required. Clinical criteria apply to all drugs in this class.'
+      r.paRequired = []
+      r.alternatives = [{ drug: DOVATO, note: 'Preferred, no PA', sourceIds: r.coverageSourceIds }]
+    })
+    expect(uhc(g, DOVATO).status).toBe('alternative')
+    const pick = planPick(g.getRecord('uhc-tn', 'hiv-art')!, 'Some other drug')!
+    expect(pick.alternatives).toEqual([DOVATO])
+    expect('reason' in pick && pick.reason).not.toMatch(/every drug in the class/)
   })
   it('the Texas Medicaid statin record offers no alternative as barrier-free', () => {
     const tx = (formulary as { guides: Guide[] }).guides.find((x) => x.id === 'tx-lipids')!

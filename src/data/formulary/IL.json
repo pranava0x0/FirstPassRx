@@ -2172,6 +2172,15 @@
           "type": "gov",
           "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "molina-il-next11-2026-10",
+          "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
+          "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
+          "type": "payer",
+          "url": "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf",
+          "effectiveDate": "2026-10-01",
+          "accessed": "2026-10-31"
         }
       ],
       "glossary": [
@@ -4419,7 +4428,7 @@
           "classId": "icslaba",
           "preferredAgent": {
             "inn": "fluticasone-salmeterol",
-            "brand": "ADVAIR DISKUS (brand also listed Preferred)",
+            "brand": "ADVAIR DISKUS",
             "genericAvailable": true,
             "strength": "100-50, 250-50, or 500-50 mcg/act inhalation aerosol powder breath activated",
             "sig": "Inhale 1 puff by mouth twice daily",
@@ -4428,41 +4437,41 @@
           },
           "preferredRestriction": "Quantity limit of 2 EA per 1 day",
           "boglActive": true,
-          "boglNote": "ADVAIR DISKUS brand and ADVAIR HFA brand are listed Preferred alongside their generic equivalents (fluticasone-salmeterol diskus form) - both brand and generic covered without PA for the diskus form, an unusual dual-preferred listing for this drug specifically.",
+          "boglNote": "ADVAIR DISKUS is preferred with a quantity limit (PDF p.46); generic fluticasone-salmeterol diskus and Wixela Inhub need prior authorization (PDF p.47).",
           "alternatives": [
             {
-              "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol) 55/113/232-14 mcg/act",
-              "note": "Preferred, no PA - alternate ICS/LABA combo strength/device",
+              "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol) 55-14 mcg/act",
+              "note": "Preferred, no PA; QL 0.04 per day (PDF p.46)",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
               "drug": "DULERA (mometasone furo-formoterol) 50/100/200-5 mcg/act",
               "note": "Preferred, no PA",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
               "drug": "SYMBICORT (budesonide-formoterol) 80/160-4.5 mcg/act",
               "note": "Preferred, no PA; QL 30.9 GM per 30 days",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
               "drug": "AIRSUPRA (albuterol-budesonide) 90-80 mcg/act",
               "note": "Preferred, no PA - rescue ICS/SABA combo, not a maintenance ICS/LABA",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
               "drug": "ANORO ELLIPTA (umeclidinium-vilanterol)",
               "note": "Preferred, no PA - this is a LAMA/LABA combo, not ICS/LABA",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             }
           ],
@@ -4472,7 +4481,7 @@
               "outcome": "pa",
               "reason": "Generic form of Symbicort is restricted; brand SYMBICORT is the preferred pick instead; PA required.",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
@@ -4480,15 +4489,15 @@
               "outcome": "pa",
               "reason": "ICS/LABA; PA required.",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
-              "drug": "fluticasone-salmeterol generic aerosol/HFA form",
+              "drug": "fluticasone-salmeterol generic (diskus, Wixela Inhub, HFA)",
               "outcome": "pa",
-              "reason": "Generic HFA and Wixela Inhub forms restricted; only the diskus (brand + generic) form is preferred; PA required.",
+              "reason": "PA required for the generic diskus, Wixela Inhub and HFA inhaler (PDF p.47)",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
@@ -4496,7 +4505,7 @@
               "outcome": "pa",
               "reason": "Triple combo ICS/LAMA/LABA restricted, though noted eligible for auto-approval; PA required.",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
@@ -4504,7 +4513,7 @@
               "outcome": "pa",
               "reason": "Triple combination; PA required.",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             },
             {
@@ -4512,24 +4521,24 @@
               "outcome": "pa",
               "reason": "Generic-brand; PA required.",
               "sourceIds": [
-                "molina-il-inhalers-source-2026-07-07"
+                "molina-il-next11-2026-10"
               ]
             }
           ],
           "stepTherapy": null,
-          "tier": "Preferred brand/generic - standard Medicaid formulary tier, no PA for the Advair Diskus/generic diskus form",
+          "tier": "Preferred brand; quantity limit 2 per day",
           "verification": "verified",
-          "verificationNote": "Read directly from the ANTIASTHMATIC AND BRONCHODILATOR AGENTS section, 'ADRENERGIC COMBINATIONS' subclass, PDF page 45 (printed page 37) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed ADVAIR DISKUS brand, ADVAIR HFA brand, AIRDUO RESPICLICK, DULERA, and SYMBICORT all listed Preferred with no PA (SYMBICORT has a QL). Confirmed generic budesonide-formoterol, generic fluticasone-salmeterol (non-diskus forms), BREO ELLIPTA, TRELEGY ELLIPTA, and BREZTRI all listed Non-Preferred requiring PA. All read verbatim; the dual brand+generic preferred listing for fluticasone-salmeterol diskus is unusual but explicitly stated in the source.",
+          "verificationNote": "Read from the Molina Illinois PDL, October to December 2026, PDF pp.46-47: ADVAIR DISKUS, ADVAIR HFA, AirDuo RespiClick 55-14, Dulera and Symbicort are preferred; generic fluticasone-salmeterol (diskus, HFA, Wixela Inhub), generic budesonide-formoterol, Breyna, Breo, Trelegy and Breztri need PA. [Audit 2026-12-24: the July note said the generic diskus was covered without PA]",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ],
           "coverageSourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ],
           "restrictionSourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-24"
         },
         {
           "payerId": "molina-il",
@@ -4667,30 +4676,27 @@
               "sourceIds": [
                 "bcbs-illinois-commercial-inhalers-source-2026-07-07"
               ]
-            }
-          ],
-          "paRequired": [
+            },
             {
               "drug": "VENTOLIN HFA (albuterol sulfate inhal aero 108 mcg/act)",
-              "outcome": "step",
-              "reason": "Brand HFA inhaler is Tier 3 while generic albuterol sulfate HFA inhaler is Tier 2 preferred; brand not clean-covered at preferred cost-share",
+              "note": "Tier 3, QL (2 inhalers/30 days); the generic albuterol HFA inhaler is Tier 2, a lower cost share (PDF p.147)",
               "sourceIds": [
                 "bcbs-illinois-commercial-inhalers-source-2026-07-07"
               ]
             },
             {
               "drug": "COMBIVENT RESPIMAT (ipratropium-albuterol)",
-              "outcome": "step",
-              "reason": "Brand combo inhaler is Tier 3; generic ipratropium-albuterol nebu solution is the Tier 2 covered alternative",
+              "note": "Tier 3, QL (2 inhalers/30 days); ipratropium-albuterol nebulizer solution is Tier 2 (PDF p.145)",
               "sourceIds": [
                 "bcbs-illinois-commercial-inhalers-source-2026-07-07"
               ]
             }
           ],
+          "paRequired": [],
           "stepTherapy": null,
           "tier": "Tier 1 (nebulizer solution) / Tier 2 (HFA inhaler, tablet, syrup)",
           "verification": "verified",
-          "verificationNote": "Read directly from the Respiratory Tract/Pulmonary Agents > Bronchodilators, Sympathomimetic section, pages 130 (PDF page 147) of the BCBSIL Health Insurance Marketplace 6 Tier Drug List, effective/last-updated 07/01/2026 per the cover page. Confirmed albuterol sulfate soln nebu 0.083% (2.5 mg/3mL) is Tier 1 with QL (125 vials/30 days); albuterol sulfate HFA inhaler aerosol 108 mcg/act (generic) is Tier 2 QL (2 inhalers/30 days) while VENTOLIN HFA (same generic name, brand) is Tier 3 QL (2 inhalers/30 days) -- confirming brand is non-preferred vs. generic. Levalbuterol HCl nebulizer forms (Tier 2) confirmed present as alternatives. No PA or ST codes appear anywhere in this section for any albuterol/levalbuterol product -- only QL. Sig/dosing is standard clinical convention, not verbatim from the formulary (which lists only drug name, tier, and UM codes, not prescribing directions).",
+          "verificationNote": "Read directly from the Respiratory Tract/Pulmonary Agents > Bronchodilators, Sympathomimetic section, pages 130 (PDF page 147) of the BCBSIL Health Insurance Marketplace 6 Tier Drug List, effective/last-updated 07/01/2026 per the cover page. Confirmed albuterol sulfate soln nebu 0.083% (2.5 mg/3mL) is Tier 1 with QL (125 vials/30 days); albuterol sulfate HFA inhaler aerosol 108 mcg/act (generic) is Tier 2 QL (2 inhalers/30 days) while VENTOLIN HFA (same generic name, brand) is Tier 3 QL (2 inhalers/30 days) -- confirming brand is non-preferred vs. generic. Levalbuterol HCl nebulizer forms (Tier 2) confirmed present as alternatives. No PA or ST codes appear anywhere in this section for any albuterol/levalbuterol product -- only QL. Sig/dosing is standard clinical convention, not verbatim from the formulary (which lists only drug name, tier, and UM codes, not prescribing directions). [Audit 2026-12-24: Ventolin HFA and Combivent Respimat moved from the PA list to the alternatives: the list prints a quantity limit only, no PA or ST code (PDF pp.145, 147)]",
           "sourceIds": [
             "bcbs-illinois-commercial-inhalers-source-2026-07-07"
           ],
@@ -4700,7 +4706,7 @@
           "restrictionSourceIds": [
             "bcbs-illinois-commercial-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-24"
         },
         {
           "payerId": "bcbs-illinois-commercial",
@@ -9727,22 +9733,20 @@
               "sourceIds": [
                 "bcbs-illinois-commercial-diabetes-source-2026-07-07"
               ]
-            }
-          ],
-          "paRequired": [
+            },
             {
               "drug": "HUMULIN R U-500 KWIKPEN (concentrated regular insulin)",
-              "outcome": "pa",
-              "reason": "Tier 3, high-concentration formulation for severe insulin resistance, restricted to specific indication",
+              "note": "Tier 3, IC, QL (100 mL/30 days); concentrated regular insulin (PDF p.60)",
               "sourceIds": [
                 "bcbs-illinois-commercial-diabetes-source-2026-07-07"
               ]
             }
           ],
+          "paRequired": [],
           "stepTherapy": null,
           "tier": "Tier 3 (Semglee/insulin glargine-yfgn biosimilar, preferred basal) / Tier 2 (rapid-acting analogs)",
           "verification": "verified",
-          "verificationNote": "Read directly from Blood Glucose Regulators > Insulins section, pages 44-45 (PDF pages 61-63) of the BCBSIL HIM 6-Tier Drug List, last updated 07/01/2026. Confirmed SEMGLEE and generic-labeled 'INSULIN GLARGINE-YFGN' (interchangeable biosimilar to Lantus) are Tier 3 with IC and QL (33 pens or 10 vials/30 days) -- notably LANTUS and LEVEMIR do not appear anywhere in the document (confirmed via full-text search), meaning they are nonformulary/replaced by the biosimilar on this plan. Rapid-acting analogs NOVOLOG, HUMALOG, FIASP, and LYUMJEV are all Tier 2 with IC and QL (100 mL/30 days) -- essentially at parity, no single one clearly preferred by tier; Novolog/Humalog selected as representative given broad availability across strength/device options. TOUJEO and TRESIBA are Tier 3 basal alternatives. Human insulins (Novolin, Humulin N/R/70-30) are Tier 2, offering a lower-cost option. IC = 'Illinois Code Compliance' appears on every insulin entry, a state-mandated cost-sharing cap rather than a utilization restriction. No PA appears on any standard insulin product except the concentrated HUMULIN R U-500 KWIKPEN. Sig is standard clinical convention, individualized dosing is required and not specified in the source.",
+          "verificationNote": "Read directly from Blood Glucose Regulators > Insulins section, pages 44-45 (PDF pages 61-63) of the BCBSIL HIM 6-Tier Drug List, last updated 07/01/2026. Confirmed SEMGLEE and generic-labeled 'INSULIN GLARGINE-YFGN' (interchangeable biosimilar to Lantus) are Tier 3 with IC and QL (33 pens or 10 vials/30 days) -- notably LANTUS and LEVEMIR do not appear anywhere in the document (confirmed via full-text search), meaning they are nonformulary/replaced by the biosimilar on this plan. Rapid-acting analogs NOVOLOG, HUMALOG, FIASP, and LYUMJEV are all Tier 2 with IC and QL (100 mL/30 days) -- essentially at parity, no single one clearly preferred by tier; Novolog/Humalog selected as representative given broad availability across strength/device options. TOUJEO and TRESIBA are Tier 3 basal alternatives. Human insulins (Novolin, Humulin N/R/70-30) are Tier 2, offering a lower-cost option. IC = 'Illinois Code Compliance' appears on every insulin entry, a state-mandated cost-sharing cap rather than a utilization restriction. No PA appears on any standard insulin product except the concentrated HUMULIN R U-500 KWIKPEN. Sig is standard clinical convention, individualized dosing is required and not specified in the source. [Audit 2026-12-24: Humulin R U-500 moved from the PA list to the alternatives: the list prints tier 3, IC and a quantity limit, no PA or ST code (PDF p.60)]",
           "sourceIds": [
             "bcbs-illinois-commercial-diabetes-source-2026-07-07"
           ],
@@ -9752,7 +9756,7 @@
           "restrictionSourceIds": [
             "bcbs-illinois-commercial-diabetes-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-24"
         },
         {
           "payerId": "wellcare-value-script",
@@ -16532,15 +16536,15 @@
           "classId": "iv-bisphosphonate",
           "preferredAgent": {
             "inn": "zoledronic acid",
-            "brand": "Reclast",
+            "brand": null,
             "genericAvailable": true,
             "strength": "5 mg/100 mL ready-to-infuse solution",
             "sig": "5 mg by intravenous infusion over at least 15 minutes once a year; drink fluids first (label).",
             "sigShort": "5 mg IV q12mo",
             "plainSig": "One IV drip once a year."
           },
-          "boglActive": true,
-          "boglNote": "Generic zoledronic acid 5 mg/100 mL ready-to-infuse solution is the same formulation/device (IV bag, no proprietary delivery hardware) as brand Reclast; the clinical policy explicitly requires brand Reclast requests be redirected to the generic unless contraindicated or not tolerated.",
+          "boglActive": false,
+          "boglNote": null,
           "paRequired": [
             {
               "drug": "zoledronic acid (Reclast) — brand or generic",
@@ -16553,7 +16557,7 @@
           ],
           "stepTherapy": true,
           "verification": "partial",
-          "verificationNote": "Zoledronic acid/Reclast does NOT appear anywhere in Meridian's own Preferred Drug List (Meridian_PDL_Dec24.pdf) — confirmed via exhaustive search of the full 104-page document body and its complete alphabetical index (checked 'zoledronic', 'Reclast', and 'Zometa'). This is a genuine structural gap in that single source, not a fetch failure (the PDL itself was read completely and successfully) — IV bisphosphonates are typically carved out to a separate provider-administered/medical-policy pathway rather than the retail pharmacy PDL. A follow-up WebSearch located Meridian's own clinical pharmacy policy, 'Clinical Policy: Zoledronic Acid (Reclast),' Reference Number CP.PHAR.59, hosted directly on ilmeridian.com and explicitly scoped to 'Line of Business: Commercial, HIM, Medicaid.' WebFetch again mis-flagged this PDF as 'corrupted/binary'; the raw bytes it had saved locally were read directly and parsed cleanly (all 11 pages). That policy verbatim requires a documented 12-month trial-and-failure of an oral bisphosphonate (generic alendronate preferred) before Reclast is approved for osteoporosis, and requires generic zoledronic acid over brand Reclast when not contraindicated. Marked 'partial' rather than 'verified' because the preferred-agent/PA criteria come from this separate clinical-policy PDF rather than from the payer's own retail PDL (which is silent on this drug entirely), and because CP.PHAR.59 is a Centene-wide policy template (not printed with a Meridian-specific plan name on its cover) even though it is hosted on Meridian's own domain and explicitly lists Medicaid as a covered line of business.",
+          "verificationNote": "Zoledronic acid/Reclast does NOT appear anywhere in Meridian's own Preferred Drug List (Meridian_PDL_Dec24.pdf) — confirmed via exhaustive search of the full 104-page document body and its complete alphabetical index (checked 'zoledronic', 'Reclast', and 'Zometa'). This is a genuine structural gap in that single source, not a fetch failure (the PDL itself was read completely and successfully) — IV bisphosphonates are typically carved out to a separate provider-administered/medical-policy pathway rather than the retail pharmacy PDL. A follow-up WebSearch located Meridian's own clinical pharmacy policy, 'Clinical Policy: Zoledronic Acid (Reclast),' Reference Number CP.PHAR.59, hosted directly on ilmeridian.com and explicitly scoped to 'Line of Business: Commercial, HIM, Medicaid.' WebFetch again mis-flagged this PDF as 'corrupted/binary'; the raw bytes it had saved locally were read directly and parsed cleanly (all 11 pages). That policy verbatim requires a documented 12-month trial-and-failure of an oral bisphosphonate (generic alendronate preferred) before Reclast is approved for osteoporosis, and requires generic zoledronic acid over brand Reclast when not contraindicated. Marked 'partial' rather than 'verified' because the preferred-agent/PA criteria come from this separate clinical-policy PDF rather than from the payer's own retail PDL (which is silent on this drug entirely), and because CP.PHAR.59 is a Centene-wide policy template (not printed with a Meridian-specific plan name on its cover) even though it is hosted on Meridian's own domain and explicitly lists Medicaid as a covered line of business. [Audit 2026-12-24: brand-over-generic flag removed, it was inverted: CP.PHAR.59 p.2 says a brand Reclast request must first use generic zoledronic acid 5 mg/100 mL. The pick is now the generic]",
           "sourceIds": [
             "meridian-osteoporosis-iv-bisphosphonate-source-2026-07"
           ],
@@ -16563,7 +16567,7 @@
           "restrictionSourceIds": [
             "meridian-osteoporosis-iv-bisphosphonate-source-2026-07"
           ],
-          "lastReviewed": "2026-07-22",
+          "lastReviewed": "2026-12-24",
           "preferredRestriction": "PA required. Step therapy: member must fail a 12-month trial of an oral bisphosphonate (generic alendronate preferred) at up to maximally indicated doses, unless all are contraindicated or cause clinically significant adverse effects. If the request is specifically for brand Reclast, member must first use generic zoledronic acid 5 mg/100 mL unless contraindicated or intolerant. Approval duration: 12 months (treatment) / 24 months (prevention) for Medicaid.",
           "tier": "Not on the retail PDL — managed via separate PA clinical policy (medical/specialty-administered IV infusion)"
         },
@@ -24854,7 +24858,15 @@
               ]
             },
             {
-              "drug": "Xenical and orlistat",
+              "drug": "Xenical",
+              "outcome": "nonformulary",
+              "reason": "Excluded: PDL excludes weight-loss drugs (PDF p.2); not listed",
+              "sourceIds": [
+                "meridian-pdl-2026-07"
+              ]
+            },
+            {
+              "drug": "Orlistat",
               "outcome": "nonformulary",
               "reason": "Excluded: PDL excludes weight-loss drugs (PDF p.2); not listed",
               "sourceIds": [
@@ -29836,7 +29848,15 @@
               ]
             },
             {
-              "drug": "Invega ER tablets (paliperidone) and generic paliperidone ER tablets",
+              "drug": "Invega ER tablets (paliperidone)",
+              "outcome": "pa",
+              "reason": "Not preferred; prior authorization required; age 8+ (PDF p.122)",
+              "sourceIds": [
+                "molina-il-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Paliperidone ER tablets (generic)",
               "outcome": "pa",
               "reason": "Not preferred; prior authorization required; age 8+ (PDF p.122)",
               "sourceIds": [
@@ -37755,7 +37775,15 @@
               ]
             },
             {
-              "drug": "Klonopin (clonazepam), brand, and clonazepam ODT",
+              "drug": "Klonopin (clonazepam), brand",
+              "outcome": "pa",
+              "reason": "Not preferred: PA required (PDL p. 23)",
+              "sourceIds": [
+                "meridian-pdl-2026-07"
+              ]
+            },
+            {
+              "drug": "Clonazepam ODT",
               "outcome": "pa",
               "reason": "Not preferred: PA required (PDL p. 23)",
               "sourceIds": [
@@ -38048,7 +38076,15 @@
               ]
             },
             {
-              "drug": "Klonopin tablets and clonazepam orally disintegrating tablets",
+              "drug": "Klonopin tablets",
+              "outcome": "pa",
+              "reason": "Not preferred; prior authorization required; QL 10 per day (PDF p.53); auto-approval eligible",
+              "sourceIds": [
+                "molina-il-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Clonazepam orally disintegrating tablets",
               "outcome": "pa",
               "reason": "Not preferred; prior authorization required; QL 10 per day (PDF p.53); auto-approval eligible",
               "sourceIds": [
@@ -39671,7 +39707,15 @@
               "planPreferred": true
             },
             {
-              "drug": "Stelara (ustekinumab) and unbranded ustekinumab",
+              "drug": "Stelara (ustekinumab)",
+              "outcome": "pa",
+              "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 136-137, 176).",
+              "sourceIds": [
+                "aetna-better-health-il-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Ustekinumab (unbranded)",
               "outcome": "pa",
               "reason": "For a drug that is not preferred, the list says to switch or request prior authorization (PDL pp. 2, 136-137, 176).",
               "sourceIds": [

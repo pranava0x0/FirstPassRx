@@ -102,28 +102,28 @@
       "alternatives": [
         {
           "drug": "Eliquis (apixaban) tablets",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Eliquis (apixaban) tablet suspension",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Xarelto (rivaroxaban) tablets, Dosepak, suspension",
-          "note": "Preferred, no PA (page 19)",
+          "note": "Preferred (page 19)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Jantoven (warfarin)",
-          "note": "Preferred, no PA (page 19). Vitamin K antagonist, not a DOAC",
+          "note": "Preferred (page 19). Vitamin K antagonist, not a DOAC",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
@@ -201,7 +201,7 @@
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs.",
+      "verificationNote": "Read PDL page 19 (Anticoagulants). DOAC pick is the generic dabigatran; warfarin is preferred but is not a DOAC and is shown as an alternative only. Generic rivaroxaban is listed as not preferred while brand Xarelto is preferred (brand-over-generic pattern for the alternative, not the pick). LMWH and fondaparinux (not preferred) are excluded because they are not DOACs. [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 4 listings the class rule covers]",
       "sourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
@@ -212,7 +212,9 @@
         "tx-medicaid-newtopics-2026-10"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "doac-anticoagulant",

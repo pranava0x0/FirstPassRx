@@ -13066,7 +13066,15 @@
               ]
             },
             {
-              "drug": "Skyrizi and Selarsdi intravenous solutions",
+              "drug": "Skyrizi (risankizumab) intravenous solution",
+              "outcome": "pa",
+              "reason": "Tier 4 PA; SP; QL (page 77); infusion product, may fall under the medical benefit",
+              "sourceIds": [
+                "anthem-bcbs-ca-next11-2026-10"
+              ]
+            },
+            {
+              "drug": "Selarsdi (ustekinumab-aekn) intravenous solution",
               "outcome": "pa",
               "reason": "Tier 4 PA; SP; QL (page 77); infusion product, may fall under the medical benefit",
               "sourceIds": [
@@ -13345,7 +13353,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read CDL pp.7-8, 94-97. Judgment on Code I: CDL General Provision 2 (p.4) requires authorization for starred entries unless used under the CDL-specified conditions. This record treats the controlled-substance policy limits as those conditions. If Medi-Cal Rx reads starred entries as PA-required, every opioid row here moves to paRequired. Meperidine elixir requires a PA (p.94) but is outside this class. Hydrocodone/APAP chosen as a usual short-acting generic (judgment). [Sonnet check 2026-10-27: CDL p.4 General Provision 2: \"Code I drugs marked with a symbol (*) require authorization in accordance with Section 51003 unless used under the conditions specified in the Contract Drugs List\". For zolpidem (p.126) and hydrocodone/APAP (p.94) the printed Code I condition is \"Refer to the Controlled Substance Policy section for drug-specific limitations\" (p.7), so the star is a use limit, not a PA; contrast meperidine elixir, which prints \"requires a PA\" (p.94). Pick kept; verification stays partial (starred wording is ambiguous on its face). Unlisted-product rows quote p.4: \"Legend drugs not listed may be covered subject to authorization from a Medi-Cal consultant.\" Confirmed by text search of the full CDL: none of eszopiclone, zaleplon, tapentadol appear.]",
+          "verificationNote": "Read CDL pp.7-8, 94-97. Judgment on Code I: CDL General Provision 2 (p.4) requires authorization for starred entries unless used under the CDL-specified conditions. This record treats the controlled-substance policy limits as those conditions. If Medi-Cal Rx reads starred entries as PA-required, every opioid row here moves to paRequired. Meperidine elixir requires a PA (p.94) but is outside this class. Hydrocodone/APAP chosen as a usual short-acting generic (judgment). [Sonnet check 2026-10-27: CDL p.4 General Provision 2: \"Code I drugs marked with a symbol (*) require authorization in accordance with Section 51003 unless used under the conditions specified in the Contract Drugs List\". For zolpidem (p.126) and hydrocodone/APAP (p.94) the printed Code I condition is \"Refer to the Controlled Substance Policy section for drug-specific limitations\" (p.7), so the star is a use limit, not a PA; contrast meperidine elixir, which prints \"requires a PA\" (p.94). Pick kept; verification stays partial (starred wording is ambiguous on its face). Unlisted-product rows quote p.4: \"Legend drugs not listed may be covered subject to authorization from a Medi-Cal consultant.\" Confirmed by text search of the full CDL: none of eszopiclone, zaleplon, tapentadol appear.] [Audit 2026-12-24: CDL p.7 asks for PA only on claims over 35 days]",
           "sourceIds": [
             "medi-cal-rx-next11-2026-10"
           ],
@@ -13356,7 +13364,9 @@
             "medi-cal-rx-next11-2026-10"
           ],
           "lastReviewed": "2026-10-27",
-          "payerId": "medi-cal-rx"
+          "payerId": "medi-cal-rx",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "gabapentinoid",

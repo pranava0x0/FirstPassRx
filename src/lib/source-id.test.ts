@@ -35,8 +35,8 @@ describe('state source archive ids', () => {
   it('adds PA guidance sources as targets, once each, and leaves a covered URL with its own id', () => {
     const targets = new Map([['ref', { id: 'ref', label: 'A', url: 'https://example.gov/a' }]])
     addGuidanceTargets(targets, {
-      statin: { sources: ['https://example.gov/a', 'https://example.gov/b'] },
-      ezetimibe: { sources: ['https://example.gov/b'] },
+      statin: { sources: [{ url: 'https://example.gov/a', label: 'A' }, { url: 'https://example.gov/b', label: 'B' }] },
+      ezetimibe: { sources: [{ url: 'https://example.gov/b', label: 'B' }] },
     })
     const added = [...targets.values()].filter((t) => t.id !== 'ref')
     expect(targets.size).toBe(2)

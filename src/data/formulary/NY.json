@@ -1001,7 +1001,7 @@
           "alternatives": [
             {
               "drug": "Ibuprofen",
-              "note": "Preferred (no PA) on the NYRx PDL alongside naproxen.",
+              "note": "Preferred on the NYRx PDL alongside naproxen.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1015,49 +1015,49 @@
             },
             {
               "drug": "Meloxicam (tablet)",
-              "note": "Preferred (no PA); only the tablet form — meloxicam capsule requires PA.",
+              "note": "Preferred; only the tablet form — meloxicam capsule requires PA.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Diclofenac sodium (oral)",
-              "note": "Preferred (no PA); distinct from diclofenac potassium and diclofenac sodium ER, which require PA.",
+              "note": "Preferred; diclofenac potassium and diclofenac sodium ER are listed apart, as non-preferred (p.4).",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Indomethacin (capsule)",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Ketorolac",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Nabumetone",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Piroxicam",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
             },
             {
               "drug": "Sulindac",
-              "note": "Preferred (no PA) on the NYRx PDL oral NSAID table.",
+              "note": "Preferred on the NYRx PDL oral NSAID table.",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1067,7 +1067,7 @@
             {
               "drug": "Celecoxib oral solution (Elyxyb)",
               "outcome": "pa",
-              "reason": "Quantity limit: max 9 bottles (4.8 mL/120mg) per 30 days",
+              "reason": "PA required (NYRx PDL pp.1 and 4). Also limited to 9 bottles (4.8 mL/120 mg) per 30 days (p.4)",
               "sourceIds": [
                 "ny-medicaid-nyrx-pdl-2026-06"
               ]
@@ -1300,7 +1300,7 @@
           "stepTherapy": null,
           "tier": "Preferred Drug List — preferred generic, no PA required",
           "verification": "verified",
-          "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions.",
+          "verificationNote": "Read directly off the live NYRx PDL PDF (revised June 4, 2026), page 4-5, 'I. Analgesics — Non-Steroidal Anti-Inflammatory Drugs (NSAIDs)' table: confirmed preferred vs non-preferred status for every oral NSAID listed, the class-wide clinical criterion requiring PA for 2+ concurrent NSAIDs, and the Elyxyb quantity limit. No BOGL program applies to oral NSAIDs — all preferred agents are generic. Sig for naproxen 500mg tablet is standard adult dosing from the DailyMed FDA label; the PDL itself states coverage rules only, not dosing directions. [Audit 2026-12-24: PDL p.4 asks for PA only when two or more NSAIDs are used together] [Audit 2026-12-24: dropped \"no PA\" from 8 listings the class rule covers]",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06",
             "dailymed-naproxen-tablet"
@@ -1311,7 +1311,9 @@
           "restrictionSourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06"
           ],
-          "lastReviewed": "2026-07-05"
+          "lastReviewed": "2026-12-24",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "payerId": "ny-excellus-bcbs",
@@ -6912,8 +6914,8 @@
             "plainSig": "One shot under the skin once a day at the same time; your dose is adjusted to your sugar readings."
           },
           "preferredRestriction": "PV (on the Preventive Drug List); Tier 2 for brand pens/vials (no Tier 1 exists for insulin in this document)",
-          "boglActive": true,
-          "boglNote": "Brand-over-generic is effectively active for this class: Novo Nordisk's insulin line (Novolog/aspart, Tresiba/degludec, Fiasp) is entirely absent from this formulary -- a full-text search of the whole 143-page document for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero matches for the insulin products themselves (only the InPen smart-pen device references Novolog/Fiasp compatibility, the insulin itself is not separately listed as covered). Coverage is steered entirely to the Lilly (Humalog, Humulin) and Sanofi (Lantus, Toujeo, Basaglar) product families plus an unbranded insulin glargine biosimilar.",
+          "boglActive": false,
+          "boglNote": null,
           "alternatives": [
             {
               "drug": "Insulin glargine-yfgn (biosimilar to Lantus)",
@@ -7044,7 +7046,7 @@
           "stepTherapy": "Apidra (insulin glulisine) requires step therapy (ST flag) -- a preferred rapid-acting insulin (e.g., Humalog/insulin lispro) must be tried first.",
           "tier": "Tier 2 -- preferred brand/biosimilar tier (no Tier 1 generic insulin exists in this document)",
           "verification": "verified",
-          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'HUMAN INSULINS' and 'INSULIN ANALOGS' subsections span document page 73: HUMULIN 70/30 U-100 (vial and KwikPen) Tier 2 PV, HUMULIN N NPH (KwikPen and vial) Tier 2 PV, HUMULIN R Regular U-100 Tier 2 PV, HUMULIN R U-500 (CONC) KwikPen Tier 2 PV, HUMALOG MIX 50-50/75-25 KwikPen and vial Tier 2 PV, insulin lispro protamin-lispro Tier 2 PV, BASAGLAR KwikPen U-100 Tier 3 PV, insulin glargine U-300 conc Tier 2 PV, insulin glargine-yfgn Tier 2 PV, LANTUS SoloStar/U-100 Tier 2 PV, TOUJEO Max/SoloStar U-300 Tier 2 PV, APIDRA 100 unit/mL vial Tier 3 ST;PV, HUMALOG Junior/KwikPen/Tempo Pen/U-100 Tier 2 PV, insulin lispro Tier 2 PV. A full-text search of the entire 143-page PDF for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero direct-product matches -- NovoLog/Fiasp are mentioned only as compatible pen options for the InPen smart insulin pen device (pages 93, 110), not as separately covered insulin products, and Xultophy (degludec-liraglutide) contains degludec within a combination product even though standalone Tresiba/degludec does not appear. This is treated as a real formulary gap (Novo Nordisk insulin non-preferred/absent) rather than an extraction error, confirmed by the repeated, consistent absence across a full-document search. Insulin glargine (Lantus) + insulin lispro (Humalog) are used as the representative basal+rapid preferred pair, both Tier 2 with only PV flag (no PA). Apidra carries a step-therapy (ST) flag; Basaglar sits at Tier 3 despite being a glargine biosimilar, likely reflecting a rebate/contracting decision rather than a clinical one. Not verified: the exact ST criteria for Apidra (which agents must be tried first, for how long) are not disclosed in this member-facing guide; whether the plan's exception/PA process would still grant Novolog/Tresiba coverage on a case-by-case basis despite their absence from this document. [Audit 2026-12-11: Soliqua 100/33: the cited Metal Plans list (same edition since July) prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-11: Xultophy 100/3.6: the cited Metal Plans list prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.]",
+          "verificationNote": "Read directly off the Excellus BCBS 2026 Formulary Guide (2981) PDF, effective/current as of 7/1/2026 (page 5). The 'HUMAN INSULINS' and 'INSULIN ANALOGS' subsections span document page 73: HUMULIN 70/30 U-100 (vial and KwikPen) Tier 2 PV, HUMULIN N NPH (KwikPen and vial) Tier 2 PV, HUMULIN R Regular U-100 Tier 2 PV, HUMULIN R U-500 (CONC) KwikPen Tier 2 PV, HUMALOG MIX 50-50/75-25 KwikPen and vial Tier 2 PV, insulin lispro protamin-lispro Tier 2 PV, BASAGLAR KwikPen U-100 Tier 3 PV, insulin glargine U-300 conc Tier 2 PV, insulin glargine-yfgn Tier 2 PV, LANTUS SoloStar/U-100 Tier 2 PV, TOUJEO Max/SoloStar U-300 Tier 2 PV, APIDRA 100 unit/mL vial Tier 3 ST;PV, HUMALOG Junior/KwikPen/Tempo Pen/U-100 Tier 2 PV, insulin lispro Tier 2 PV. A full-text search of the entire 143-page PDF for 'NOVOLOG', 'TRESIBA', 'aspart', and 'degludec' returned zero direct-product matches -- NovoLog/Fiasp are mentioned only as compatible pen options for the InPen smart insulin pen device (pages 93, 110), not as separately covered insulin products, and Xultophy (degludec-liraglutide) contains degludec within a combination product even though standalone Tresiba/degludec does not appear. This is treated as a real formulary gap (Novo Nordisk insulin non-preferred/absent) rather than an extraction error, confirmed by the repeated, consistent absence across a full-document search. Insulin glargine (Lantus) + insulin lispro (Humalog) are used as the representative basal+rapid preferred pair, both Tier 2 with only PV flag (no PA). Apidra carries a step-therapy (ST) flag; Basaglar sits at Tier 3 despite being a glargine biosimilar, likely reflecting a rebate/contracting decision rather than a clinical one. Not verified: the exact ST criteria for Apidra (which agents must be tried first, for how long) are not disclosed in this member-facing guide; whether the plan's exception/PA process would still grant Novolog/Tresiba coverage on a case-by-case basis despite their absence from this document. [Audit 2026-12-11: Soliqua 100/33: the cited Metal Plans list (same edition since July) prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-11: Xultophy 100/3.6: the cited Metal Plans list prints tier 2, QL; PV on p. 71, not PA; the July note said PA;QL;PV.] [Audit 2026-12-24: brand-over-generic flag removed: insulin glargine-yfgn and insulin lispro are tier 2 like Lantus and Humalog, with no PA or ST (PDF p.74)]",
           "sourceIds": [
             "ny-excellus-bcbs-diabetes-source-2026-07"
           ],
@@ -7054,7 +7056,7 @@
           "restrictionSourceIds": [
             "ny-excellus-bcbs-diabetes-source-2026-07"
           ],
-          "lastReviewed": "2026-07-06"
+          "lastReviewed": "2026-12-24"
         },
         {
           "payerId": "ny-uhc-commercial",
@@ -15340,7 +15342,15 @@
               ]
             },
             {
-              "drug": "Orlistat (generic), Xenical",
+              "drug": "Orlistat (generic)",
+              "outcome": "nonformulary",
+              "reason": "Not on list (completeness statement p. 2).",
+              "sourceIds": [
+                "ny-anthem-bcbs-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "Xenical",
               "outcome": "nonformulary",
               "reason": "Not on list (completeness statement p. 2).",
               "sourceIds": [

@@ -1,7 +1,7 @@
 import type { FormularyRecord, PaItem } from '../types/formulary'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import aliases from '../data/generated/medication-aliases.json'
-import { alternativeBarrier, alternativeConditional, classWideConditionalRule, classWideRule, conditionalPaItem, preferredPaItem } from './paRequest'
+import { alternativeRequest, conditionalPaItem, preferredPaItem } from './paRequest'
 
 export interface Finding {
   label: string
@@ -36,25 +36,20 @@ export function findings(record: FormularyRecord, label: string): Finding[] {
       })
     } else if (entry.kind === 'alternative') {
       const alt = record.alternatives![entry.index]!
-      // An alternative whose own note asks for sign-off is covered, but not a first-pass option.
-      const barrier = alternativeBarrier(alt.note)
-      // A rule the plan prints for the whole class reaches this listing too, whatever its own note says.
-      const classRule = barrier ? undefined : classWideRule(record)
-      const someRule = barrier || classRule ? undefined : classWideConditionalRule(record)
-      const rule = classRule ?? someRule
-      // PA for some patients: by the listing's own note, or by a class rule that reaches it.
-      const some = someRule ?? (alternativeConditional(alt.note) && !classWideRule(record) ? alt.note : undefined)
+      // An alternative whose own note, or a rule for its whole class, asks for sign-off is covered, but not a
+      // first-pass option.
+      const request = alternativeRequest(record, alt)
+      const rule = request && request.item.reason !== alt.note ? request.item.reason : undefined
       result.push({
         label:
-          barrier === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
-          : some ? CONDITIONAL_REVIEW
-          : barrier || classRule ? ALTERNATIVE_WITH_REVIEW
+          request?.item.outcome === 'nonformulary' ? ALTERNATIVE_NOT_COVERED
+          : request?.scope === 'some' ? CONDITIONAL_REVIEW
+          : request ? ALTERNATIVE_WITH_REVIEW
           : 'Alternative',
         detail: rule ? [alt.note, `${CLASS_RULE_PREFIX}${rule}`].filter(Boolean).join(' · ') : alt.note ?? 'Listed alternative',
         sources: alt.sourceIds,
         listed: true,
-        // The worksheet is for this listing, under its own note or the class's rule.
-        ...(some ? { item: { drug: alt.drug, outcome: 'pa' as const, reason: some, sourceIds: someRule ? record.restrictionSourceIds : alt.sourceIds } } : {}),
+        ...(request ? { item: request.item } : {}),
       })
     } else {
       const item = preferredPaItem(record)
