@@ -112,6 +112,13 @@ test('an unmatched drug is reported as not compared', async () => {
   }
 })
 
+test('a pick with no generic asks for the brand even on a tier that names generics', () => {
+  const tier = 'Tier 5 (High-Cost Generic, Preferred Brand)'
+  const pick = (genericAvailable) => pickQuery({ tier, preferredAgent: { inn: 'daridorexant', brand: 'Quviviq', genericAvailable, strength: '25 mg tablet' } })
+  assert.equal(pick(false).brand, 'Quviviq')
+  assert.equal(pick(true).brand, null)
+})
+
 test('plans outside the state or year are ignored', () => {
   const drug = { plans: [{ plan_id: '14002TN0400373', years: [2027] }, { plan_id: '14002VA0400373', years: [2026] }, { plan_id: '14002TN0400303', years: ['2026'] }] }
   assert.equal(entriesFor(drug, ['14002'], 'TN', 2026).length, 1)
