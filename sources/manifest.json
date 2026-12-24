@@ -19940,8 +19940,76 @@
       "ok": true,
       "first_archived": "2026-12-24T07:31:43.110Z",
       "last_verified": "2026-12-24T07:31:43.110Z"
+    },
+    "ny-medicaid-reimbursable-drugs-2026-12": {
+      "id": "ny-medicaid-reimbursable-drugs-2026-12",
+      "label": "NY Medicaid Pharmacy List of Reimbursable Drugs, prices effective December 24, 2026",
+      "url": "https://docs.emedny.org/ReimbursableDrugs/MedReimbDrugsFormulary.pdf",
+      "method": "GET (browser UA)",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 5341504,
+      "sha256": "bb214647adf6bf3b207a5a32af82048353c617c16a0906611d5761e025c9f0d1",
+      "saved_path": "sources/ny-medicaid-reimbursable-drugs-2026-12.pdf",
+      "ok": true,
+      "first_archived": "2026-12-24T07:42:02.823Z",
+      "last_verified": "2026-12-24T07:42:02.824Z"
+    },
+    "ny-emedny-formulary-file": {
+      "id": "ny-emedny-formulary-file",
+      "label": "eMedNY Pharmacy Formulary File page: only listed drugs are reimbursable",
+      "url": "https://www.emedny.org/info/formfile.aspx",
+      "method": "GET (browser UA)",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 50810,
+      "sha256": "0e4bc00a685a3d6db4eb369d354bda583bc7820c88ee8cdbd01e8f4a85629c53",
+      "saved_path": "sources/ny-emedny-formulary-file.html",
+      "ok": true,
+      "first_archived": "2026-12-24T07:42:05.049Z",
+      "last_verified": "2026-12-24T07:42:05.049Z"
+    },
+    "pa-medicaid-pdl-scope-page": {
+      "id": "pa-medicaid-pdl-scope-page",
+      "label": "Statewide Preferred Drug List page: drugs not included on the Statewide PDL",
+      "url": "https://www.pa.gov/agencies/dhs/resources/pharmacy-services/preferred-drug-list",
+      "method": "GET (browser UA)",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 572293,
+      "sha256": "e04009a1382395ac8ae7d30c8489709fcb6cad6e7090144ea77377cff2a22251",
+      "saved_path": "sources/pa-medicaid-pdl-scope-page.html",
+      "ok": true,
+      "redacted": [
+        {
+          "name": "generic key/secret/token assignment",
+          "count": 3
+        }
+      ],
+      "first_archived": "2026-12-24T07:42:07.189Z",
+      "last_verified": "2026-12-24T07:42:07.189Z"
+    },
+    "pa-medicaid-clinical-guidelines-index": {
+      "id": "pa-medicaid-clinical-guidelines-index",
+      "label": "Prior Authorization Clinical Guidelines, including the Fee-for-Service Non-PDL list",
+      "url": "https://www.pa.gov/agencies/dhs/resources/pharmacy-services/clinical-guidelines",
+      "method": "GET (browser UA)",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 679065,
+      "sha256": "6fa5ebe820f9eccece3e5f20f11881540b43f46f9bc1b2e640e7b91264d4853c",
+      "saved_path": "sources/pa-medicaid-clinical-guidelines-index.html",
+      "ok": true,
+      "redacted": [
+        {
+          "name": "generic key/secret/token assignment",
+          "count": 3
+        }
+      ],
+      "first_archived": "2026-12-24T07:42:11.401Z",
+      "last_verified": "2026-12-24T07:42:11.401Z"
     }
   },
   "note": "Provenance manifest for archived source documents. Both sources/ and this manifest are committed (not under public/, never imported by app code, so Vite never ships them to the deployed site). sources/ holds one file per sha256: entries with the same bytes share a saved_path, which may be named after another id. Regenerate with `npm run archive-sources`. sha256 is the signature for drift detection; first_archived/last_verified track when each was scraped. Every fetch is scanned for common secret patterns (API keys, tokens) before being written to disk -- an entry's \"redacted\" field lists what was found and stripped, if anything.",
-  "generated_at": "2026-12-24T07:31:43.111Z"
+  "generated_at": "2026-12-24T07:42:11.402Z"
 }

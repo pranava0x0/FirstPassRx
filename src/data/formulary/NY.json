@@ -39850,7 +39850,7 @@
       "unitNoun": "medication",
       "tagline": "",
       "dataStatus": "mixed",
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-24",
       "capturedAt": "2026-12-22",
       "payers": [
         {
@@ -39950,25 +39950,26 @@
           "preferredRestriction": null,
           "boglActive": false,
           "boglNote": null,
-          "tier": "Not a PDL class; coverage not confirmed",
+          "tier": "Covered (not a PDL class; on the Medicaid List of Reimbursable Drugs)",
           "alternatives": [],
           "paRequired": [],
           "stepTherapy": null,
-          "verification": "partial",
-          "verificationNote": "The NYRx PDL (revised October 22, 2026) has no potassium chloride row; its potassium matches are diclofenac potassium (p. 4) and a potassium-competitive acid blocker (p. 40). The NYRx program page prints no potassium entry, and the Medicaid list of reimbursable drugs was not read, so coverage is not confirmed. No barrier is inferred.",
+          "verification": "verified",
+          "verificationNote": "The NYRx preferred drug list has no potassium chloride row. The Medicaid Pharmacy List of Reimbursable Drugs (12/24/2026) lists \"POTASSIUM CL ER 20 MEQ TABLET\" with PA code 0 (PDF pp.2992-2994), which its legend (p.1) defines as \"PA not required\". eMedNY says only drugs on that list are reimbursable under fee-for-service Medicaid.",
           "sourceIds": [
             "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-pharmacy-program-info",
+            "ny-medicaid-reimbursable-drugs-2026-12",
+            "ny-emedny-formulary-file"
           ],
           "coverageSourceIds": [
-            "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-reimbursable-drugs-2026-12",
+            "ny-emedny-formulary-file"
           ],
           "restrictionSourceIds": [
-            "ny-medicaid-nyrx-pdl-2026-06",
-            "ny-medicaid-pharmacy-program-info"
+            "ny-medicaid-reimbursable-drugs-2026-12"
           ],
-          "lastReviewed": "2026-12-22",
+          "lastReviewed": "2026-12-24",
           "payerId": "ny-medicaid"
         },
         {
@@ -40368,6 +40369,23 @@
           "url": "https://fm.formularynavigator.com/FBO/251/Excellus_Medicare_5T_DP_even.pdf",
           "effectiveDate": "2026-11-01",
           "accessed": "2026-07-06"
+        },
+        {
+          "id": "ny-medicaid-reimbursable-drugs-2026-12",
+          "label": "NY Medicaid Pharmacy List of Reimbursable Drugs, prices effective December 24, 2026",
+          "publisher": "New York State Department of Health / eMedNY",
+          "type": "gov",
+          "url": "https://docs.emedny.org/ReimbursableDrugs/MedReimbDrugsFormulary.pdf",
+          "accessed": "2026-12-24",
+          "effectiveDate": "2026-12-24"
+        },
+        {
+          "id": "ny-emedny-formulary-file",
+          "label": "eMedNY Pharmacy Formulary File page: only listed drugs are reimbursable",
+          "publisher": "New York State Department of Health / eMedNY",
+          "type": "gov",
+          "url": "https://www.emedny.org/info/formfile.aspx",
+          "accessed": "2026-12-24"
         }
       ],
       "glossary": [
