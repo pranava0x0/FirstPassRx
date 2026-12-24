@@ -1704,6 +1704,14 @@
               "sourceIds": [
                 "sentara-community-formulary-2026q3"
               ]
+            },
+            {
+              "drug": "insulin aspart (generic)",
+              "note": "Sentara's list prints brand NovoLog, not generic insulin aspart (p.76), so the Virginia PDL governs: preferred, no PA (10/1/2026, p.49). Check a test claim.",
+              "sourceIds": [
+                "sentara-community-formulary-2026q3",
+                "va-diabetes-va-pdl-criteria-2026-10-01"
+              ]
             }
           ],
           "paRequired": [
@@ -1767,21 +1775,12 @@
               ],
               "outcome": "pa",
               "reason": "Not listed; a non-covered drug request goes through prior authorization (p.5)"
-            },
-            {
-              "drug": "insulin aspart (generic)",
-              "sourceIds": [
-                "sentara-community-formulary-2026q3",
-                "va-diabetes-va-pdl-criteria-2026-10-01"
-              ],
-              "outcome": "pa",
-              "reason": "Generic insulin aspart is not listed (brand NovoLog is, p.76); a non-covered drug request goes through prior authorization (p.5). The Virginia PDL (10/1/2026, p.49) lists insulin aspart as preferred, so check a test claim before sending a request"
             }
           ],
           "stepTherapy": null,
           "tier": "Brand tier · Medicaid formulary, no PA (Lantus / NovoLog / Semglee)",
           "verification": "verified",
-          "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026). Basal insulins listed with NO restrictions: LANTUS U-100 vial, LANTUS SOLOSTAR pen, BASAGLAR KWIKPEN, SEMGLEE (insulin glargine-yfgn) vial and pen, and unbranded INSULIN GLARGINE-YFGN; TOUJEO SOLOSTAR carries PA. Rapid-acting listed with no restrictions: NOVOLOG vial/FlexPen/PenFill and unbranded INSULIN LISPRO. Humulin N/R/70-30 also covered. Tresiba, Levemir, Rezvoglar, Humalog (brand), Admelog, and Fiasp appear nowhere in the July 2026 Sentara document (Admelog does appear on the statewide May 2026 PDL with QL, but Sentara's own current list omits it - Sentara's list governs this cell). Levemir was also discontinued by its manufacturer. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 pp.72, 78; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.62; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49 lists insulin aspart as preferred, but it is not printed on Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: drugs the state PDL files as not preferred are obtained by service authorization]",
+          "verificationNote": "Read directly off the Sentara Community Plan Prescription Drug Formulary (July-September 2026). Basal insulins listed with NO restrictions: LANTUS U-100 vial, LANTUS SOLOSTAR pen, BASAGLAR KWIKPEN, SEMGLEE (insulin glargine-yfgn) vial and pen, and unbranded INSULIN GLARGINE-YFGN; TOUJEO SOLOSTAR carries PA. Rapid-acting listed with no restrictions: NOVOLOG vial/FlexPen/PenFill and unbranded INSULIN LISPRO. Humulin N/R/70-30 also covered. Tresiba, Levemir, Rezvoglar, Humalog (brand), Admelog, and Fiasp appear nowhere in the July 2026 Sentara document (Admelog does appear on the statewide May 2026 PDL with QL, but Sentara's own current list omits it - Sentara's list governs this cell). Levemir was also discontinued by its manufacturer. [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 pp.72, 78; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Sentara Community formulary updated 10/26/2026 p.62; Virginia PDL 10/1/2026 v2 p.48 non-preferred column: plan list differs] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.49 lists insulin aspart as preferred, but it is not printed on Sentara Community formulary updated 10/26/2026] [Audit 2026-12-23: drugs the state PDL files as not preferred are obtained by service authorization] [Audit 2026-12-23: generic insulin aspart follows the Virginia PDL p.49 because the plan list does not print it]",
           "sourceIds": [
             "sentara-community-formulary-2026q3",
             "va-diabetes-va-pdl-criteria-2026-10-01"
@@ -2574,8 +2573,8 @@
           "boglNote": "Brand Lantus is preferred while the interchangeable unbranded glargine-yfgn/Semglee is State PDL Non-Preferred; brand NovoLog is likewise preferred alongside generic aspart.",
           "alternatives": [
             {
-              "drug": "insulin lispro (generic Humalog) vial/pen/Jr KwikPen",
-              "note": "Preferred rapid-acting; no SA",
+              "drug": "insulin lispro (generic Humalog) vial and pen",
+              "note": "Preferred rapid-acting on Aetna's list (11/1/2026), Junior KwikPen included; no SA",
               "sourceIds": [
                 "aetna-better-health-formulary-json-2026",
                 "aetna-better-health-dmas-pdl-2026"
@@ -2664,8 +2663,8 @@
             },
             {
               "drug": "Toujeo SoloStar (glargine U-300)",
-              "outcome": "pa",
-              "reason": "Preferred basal. Service authorization criteria: tried and failed, or intolerant to, Lantus first (Virginia PDL p.48).",
+              "outcome": "step",
+              "reason": "Aetna's list prints it as preferred with no authorization or step. The Virginia PDL (10/1/2026, p.48) adds a step: Lantus tried and failed, or not tolerated, first.",
               "sourceIds": [
                 "aetna-better-health-formulary-json-2026",
                 "aetna-better-health-dmas-pdl-2026"
@@ -13066,6 +13065,15 @@
           "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDL-List-Criteria-20261001-v2.pdf",
           "effectiveDate": "2026-10-01",
           "accessed": "2026-12-23"
+        },
+        {
+          "id": "va-medicaid-ffs-common6-2026-11",
+          "label": "Anthem HealthKeepers Plus Virginia Medicaid drug list (effective November 1, 2026)",
+          "publisher": "Virginia Department of Medical Assistance Services (DMAS), Cardinal Care",
+          "type": "gov",
+          "url": "https://fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf",
+          "effectiveDate": "2026-11-01",
+          "accessed": "2026-11-19"
         }
       ],
       "glossary": [
@@ -13324,7 +13332,8 @@
               "outcome": "pa",
               "reason": "PA flag on Anthem's list (11/1/2026, p.23).",
               "sourceIds": [
-                "anthem-healthkeepers-plus-ssris-source-2026-07"
+                "anthem-healthkeepers-plus-ssris-source-2026-07",
+                "va-medicaid-ffs-common6-2026-11"
               ]
             }
           ],
@@ -16082,7 +16091,7 @@
           "alternatives": [
             {
               "drug": "pamidronate disodium intravenous solution",
-              "note": "Tier 4, specialty pharmacy, no PA noted on the pharmacy drug list — but this agent's typical clinical use in Anthem's own criteria is hypercalcemia of malignancy, Paget's disease, and oncology-related bone loss rather than first-line postmenopausal osteoporosis; not a true substitute for zoledronic acid in this class",
+              "note": "Tier 4, specialty pharmacy, no PA noted on the pharmacy drug list. Its usual uses are hypercalcemia of malignancy, Paget's disease and cancer-related bone loss, so it is not a true substitute for zoledronic acid in this class",
               "sourceIds": [
                 "anthem-commercial-osteoporosis-source-2026-07"
               ]
@@ -17103,7 +17112,7 @@
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "rivaroxaban (Xarelto) oral tablet and oral suspension",
+              "drug": "Xarelto (brand rivaroxaban) oral tablet and oral suspension",
               "note": "Preferred as brand Xarelto; write the brand, generic rivaroxaban is not preferred (Virginia PDL 10/1/2026, p.18).",
               "sourceIds": [
                 "va-doac-va-pdl-criteria-2026-10-01"
@@ -30142,7 +30151,7 @@
             {
               "drug": "Hydrocortisone acetate 2.5% cream",
               "outcome": "pa",
-              "reason": "Hydrocortisone acetate 2.5% cream is not listed (hydrocortisone 2.5% cream is, p.55); a non-covered drug request goes through prior authorization (p.5)",
+              "reason": "The 2.5% strength is not printed: the list prints hydrocortisone acetate cream only as an over-the-counter line with no strength, and prints hydrocortisone 2.5% cream (p.55). A non-covered drug request goes through prior authorization (p.5)",
               "sourceIds": [
                 "va-dermatology-sentara-community-formulary-2026-11"
               ]
@@ -35026,9 +35035,9 @@
               ]
             },
             {
-              "drug": "ustekinumab (Stelara) and other ustekinumab biosimilars",
+              "drug": "Stelara (brand ustekinumab)",
               "outcome": "nonformulary",
-              "reason": "Not listed on the Select 4-Tier drug list; list states it is a complete listing (p.2)",
+              "reason": "Not listed on the Select 4-Tier drug list, which states it is a complete listing (p.2). No ustekinumab biosimilar but Selarsdi is printed by brand; unbranded ustekinumab and Selarsdi are on the list (pp.47, 55).",
               "sourceIds": [
                 "anthem-commercial-next11-2026-10"
               ]
@@ -35036,7 +35045,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read pp.47 and 55 (Antipsoriatics - systemic; Interleukin antagonists). Every IL-17 or IL-23 product on the list is Tier 4 PA; SP; QL or LD. Unbranded ustekinumab SC is the pick because it is the lowest-cost ustekinumab on the list (equal PA barrier). Ustekinumab IV is on p.55 with the same flags. [Sonnet check 2026-11-02: tier and preferredRestriction fields were swapped and corrected; flags re-read against the list.]",
+          "verificationNote": "Read pp.47 and 55 (Antipsoriatics - systemic; Interleukin antagonists). Every IL-17 or IL-23 product on the list is Tier 4 PA; SP; QL or LD. Unbranded ustekinumab SC is the pick because it is the lowest-cost ustekinumab on the list (equal PA barrier). Ustekinumab IV is on p.55 with the same flags. [Sonnet check 2026-11-02: tier and preferredRestriction fields were swapped and corrected; flags re-read against the list.] [Audit 2026-12-23: the old item said no ustekinumab was listed; unbranded ustekinumab is Tier 4 PA; SP; QL on pp.47 and 55]",
           "sourceIds": [
             "anthem-commercial-next11-2026-10"
           ],
@@ -45070,7 +45079,7 @@
               ]
             },
             {
-              "drug": "Omeprazole/sodium bicarbonate (ZEGERID OTC capsule)",
+              "drug": "ZEGERID OTC capsule (omeprazole/sodium bicarbonate)",
               "note": "Preferred on Anthem's own list (OTC); no PA",
               "sourceIds": [
                 "va-acid-reflux-va-pdl-criteria-2026-04-01",
@@ -49193,8 +49202,8 @@
           "tier": "Preferred on the Virginia PDL",
           "alternatives": [
             {
-              "drug": "Vancomycin oral solution reconstituted (Firvanq)",
-              "note": "Preferred on the Virginia PDL (10/1/2026, p.55); no service authorization required.",
+              "drug": "Vancomycin for reconstitution oral solution kit (generic of Firvanq)",
+              "note": "Preferred on the Virginia PDL (10/1/2026, p.55); no service authorization required. Write the generic kit: the same page lists brand Firvanq solution and ready-made vancomycin solution as not preferred.",
               "sourceIds": [
                 "va-antibiotics-va-pdl-criteria-2026-10-01"
               ]
@@ -49207,10 +49216,19 @@
               ]
             }
           ],
-          "paRequired": [],
+          "paRequired": [
+            {
+              "drug": "Firvanq (brand vancomycin oral solution)",
+              "outcome": "pa",
+              "reason": "Service authorization required (Virginia PDL 10/1/2026, p.55). The preferred form is the generic reconstitution kit.",
+              "sourceIds": [
+                "va-antibiotics-va-pdl-criteria-2026-10-01"
+              ]
+            }
+          ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL p.33 (Anti-infective misc. and glycopeptides). Vancomycin HCl oral capsule (reference Vancocin) listed with no flags, used as the pick. Vancomycin oral solution (Firvanq) listed with no flags. Dificid (fidaxomicin) and Vowst are not on the PDL text; no status recorded for them. Rebyota and bezlotoxumab are provider-administered and outside this class. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Read PDL p.33 (Anti-infective misc. and glycopeptides). Vancomycin HCl oral capsule (reference Vancocin) listed with no flags, used as the pick. Vancomycin oral solution (Firvanq) listed with no flags. Dificid (fidaxomicin) and Vowst are not on the PDL text; no status recorded for them. Rebyota and bezlotoxumab are provider-administered and outside this class. [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: p.55 prints brand Firvanq solution as not preferred and the generic reconstitution kit as preferred]",
           "sourceIds": [
             "va-antibiotics-va-pdl-criteria-2026-10-01"
           ],
@@ -51823,7 +51841,7 @@
           ],
           "paRequired": [
             {
-              "drug": "Erythromycin ethylsuccinate (oral suspension for reconstitution)",
+              "drug": "Erythromycin ethylsuccinate oral suspension for reconstitution",
               "outcome": "pa",
               "reason": "PA for age 18 and older; Tier 2 (PDF p.16)",
               "sourceIds": [
@@ -61732,7 +61750,7 @@
             {
               "drug": "Movantik (naloxegol)",
               "outcome": "nonformulary",
-              "reason": "Marked NF, not on the formulary (PDF p.162)",
+              "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
               "sourceIds": [
                 "aetna-acp-2026"
               ]
@@ -61740,7 +61758,7 @@
             {
               "drug": "Relistor injection (methylnaltrexone)",
               "outcome": "nonformulary",
-              "reason": "Marked NF, not on the formulary (PDF p.162)",
+              "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
               "sourceIds": [
                 "aetna-acp-2026"
               ]
@@ -61748,7 +61766,7 @@
             {
               "drug": "Relistor tablet (methylnaltrexone)",
               "outcome": "nonformulary",
-              "reason": "Marked NF, not on the formulary (PDF p.162)",
+              "reason": "Marked NF (non-formulary) on Aetna's list (PDF p.162)",
               "sourceIds": [
                 "aetna-acp-2026"
               ]

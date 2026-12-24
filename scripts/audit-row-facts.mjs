@@ -90,7 +90,9 @@ export function affirmative(txt) {
     )
 }
 export const claimsPaFlagIn = (txt) => /\b(PA|prior auth\w*)\b/i.test(affirmative(txt))
-export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(txt))
+// "$0 copay for PrEP through an exception" changes the copay, not whether the plan pays.
+const COPAY_EXCEPTION = /\$0 (?:copay|cost[- ]shar\w+)[^;.()]*\bexception\b[^;.()]*/gi
+export const claimsPaIn = (txt) => claimsPaFlagIn(txt) || /\b(authorization|criteria|exception)\b/i.test(affirmative(String(txt ?? '').replace(COPAY_EXCEPTION, ' ')))
 // A limit on the daily count is not prior authorization for the product itself.
 export const claimsOnlyDoseLimitPa = (txt) => /\bPA only above \d+\/day\b/i.test(txt) && !claimsPaIn(String(txt).replace(/\bPA only above \d+\/day\b/gi, ' '))
 // "service authorization required under age 18 only" asks nothing of an adult.
@@ -103,3 +105,17 @@ export const claimsStepIn = (txt) => /\bstep\b|\bST\b/i.test(affirmative(txt))
 // "Not listed as preferred" describes preference, not absence from the document.
 export const claimsAbsenceIn = (txt) => /\bnot (?:listed|printed|found)\b(?!\s+as\s+(?:a\s+)?(?:preferred|covered|non[ -]?preferred))|\bnot on (?:the )?(?:PDL|formulary|list)\b|\babsent from\b/i.test(String(txt ?? ''))
 
+
+// State preferred drug lists whose managed-care plans keep a list of their own.
+const STATE_LIST = /virginiamedicaidpharmacyservices\.com/i
+const NAMES_STATE_LIST = /\b(?:Virginia|state|statewide) PDL\b/i
+
+/**
+ * A managed-care plan's own list wins over the statewide list, and the record says where they differ
+ * (AGENTS.md). So when every row from the plan's own documents agrees with the claim, a disagreeing
+ * state row is expected, provided the record's text names the state list.
+ */
+export function planListDecides(verdicts, text) {
+  const own = verdicts.filter((v) => !STATE_LIST.test(v.url))
+  return own.length > 0 && own.length < verdicts.length && own.every((v) => v.status === 'OK') && NAMES_STATE_LIST.test(String(text ?? ''))
+}

@@ -23,8 +23,10 @@ function audit(cases, layout) {
     writeFileSync(join(root, 'src/data/formulary.json'), JSON.stringify({ guides: [{ id: 'pa-example', stateCode: 'PA',
       references: urls.map((url, i) => ({ id: `r${i}`, url })),
       records: cases.map((c, i) => ({ payerId: `p${i}`, classId: 'clopidogrel', verification: 'verified', preferredAgent: { inn: 'clopidogrel' },
-        coverageSourceIds: [], restrictionSourceIds: [], paRequired: [],
-        alternatives: [{ drug: c.drug, note: c.note ?? 'Preferred; no PA', sourceIds: [`r${i}`] }] })) }] }))
+        coverageSourceIds: [], restrictionSourceIds: [],
+        // a case with an outcome is a paRequired item, the only way to claim absence
+        paRequired: c.outcome ? [{ drug: c.drug, outcome: c.outcome, reason: c.note, sourceIds: [`r${i}`] }] : [],
+        alternatives: c.outcome ? [] : [{ drug: c.drug, note: c.note ?? 'Preferred; no PA', sourceIds: [`r${i}`] }] })) }] }))
     writeFileSync(join(root, 'data-gathering/rows/index.json'), JSON.stringify(Object.fromEntries(urls.map((url, i) => [url, { sha256: `s${i}` }]))))
     writeFileSync(join(root, 'scripts/data/source-registry.json'), JSON.stringify(urls.map((url, i) => ({ url, sha256: `s${i}`, minRows: 1 }))))
     cases.forEach((c, i) => writeFileSync(join(root, `data-gathering/rows/s${i}.json`), JSON.stringify({ sha256: `s${i}`, reader,
@@ -203,4 +205,29 @@ test('a name carrying the only ester a molecule is sold as finds the row without
     { drug: 'Olmesartan medoxomil', rows: [['olmesartan']], status: 'OK' },
     { drug: 'Dabigatran etexilate capsules', note: 'PA required', rows: [['dabigatran', ['PA']]], status: 'OK' },
   ], 'generic')
+})
+
+test('a row marked NF backs a non-formulary claim, and a tiered row does not', () => {
+  const claim = { drug: 'Movantik (naloxegol)', outcome: 'nonformulary', note: 'Marked NF, non-formulary' }
+  expect([
+    { ...claim, rows: [['MOVANTIK ORAL TABLET (naloxegol)', [], { tier: 'NF' }]], status: 'OK' },
+    { ...claim, rows: [['MOVANTIK ORAL TABLET (naloxegol)', [], { tier: '2' }]], status: 'AMBIGUOUS' },
+  ], 'fixture')
+})
+
+test('a glued trademark, a release after a comma, and dose or pack words do not hide a product', () => {
+  const release = [
+    ['risedronate sodium oral tablet (generic for ACTONEL) - Tier 1; QL', ['QL']],
+    ['risedronate sodium oral tablet delayed release (generic for ATELVIA) - Tier 1; PA', ['PA']],
+  ]
+  expect([
+    { drug: 'risedronate sodium oral tablet, delayed release (generic for Atelvia)', note: 'PA required', rows: release, status: 'OK' },
+    { drug: 'risedronate sodium oral tablet, delayed release (generic for Atelvia)', rows: release, status: 'FLAG_MISMATCH' },
+  ], 'pdlcols')
+  expect([
+    { drug: 'Trulicity (dulaglutide) single-dose', rows: [['TrulicityTM']], status: 'OK' },
+    { drug: 'Adalimumab-adbm pen and syringe kits', rows: [['adalimumab-adbm pen']], status: 'OK' },
+    // the salt is not a second ingredient, so acetaminophen alone cannot answer for the combination
+    { drug: 'Hydrocodone bitartrate and acetaminophen tablet', note: 'PA required', rows: [['hydrocodone-acetaminophen oral tablet', ['PA']], ['acetaminophen oral tablet']], status: 'OK' },
+  ], 'fixture')
 })
