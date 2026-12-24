@@ -110,16 +110,41 @@ export const claimsAbsenceIn = (txt) => /\bnot (?:listed|printed|found)\b(?!\s+a
 const STATE_LIST = /virginiamedicaidpharmacyservices\.com/i
 const NAMES_STATE_LIST = /\b(?:Virginia|state|statewide) PDL\b/i
 
+const edition = (url) => /\d{8}/.exec(url)?.[0] ?? ''
+
+/**
+ * Virginia managed-care plans use the state's authorization criteria for PDL drugs
+ * (docs/lessons/gathering.md). True when the claim says no PA or step and the newest state edition
+ * that prints the drug requires one. An older edition's requirement is superseded. A row marked
+ * planMayAdd asks nothing of a plan: in an open class the manual lets it add preferred drugs.
+ */
+export function stateRequiresMore(verdicts, expect) {
+  if (expect !== 'covered-nopa') return false
+  const state = verdicts.filter((v) => STATE_LIST.test(v.url))
+  const newest = state.map((v) => edition(v.url)).sort().at(-1)
+  const current = state.filter((v) => edition(v.url) === newest)
+  return current.some((v) => v.status === 'FLAG_MISMATCH' && !v.planMayAdd) && !current.some((v) => v.status === 'OK')
+}
+
+/** A state-list row that is only "not preferred" in a class the list does not mark closed. */
+export const openClassNonPreferred = (raw) => /^Non-preferred \|/.test(String(raw ?? '')) && !/CLOSED CLASS/i.test(String(raw))
+
 /**
  * A managed-care plan's own list wins over the statewide list, and the record says where they differ
  * (AGENTS.md). So when every row from the plan's own documents agrees with the claim, a disagreeing
- * state row is expected, provided the record's text names the state list.
- *
- * Virginia's exception: managed-care plans use the state's authorization criteria for PDL drugs
- * (docs/lessons/gathering.md), so a claim of no PA never outvotes a state row that requires one.
+ * state row is expected, provided the record's text names the state list and the state does not
+ * require more than the claim says.
  */
 export function planListDecides(verdicts, text, expect) {
-  if (expect === 'covered-nopa' && verdicts.some((v) => STATE_LIST.test(v.url) && v.status !== 'OK')) return false
+  if (stateRequiresMore(verdicts, expect)) return false
   const own = verdicts.filter((v) => !STATE_LIST.test(v.url))
   return own.length > 0 && own.length < verdicts.length && own.every((v) => v.status === 'OK') && NAMES_STATE_LIST.test(String(text ?? ''))
+}
+
+/** A generic's "not preferred" row answering a claim written for the brand (write-the-brand classes). */
+export function genericRowForBrand(raw, drug) {
+  const product = String(raw ?? '').split(' | ')[2] ?? ''
+  const first = (t) => /[a-z]+/i.exec(t)?.[0].toLowerCase()
+  const claimed = String(drug ?? '').replace(/^generic\s+/i, '')
+  return /^Non-preferred \|/.test(String(raw)) && /^[a-z]/.test(product) && /^[A-Z]/.test(claimed) && first(claimed) !== first(product)
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand } from '../audit-row-facts.mjs'
 
 test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
   for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
@@ -91,7 +91,44 @@ test('the plan list decides only when it agrees and the record names the state l
   assert.equal(planListDecides([{ ...plan, status: 'FLAG_MISMATCH' }, state], note), false)
   assert.equal(planListDecides([state], note), false)
   assert.equal(planListDecides([plan], note), false)
-  // the state requires an authorization the claim leaves out; in Virginia the plan cannot drop it
-  assert.equal(planListDecides([plan, { ...state, status: 'FLAG_MISMATCH' }], note, 'covered-nopa'), false)
-  assert.equal(planListDecides([plan, { ...state, status: 'FLAG_MISMATCH' }], note, 'pa'), true)
+})
+
+test('a Virginia claim of no PA never outvotes a state row that requires one', () => {
+  const note = 'No PA on the plan list. The Virginia PDL (p.1) differs.'
+  const rows = (stateList) => [
+    { status: 'OK', url: 'https://plan.example/list.pdf' },
+    { status: 'FLAG_MISMATCH', url: stateList },
+  ]
+  const virginia = rows('https://www.virginiamedicaidpharmacyservices.com/pdl-20261001.pdf')
+  assert.equal(stateRequiresMore(virginia, 'covered-nopa'), true)
+  assert.equal(planListDecides(virginia, note, 'covered-nopa'), false)
+  // a claim that states the requirement is equal or stricter, so the override still applies
+  assert.equal(planListDecides(virginia, note, 'pa'), true)
+  // no other state's list is treated as binding on its plans
+  assert.equal(stateRequiresMore(rows('https://state.example/pdl-20261001.pdf'), 'covered-nopa'), false)
+  // a requirement only the superseded edition prints does not count
+  const superseded = [...virginia.slice(0, 1),
+    { status: 'FLAG_MISMATCH', url: 'https://www.virginiamedicaidpharmacyservices.com/pdl-20260401.pdf' },
+    { status: 'OK', url: 'https://www.virginiamedicaidpharmacyservices.com/pdl-20261001.pdf' }]
+  assert.equal(stateRequiresMore(superseded, 'covered-nopa'), false)
+  assert.equal(planListDecides(superseded, note, 'covered-nopa'), true)
+})
+
+test('an open-class non-preferred row leaves a plan free to prefer the drug', () => {
+  assert.equal(openClassNonPreferred('Non-preferred | Analgesics > Oral NSAIDs | nabumetone'), true)
+  assert.equal(openClassNonPreferred('Non-preferred | Estrogen Agents > Transdermal CLOSED CLASS | estradiol once weekly patch'), false)
+  assert.equal(openClassNonPreferred('Preferred | Analgesics > Oral NSAIDs | celecoxib'), false)
+  const rows = (planMayAdd) => [
+    { status: 'OK', url: 'https://plan.example/list.pdf' },
+    { status: 'FLAG_MISMATCH', url: 'https://www.virginiamedicaidpharmacyservices.com/pdl-20261001.pdf', planMayAdd },
+  ]
+  assert.equal(stateRequiresMore(rows(true), 'covered-nopa'), false)
+  assert.equal(stateRequiresMore(rows(false), 'covered-nopa'), true)
+})
+
+test("a generic's row does not bind a claim written for the brand", () => {
+  const row = 'Non-preferred | Estrogen Agents > Transdermal CLOSED CLASS | estradiol once weekly patch, pump(Climara)'
+  assert.equal(genericRowForBrand(row, 'Climara (estradiol transdermal patch) 0.05 mg/day'), true)
+  assert.equal(genericRowForBrand(row, 'estradiol once weekly patch'), false)
+  assert.equal(genericRowForBrand(row, 'Estradiol patch (generic)'), false)
 })
