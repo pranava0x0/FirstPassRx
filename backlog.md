@@ -15,16 +15,27 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   class search pages load over plain GET, so its other constipation cells, recorded as not read, can
   be read the same way. **Impact: medium. Effort: low.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
-- **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) No age-qualified
-  cell is left and one flag mismatch is unreviewed (Zegerid OTC, below); 9 cells are accepted with
-  reasons. Open: 699 ambiguous, 250 not found, 11 skipped. Ambiguous: 373 weak name, form or
-  strength match (231 where the row agrees), 190 matched rows disagree, 64 combined claims with one
-  product unfound, 56 class criteria the row does not print, 15 policy notes, 1 non-formulary. A
-  listing that follows the state rule against its plan's list reads as "rows disagree". 58 of the
-  ambiguous cells are in the stimulant classes, whose age rule is printed once (PDL p.36) and on no
-  plan row. Not found: Medicaid fee-for-service 72, Sentara commercial 42, Anthem commercial 40,
-  Wellcare 39, HealthKeepers 18, Sentara Community 18, UnitedHealthcare 12, Aetna Better Health 9.
-  None of the 699 or 250 was read by hand in this pass. **Impact: medium. Effort: medium.**
+- **Virginia audit residue still undecided by the matcher.** (2026-12-24, medium) Open: 673
+  ambiguous, 221 not found, 9 skipped, 1 flag mismatch (Zegerid OTC, below); 8 cells are accepted
+  with reasons. Ambiguous: 359 weak name, form or strength match (215 where the row agrees), 180
+  matched rows disagree, 62 combined claims with one product unfound, 56 class criteria the row does
+  not print, 15 policy notes, 1 non-formulary. A listing that follows the state rule against its
+  plan's list reads as "rows disagree". 60 ambiguous cells are in the stimulant classes, whose age
+  rule is printed once (PDL p.36) and on no plan row. Not found: Medicaid fee-for-service 72, Sentara
+  commercial 42, Anthem commercial 37, Sentara Community 18, Wellcare 17, HealthKeepers 15,
+  UnitedHealthcare 12, Aetna Better Health 8. These were not read by hand. Settles: read each plan's
+  not-found names on its list, then decide the class-rule and state-rule cases once for all of them.
+  **Impact: medium. Effort: medium.**
+- **Indiana Medicaid: do preferred stimulants need PA?** (2026-12-24, medium) The records say PA only
+  past the age or quantity limits, following the class note on PDL p.29. The preferred column on the
+  same page is headed "PA criteria must be met for the following". The row audit flags the preferred
+  stimulant listings, Vyvanse capsule among them. Settles: the Stimulants PA criteria linked from that
+  page (`20260101_Public-Facing_Stimulants_PA_Final.pdf`, not yet archived) or a test claim.
+  **Impact: medium. Effort: low.**
+- **UnitedHealthcare testosterone rows coded E that no record lists.** (2026-12-24) PDL p.41 prints a
+  packet row ("10 mg/act (2%), 20.25 mg/1.25gm (1.62%), ...") and a "12.5 mg/act (1%)" row as E with
+  PA and a quantity limit. Settles: decide whether the testosterone cards list them, then file them as
+  "may be excluded" outside Connecticut, New Jersey and New York. **Impact: low. Effort: low.**
 - **Virginia managed-care authorization rules: confirm by test claim.** (2026-12-23, medium) These
   follow the state rule although the plan's own list prints no flag (DMAS Pharmacy Manual Chapter
   IV, PDF p.12): UnitedHealthcare Aimovig, lubiprostone 24 mcg, fluticasone HFA 110/220, Emflaza
@@ -43,26 +54,35 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
   Pimecrolimus prints twice, with and without PA (p.25), and tolterodine and fesoterodine print twice,
   one copy brand-only (p.34): a test claim settles each. **Impact: low to medium. Effort: low.**
-- **UnitedHealthcare reviewer notes still call E a PA flag.** (2026-12-24) Outside CT, NJ and NY
-  the verification notes under many cards quote E rows as "PA-flagged" or "PA-eligible", while the
-  card says the drug may be excluded. Reword the notes to match. **Impact: low to medium. Effort: low.**
-- **UnitedHealthcare inhaler cards that block a listed drug.** (2026-12-24) Anoro Ellipta and Atrovent HFA are Tier 3 with
-  a quantity limit and no PA (PDL p.48), yet the UnitedHealthcare commercial LAMA records file both as
-  `nonformulary`. **Impact: medium. Effort: low.**
-- **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
+- **Flags left from the new row readers (PR 57).** (2026-12-24) Illinois flag mismatches still to
+  read: Meridian 31 (brand items filed as PA where the list prints NF "Use X": decide the outcome),
+  CountyCare 16 (records say PA, the row shows none), BCBS Illinois commercial 9, Molina 5, BCBS
+  Community 3, Aetna Better Health 2. One is a record error found by reading: BCBS Illinois commercial
+  files Biktarvy as Tier 2 and pp.51-52 show Tier 3. Sentara flags are unreviewed. Aetna Better Health
+  of Illinois's non-preferred PA rule is uncited. Settles: read each row, then fix the record or the
+  reader. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
-- **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
-  Virginia 11, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
-  the brand row, a matcher fault. **Impact: medium. Effort: medium.**
+- **Audit skips and matcher faults after PR 57.** (2026-12-24) Skips are lists with no row reader:
+  Washington Medicaid 907 checks (the HCA list is xlsx), Michigan Medicaid 653, Medi-Cal Rx 508,
+  Highmark 161 (search pages return no rows), and under 30 each elsewhere. A reader per list settles
+  them. Matcher faults, each needing a test pair:
+  (a) Humana PDP "Zoledronic acid (5 mg/100 mL) ... (piggyback)" reads not found in 24 states; the
+  list prints "zoledronic acid-mannitol-water 5 mg/100 ml PIGGYBACK" (p.74). Fix: treat diluent
+  words as wording unless the claim is that diluent.
+  (b) Arkansas "Metoprolol succinate (TOPROL XL)" passes on the KAPSPARGO and LOPRESSOR tablet rows
+  (p.31) and never reads TOPROL XL (p.32); the verdict is the same today. Fix: read a bracketed brand
+  that a row prints before the ingredient rows.
+  (c) Humana "Paliperidone palmitate 3-month and 6-month (INVEGA TRINZA, ...)" flags on ELIGARD
+  (3 MONTH) rows (p.68). Fix: treat "N-month" as wording.
+  (d) Therapy-pack and starter-pack wording: treating it as noise made plain tablet claims match pack
+  rows (Virginia rivaroxaban), so it was not kept. Fix: make "pack" a form of its own.
+  **Impact: medium. Effort: medium.**
 - **Age limits printed without a range.** (2026-12-23) Ranges and minimums are now read (PR 74). Eleven
   listings print an age limit with no numbers and read as no barrier: New York Medicaid inhalers
   ("age restriction per CC"), Virginia Anthem, Aetna and UnitedHealthcare rows, Nebraska tramadol.
   Find each range in the plan's criteria and mark the listing where it starts later than the label or
   stops short of adults. **Impact: medium. Effort: medium.**
 - **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100 classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header and the linked PA bulletin was not opened. Re-check the new agent-written sigs. Row readers for both states landed after this was written. **Impact: medium. Effort: medium.** *Full text: archive.*
-- **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
-  an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
-  as a current PA claim. **Impact: low. Effort: low.**
 - **Colorado open questions.** (2026-12-23) Ventolin HFA, Advair Diskus, Spiriva HandiHaler,
   Xeljanz and Myrbetriq are printed brand-required; whether each generic is AB rated needs the FDA
   Orange Book. Sunharbo sits under "No PA Required" with approval criteria beside it (PDL p.90) and is
