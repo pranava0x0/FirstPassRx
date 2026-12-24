@@ -353,13 +353,6 @@
       "tier": "Tier 1",
       "alternatives": [
         {
-          "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
-          "note": "Tier 4, QL",
-          "sourceIds": [
-            "ny-uhc-commercial-next11-2026-10"
-          ]
-        },
-        {
           "drug": "Descovy (emtricitabine-tenofovir alafenamide)",
           "note": "Tier 4, QL, H",
           "sourceIds": [
@@ -367,7 +360,16 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
+          "outcome": "pa",
+          "reason": "Coded E with QL (PDL p. 18). In New York the list says an E drug may be excluded from coverage or subject to prior authorization (symbol key, p. 5). Request prior authorization. Listed without E in this class: generic emtricitabine-tenofovir DF 200-300 mg (Tier 1). Only the 200-300 mg brand row is coded E.",
+          "sourceIds": [
+            "ny-uhc-commercial-next11-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
       "verificationNote": "Read PDL pp.17-18 (Antivirals). Generic emtricitabine-tenofovir DF is Tier 1 with QL (p.17). Descovy and Truvada are Tier 4 with QL. Apretude (cabotegravir LA) and Cabenuva are provider-administered and not listed as oral agents; likely medical benefit, not inferred nonformulary. Yeztugo (lenacapavir) does not appear on this PDL. Partial because injectable and newest PrEP products are absent. [Strength 2026-11-04: list names no strength (\"standard label dosing (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
