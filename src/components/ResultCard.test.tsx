@@ -221,5 +221,21 @@ describe('ResultCard plan note on the hero', () => {
 
   it('adds no line when the pick has no restriction', () => {
     expect(hero(record())?.textContent).not.toContain('Plan note:')
+    expect(hero(record())?.textContent).not.toContain('Needs plan sign-off:')
+  })
+
+  const find = (guide: string, plan: string, cls: string) =>
+    (data as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+      .find((g) => g.id === guide)!
+      .records.find((r) => r.payerId === plan && r.classId === cls)!
+
+  it('says why a pick needs a request', () => {
+    const text = hero(find('wv-constipation', 'wv-medicaid', 'constipation-opioid'))?.textContent
+    expect(text).toContain('Needs plan sign-off:')
+    expect(text).toContain('90 days of opioid use')
+  })
+
+  it('does not repeat a tier that already says so', () => {
+    expect(hero(find('va-constipation', 'va-medicaid-ffs', 'constipation-opioid'))?.textContent).not.toContain('Needs plan sign-off:')
   })
 })

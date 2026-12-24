@@ -3253,6 +3253,46 @@ export const CASH_LINK_RULES: readonly CashLinkRule[] = [
     goodRxPrice: { price: 320.21, quantity: '30 capsules, 145mcg' },
     pricesCapturedAt: '2026-12-23',
   },
+  // Opioid-induced constipation (GoodRx pages read 2026-12-23). Cost Plus lists none of the three.
+  {
+    matches: /\b(movantik|naloxegol)\b/i,
+    goodRxSlug: 'movantik',
+    brand: /\bmovantik\b/i,
+    goodRxParams: 'label_override=movantik&form=tablet&dosage=25mg&quantity=30',
+    goodRxPrice: { price: 475.68, quantity: '30 tablets, 25mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(symproic|naldemedine)\b/i,
+    goodRxSlug: 'symproic',
+    brand: /\bsymproic\b/i,
+    goodRxParams: 'label_override=symproic&form=tablet&dosage=0.2mg&quantity=30',
+    goodRxPrice: { price: 526.82, quantity: '30 tablets, 0.2mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  // Relistor is sold as a syringe and as tablets; a name with neither gets the link alone.
+  {
+    matches: /\b(relistor|methylnaltrexone)\b.*(injection|syringe|subcutaneous|vial)/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    goodRxParams: 'label_override=relistor&form=syringe&dosage=12mg&quantity=1',
+    goodRxPrice: { price: 252.15, quantity: '1 syringe, 12mg/0.6mL' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(relistor|methylnaltrexone)\b.*tablet/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    goodRxParams: 'label_override=relistor&form=tablet&dosage=150mg&quantity=90',
+    goodRxPrice: { price: 3321, quantity: '90 tablets, 150mg' },
+    pricesCapturedAt: '2026-12-23',
+  },
+  {
+    matches: /\b(relistor|methylnaltrexone)\b/i,
+    goodRxSlug: 'relistor',
+    brand: /\brelistor\b/i,
+    pricesCapturedAt: '2026-12-23',
+  },
   {
     matches: /\b(trulance|plecanatide)\b/i,
     goodRxSlug: 'trulance',

@@ -23,6 +23,9 @@ function readableGenericName(name: string): string {
   return name.replace(/\s+HFA\b/g, ' inhaler')
 }
 
+// Tier wording such as "service authorization required" or "PA required".
+const TIER_SAYS_SIGN_OFF = /authorization|\bPA\b|step therapy/i
+
 export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props) {
   const { resolveSources, capturedAt, unitNoun, getClass } = useGuide()
   const drugClass = getClass(record.classId)
@@ -121,6 +124,13 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
           {conditionalPaItem(record) && (
             <p className="pa-summary">
               <b>PA for some patients:</b> {record.preferredRestriction}
+            </p>
+          )}
+          {/* Say why the pick needs a request, unless the tier beside "In plan" already does. */}
+          {record.preferredRestriction && preferredNeedsPa(record)
+            && !TIER_SAYS_SIGN_OFF.test(record.tier ?? '') && (
+            <p className="pa-summary pa-summary--clamp">
+              <b>Needs plan sign-off:</b> {record.preferredRestriction}
             </p>
           )}
           {/* A rule with no request still binds the claim (an ICD-10 code, a quantity or age limit). */}

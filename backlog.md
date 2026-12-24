@@ -8,7 +8,12 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Now
 
-- **Opioid-induced constipation class.** (2026-12-23, medium) The guide covers chronic idiopathic constipation and IBS-C only; add naloxegol, methylnaltrexone and naldemedine as their own class. **Impact: medium. Effort: medium.**
+- **Opioid-induced constipation class: what stays open.** (2026-12-23, medium) The class is in all
+  34 constipation guides (130 records). Still unread: the Texas GI Motility clinical PA, the Arkansas
+  starred-drug criteria, Washington policy 52550000, and criteria files for plans whose record cites
+  only the list. Highmark's
+  class search pages load over plain GET, so its other constipation cells, recorded as not read, can
+  be read the same way. **Impact: medium. Effort: low.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**
 - **Virginia audit residue still undecided by the matcher.** (2026-12-23, medium) After the matcher
   fixes: 720 ambiguous, 277 not found, 25 age-qualified, 24 flag mismatches, 11 skipped. Ambiguous:
