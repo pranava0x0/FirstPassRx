@@ -1,0 +1,262 @@
+{
+  "id": "nh-antiplatelets",
+  "label": "NH · Clopidogrel",
+  "stateCode": "NH",
+  "region": "New Hampshire",
+  "topicId": "antiplatelets",
+  "topic": "Clopidogrel",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-24",
+  "capturedAt": "2026-12-24",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ],
+      "id": "nh-medicaid",
+      "name": "New Hampshire Medicaid",
+      "shortName": "NH Medicaid",
+      "aka": "NH DHHS fee-for-service Medicaid; NH Medicaid Care Management plans AmeriHealth Caritas NH, NH Healthy Families, WellSense",
+      "pbm": "Prime Therapeutics (for NH DHHS)",
+      "productName": "Fee-for-Service Medicaid Preferred Drug List",
+      "formularyId": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyUrl": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae"
+    },
+    {
+      "id": "uhc-nh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "clopidogrel",
+      "name": "Clopidogrel",
+      "shortName": "Clopidogrel",
+      "plainName": "Clopidogrel (antiplatelet)",
+      "description": "Clopidogrel 75 mg maintenance tablets and plan-specific brand requirements. Other antiplatelets and acute loading regimens are outside this guide. Check bleeding risk, CYP2C19 function and interacting medicines; the label says to avoid omeprazole and esomeprazole.",
+      "plainDescription": "Helps prevent harmful blood clots after certain heart attacks or strokes, or with artery disease in the legs.",
+      "indication": "Recent MI, recent stroke or established peripheral arterial disease",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel tablet",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Plavix (clopidogrel)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 24)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 2 preferred products (PDL p. 24).",
+      "verification": "verified",
+      "verificationNote": "Read from the PLATELET INHIBITORS table, PDL p. 24, by x-coordinate (clopidogrel generic at x=73 Preferred; Plavix* at x=325 Non-Preferred). The clopidogrel generic is Preferred with no marker, so no PA on the pick; 75 mg is the maintenance tablet the class description names. Brilinta, Effient, prasugrel and ticagrelor are other antiplatelets, which the class description puts outside this guide, so they are not listed. The generic is Preferred and the brand is not, so no brand-over-generic preference (boglActive false). Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: columns re-read on p. 24; PA outcome per the Oct 1 notice.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel (oral tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg tablet",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Plavix (clopidogrel) 75 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 17). Listed without E in this class: clopidogrel (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-commercial-pdl-2026"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "partial",
+      "verificationNote": "January 1, 2026 commercial PDL, PDF p.17: clopidogrel bisulfate oral is Tier 1 without a marker. Tablet form and 75 mg strength are not printed and remain representative label context. Preserved the original November 6 source capture date; reviewed archived bytes November 28. [Audit 2026-12-23: the list prints brand Plavix as tier E (p. 17)] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-commercial-pdl-2026",
+        "label-clopidogrel-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "restrictionSourceIds": [
+        "uhc-commercial-pdl-2026"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "clopidogrel",
+      "preferredAgent": {
+        "inn": "Clopidogrel (oral tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "75 mg tablet",
+        "sig": "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
+        "sigShort": "75 mg QD (recent MI/stroke or PAD)",
+        "plainSig": "One pill each day. The starting regimen for an acute heart problem is different. Ask before taking omeprazole or esomeprazole."
+      },
+      "preferredRestriction": "Quantity limit: 30 tablets per 30 days.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Humana Premier Rx PDP formulary 26402 v18, updated November 2, 2026, PDF p.44: clopidogrel 75 mg TABLET is Tier 1, QL 30 per 30 days; MO means Mail Order. The 300 mg tablet is separately Tier 4 and is outside this maintenance guide. Preserved the original November 6 source capture date; reviewed archived bytes November 28. [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-2026-11",
+        "label-clopidogrel-2026-11-28"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-2026-11"
+      ],
+      "lastReviewed": "2026-11-28",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "nh-medicaid-pdl-2026-07",
+      "label": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2019-08-01",
+      "label": "Notice of August 1, 2019: managed care plans follow the fee-for-service Preferred Drug List from September 1, 2019",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/60698/Notification%2008.01.2019%20PDL%20and%20Changes%20to%20Pharmacy%20Carve%20Out/16c2857e-e88d-79f7-c818-5fd8f75cd444",
+      "effectiveDate": "2019-09-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2026-10-01",
+      "label": "Notice of October 1, 2026: Preferred Drug List changes effective November 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51630/Notification%2010.01.2026%20-%20November%20PDL/29052d92-4524-6f77-7c5d-3c05f96c1223",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "uhc-commercial-pdl-2026",
+      "label": "UnitedHealthcare Commercial Prescription Drug List (PDL), Effective January 1, 2026",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "accessed": "2026-06-27",
+      "effectiveDate": "2026-01-01"
+    },
+    {
+      "id": "label-clopidogrel-2026-11-28",
+      "label": "DailyMed: clopidogrel tablets, dosing for recent MI, recent stroke or established PAD",
+      "publisher": "National Library of Medicine / DailyMed",
+      "type": "gov",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16aef4f6-6b90-4d5f-9e07-c9927adf3841",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "humana-premier-rx-pdp-2026-11",
+      "label": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v18, updated 11/02/2026)",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-11-02",
+      "accessed": "2026-11-06"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}
