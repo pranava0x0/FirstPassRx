@@ -1809,3 +1809,8 @@ Closed 2026-12-22 (batch 3): all items applied except those carried to `backlog.
   the same test the other codes have.
   **Done 2026-12-23:** all five codes confirmed billable in `icd10cm_order_2027.txt`; I25.2, Z86.73 and
   Z95.5 added to `src/lib/icd10.ts` with a test. See data-sources.md.
+
+- **Guidance links that no longer load, and two flagged sources — DONE 2026-12-24.** Dead or unreadable
+  links were replaced with archived current documents, or dropped with the lines that rested on them;
+  `antipsychotic-oral` no longer cites the long-acting injectable form.
+
