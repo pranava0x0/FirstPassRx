@@ -210,6 +210,46 @@ function conditionalClauses(note: string): string {
  */
 export function alternativeBarrier(note: string | undefined): PaItem['outcome'] | undefined {
   if (!note) return undefined
+  // Coverage that stops at an age needs sign-off past it, though no PA word is printed.
+  return statedBarrier(note) ?? (statesAgeCeiling(note) ? 'pa' : undefined)
+}
+
+// An upper age bound leaves adults (or older children) uncovered. A labeled minimum ("age 18+") does not count.
+const AGE_CEILING = new RegExp(
+  [
+    String.raw`\b(?:covered|approved|coverage)\b.{0,30}?\bonly\b.{0,30}?\b(?:ages?|aged|years?|members? \d|adults|children)\b`,
+    String.raw`\b(?:covered|approved|coverage)\b.{0,20}?\b(?:for|to) (?:members |patients )?(?:younger than|under|up to)\s+(?:age\s+)?\d+`,
+    String.raw`\brestricted to (?:members|patients|ages?)\b.{0,20}?\d`,
+    String.raw`\b\d+\s*(?:years?)?(?: of age| old)?\s*(?:and|or) (?:younger|under)\b`,
+    String.raw`\bmax(?:imum)?\.?\s*(?:age\s*)?(?:limit\s*)?(?:of\s*)?\d+\s*(?:years?|yrs?)\b|\b(?:maximum age(?: limit)?|max age)\s*\d+`,
+    String.raw`\b(?:ages?|AL|AR)\b.{0,15}?\b\d+\s*(?:-|–|to|through)\s*\d+\b`,
+    String.raw`\bup to age \d+|\bage\s*<=?\s*\d+`,
+    // CountyCare writes the ceiling as "AGE (Max 20)".
+    String.raw`\b(?:AGE|AL)\b\s*\(\s*max(?:imum)?\.?\s*\d+\s*\)`,
+  ].join('|'),
+  'i',
+)
+// An age band that sets a copay or a quantity, or speaks of another listing or form, limits no one's coverage here.
+const NOT_A_COVERAGE_AGE = /\$0|\bcopay\b|\bcovered in full\b|\bcanisters?\b|\bquantity limit:? \d|\bnot used here\b|\bnot a\b.{0,30}?\bcovered benefit\b|\bapplies to the (?:oral )?(?:suspension|solution|liquid|chewable)\b/i
+
+/** Whether a note caps the age the plan covers the listing at. */
+export function statesAgeCeiling(note: string): boolean {
+  // "PV2; QL; age 40-75 only" is the age band of a preventive $0 tier.
+  if (/\bPV\d\b/.test(note)) return false
+  return note
+    .replace(/\(?(?:PDF |PDL )?(?:pp?\.|pages?)\s*\d+(?:\s*[-–,]\s*\d+)*\)?/gi, ' ')
+    .split(/[;.](?:\s|$)|\s\|\s/)
+    .some((clause) => !NOT_A_COVERAGE_AGE.test(clause) && AGE_CEILING.test(clause))
+}
+
+/**
+ * Whether the only condition a note states is its own listing's age limit. A PA or step condition is often a rule
+ * for the whole class, which the other listings' notes need not repeat.
+ */
+export const onlyAgeLimited = (note: string | undefined): boolean => !!note && statedBarrier(note) === undefined && statesAgeCeiling(note)
+
+/** What the note asks for in PA, step or criteria words. */
+function statedBarrier(note: string): PaItem['outcome'] | undefined {
   if (ALT_NOT_COVERED.test(note)) return 'nonformulary'
   // "Preferred, no PA" settles it unless the note goes on to state a requirement of its own for some patients
   // ("PA required when used with clopidogrel", "PA for members 12 and younger").
@@ -257,7 +297,7 @@ function onlySomePatients(note: string): boolean {
  * "PA only for ages under 6", "PA for more than two", "PA unless previously treated").
  */
 export const alternativeConditional = (note: string | undefined): boolean =>
-  !!note && alternativeBarrier(note) === 'pa' && (NO_PA_STATED.test(note) || onlySomePatients(note))
+  !!note && alternativeBarrier(note) === 'pa' && (statedBarrier(note) === undefined || NO_PA_STATED.test(note) || onlySomePatients(note))
 
 /** The kind of sign-off the preferred agent's restriction asks for. */
 export function preferredOutcome(record: FormularyRecord): PaItem['outcome'] {

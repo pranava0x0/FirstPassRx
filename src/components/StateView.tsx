@@ -8,6 +8,7 @@ import {
   PICK_STATUS_MARK,
   classViews,
   count,
+  someNeedSignOff,
   missingPlans,
   planRows,
   summaryLine,
@@ -53,7 +54,7 @@ function PlanList({ rows, region }: { rows: PlanRow[]; region: string }) {
       <h3 id="state-plans-h" tabIndex={-1}>Plans in our data ({rows.length})</h3>
       <p className="med-note">
         These are the {region} plans we have read, not every plan sold there. Each count is over the drug classes we hold for that plan. “No
-        barrier” means the plan’s own pick needs no PA or step therapy; a quantity limit may apply. “No agent listed” means the plan’s list names no drug in that class,
+        barrier” means the plan’s own pick needs no PA or step therapy; a quantity limit may apply. “Sign-off for some patients” means only some patients need one, such as those outside an age range. “No agent listed” means the plan’s list names no drug in that class,
         which is not a confirmed exclusion.
       </p>
       <ul className="med-plans">
@@ -72,6 +73,11 @@ function PlanList({ rows, region }: { rows: PlanRow[]; region: string }) {
               </span>{' '}
               on the pick in {r.clear} of {count(r.classes, 'class', 'classes')}
             </p>
+            {r.conditional > 0 && (
+              <p>
+                <PickStatusWord status="conditional" /> on the pick in {r.conditional} of {r.classes}
+              </p>
+            )}
             {r.barrier > 0 && (
               <p>
                 <span className="med-status med-status--pa">
@@ -407,6 +413,7 @@ function TopDrugList({ rows, year, stateCode, onOpenDrug }: { rows: TopDrugRow[]
               <span>{r.drug}</span>
               <span className="med-state-list__count">
                 No barrier on {r.clear} of {count(r.plans, 'plan')}
+                {someNeedSignOff(r.conditional)}
                 {r.unconfirmed > 0 && ` · not listed or unconfirmed on ${r.unconfirmed}`} · {r.claims.toLocaleString('en-US')} claims
               </span>
             </button>
