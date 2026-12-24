@@ -512,7 +512,7 @@ function runCheck({ kind, drug, claim, urls, index, stateCode, managedCare = fal
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
-    if (managedCare && uniq.size > 1 && planListDecides(verdicts.map((v) => ({ status: v.status, url: v.row.source })), claim.text)) {
+    if (managedCare && uniq.size > 1 && planListDecides(verdicts.map((v) => ({ status: v.status, url: v.row.source })), claim.text, claim.expect)) {
       status = 'OK'
       reason = "the plan's own list agrees and the record says how the state list differs"
     }
