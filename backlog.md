@@ -46,10 +46,6 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   **Impact: low to medium. Effort: low.**
 - **Colorado and Arizona review leftovers (PR 56).** (2026-12-22) Tier wording for "not a PDL class", opioid and citalopram restriction omissions, stale TNF and muscle-relaxant notes, Arizona note/record conflicts, brand names on generic picks. **Impact: low. Effort: low each.** *Full text: archive.*
 - **Five-topic omissions and wording.** (2026-12-22) Missing Zunveyl, Zolymbus, zileuton ER, Accolate, montelukast and donepezil 23 mg rows; UnitedHealthcare code E read as step; spironolactone-HCTZ classing; allopurinol and spironolactone sig gaps. **Impact: low. Effort: low each.** *Full text: archive.*
-- **An age-only coverage limit reads as no barrier.** (2026-12-22) "Approved only for ages ...",
-  "covered only for ..." with no PA word (Medi-Cal antipsychotic injections and several CA rows,
-  MaineCare fosfomycin). Decide the wording or teach `alternativeBarrier` an age limit, then dump
-  every note before and after. **Impact: medium. Effort: low.**
 - **TennCare page numbers.** (2026-12-22) The bimatoprost 0.03% row is on PDF p. 65; the other
   `tn-medicaid` glaucoma items cite p. 66. Check which page number they use. **Impact: low.**
 - **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
@@ -57,10 +53,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
   Virginia 11, Maryland 170 (2026-12-23, after re-extracting); re-run Washington and Michigan. BCBS Illinois "(generic)" picks (Estrace, Prometrium, Activella, Evista) match
   the brand row, a matcher fault. **Impact: medium. Effort: medium.**
-- **Age limits printed without a range.** (2026-12-23) `barrierWordings.reviewed.txt` allows "Age limit
-  (AL) printed; the age range is not stated. No PA." as no barrier. Find each such plan's age-limit
-  range and mark the pick conditional where the range leaves out adults or children. **Impact: medium.
-  Effort: medium.**
+- **Age limits printed without a range.** (2026-12-23) Ranges and minimums are now read (PR 74). Eleven
+  listings print an age limit with no numbers and read as no barrier: New York Medicaid inhalers
+  ("age restriction per CC"), Virginia Anthem, Aetna and UnitedHealthcare rows, Nebraska tramadol.
+  Find each range in the plan's criteria and mark the listing where it starts later than the label or
+  stops short of adults. **Impact: medium. Effort: medium.**
 - **Connecticut and New Mexico open questions.** (2026-12-23) Connecticut's PDL lists about 100 classes, so many cells are "not listed"; its tadalafil BPH row is a diagnosis-code header and the linked PA bulletin was not opened. Re-check the new agent-written sigs. Row readers for both states landed after this was written. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Audit matcher on New Mexico authorized-generic names.** (2026-12-23) 11 Medicaid flags are false:
   an "(AG)" or "ODT" record matches the preferred brand row, and "needs PA until 12/31/2026" notes read
