@@ -24,17 +24,22 @@ describe('opioid-induced constipation PA reasons', () => {
   })
 })
 
-// The medication views match a product by its label and form, so a Relistor label with no form matches neither.
+// The medication views match a product by its label and form, so a Relistor the list prints must name one.
+// A list that prints no Relistor at all has no form to name.
 describe('Relistor labels', () => {
-  const labels = (data as unknown as { guides: Guide[] }).guides.flatMap((g) =>
+  const items = (data as unknown as { guides: Guide[] }).guides.flatMap((g) =>
     g.records
       .filter((r) => r.classId === 'constipation-opioid')
-      .flatMap((r) => [...(r.alternatives ?? []), ...r.paRequired].map((x) => x.drug))
-      .filter((drug) => /relistor|methylnaltrexone/i.test(drug)),
+      .flatMap((r) => [
+        ...(r.alternatives ?? []).map((x) => ({ drug: x.drug, why: x.note })),
+        ...r.paRequired.map((x) => ({ drug: x.drug, why: x.reason })),
+      ])
+      .filter((x) => /relistor|methylnaltrexone/i.test(x.drug)),
   )
 
-  it('names the injection or the tablet every time', () => {
-    expect(labels.length).toBeGreaterThan(0)
-    expect(labels.filter((drug) => !/\b(injection|tablet)\b/i.test(drug))).toEqual([])
+  it('names the injection or the tablet unless the list prints neither', () => {
+    expect(items.length).toBeGreaterThan(0)
+    const formless = items.filter((x) => !/\b(injection|tablet)\b/i.test(x.drug))
+    expect(formless.filter((x) => !/^Not (listed|in Table)/.test(x.why))).toEqual([])
   })
 })
