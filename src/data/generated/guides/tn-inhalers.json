@@ -1051,16 +1051,16 @@
       "paRequired": [
         {
           "drug": "PROVENTIL HFA (brand albuterol)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" (PA/step-eligible symbol) with QL; brand not preferred when generic albuterol sulfate HFA is available",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: generic albuterol HFA (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "VENTOLIN HFA (brand albuterol)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" (PA/step-eligible symbol); brand-name inhaler not preferred over generic",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: generic albuterol HFA (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
@@ -1131,32 +1131,32 @@
       "paRequired": [
         {
           "drug": "FLOVENT HFA (fluticasone propionate)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- may be excluded/subject to PA; brand not preferred when QVAR RediHaler and budesonide are available",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "ASMANEX HFA (mometasone)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- may be excluded/subject to PA",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "PULMICORT SUSPENSION (budesonide nebulized)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- brand nebulizer suspension not preferred",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: budesonide inhalation suspension (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "fluticasone propionate HFA (generic Flovent)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL despite being generic -- generic substitution did not earn Tier 1/2 placement on this PDL",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
@@ -1182,16 +1182,16 @@
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "budesonide-formoterol fumarate",
-        "brand": "Symbicort (generic available)",
+        "brand": "Symbicort",
         "genericAvailable": true,
         "strength": "160/4.5 mcg/actuation inhaler",
         "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
         "sigShort": "2 puffs BID",
         "plainSig": "Two puffs twice a day; rinse your mouth after."
       },
-      "preferredRestriction": "SYMBICORT (brand) itself is Tier 3 with QL and Refill/Save (RS); the generic budesonide-formoterol fumarate is marked \"E\" (PA/exclusion-eligible) per page 48, meaning even the generic carries a coverage caveat on this PDL despite being the class's most-covered clean option relative to other ICS/LABA brands.",
-      "boglActive": false,
-      "boglNote": null,
+      "preferredRestriction": "No PA. Quantity limit; Refill and Save (p.49). The generic is coded E (p.48) and may be excluded under the member's plan.",
+      "boglActive": true,
+      "boglNote": "UnitedHealthcare codes generic budesonide-formoterol E (may be excluded under the member's plan), while brand Symbicort is Tier 3 (PDL pp.48-49).",
       "alternatives": [
         {
           "drug": "BREO ELLIPTA (fluticasone furoate-vilanterol, brand, once-daily)",
@@ -1216,7 +1216,7 @@
         },
         {
           "drug": "ADVAIR HFA (fluticasone-salmeterol, brand)",
-          "note": "Tier 3, QL; still covered, non-preferred cost tier vs. generic budesonide-formoterol.",
+          "note": "Tier 3, QL; still covered, non-preferred cost tier.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
@@ -1246,49 +1246,57 @@
       "paRequired": [
         {
           "drug": "ADVAIR DISKUS (fluticasone-salmeterol, brand)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- may be excluded/subject to PA; older brand not preferred",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 47). Listed without E in this class: Wixela Inhub (Tier 3), Advair HFA (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol, brand)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- may be excluded/subject to PA",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: fluticasone-salmeterol breath-activated powder (Tier 3), Wixela Inhub (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "DULERA (mometasone-formoterol, brand)",
-          "outcome": "step",
-          "reason": "Marked \"E ST, QL\" -- explicit step-therapy requirement before this brand is covered",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with ST, QL on the UnitedHealthcare list (PDL p. 48). Where the plan covers it and runs the Step Therapy program, step therapy applies (p. 6). Listed without E in this class: brand Symbicort (Tier 3), Breo Ellipta (Tier 3).",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "fluticasone-salmeterol inhalation aerosol (generic Advair HFA)",
-          "outcome": "pa",
-          "reason": "Listed as \"E QL, RS\" -- generic still marked PA/exclusion-eligible",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Advair HFA (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "fluticasone furoate-vilanterol (generic Breo)",
-          "outcome": "pa",
-          "reason": "Listed as \"E QL, RS\" -- generic still marked PA/exclusion-eligible",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Breo Ellipta (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "budesonide-formoterol (generic Symbicort)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: the generic is coded E with QL on the UnitedHealthcare list (PDL p. 48). Prescribe brand Symbicort (Tier 3), or confirm the member's plan covers the generic.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
         }
       ],
-      "stepTherapy": "DULERA requires step therapy (ST) per the PDL symbol before approval; the plan's Step Therapy program generally requires trying a more cost-effective medication (e.g., generic budesonide-formoterol) before approving certain high-cost ICS/LABA brands.",
-      "tier": "Generic budesonide-formoterol fumarate carries the 'E' PA/exclusion flag rather than a clean low tier; among branded options, Symbicort, Breo Ellipta, Advair HFA, and Trelegy Ellipta all sit at Tier 3 (highest standard cost tier)",
+      "stepTherapy": "DULERA carries step therapy (ST) on the PDL: the Step Therapy program asks for a more cost-effective medication first (p. 6).",
+      "tier": "Tier 3",
       "verification": "verified",
-      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 48-49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Page 48 confirms: 'budesonide-formoterol fumarate E QL, RS', 'ADVAIR DISKUS E QL', 'ADVAIR HFA 3 QL, RS', 'AIRDUO RESPICLICK E QL', 'AIRSUPRA 3 QL', 'BREO ELLIPTA 3 QL, RS', 'BREZTRI AEROSPHERE 3 QL, RS', 'DULERA E ST, QL', 'FLUTICASONE FUROATE-VILANTEROL E QL, RS', 'FLUTICASONE-SALMETEROL INHALATION AEROSOL E QL, RS', and the breath-activated powder form of fluticasone-salmeterol at Tier 3 QL/RS. Page 49 confirms 'SYMBICORT 3 QL, RS', 'TRELEGY ELLIPTA 3 QL, RS', and 'wixela inhub 3 QL, RS'. This class shows an unusual pattern where no ICS/LABA agent sits cleanly at Tier 1/2 without either a PA-eligible 'E' flag or Tier-3 placement -- verified directly from the tier/requirement columns as printed, not inferred. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Strength 2026-11-04: list names no strength (\"budesonide-formoterol fumarate inhalation aerosol (generic Symbicort strengths)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 48-49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Page 48 confirms: 'budesonide-formoterol fumarate E QL, RS', 'ADVAIR DISKUS E QL', 'ADVAIR HFA 3 QL, RS', 'AIRDUO RESPICLICK E QL', 'AIRSUPRA 3 QL', 'BREO ELLIPTA 3 QL, RS', 'BREZTRI AEROSPHERE 3 QL, RS', 'DULERA E ST, QL', 'FLUTICASONE FUROATE-VILANTEROL E QL, RS', 'FLUTICASONE-SALMETEROL INHALATION AEROSOL E QL, RS', and the breath-activated powder form of fluticasone-salmeterol at Tier 3 QL/RS. Page 49 confirms 'SYMBICORT 3 QL, RS', 'TRELEGY ELLIPTA 3 QL, RS', and 'wixela inhub 3 QL, RS'. This class shows an unusual pattern where no ICS/LABA agent sits cleanly at Tier 1/2 without either a PA-eligible 'E' flag or Tier-3 placement -- verified directly from the tier/requirement columns as printed, not inferred. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Strength 2026-11-04: list names no strength (\"budesonide-formoterol fumarate inhalation aerosol (generic Symbicort strengths)\"); set to the label starting dose (scripts/data/label-strengths.json)] Reviewed 2026-12-24: the generic budesonide-formoterol row is coded E, so the default is brand Symbicort, as on the New York record.",
       "sourceIds": [
         "uhc-md-inhalers-source-2026-07-07"
       ],
@@ -1312,20 +1320,13 @@
         "sigShort": "1 cap inh QD",
         "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
       },
-      "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is marked \"E\" (may be excluded/subject to PA), so the brand is effectively the cleaner-covered option in this class on this PDL.",
+      "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is coded E and may be excluded under the member's plan, so the brand is the listed choice in this class.",
       "boglActive": true,
-      "boglNote": "Generic tiotropium bromide monohydrate carries the 'E' PA/exclusion flag while brand-name SPIRIVA (both formulations) sits at Tier 2 without that flag -- an inversion where the brand is more cleanly covered than its own generic on this specific PDL. The generic is the HandiHaler capsule only; Respimat has no generic.",
+      "boglNote": "Generic tiotropium bromide monohydrate is coded E (may be excluded under the member's plan) while brand SPIRIVA (both forms) is Tier 2 -- the brand is covered more cleanly than its own generic on this list. The generic is the HandiHaler capsule only; Respimat has no generic.",
       "alternatives": [
         {
           "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol, LAMA/LABA combo)",
           "note": "Tier 2, quantity limit -- covered combination option",
-          "sourceIds": [
-            "uhc-md-inhalers-source-2026-07-07"
-          ]
-        },
-        {
-          "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
-          "note": "Marked \"E\" with QL -- listed in class but PA-eligible",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
@@ -1334,8 +1335,8 @@
       "paRequired": [
         {
           "drug": "tiotropium bromide monohydrate (generic Spiriva)",
-          "outcome": "pa",
-          "reason": "Listed as \"E\" with QL -- may be excluded from coverage or subject to PA despite being generic",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: Spiriva HandiHaler (Tier 2), Spiriva Respimat (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]
@@ -1367,7 +1368,15 @@
         {
           "drug": "INCRUSE ELLIPTA / umeclidinium monotherapy",
           "outcome": "nonformulary",
-          "reason": "Represented via UMECLIDINIUM-VILANTEROL entry marked \"E QL\"; standalone umeclidinium not separately listed as a clean Tier 1/2 option",
+          "reason": "Not printed on the UnitedHealthcare list (PDL pp. 48-49 show no Incruse or umeclidinium-only row), so it may not be covered under the member's plan. Listed for this class without E: Spiriva HandiHaler or Respimat (Tier 2).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: Stiolto Respimat (Tier 2), Bevespi Aerosphere (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
           "sourceIds": [
             "uhc-md-inhalers-source-2026-07-07"
           ]

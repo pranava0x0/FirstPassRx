@@ -432,13 +432,6 @@
       "tier": "Tier 1",
       "alternatives": [
         {
-          "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
-          "note": "Tier 4, QL",
-          "sourceIds": [
-            "uhc-oh-next11-2026-10"
-          ]
-        },
-        {
           "drug": "Descovy (emtricitabine-tenofovir alafenamide)",
           "note": "Tier 4, QL, H",
           "sourceIds": [
@@ -446,7 +439,16 @@
           ]
         }
       ],
-      "paRequired": [],
+      "paRequired": [
+        {
+          "drug": "Truvada (emtricitabine-tenofovir DF, brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 18). Listed without E in this class: generic emtricitabine-tenofovir DF 200-300 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one. Only the 200-300 mg brand row is coded E.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
       "stepTherapy": null,
       "verification": "partial",
       "verificationNote": "Read PDL pp.17-18 (Antivirals). Generic emtricitabine-tenofovir DF is Tier 1 with QL (p.17). Descovy and Truvada are Tier 4 with QL. Apretude (cabotegravir LA) and Cabenuva are provider-administered and not listed as oral agents; likely medical benefit, not inferred nonformulary. Yeztugo (lenacapavir) does not appear on this PDL. Partial because injectable and newest PrEP products are absent. [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Strength 2026-11-04: list names no strength (\"standard label dosing (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)]",
