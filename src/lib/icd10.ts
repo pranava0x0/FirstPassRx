@@ -139,6 +139,11 @@ export const ICD10_BY_CLASS: Record<string, Icd10Option[]> = {
     { code: 'K59.04', label: 'Chronic idiopathic constipation' },
     { code: 'K59.00', label: 'Constipation, unspecified' },
   ],
+  'constipation-opioid': [
+    { code: 'K59.03', label: 'Drug induced constipation' },
+    { code: 'T40.2X5A', label: 'Adverse effect of other opioids, initial encounter' },
+    { code: 'K59.00', label: 'Constipation, unspecified' },
+  ],
   'urate-lowering': [
     { code: 'M10.9', label: 'Gout, unspecified' },
     { code: 'M1A.9XX0', label: 'Chronic gout, unspecified, without tophus (tophi)' },
