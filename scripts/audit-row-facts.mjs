@@ -74,6 +74,30 @@ function withoutSiblingStatement(clause) {
   }).join(' ')
 }
 
+// "PA for both the brand (Evista) and generic (raloxifene) listings" speaks of the listed product too.
+const BOTH_VERSIONS = /\bboth\b[^;.]*\bbrand\b[^;.]*\band\b[^;.]*\bgeneric\b/i
+
+const dayAfter = (date) => {
+  const [month, day, year] = date.split('/').map(Number)
+  const next = new Date(Date.UTC(year, month - 1, day + 1))
+  return `${next.getUTCMonth() + 1}/${next.getUTCDate()}/${next.getUTCFullYear()}`
+}
+
+/**
+ * The claim text without two kinds of clause that are not about the listed row: the generic sibling of
+ * a named brand ("Farxiga (dapagliflozin)": "Generic dapagliflozin needs PA"), and the rule that ran
+ * out the day before the cited list starts ("Preferred from 1/1/2027; needs PA until 12/31/2026").
+ */
+export function ownClaimText(text, drug) {
+  let out = text
+  const ingredient = /^[A-Z][A-Za-z-]+[^()]*\(\s*([a-z][a-z-]+)/.exec(String(drug ?? ''))?.[1]
+  if (out && ingredient && !/^(?:brand|generic)$/.test(ingredient))
+    out = out.replace(new RegExp(`(^|[;.]\\s+)(?:the\\s+)?generic\\s+${ingredient}\\b[^;.]*`, 'gi'), '$1')
+  const from = /\bpreferred from (\d{1,2}\/\d{1,2}\/\d{4})/i.exec(out ?? '')?.[1]
+  if (from) out = out.replace(/\bneeds PA until (\d{1,2}\/\d{1,2}\/\d{4})/gi, (clause, until) => (dayAfter(until) === from ? '' : clause))
+  return out
+}
+
 // Keep claims about the named product separate from negation, brands and sibling products.
 export function affirmative(txt) {
   return String(txt ?? '')
@@ -81,7 +105,7 @@ export function affirmative(txt) {
     .replace(/\b(no|without)-(?=(?:PA|ST)\b)/gi, '$1 ')
     .replace(/\(\s*Tier \d+\s+(?:non-?)?preferred brand\s*\)/gi, ' ')
     .split(/[;.]/)
-    .filter((c) => !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
+    .filter((c) => BOTH_VERSIONS.test(c) || !/\bbrand\b|["'#]#["']|["']#["']|\bblank\b/i.test(c))
     .map(withoutSiblingStatement)
     .join('; ')
     .replace(
