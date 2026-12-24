@@ -5634,12 +5634,212 @@ def extract_nyrx_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return rows, stats
 
 
+# VT PDL dosage abbreviations (key on p.2), printed after a strength or as a closing list on skin products.
+VT_FORMS = {"CL": "cleanser", "CR": "cream rinse", "Sus": "suspension", "Sh": "shampoo", "Sp": "spray", "Po": "powder",
+            "C": "cream", "E": "emulsion", "F": "foam", "G": "gel", "L": "lotion", "O": "ointment", "P": "pads",
+            "S": "solution", "W": "wash", "B": "bar"}
+VT_ABBR = "(?:" + "|".join(VT_FORMS) + ")"
+VT_FORM_RE = re.compile(rf"(?<=[\s,%]){VT_ABBR}(?=[,;\s(]|$)")
+# Where a cell stops naming the product and starts stating its limits.
+VT_NOTE_RE = re.compile(r"\s*(?:\(Preferred [Aa]fter|\bQTY\b|\bQty [Ll]imit|\bFDA max|\(To prevent\b|\(Maximum\b)")
+VT_AGE_PAREN_RE = re.compile(r"\s*\((?:age\b|Limited to \d+ years)[^)]*\)|\s+for ages [<>≤≥]\s*\d+|,? ages? \d+[^,()]*$", re.I)
+VT_AGE_RE = re.compile(r"\bages?\s*[<>≤≥]|\bfor ages?\b|\bages \d|\byears (?:old|of age|and older)", re.I)
+# A cell of running text where a product would be.
+VT_PROSE_RE = re.compile(r"(?:Please refer|Due to)\b")
+VT_AGE_PHRASE_RE = re.compile(r"(?:\bfor ages?\b|\bages?\b|\bLimited to\b)\s*[<>≤≥]?\s*\d+(?:[^),;:]*?(?:years?|yrs)\b(?: old| and older)?)?", re.I)
+VT_SHORT = {"HCTZ": "hydrochlorothiazide", "APAP": "acetaminophen"}
+VT_DOSE_PA_RE = re.compile(r"\bPA\s*required\s+for\s+[^).]+", re.I)
+
+
+class VermontState:
+    def __init__(self) -> None:
+        self.banner = self.klass = self.sub = self.lead = ""
+        self.heading_y: Optional[float] = None
+        self.items: list[dict[str, Any]] = []
+
+
+def _vt_heading(state: VermontState, line: dict[str, Any]) -> None:
+    """A heading (banner 18pt, class 16pt, subclass 14pt), the "PA Criteria" label, or the bold note
+    over a table ("All preferred agents are preferred after clinical criteria are met")."""
+    text, size = line["text"], line["size"]
+    bold = _bold(line)
+    wrapped = state.heading_y is not None and 0 < line["y"] - state.heading_y < 22
+    level = "banner" if size >= 17 else "klass" if size >= 15.5 else "sub" if size >= 13.5 else ""
+    if level and bold:
+        state.lead = ""
+        if text.startswith("PA Criteria"):
+            state.heading_y = None
+            return
+        setattr(state, level, norm_space(f"{getattr(state, level)} {text}") if wrapped else text)
+        if level == "banner":
+            state.klass = state.sub = ""
+        elif level == "klass":
+            state.sub = ""
+        state.heading_y = line["y"]
+        return
+    state.heading_y = None
+    if bold and (state.lead or re.search(r"preferred after clinical criteria", text, re.I)):
+        state.lead = norm_space(f"{state.lead} {text}")
+
+
+def parse_vermont_page(spans: list[tuple], rects: list[tuple], state: VermontState, page: int) -> None:
+    """VT Medicaid PDL: ruled two-column tables, Preferred Agents | Non-Preferred Agents, each followed
+    by "PA Criteria" paragraphs. A cell is what lies between two horizontal rules of its own column;
+    `rects` are the page's filled rectangles (header fills and 0.5pt borders). A product name is bold,
+    so a cell that opens in roman is the rest of a cell the page break cut in two."""
+    headers = sorted((s for s in spans if s[4].strip() == "Preferred Agents"), key=lambda s: s[1])
+    outside = list(spans)
+    tables = []
+    for pref in headers:
+        other = [s for s in spans if s[4].strip() == "Non-Preferred Agents" and abs(s[1] - pref[1]) < 3]
+        if len(other) != 1:
+            raise ValueError(f"Vermont table without a Non-Preferred column on page {page}")
+        split = other[0][0] - 4
+        bottom = pref[3]
+        for r in sorted((r for r in rects if r[2] - r[0] < 1.5 and r[0] < pref[0] - 3), key=lambda r: r[1]):
+            if r[1] <= bottom + 1.5:
+                bottom = max(bottom, r[3])
+        rules = [r for r in rects if r[3] - r[1] < 1.5 and r[2] - r[0] > 20 and pref[1] < r[1] <= bottom + 1]
+        columns = []
+        for mid in (split - 30, split + 30):
+            columns.append(sorted(dedupe_sorted([r[1] for r in rules if r[0] <= mid <= r[2]])))
+        if any(len(cuts) < 2 for cuts in columns):
+            raise ValueError(f"Vermont table without row rules on page {page}")
+        tables.append((pref[1] - 8, bottom + 1, split, columns))
+
+    events: list[tuple[float, int, Any]] = [(t[0], 1, t) for t in tables]
+    for top, bottom, _split, _columns in tables:
+        outside = [s for s in outside if not top <= (s[1] + s[3]) / 2 <= bottom]
+    events += [(line["y"], 0, line) for line in line_segments(outside, gap=1000)]
+    for _y, kind, event in sorted(events, key=lambda e: (e[0], e[1])):
+        if kind == 0:
+            _vt_heading(state, event)
+            continue
+        top, bottom, split, columns = event
+        inside = [s for s in spans if top <= (s[1] + s[3]) / 2 <= bottom]
+        used: set[int] = set()
+        header_pa = False
+        cells = []
+        for column, cuts in enumerate(columns):
+            # By its middle: a span can open with a space that reaches back over the column line.
+            mine = [(i, s) for i, s in enumerate(inside) if ((s[0] + s[2]) / 2 >= split) == bool(column)]
+            # The first rule below the column title closes the header; rows follow it.
+            head = [(i, s) for i, s in mine if (s[1] + s[3]) / 2 < cuts[0]]
+            used |= {i for i, _ in head}
+            header_pa |= not column and any("after clinical criteria" in s[4].lower() for _, s in head)
+            for low, high in zip(cuts, cuts[1:]):
+                cell = [(i, s) for i, s in mine if low < (s[1] + s[3]) / 2 < high]
+                used |= {i for i, _ in cell}
+                text = norm_space(" ".join(line["text"] for line in line_segments([s for _, s in cell], gap=1000)))
+                if text:
+                    top_mid = min((s[1] + s[3]) / 2 for _, s in cell)
+                    lead = min((s for _, s in cell if (s[1] + s[3]) / 2 - top_mid < 3), key=lambda s: s[0])
+                    cells.append((low, column, text, "Bold" in lead[5]))
+        stray = [s[4] for i, s in enumerate(inside) if i not in used]
+        if stray:
+            raise ValueError(f"Vermont text outside a table row on page {page}: {stray[:5]}")
+        section = " – ".join(p for p in (state.banner, state.klass, state.sub) if p)
+        seen: set[int] = set()
+        for _low, column, text, bold in sorted(cells):
+            first, preferred = column not in seen, column == 0
+            seen.add(column)
+            if VT_PROSE_RE.match(text):
+                continue
+            if not bold or VT_NOTE_RE.match(text):
+                previous = next((i for i in reversed(state.items) if i["preferred"] == preferred), None)
+                if not first or previous is None or previous["page"] != page - 1:
+                    raise ValueError(f"Vermont cell without a product name on page {page}: {text!r}")
+                previous["text"] = f"{previous['text']} {text}"
+                continue
+            state.items.append({"text": text, "preferred": preferred, "section": section, "lead": state.lead,
+                                "header_pa": header_pa, "page": page})
+        state.heading_y = None
+
+
+def vermont_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        text, preferred = item["text"], item["preferred"]
+        # Neither a product: a class with nothing preferred, and the catch-all for unlisted brands.
+        if re.match(r"all (?:products? require|other)\b", text, re.I) or "not listed as preferred" in text:
+            continue
+        cut = VT_NOTE_RE.search(text)
+        drug = norm_space(VT_AGE_PAREN_RE.sub("", text[:cut.start()] if cut else text)).rstrip(" ,:")
+        drug = norm_space(drug.replace("(some exceptions apply)", ""))
+        if not drug:
+            raise ValueError(f"Vermont cell without a product name on page {item['page']}: {text!r}")
+        if item["section"].startswith(("Dermatological", "Acne")):
+            # "0.1%C" and "cream,G,L" run the abbreviation into what precedes it.
+            drug = norm_space(VT_FORM_RE.sub(lambda m: " " + VT_FORMS[m.group()], drug)).replace(" ,", ",")
+        drug = re.sub(r"\b(?:HCTZ|APAP)\b", lambda m: VT_SHORT[m.group()], drug)
+        flags: list[str] = []
+        notes: list[str] = []
+        if re.search(r"\bQTY\b|\bQty limit\b", text, re.I):
+            flags.append("QL")
+            notes.append("quantity limit")
+        if VT_AGE_RE.search(text):
+            flags.append("AGE")
+            notes.append("age limit printed in the cell")
+        if preferred:
+            lead = item["lead"]
+            age = re.search(r"prior authorization\s+for\s+(those\s+under \d+ years of age)", lead, re.I)
+            if "preferred after clinical criteria" in text.lower():
+                flags.append("PA")
+                notes.append("preferred after clinical criteria are met")
+            elif age:
+                flags.append("PA")
+                notes.insert(0, f"PA required for {age.group(1)}")
+            elif item["header_pa"] or lead:
+                flags.append("PA")
+                notes.append("preferred after clinical criteria are met")
+            elif VT_DOSE_PA_RE.search(text):
+                flags.append("PA")
+                notes.insert(0, norm_space(VT_DOSE_PA_RE.search(text).group()))
+            elif VT_AGE_RE.search(text) and (limit := VT_AGE_PHRASE_RE.search(text)):
+                # Preferred for that age only; at any other age it is not listed as preferred (p.1).
+                flags.append("PA")
+                notes.insert(0, f"PA outside the printed age ({limit.group()})")
+        raw = " | ".join([item["section"], text, "Preferred Agents" if preferred else "Non-Preferred Agents"])
+        reference = re.search(r"\(compare to ([^()]+)\)", text)
+        extra = {"genericReference": reference.group(1)} if reference else {}
+        rows.append(pdl_row(drug, preferred, item["section"], notes, flags, raw, page=item["page"], **extra))
+    # "Klonopin (clonazepam)": the ingredient is no alias for the brand row when the generic has its own.
+    generics = "\n".join(re.split(r"\s*(?:\(|\d)", r["drug"])[0] for r in rows).lower()
+    references = {r["genericReference"].lower() for r in rows if "genericReference" in r}
+    for row in rows:
+        branded = re.match(r"([^()\d]+?)\s*\((?!compare\b)([a-z][^()]{4,})\)", row["drug"])
+        if branded and (branded.group(1).lower() in references
+                        or re.search(rf"(?<![\w/-]){re.escape(branded.group(2).lower())}(?![\w/-])", generics)):
+            row["ownIngredientRow"] = True
+    return rows
+
+
+def extract_vermont_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore  # installed physical PDF reader
+    layout = "vermont-pdl-mupdf"
+    state = VermontState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = page_spans(page)
+            rects = [tuple(d["rect"]) for d in page.get_drawings() if d.get("fill")]
+            before = len(state.items)
+            parse_vermont_page(spans, rects, state, pn)
+            if len(state.items) > before:
+                stats["table_pages"] += 1
+                stats["layouts"][layout] += 1
+            else:
+                stats["skipped_pages"].append(pn)  # front matter, contents and criteria-only pages
+    return vermont_rows(state.items), stats
+
+
 BCBST_URL = "https://www.bcbst.com/docs/providers/2026-essential-formulary.pdf"
 AETNA_STANDARD_URL = "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf"
 
 
 STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]], dict[str, Any]]]]] = [
     ("NYRx, the Medicaid Drug Program", extract_nyrx_pdf),
+    ("Vermont Preferred Drug List and Drugs Requiring Prior Authorization", extract_vermont_pdf),
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),
