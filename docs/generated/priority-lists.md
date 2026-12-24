@@ -65,7 +65,6 @@ Sorted by number of covered jurisdictions missing a mention, then claims in thos
 |---|---|---:|
 | Varicella-Zoster Ge/As01b/Pf | IL, ME, NE | 526,692 |
 | Glipizide | CA, IL | 1,300,531 |
-| Hydralazine Hcl | DC, GA | 330,765 |
 | Montelukast Sodium | CT, NM | 196,096 |
 | Latanoprost | CT, NM | 168,083 |
 | Allopurinol | CT, NM | 157,657 |
