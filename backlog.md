@@ -11,7 +11,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Opioid-induced constipation class: what stays open.** (2026-12-23, medium) The class is in all
   34 constipation guides (130 records). Still unread: the Texas GI Motility clinical PA, the Arkansas
   starred-drug criteria, Washington policy 52550000, and criteria files for plans whose record cites
-  only the list. GoodRx prices for Movantik, Symproic and Relistor are not captured. Highmark's
+  only the list. Highmark's
   class search pages load over plain GET, so its other constipation cells, recorded as not read, can
   be read the same way. **Impact: medium. Effort: low.**
 - **District of Columbia posted a new PDL edition the reader cannot parse.** (2026-12-23, low) The file at `dc.fhsc.com/downloads/providers/DCRx_PDL_listing.pdf` differs from the archived September 18 copy and `source_rows.py` reads 0 rows from it. **Impact: low. Effort: low.**

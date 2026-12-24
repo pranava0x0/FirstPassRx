@@ -296,9 +296,9 @@ describe('cash price coverage across the live formulary', () => {
       // 2026-12-23: constipation topic. Cost Plus's price list carries no linaclotide, plecanatide,
       // PEG 3350 or brand Amitiza; link only.
       /linaclotide|linzess|plecanatide|trulance|^\s*amitiza|polyethylene glycol 3350 powder/i,
-      // 2026-12-23: opioid-induced constipation. Cost Plus lists none of the three; no GoodRx price
-      // captured yet (backlog).
-      /naloxegol|movantik|naldemedine|symproic|methylnaltrexone|relistor/i,
+      // 2026-12-23: opioid-induced constipation. Relistor is sold as a syringe and as tablets, so a
+      // name with neither form gets the link alone.
+      /methylnaltrexone|relistor/i,
     ]
     const matched = coveredDrugNames().filter((name) => hasCashLinkRule(name))
     const missingPrice = matched.filter((name) => !goodRxPrice(name) && !costPlusPrice(name))
