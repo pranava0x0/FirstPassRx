@@ -6,7 +6,7 @@ import { alternativeRequiredBrand } from '../lib/requiredBrand'
 import { appealWindow, buildAppealLetter, buildPrescriberAppeal } from '../lib/appealLetter'
 import { useCopyToClipboard } from '../lib/clipboard'
 import { paDraftKey, usePaDraft } from '../lib/paDrafts'
-import { buildPeerToPeer, emptyPaRequest, type PaRequestInput } from '../lib/paRequest'
+import { alternativeRequest, buildPeerToPeer, emptyPaRequest, type AlternativeRequest, type PaRequestInput } from '../lib/paRequest'
 import { usePrescriber } from '../lib/prescriber'
 import { usePaRules } from '../lib/paRules'
 import { LetterOutput } from './LetterOutput'
@@ -33,6 +33,17 @@ interface Row {
   type: 'alternative' | 'barrier'
   sourceIds: string[]
   paItem?: PaItem
+  /** Set on an alternative that needs sign-off. */
+  request?: AlternativeRequest
+}
+
+const OUTCOME_WORDS = { pa: 'PA Required', step: 'Step Therapy', nonformulary: 'Nonformulary' } as const
+/** The badge for an alternative that may need sign-off. A requirement that binds everyone is moved to the
+ * blocked drugs, so an 'own' note here was read and left open (one strength, a "may apply", a plan design). */
+function requestTag({ scope, item }: AlternativeRequest): string {
+  if (scope === 'some') return 'PA for some'
+  if (scope === 'class') return 'Class PA rule'
+  return item.outcome === 'nonformulary' ? OUTCOME_WORDS.nonformulary : 'Plan review'
 }
 
 /**
@@ -70,11 +81,12 @@ export function PrescribeOptions({
     cashName: alt.drug,
     type: 'alternative',
     sourceIds: alt.sourceIds,
+    request: alternativeRequest(record, alt),
   }))
 
   const barriers: Row[] = (record.paRequired ?? []).map((rej) => ({
     drug: rej.drug,
-    role: rej.outcome === 'pa' ? 'PA Required' : rej.outcome === 'step' ? 'Step Therapy' : 'Nonformulary',
+    role: OUTCOME_WORDS[rej.outcome],
     cost: rej.reason,
     cashName: rej.drug,
     type: 'barrier',
@@ -119,22 +131,26 @@ export function PrescribeOptions({
             capturedAt: pricesCapturedAt(row.cashName),
           }
           const cash = row.type === 'alternative' || found?.goodRx || found?.costPlus ? found : null
+          // What a request would be for: the blocked drug, or an alternative that needs sign-off.
+          const item = row.paItem ?? row.request?.item
           return (
             <div key={row.drug} className={`rx-option-card is-${row.type}`}>
             <div className="rx-option-card__header">
               <h5 className="rx-option-card__name">{row.drug}</h5>
               <span className={`rx-tag rx-tag--${row.type}`}>{row.role}</span>
+              {row.request && <span className="rx-tag rx-tag--barrier">{requestTag(row.request)}</span>}
             </div>
             <p className="rx-option-card__cost">
               <strong>Coverage:</strong> {cleanNote(row.cost)}
+              {row.request && row.request.item.reason !== row.cost ? ' The plan prints a rule for the whole class (see the plan note above).' : ''}
             </p>
             {cash ? <CashPriceBoxes {...cash} /> : null}
             {/* A blocked drug keeps its citation beside any price. */}
-            {row.type === 'barrier' ? (
+            {item ? (
               <div className="rx-option-card__footer">
                 <span className="rx-option-card__label">Details:</span>
                 <span className="rx-option-card__links">
-                  {guide.resolveSources(row.sourceIds).map((src) => (
+                  {guide.resolveSources(item.sourceIds).map((src) => (
                     <a
                       key={src.id}
                       className="panel-cite"
@@ -150,10 +166,10 @@ export function PrescribeOptions({
               </div>
             ) : null}
             {onCompare && <button className="desk-action" onClick={()=>onCompare(row.drug)}>Compare plans</button>}
-            {row.type === 'barrier' && row.paItem && drugClass ? (
+            {item && drugClass ? (
               <AppealAction
                 record={record}
-                item={row.paItem}
+                item={item}
                 payer={payer}
                 drugClass={drugClass}
                 openSignal={i === firstBarrier ? openFirstRequest : 0}

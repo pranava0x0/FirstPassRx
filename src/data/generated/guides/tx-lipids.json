@@ -125,35 +125,35 @@
       "alternatives": [
         {
           "drug": "Rosuvastatin (generic)",
-          "note": "Preferred generic, no PA (page 58)",
+          "note": "Preferred generic (page 58)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Simvastatin (generic)",
-          "note": "Preferred generic, no PA (page 58)",
+          "note": "Preferred generic (page 58)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Pravastatin (generic)",
-          "note": "Preferred generic, no PA (page 58)",
+          "note": "Preferred generic (page 58)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "Lovastatin (generic)",
-          "note": "Preferred generic, no PA (page 58)",
+          "note": "Preferred generic (page 58)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
         },
         {
           "drug": "LIPITOR (atorvastatin) brand",
-          "note": "Preferred brand, no PA (page 58)",
+          "note": "Preferred brand (page 58)",
           "sourceIds": [
             "tx-medicaid-newtopics-2026-10"
           ]
@@ -419,7 +419,7 @@
       "stepTherapy": null,
       "noCoveredAgent": false,
       "verification": "verified",
-      "verificationNote": "Read PDL p.58 (lipotropics, statins; statin PA criteria listed above the table: treatment failure with at least two preferred drugs for 120+ days combined, contraindication, allergic reaction, stage-four cancer, duplicate therapy, or no preferred option in class). Preferred statins with no PA: atorvastatin, LIPITOR, lovastatin, pravastatin, rosuvastatin, simvastatin. Preferred pick is generic atorvastatin (judgment call on cost and volume; PDL states no tiers). All statin combinations (CADUET, VYTORIN, and generics) are non-preferred. Roszet is not on the PDL and is not inferred excluded. [Sonnet check 2026-10-21: PDL p.58 states the 'Duplicate Therapy' clinical PA applies to all drugs in the statin class; added to preferredRestriction.] [Strength 2026-11-04: list names no strength (\"standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)]",
+      "verificationNote": "Read PDL p.58 (lipotropics, statins; statin PA criteria listed above the table: treatment failure with at least two preferred drugs for 120+ days combined, contraindication, allergic reaction, stage-four cancer, duplicate therapy, or no preferred option in class). Preferred statins with no PA: atorvastatin, LIPITOR, lovastatin, pravastatin, rosuvastatin, simvastatin. Preferred pick is generic atorvastatin (judgment call on cost and volume; PDL states no tiers). All statin combinations (CADUET, VYTORIN, and generics) are non-preferred. Roszet is not on the PDL and is not inferred excluded. [Sonnet check 2026-10-21: PDL p.58 states the 'Duplicate Therapy' clinical PA applies to all drugs in the statin class; added to preferredRestriction.] [Strength 2026-11-04: list names no strength (\"standard label dosing\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-24: the class edit is for duplicate therapy, so it binds some patients only] [Audit 2026-12-24: dropped \"no PA\" from 5 listings the class rule covers]",
       "sourceIds": [
         "tx-medicaid-newtopics-2026-10"
       ],
@@ -430,7 +430,9 @@
         "tx-medicaid-newtopics-2026-10"
       ],
       "lastReviewed": "2026-10-21",
-      "payerId": "tx-medicaid"
+      "payerId": "tx-medicaid",
+      "preferredPaRequired": false,
+      "preferredPaConditional": true
     },
     {
       "classId": "ezetimibe",

@@ -3,6 +3,14 @@
 Entries moved out of backlog.md, unchanged apart from a closing note. Newest batch first.
 Relative links are written from the repository root.
 
+## Moved 2026-12-24 after the worksheet source list
+
+- **PA worksheet guidance panel showed two sources as bare hostnames.** (2026-12-24) "What reviewers
+  usually look for" linked the first two URLs of an entry that can cite ten. **Impact: medium. Effort: low.**
+  *Done, checked 2026-12-24:* `src/data/pa-guidance.json` stores `{url, label}` per source, the panel
+  lists every one in a collapsed "Sources" list, and `PaGuideSources.test.tsx` checks each class. 31 of
+  the 86 documents have no copy under `sources/`; their labels were read from the live page or a search result.
+
 ## Moved 2026-12-24 after the audit pass
 
 - **UnitedHealthcare reviewer notes still call E a PA flag.** (2026-12-24) Outside CT, NJ and NY

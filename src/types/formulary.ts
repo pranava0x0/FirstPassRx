@@ -136,6 +136,9 @@ export interface AltItem {
   sourceIds: string[]
   /** Why it's still fine to prescribe, e.g. "preferred · no PA", "Tier 2", "generic". */
   note?: string
+  /** The name a plan's criteria use for this drug ("insulin lispro"). A request whose criteria name it lists this
+   *  as a trial row, though the plan's list does not call it preferred. */
+  trialDrug?: string
 }
 
 export interface FormularyRecord {

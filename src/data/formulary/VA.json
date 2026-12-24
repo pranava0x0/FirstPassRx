@@ -5495,7 +5495,15 @@
           ],
           "paRequired": [
             {
-              "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
+              "drug": "Fluticasone-salmeterol (generic, any manufacturer)",
+              "outcome": "pa",
+              "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
+              "sourceIds": [
+                "va-inhalers-va-pdl-criteria-2026-10-01"
+              ]
+            },
+            {
+              "drug": "Budesonide-formoterol (generic, any manufacturer)",
               "outcome": "pa",
               "reason": "Service authorization required: not on the preferred column of the Virginia PDL (10/1/2026, p.71).",
               "sourceIds": [
@@ -7041,7 +7049,15 @@
           ],
           "paRequired": [
             {
-              "drug": "generic fluticasone-salmeterol or budesonide-formoterol (any manufacturer)",
+              "drug": "Fluticasone-salmeterol (generic, any manufacturer)",
+              "outcome": "pa",
+              "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
+              "sourceIds": [
+                "va-inhalers-aetna-better-health-export-2026-11"
+              ]
+            },
+            {
+              "drug": "Budesonide-formoterol (generic, any manufacturer)",
               "outcome": "pa",
               "reason": "Service authorization required: not a preferred product on Aetna's own list (11/1/2026).",
               "sourceIds": [
@@ -22816,7 +22832,15 @@
               ]
             },
             {
-              "drug": "Xenical (brand) and orlistat oral (brand)",
+              "drug": "Xenical (brand)",
+              "outcome": "pa",
+              "reason": "PA required; age limit (PDF p.76)",
+              "sourceIds": [
+                "uhc-community-newtopics-2026-10"
+              ]
+            },
+            {
+              "drug": "orlistat oral (brand)",
               "outcome": "pa",
               "reason": "PA required; age limit (PDF p.76)",
               "sourceIds": [
@@ -25682,7 +25706,7 @@
           ],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp.37-39 (oral antipsychotics). Preferred pick quetiapine IR tablet (p.38) listed with AL only, no PA; chosen as a common, no-PA generic. Not on the PDL text: brexpiprazole (Rexulti), lumateperone (Caplyta), asenapine, iloperidone, olanzapine/samidorphan (Lybalvi). Absence not treated as exclusion (PDL does not state it is complete). AL flags printed without age range. Cariprazine PA applies to both strength lines in the PDL text, verified by row position. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics need a clinical SA at ages 0-17] [Audit 2026-12-23: class-wide under-18 clinical SA (p.31)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+          "verificationNote": "Read PDL pp.37-39 (oral antipsychotics). Preferred pick quetiapine IR tablet (p.38) listed with AL only, no PA; chosen as a common, no-PA generic. Not on the PDL text: brexpiprazole (Rexulti), lumateperone (Caplyta), asenapine, iloperidone, olanzapine/samidorphan (Lybalvi). Absence not treated as exclusion (PDL does not state it is complete). AL flags printed without age range. Cariprazine PA applies to both strength lines in the PDL text, verified by row position. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics need a clinical SA at ages 0-17] [Audit 2026-12-23: class-wide under-18 clinical SA (p.31)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31 lists it as preferred; the stored PA claim is not from the PDL] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-24: PDL p.31 asks for a service authorization under age 18 only]",
           "sourceIds": [
             "va-antipsychotics-va-pdl-criteria-2026-10-01"
           ],
@@ -25693,7 +25717,9 @@
             "va-antipsychotics-va-pdl-criteria-2026-10-01"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "va-medicaid-ffs"
+          "payerId": "va-medicaid-ffs",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "antipsychotic-lai",
@@ -25799,7 +25825,7 @@
           "paRequired": [],
           "stepTherapy": null,
           "verification": "verified",
-          "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics need a clinical SA at ages 0-17] [Audit 2026-12-23: class-wide under-18 clinical SA (p.31)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.]",
+          "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: Virginia PDL 10/1/2026 v2 p.31: all antipsychotics need a clinical SA at ages 0-17] [Audit 2026-12-23: class-wide under-18 clinical SA (p.31)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document.] [Audit 2026-12-24: PDL p.31 asks for a service authorization under age 18 only]",
           "sourceIds": [
             "va-antipsychotics-va-pdl-criteria-2026-10-01"
           ],
@@ -25810,7 +25836,9 @@
             "va-antipsychotics-va-pdl-criteria-2026-10-01"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "va-medicaid-ffs"
+          "payerId": "va-medicaid-ffs",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "antipsychotic-oral",
@@ -26410,7 +26438,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL pp.37-39 (oral antipsychotics). Preferred pick quetiapine IR tablet (p.38) listed with AL only, no PA; chosen as a common, no-PA generic. Not on the PDL text: brexpiprazole (Rexulti), lumateperone (Caplyta), asenapine, iloperidone, olanzapine/samidorphan (Lybalvi). Absence not treated as exclusion (PDL does not state it is complete). AL flags printed without age range. Cariprazine PA applies to both strength lines in the PDL text, verified by row position. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: closed class check: plan PA on a state-preferred drug] [Audit 2026-12-23: UnitedHealthcare's list prints no PA on these products; the Virginia PDL (p.31) requires a clinical service authorization under age 18 and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so their notes carry it]",
+          "verificationNote": "Read PDL pp.37-39 (oral antipsychotics). Preferred pick quetiapine IR tablet (p.38) listed with AL only, no PA; chosen as a common, no-PA generic. Not on the PDL text: brexpiprazole (Rexulti), lumateperone (Caplyta), asenapine, iloperidone, olanzapine/samidorphan (Lybalvi). Absence not treated as exclusion (PDL does not state it is complete). AL flags printed without age range. Cariprazine PA applies to both strength lines in the PDL text, verified by row position. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: closed class check: plan PA on a state-preferred drug] [Audit 2026-12-23: UnitedHealthcare's list prints no PA on these products; the Virginia PDL (p.31) requires a clinical service authorization under age 18 and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so their notes carry it] [Audit 2026-12-24: Virginia PDL p.31 asks for a service authorization under age 18 only]",
           "sourceIds": [
             "va-antipsychotics-uhc-community-pdl-2026-10",
             "va-antipsychotics-va-pdl-criteria-2026-10-01",
@@ -26425,7 +26453,9 @@
             "va-medicaid-ffs-pa-intake-2026-10"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "uhc-community"
+          "payerId": "uhc-community",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "antipsychotic-lai",
@@ -26555,7 +26585,7 @@
           ],
           "stepTherapy": null,
           "verification": "partial",
-          "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC's own list prints PA on Invega Sustenna] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: UnitedHealthcare's list prints no PA on these products; the Virginia PDL (p.31) requires a clinical service authorization under age 18 and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so their notes carry it]",
+          "verificationNote": "Read PDL pp.37-39 (LAI antipsychotics are listed on the pharmacy PDL with AL only). Haloperidol decanoate (p.38) chosen as the generic, no-PA option. These are clinic-administered injections and may also bill under the medical benefit; the PDL does not say which. Zyprexa Relprevv (olanzapine pamoate) is not on the PDL text; absence not treated as exclusion. Fluphenazine HCl injection (short-acting, PA; AL, p.39) is not an LAI and is not in this class. [Copied 2026-11-02 from the DMAS PDL record: Cardinal Care MCOs must follow the Common Core Formulary; this plan's own drug list was not re-read for the newer topics, so verification is partial.] [Strength 2026-11-04: list names no strength (\"Standard label dosing (strength not printed on PDL)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Audit 2026-12-23: UHC's own list prints PA on Invega Sustenna] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; re-cited rows from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: UnitedHealthcare's list prints no PA on these products; the Virginia PDL (p.31) requires a clinical service authorization under age 18 and Pharmacy Manual Chapter IV, PDF p.12 binds managed-care plans to that criteria, so their notes carry it] [Audit 2026-12-24: Virginia PDL p.31 asks for a service authorization under age 18 only]",
           "sourceIds": [
             "va-antipsychotics-uhc-community-pdl-2026-10",
             "va-antipsychotics-va-pdl-criteria-2026-10-01",
@@ -26570,7 +26600,9 @@
             "va-medicaid-ffs-pa-intake-2026-10"
           ],
           "lastReviewed": "2026-12-23",
-          "payerId": "uhc-community"
+          "payerId": "uhc-community",
+          "preferredPaRequired": false,
+          "preferredPaConditional": true
         },
         {
           "classId": "antipsychotic-oral",

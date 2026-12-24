@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ClassMeta, Formulary, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
-import { alternativeBarrier, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
+import { alternativeBarrier, alternativeRequest, alternativeConditional, alternativeNeedsReview, classWideRule, preferredNeedsPa, preferredPaItem, conditionalPaItem, preferredOutcome, buildPaRequest, buildFaxCover, buildPeerToPeer, emptyPaRequest, EMPTY_PRESCRIBER, paChecklist, paWarnings, preferredAlternatives, submissionLine, withKind, type StepOutcome } from './paRequest'
 import { ICD10_BY_CLASS, ICD10_RELEASE, icd10For } from './icd10'
 import data from '../data/formulary.json'
 import rulesFile from '../data/pa-state-rules.json'
@@ -607,6 +607,10 @@ describe('alternativeBarrier', () => {
     expect(alternativeBarrier('Preferred; eligibility criteria apply: age 3 months+, trial of one preferred agent or TCS')).toBe('step')
     expect(alternativeBarrier('Preferred; AutoPA diagnosis criteria apply (p. 56)')).toBeUndefined()
   })
+  it('does not read the drug a step starts with as one that needs a step', () => {
+    expect(alternativeBarrier('Covered OTC product, preferred (step product for members over 25)')).toBeUndefined()
+    expect(alternativeBarrier('Step Therapy list — covered as an allowed first-step brand option, though generic metformin is preferred for cost')).toBeUndefined()
+  })
   it('names the kind of barrier', () => {
     expect(alternativeBarrier('Tier 2, PA required, QL')).toBe('pa')
     expect(alternativeBarrier('Tier 2 ST; QL')).toBe('step')
@@ -649,6 +653,35 @@ describe('classWideRule', () => {
   ])('is the pick\'s own: %s', (text) => expect(classWideRule(pick(text))).toBeUndefined())
   it('says nothing when the pick has no barrier', () =>
     expect(classWideRule(pick('Preferred, no PA required for all strengths'))).toBeUndefined())
+})
+
+describe('alternativeRequest', () => {
+  const alt = (note: string) => ({ drug: 'Other', note, sourceIds: ['a'] })
+  const open = { ...record, preferredRestriction: undefined }
+  const classWide = { ...record, preferredRestriction: 'PA required. Clinical criteria apply to all drugs in this class.' }
+  it('reads the listing\'s own note first', () =>
+    expect(alternativeRequest(classWide, alt('Tier 3, PA required'))).toEqual({
+      scope: 'own',
+      item: { drug: 'Other', outcome: 'pa', reason: 'Tier 3, PA required', sourceIds: ['a'] },
+    }))
+  it('reaches a clean listing with the class rule, citing the rule\'s source', () =>
+    expect(alternativeRequest(classWide, alt('Preferred'))).toMatchObject({ scope: 'class', item: { outcome: 'pa', sourceIds: ['x'] } }))
+  it('does not override a note that says no PA with the class rule', () => {
+    for (const note of ['Preferred, no PA (p. 4)', 'Preferred; PA not required (p.4)'])
+      expect(alternativeRequest(classWide, alt(note)), note).toBeUndefined()
+  })
+  it('keeps the class rule where "no PA" holds for some patients only', () => {
+    for (const note of ['Preferred, no PA for members under 18', 'Preferred, no PA unless the dose is high'])
+      expect(alternativeRequest(classWide, alt(note))?.scope, note).toBe('class')
+  })
+  it('reads a conditional class rule as PA for some, "no PA" note or not', () => {
+    const conditional = { ...classWide, preferredPaRequired: false, preferredPaConditional: true }
+    expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope).toBe('some')
+  })
+  it('marks a requirement only some patients meet', () =>
+    expect(alternativeRequest(open, alt('Preferred, no PA at 18 and older (PA under 18)'))?.scope).toBe('some'))
+  it('asks for nothing on a listing with no requirement', () =>
+    expect(alternativeRequest(open, alt('Preferred, no PA'))).toBeUndefined())
 })
 
 describe('preferredOutcome', () => {

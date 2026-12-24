@@ -284,6 +284,15 @@
       "type": "gov",
       "url": "https://hfs.illinois.gov/medicalproviders/notices/notice.prn250422a.html",
       "accessed": "2026-12-23"
+    },
+    {
+      "id": "molina-il-next11-2026-10",
+      "label": "Molina Healthcare of Illinois Medicaid Preferred Drug List (Formulary)",
+      "publisher": "Molina Healthcare of Illinois (PBM: CVS Caremark)",
+      "type": "payer",
+      "url": "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-31"
     }
   ],
   "glossary": [
@@ -2531,7 +2540,7 @@
       "classId": "icslaba",
       "preferredAgent": {
         "inn": "fluticasone-salmeterol",
-        "brand": "ADVAIR DISKUS (brand also listed Preferred)",
+        "brand": "ADVAIR DISKUS",
         "genericAvailable": true,
         "strength": "100-50, 250-50, or 500-50 mcg/act inhalation aerosol powder breath activated",
         "sig": "Inhale 1 puff by mouth twice daily",
@@ -2540,41 +2549,41 @@
       },
       "preferredRestriction": "Quantity limit of 2 EA per 1 day",
       "boglActive": true,
-      "boglNote": "ADVAIR DISKUS brand and ADVAIR HFA brand are listed Preferred alongside their generic equivalents (fluticasone-salmeterol diskus form) - both brand and generic covered without PA for the diskus form, an unusual dual-preferred listing for this drug specifically.",
+      "boglNote": "ADVAIR DISKUS is preferred with a quantity limit (PDF p.46); generic fluticasone-salmeterol diskus and Wixela Inhub need prior authorization (PDF p.47).",
       "alternatives": [
         {
-          "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol) 55/113/232-14 mcg/act",
-          "note": "Preferred, no PA - alternate ICS/LABA combo strength/device",
+          "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol) 55-14 mcg/act",
+          "note": "Preferred, no PA; QL 0.04 per day (PDF p.46)",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
           "drug": "DULERA (mometasone furo-formoterol) 50/100/200-5 mcg/act",
           "note": "Preferred, no PA",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
           "drug": "SYMBICORT (budesonide-formoterol) 80/160-4.5 mcg/act",
           "note": "Preferred, no PA; QL 30.9 GM per 30 days",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
           "drug": "AIRSUPRA (albuterol-budesonide) 90-80 mcg/act",
           "note": "Preferred, no PA - rescue ICS/SABA combo, not a maintenance ICS/LABA",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
           "drug": "ANORO ELLIPTA (umeclidinium-vilanterol)",
           "note": "Preferred, no PA - this is a LAMA/LABA combo, not ICS/LABA",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         }
       ],
@@ -2584,7 +2593,7 @@
           "outcome": "pa",
           "reason": "Generic form of Symbicort is restricted; brand SYMBICORT is the preferred pick instead; PA required.",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
@@ -2592,15 +2601,15 @@
           "outcome": "pa",
           "reason": "ICS/LABA; PA required.",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
-          "drug": "fluticasone-salmeterol generic aerosol/HFA form",
+          "drug": "fluticasone-salmeterol generic (diskus, Wixela Inhub, HFA)",
           "outcome": "pa",
-          "reason": "Generic HFA and Wixela Inhub forms restricted; only the diskus (brand + generic) form is preferred; PA required.",
+          "reason": "PA required for the generic diskus, Wixela Inhub and HFA inhaler (PDF p.47)",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
@@ -2608,7 +2617,7 @@
           "outcome": "pa",
           "reason": "Triple combo ICS/LAMA/LABA restricted, though noted eligible for auto-approval; PA required.",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
@@ -2616,7 +2625,7 @@
           "outcome": "pa",
           "reason": "Triple combination; PA required.",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         },
         {
@@ -2624,24 +2633,24 @@
           "outcome": "pa",
           "reason": "Generic-brand; PA required.",
           "sourceIds": [
-            "molina-il-inhalers-source-2026-07-07"
+            "molina-il-next11-2026-10"
           ]
         }
       ],
       "stepTherapy": null,
-      "tier": "Preferred brand/generic - standard Medicaid formulary tier, no PA for the Advair Diskus/generic diskus form",
+      "tier": "Preferred brand; quantity limit 2 per day",
       "verification": "verified",
-      "verificationNote": "Read directly from the ANTIASTHMATIC AND BRONCHODILATOR AGENTS section, 'ADRENERGIC COMBINATIONS' subclass, PDF page 45 (printed page 37) of the Molina Healthcare of Illinois PDL, effective 07/01/2026. Confirmed ADVAIR DISKUS brand, ADVAIR HFA brand, AIRDUO RESPICLICK, DULERA, and SYMBICORT all listed Preferred with no PA (SYMBICORT has a QL). Confirmed generic budesonide-formoterol, generic fluticasone-salmeterol (non-diskus forms), BREO ELLIPTA, TRELEGY ELLIPTA, and BREZTRI all listed Non-Preferred requiring PA. All read verbatim; the dual brand+generic preferred listing for fluticasone-salmeterol diskus is unusual but explicitly stated in the source.",
+      "verificationNote": "Read from the Molina Illinois PDL, October to December 2026, PDF pp.46-47: ADVAIR DISKUS, ADVAIR HFA, AirDuo RespiClick 55-14, Dulera and Symbicort are preferred; generic fluticasone-salmeterol (diskus, HFA, Wixela Inhub), generic budesonide-formoterol, Breyna, Breo, Trelegy and Breztri need PA. [Audit 2026-12-24: the July note said the generic diskus was covered without PA]",
       "sourceIds": [
-        "molina-il-inhalers-source-2026-07-07"
+        "molina-il-next11-2026-10"
       ],
       "coverageSourceIds": [
-        "molina-il-inhalers-source-2026-07-07"
+        "molina-il-next11-2026-10"
       ],
       "restrictionSourceIds": [
-        "molina-il-inhalers-source-2026-07-07"
+        "molina-il-next11-2026-10"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-24"
     },
     {
       "payerId": "molina-il",
@@ -2779,30 +2788,27 @@
           "sourceIds": [
             "bcbs-illinois-commercial-inhalers-source-2026-07-07"
           ]
-        }
-      ],
-      "paRequired": [
+        },
         {
           "drug": "VENTOLIN HFA (albuterol sulfate inhal aero 108 mcg/act)",
-          "outcome": "step",
-          "reason": "Brand HFA inhaler is Tier 3 while generic albuterol sulfate HFA inhaler is Tier 2 preferred; brand not clean-covered at preferred cost-share",
+          "note": "Tier 3, QL (2 inhalers/30 days); the generic albuterol HFA inhaler is Tier 2, a lower cost share (PDF p.147)",
           "sourceIds": [
             "bcbs-illinois-commercial-inhalers-source-2026-07-07"
           ]
         },
         {
           "drug": "COMBIVENT RESPIMAT (ipratropium-albuterol)",
-          "outcome": "step",
-          "reason": "Brand combo inhaler is Tier 3; generic ipratropium-albuterol nebu solution is the Tier 2 covered alternative",
+          "note": "Tier 3, QL (2 inhalers/30 days); ipratropium-albuterol nebulizer solution is Tier 2 (PDF p.145)",
           "sourceIds": [
             "bcbs-illinois-commercial-inhalers-source-2026-07-07"
           ]
         }
       ],
+      "paRequired": [],
       "stepTherapy": null,
       "tier": "Tier 1 (nebulizer solution) / Tier 2 (HFA inhaler, tablet, syrup)",
       "verification": "verified",
-      "verificationNote": "Read directly from the Respiratory Tract/Pulmonary Agents > Bronchodilators, Sympathomimetic section, pages 130 (PDF page 147) of the BCBSIL Health Insurance Marketplace 6 Tier Drug List, effective/last-updated 07/01/2026 per the cover page. Confirmed albuterol sulfate soln nebu 0.083% (2.5 mg/3mL) is Tier 1 with QL (125 vials/30 days); albuterol sulfate HFA inhaler aerosol 108 mcg/act (generic) is Tier 2 QL (2 inhalers/30 days) while VENTOLIN HFA (same generic name, brand) is Tier 3 QL (2 inhalers/30 days) -- confirming brand is non-preferred vs. generic. Levalbuterol HCl nebulizer forms (Tier 2) confirmed present as alternatives. No PA or ST codes appear anywhere in this section for any albuterol/levalbuterol product -- only QL. Sig/dosing is standard clinical convention, not verbatim from the formulary (which lists only drug name, tier, and UM codes, not prescribing directions).",
+      "verificationNote": "Read directly from the Respiratory Tract/Pulmonary Agents > Bronchodilators, Sympathomimetic section, pages 130 (PDF page 147) of the BCBSIL Health Insurance Marketplace 6 Tier Drug List, effective/last-updated 07/01/2026 per the cover page. Confirmed albuterol sulfate soln nebu 0.083% (2.5 mg/3mL) is Tier 1 with QL (125 vials/30 days); albuterol sulfate HFA inhaler aerosol 108 mcg/act (generic) is Tier 2 QL (2 inhalers/30 days) while VENTOLIN HFA (same generic name, brand) is Tier 3 QL (2 inhalers/30 days) -- confirming brand is non-preferred vs. generic. Levalbuterol HCl nebulizer forms (Tier 2) confirmed present as alternatives. No PA or ST codes appear anywhere in this section for any albuterol/levalbuterol product -- only QL. Sig/dosing is standard clinical convention, not verbatim from the formulary (which lists only drug name, tier, and UM codes, not prescribing directions). [Audit 2026-12-24: Ventolin HFA and Combivent Respimat moved from the PA list to the alternatives: the list prints a quantity limit only, no PA or ST code (PDF pp.145, 147)]",
       "sourceIds": [
         "bcbs-illinois-commercial-inhalers-source-2026-07-07"
       ],
@@ -2812,7 +2818,7 @@
       "restrictionSourceIds": [
         "bcbs-illinois-commercial-inhalers-source-2026-07-07"
       ],
-      "lastReviewed": "2026-07-07"
+      "lastReviewed": "2026-12-24"
     },
     {
       "payerId": "bcbs-illinois-commercial",

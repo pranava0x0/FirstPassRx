@@ -44,3 +44,16 @@ describe('alternativeRequiredBrand', () => {
     expect(flagged).toBeGreaterThan(100)
   })
 })
+
+describe('brand-over-generic flags in the data', () => {
+  // Meridian Illinois zoledronic acid carried the flag while its policy required the generic first.
+  it('is never set where the plan requires the generic before the brand', () => {
+    const records = (formulary as unknown as { guides: { id: string; records: FormularyRecord[] }[] }).guides
+      .flatMap((g) => g.records.filter((r) => r.boglActive).map((r) => ({ at: `${g.id} ${r.payerId} ${r.classId}`, r })))
+    expect(records.length).toBeGreaterThan(100)
+    const inverted = records.filter(({ r }) =>
+      /\bfor brand [^.;]{1,40}?,? (?:the )?member must (?:first )?use (?:the )?generic|brand [A-Z]\w+ requests? (?:be |are )?redirected to the generic/i
+        .test(`${r.preferredRestriction ?? ''} ${r.boglNote ?? ''}`))
+    expect(inverted.map((x) => x.at)).toEqual([])
+  })
+})
