@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand, ownClaimText } from '../audit-row-facts.mjs'
 
 test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
   for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
@@ -131,4 +131,26 @@ test("a generic's row does not bind a claim written for the brand", () => {
   assert.equal(genericRowForBrand(row, 'Climara (estradiol transdermal patch) 0.05 mg/day'), true)
   assert.equal(genericRowForBrand(row, 'estradiol once weekly patch'), false)
   assert.equal(genericRowForBrand(row, 'Estradiol patch (generic)'), false)
+})
+
+test('a note about both versions of a drug claims PA for the listed one', () => {
+  assert.equal(claimsPaIn('Requires prior authorization (PA) for both the brand (Evista) and generic (raloxifene) listings.'), true)
+  assert.equal(claimsPaIn('Brand Evista requires PA.'), false)
+  assert.equal(claimsPaIn('No PA for both the brand and generic listings.'), false)
+})
+
+test("a generic sibling's PA is not the named brand's", () => {
+  const note = 'Preferred, no PA (PDL p. 89). Generic dapagliflozin needs PA.'
+  assert.equal(claimsPaIn(ownClaimText(note, 'Farxiga (dapagliflozin) tablet 5 mg')), false)
+  // the generic's own claim, and the brand's own PA, still read
+  assert.equal(claimsPaIn(ownClaimText(note, 'dapagliflozin tablet 5 mg')), true)
+  assert.equal(claimsPaIn(ownClaimText('Farxiga needs PA.', 'Farxiga (dapagliflozin)')), true)
+  assert.equal(claimsPaIn(ownClaimText('Generic empagliflozin needs PA.', 'Farxiga (dapagliflozin)')), true)
+})
+
+test('a PA that ends the day before the cited list starts is not a claim under that list', () => {
+  const until = (date) => ownClaimText(`Preferred from 1/1/2027 (PDL p. 60); needs PA until ${date} (NDC list)`, 'Olumiant (baricitinib)')
+  assert.equal(claimsPaIn(until('12/31/2026')), false)
+  assert.equal(claimsPaIn(until('6/30/2027')), true)
+  assert.equal(claimsPaIn(ownClaimText('Needs PA until 12/31/2026.', 'Olumiant (baricitinib)')), true)
 })
