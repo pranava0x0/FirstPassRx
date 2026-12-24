@@ -657,10 +657,11 @@
       "alternatives": [
         {
           "drug": "Insulin lispro (generic) prefilled syringe or vial; Humalog cartridge",
-          "note": "Rapid-acting, used with the basal insulin; no PA (MHDL Table 26)",
+          "note": "Rapid-acting, used with the basal insulin; covered without PA (MHDL Table 26)",
           "sourceIds": [
             "masshealth-diabetes-source-2026-07-07"
-          ]
+          ],
+          "trialDrug": "insulin lispro"
         }
       ],
       "paRequired": [
@@ -866,7 +867,7 @@
       "stepTherapy": "Basal: PA requires medical necessity for use of the requested agent instead of insulin glargine prefilled syringe or vial (SmartPA can auto-approve Toujeo/Tresiba with ≥90 days of therapy in the last 120 days). Rapid-acting: PA requires inadequate response (≥90 days of therapy within a 180-day period), adverse reaction, or contraindication to insulin lispro (Humalog or a therapeutically equivalent generic).",
       "tier": "Brand preferred (BP), no PA (MHDL Table 26)",
       "verification": "verified",
-      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed insulin glargine (generic Lantus) is preferred for basal insulin and insulin lispro (Humalog standard formulation) is preferred for rapid-acting, both without PA; all other basal agents (Tresiba, Rezvoglar, Semglee, Toujeo) and rapid-acting agents (Fiasp, Novolog, Merilog, Kirsty, Lyumjev/Lyumjev Tempo, Admelog, Apidra) require PA with documented step-therapy criteria. Tresiba and Toujeo are explicitly marked \"Brand preferred over generic\" (BOGL) in the source, and both have a SmartPA auto-approval pathway. Combining basal and rapid-acting into a single checkpoint record per the schema's single-preferredAgent shape is a structural simplification — both categories' facts are independently verified from the same table. [Audit 2026-10-22: Humalog brand prefilled syringe/vial row shows PA; generic lispro syringe/vial and Humalog cartridge show none] [Audit 2026-10-22: Humalog brand syringe/vial and 200 units/mL rows carry PA] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-24: pick narrowed to Lantus (BP); the card had asked for brand Humalog too, whose syringe and vial need PA. Lispro is now an alternative]",
+      "verificationNote": "Read directly from the MassHealth Drug List (MHDL) Table 26: Antidiabetic Agents (pubtheradetail.do?id=26), last revised 07/2026, original effective 05/2003. Confirmed insulin glargine (generic Lantus) is preferred for basal insulin and insulin lispro (Humalog standard formulation) is preferred for rapid-acting, both without PA; all other basal agents (Tresiba, Rezvoglar, Semglee, Toujeo) and rapid-acting agents (Fiasp, Novolog, Merilog, Kirsty, Lyumjev/Lyumjev Tempo, Admelog, Apidra) require PA with documented step-therapy criteria. Tresiba and Toujeo are explicitly marked \"Brand preferred over generic\" (BOGL) in the source, and both have a SmartPA auto-approval pathway. Combining basal and rapid-acting into a single checkpoint record per the schema's single-preferredAgent shape is a structural simplification — both categories' facts are independently verified from the same table. [Audit 2026-10-22: Humalog brand prefilled syringe/vial row shows PA; generic lispro syringe/vial and Humalog cartridge show none] [Audit 2026-10-22: Humalog brand syringe/vial and 200 units/mL rows carry PA] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list] [Audit 2026-12-24: pick narrowed to Lantus (BP); the card had asked for brand Humalog too, whose syringe and vial need PA. Lispro is now an alternative] [2026-12-24: the rapid-acting PA criteria require a trial of insulin lispro, so this listing carries trialDrug. Table 26 prints no PA and no preferred mark for the generic syringe or vial.]",
       "sourceIds": [
         "masshealth-diabetes-source-2026-07-07"
       ],
