@@ -626,3 +626,10 @@ review, so the audit returns AMBIGUOUS for generic dapagliflozin. Resolving it n
 from Aetna or Formulary Navigator that gives each of the two NDCs one tier and one quantity-limit
 value.
 
+## CMS machine-readable formularies (2026-12-24)
+
+| Source | What it gives | Status |
+| --- | --- | --- |
+| [Marketplace (QHP) JSON](https://github.com/CMSgov/QHP-provider-formulary-APIs), index list from data.healthcare.gov | Tier per RxCUI per plan; PA, step and quantity-limit flags are optional. Federal-platform states only. Updated at least monthly | fetcher: `scripts/fetch-qhp.mjs` |
+| [Medicare Part D formulary PUF](https://data.cms.gov/) | Tier, PA, step, quantity limit per RxCUI per plan | blocked: a use agreement needs a person's acceptance |
+

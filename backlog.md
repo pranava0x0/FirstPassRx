@@ -196,11 +196,19 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   descriptions. Settles: decide whether the second kind expands to one listing per biosimilar.
   (4) Exports at each device size need a browser pass; staff acceptance is its own item above.
   *Full text: archive.*
-- **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
-  medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
-  108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn
-  commercial and Medicare cells into deterministic reads, and the first run doubles as an audit of the
-  agent-gathered UHC/Humana/Anthem cells. [Plan §1](docs/archive/expansion-plan-2026-11.md). Added 2026-11-22.
+- **Part D PUF fetcher: waiting on the owner.** (2026-12-24, high) Both CMS releases (monthly and
+  quarterly) sit behind a
+  [use agreement](https://data.cms.gov/sites/default/files/2023-10/4eeb19e1-525b-4a4e-9766-b33ff084fc5c/AGREEMENT-FOR-USE.pdf)
+  that a person has to accept, so no release file was downloaded and no code written. The documented
+  layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. Settles: the
+  owner reads and accepts it; then fetch the monthly file (2.29 GB zip, formulary members only).
+  **Impact: high. Effort: medium.**
+- **QHP fetcher: act on its first reports.** (2026-12-24, medium) `scripts/fetch-qhp.mjs` and
+  `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Left: add the 10 quantity limits the Tennessee
+  report found on `bcbst` records; Ohio's one dapagliflozin tier "contradiction" is two plan-PDF rows
+  under one RxCUI, so the matcher needs the ingredient salt or an accepted entry; Florida (406 MB) was
+  not run; step therapy is never set true in Tennessee's file and Michigan's sends no flags, so both
+  read "not reported". **Impact: medium. Effort: low.**
 - **Pilot ophthalmic cyclosporine in Washington; deepen existing PA-heavy drugs.** One WA payer's ophthalmic cyclosporine criteria, then deepen WA incretin, lisdexamfetamine and dupilumab entries. [Ranked evidence](docs/research/pa-design/medications.md). Proposed 2026-11-11; not in the scheduled burndown. *Full text: archive.*
 - **Drug-aware ICD-10 for every class** (medium). `icd10For(classId, drug)` with DRUG_ICD10 now
   covers JAK, IL-17/23, TNF and antipsychotics (test-enforced for the biologic classes); extend
