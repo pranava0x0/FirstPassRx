@@ -67,6 +67,20 @@ describe('PrescribeOptions role badges', () => {
     expect(card).toHaveTextContent('Alternative')
   })
 
+  it('tags a listing whose coverage is not confirmed as such, not as an alternative', () => {
+    render(
+      <PrescribeOptions
+        record={record({
+          alternatives: [{ drug: 'Levemir', note: 'Not printed on the list; coverage is not confirmed', sourceIds: ['x'] }],
+        })}
+        payer={payer}
+      />,
+    )
+    const card = screen.getByText('Levemir').closest('.rx-option-card')
+    expect(card).toHaveTextContent('Coverage unconfirmed')
+    expect(card).not.toHaveTextContent('Alternative')
+  })
+
   it('still tags a genuinely generic alternative "Generic"', () => {
     render(
       <PrescribeOptions
