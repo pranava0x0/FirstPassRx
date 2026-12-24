@@ -31,7 +31,7 @@ describe('Relistor labels', () => {
     g.records
       .filter((r) => r.classId === 'constipation-opioid')
       .flatMap((r) => [
-        ...(r.alternatives ?? []).map((x) => ({ drug: x.drug, why: x.note })),
+        ...(r.alternatives ?? []).map((x) => ({ drug: x.drug, why: x.note ?? '' })),
         ...r.paRequired.map((x) => ({ drug: x.drug, why: x.reason })),
       ])
       .filter((x) => /relistor|methylnaltrexone/i.test(x.drug)),
