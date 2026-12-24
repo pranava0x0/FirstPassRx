@@ -5714,7 +5714,10 @@ def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]],
         return extract_aetna_guide_pdf, {}
     if url == "https://fm.formularynavigator.com/FBO/247/Medicaid_PDL_Formulary_IL.pdf":
         return extract_molina_illinois_pdf, {}
-    if url == "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf":
+    if url in {
+        "https://www.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl07012026.pdf",
+        "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/medicalproviders/pharmacy/documents/pdl10202026.pdf",
+    }:
         return extract_illinois_pdf, {}
     if url == "https://www.ibx.com/documents/35221/56635/select-drug-guide.pdf":
         return extract_ibx_pdf, {}
