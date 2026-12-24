@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
   onlyFillerAdded, insulinMarks, deliveryOf, swallowedTabletOnly, oralGranules, looseCore, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease } from './audit-names.mjs'
-import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides } from './audit-row-facts.mjs'
+import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -512,9 +512,13 @@ function runCheck({ kind, drug, claim, urls, index, stateCode, managedCare = fal
     const uniq = new Set(verdicts.map((v) => v.status))
     let status = uniq.size === 1 ? [...uniq][0] : 'AMBIGUOUS'
     let reason = uniq.size === 1 ? verdicts[0].reason : `source rows disagree: ${[...uniq].join(' vs ')}`
-    if (managedCare && uniq.size > 1 && planListDecides(verdicts.map((v) => ({ status: v.status, url: v.row.source })), claim.text, claim.expect)) {
+    const bySource = verdicts.map((v) => ({ status: v.status, url: v.row.source, planMayAdd: openClassNonPreferred(v.row.raw) || genericRowForBrand(v.row.raw, drug) }))
+    if (managedCare && uniq.size > 1 && planListDecides(bySource, claim.text, claim.expect)) {
       status = 'OK'
       reason = "the plan's own list agrees and the record says how the state list differs"
+    } else if (managedCare && stateRequiresMore(bySource, claim.expect)) {
+      status = 'FLAG_MISMATCH'
+      reason = 'the state list requires an authorization or step the record leaves out'
     }
     // Agreement with another strength or a fuzzy alias cannot prove this claim,
     // even when that other row happens to carry the expected designation/flags.
