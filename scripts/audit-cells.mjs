@@ -61,7 +61,7 @@ const NOISE = new Set(
     'a an per lanc lancets lance oint ointment liq liquid lotion lotn sub sublingual buccal reconstituted needle ' +
     'tb tbdp tbec tbcr tb12 cp cpep cpdr sopn thin starter x d rx ' +
     // words about a dose, device or pack that no list uses to tell products apart
-    'once single standard label dosing with').split(' '),
+    'once single standard label dosing with to prescription').split(' '),
 )
 // Dosage-form classes. Forms never enter the name core, but two names with disjoint known forms
 // ("estradiol patch" vs "estradiol vaginal cream") must not match.
@@ -88,6 +88,9 @@ function normText(s) {
     // "TrulicityTM": the state list's reader glues the mark to the brand
     .replace(/(?<=[a-z0-9®])TM\b/g, '')
     .toLowerCase()
+    // Sentara's and Wellcare's readers keep the list's cut-off ingredient names
+    .replace(/\bemtricitab(?:in)?\b/g, 'emtricitabine')
+    .replace(/\btenofov?\b/g, 'tenofovir')
     .replace(/\b(?:df|tdf)\b/g, ' disoproxil ')
     .replace(/plus[\s-]*d\b/g, ' plusd ')
     .replace(/immediate[\s-]*release/g, ' ir ')
