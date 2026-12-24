@@ -1,6 +1,7 @@
 import type { FormularyRecord } from '../types/formulary'
 import {
   alternativeRequest,
+  alternativeUnconfirmed,
   conditionalPaItem,
   coverageDenied,
   coverageUnconfirmed,
@@ -12,7 +13,7 @@ export function barrierFreeNotes(record: FormularyRecord): { drug: string; note:
   if (record.verification === 'example') return []
   const notes: { drug: string; note: string; alternative?: number }[] = []
   ;(record.alternatives ?? []).forEach((alt, i) => {
-    if (alt.note && !alternativeRequest(record, alt)) notes.push({ drug: alt.drug, note: alt.note, alternative: i })
+    if (alt.note && !alternativeRequest(record, alt) && !alternativeUnconfirmed(alt.note)) notes.push({ drug: alt.drug, note: alt.note, alternative: i })
   })
   if (
     !record.noCoveredAgent && !preferredPaItem(record) && !conditionalPaItem(record) &&
