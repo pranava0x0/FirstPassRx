@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditDrugText, auditRowNames, inheritAuditForms, auditFormsCompatible, auditMatchConfidence, claimedReferences, narrowByReference, listedReference,
   onlyFillerAdded, insulinMarks, deliveryOf, swallowedTabletOnly, oralGranules, looseCore, formlessRowAnswers, headingForm, chewableOnly, strengthsFor, listsImmediate, openExtendedRelease,
-  saltConflict, genericPickName, namedBrand, authorizedGeneric, marksAuthorizedGeneric, narrowByAuthorizedGeneric } from './audit-names.mjs'
+  saltConflict, genericPickName, namedBrand, authorizedGeneric, isAuthorizedGenericOf, narrowByAuthorizedGeneric } from './audit-names.mjs'
 import { AGE_RE, QTY_RE, rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides, stateRequiresMore, openClassNonPreferred, genericRowForBrand, ownClaimText } from './audit-row-facts.mjs'
 import { readerSignatures, rowCacheProblems } from './source-registry.mjs'
 
@@ -477,7 +477,7 @@ function runCheck(args) {
   const authorized = authorizedGeneric(args.drug)
   if (authorized) {
     const read = checkName({ ...args, drug: authorized.drug, authorized })
-    if (read.matched.length && read.matched.every((m) => marksAuthorizedGeneric(m.raw))) return { ...read, drug: args.drug }
+    if (read.matched.length && read.matched.every((m) => isAuthorizedGenericOf(m.raw, authorized.brand))) return { ...read, drug: args.drug }
   }
   return checkName(args)
 }

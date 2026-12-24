@@ -276,6 +276,11 @@ test('an authorized-generic claim reads the (AG) row of that brand', () => {
     // no (AG) row on the list: read as written, and the brand row contradicts the PA claim
     { drug, note: 'PA required', rows: [brand], status: 'FLAG_MISMATCH' },
   ], layout)
+  // another brand's (AG) row certifies nothing: the claimed brand's own row is read as written
+  expect([
+    { drug, note: 'PA required', rows: [brand, flovent.concat([['PA']])], status: 'FLAG_MISMATCH' },
+  ], layout)
+  assert.equal(authorizedGeneric('Fluticasone (Flovent Diskus authorized generic)').brand, 'Flovent Diskus')
   assert.deepEqual(authorizedGeneric('venlafaxine ER authorized generic tablet'), { drug: 'venlafaxine ER tablet', brand: null })
   assert.equal(authorizedGeneric('venlafaxine ER tablet'), null)
   assert.equal(authorizedGeneric('venlafaxine ER (AG) tablet'), null)

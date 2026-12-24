@@ -299,16 +299,19 @@ export const marksAuthorizedGeneric = (text) => AUTHORIZED_WORDS.test(text ?? ''
  */
 export function authorizedGeneric(drug) {
   if (!AUTHORIZED_WORDS.test(drug ?? '') || /\b(?:other than|not|except)(?: the| an)? authori[sz]ed/i.test(drug)) return null
-  const brand = /\(\s*(?!AG\))([A-Z][A-Za-z -]+?)\s*\)/.exec(drug)?.[1] ?? null
-  return { drug: drug.replace(new RegExp(AUTHORIZED_WORDS, 'gi'), ' ').replace(/\s+/g, ' ').trim(), brand }
+  // Read the brand once the words are gone: "(Concerta authorized generic)" copies Concerta.
+  const plain = drug.replace(new RegExp(AUTHORIZED_WORDS, 'gi'), ' ').replace(/\s+/g, ' ').replace(/\s+\)/g, ')').trim()
+  const brand = /\(\s*(?!AG\))([A-Z][A-Za-z -]+?)\s*\)/.exec(plain)?.[1] ?? null
+  return { drug: plain, brand }
 }
 
-/** Only the rows marked (AG), and of those the ones naming the claimed brand; unchanged when none is. */
+/** Whether a row is marked (AG) and, when the claim names a brand, names that brand. */
+export const isAuthorizedGenericOf = (text, brand) =>
+  marksAuthorizedGeneric(text) && (!brand || text.toLowerCase().includes(brand.toLowerCase()))
+
+/** Only the (AG) rows of the claimed brand; unchanged when none is, so another brand's AG row decides nothing. */
 export function narrowByAuthorizedGeneric(match, brand) {
-  const rows = (keep) => Object.fromEntries(Object.entries(match).map(([tier, list]) => [tier, list.filter((e) => keep(e.row.drug ?? ''))]))
-  const marked = rows(marksAuthorizedGeneric)
-  if (!Object.values(marked).some((list) => list.length)) return match
-  if (!brand) return marked
-  const branded = rows((drug) => marksAuthorizedGeneric(drug) && drug.toLowerCase().includes(brand.toLowerCase()))
-  return Object.values(branded).some((list) => list.length) ? branded : marked
+  const marked = Object.fromEntries(Object.entries(match).map(([tier, list]) =>
+    [tier, list.filter((e) => isAuthorizedGenericOf(e.row.drug ?? '', brand))]))
+  return Object.values(marked).some((list) => list.length) ? marked : match
 }
