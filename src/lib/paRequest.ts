@@ -242,6 +242,12 @@ export function statesAgeCeiling(note: string): boolean {
     .some((clause) => !NOT_A_COVERAGE_AGE.test(clause) && AGE_CEILING.test(clause))
 }
 
+/**
+ * Whether the only condition a note states is its own listing's age limit. A PA or step condition is often a rule
+ * for the whole class, which the other listings' notes need not repeat.
+ */
+export const onlyAgeLimited = (note: string | undefined): boolean => !!note && statedBarrier(note) === undefined && statesAgeCeiling(note)
+
 /** What the note asks for in PA, step or criteria words. */
 function statedBarrier(note: string): PaItem['outcome'] | undefined {
   if (ALT_NOT_COVERED.test(note)) return 'nonformulary'

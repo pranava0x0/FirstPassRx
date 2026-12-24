@@ -4,7 +4,7 @@ import aliases from '../data/generated/medication-aliases.json'
 import { medicationEntries, productKey } from './medicationEntries.mjs'
 import { buildMedMap, cellFor, payerType, type MedStatus, type PayerType } from './medicationMap'
 import { molecule } from './molecule'
-import { alternativeNeedsReview, coverageUnconfirmed } from './paRequest'
+import { alternativeNeedsReview, coverageUnconfirmed, onlyAgeLimited } from './paRequest'
 
 /**
  * One state across every plan and class we hold. Pure functions over loaded guides; the status of a
@@ -12,10 +12,11 @@ import { alternativeNeedsReview, coverageUnconfirmed } from './paRequest'
  */
 
 /** cellFor's answer for a plan's own pick, plus the two cases it folds into "unknown" that a state reader needs apart. */
-export type PickStatus = 'clear' | 'pa' | 'notCovered' | 'noAgent' | 'unconfirmed' | 'unknown'
+export type PickStatus = 'clear' | 'conditional' | 'pa' | 'notCovered' | 'noAgent' | 'unconfirmed' | 'unknown'
 
 export const PICK_STATUS_LABEL: Record<PickStatus, string> = {
   clear: 'No barrier',
+  conditional: 'Sign-off for some patients',
   pa: 'PA or step',
   notCovered: 'Not covered',
   noAgent: 'No agent listed',
@@ -26,6 +27,7 @@ export const PICK_STATUS_LABEL: Record<PickStatus, string> = {
 /** The MedStatus whose glyph and color each pick status borrows. */
 export const PICK_STATUS_MARK: Record<PickStatus, MedStatus> = {
   clear: 'preferred',
+  conditional: 'conditional',
   pa: 'pa',
   notCovered: 'nonformulary',
   noAgent: 'notListed',
@@ -36,7 +38,7 @@ export const PICK_STATUS_MARK: Record<PickStatus, MedStatus> = {
 const PICK_STATUS: Record<MedStatus, PickStatus> = {
   preferred: 'clear',
   alternative: 'clear',
-  conditional: 'pa',
+  conditional: 'conditional',
   pa: 'pa',
   nonformulary: 'notCovered',
   notListed: 'unconfirmed',
@@ -66,9 +68,11 @@ export interface PlanRow {
   documents: PlanDocument[]
   /** Newest capture date among the plan's guides. */
   capturedAt: string
-  /** Classes we hold for the plan. clear + barrier + noAgent + unconfirmed = classes. */
+  /** Classes we hold for the plan. clear + conditional + barrier + noAgent + unconfirmed = classes. */
   classes: number
   clear: number
+  /** The pick needs sign-off for some patients only, such as those outside an age range. */
+  conditional: number
   /** The pick needs PA or step, or is not covered. */
   barrier: number
   /** The part of `barrier` the plan does not cover. */
@@ -96,6 +100,7 @@ export function planRows(guides: readonly GuideView[]): PlanRow[] {
         capturedAt: guide.capturedAt,
         classes: 0,
         clear: 0,
+        conditional: 0,
         barrier: 0,
         notCovered: 0,
         noAgent: 0,
@@ -108,6 +113,7 @@ export function planRows(guides: readonly GuideView[]): PlanRow[] {
         const status = pickStatus(guide, guide.getRecord(payer.id, c.id))
         row.classes++
         if (status === 'clear') row.clear++
+        else if (status === 'conditional') row.conditional++
         else if (status === 'unconfirmed' || status === 'unknown') row.unconfirmed++
         else if (status === 'noAgent') row.noAgent++
         else row.barrier++
@@ -136,8 +142,8 @@ export interface ClassPlan {
 
 /**
  * Whether the plans agree on a class.
- *  - same:        every plan picks one product and it has no barrier on any of them
- *  - sameBarrier: every plan picks one product, with a barrier or no confirmed answer on some
+ *  - same:        every plan picks one product and it needs no sign-off on any of them
+ *  - sameBarrier: every plan picks one product, with a sign-off or no confirmed answer on some
  *  - sameDrug:    every plan picks one molecule, under more than one product or wording
  *  - someNone:    the plans that name a pick name one molecule; the others name none
  *  - differ:      the plans pick different molecules
@@ -156,8 +162,10 @@ export interface ClassSummary {
   molecules: number
   /** Plans that name no pick: no agent listed, or no confirmed record. */
   noPick: number
-  /** Plans whose own pick has no barrier. */
+  /** Plans whose own pick has no barrier, including those where only some patients need sign-off. */
   clearPlans: number
+  /** The part of clearPlans where some patients need sign-off. */
+  conditionalPlans: number
   clears: string[]
 }
 
@@ -198,7 +206,9 @@ export function productsClearingEveryPlan(guide: GuideView, classId: string): st
     // A pick behind a barrier beside a "clean" alternative usually means a class-wide rule the alternative's
     // note does not repeat (Texas Medicaid statins: a duplicate-therapy PA on every statin, stated only on the
     // pick). So the claim is made only when every plan's own pick is clear.
-    if (pickStatus(guide, record) !== 'clear') return []
+    // A pick held back only by its own age limit says nothing about the record's other listings. It does not clear itself.
+    const pick = pickStatus(guide, record)
+    if (pick !== 'clear' && !(pick === 'conditional' && onlyAgeLimited(record.preferredRestriction))) return []
     // Every listing of the product on this plan has to be clear: a plan that lists one strength freely and
     // another behind PA does not clear the product.
     const clear = new Map<string, boolean>()
@@ -206,7 +216,7 @@ export function productsClearingEveryPlan(guide: GuideView, classId: string): st
       const { label, kind } = entry
       const key = productKey(label, aliases)
       if (!key) continue
-      const ok = entry.kind === 'pick' ? pickStatus(guide, record) === 'clear' : entry.kind === 'alternative' && !noteStatesBarrier(record, record.alternatives?.[entry.index]?.note)
+      const ok = entry.kind === 'pick' ? pick === 'clear' : entry.kind === 'alternative' && !noteStatesBarrier(record, record.alternatives?.[entry.index]?.note)
       clear.set(key, (clear.get(key) ?? true) && ok)
       const spelled = names.get(key) ?? new Map<string, number>()
       spelled.set(nameOf(label), (spelled.get(nameOf(label)) ?? 0) + (kind === 'pick' ? 100 : 1))
@@ -223,13 +233,14 @@ export function productsClearingEveryPlan(guide: GuideView, classId: string): st
 function summarize(guide: GuideView, classId: string, plans: readonly ClassPlan[]): ClassSummary {
   const picks = new Set(plans.flatMap((p) => (p.key ? [p.key] : []))).size
   const noPick = plans.filter((p) => !p.key).length
-  const clearPlans = plans.filter((p) => p.status === 'clear').length
+  const conditionalPlans = plans.filter((p) => p.status === 'conditional').length
+  const clearPlans = plans.filter((p) => p.status === 'clear').length + conditionalPlans
   const molecules = new Set(plans.flatMap((p) => (p.molecule ? [p.molecule] : [])))
   const shared = picks === 1 && noPick === 0
   const kind = !picks
     ? 'none'
     : shared
-      ? clearPlans === plans.length
+      ? clearPlans === plans.length && !conditionalPlans
         ? 'same'
         : 'sameBarrier'
       : picks > 1 && molecules.size > 1
@@ -245,6 +256,7 @@ function summarize(guide: GuideView, classId: string, plans: readonly ClassPlan[
     molecules: molecules.size,
     noPick,
     clearPlans,
+    conditionalPlans,
     clears: kind === 'same' ? [] : productsClearingEveryPlan(guide, classId),
   }
 }
@@ -277,7 +289,10 @@ export interface TopDrugRow {
   drug: string
   claims: number
   entry: string
+  /** Plans with no barrier, including those where only some patients need sign-off. */
   clear: number
+  /** The part of `clear` where some patients need sign-off. */
+  conditional: number
   /** Plans whose record doesn't name the drug, or gives no confirmed answer: not a barrier. */
   unconfirmed: number
   plans: number
@@ -299,9 +314,12 @@ export function topDrugRows(rows: readonly (readonly [string, number, string | n
     if (!entry) return []
     const map = buildMedMap(entry, scopesFor(entry, guides), guides)
     if (!map.plans) return []
-    return [{ drug, claims, entry, clear: map.totals.preferred + map.totals.alternative, unconfirmed: map.totals.notListed + map.totals.unknown, plans: map.plans }]
+    return [{ drug, claims, entry, clear: map.totals.preferred + map.totals.alternative + map.totals.conditional, conditional: map.totals.conditional, unconfirmed: map.totals.notListed + map.totals.unknown, plans: map.plans }]
   })
 }
+
+/** The words that keep a "no barrier" count honest when some of those plans ask certain patients for sign-off. */
+export const someNeedSignOff = (n: number) => (n ? `, sign-off for some patients on ${n}` : '')
 
 export const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
 
@@ -322,14 +340,15 @@ export function summaryLine(s: ClassSummary, plans: number, complete: boolean): 
   const among = complete ? '' : `Of the ${count(plans, 'plan')} we have read for this condition: `
   const none = s.noPick ? ` ${count(s.noPick, 'plan')} ${s.noPick === 1 ? 'names' : 'name'} none.` : ''
   const varies = s.picks > 1 ? `; the product or the wording differs (${s.picks} listings)` : ''
-  const clear = `No barrier on ${s.clearPlans} of ${plans}.`
+  const some = someNeedSignOff(s.conditionalPlans)
+  const clear = `No barrier on ${s.clearPlans} of ${plans}${some}.`
   const lead =
     s.kind === 'none'
       ? complete
         ? 'No plan names a pick in this class.'
         : `${among}none names a pick in this class.`
       : s.kind === 'sameBarrier'
-        ? `${Every} ${verb('pick')} ${s.product}, with no barrier on ${s.clearPlans} of ${plans}.`
+        ? `${Every} ${verb('pick')} ${s.product}, with no barrier on ${s.clearPlans} of ${plans}${some}.`
         : s.kind === 'sameDrug'
           ? `${Every} ${verb('pick')} ${s.molecule}${varies}. ${clear}`
           : s.kind === 'someNone'

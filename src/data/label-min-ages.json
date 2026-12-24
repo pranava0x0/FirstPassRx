@@ -1,5 +1,5 @@
 {
-  "about": "Youngest age, in years, at which each product's FDA label (DailyMed) approves it, any indication; read 2026-12-23. adultsOnly: the label approves no pediatric use and states no age, so minAge is 18. match is a case-insensitive pattern for the listing's drug name.",
+  "about": "Youngest age, in years, at which each product's FDA label (DailyMed) approves it, in a routine indication; read 2026-12-23. An age that rests only on anthrax or plague, or on a use allowed only when benefits outweigh risks, is not counted; basis records each such choice. adultsOnly: the label approves no pediatric use and states no age, so minAge is 18. match is a case-insensitive pattern for the listing's drug name.",
   "products": [
     {
       "product": "atomoxetine",
@@ -712,18 +712,20 @@
     {
       "product": "ciprofloxacin",
       "match": "\\bciprofloxacin\\b",
-      "minAge": 0,
+      "minAge": 1,
       "setId": "acb03e72-ce94-58c5-e053-2a95a90a683a",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=acb03e72-ce94-58c5-e053-2a95a90a683a",
-      "quote": "pediatric patients from birth to 17 years of age, for inhalational anthrax (post-exposure)"
+      "quote": "indicated for the treatment of cUTI and pyelonephritis due to Escherichia coli in pediatric patients 1 to 17 years of age",
+      "basis": "Complicated urinary tract infection. Anthrax and plague uses from birth are not counted."
     },
     {
       "product": "levofloxacin",
       "match": "\\blevofloxacin\\b",
-      "minAge": 0.5,
+      "minAge": 18,
       "setId": "46a3c619-b2a3-3f28-e063-6394a90a2309",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46a3c619-b2a3-3f28-e063-6394a90a2309",
-      "quote": "pediatric patients 6 months of age and older, for inhalational anthrax (post-exposure)"
+      "quote": "indicated in adults (18 years of age and older) with infections caused by designated, susceptible bacteria",
+      "basis": "Routine indications are adult. Anthrax and plague uses from 6 months are not counted."
     },
     {
       "product": "moxifloxacin",
@@ -736,10 +738,11 @@
     {
       "product": "doxycycline",
       "match": "\\bdoxycycline\\b",
-      "minAge": 0,
+      "minAge": 8,
       "setId": "98bf51e7-01f8-e3f7-e053-2995a90a42f0",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98bf51e7-01f8-e3f7-e053-2995a90a42f0",
-      "quote": "use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions"
+      "quote": "use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions",
+      "basis": "Younger use is a benefit-risk exception."
     },
     {
       "product": "nitrofurantoin monohydrate/macrocrystals",
@@ -872,6 +875,24 @@
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4b0c1dd-aae9-4ca2-958c-71dbe5d0fab0",
       "quote": "Activella is not indicated for use in pediatric patients",
       "adultsOnly": true
+    },
+    {
+      "product": "minocycline",
+      "match": "\\bminocycline\\b",
+      "minAge": 8,
+      "setId": "9013ca48-15f2-43cd-a51d-91cf65c72a7c",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9013ca48-15f2-43cd-a51d-91cf65c72a7c",
+      "quote": "Minocycline is not recommended for the use in children below 8 years of age unless the expected benefits of therapy outweigh the risks",
+      "basis": "Younger use is a benefit-risk exception."
+    },
+    {
+      "product": "tetracycline",
+      "match": "\\btetracycline\\b",
+      "minAge": 8,
+      "setId": "32a409a0-fea6-411a-8218-c1c7df46d664",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32a409a0-fea6-411a-8218-c1c7df46d664",
+      "quote": "For pediatric patients above eight years of age",
+      "basis": "The labelled pediatric dose starts above 8."
     }
   ]
 }
