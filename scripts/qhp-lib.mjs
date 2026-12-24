@@ -127,6 +127,11 @@ export function fileVerdict(previous, head, now = new Date()) {
   return age > UNVERIFIABLE_DAYS ? 'expired' : 'unverifiable'
 }
 
+/** A redirect may end somewhere else, so the response's own address is checked too. */
+export function assertListedHost(finalUrl, url, hosts) {
+  if (!hosts.includes(new URL(finalUrl).host)) throw new Error(`${url} redirected to ${finalUrl}, a host not listed for this issuer`)
+}
+
 export const needsDownload = (verdict) => verdict === 'new' || verdict === 'changed' || verdict === 'expired'
 
 // ---------------------------------------------------------------------------------------------

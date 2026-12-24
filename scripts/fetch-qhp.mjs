@@ -12,7 +12,7 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSyn
 import { once } from 'node:events'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
-import { decodeJson, fileVerdict, needsDownload, readDrugs } from './qhp-lib.mjs'
+import { assertListedHost, decodeJson, fileVerdict, needsDownload, readDrugs } from './qhp-lib.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const UA = 'Mozilla/5.0 (compatible; data-fetch/1.0)'
@@ -46,7 +46,7 @@ async function head(url, hosts) {
 async function download(url, hosts, file, maxBytes) {
   const res = await request(url, hosts, { timeout: 900_000 })
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`)
-  if (!hosts.includes(new URL(res.url).host)) throw new Error(`${url} redirected to ${res.url}, a host not listed for this issuer`)
+  assertListedHost(res.url, url, hosts)
   const part = `${file}.part`
   const out = createWriteStream(part)
   const sha = createHash('sha256')
@@ -95,6 +95,7 @@ async function main() {
   for (const { indexUrl, hosts } of issuers) {
     const res = await request(indexUrl, hosts)
     if (!res.ok) throw new Error(`${indexUrl} -> HTTP ${res.status}`)
+    assertListedHost(res.url, indexUrl, hosts)
     const index = decodeJson(new Uint8Array(await res.arrayBuffer()))
     if (!Array.isArray(index.formulary_urls) || !index.formulary_urls.length) throw new Error(`${indexUrl}: no formulary_urls`)
     for (const url of index.formulary_urls) wanted.push({ url, hosts, indexUrl })
