@@ -6,6 +6,7 @@ import aliases from '../data/generated/medication-aliases.json'
 import topFile from '../data/generated/state-top-drugs.json'
 import type { Guide } from '../types/formulary'
 import { plansByKey, preferredLabel, productKey, topDrugEntry as topEntry } from './medicationEntries.mjs'
+import { productFindings } from './medicationLookup'
 import { statesPaRequired } from './paRequest'
 import { requiredBrand } from './requiredBrand'
 import { buildGuideView, guideOptions, loadGuideView } from './formulary'
@@ -480,19 +481,25 @@ describe('the Kaiser Mid-Atlantic bumetanide listing, marked medical benefit', (
   })
 })
 
-describe('a pen and a vial the plan treats differently (Illinois Medicaid insulin)', () => {
-  const statusOf = (drug: string) => {
-    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === 'il-diabetes')!)
-    return cellFor(g, g.getRecord('il-medicaid', 'insulin')!, 'insulin', drug).status
+describe('forms of one product the plan treats differently (Illinois Medicaid)', () => {
+  const read = (guideId: string, classId: string, drug: string) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === guideId)!)
+    const record = g.getRecord('il-medicaid', classId)!
+    return { map: cellFor(g, record, classId, drug).status, rows: productFindings(record, drug).map((f) => f.matched) }
   }
 
+  it('answers "Insulin Glargine-yfgn vial" with its PA row and the pen with its own', () => {
+    expect(read('il-diabetes', 'insulin', 'Insulin Glargine-yfgn vial')).toEqual({ map: 'pa', rows: ['Insulin Glargine-yfgn vial'] })
+    expect(read('il-diabetes', 'insulin', 'Insulin Glargine-yfgn pen')).toEqual({ map: 'alternative', rows: ['Insulin Glargine-yfgn pen'] })
+    expect(read('il-diabetes', 'insulin', 'Insulin glargine-yfgn').rows).toHaveLength(2)
+  })
+
   it.each([
-    ['Insulin glargine-yfgn vial', 'pa'],
-    ['Insulin glargine-yfgn pen', 'alternative'],
-    ['Insulin glargine-yfgn', 'alternative'],
-    ['Humulin R U-500 vial', 'unknown'],
-    ['Humulin R U-500 KwikPen', 'alternative'],
-  ])('reads %s as %s', (drug, status) => {
-    expect(statusOf(drug)).toBe(status)
+    ['il-diabetes', 'insulin', 'Humulin R U-500 vial', 'unknown'],
+    ['il-diabetes', 'insulin', 'Humulin R U-500 KwikPen', 'alternative'],
+    ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 6-day dose pack', 'alternative'],
+    ['il-oral-steroids', 'oral-corticosteroid', 'Dexamethasone 10-day dose pack', 'unknown'],
+  ])('%s %s: %s reads %s', (guideId, classId, drug, status) => {
+    expect(read(guideId, classId, drug).map).toBe(status)
   })
 })

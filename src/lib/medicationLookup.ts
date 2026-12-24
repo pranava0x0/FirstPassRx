@@ -135,6 +135,9 @@ function device(label: string): 'vial' | 'pen' | undefined {
   return vial === PEN.test(label) ? undefined : vial ? 'vial' : 'pen'
 }
 
+// Nor does the key tell a 6-day dose pack from a 10-day one: the count is stripped with the strengths.
+const days = (label: string): string[] => [...label.split(' · ')[0]!.matchAll(/(\d+)[- ]day\b/gi)].map((m) => m[1]!)
+
 // The key is regex work and labels repeat across thousands of records, so it is computed once per label.
 const keys = new Map<string, string>()
 export function labelKey(label: string): string {
@@ -154,10 +157,14 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   // When the request names a pen or a vial and the plan lists that one by name, the other's listing is not about
   // this request.
   const want = device(label)
-  const sameDevice = want && all.some((f) => device(f.matched) === want) ? all.filter((f) => (device(f.matched) ?? want) === want) : all
+  const byDevice = want && all.some((f) => device(f.matched) === want) ? all.filter((f) => (device(f.matched) ?? want) === want) : all
+  // The same for a pack's day count.
+  const count = days(label)
+  const shares = (f: { matched: string }) => days(f.matched).some((n) => count.includes(n))
+  const sameForm = byDevice.some(shares) ? byDevice.filter((f) => !days(f.matched).length || shares(f)) : byDevice
   const asked = strengths(label)
-  if (!asked.length) return sameDevice
-  return sameDevice.filter(f => {
+  if (!asked.length) return sameForm
+  return sameForm.filter(f => {
     const listed = strengths(f.matched)
     return !listed.length || listed.some(s => asked.some(a => {
       const epsilon = 1e-9 * Math.max(1, a.upper ?? a.amount, s.upper ?? s.amount)
