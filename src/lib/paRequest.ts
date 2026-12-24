@@ -229,8 +229,8 @@ const AGE_CEILING = new RegExp(
   ].join('|'),
   'i',
 )
-// An age band that sets a copay or a quantity, or speaks of another listing, limits no one's coverage.
-const NOT_A_COVERAGE_AGE = /\$0|\bcopay\b|\bcovered in full\b|\bcanisters?\b|\bquantity limit:? \d|\bnot used here\b|\bnot a\b.{0,30}?\bcovered benefit\b/i
+// An age band that sets a copay or a quantity, or speaks of another listing or form, limits no one's coverage here.
+const NOT_A_COVERAGE_AGE = /\$0|\bcopay\b|\bcovered in full\b|\bcanisters?\b|\bquantity limit:? \d|\bnot used here\b|\bnot a\b.{0,30}?\bcovered benefit\b|\bapplies to the (?:oral )?(?:suspension|solution|liquid|chewable)\b/i
 
 /** Whether a note caps the age the plan covers the listing at. */
 export function statesAgeCeiling(note: string): boolean {
