@@ -6,6 +6,7 @@ describe('an age ceiling with no PA word', () => {
     'CDL listed; covered only for members 21 years of age and younger (AL, p.153)',
     'Age limit: restricted to members 21 years of age and younger (AL, PDF p. 142)',
     'F, age restriction max 7 years (PDF p. 4)',
+    'Preferred, AGE (Max 20), OTC (p. 12)',
     'Preferred, no PA; age 6-18 (PDF page 9)',
     'Preferred; age 29 or younger and ICD-10 acne/psoriasis criteria (PDL p. 12)',
     'Preferred, no PA; covered for younger than age 19, Max 90-day supply per fill',
