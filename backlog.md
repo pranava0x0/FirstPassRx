@@ -57,8 +57,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Flags left from the new row readers (PR 57).** (2026-12-24) Illinois flag mismatches still to
   read: Meridian 31 (brand items filed as PA where the list prints NF "Use X": decide the outcome),
   CountyCare 16 (records say PA, the row shows none), BCBS Illinois commercial 9, Molina 5, BCBS
-  Community 3, Aetna Better Health 2. One is a record error found by reading: BCBS Illinois commercial
-  files Biktarvy as Tier 2 and pp.51-52 show Tier 3. Sentara flags are unreviewed. Aetna Better Health
+  Community 3, Aetna Better Health 2. Sentara flags are unreviewed. Aetna Better Health
   of Illinois's non-preferred PA rule is uncited. Settles: read each row, then fix the record or the
   reader. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
@@ -173,7 +172,20 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   in a request, or what CL asks of vancomycin. **Impact: low. Effort: low.**
 - **Illinois HFS reader — extraction DONE 2026-12-01; form/policy validation OPEN.** 5,771 rows, reviewed floor 4,617. Resolve publisher dosage-form codes and age/diagnosis exceptions before promoting claim verdicts; all rows currently require policy review. No clinical edits or new acceptances.
 - **Audit queues after the reader fixes** (medium; 2026-11-29) The brand-preferred matcher is fixed; review the remaining Ohio Medicaid findings (104 unresolved) and the Texas Medicaid queue. *Full text: archive.*
-- **UI acceptance gate before further states** (high; 2026-11-29) Most findings are fixed. Open: source review of gated-looking alternatives, other BOGL and quantity-only `pa` items, the all-state audit queues, grouped-label matching and more deterministic UAT ([uat.md](uat.md#2026-11-29-acceptance-audit)). New states were added after this was written. *Full text: archive.*
+- **UI acceptance gate before further states** (high; 2026-12-24) Alternatives that need sign-off, the
+  brand-required candidates, the two-drug listings with one shared rule and the worksheet branches were
+  handled 2026-12-24. The alternatives' notes and the other brand flags were not re-read against
+  their pages. Left:
+  (1) Row-audit queues. The latest reports on disk (2026-12-22/23, 28 jurisdictions) hold 1,938 flag
+  mismatches, 2,564 not found, 14,264 ambiguous, 1,436 skipped and 75 age-qualified checks. Virginia and
+  Illinois have their own items above. Settles: read one state's rows at a time, or make one reader or matcher fix
+  per class of finding.
+  (2) BCBS Illinois commercial files Evenity and the denosumab biosimilars as `pa`; its list prints
+  neither. Settles: the plan's medical policy, else "coverage not confirmed".
+  (3) 39 listings still name two drugs: combination products and "X and the other biosimilars (...)"
+  descriptions. Settles: decide whether the second kind expands to one listing per biosimilar.
+  (4) Exports at each device size need a browser pass; staff acceptance is its own item above.
+  *Full text: archive.*
 - **Build the QHP JSON and Part D PUF fetchers before adding states** (high; Impact high, Effort
   medium, Cost none). CMS publishes every Marketplace formulary as JSON (tier, PA, step, QL per RxCUI;
   108 issuer indexes for PY2026) and every Part D formulary as monthly flat files. Scripts turn

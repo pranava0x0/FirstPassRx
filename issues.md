@@ -2,6 +2,18 @@
 
 Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
 
+- **2026-12-24 · Result card gave no badge or request on a gated alternative · Fixed.** Code bug. The
+  card read only `paRequired`; the lookup and map views read each alternative's note. All three now ask
+  `alternativeRequest` in `paRequest.ts`. Tests: `PrescribeOptions.test.tsx`, `paRequest.test.ts`.
+
+- **2026-12-24 · Card asked for brand Reclast where the policy requires the generic · Fixed.** Data bug,
+  Meridian Illinois (CP.PHAR.59 p.2). Test: `requiredBrand.data.test.ts`.
+
+- **2026-12-24 · Stale or wrong brand-required flags · Fixed.** Data bugs: Molina Illinois called the
+  generic Advair Diskus free (October list p.47 says PA); NY Excellus insulin and two BCBS Texas cells
+  set the flag where the generic fills without PA; TennCare budesonide-formoterol lacked it; MassHealth
+  insulin asked for brand Humalog. No general test: each was read on the plan's page.
+
 - **2026-12-22 · Across-states entry renamed each time a state landed · Fixed.** Code bug.
   `split-formulary.mjs` named a product by its most-listed spelling, counted per record, so every
   new state that reused the UnitedHealthcare and Humana picks moved Dovato to a national list's

@@ -1,4 +1,4 @@
-import type { ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
+import type { AltItem, ClassMeta, FormularyRecord, PaItem, PayerMeta } from '../types/formulary'
 import { letterLawLines, type PaRules } from './paRules'
 
 /**
@@ -130,6 +130,9 @@ const ALT_TRIAL = /\btrial (?:and|or) failure\b|\b(?:failed )?trial\b[^.;]{0,60}
 function ownRequirementText(note: string): string {
   return note
     .replace(/\bstep-therapy\b/gi, 'step therapy')
+    // the drug a step starts with: "(step product for members over 25)", "on the Step Therapy list as an allowed
+    // first-step option" ask nothing of this listing
+    .replace(/\(step product\b[^)]*\)|\bstep therapy list\b[^;.]*?\ballowed first[- ]step\b[^;.,]*/gi, ' ')
     // "no PA unless previously treated" states a PA for those patients
     .replace(/\bno (?:PA|prior auth\w*) unless (?=previously\b)/gi, 'PA only if ')
     // "no PA when the diagnosis is met, otherwise PA" states a PA for everyone else
@@ -183,6 +186,34 @@ export function classWideRule(record: FormularyRecord): string | undefined {
 export function classWideConditionalRule(record: FormularyRecord): string | undefined {
   const text = record.preferredRestriction
   return text && CLASS_WIDE.test(text) && conditionalPaItem(record) && !preferredPaItem(record) ? text : undefined
+}
+
+export interface AlternativeRequest {
+  /** 'own': the listing's note states it. 'class': a rule for the whole class. 'some': only some patients. */
+  scope: 'own' | 'class' | 'some'
+  item: PaItem
+}
+
+/**
+ * The sign-off a listed alternative needs before the plan pays, from its own note or else from the rule the plan
+ * prints for the whole class. Undefined when neither applies. Every view that badges an alternative or offers a
+ * request on it asks here.
+ */
+export function alternativeRequest(record: FormularyRecord, alt: AltItem): AlternativeRequest | undefined {
+  const barrier = alternativeBarrier(alt.note)
+  const classRule = classWideRule(record)
+  const request = (scope: AlternativeRequest['scope'], outcome: PaItem['outcome'], reason: string, sourceIds: string[]) =>
+    ({ scope, item: { drug: alt.drug, outcome, reason, sourceIds } })
+  if (barrier) {
+    const some = !classRule && alternativeConditional(alt.note)
+    return request(some ? 'some' : 'own', barrier, alt.note!, alt.sourceIds)
+  }
+  if (classRule) {
+    const asks = preferredOutcome(record)
+    return request('class', asks === 'nonformulary' ? 'pa' : asks, classRule, record.restrictionSourceIds)
+  }
+  const someRule = classWideConditionalRule(record)
+  return someRule ? request('some', 'pa', someRule, record.restrictionSourceIds) : undefined
 }
 
 // A requirement tied to an age, a diagnosis or another drug: the clause names PA or step and a condition.

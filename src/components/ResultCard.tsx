@@ -212,7 +212,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                 ) : record.boglActive ? (
                   <li>
                     <b>Doctor:</b> write <strong>{displayName}</strong> on the prescription, not
-                    generic {genericBase} (the generic may need approval).
+                    generic {genericBase} (the generic may cost more or need approval).
                   </li>
                 ) : record.preferredRestriction && preferredNeedsPa(record) ? (
                   <li>
