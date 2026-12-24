@@ -425,20 +425,21 @@ export function PaRequest({
           <p className="pa-field__hint">
             Thresholds vary by plan; the plan’s own criteria above govern.
             {!guidance.sources.length ? ' Class-level summary of common payer requirements; no single plan policy is cited.' : null}
-            {guidance.sources.length ? (
-              <>
-                {' '}Based on:{' '}
-                {guidance.sources.slice(0, 2).map((url, i) => (
-                  <span key={url}>
-                    {i > 0 ? ' · ' : null}
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      {hostOf(url)} &#8599;
-                    </a>
-                  </span>
-                ))}
-              </>
-            ) : null}
           </p>
+          {guidance.sources.length ? (
+            <details>
+              <summary>Sources ({guidance.sources.length})</summary>
+              <ul>
+                {guidance.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.label} &#8599;
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </details>
       ) : null}
 
@@ -582,14 +583,6 @@ function StepRow({
       ) : null}
     </div>
   )
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '')
-  } catch {
-    return 'source'
-  }
 }
 
 /** Compact "Source: <label> ↗" line so routing numbers and criteria trace to the plan's document. */

@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
 
+/** A cited document, labelled by the payer or label it is. */
+export interface GuidanceSource {
+  url: string
+  label: string
+}
+
 /** What payer reviewers commonly look for in one drug class, plus a fictional sample. */
 export interface ClassGuidance {
   evidence: string[]
   renewal: string
   sampleRationale: string
   sampleTrial: string
-  sources: string[]
+  sources: GuidanceSource[]
 }
 
 type GuidanceFile = { meta: { captured_at: string; note: string }; classes: Record<string, ClassGuidance> }
