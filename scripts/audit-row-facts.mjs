@@ -114,8 +114,12 @@ const NAMES_STATE_LIST = /\b(?:Virginia|state|statewide) PDL\b/i
  * A managed-care plan's own list wins over the statewide list, and the record says where they differ
  * (AGENTS.md). So when every row from the plan's own documents agrees with the claim, a disagreeing
  * state row is expected, provided the record's text names the state list.
+ *
+ * Virginia's exception: managed-care plans use the state's authorization criteria for PDL drugs
+ * (docs/lessons/gathering.md), so a claim of no PA never outvotes a state row that requires one.
  */
-export function planListDecides(verdicts, text) {
+export function planListDecides(verdicts, text, expect) {
+  if (expect === 'covered-nopa' && verdicts.some((v) => STATE_LIST.test(v.url) && v.status !== 'OK')) return false
   const own = verdicts.filter((v) => !STATE_LIST.test(v.url))
   return own.length > 0 && own.length < verdicts.length && own.every((v) => v.status === 'OK') && NAMES_STATE_LIST.test(String(text ?? ''))
 }

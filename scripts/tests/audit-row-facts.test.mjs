@@ -91,4 +91,7 @@ test('the plan list decides only when it agrees and the record names the state l
   assert.equal(planListDecides([{ ...plan, status: 'FLAG_MISMATCH' }, state], note), false)
   assert.equal(planListDecides([state], note), false)
   assert.equal(planListDecides([plan], note), false)
+  // the state requires an authorization the claim leaves out; in Virginia the plan cannot drop it
+  assert.equal(planListDecides([plan, { ...state, status: 'FLAG_MISMATCH' }], note, 'covered-nopa'), false)
+  assert.equal(planListDecides([plan, { ...state, status: 'FLAG_MISMATCH' }], note, 'pa'), true)
 })
