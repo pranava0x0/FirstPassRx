@@ -43,10 +43,9 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
   Pimecrolimus prints twice, with and without PA (p.25), and tolterodine and fesoterodine print twice,
   one copy brand-only (p.34): a test claim settles each. **Impact: low to medium. Effort: low.**
-- **UnitedHealthcare code E read two ways.** (2026-12-23) The commercial list's footer limits prior
-  authorization for E drugs to Connecticut, New Jersey and New York (PDL p.46). 1,584 rows in 408
-  records outside those states still read E as PA; others read it as not covered. Settle on not covered
-  and move them together. **Impact: medium. Effort: low.**
+- **UnitedHealthcare inhaler cards that block a listed drug.** (2026-12-24) Anoro Ellipta and Atrovent HFA are Tier 3 with
+  a quantity limit and no PA (PDL p.48), yet the UnitedHealthcare commercial LAMA records file both as
+  `nonformulary`. **Impact: medium. Effort: low.**
 - **Flags left from the new row readers (PR 57).** (2026-12-22) Unreviewed BCBS Illinois and Sentara flags, Highmark skips 162 checks, 21 reader/matcher faults, Aetna Better Health of Illinois non-preferred PA rule uncited. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
 - **Audit skips and matcher faults after PR 57.** (2026-12-22) Still skipped: New York 729,
@@ -222,4 +221,4 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 Parked Low entries are in [the archive](docs/logs/backlog-archive.md). Add new ones here.
 
-- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Four exist: `fda-breyna.html`, `meridian-ace-inhibitors-source-2026-07-07.pdf`, `nm-medicaid-pdl-2026-07.pdf`, `state-ca-fc007fe870ad6572.html`. Add a check that lists files no id names. **Impact: low. Effort: low.**
+- **`storeDownload` leaves unnamed files in `sources/`.** (2026-12-23, low) When an id moves to another file (new bytes matching another id's file, or a move off a hash-suffixed name) the old file stays. Six such files were removed on 2026-12-24. Add a check that lists files no id names. **Impact: low. Effort: low.**
