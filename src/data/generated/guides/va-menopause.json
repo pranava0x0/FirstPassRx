@@ -48,7 +48,7 @@
       ],
       "productName": "Anthem HealthKeepers Plus — Cardinal Care Medicaid",
       "marketSegment": "medicaid-mco",
-      "formularyId": "VA Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-04-01; Anthem printable formulary eff. 2026-05-01)"
+      "formularyId": "Virginia Cardinal Care Formulary / DMAS Common Core Formulary (state PDL eff. 2026-10-01; Anthem printable formulary eff. 2026-11-01)"
     },
     {
       "id": "sentara-community",
@@ -361,13 +361,13 @@
       "accessed": "2026-12-23"
     },
     {
-      "id": "aetna-better-health-dmas-pdl-2026",
-      "label": "Virginia Preferred Drug List (PDL) / Common Core Formulary QuickList, effective April 1, 2026 (Vaginal / Oral Estrogens p.9)",
-      "publisher": "Virginia DMAS / Virginia Medicaid Pharmacy Services",
+      "id": "va-menopause-va-pdl-quicklist-2026-10-01",
+      "label": "Virginia's Medicaid PDL QuickList, 10/1/2026 (v2)",
+      "publisher": "Virginia Department of Medical Assistance Services (DMAS)",
       "type": "gov",
-      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDLquick-20260401.pdf",
-      "accessed": "2026-07-01",
-      "effectiveDate": "2026-04-01"
+      "url": "https://www.virginiamedicaidpharmacyservices.com/provider/external/medicaid/vamps/doc/en-us/VAmed-PDLquick-20261001-v2.pdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-23"
     }
   ],
   "glossary": [
@@ -493,20 +493,19 @@
         {
           "drug": "esterified estrogens",
           "outcome": "pa",
-          "reason": "Not listed in the PDL's estrogen section; a drug not listed on the Virginia PDL counts as not preferred and needs a service authorization (DMAS PDL QuickList 4/1/26)",
+          "reason": "Not printed in the closed oral estrogen class (Virginia PDL 10/1/2026, p.52); a drug not listed on the PDL counts as not preferred and needs a service authorization (DMAS QuickList 10/1/2026, p.10).",
           "sourceIds": [
             "va-menopause-va-pdl-criteria-2026-10-01",
-            "aetna-better-health-dmas-pdl-2026"
+            "va-menopause-va-pdl-quicklist-2026-10-01"
           ]
         }
       ],
       "stepTherapy": null,
       "tier": "Preferred on the Virginia PDL",
       "verification": "partial",
-      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGENS***', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document case-insensitive search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. No specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) - the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim, since the PDL line item does not itemize by strength for this product. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.]",
+      "verificationNote": "Fetched the PDF directly via curl with a browser User-Agent (fm.formularynavigator.com/FBO/4/Virginia_PDL_English.pdf, 200 OK, confirmed real 153-page PDF) and extracted full text with PyPDF2. Page 1 caption confirms 'VA Cardinal Care Formulary, Medicaid-Approved Preferred Drug List, Effective May 1, 2026'. Page 83, under '*ESTROGENS*' > '*ESTROGENS***', lists 'estradiol oral tablet' with a blank Notes column - clean covered, no PA/AL/QL. This is the only oral standalone-estrogen product on the entire PDL: a full-document case-insensitive search for 'premarin', 'conjugated estrogens', and 'esterified estrogens' returned zero matches anywhere in the 153 pages. No specific strength is printed for the oral tablet entry in this document (unlike the transdermal patch line, which lists a dose range) - the 0.5/1/2mg strength range in this record is a standard-practice inference, not read verbatim, since the PDL line item does not itemize by strength for this product. No class-wide step-therapy criterion or BOGL note appears near this section. [Audit 2026-12-23: the 10/1/2026 PDL update (DMAS bulletin) made oral/transdermal estrogens a closed class: brand Climara, Vivelle-Dot, Divigel, Evamist and Premarin are preferred; generic patches, Minivelle, Duavee and generic conjugated estrogens are not (UHC PDL pp.149-155, Aetna and Anthem exports, Sentara p.96)] [Audit 2026-12-23: PR 61 record review. pick re-cited from Anthem's list to the plan's own document; rows re-read from the plan's own document.] [Audit 2026-12-23: Virginia PDL citations moved from the 4/1/2026 edition to the 10/1/2026 v2 edition and read against its pages]",
       "sourceIds": [
-        "va-menopause-va-pdl-criteria-2026-10-01",
-        "aetna-better-health-dmas-pdl-2026"
+        "va-menopause-va-pdl-criteria-2026-10-01"
       ],
       "coverageSourceIds": [
         "va-menopause-va-pdl-criteria-2026-10-01"
