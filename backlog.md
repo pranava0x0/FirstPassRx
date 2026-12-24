@@ -123,6 +123,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   non-preferred drug keep filling it until April 2027. The FAQ address it gives returned 404, the
   "PDL FAQs" file linked from HCA's page is about provider enrollment, and the 1/1/2027 PDL prints no
   such rule. A readable HCA FAQ, or the pharmacy help desk (PDL p.1), would settle it.
+- **Kaiser Mid-Atlantic furosemide reads as covered on an MB row.** (2026-12-24, medium) The DC
+  and Maryland loop-diuretic records pick the tablet, and the list's only furosemide row is "1, 3"
+  marked MB (medical benefit) with no dosage form (PDF p.25), as hydralazine's is. The plan's
+  pharmacy benefit or a call settles both.
 - **Kaiser rivaroxaban picks stay partial** (low; 2026-12-22, re-read 2026-12-24). The Mid-Atlantic
   list updated 12/01/2026 still prints one "rivaroxaban 1, 2" line (p.16), and p.2 says strengths of
   one drug may sit on different tiers, so the 20 mg tier is not settled. NADAC 2026 (as of 2026-12-23)
