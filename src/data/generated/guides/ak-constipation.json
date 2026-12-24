@@ -520,7 +520,7 @@
         "sigShort": "25 mg daily on an empty stomach",
         "plainSig": "One tablet a day on an empty stomach, at least 1 hour before your first meal. Do not eat grapefruit."
       },
-      "preferredRestriction": "Prior authorization required (OFF on the PDL, PDF p.5); Alaska Medicaid requires the prescriber's documentation of medical necessity",
+      "preferredRestriction": "Prior authorization required: at least 1 prior therapy failed (Interim Prior Authorization List PDF p.4); OFF on the PDL (PDF p.5)",
       "boglActive": false,
       "boglNote": null,
       "tier": "Not preferred",
@@ -529,40 +529,52 @@
         {
           "drug": "Symproic (naldemedine)",
           "outcome": "pa",
-          "reason": "OFF on the PDL (PDF p.5): prior authorization with the prescriber's documentation of medical necessity",
+          "reason": "Prior authorization required (Interim Prior Authorization List PDF p.2); OFF on the PDL (PDF p.5)",
           "sourceIds": [
-            "ak-medicaid-pdl-2026-11"
+            "ak-medicaid-pdl-2026-11",
+            "ak-medicaid-interim-pa-list-2026-11",
+            "ak-7aac-120-130"
           ]
         },
         {
           "drug": "Relistor tablet (methylnaltrexone)",
           "outcome": "pa",
-          "reason": "OFF on the PDL (PDF p.5): prior authorization with the prescriber's documentation of medical necessity",
+          "reason": "Prior authorization required (Interim Prior Authorization List PDF p.1); OFF on the PDL (PDF p.5)",
           "sourceIds": [
-            "ak-medicaid-pdl-2026-11"
+            "ak-medicaid-pdl-2026-11",
+            "ak-medicaid-interim-pa-list-2026-11",
+            "ak-7aac-120-130"
           ]
         },
         {
           "drug": "Relistor injection (methylnaltrexone)",
           "outcome": "pa",
-          "reason": "OFF on the PDL (PDF p.5): prior authorization with the prescriber's documentation of medical necessity",
+          "reason": "Prior authorization required (Interim Prior Authorization List PDF p.1); OFF on the PDL (PDF p.5)",
           "sourceIds": [
-            "ak-medicaid-pdl-2026-11"
+            "ak-medicaid-pdl-2026-11",
+            "ak-medicaid-interim-pa-list-2026-11",
+            "ak-7aac-120-130"
           ]
         }
       ],
       "stepTherapy": null,
       "verification": "verified",
-      "verificationNote": "Read PDF p.4-5: Movantik, Relistor (tablet, syringe, vial) and Symproic are all OFF the PDL. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
+      "verificationNote": "Read PDF p.4-5: Movantik, Relistor (tablet, syringe, vial) and Symproic are all OFF the PDL. The Interim Prior Authorization List (updated 11/20/2026) names Relistor (p.1), Symproic (p.2) and Movantik (p.4, at least 1 failed prior therapy), and 7 AAC 120.130(a) requires prior authorization for a drug on that list. Dosing from the Movantik label (DailyMed set 28596788-b73f-4247-85fc-3105f51fff5a).",
       "sourceIds": [
         "ak-medicaid-pdl-2026-11",
+        "ak-medicaid-interim-pa-list-2026-11",
+        "ak-7aac-120-130",
         "dailymed-movantik"
       ],
       "coverageSourceIds": [
-        "ak-medicaid-pdl-2026-11"
+        "ak-medicaid-pdl-2026-11",
+        "ak-medicaid-interim-pa-list-2026-11",
+        "ak-7aac-120-130"
       ],
       "restrictionSourceIds": [
-        "ak-medicaid-pdl-2026-11"
+        "ak-medicaid-pdl-2026-11",
+        "ak-medicaid-interim-pa-list-2026-11",
+        "ak-7aac-120-130"
       ],
       "lastReviewed": "2026-12-23",
       "payerId": "ak-medicaid"
@@ -724,6 +736,22 @@
       "publisher": "U.S. National Library of Medicine (DailyMed)",
       "type": "fda",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c488fb7c-0a5b-487c-b452-996809d1cb99",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ak-medicaid-interim-pa-list-2026-11",
+      "label": "Alaska Medicaid Interim Prior Authorization List (last updated 11/20/2026)",
+      "publisher": "Alaska Department of Health",
+      "url": "https://health.alaska.gov/media/z3gluvzm/interim-prior-authorization-list-20261120.pdf",
+      "type": "gov",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ak-7aac-120-130",
+      "label": "7 AAC 120.130, interim and final prior authorization medication lists",
+      "publisher": "Alaska Administrative Code (Alaska State Legislature)",
+      "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.120.130&secEnd=7.120.130",
+      "type": "gov",
       "accessed": "2026-12-23"
     }
   ],
