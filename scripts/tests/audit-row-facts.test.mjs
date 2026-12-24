@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa } from '../audit-row-facts.mjs'
+import { rowFacts, claimsPaIn, claimsPaFlagIn, claimsStepIn, claimsAbsenceIn, claimsOnlyDoseLimitPa, claimsOnlyAgePa, planListDecides } from '../audit-row-facts.mjs'
 
 test('literal absence stays distinct from a nonformulary or nonpreferred designation', () => {
   for (const text of ['Not listed; mandatory generic substitution', 'Not printed for the tablet', 'Not on PDL', 'Absent from the formulary'])
@@ -75,4 +75,20 @@ test('an authorization asked only under an age is told apart from one asked of e
   assert.equal(claimsOnlyAgePa('Service authorization required under age 18 only (PDL p.31).'), true)
   assert.equal(claimsOnlyAgePa('Service authorization required for members under 18'), false)
   assert.equal(claimsOnlyAgePa('PA required under age 18 only; step therapy for adults'), false)
+})
+
+test('a $0-copay exception is not an authorization claim', () => {
+  assert.equal(claimsPaIn('no PA; $0 copay for PrEP through an exception when medically necessary'), false)
+  assert.equal(claimsPaIn('covered only through a formulary exception'), true)
+})
+
+test('the plan list decides only when it agrees and the record names the state list', () => {
+  const plan = { status: 'OK', url: 'https://plan.example/list.pdf' }
+  const state = { status: 'FLAG_MISMATCH', url: 'https://www.virginiamedicaidpharmacyservices.com/pdl.pdf' }
+  const note = 'No PA on the plan list. The Virginia PDL (p.1) differs.'
+  assert.equal(planListDecides([plan, state], note), true)
+  assert.equal(planListDecides([plan, state], 'No PA on the plan list.'), false)
+  assert.equal(planListDecides([{ ...plan, status: 'FLAG_MISMATCH' }, state], note), false)
+  assert.equal(planListDecides([state], note), false)
+  assert.equal(planListDecides([plan], note), false)
 })
