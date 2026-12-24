@@ -62,6 +62,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   of Illinois's non-preferred PA rule is uncited. Settles: read each row, then fix the record or the
   reader. **Impact: medium. Effort: medium.** *Full text: archive.*
 - **Cash leftovers from the PR 57 review.** (2026-12-23) Browser work on GoodRx: prices for the link-only `kerendia` and `exelon` slugs and the gout, leukotriene, MRA, dementia and glaucoma products listed in the full text. **Impact: medium. Effort: low.** *Full text: archive.*
+- **The audit reads a conditional pick as "no PA".** (2026-12-24) `in-adhd / in-medicaid /
+  stimulant-amph` is flagged because the pick needs PA only for members over 19 and the SUPDL heading
+  (p.29) says PA criteria must be met. Teach `audit-row-facts` to read `preferredPaConditional`.
+  **Impact: low. Effort: low.**
 - **Audit skips and matcher faults after PR 57.** (2026-12-24) Skips are lists with no row reader:
   Washington Medicaid 907 checks (the HCA list is xlsx), Michigan Medicaid 653, Medi-Cal Rx 508,
   Highmark 161 (search pages return no rows), and under 30 each elsewhere. A reader per list settles
