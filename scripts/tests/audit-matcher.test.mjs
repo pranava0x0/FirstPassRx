@@ -227,6 +227,8 @@ test('a glued trademark, a release after a comma, and dose or pack words do not 
   expect([
     { drug: 'Trulicity (dulaglutide) single-dose', rows: [['TrulicityTM']], status: 'OK' },
     { drug: 'Adalimumab-adbm pen and syringe kits', rows: [['adalimumab-adbm pen']], status: 'OK' },
+    // a dose after a comma is not a second drug, so another drug's "daily dose" kit cannot answer
+    { drug: 'Raloxifene 60 mg tablet, once daily', rows: [['raloxifene hcl oral tablet'], ['COMETRIQ (60 MG DAILY DOSE) ORAL KIT', ['PA']]], status: 'OK' },
     // the salt is not a second ingredient, so acetaminophen alone cannot answer for the combination
     { drug: 'Hydrocodone bitartrate and acetaminophen tablet', note: 'PA required', rows: [['hydrocodone-acetaminophen oral tablet', ['PA']], ['acetaminophen oral tablet']], status: 'OK' },
   ], 'fixture')
@@ -237,5 +239,11 @@ test('a strength range and a cut-off ingredient name still name the product', ()
     { drug: 'Quetiapine tablets 25 to 400 mg', rows: [['quetiapine oral tablet 100 mg, 25 mg, 400 mg']], status: 'OK' },
     { drug: 'Efavirenz-emtricitabine-tenofovir DF', rows: [['efavirenz-emtricitabin-tenofov df oral tablet']], status: 'OK' },
     { drug: 'Lansoprazole prescription capsule', rows: [['lansoprazole oral capsule']], status: 'OK' },
+    // two of three ingredients, another release or another drug is another product
+    { drug: 'Efavirenz-emtricitabine-tenofovir DF', rows: [['emtricitabin-tenofov df oral tablet']], status: 'NOT_FOUND' },
+    { drug: 'Quetiapine IR tablets 25 to 400 mg', rows: [['quetiapine er oral tablet 50 mg']], status: 'NOT_FOUND' },
+    { drug: 'Quetiapine tablets 25 to 400 mg', rows: [['olanzapine oral tablet 25 mg']], status: 'NOT_FOUND' },
+    // the word "strength" names no product, so an aspirin "low strength" row cannot answer for meloxicam
+    { drug: 'Meloxicam tablet (standard label strengths 7.5 mg and 15 mg)', rows: [['aspirin adult low strength tablet']], status: 'NOT_FOUND' },
   ], 'fixture')
 })
