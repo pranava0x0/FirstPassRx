@@ -15,6 +15,7 @@
 | California (CA) | 37 | 3 |
 | Colorado (CO) | 37 | 3 |
 | Connecticut (CT) | 32 | 1 |
+| Delaware (DE) | 31 | 3 |
 | District of Columbia (DC) | 37 | 4 |
 | Florida (FL) | 37 | 4 |
 | Georgia (GA) | 37 | 5 |
@@ -30,6 +31,7 @@
 | Minnesota (MN) | 37 | 3 |
 | Montana (MT) | 37 | 3 |
 | Nebraska (NE) | 37 | 3 |
+| New Hampshire (NH) | 31 | 3 |
 | New Mexico (NM) | 32 | 3 |
 | New York (NY) | 37 | 5 |
 | North Carolina (NC) | 37 | 4 |
@@ -38,6 +40,8 @@
 | South Carolina (SC) | 37 | 3 |
 | Tennessee (TN) | 37 | 4 |
 | Texas (TX) | 37 | 3 |
+| Utah (UT) | 31 | 3 |
+| Vermont (VT) | 31 | 3 |
 | Virginia (VA) | 37 | 9 |
 | Washington (WA) | 37 | 4 |
 | West Virginia (WV) | 37 | 3 |
@@ -96,6 +100,14 @@
 | Plan | Type | PBM | Topics | Published formulary (as of) |
 | --- | --- | --- | --- | --- |
 | Connecticut Medicaid (HUSKY Health) | medicaid-ffs | Gainwell Technologies (state-administered) | 32 | [Connecticut Medicaid Preferred Drug List, last updated 11/11/2026](https://www.ctdssmap.com/CTPortal/Portals/0/StaticContent/Publications/CT_PDL_medicaid.pdf) (eff. 2026-11-11) |
+
+## Delaware (DE)
+
+| Plan | Type | PBM | Topics | Published formulary (as of) |
+| --- | --- | --- | --- | --- |
+| Delaware Medicaid | medicaid-ffs | State-administered (DHSS) | 31 | [2026 Delaware Medicaid Preferred Drug List (PDL), effective 12/7/2026](https://medicaidpublications.dhss.delaware.gov/docs/Search?Command=Core_Download&EntryId=940) (eff. 2026-12-07) |
+| Humana Premier Rx Plan (Medicare Part D, national standalone PDP) | medicare-part-d | Humana Pharmacy Solutions | 31 | [Prescription Drug Guide - Humana Formulary - List of covered drugs or "Drug List" - Humana Premier Rx Plan (PDP), Formulary 26402](https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf) (eff. 2026-09-02) |
+| UnitedHealthcare (Commercial) | commercial-employer | OptumRx | 31 | [UnitedHealthcare 2026 Prescription Drug List (PDL)](https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf) (eff. 2026-01-01) |
 
 ## District of Columbia (DC)
 
@@ -235,6 +247,14 @@
 | Nebraska Medicaid | medicaid-ffs | Prime Therapeutics (state PDL vendor; site nebraska.fhsc.com) | 37 | [Nebraska Medicaid Preferred Drug List with Prior Authorization Criteria, December 2026 (updated 12/1/2026)](https://nebraska.fhsc.com/downloads/PDL/NE_PDL-20261201.pdf) (eff. 2026-12-01) |
 | UnitedHealthcare (Commercial) | commercial-employer | OptumRx | 37 | [UnitedHealthcare 2026 Prescription Drug List (PDL)](https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf) (eff. 2026-01-01) |
 
+## New Hampshire (NH)
+
+| Plan | Type | PBM | Topics | Published formulary (as of) |
+| --- | --- | --- | --- | --- |
+| Humana Premier Rx Plan (Medicare Part D, national standalone PDP) | medicare-part-d | Humana Pharmacy Solutions | 31 | [Prescription Drug Guide - Humana Formulary - List of covered drugs or "Drug List" - Humana Premier Rx Plan (PDP), Formulary 26402](https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf) (eff. 2026-09-02) |
+| New Hampshire Medicaid | medicaid-ffs | Prime Therapeutics (for NH DHHS) | 31 | [New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026](https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae) (eff. 2026-07-01) |
+| UnitedHealthcare (Commercial) | commercial-employer | OptumRx | 31 | [UnitedHealthcare 2026 Prescription Drug List (PDL)](https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf) (eff. 2026-01-01) |
+
 ## New Mexico (NM)
 
 | Plan | Type | PBM | Topics | Published formulary (as of) |
@@ -303,6 +323,22 @@
 | Blue Cross and Blue Shield of Texas (Commercial) | commercial-employer | Prime Therapeutics | 37 | [Performance Drug List, July 2026](https://www.bcbstx.com/tx/documents/rx-drugs/drug-lists/performance-tx-2026.pdf) (eff. 2026-07-01) |
 | Humana Premier Rx Plan (Medicare Part D, national standalone PDP) | medicare-part-d | Humana Pharmacy Solutions | 37 | [Prescription Drug Guide - Humana Formulary - List of covered drugs or "Drug List" - Humana Premier Rx Plan (PDP), Formulary 26402](https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf) (eff. 2026-08-01) |
 | Texas Medicaid Vendor Drug Program (Fee-for-Service, statewide PDL binding on all MCOs) | medicaid-ffs | Texas Health and Human Services Commission (HHSC) Vendor Drug Program | 37 | [Texas Medicaid Preferred Drug List (PDL) and Prior Authorization (PA) Criteria](https://www.txvendordrug.com/sites/default/files/docs/2026-0724-preferred-drug-list.pdf) (eff. 2026-07-24) |
+
+## Utah (UT)
+
+| Plan | Type | PBM | Topics | Published formulary (as of) |
+| --- | --- | --- | --- | --- |
+| Humana Premier Rx Plan (Medicare Part D, national standalone PDP) | medicare-part-d | Humana Pharmacy Solutions | 31 | [Prescription Drug Guide - Humana Formulary - List of covered drugs or "Drug List" - Humana Premier Rx Plan (PDP), Formulary 26402](https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf) (eff. 2026-09-02) |
+| UnitedHealthcare (Commercial) | commercial-employer | OptumRx | 31 | [UnitedHealthcare 2026 Prescription Drug List (PDL)](https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf) (eff. 2026-01-01) |
+| Utah Medicaid | medicaid-ffs | State-administered (Utah DHHS, Division of Integrated Healthcare) | 31 | [Utah Medicaid Fee-for-Service Preferred Drug List, effective December 1, 2026](https://medicaid-documents.dhhs.utah.gov/pharmacy%2FPDL%2Ffiles%2FUtah+Medicaid+PDL+%2812-01-26%29.pdf) (eff. 2026-12-01) |
+
+## Vermont (VT)
+
+| Plan | Type | PBM | Topics | Published formulary (as of) |
+| --- | --- | --- | --- | --- |
+| Humana Premier Rx Plan (Medicare Part D, national standalone PDP) | medicare-part-d | Humana Pharmacy Solutions | 31 | [Prescription Drug Guide - Humana Formulary - List of covered drugs or "Drug List" - Humana Premier Rx Plan (PDP), Formulary 26402](https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf) (eff. 2026-09-02) |
+| UnitedHealthcare (Commercial) | commercial-employer | OptumRx | 31 | [UnitedHealthcare 2026 Prescription Drug List (PDL)](https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf) (eff. 2026-01-01) |
+| Vermont Medicaid | medicaid-ffs | Department of Vermont Health Access (DVHA) | 31 | [Vermont Preferred Drug List and Drugs Requiring Prior Authorization (includes clinical criteria), November 13, 2026](https://dvha.vermont.gov/sites/dvha/files/documents/Vermont-PDL-20261113.pdf) (eff. 2026-11-13) |
 
 ## Virginia (VA)
 
