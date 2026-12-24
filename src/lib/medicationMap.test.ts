@@ -479,3 +479,20 @@ describe('the Kaiser Mid-Atlantic bumetanide listing, marked medical benefit', (
     expect(cellFor(g, record, record.classId, 'Bumetanide').status).toBe('unknown')
   })
 })
+
+describe('a pen and a vial the plan treats differently (Illinois Medicaid insulin)', () => {
+  const statusOf = (drug: string) => {
+    const g = buildGuideView((formulary as unknown as { guides: Guide[] }).guides.find((x) => x.id === 'il-diabetes')!)
+    return cellFor(g, g.getRecord('il-medicaid', 'insulin')!, 'insulin', drug).status
+  }
+
+  it.each([
+    ['Insulin glargine-yfgn vial', 'pa'],
+    ['Insulin glargine-yfgn pen', 'alternative'],
+    ['Insulin glargine-yfgn', 'alternative'],
+    ['Humulin R U-500 vial', 'unknown'],
+    ['Humulin R U-500 KwikPen', 'alternative'],
+  ])('reads %s as %s', (drug, status) => {
+    expect(statusOf(drug)).toBe(status)
+  })
+})
