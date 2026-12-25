@@ -81,6 +81,20 @@ describe('preferredAlternatives behind PA', () => {
   })
 })
 
+describe('Vermont Medicaid, a TNF inhibitor that is not preferred', () => {
+  const vermont = (data as unknown as Formulary).guides.find((g) => g.id === 'vt-immunology')!.records
+    .find((r) => r.payerId === 'vt-medicaid' && r.classId === 'tnf-inhibitor')!
+  const cimzia = vermont.paRequired.find((p) => p.drug.startsWith('Cimzia'))!
+
+  it('offers the pick and the six preferred agents the record names for the trial list', () => {
+    const names = preferredAlternatives(vermont, cimzia).join(' | ')
+    for (const name of ['Cyltezo', 'Humira (adalimumab)', 'Adalimumab-fkjp', 'Simlandi', 'Enbrel', 'Avsola', 'Inflectra'])
+      expect(names).toContain(name)
+    expect(names).not.toContain('Simponi')
+    expect(emptyPaRequest(vermont, cimzia).steps.map((s) => s.drug)).toHaveLength(4)
+  })
+})
+
 describe('preferredAlternatives on a no-covered-option record', () => {
   // Codex review, PR 22: the reference drug was listed as a plan-preferred prerequisite.
   it('omits the reference-only agent', () => {
