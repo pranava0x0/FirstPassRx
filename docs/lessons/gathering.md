@@ -202,3 +202,5 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   `preferredPaRequired`/`preferredPaConditional` and the restriction; one that binds a listing goes in its note.
   A class condition (New York Medicaid ADHD: PA under an age, or with an opioid) binds every preferred agent.
   Of 467 records with step text and a barrier-free pick, only those three bound it.
+
+- **2026-12-25: Never cap source collection by row count.** The gather template’s 15-row limit omitted an explicitly listed Nalfon exception row. Reconcile independent source row keys against canonical and generated output, record reasoned exclusions, and keep unresolved class collections partial. Matching emitted claims alone cannot prove completeness; see scripts/source-completeness.mjs and docs/data-integrity/.
