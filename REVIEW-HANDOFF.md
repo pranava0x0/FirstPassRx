@@ -31,3 +31,7 @@ The subsequent request authorizes a scoped safety-warning release and continued 
 ## Canonical reconciliation
 
 The two original commits (301b9f75 and 77fa9c0f) were applied without committing onto canonical burndown/rolling after Claude registries were idle and canonical HEAD was 67a44660. The original branch and old worktree remain preserved. Work now continues only in the canonical checkout, on existing PR #88. The unrelated PDF and Claude worktrees are untouched. This integration is an interim warning release; all remaining source restoration gates in docs/data-integrity/README.md stay open.
+
+## Follow-up source corrections and cleanup
+
+The original temporary worktree was removed normally after verifying its source changes were preserved in the canonical checkout, its original branch refs remained intact, and no process had open files there. Only canonical burndown/rolling is being edited. The bounded source patch restores the pinned Nalfon row with an incomplete-class marker, retains Minivelle’s supported brand listing while marking unresolved generic classification partial, and records five manifest sources lacking hash-pinned saved bytes as unavailable. See restorations.json for row keys and before/after evidence. These do not close the whole-dataset restoration or historical-key audit.
