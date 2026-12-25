@@ -162,13 +162,13 @@ export function productFindings(record: FormularyRecord, label: string): (Findin
   // A named strength belongs to that finding in every role and plan. If all of a plan's
   // named strengths differ from the request, return no findings (coverage remains unknown).
   // A listing with no named strength remains visible under the plan's own wording.
-  // When the request names a form and the plan lists that one by name, listings of other forms are not about
+  // When the request names a form, listings explicitly naming another form are not about
   // this request. The same for a day count or a ratio.
   const want = namedForm(label)
-  const byForm = want && all.some((f) => namedForm(f.matched) === want) ? all.filter((f) => (namedForm(f.matched) ?? want) === want) : all
+  const byForm = want ? all.filter((f) => (namedForm(f.matched) ?? want) === want) : all
   const count = variants(label)
   const shares = (f: { matched: string }) => variants(f.matched).some((n) => count.includes(n))
-  const sameForm = byForm.some(shares) ? byForm.filter((f) => !variants(f.matched).length || shares(f)) : byForm
+  const sameForm = count.length ? byForm.filter((f) => !variants(f.matched).length || shares(f)) : byForm
   const asked = strengths(label)
   if (!asked.length) return sameForm
   return sameForm.filter(f => {
