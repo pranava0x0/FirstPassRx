@@ -37,7 +37,7 @@ interface Row {
   request?: AlternativeRequest
 }
 
-const OUTCOME_WORDS = { pa: 'PA Required', step: 'Step Therapy', nonformulary: 'Nonformulary' } as const
+const OUTCOME_WORDS = { pa: 'PA required', step: 'Step therapy', nonformulary: 'Nonformulary' } as const
 /** The badge for an alternative that may need sign-off. A requirement that binds everyone is moved to the
  * blocked drugs, so an 'own' note here was read and left open (one strength, a "may apply", a plan design). */
 function requestTag({ scope, item }: AlternativeRequest): string {

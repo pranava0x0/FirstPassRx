@@ -38,3 +38,56 @@ describe('medication tile map fits a phone screen', () => {
     expect(css).toMatch(/prefers-reduced-motion:\s*reduce\)\s*\{\s*\.confetti\s*\{\s*display:\s*none/)
   })
 })
+
+// docs/runbooks/design.md, "Type": one scale, two weights, no capitals, mono only for a value the
+// user types or copies. Measured 2026-12-23 before these rules: 16 sizes and 20 uppercase rules.
+describe('type rules', () => {
+  const declarations = [...css.matchAll(/([a-z-]+)\s*:\s*([^;{}]+)[;}]/g)].map((m) => ({ prop: m[1]!, value: m[2]!.trim() }))
+
+  it('reads the stylesheet', () => {
+    expect(declarations.length).toBeGreaterThan(1000)
+  })
+
+  it('writes every font size as a scale token', () => {
+    const sizes = declarations.filter((d) => d.prop === 'font-size').map((d) => d.value)
+    const offScale = sizes.filter((v) => !/^var\(--fs-[1-6]\)$/.test(v))
+    // The wordmark and the map's star are the two sizes that scale with their container.
+    expect(offScale).toEqual(['clamp(30px, 7vw, 36px)', '.8em'])
+    const shorthand = declarations.filter((d) => d.prop === 'font' && d.value !== 'inherit').map((d) => d.value)
+    expect(shorthand.filter((v) => !/var\(--fs-[1-6]\)/.test(v))).toEqual(['600 clamp(9px,2.6vw,14px)/1 var(--font-sans)'])
+  })
+
+  // Regression 2026-12-25: the plan cards under "By medication" rendered their h3 at 18.72px.
+  it('sizes the medication card title from the scale', () => {
+    expect(rule('.med-card h3')).toMatch(/var\(--fs-4\)/)
+  })
+
+  it('uses two weights', () => {
+    const weights = new Set(declarations.filter((d) => d.prop === 'font-weight').map((d) => d.value))
+    for (const d of declarations) if (d.prop === 'font' && /^\d{3}\b/.test(d.value)) weights.add(d.value.slice(0, 3))
+    expect([...weights].sort()).toEqual(['400', '600'])
+  })
+
+  // An <h4> with no rule of its own took the browser's 700 ("What to do next", "Sources").
+  it('overrides the browser bold on headings and bold text', () => {
+    expect(css).toMatch(/h1,\s*h2,\s*h3,\s*h4,\s*h5,\s*h6,\s*b,\s*strong\s*\{\s*font-weight:\s*600/)
+  })
+
+  it('has no capitals and no letter-spacing', () => {
+    const upper = declarations.filter((d) => d.prop === 'text-transform' && d.value === 'uppercase')
+    // .panel-cite::first-letter capitalises "source"; that is one letter, not a label in capitals.
+    expect(upper.length).toBe(1)
+    expect(css).toMatch(/\.panel-cite::first-letter\s*\{\s*text-transform:\s*uppercase/)
+    expect(declarations.filter((d) => d.prop === 'letter-spacing')).toEqual([])
+  })
+
+  it('keeps mono to values the user types or copies', () => {
+    const mono = [...css.matchAll(/(?:^|\n)([^{}\n]+?)\s*\{[^}]*font-family:\s*var\(--font-mono\)/g)].map((m) => m[1]!.trim())
+    expect(mono.sort()).toEqual(['.appeal-panel__field', '.mono', '.pa-builder__send-line', '.sig__field'])
+  })
+
+  it('gives every expander the one shared look', () => {
+    expect(rule('summary')).toMatch(/color:\s*var\(--accent-deep\)/)
+    expect(css).toMatch(/summary::before\s*\{\s*content:\s*"▸"/)
+  })
+})
