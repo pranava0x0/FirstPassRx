@@ -48,7 +48,20 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Outcome-row leftovers.** (2026-12-23, low) West Virginia "appeal only" rows read as PA;
   CountyCare's 8 weight-loss rows read "coverage is not confirmed"; Pennsylvania PDL v16 and the
   step rules in its criteria documents were not compared.
-- **New states: finish the scaffolded five, then the scouted four.** (2026-12-22) 34 jurisdictions have guides (NM and CT landed 2026-12-23, without the dementia, glaucoma, gout, leukotriene and MRA topics). Left: VT (needs its own row reader); scouted UT, NH, ND, DE; blocked OK, SD, KS (in-app browser); not scouted NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D). Utah and Delaware MCO binding rules are in the full text. [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a state.** *Full text: archive.*
+- **New states: North Dakota, the blocked three, then the unscouted.** (2026-12-25) 38 jurisdictions have
+  guides; VT, UT, NH and DE landed with row readers, without the dementia, glaucoma, gout, leukotriene
+  and MRA topics. North Dakota's PDL answers 403 to scripts and loads in a browser
+  (https://ndmedicaid.acentra.com/ndpdl/): the owner saves the PDF into
+  `data-gathering/gap6-src/nd/pdl.pdf`, and the state is already in `state-sources.json`. Blocked: OK,
+  SD, KS. Not scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D).
+  [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a
+  state.** *Full text: archive.*
+- **Open questions from VT, UT, NH and DE.** (2026-12-25) Vermont prints no AB rating for its
+  brand-over-generic marks on Spiriva HandiHaler, Forteo, Vagifem and Myrbetriq. New Hampshire posts a
+  January 1, 2027 PDL that is not applied. Delaware: no FDA source was read for splitting denosumab 60
+  and 120 mg, contract amendments after 2024 were not checked, and the desvenlafaxine and clonazepam
+  0.25 mg rows are partial. Utah's lansoprazole ODT reads barrier-free for adults though the list limits
+  it to under 12 or a feeding tube. **Impact: low to medium. Effort: low.**
 - **Arizona open questions.** (2026-12-23) The 11/1/2026 Drug List does not settle these. A blank
   PA cell has no legend (p.1 covers only generic over brand and unlisted drugs), and PA for adults on
   antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
@@ -97,11 +110,11 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 - **Gap-topic review leftovers.** (2026-12-22) Source checks left for Kentucky latanoprost, Cigna's 2027 list, BCBSMA's guide, Anthem California donepezil, Highmark, Montana and Illinois PA rules, generic bimatoprost 0.03%. **Impact: low to medium.** *Full text: archive.*
 - **Validate the new medication lookup and PA worksheet with prescribing staff.** Needs the owner: five real prescribing staff. Script and record sheet: [prescriber-test-script.md](docs/research/pa-design/prescriber-test-script.md); acceptance gates: [docs/research/pa-design](docs/research/pa-design/README.md). *Full text: archive.*
 - **(medium, 2026-12-22) "By medication" naming: what is left is in the catalog code.** Data errors are fixed. Left in `medicationEntries.mjs`: tablet/capsule share `~po`, digits dropped from keys, strengths in some names, metformin IR/ER tie, three wrong joins (Ditropan, Adderall, Depo-Provera), Synjardy/XR; some combined labels stay unsplit. *Full text: archive.*
-- **Label-sig rows for picks the new states use.** (2026-12-22) Unmatched on landing, so they keep
-  the gatherer's sig: fluticasone propionate HFA, pantoprazole DR tablet, testosterone 1.62% pump
-  and Testim gel, ibandronate IV, lisdexamfetamine capsule, tirzepatide (weight), lebrikizumab,
-  atenolol tablet, and West Virginia's "Estradiol (transdermal patch)"-style spellings (rename or
-  add `\W+` rows). `node scripts/apply-label-sigs.mjs --dry-run`. **Impact: medium. Effort: low.**
+- **Label sigs still unmatched.** (2026-12-25) Estradiol rings have no label-sig row (PA, TX, OH, ME);
+  the estradiol picks in GA, WA and MI do not name one form and strength; Florida's fluticasone Diskus
+  and Georgia's 1% testosterone gel have no row. The estradiol tablet label describes cyclic dosing and
+  our row says daily: decide which to print. `node scripts/apply-label-sigs.mjs --dry-run`.
+  **Impact: low. Effort: low.**
 
 ## High
 

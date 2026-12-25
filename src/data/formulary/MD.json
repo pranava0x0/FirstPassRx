@@ -6265,42 +6265,21 @@
           "payerId": "medicare-partd",
           "classId": "ics",
           "preferredAgent": {
-            "inn": "fluticasone propionate",
-            "brand": null,
-            "genericAvailable": true,
-            "strength": "nasal suspension (representative form on this formulary)",
-            "sig": "Use as directed by prescriber for daily maintenance",
-            "sigShort": "fluticasone propionate nasal susp, per prescriber",
-            "plainSig": "Use once or twice a day as directed by your doctor for ongoing control"
+            "inn": "Fluticasone furoate",
+            "brand": "Arnuity Ellipta",
+            "genericAvailable": false,
+            "strength": "100 mcg",
+            "sig": "1 inhalation once daily (100 mcg; 200 mcg if severe), ages 12+; ages 5-11: 50 mcg once daily; rinse mouth after use (label).",
+            "sigShort": "1 inh QD",
+            "plainSig": "One breath from the inhaler once a day; rinse your mouth after."
           },
-          "preferredRestriction": null,
+          "preferredRestriction": "Quantity limit (formulary p. 91)",
           "boglActive": false,
           "boglNote": null,
           "alternatives": [
             {
-              "drug": "Arnuity Ellipta (Inhalation Aerosol Powder Breath Activated)",
-              "note": "Tier 3, QL -- covered brand inhaled ICS alternative, higher tier",
-              "sourceIds": [
-                "medicare-partd-inhalers-source-2026-07-07"
-              ]
-            },
-            {
               "drug": "Qvar RediHaler (Inhalation Aerosol Breath Activated)",
-              "note": "Tier 3, QL -- covered brand beclomethasone inhaled ICS alternative, higher tier",
-              "sourceIds": [
-                "medicare-partd-inhalers-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "Flunisolide (Nasal Solution)",
-              "note": "Tier 3, no PA -- covered generic nasal ICS alternative",
-              "sourceIds": [
-                "medicare-partd-inhalers-source-2026-07-07"
-              ]
-            },
-            {
-              "drug": "Mometasone Furoate (Nasal Suspension)",
-              "note": "Dispensing-limited (DL); still covered, not a true PA/step barrier -- a nasal (not inhaled) ICS route.",
+              "note": "Tier 3, quantity limit (formulary p. 91)",
               "sourceIds": [
                 "medicare-partd-inhalers-source-2026-07-07"
               ]
@@ -6317,9 +6296,9 @@
             }
           ],
           "stepTherapy": null,
-          "tier": "Tier 1 (generic nasal fluticasone propionate)",
+          "tier": "Tier 3 (brand)",
           "verification": "partial",
-          "verificationNote": "Fetched the AARP Medicare Rx Preferred from UHC (PDP) Complete Drug List (Formulary) 2026 PDF via curl (plain WebFetch 403'd; server-side curl with a browser User-Agent succeeded, HTTP 200, application/pdf), extracted full text locally with PyMuPDF. Cover page confirms Formulary ID 00026000, Last updated October 1, 2025. Read verbatim from the 'Anti-inflammatories, Inhaled Corticosteroids' subsection under 'Respiratory Tract/Pulmonary Agents' (PDF page 91, extracted lines ~12870-12893): 'Fluticasone Propionate (Nasal Suspension)' = Generic, Tier 1, no coverage-rule code (clean); 'Arnuity Ellipta' = Brand, Tier 3, QL; 'Budesonide (Inhalation Suspension)' = Generic, Tier 4, 'B/D,PA; DL'; 'Flunisolide (Nasal Solution)' = Generic, Tier 3, no code; 'Mometasone Furoate (Nasal Suspension)' = Generic, Tier 4, 'DL'; 'Qvar RediHaler' = Brand, Tier 3, QL. Note: this formulary's 'Inhaled Corticosteroids' subsection lists only nasal-suspension and a few inhaled-aerosol ICS monotherapy products -- classic maintenance inhaled ICS monotherapy products for asthma (e.g. fluticasone HFA/Flovent, budesonide DPI/Pulmicort Flexhaler, beclomethasone Qvar) are largely represented via Qvar RediHaler and Arnuity Ellipta (both brand, Tier 3) since standalone generic inhaled ICS options are limited in the current US market; fluticasone propionate nasal suspension is the only Tier-1 generic ICS product on this list and is used here as the plan's cheapest/most-preferred agent in the class, though clinicians would typically select Arnuity Ellipta or a combination ICS/LABA product (see icslaba class) for asthma maintenance. This is flagged as a partial inference for the choice of 'preferred' representative rather than a verbatim plan designation of 'preferred ICS' (the formulary does not label any drug as class-preferred; tier position is the only signal).",
+          "verificationNote": "Formulary p. 91, 'Anti-inflammatories, Inhaled Corticosteroids': Arnuity Ellipta and Qvar RediHaler are brand, Tier 3, QL. The same subsection prints nasal sprays (fluticasone propionate Tier 1, flunisolide, mometasone), which are not inhalers and are not listed here; budesonide inhalation suspension is Tier 4 with B/D PA. The formulary names no class-preferred drug, so the choice of Arnuity over Qvar is ours. Strength and sig are from the label. [Review 2026-12-25: the pick was fluticasone nasal suspension, filed as an inhaled steroid; replaced.]",
           "sourceIds": [
             "medicare-partd-inhalers-source-2026-07-07"
           ],
@@ -6329,7 +6308,7 @@
           "restrictionSourceIds": [
             "medicare-partd-inhalers-source-2026-07-07"
           ],
-          "lastReviewed": "2026-07-07"
+          "lastReviewed": "2026-12-25"
         },
         {
           "payerId": "medicare-partd",
