@@ -53,7 +53,7 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   and MRA topics. North Dakota's PDL answers 403 to scripts and loads in a browser
   (https://ndmedicaid.acentra.com/ndpdl/): the owner saves the PDF into
   `data-gathering/gap6-src/nd/pdl.pdf`, and the state is already in `state-sources.json`. Blocked: OK,
-  SD, KS. Not scouted: NV, OR, RI, WY, MS, IA, MO, HI, NJ; then PR and the territories (Part D).
+  SD, KS. Nevada scouted 2026-12-25 (one sPDL for FFS and every MCO, curl-fetchable, in `state-sources.json`; gather dir `data-gathering/nv-all-2026-12-25`). Mississippi's PDL page 404s and its uploads time out (524) to curl and the browser. Not scouted: OR, RI, WY, IA, MO, HI, NJ; then PR and the territories (Part D).
   [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a
   state.** *Full text: archive.*
 - **Open questions from VT, UT, NH and DE.** (2026-12-25) Vermont prints no AB rating for its
