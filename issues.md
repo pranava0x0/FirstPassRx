@@ -1,5 +1,7 @@
 # Issues
 
+- **2026-12-25 · Explicit product variants borrowed a different listing’s status · Fixed locally, pending review.** Code bug in `productFindings`: form and ratio/day-count filters ran only when an exact variant existed. A tablet-only listing could answer a capsule request; 55/14 could answer 113/14. Reject explicit mismatches even when no exact row exists, preserving unspecified listings. Four regression cases failed before the fix; lookup/map suites pass 117 tests. Full suite: 60 files, 14,930 tests pass. Browser verification remains unavailable.
+
 Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
 
 - **2026-12-24 · Texas lisinopril and tiotropium cards read "PA for some" from an edit's name · Fixed.**

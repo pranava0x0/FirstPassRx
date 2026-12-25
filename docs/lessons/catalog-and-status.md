@@ -126,3 +126,5 @@ Lessons from past work on FirstPassRx, moved here from CLAUDE.md on 2026-12-23. 
   flag (2026-12-24).** Where the plan's page shows the rule does cover the listing, take "no PA" out of its
   note. Concurrent-use, duplicate-therapy, age and day-supply rules need `preferredPaConditional` with
   `preferredPaRequired: false`, or every listing in the class reads "Class PA rule".
+
+- **2026-12-25: Variant filters must reject explicit mismatches even without an exact row.** `productFindings` previously applied form and ratio/day-count filtering only if another row matched the request. Keep a single-listing negative fixture plus its matching positive control; multi-variant fixtures alone hide the fallback.
