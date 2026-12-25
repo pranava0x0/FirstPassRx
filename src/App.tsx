@@ -315,6 +315,9 @@ function CoverageDesk() {
         </header>
 
         <main role="main">
+          <aside role="note" aria-label="Source completeness warning">
+            <p><strong>Source completeness review in progress.</strong> Some drug lists were truncated during collection. Listings and verification labels have not yet been audited against every source row. A missing drug, an empty list or a “no covered agent” result does not establish noncoverage. Confirm coverage, restrictions and alternatives in the plan’s original document.</p>
+          </aside>
           <nav className="lookup-nav" aria-label="Lookup method">
             <button aria-pressed={lane==='plan'} onClick={()=>{setLane('plan');setComparison(null)}}>By plan</button>
             <button aria-pressed={lane==='drug'} onClick={()=>{setVisitedLookup(true);setLane('drug');setComparison(null)}}>By medication</button>

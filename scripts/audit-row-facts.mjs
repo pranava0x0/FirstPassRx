@@ -75,7 +75,7 @@ function withoutSiblingStatement(clause) {
 }
 
 // "PA for both the brand (Evista) and generic (raloxifene) listings" speaks of the listed product too.
-const BOTH_VERSIONS = /\bboth\b[^;.]*\bbrand\b[^;.]*\band\b[^;.]*\bgeneric\b/i
+const BOTH_VERSIONS = /\b(?:PA|prior authorization) required,\s*generic and brand\b|\bboth\b[^;.]*(?:\bbrand\b[^;.]*\band\b[^;.]*\bgeneric\b|\bgeneric\b[^;.]*\band\b[^;.]*\bbrand\b)/i
 
 const dayAfter = (date) => {
   const [month, day, year] = date.split('/').map(Number)

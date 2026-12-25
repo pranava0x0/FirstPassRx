@@ -316,7 +316,7 @@ describe('FirstPassRx app', () => {
   it('surfaces the source-confidence state inline (verified vs partial)', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getByText(/Verified against/i)).toBeInTheDocument()
+    expect(screen.getByText(/Source cited; completeness review pending/i)).toBeInTheDocument()
     await switchGuide(user, /Maryland/i, /Menopause HT/i)
     expect(screen.getByText(/Partially verified/i)).toBeInTheDocument()
   })
@@ -742,4 +742,12 @@ describe('lazy lanes', () => {
     await user.click(screen.getByRole('button', { name: 'Across states' }))
     expect(await screen.findByRole('heading', { name: 'One medication, every state' }, { timeout: 30000 })).toBeVisible()
   })
+})
+
+
+it('shows source completeness uncertainty before lookup results', () => {
+  render(<App />)
+  const warning = screen.getByRole('note', { name: 'Source completeness warning' })
+  expect(warning).toHaveTextContent('Some drug lists were truncated')
+  expect(warning).toHaveTextContent('does not establish noncoverage')
 })
