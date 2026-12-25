@@ -1,0 +1,594 @@
+{
+  "id": "nh-oab",
+  "label": "NH · Overactive bladder",
+  "stateCode": "NH",
+  "region": "New Hampshire",
+  "topicId": "oab",
+  "topic": "Overactive bladder",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-24",
+  "capturedAt": "2026-12-24",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ],
+      "id": "nh-medicaid",
+      "name": "New Hampshire Medicaid",
+      "shortName": "NH Medicaid",
+      "aka": "NH DHHS fee-for-service Medicaid; NH Medicaid Care Management plans AmeriHealth Caritas NH, NH Healthy Families, WellSense",
+      "pbm": "Prime Therapeutics (for NH DHHS)",
+      "productName": "Fee-for-Service Medicaid Preferred Drug List",
+      "formularyId": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyUrl": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae"
+    },
+    {
+      "id": "uhc-nh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Prescription Drug List (PDL), UnitedHealthcare & affiliated companies",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v17, updated 10/01/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "oab-antimuscarinic",
+      "name": "Antimuscarinics for overactive bladder",
+      "shortName": "ANTIMUSC",
+      "plainName": "Bladder pill (oxybutynin type)",
+      "description": "Oxybutynin IR/ER/patch/gel, tolterodine IR/ER, solifenacin, darifenacin, trospium IR/ER, fesoterodine (Toviaz).",
+      "plainDescription": "A daily pill to calm an overactive bladder.",
+      "indication": "Overactive bladder",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "oab-beta3",
+      "name": "Beta-3 agonists for overactive bladder",
+      "shortName": "BETA-3",
+      "plainName": "Bladder pill (Myrbetriq type)",
+      "description": "Mirabegron (Myrbetriq, generic mirabegron ER) and vibegron (Gemtesa).",
+      "plainDescription": "A newer daily bladder pill with fewer dry-mouth and memory side effects.",
+      "indication": "Overactive bladder",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "oab-antimuscarinic",
+      "preferredAgent": {
+        "inn": "Oxybutynin chloride (immediate-release)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg (half a 5 mg tablet) two to three times daily (label).",
+        "sigShort": "5 mg BID-TID",
+        "plainSig": "One pill two or three times a day."
+      },
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Oxybutynin extended-release (generic for Ditropan XL)",
+          "note": "Preferred, PDL p. 38",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Solifenacin (generic for Vesicare)",
+          "note": "Preferred, PDL p. 38",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Tolterodine (generic for Detrol)",
+          "note": "Preferred, PDL p. 38",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Trospium (generic for Sanctura)",
+          "note": "Preferred, PDL p. 38",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Fesoterodine (generic for Toviaz)",
+          "note": "Preferred, PDL p. 38",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Darifenacin ER (generic for Enablex)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Oxybutynin 2.5 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Oxytrol (oxybutynin patch)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tolterodine ER (generic for Detrol LA)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Toviaz (fesoterodine)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Trospium ER (Sanctura XR)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Vesicare/LS (solifenacin)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 3 preferred products (PDL p. 38).",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 38 by column. The preferred line 'oxybutynin /ER (generic for Ditropan/XL)' covers immediate release. 5 mg is the label starting dose. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: raised to verified; outcomes set to PA.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "oab-beta3",
+      "preferredAgent": {
+        "inn": "Mirabegron ER",
+        "brand": "Myrbetriq",
+        "genericAvailable": true,
+        "strength": "25 mg",
+        "sig": "25 mg once daily; may increase to 50 mg after 4 to 8 weeks (label).",
+        "sigShort": "25 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "boglActive": true,
+      "boglNote": "The state prefers brand Myrbetriq over generic mirabegron ER (Brand Over Generic List, Oct 1, 2026).",
+      "tier": "Preferred",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Mirabegron ER (generic for Myrbetriq)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; the state prefers brand Myrbetriq (PDL p. 38; Brand Over Generic List, Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-bog-2026-10-01",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Gemtesa (vibegron)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Myrbetriq granules (mirabegron)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 38)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 3 preferred products (PDL p. 38).",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 38 by column and the Brand Over Generic List, which pairs preferred brand Myrbetriq with non-preferred generic mirabegron ER. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: brand-over-generic confirmed from the state list; raised to verified.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-bog-2026-10-01",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-bog-2026-10-01",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "oab-antimuscarinic",
+      "preferredAgent": {
+        "inn": "Oxybutynin chloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg immediate-release tablet",
+        "sig": "Immediate-release: 5 mg two to three times daily; max 5 mg four times daily. Frail elderly: start 2.5 mg (half a 5 mg tablet) two to three times daily (label).",
+        "sigShort": "5 mg BID-TID",
+        "plainSig": "One pill two or three times a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Oxybutynin chloride oral solution",
+          "note": "Tier 1, no PA/QL",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Oxybutynin chloride extended-release",
+          "note": "Tier 2, no PA/QL",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Solifenacin succinate",
+          "note": "Tier 2, no PA/QL",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tolterodine tartrate immediate-release",
+          "note": "Tier 3, no PA/QL",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Trospium chloride immediate-release",
+          "note": "Tier 3, no PA/QL",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL p.36 (Genitourinary Agents). Oxybutynin 5 mg IR tablet is Tier 1 with no flags; the 2.5 mg IR tablet is Tier 3 and is not used. Darifenacin and fesoterodine (Toviaz) do not appear on this PDL. Detrol, Ditropan XL, Vesicare, tolterodine ER and trospium ER are E-flagged and omitted. E symbol = may be excluded or subject to PA in certain states (PDL symbol key, p.5); not used as a covered alternative. [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-22",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "oab-beta3",
+      "preferredAgent": {
+        "inn": "Mirabegron",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "25 mg extended-release tablet",
+        "sig": "25 mg once daily; may increase to 50 mg after 4 to 8 weeks (label).",
+        "sigShort": "25 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": "Step therapy (ST) flagged; step criteria not printed on PDL (p.36)",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3",
+      "alternatives": [],
+      "paRequired": [
+        {
+          "drug": "Myrbetriq (mirabegron brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 36). Listed without E in this class: generic mirabegron ER (Tier 3, ST). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Gemtesa (vibegron)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 36). Listed without E in this class: generic mirabegron ER (Tier 3, ST). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read PDL p.36. Generic mirabegron ER is Tier 3 with ST flagged. Brand Myrbetriq and vibegron (Gemtesa) are coded E with no tier (p.36), so they may be excluded from coverage under the member's plan. Preferred pick is the generic as the lowest-barrier covered beta-3 option; the ST criteria are not printed. E symbol = may be excluded or subject to PA in certain states (PDL symbol key, p.5); not used as a covered alternative. [Sonnet check 2026-10-22: confirmed mirabegron ER Tier 3 + ST (p.36); Myrbetriq and Gemtesa show E only, no tier, so they sit no lower than the generic; added them to paRequired.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"extended-release (strength not printed)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-22",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "oab-antimuscarinic",
+      "preferredAgent": {
+        "inn": "Solifenacin succinate",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg tablet",
+        "sig": "5 mg once daily; may increase to 10 mg (label).",
+        "sigShort": "5 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2 (Generic)",
+      "alternatives": [
+        {
+          "drug": "Oxybutynin chloride 5 mg tablet",
+          "note": "Tier 2, no QL or PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Solifenacin succinate 10 mg tablet",
+          "note": "Tier 2; QL 30 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Oxybutynin chloride ER 5, 10, 15 mg tablet",
+          "note": "Tier 3; QL 60 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Fesoterodine ER 4 mg, 8 mg tablet",
+          "note": "Tier 3; QL 30 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tolterodine IR 1 mg, 2 mg tablet",
+          "note": "Tier 4; QL 60 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tolterodine ER 2 mg, 4 mg capsule",
+          "note": "Tier 4; QL 30 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Trospium 20 mg tablet",
+          "note": "Tier 4, no QL or PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Solifenacin 5 mg tablet read on page 60: Tier 2, QL 30 per 30 days, no PA. The daily dose fits the quantity limit. Oxybutynin 5 mg IR (Tier 2, no QL) is an equal-tier alternative. Darifenacin, Toviaz (brand) and oxybutynin patch or gel are not listed. [Sonnet check 2026-10-27: Re-read by x-coordinate on v17; pages, tiers and flags match.] [Reused: same national Humana Premier Rx PDP formulary (exported 2026-11-02)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-27",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "oab-beta3",
+      "preferredAgent": {
+        "inn": "Mirabegron",
+        "brand": "Myrbetriq",
+        "genericAvailable": true,
+        "strength": "25 mg extended-release tablet",
+        "sig": "25 mg once daily; may increase to 50 mg after 4 to 8 weeks (label).",
+        "sigShort": "25 mg QD",
+        "plainSig": "One pill a day."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3 (Preferred Brand)",
+      "alternatives": [
+        {
+          "drug": "Myrbetriq 8 mg/mL oral suspension, extended-release",
+          "note": "Tier 3; QL 300 per 30 days, no PA (page 60)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Myrbetriq 25 mg and 50 mg extended-release tablets read on page 60: Tier 3, QL 30 per 30 days, no PA. Generic mirabegron extended-release is not listed in this guide; genericAvailable is true from the product's approved generic status, not from this document. No brand-over-generic preference is printed, so boglActive is false. Gemtesa (vibegron) is not listed. [Sonnet check 2026-10-27: Re-read by x-coordinate on v17; pages, tiers and flags match.] [Reused: same national Humana Premier Rx PDP formulary (exported 2026-11-02)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-27",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "nh-medicaid-pdl-2026-07",
+      "label": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2019-08-01",
+      "label": "Notice of August 1, 2019: managed care plans follow the fee-for-service Preferred Drug List from September 1, 2019",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/60698/Notification%2008.01.2019%20PDL%20and%20Changes%20to%20Pharmacy%20Carve%20Out/16c2857e-e88d-79f7-c818-5fd8f75cd444",
+      "effectiveDate": "2019-09-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2026-10-01",
+      "label": "Notice of October 1, 2026: Preferred Drug List changes effective November 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51630/Notification%2010.01.2026%20-%20November%20PDL/29052d92-4524-6f77-7c5d-3c05f96c1223",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-bog-2026-10-01",
+      "label": "New Hampshire Medicaid Brand Over Generic List, October 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51633/Brand%20over%20Generic%20List%20-%20Effective%2010.1.2026/c8b59d07-152b-d098-b283-afff8cd70e30",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "uhc-oh-next11-2026-10",
+      "label": "2026 Prescription Drug List (PDL), UnitedHealthcare & affiliated companies",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-10-22"
+    },
+    {
+      "id": "humana-premier-rx-pdp-next11-2026-10",
+      "label": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v17, updated 10/01/2026)",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

@@ -173,7 +173,7 @@ const CLASS_WIDE = new RegExp(
     String.raw`\bclass[- ]wide\b|\bentire (?:therapeutic )?class\b`,
     // "applies to all drugs in this class", "every GLP-1/dual-agonist agent", "all antipsychotic use". Not
     // "all denosumab products": that is one molecule's products, and the class can list another drug.
-    String.raw`\b(?:all|every)\s+(?:[\w/-]+[ -]){0,2}(?:drugs?|agents?|medications?|use|claims)\b`,
+    String.raw`\b(?:all|every)\s+(?:[\w/-]+[ -]){0,2}(?:drugs?|agents?|medications?|use|claims|antipsychotics|antidepressants)\b`,
     // "Age limits apply to all products, preferred included"
     String.raw`\bapply to all products, preferred included\b`,
     // "every acute gepant and ditan on this plan needs PA", "all listed gepants need PA", "every ... line carries PA"

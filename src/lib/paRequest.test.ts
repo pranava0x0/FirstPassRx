@@ -81,6 +81,32 @@ describe('preferredAlternatives behind PA', () => {
   })
 })
 
+describe('Vermont Medicaid, a TNF inhibitor that is not preferred', () => {
+  const vermont = (data as unknown as Formulary).guides.find((g) => g.id === 'vt-immunology')!.records
+    .find((r) => r.payerId === 'vt-medicaid' && r.classId === 'tnf-inhibitor')!
+  const cimzia = vermont.paRequired.find((p) => p.drug.startsWith('Cimzia'))!
+
+  it('offers the pick and the six preferred agents the record names for the trial list', () => {
+    const names = preferredAlternatives(vermont, cimzia).join(' | ')
+    for (const name of ['Cyltezo', 'Humira (adalimumab)', 'Adalimumab-fkjp', 'Simlandi', 'Enbrel', 'Avsola', 'Inflectra'])
+      expect(names).toContain(name)
+    expect(names).not.toContain('Simponi')
+    expect(emptyPaRequest(vermont, cimzia).steps.map((s) => s.drug)).toHaveLength(4)
+  })
+})
+
+describe('Delaware Medicaid, CGRP antibodies under the two-agent footnote', () => {
+  it('asks for review on every one listed beside the pick', () => {
+    const record = (data as unknown as Formulary).guides.find((g) => g.id === 'de-migraine')!.records
+      .find((r) => r.payerId === 'de-medicaid' && r.classId === 'cgrp-preventive')!
+    const alternatives = record.alternatives ?? []
+    expect(alternatives.map((a) => a.drug).join(' ')).toContain('EMGALITY')
+    for (const alt of alternatives) expect(alternativeRequest(record, alt), alt.drug).toBeDefined()
+    const emgality = alternatives.find((a) => a.drug.includes('EMGALITY'))!
+    expect(alternativeRequest(record, emgality)).toMatchObject({ scope: 'own', item: { outcome: 'pa' } })
+  })
+})
+
 describe('preferredAlternatives on a no-covered-option record', () => {
   // Codex review, PR 22: the reference drug was listed as a plan-preferred prerequisite.
   it('omits the reference-only agent', () => {
@@ -673,6 +699,15 @@ describe('alternativeRequest', () => {
   it('keeps the class rule where "no PA" holds for some patients only', () => {
     for (const note of ['Preferred, no PA for members under 18', 'Preferred, no PA unless the dose is high'])
       expect(alternativeRequest(classWide, alt(note))?.scope, note).toBe('class')
+  })
+  it('reads a rule that names the class by its drugs (Delaware Medicaid, under 18 and under 6)', () => {
+    for (const rule of [
+      'PA required for all antipsychotics in patients under 18 years of age (PDL p. 18)',
+      'DMAP requires prior authorization for all antidepressants for patients under six years of age (PDL p. 17)',
+    ]) {
+      const conditional = { ...record, preferredRestriction: rule, preferredPaRequired: false, preferredPaConditional: true }
+      expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope, rule).toBe('some')
+    }
   })
   it('reads a conditional class rule as PA for some, "no PA" note or not', () => {
     const conditional = { ...classWide, preferredPaRequired: false, preferredPaConditional: true }

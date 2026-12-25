@@ -1,0 +1,1132 @@
+{
+  "id": "nh-inhalers",
+  "label": "NH · Inhalers",
+  "stateCode": "NH",
+  "region": "New Hampshire",
+  "topicId": "inhalers",
+  "topic": "Inhalers",
+  "classNoun": "Prescription type",
+  "unitNoun": "inhaler",
+  "tagline": "",
+  "dataStatus": "verified",
+  "lastUpdated": "2026-12-24",
+  "capturedAt": "2026-12-24",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ],
+      "id": "nh-medicaid",
+      "name": "New Hampshire Medicaid",
+      "shortName": "NH Medicaid",
+      "aka": "NH DHHS fee-for-service Medicaid; NH Medicaid Care Management plans AmeriHealth Caritas NH, NH Healthy Families, WellSense",
+      "pbm": "Prime Therapeutics (for NH DHHS)",
+      "productName": "Fee-for-Service Medicaid Preferred Drug List",
+      "formularyId": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyUrl": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae"
+    },
+    {
+      "id": "uhc-nh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402"
+    }
+  ],
+  "classes": [
+    {
+      "id": "saba",
+      "name": "SABA (Rescue)",
+      "shortName": "SABA",
+      "plainName": "Rescue inhaler",
+      "description": "Short-acting beta-agonist for acute bronchospasm; quick relief, not a controller.",
+      "plainDescription": "The inhaler you grab when you suddenly can't breathe. Works in minutes.",
+      "indication": "Asthma & COPD (rescue)",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "ics",
+      "name": "ICS (Maintenance)",
+      "shortName": "ICS",
+      "plainName": "Daily steroid controller",
+      "description": "Inhaled corticosteroid; the anti-inflammatory foundation of daily asthma control.",
+      "plainDescription": "A daily inhaler that calms airway inflammation so attacks happen less.",
+      "indication": "Asthma controller",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "icslaba",
+      "name": "ICS/LABA (Combo)",
+      "shortName": "ICS/LABA",
+      "plainName": "Daily combo controller",
+      "description": "Steroid + long-acting bronchodilator in one inhaler for moderate-to-severe asthma or COPD.",
+      "plainDescription": "A daily inhaler that combines the steroid with a long-acting opener.",
+      "indication": "Asthma & COPD maintenance",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "lama",
+      "name": "LAMA",
+      "shortName": "LAMA",
+      "plainName": "Long-acting opener (COPD)",
+      "description": "Long-acting muscarinic antagonist. FDA-indicated for COPD maintenance, not asthma monotherapy; not for rescue.",
+      "plainDescription": "A once-daily opener used mainly for COPD — not a rescue inhaler.",
+      "indication": "COPD only (FDA)",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "saba",
+      "preferredAgent": {
+        "inn": "Albuterol sulfate HFA",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "90 mcg/actuation HFA inhaler",
+        "sig": "2 puffs (90 mcg each) by mouth every 4 to 6 hours as needed for wheeze or shortness of breath; for exercise-induced bronchospasm, 2 puffs 15 to 30 minutes before exercise (label).",
+        "sigShort": "2 puffs q4-6h PRN",
+        "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
+      },
+      "preferredRestriction": "Quantity limit applies (PDL p. 52, ***).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Albuterol nebulizer solution (generic for Proventil/Ventolin neb)",
+          "note": "Preferred, PDL p. 52, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Levalbuterol (generic for Xopenex)",
+          "note": "Preferred, PDL p. 52, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "ProAir RespiClick",
+          "note": "Preferred, PDL p. 52, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Ventolin HFA (albuterol)",
+          "note": "Preferred brand, no PA; its albuterol HFA generic needs PA (PDL p. 52; Brand Over Generic List, Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-bog-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Xopenex HFA",
+          "note": "Preferred, generic available without PA (*), PDL p. 52",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Albuterol sulfate HFA (generic for Ventolin HFA)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 52)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Levalbuterol neb solution concentrate",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 52)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 1 preferred product (PDL p. 52).",
+      "verification": "verified",
+      "verificationNote": "Read on PDL p. 52 (short-acting beta adrenergics, inhalers/nebs). Column assigned by x-coordinate. Albuterol sulfate HFA appears in both columns, as generic for ProAir HFA/Proventil HFA (preferred) and as generic for Ventolin HFA (non-preferred). The Brand Over Generic List (Oct 1, 2026) explains it: brand Ventolin HFA is preferred over its own generic. Strength 90 mcg and the 2-puff sig are the label starting dose (the PDF prints no strength). Combo albuterol/ipratropium excluded from alternatives. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: resolved the two albuterol HFA rows with the Brand Over Generic List; PA outcome per the Oct 1 notice.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-bog-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "ics",
+      "preferredAgent": {
+        "inn": "Fluticasone propionate HFA",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "44 mcg/actuation HFA inhaler",
+        "sig": "88 mcg (2 puffs of the 44 mcg inhaler) by mouth twice daily if not already on an inhaled steroid (ages 4-11: 88 mcg twice daily); adults may step up to 880 mcg twice daily; rinse mouth after use (label).",
+        "sigShort": "2 puffs BID",
+        "plainSig": "Two puffs twice a day; rinse your mouth after."
+      },
+      "preferredRestriction": "Quantity limit applies (PDL p. 53, ***).",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Budesonide (generic for Pulmicort)",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Arnuity Ellipta",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Asmanex HFA",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Asmanex",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Pulmicort Flexhaler",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "QVAR RediHaler",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Alvesco",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Fluticasone furoate (generic for Arnuity Ellipta)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Pulmicort respules",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 1 preferred product (PDL p. 53).",
+      "verification": "verified",
+      "verificationNote": "Read on PDL p. 53. The preferred line is 'fluticasone (generic for Flovent Diskus and HFA)'; the HFA strength is the one that gives the label adult starting dose of 88 mcg twice daily (2 x 44 mcg). The PDF prints no strength or sig, so both come from the product label, not a cited document. Quantity limit is the *** marker on the section. Combination ICS/LABA products are in their own class. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: columns re-read on p. 53; strength and sig are label dosing, as in the other records.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "icslaba",
+      "preferredAgent": {
+        "inn": "Fluticasone propionate/salmeterol",
+        "brand": "Advair Diskus",
+        "genericAvailable": true,
+        "strength": "250/50 mcg inhalation powder",
+        "sig": "1 inhalation by mouth twice daily, about 12 hours apart (100/50, 250/50 or 500/50 mcg); rinse mouth after use (label).",
+        "sigShort": "1 inh BID",
+        "plainSig": "One breath from the inhaler twice a day; rinse your mouth after."
+      },
+      "preferredRestriction": "Quantity limit applies (PDL p. 53, ***).",
+      "boglActive": true,
+      "boglNote": "Brand Advair Diskus is preferred; fluticasone/salmeterol (generic for Advair Diskus) needs PA (PDL p. 53; Brand Over Generic List, Oct 1, 2026).",
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Advair HFA (fluticasone/salmeterol)",
+          "note": "Preferred brand, no PA, quantity limit; its generic needs PA (PDL p. 53; Brand Over Generic List, Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-bog-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Breo Ellipta (fluticasone furoate/vilanterol)",
+          "note": "Preferred brand, no PA, quantity limit; its generic needs PA (PDL p. 53; Brand Over Generic List, Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-bog-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Dulera",
+          "note": "Preferred, PDL p. 53, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Symbicort (budesonide/formoterol)",
+          "note": "Preferred brand, no PA, quantity limit; its generic needs PA (PDL p. 53; Brand Over Generic List, Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-bog-2026-10-01"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Fluticasone/salmeterol (generic for AirDuo RespiClick)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Fluticasone/salmeterol HFA (generic for Advair HFA)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Fluticasone/vilanterol (generic for Breo Ellipta)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Budesonide/formoterol fumarate (generic for Symbicort)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "AirDuo RespiClick",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 53)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 2 preferred products (PDL p. 53).",
+      "verification": "verified",
+      "verificationNote": "Read on PDL p. 53, ICS/LABA section. Advair Diskus is the most-prescribed brand here; the label starting strength 250/50 is used (the PDF prints no strength). The Brand Over Generic List (Oct 1, 2026) names Advair Diskus as preferred over fluticasone/salmeterol. Triple-therapy products (Trelegy Ellipta, Breztri) and the rescue combo Airsupra are not ICS/LABA and are left out. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: brand-over-generic confirmed on the state list.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-bog-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-bog-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "lama",
+      "preferredAgent": {
+        "inn": "Tiotropium bromide (HandiHaler)",
+        "brand": "Spiriva HandiHaler",
+        "genericAvailable": true,
+        "strength": "18 mcg inhalation capsule",
+        "sig": "Inhale the contents of 1 capsule (18 mcg) once daily, using 2 inhalations from the HandiHaler per capsule; do not swallow the capsules (label).",
+        "sigShort": "1 cap inh QD",
+        "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
+      },
+      "preferredRestriction": "Quantity limit applies (PDL p. 51, ***).",
+      "boglActive": true,
+      "boglNote": "Brand Spiriva HandiHaler is preferred; generic tiotropium needs PA (PDL p. 51; Brand Over Generic List, Oct 1, 2026).",
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Incruse Ellipta (umeclidinium)",
+          "note": "Preferred, PDL p. 51, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Spiriva Respimat (tiotropium)",
+          "note": "Preferred, PDL p. 51, quantity limit",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Tudorza Pressair (aclidinium)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 51)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Yupelri (revefenacin)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 51)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tiotropium (generic for Spiriva)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL p. 51)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 2 preferred products (PDL p. 51).",
+      "verification": "verified",
+      "verificationNote": "Read on PDL p. 51, COPD section (header marks *** quantity limits). Preferred pick is the HandiHaler brand because the printed tiotropium generic is non-preferred. Label starting strength used (the PDF prints none). Combination LAMA/LABA and LAMA/SAMA products (Anoro, Stiolto, Bevespi, Duaklir, Combivent) and roflumilast are not LAMA alone and are left out. Trial-and-failure is 2 preferred products on this section. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: set brand-over-generic for Spiriva HandiHaler from the state list.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-bog-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-bog-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "saba",
+      "preferredAgent": {
+        "inn": "albuterol sulfate",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "HFA aerosol solution 108 (90 base) mcg/actuation inhalation",
+        "sig": "2 puffs (90 mcg each) by mouth every 4 to 6 hours as needed for wheeze or shortness of breath; for exercise-induced bronchospasm, 2 puffs 15 to 30 minutes before exercise (label).",
+        "sigShort": "2 puffs q4-6h PRN",
+        "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
+      },
+      "preferredRestriction": "Quantity limit (QL) applies; no PA required for the generic HFA inhaler.",
+      "boglActive": false,
+      "boglNote": null,
+      "alternatives": [
+        {
+          "drug": "albuterol sulfate inhalation nebulization solution (0.083%, 0.63mg/3ml, 1.25mg/3ml)",
+          "note": "Tier 1, covered nebulizer solution, no PA",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "albuterol sulfate oral syrup 2mg/5ml",
+          "note": "Tier 1, covered oral liquid form",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "levalbuterol HCl inhalation (generic Xopenex)",
+          "note": "Tier 3, quantity limit, higher cost-share but covered",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ipratropium-albuterol (generic Combivent/DuoNeb)",
+          "note": "Tier 2, covered combination rescue agent",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "XOPENEX HFA (brand levalbuterol)",
+          "note": "Tier 3 with a quantity limit and no PA printed (PDL p.49).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "COMBIVENT RESPIMAT",
+          "note": "Tier 3 with a quantity limit and no PA printed (PDL p.48). Ipratropium with albuterol, not albuterol alone.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "PROVENTIL HFA (brand albuterol)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: generic albuterol HFA (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "VENTOLIN HFA (brand albuterol)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: generic albuterol HFA (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "tier": "Tier 1 (lowest member cost) for generic albuterol sulfate HFA",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 Prescription Drug List (PDL), effective January 1, 2026, page 48 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD section), and page 5 (Symbols key: E = may be excluded from coverage or subject to PA in CT, NJ, NY; PA = prior authorization required; QL = quantity limit). Confirmed: 'albuterol sulfate hfa aerosol solution 108 (90 base) mcg/act inhalation' is listed as Tier 2 with QL. PROVENTIL HFA and VENTOLIN HFA (brand equivalents) are both coded E, so they may be excluded from coverage under the member's plan. Levalbuterol hcl inhalation and LEVALBUTEROL HFA/XOPENEX HFA are Tier 3 with QL (covered but non-preferred, higher cost-share). Nebulizer solution and oral syrup forms of generic albuterol sulfate are confirmed Tier 1. Sig/dosing (2 puffs q4-6h PRN) is standard SABA rescue dosing per FDA label, not stated verbatim in the PDL (the PDL lists coverage/tier only, not directions for use) -- inferred from standard clinical practice, hence marking sig details as inferred within an overall verified coverage picture. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Audit 2026-12-24: Xopenex HFA (p.49) and Combivent Respimat (p.48) print Tier 3 with a quantity limit and no PA, so they are listed with the covered alternatives] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "ics",
+      "preferredAgent": {
+        "inn": "beclomethasone dipropionate",
+        "brand": "QVAR RediHaler",
+        "genericAvailable": false,
+        "strength": "40 mcg/actuation or 80 mcg/actuation inhalation aerosol",
+        "sig": "Inhale 1 puff (40 or 80 mcg) by mouth twice daily; rinse mouth after use. Adults not already on an inhaled steroid start at 40-80 mcg twice daily; max 320 mcg twice daily (label).",
+        "sigShort": "1 puff BID",
+        "plainSig": "One puff twice a day, every day, to control asthma. Rinse your mouth after. Not for sudden symptoms."
+      },
+      "preferredRestriction": "Quantity limit (QL) applies; no PA required.",
+      "boglActive": false,
+      "boglNote": null,
+      "alternatives": [
+        {
+          "drug": "budesonide inhalation (generic Pulmicort Flexhaler equivalent)",
+          "note": "Tier 2, quantity limit, covered generic alternative",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ARNUITY ELLIPTA (fluticasone furoate, brand, once-daily)",
+          "note": "Tier 1, quantity limit, covered as a preferred once-daily option",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "FLOVENT HFA (fluticasone propionate)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ASMANEX HFA (mometasone)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "PULMICORT SUSPENSION (budesonide nebulized)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: budesonide inhalation suspension (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "fluticasone propionate HFA (generic Flovent)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Arnuity Ellipta (Tier 1), Qvar RediHaler (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "tier": "Tier 1 (lowest member cost) for QVAR RediHaler and ARNUITY ELLIPTA",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 48-49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed on page 49: 'QVAR REDIHALER 1 QL' and 'ARNUITY ELLIPTA 1 QL' -- both Tier 1. Page 48: 'budesonide inhalation 2 QL' -- Tier 2. Page 48-49: 'FLOVENT HFA INHALATION AEROSOL 110 MCG/ACT, 220 MCG/ACT, 44 MCG/ACT E QL', 'ASMANEX HFA E QL', and 'PULMICORT SUSPENSION E QL' -- all marked with the 'E' symbol (per the page 5 key they may be excluded from coverage; the PA reading applies only in CT, NJ and NY). Sig (1-2 puffs BID) reflects standard QVAR RediHaler FDA labeling, not stated verbatim in the PDL itself -- inferred from the product's approved dosing, not read from this document. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "icslaba",
+      "preferredAgent": {
+        "inn": "budesonide-formoterol fumarate",
+        "brand": "Symbicort",
+        "genericAvailable": true,
+        "strength": "160/4.5 mcg/actuation inhaler",
+        "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
+        "sigShort": "2 puffs BID",
+        "plainSig": "Two puffs twice a day; rinse your mouth after."
+      },
+      "preferredRestriction": "No PA. Quantity limit; Refill and Save (p.49). The generic is coded E (p.48) and may be excluded under the member's plan.",
+      "boglActive": true,
+      "boglNote": "UnitedHealthcare codes generic budesonide-formoterol E (may be excluded under the member's plan), while brand Symbicort is Tier 3 (PDL pp.48-49).",
+      "alternatives": [
+        {
+          "drug": "BREO ELLIPTA (fluticasone furoate-vilanterol, brand, once-daily)",
+          "note": "Tier 3, quantity limit, Refill and Save eligible -- covered, non-preferred cost tier",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "TRELEGY ELLIPTA (fluticasone furoate-umeclidinium-vilanterol, triple therapy)",
+          "note": "Tier 3, quantity limit, Refill and Save eligible -- covered for COPD/asthma triple therapy",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BEVESPI AEROSPHERE (glycopyrrolate-formoterol, LAMA/LABA not ICS/LABA)",
+          "note": "Tier 2, quantity limit -- listed nearby in the section but is a LAMA/LABA combo, not ICS/LABA",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ADVAIR HFA (fluticasone-salmeterol, brand)",
+          "note": "Tier 3, QL; still covered, non-preferred cost tier.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "AIRSUPRA (albuterol-budesonide rescue combo)",
+          "note": "Tier 3, QL; still covered, no explicit step-therapy code -- higher cost-share than standard maintenance ICS/LABA.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "wixela inhub (generic Advair Diskus)",
+          "note": "Tier 3, QL; still covered, non-preferred cost tier.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "BREZTRI AEROSPHERE (budesonide-glycopyrrolate-formoterol, triple therapy)",
+          "note": "Tier 3, QL; still covered triple-therapy option at a higher cost tier.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "ADVAIR DISKUS (fluticasone-salmeterol, brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 47). Listed without E in this class: Wixela Inhub (Tier 3), Advair HFA (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "AIRDUO RESPICLICK (fluticasone-salmeterol, brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: fluticasone-salmeterol breath-activated powder (Tier 3), Wixela Inhub (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "DULERA (mometasone-formoterol, brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with ST, QL on the UnitedHealthcare list (PDL p. 48). Where the plan covers it and runs the Step Therapy program, step therapy applies (p. 6). Listed without E in this class: brand Symbicort (Tier 3), Breo Ellipta (Tier 3).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "fluticasone-salmeterol inhalation aerosol (generic Advair HFA)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Advair HFA (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "fluticasone furoate-vilanterol (generic Breo)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 48). Listed without E in this class: Breo Ellipta (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "budesonide-formoterol (generic Symbicort)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: the generic is coded E with QL on the UnitedHealthcare list (PDL p. 48). Prescribe brand Symbicort (Tier 3), or confirm the member's plan covers the generic.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": "DULERA carries step therapy (ST) on the PDL: the Step Therapy program asks for a more cost-effective medication first (p. 6).",
+      "tier": "Tier 3",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, pages 48-49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Page 48 confirms: 'budesonide-formoterol fumarate E QL, RS', 'ADVAIR DISKUS E QL', 'ADVAIR HFA 3 QL, RS', 'AIRDUO RESPICLICK E QL', 'AIRSUPRA 3 QL', 'BREO ELLIPTA 3 QL, RS', 'BREZTRI AEROSPHERE 3 QL, RS', 'DULERA E ST, QL', 'FLUTICASONE FUROATE-VILANTEROL E QL, RS', 'FLUTICASONE-SALMETEROL INHALATION AEROSOL E QL, RS', and the breath-activated powder form of fluticasone-salmeterol at Tier 3 QL/RS. Page 49 confirms 'SYMBICORT 3 QL, RS', 'TRELEGY ELLIPTA 3 QL, RS', and 'wixela inhub 3 QL, RS'. This class shows an unusual pattern where no ICS/LABA agent sits cleanly at Tier 1/2 without either code E (may be excluded under the member's plan) or Tier-3 placement -- verified directly from the tier/requirement columns as printed, not inferred. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"budesonide-formoterol fumarate inhalation aerosol (generic Symbicort strengths)\"); set to the label starting dose (scripts/data/label-strengths.json)] Reviewed 2026-12-24: the generic budesonide-formoterol row is coded E, so the default is brand Symbicort, as on the New York record. [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "lama",
+      "preferredAgent": {
+        "inn": "tiotropium bromide",
+        "brand": "Spiriva (HandiHaler / Respimat)",
+        "genericAvailable": true,
+        "strength": "18 mcg capsule for oral inhalation (HandiHaler)",
+        "sig": "Inhale the contents of 1 capsule (18 mcg) once daily, using 2 inhalations from the HandiHaler per capsule; do not swallow the capsules (label).",
+        "sigShort": "1 cap inh QD",
+        "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
+      },
+      "preferredRestriction": "SPIRIVA HANDIHALER and SPIRIVA RESPIMAT (brand) are both Tier 2 with a quantity limit (QL); the generic tiotropium bromide monohydrate is coded E and may be excluded under the member's plan, so the brand is the listed choice in this class.",
+      "boglActive": true,
+      "boglNote": "Generic tiotropium bromide monohydrate is coded E (may be excluded under the member's plan) while brand SPIRIVA (both forms) is Tier 2 -- the brand is covered more cleanly than its own generic on this list. The generic is the HandiHaler capsule only; Respimat has no generic.",
+      "alternatives": [
+        {
+          "drug": "STIOLTO RESPIMAT (tiotropium-olodaterol, LAMA/LABA combo)",
+          "note": "Tier 2, quantity limit -- covered combination option",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ANORO ELLIPTA (umeclidinium-vilanterol, brand LAMA/LABA)",
+          "note": "Tier 3 with a quantity limit and no PA printed (PDL p.48). A LAMA/LABA combination, not LAMA monotherapy.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "ATROVENT HFA (ipratropium, short-acting muscarinic, related class)",
+          "note": "Tier 3 with a quantity limit and no PA printed (PDL p.48). Ipratropium is short-acting, so it is not a long-acting muscarinic (LAMA).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "tiotropium bromide monohydrate (generic Spiriva)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: Spiriva HandiHaler (Tier 2), Spiriva Respimat (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "YUPELRI (revefenacin, nebulized LAMA)",
+          "outcome": "pa",
+          "reason": "Tier 4, marked PA and QL -- explicit prior authorization required for this nebulized LAMA",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "INCRUSE ELLIPTA / umeclidinium monotherapy",
+          "outcome": "nonformulary",
+          "reason": "Not printed on the UnitedHealthcare list (PDL pp. 48-49 show no Incruse or umeclidinium-only row), so it may not be covered under the member's plan. Listed for this class without E: Spiriva HandiHaler or Respimat (Tier 2).",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        },
+        {
+          "drug": "UMECLIDINIUM-VILANTEROL (generic Anoro Ellipta, LAMA/LABA combo)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: Stiolto Respimat (Tier 2), Bevespi Aerosphere (Tier 2). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-md-inhalers-source-2026-07-07"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "tier": "Tier 2 for brand SPIRIVA HANDIHALER/RESPIMAT",
+      "verification": "verified",
+      "verificationNote": "Read directly from the UnitedHealthcare 2026 PDL, effective January 1, 2026, page 49 (Respiratory Tract / Pulmonary Agents - Drugs for Asthma and COPD). Confirmed: 'SPIRIVA HANDIHALER 2 QL', 'SPIRIVA RESPIMAT 2 QL', 'STIOLTO RESPIMAT 2 QL', 'tiotropium bromide monohydrate E QL', 'UMECLIDINIUM-VILANTEROL E QL', 'YUPELRI 4 PA, QL'. Also confirmed from page 48: 'ANORO ELLIPTA 3 QL' and 'ATROVENT HFA 3 QL'. Note: LAMA is FDA-indicated for COPD maintenance, not asthma monotherapy, consistent with the task description; this PDL section groups asthma and COPD drugs together without a separate LAMA-only subheading, so class membership (LAMA vs LABA vs combo) was determined by drug identity (tiotropium, umeclidinium, revefenacin, glycopyrrolate) rather than a PDL section label. Sig/dosing reflects standard FDA-label directions for tiotropium, not stated verbatim in the PDL. [Reused: same national UHC commercial PDL as the MD guide (2026-10-21); outside CT/NJ/NY its 'E' symbol means may be excluded] [Reused: same national UHC commercial PDL in every state] [PR 28 review 2026-11-03: strength named only the HandiHaler capsule (the Respimat has no AB-rated generic, so the brand-over-generic flag applies to HandiHaler only).] [Audit 2026-12-23: the generic is the HandiHaler capsule, not Respimat] [Audit 2026-12-24: Anoro Ellipta and Atrovent HFA print Tier 3 with a quantity limit and no PA (p.48), so they are listed with the covered alternatives] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "coverageSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "restrictionSourceIds": [
+        "uhc-md-inhalers-source-2026-07-07"
+      ],
+      "lastReviewed": "2026-07-07",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "saba",
+      "preferredAgent": {
+        "inn": "Albuterol sulfate",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "90 mcg/actuation HFA inhaler",
+        "sig": "2 puffs (90 mcg each) by mouth every 4 to 6 hours as needed for wheeze or shortness of breath; for exercise-induced bronchospasm, 2 puffs 15 to 30 minutes before exercise (label).",
+        "sigShort": "2 puffs q4-6h PRN",
+        "plainSig": "Two puffs every 4 to 6 hours when needed for wheezing or short breath."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3",
+      "alternatives": [
+        {
+          "drug": "VENTOLIN HFA (albuterol) 90 mcg/actuation",
+          "note": "Brand; Tier 3, QL 36 per 30 days (page 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        },
+        {
+          "drug": "Albuterol sulfate 2.5 mg/3 mL nebulizer solution",
+          "note": "Tier 2, Part B vs Part D review (BvsD) (page 79)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 79 (generic albuterol HFA, Tier 3, QL 36 per 30 days, no PA/ST) and page 81 (VENTOLIN HFA, Tier 3, same QL). Both albuterol HFA lines carry the same tier and no restriction, so the document does not indicate a brand preference; boglActive set false. Sig is standard label dosing, not printed on the formulary. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "ics",
+      "preferredAgent": {
+        "inn": "Fluticasone furoate",
+        "brand": "ARNUITY ELLIPTA",
+        "genericAvailable": false,
+        "strength": "100 mcg/actuation (50 and 200 mcg also listed)",
+        "sig": "1 inhalation once daily (100 mcg; 200 mcg if severe), ages 12+; ages 5-11: 50 mcg once daily; rinse mouth after use (label).",
+        "sigShort": "1 inh QD",
+        "plainSig": "One breath from the inhaler once a day; rinse your mouth after."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, QL 30 per 30 days",
+      "alternatives": [
+        {
+          "drug": "Budesonide 0.25 mg/2 mL and 0.5 mg/2 mL nebulizer suspension (generic)",
+          "note": "Tier 4, Part B vs Part D review (BvsD) (page 80)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 80: ARNUITY ELLIPTA (fluticasone furoate) Tier 3, QL 30 per 30 days, no PA/ST. Budesonide nebulizer suspension (page 80) is Tier 4 and is the only other ICS-only line; fluticasone propionate HFA is not on this list (only the 50 mcg nasal spray, page 80, which is not an asthma ICS). Oral budesonide DR (page 74) is a GI product and excluded. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "icslaba",
+      "preferredAgent": {
+        "inn": "Budesonide-formoterol",
+        "brand": "SYMBICORT",
+        "genericAvailable": true,
+        "strength": "80-4.5 mcg/actuation HFA aerosol (160-4.5 mcg also listed)",
+        "sig": "2 inhalations by mouth twice daily (80/4.5 or 160/4.5 mcg); rinse mouth after use (label).",
+        "sigShort": "2 puffs BID",
+        "plainSig": "Two puffs twice a day; rinse your mouth after."
+      },
+      "preferredRestriction": "This list names only brand Symbicort, not generic budesonide-formoterol. Write Symbicort, or check the plan before switching.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, QL 30.6 per 30 days",
+      "alternatives": [
+        {
+          "drug": "BREO ELLIPTA (fluticasone furoate-vilanterol) 100-25, 200-25, 50-25 mcg",
+          "note": "Tier 3, QL 60 per 30 days (page 80)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 81 (SYMBICORT 160-4.5 and 80-4.5 mcg HFA, Tier 3, QL 30.6 per 30 days, no PA/ST) and page 80 (BREO ELLIPTA, Tier 3, QL 60 per 30 days). Triple-therapy products TRELEGY ELLIPTA (page 81) and BREZTRI AEROSPHERE (page 80) are ICS/LAMA/LABA and are not listed as alternatives. No generic budesonide-formoterol appears on the list, so boglActive false. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Audit 2026-12-23: a generic is sold; the note says what the list prints] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "lama",
+      "preferredAgent": {
+        "inn": "Tiotropium bromide",
+        "brand": "SPIRIVA WITH HANDIHALER",
+        "genericAvailable": false,
+        "strength": "18 mcg capsule with inhalation device",
+        "sig": "Inhale the contents of 1 capsule (18 mcg) once daily, using 2 inhalations from the HandiHaler per capsule; do not swallow the capsules (label).",
+        "sigShort": "1 cap inh QD",
+        "plainSig": "Breathe in the powder from one capsule once a day with the inhaler; do not swallow it."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 3, QL 30 per 30 days",
+      "alternatives": [
+        {
+          "drug": "SPIRIVA RESPIMAT (tiotropium) 1.25 mcg and 2.5 mcg/actuation mist",
+          "note": "Tier 3, QL 4 per 28 days (page 81)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-newtopics-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read page 81: SPIRIVA WITH HANDIHALER 18 mcg capsule Tier 3 QL 30 per 30 days; SPIRIVA RESPIMAT Tier 3 QL 4 per 28 days. No PA/ST on either. No generic tiotropium appears on the list, so boglActive false (a HandiHaler generic would have the same device, but none is listed here). STIOLTO RESPIMAT (LAMA/LABA, page 81) is a combination and excluded from single-agent alternatives. Sig is standard label dosing. [Reused: same national Humana Premier Rx PDP formulary as the TX guide (2026-10-21)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-newtopics-2026-10"
+      ],
+      "lastReviewed": "2026-10-21",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "nh-medicaid-pdl-2026-07",
+      "label": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2019-08-01",
+      "label": "Notice of August 1, 2019: managed care plans follow the fee-for-service Preferred Drug List from September 1, 2019",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/60698/Notification%2008.01.2019%20PDL%20and%20Changes%20to%20Pharmacy%20Carve%20Out/16c2857e-e88d-79f7-c818-5fd8f75cd444",
+      "effectiveDate": "2019-09-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2026-10-01",
+      "label": "Notice of October 1, 2026: Preferred Drug List changes effective November 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51630/Notification%2010.01.2026%20-%20November%20PDL/29052d92-4524-6f77-7c5d-3c05f96c1223",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-bog-2026-10-01",
+      "label": "New Hampshire Medicaid Brand Over Generic List, October 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51633/Brand%20over%20Generic%20List%20-%20Effective%2010.1.2026/c8b59d07-152b-d098-b283-afff8cd70e30",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "uhc-md-inhalers-source-2026-07-07",
+      "label": "UnitedHealthcare 2026 Prescription Drug List (PDL)",
+      "publisher": "UnitedHealthcare & affiliated companies",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-07-07"
+    },
+    {
+      "id": "humana-premier-rx-pdp-newtopics-2026-10",
+      "label": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-09-02",
+      "accessed": "2026-10-21"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

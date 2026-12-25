@@ -117,6 +117,8 @@ export function auditRowNames(listed) {
     // New Mexico prints a generic as "tretinoin gel (Atralin)"; a listed brand has its own row.
     (row.layout === 'newmexico-pdl-mupdf' && /^[a-z]/.test(row.drug ?? '')) ||
     (row.layout === 'uhc-md-pdp-mupdf' && row.generic === true) ||
+    // Vermont: "Klonopin (clonazepam)" says nothing about clonazepam, which has its own row. Delaware too.
+    (['vermont-pdl-mupdf', 'delaware-pdl-mupdf'].includes(row.layout) && row.ownIngredientRow === true) ||
     // Virginia: "(gen Brand)" or "(Concerta)" beside a generic is the reference brand, and a brand's
     // "(ingredient)" says nothing about an ingredient that has its own line.
     (row.layout === 'virginia-pdl-criteria-mupdf' &&
