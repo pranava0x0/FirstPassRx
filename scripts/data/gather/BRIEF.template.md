@@ -57,8 +57,10 @@ belong to the class (the taxonomy description says which drugs are alternatives 
 never the benzodiazepine pick). If EVERY agent needs PA or is excluded, pick the common lowest-barrier
 product a prescriber would actually write and put the barrier in preferredRestriction. Keep paRequired to
 real barriers (PA, step, non-formulary); covered-but-costlier drugs go in alternatives. List every
-preferred alternative and every PA item the class prints, up to 15 each; past that keep the most
-commonly prescribed and say "list capped at 15" in verificationNote.
+preferred alternative and every PA item the class prints. Never cap extraction or discard rows by popularity.
+Retain every eligible source row and its page/row key. Record an explicit reason for every exclusion.
+Reconcile independent source keys against emitted keys before claiming completeness; unresolved rows
+make the collection incomplete. Display pagination must never remove stored rows.
 
 Validate before finishing:
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));t=json.load(open(sys.argv[2]));ids=[c['id'] for v in t['topics'].values() for c in v['classes']];assert sorted(r['classId'] for r in d['records'])==sorted(ids)" <file> <taxonomy>

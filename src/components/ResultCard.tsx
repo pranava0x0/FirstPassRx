@@ -69,10 +69,10 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
           </h2>
           {/* Verification describes coverage evidence only; it is not clinical guidance. */}
           <p className={`result__provenance is-${record.verification}`}>
-            <span aria-hidden="true">{record.verification === 'verified' ? '✓' : '⚠'}</span>{' '}
+            <span aria-hidden="true">⚠</span>{' '}
             {record.verification === 'verified' && (
               <>
-                Verified against the official{' '}
+                Source cited; completeness review pending:{' '}
                 {primarySource ? (
                   <a href={primarySource.url} target="_blank" rel="noopener noreferrer">
                     {primarySource.label}

@@ -272,3 +272,18 @@ describe('shared concentration numerators', () => {
     expect(productFindings(comma, 'Trulicity (dulaglutide) · 0.75 mg/mL subcutaneous pen')).toEqual([])
   })
 })
+
+
+describe('explicit product variant mismatches', () => {
+  const base = record
+  it.each([
+    ['Metronidazole tablet', 'Metronidazole capsule'],
+    ['Metronidazole capsule', 'Metronidazole tablet'],
+    ['AirDuo RespiClick 55/14', 'AirDuo RespiClick 113/14'],
+    ['Dexamethasone 6-day dose pack', 'Dexamethasone 10-day dose pack'],
+  ])('does not borrow %s status for %s', (listed, asked) => {
+    const record = { ...base, preferredAgent: { ...base.preferredAgent, inn: listed, brand: null, strength: '' }, preferredRestriction: undefined, alternatives: [], paRequired: [] }
+    expect(productFindings(record, listed).length).toBeGreaterThan(0)
+    expect(productFindings(record, asked)).toEqual([])
+  })
+})
