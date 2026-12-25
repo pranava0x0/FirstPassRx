@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import formulary from '../data/formulary.json'
+import data from '../data/formulary.json'
+import type { Formulary } from '../types/formulary'
 import { readerNote } from './readerNote'
+
+// Typed, because the type TypeScript infers from the JSON itself stops resolving as states are added.
+const formulary = data as unknown as Formulary
 
 describe('readerNote', () => {
   it('keeps what a review entry says and drops how the review was run', () => {
