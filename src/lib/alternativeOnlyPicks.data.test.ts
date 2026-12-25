@@ -1,7 +1,11 @@
 // A class description that names a drug as an alternative only is telling the gather not to pick it.
 // Buspirone was the benzodiazepine pick on six Medicaid plans until this test existed.
 import { describe, expect, it } from 'vitest'
-import formulary from '../data/formulary.json'
+import data from '../data/formulary.json'
+import type { Formulary } from '../types/formulary'
+
+// Typed, because the type TypeScript infers from the JSON itself stops resolving as states are added.
+const formulary = data as unknown as Formulary
 
 /** Per class: the words the description uses (checked against it), and what the pick must not be. */
 const ALTERNATIVE_ONLY: Record<string, { named: string[]; pick: RegExp }> = {
