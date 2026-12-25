@@ -674,6 +674,15 @@ describe('alternativeRequest', () => {
     for (const note of ['Preferred, no PA for members under 18', 'Preferred, no PA unless the dose is high'])
       expect(alternativeRequest(classWide, alt(note))?.scope, note).toBe('class')
   })
+  it('reads a rule that names the class by its drugs (Delaware Medicaid, under 18 and under 6)', () => {
+    for (const rule of [
+      'PA required for all antipsychotics in patients under 18 years of age (PDL p. 18)',
+      'DMAP requires prior authorization for all antidepressants for patients under six years of age (PDL p. 17)',
+    ]) {
+      const conditional = { ...record, preferredRestriction: rule, preferredPaRequired: false, preferredPaConditional: true }
+      expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope, rule).toBe('some')
+    }
+  })
   it('reads a conditional class rule as PA for some, "no PA" note or not', () => {
     const conditional = { ...classWide, preferredPaRequired: false, preferredPaConditional: true }
     expect(alternativeRequest(conditional, alt('Preferred, no PA'))?.scope).toBe('some')
