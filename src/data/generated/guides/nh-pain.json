@@ -1,0 +1,1149 @@
+{
+  "id": "nh-pain",
+  "label": "NH · Pain (opioids, nerve pain, muscle relaxants)",
+  "stateCode": "NH",
+  "region": "New Hampshire",
+  "topicId": "pain",
+  "topic": "Pain (opioids, nerve pain, muscle relaxants)",
+  "classNoun": "Prescription type",
+  "unitNoun": "medication",
+  "tagline": "",
+  "dataStatus": "mixed",
+  "lastUpdated": "2026-12-24",
+  "capturedAt": "2026-12-24",
+  "payers": [
+    {
+      "marketSegment": "medicaid-ffs",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ],
+      "id": "nh-medicaid",
+      "name": "New Hampshire Medicaid",
+      "shortName": "NH Medicaid",
+      "aka": "NH DHHS fee-for-service Medicaid; NH Medicaid Care Management plans AmeriHealth Caritas NH, NH Healthy Families, WellSense",
+      "pbm": "Prime Therapeutics (for NH DHHS)",
+      "productName": "Fee-for-Service Medicaid Preferred Drug List",
+      "formularyId": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "formularyUrl": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae"
+    },
+    {
+      "id": "uhc-nh",
+      "name": "UnitedHealthcare (Commercial)",
+      "shortName": "UnitedHealthcare",
+      "aka": "National commercial PDL (same list in every state)",
+      "pbm": "OptumRx",
+      "formularyUrl": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "paPolicyUrl": "https://www.uhcprovider.com/en/resource-library/drug-lists-pharmacy.html",
+      "productName": "UnitedHealthcare 2026 Commercial PDL (base list)",
+      "marketSegment": "commercial-employer",
+      "formularyId": "2026 Prescription Drug List (PDL), UnitedHealthcare & affiliated companies",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ]
+    },
+    {
+      "id": "humana-premier-rx-pdp",
+      "name": "Humana Premier Rx Plan (Medicare Part D, national standalone PDP)",
+      "shortName": "Humana Premier Rx (PDP)",
+      "pbm": "Humana Pharmacy Solutions",
+      "formularyUrl": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "productName": "Prescription Drug Guide - Humana Formulary - List of covered drugs or \"Drug List\" - Humana Premier Rx Plan (PDP), Formulary 26402",
+      "marketSegment": "medicare-part-d",
+      "formularyId": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v17, updated 10/01/2026)"
+    }
+  ],
+  "classes": [
+    {
+      "id": "opioid-ir",
+      "name": "Short-acting opioids",
+      "shortName": "OPIOID IR",
+      "plainName": "Short-acting opioid",
+      "description": "Immediate-release opioids for acute pain: hydrocodone/acetaminophen, oxycodone IR and oxycodone/acetaminophen, tramadol, tapentadol IR (Nucynta), morphine IR, hydromorphone IR, codeine/acetaminophen.",
+      "plainDescription": "A short-acting opioid pain pill for acute pain.",
+      "indication": "Acute pain",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "gabapentinoid",
+      "name": "Gabapentinoids",
+      "shortName": "GABA",
+      "plainName": "Gabapentin or pregabalin",
+      "description": "Gabapentin (Neurontin, Gralise, Horizant), pregabalin IR/CR (Lyrica, Lyrica CR).",
+      "plainDescription": "A daily pill for nerve pain or shingles pain.",
+      "indication": "Neuropathic pain, postherpetic neuralgia, fibromyalgia",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    },
+    {
+      "id": "muscle-relaxant",
+      "name": "Skeletal muscle relaxants",
+      "shortName": "MUSCLE",
+      "plainName": "Muscle relaxant",
+      "description": "Cyclobenzaprine (IR, ER/Amrix), methocarbamol, tizanidine, baclofen, metaxalone, carisoprodol, orphenadrine, chlorzoxazone.",
+      "plainDescription": "A short-term pill for muscle spasms.",
+      "indication": "Musculoskeletal spasm, spasticity",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "classId": "opioid-ir",
+      "preferredAgent": {
+        "inn": "Tramadol (immediate-release tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg",
+        "sig": "50-100 mg every 4 to 6 hours as needed for pain; max 400 mg/day. For longer use, start 25 mg daily and titrate (label).",
+        "sigShort": "50-100 mg q4-6h PRN",
+        "plainSig": "One or two pills every 4 to 6 hours if needed for pain."
+      },
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Tramadol/acetaminophen",
+          "note": "Preferred, no PA (generic for Ultracet), PDL p. 6",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Conzip (tramadol ER)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 6)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tramadol solution",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 6)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tramadol 25 mg, 75 mg, 100 mg tablets",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 6)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tramadol ER (generic for Conzip, Ryzolt ER)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 1 preferred product first (PDL p. 6)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tramadol ER (generic for Ultram ER)",
+          "outcome": "pa",
+          "reason": "Preferred, but needs PA: marked ** on PDL p. 6, and the Long-Acting Opioid Analgesic criteria cover tramadol ER tablets (failed trials of non-opioid therapy and two other opioids, PDMP review, pain agreement, naloxone)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-long-acting-opioid-criteria-2024-11-21"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Tapentadol immediate-release",
+          "outcome": "pa",
+          "reason": "Not preferred from Nov 1, 2026: PA required; trial and failure of 1 preferred product first (notice of Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tapentadol ER",
+          "outcome": "pa",
+          "reason": "Not preferred from Nov 1, 2026: PA required; trial and failure of 1 preferred product first (notice of Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 1 preferred product (PDL p. 6).",
+      "verification": "partial",
+      "verificationNote": "Read PDL p. 6 by column. 'Tramadol 25 mg, 75 mg, 100 mg tablets' is its own entry in the other column; the two columns are independent lists. Hydrocodone/acetaminophen, oxycodone, morphine IR, hydromorphone IR and codeine/acetaminophen are not printed, so their coverage is not read here (partial). The 50 mg strength and sig are from the label. The state's opioid criteria for 100 MME or more do not reach a labeled tramadol dose. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). The clinical criteria cited here are the fee-for-service documents. [Review 2026-12-24: tramadol ER now reads as preferred with its own PA; added tapentadol (Nov 1 notice); removed the glued-row doubt.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-long-acting-opioid-criteria-2024-11-21",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-long-acting-opioid-criteria-2024-11-21",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "gabapentinoid",
+      "preferredAgent": {
+        "inn": "Gabapentin (capsule)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "300 mg",
+        "sig": "Nerve pain after shingles: 300 mg on day 1, 300 mg twice daily on day 2, 300 mg three times daily on day 3, then titrate up to 1,800 mg/day in 3 doses as needed (label).",
+        "sigShort": "300 mg d1 to TID by d3",
+        "plainSig": "One capsule the first day, two the second, three the third; your prescriber may go higher."
+      },
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Pregabalin (generic for Lyrica)",
+          "note": "Preferred, no PA, PDL p. 10",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Neurontin (gabapentin)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL pp. 10-11)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Lyrica (pregabalin)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required, and the list adds 'requires additional clinical PA'; trial and failure of 2 preferred products first (PDL pp. 10-11)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Gabarone (gabapentin)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 2 preferred products first (PDL pp. 10-11)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 2 preferred products (PDL pp. 10-11).",
+      "verification": "verified",
+      "verificationNote": "Read PDL pp. 10-11 by column; the second-generation anticonvulsant section ends on p. 11 with 'Trial and failure of 2 Preferred products required'. Gralise, Horizant and Lyrica CR are not printed. 300 mg is the label starting dose. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). [Review 2026-12-24: added the p. 11 trial line (the record had said none was printed) and Gabarone.]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "muscle-relaxant",
+      "preferredAgent": {
+        "inn": "Cyclobenzaprine (tablet)",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg",
+        "sig": "5 mg three times daily; may increase to 10 mg three times daily. Use for 2 to 3 weeks (label).",
+        "sigShort": "5-10 mg TID x2-3 wk",
+        "plainSig": "One 5 mg pill three times a day for a few weeks."
+      },
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Preferred",
+      "alternatives": [
+        {
+          "drug": "Baclofen tablets",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Chlorzoxazone (generic for Parafon Forte)",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Metaxalone (generic for Skelaxin)",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Methocarbamol (generic for Robaxin)",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Orphenadrine citrate (generic for Norflex)",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        },
+        {
+          "drug": "Tizanidine (generic for Zanaflex)",
+          "note": "Preferred, no PA, PDL p. 43",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Carisoprodol (generic for Soma)",
+          "outcome": "pa",
+          "reason": "Preferred, but needs PA: marked ** on PDL p. 43; carisoprodol criteria ask for failure of one preferred analgesic and two preferred muscle relaxants, up to 3 weeks, at most 4 a day",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-carisoprodol-criteria-2026-11-18"
+          ],
+          "planPreferred": true
+        },
+        {
+          "drug": "Soma (carisoprodol)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43); the carisoprodol criteria also apply",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01",
+            "nh-medicaid-carisoprodol-criteria-2026-11-18"
+          ]
+        },
+        {
+          "drug": "Zanaflex (tizanidine)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Amrix (cyclobenzaprine ER capsule)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Cyclobenzaprine ER (generic for Amrix)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Fexmid (cyclobenzaprine)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Ozobax (baclofen oral solution)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Lyvispah (baclofen granules)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Fleqsuvy (baclofen suspension)",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Tanlor",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Metaxalone 640 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43)",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Carisoprodol 250 mg",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43); the carisoprodol criteria also apply",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01",
+            "nh-medicaid-carisoprodol-criteria-2026-11-18"
+          ]
+        },
+        {
+          "drug": "Carisoprodol compound",
+          "outcome": "pa",
+          "reason": "Not preferred: PA required; trial and failure of 3 preferred products first (PDL p. 43); the carisoprodol criteria also apply",
+          "sourceIds": [
+            "nh-medicaid-pdl-2026-07",
+            "nh-medicaid-notice-2026-10-01",
+            "nh-medicaid-carisoprodol-criteria-2026-11-18"
+          ]
+        },
+        {
+          "drug": "Atmeksi",
+          "outcome": "pa",
+          "reason": "Not preferred from Nov 1, 2026: PA required; trial and failure of 3 preferred products first (notice of Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        },
+        {
+          "drug": "Ontralfy",
+          "outcome": "pa",
+          "reason": "Not preferred from Nov 1, 2026: PA required; trial and failure of 3 preferred products first (notice of Oct 1, 2026)",
+          "sourceIds": [
+            "nh-medicaid-notice-2026-10-01"
+          ]
+        }
+      ],
+      "stepTherapy": "Before a product that is not preferred: trial and failure of 3 preferred products (PDL p. 43).",
+      "verification": "verified",
+      "verificationNote": "Read PDL p. 43 by column. 5 mg is the label starting dose. PA list capped: baclofen solution and suspension, Dantrium, dantrolene, orphenadrine compound, Norgesic and Norgesic Forte also sit in the other column. Managed care: the August 1, 2019 notice from DHHS and the three plans says \"Beginning September 1, 2019, the Medicaid Managed Care plans will follow the State Fee-for-Service PDL\" (AmeriHealth Caritas NH, NH Healthy Families, WellSense). The clinical criteria cited here are the fee-for-service documents. [Review 2026-12-24: carisoprodol carries its own criteria; added Atmeksi and Ontralfy (Nov 1 notice).]",
+      "sourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-carisoprodol-criteria-2026-11-18",
+        "nh-medicaid-notice-2026-10-01",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "coverageSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-notice-2019-08-01"
+      ],
+      "restrictionSourceIds": [
+        "nh-medicaid-pdl-2026-07",
+        "nh-medicaid-carisoprodol-criteria-2026-11-18",
+        "nh-medicaid-notice-2026-10-01"
+      ],
+      "lastReviewed": "2026-12-24",
+      "payerId": "nh-medicaid"
+    },
+    {
+      "classId": "opioid-ir",
+      "preferredAgent": {
+        "inn": "Hydrocodone bitartrate and acetaminophen",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5-325 mg oral tablet (document lists 2.5-325, 5-325, 7.5-325, 10-325 mg)",
+        "sig": "1 to 2 tablets (5/325 mg) every 4 to 6 hours as needed for acute pain; max 8 tablets/day; shortest course needed (label).",
+        "sigShort": "1-2 tabs q4-6h PRN",
+        "plainSig": "One or two pills every 4 to 6 hours if needed for pain."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Oxycodone hcl oral tablet",
+          "note": "Tier 1, QL (p.8); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Oxycodone-acetaminophen oral tablet (generic)",
+          "note": "Tier 1, QL (p.8); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tramadol hcl oral tablet 50 mg",
+          "note": "Tier 1, QL (p.8); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tramadol-acetaminophen",
+          "note": "Tier 1, QL (p.8); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Morphine sulfate oral tablet (immediate-release)",
+          "note": "Tier 1, QL (p.8); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Hydromorphone hcl oral tablet",
+          "note": "Tier 1, QL (p.7); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Acetaminophen-codeine oral tablet",
+          "note": "Tier 1, QL (p.7); quantity not printed",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Nucynta (tapentadol IR)",
+          "note": "Tier 4, QL (p.7); Tier 4 may be covered only in select benefits (p.5)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Percocet (oxycodone-acetaminophen brand), QL",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 8). Listed without E in this class: oxycodone-acetaminophen */325 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Roxicodone (oxycodone brand), QL",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 8). Listed without E in this class: oxycodone tablet (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Dilaudid (hydromorphone brand), QL",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 7). Listed without E in this class: hydromorphone tablet (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Hydrocodone-acetaminophen 10-300 mg oral tablet, QL",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with QL on the UnitedHealthcare list (PDL p. 7). Listed without E in this class: hydrocodone-acetaminophen */325 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read pp.7-8 from rendered page images. Hydrocodone-acetaminophen 2.5-325 to 10-325 mg oral tablets are Tier 1 with QL. The QL flag is printed without a quantity, so no quantity limit is recorded. Controlled substance: no day-supply or MME limit printed. Oxycontin and Xtampza are extended-release and omitted. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer limits PA for E and ST drugs to CT, NJ and NY, so elsewhere an E drug may be excluded under the member's plan.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-22",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "gabapentinoid",
+      "preferredAgent": {
+        "inn": "Gabapentin",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "300 mg capsule",
+        "sig": "Nerve pain after shingles: 300 mg on day 1, 300 mg twice daily on day 2, 300 mg three times daily on day 3, then titrate up to 1,800 mg/day in 3 doses as needed (label).",
+        "sigShort": "300 mg d1 to TID by d3",
+        "plainSig": "One capsule the first day, two the second, three the third; your prescriber may go higher."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Gabapentin oral solution 250 mg/5 mL",
+          "note": "Tier 1, no flag (p.11)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Gabapentin oral tablet 600 mg, 800 mg",
+          "note": "Tier 1, no flag (p.11)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Pregabalin oral capsule",
+          "note": "Tier 2, no flag (p.23)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Lyrica (pregabalin brand)",
+          "outcome": "pa",
+          "reason": "PA required; Tier 4 (p.23)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Neurontin (gabapentin brand)",
+          "outcome": "pa",
+          "reason": "PA required; Tier 4 (p.12)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Gabapentin oral tablet 25 mg, 50 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA on the UnitedHealthcare list (PDL p. 11). Where the plan covers it, prior authorization is required. Listed without E in this class: gabapentin capsule (Tier 1), gabapentin oral solution (Tier 1).",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Gabarone (brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E with PA on the UnitedHealthcare list (PDL p. 11). Where the plan covers it, prior authorization is required. Listed without E in this class: gabapentin capsule (Tier 1), gabapentin 600/800 mg tablet (Tier 1).",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read pp.11, 12 and 23 from rendered page images. Generic gabapentin capsule and 600/800 mg tablet are Tier 1 with no flags; capsule chosen as preferred. Strength and sig not printed; standard label dosing used. Gralise, Horizant and Lyrica CR are not listed. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer limits PA for E and ST drugs to CT, NJ and NY, so elsewhere an E drug may be excluded under the member's plan.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Strength 2026-11-04: list names no strength (\"Oral capsule (strength not printed in document)\"); set to the label starting dose (scripts/data/label-strengths.json)] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-22",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "muscle-relaxant",
+      "preferredAgent": {
+        "inn": "Cyclobenzaprine hcl",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "5 mg oral tablet",
+        "sig": "5 mg three times daily; may increase to 10 mg three times daily. Use for 2 to 3 weeks (label).",
+        "sigShort": "5-10 mg TID x2-3 wk",
+        "plainSig": "One 5 mg pill three times a day for a few weeks."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1",
+      "alternatives": [
+        {
+          "drug": "Methocarbamol oral tablet 500 mg, 750 mg",
+          "note": "Tier 1, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tizanidine hcl oral tablet",
+          "note": "Tier 1, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Baclofen oral tablet 5, 10, 20 mg",
+          "note": "Tier 1, no flag (p.49)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Carisoprodol oral tablet 350 mg",
+          "note": "Tier 1, no flag (p.49)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Chlorzoxazone oral tablet 500 mg",
+          "note": "Tier 1, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Orphenadrine citrate ER",
+          "note": "Tier 2, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Metaxalone oral tablet 400 mg, 800 mg",
+          "note": "Tier 3, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Tizanidine hcl oral capsule",
+          "note": "Tier 3, no flag (p.50)",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Fexmid (cyclobenzaprine brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: cyclobenzaprine 5/10 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Soma (carisoprodol brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: carisoprodol 350 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Cyclobenzaprine hcl oral tablet 7.5 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: cyclobenzaprine 5/10 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Baclofen oral tablet 15 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: baclofen 5/10/20 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Carisoprodol oral tablet 250 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: carisoprodol 350 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Chlorzoxazone oral tablet 250, 375, 750 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 49). Listed without E in this class: chlorzoxazone 500 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Methocarbamol oral tablet 1000 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: methocarbamol 500/750 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Metaxalone oral tablet 640 mg",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: metaxalone 400/800 mg (Tier 3). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Vanadom 350 mg (brand)",
+          "outcome": "nonformulary",
+          "reason": "May be excluded under the member's plan: coded E on the UnitedHealthcare list (PDL p. 50). Listed without E in this class: carisoprodol 350 mg (Tier 1). Prescribe one of those, or confirm the member's plan covers this one.",
+          "sourceIds": [
+            "uhc-oh-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Read pp.49-50 from rendered page images. Cyclobenzaprine 10 mg tablet is Tier 1 with no flag; chosen as the most common product. Several strengths carry the E symbol. Strength beyond the printed 10 mg and sig are not printed; standard label dosing used. Zanaflex and Amrix not listed as covered alternatives. [Sonnet check 2026-10-22: E is a symbol in the Tier column, not a tier; the legend (p.5) says E drugs may be excluded or subject to PA and the page footer limits PA for E and ST drugs to CT, NJ and NY, so elsewhere an E drug may be excluded under the member's plan.] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-fl] [Reused: same national UHC commercial PDL (commercial-pdl-jan-2026.pdf) cited for uhc-oh] [Reused: same national UHC commercial PDL (exported 2026-11-02)] [Reused: same national UHC commercial PDL as GA (reused, checked)] [Audit 2026-11-02: pick strength 10 mg oral tablet -> 5 mg oral tablet: the sig starts at 5 mg (scripts/check-dose-strength.mjs)] [Reused: same national UHC commercial PDL as NC/GA (reused, checked)] [Reused: same national UHC commercial PDL as MI/NC/GA (reused, checked)] [Reused: same national UHC commercial PDL in every state] [Reused: same national UnitedHealthcare commercial PDL]",
+      "sourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "uhc-oh-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-22",
+      "payerId": "uhc-nh"
+    },
+    {
+      "classId": "opioid-ir",
+      "preferredAgent": {
+        "inn": "Tramadol hydrochloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "50 mg tablet",
+        "sig": "50-100 mg every 4 to 6 hours as needed for pain; max 400 mg/day. For longer use, start 25 mg daily and titrate (label).",
+        "sigShort": "50-100 mg q4-6h PRN",
+        "plainSig": "One or two pills every 4 to 6 hours if needed for pain."
+      },
+      "preferredRestriction": "Controlled substance (Schedule IV): dispensing limit (30-day supply) and quantity limit 240 tablets per 30 days; no PA or step printed on this strength.",
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2 (Generic)",
+      "alternatives": [
+        {
+          "drug": "Hydrocodone-acetaminophen tablet (2.5 to 10 mg / 325 mg)",
+          "note": "Tier 3; DL and QL 360 per 30 days (page 11)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Oxycodone IR tablet (5, 10 mg)",
+          "note": "Tier 3; DL and QL 360 per 30 days (page 12)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Oxycodone-acetaminophen tablet (2.5 to 10 mg / 325 mg)",
+          "note": "Tier 3; DL and QL 360 per 30 days (page 12)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Acetaminophen-codeine tablet (300 mg / 15, 30, 60 mg)",
+          "note": "Tier 3; DL; QL 180 to 390 per 30 days by strength (page 11)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Hydromorphone tablet (2, 4, 8 mg)",
+          "note": "Tier 3; DL; QL 240 to 360 per 30 days (page 11)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Morphine IR tablet (15, 30 mg)",
+          "note": "Tier 3; DL and QL 180 per 30 days (page 12)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [
+        {
+          "drug": "Tramadol ER tablet (100, 200, 300 mg)",
+          "outcome": "step",
+          "reason": "Step therapy (ST) and QL 30 per 30 days; Tier 4 (pages 12-13). Step criteria not printed in the guide.",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "stepTherapy": "Extended-release tramadol carries step therapy (pages 12-13). The 50 mg immediate-release tablet has no step therapy.",
+      "verification": "verified",
+      "verificationNote": "Tier 2, DL and QL 240 per 30 days for tramadol 50 mg read by x-coordinate on page 13. No PA or step on the immediate-release tablet. Judgment: tramadol 50 mg is the lowest-tier short-acting opioid. Combination products (hydrocodone, oxycodone and codeine with acetaminophen) are listed as alternatives because the class definition names them. Tapentadol (NUCYNTA) and codeine sulfate single-agent do not appear in the guide; the guide does not state it is complete, so they are not recorded as excluded. Methadone and the fentanyl and buprenorphine patches are outside this class. Controlled substance, so the limits are recorded in preferredRestriction. [Sonnet check 2026-10-27: Re-confirmed against Humana formulary 26402, v17 (updated 10/01/2026), sources/humana-premier-rx-pdp-newtopics-2026-10.pdf (tier, PA, ST, QL read by x-coordinate; the v16 copy used in the first pass is superseded). Pages, tiers and flags match v17.] [Reused: same national Humana Premier Rx PDP formulary (exported 2026-11-02)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-27",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "gabapentinoid",
+      "preferredAgent": {
+        "inn": "Gabapentin",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "300 mg capsule",
+        "sig": "Nerve pain after shingles: 300 mg on day 1, 300 mg twice daily on day 2, 300 mg three times daily on day 3, then titrate up to 1,800 mg/day in 3 doses as needed (label).",
+        "sigShort": "300 mg d1 to TID by d3",
+        "plainSig": "One capsule the first day, two the second, three the third; your prescriber may go higher."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 2 (Generic)",
+      "alternatives": [
+        {
+          "drug": "Gabapentin tablet (600, 800 mg)",
+          "note": "Tier 2; QL 180 per 30 days, no PA (page 19)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Gabapentin oral solution",
+          "note": "Tier 4; QL 2,250 mL per 30 days, no PA (page 19)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Pregabalin capsule (25 to 300 mg)",
+          "note": "Tier 3; QL 90 per 30 days (60 per 30 days for 225 and 300 mg) (page 52)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Pregabalin oral solution",
+          "note": "Tier 3; QL 900 mL per 30 days (page 52)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Tier 2 and QL 270 per 30 days for gabapentin 300 mg capsule read by x-coordinate on page 19. No PA or step. Judgment: 300 mg is the usual starting capsule strength. Titration is per label; the sig does not set a fixed daily dose. The QL is a quantity limit, not PA, so preferredRestriction is null. Gralise, Horizant, Neurontin and Lyrica brand names are not listed. [Sonnet check 2026-10-27: Re-confirmed against Humana formulary 26402, v17 (updated 10/01/2026), sources/humana-premier-rx-pdp-newtopics-2026-10.pdf (tier, PA, ST, QL read by x-coordinate; the v16 copy used in the first pass is superseded). Pages, tiers and flags match v17.] [Reused: same national Humana Premier Rx PDP formulary (exported 2026-11-02)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-27",
+      "payerId": "humana-premier-rx-pdp"
+    },
+    {
+      "classId": "muscle-relaxant",
+      "preferredAgent": {
+        "inn": "Tizanidine hydrochloride",
+        "brand": null,
+        "genericAvailable": true,
+        "strength": "2 mg tablet",
+        "sig": "Start 2 mg by mouth; may repeat every 6-8 hours as needed, up to 3 doses in 24 hours. Increase by 2-4 mg per dose as needed (max 36 mg/day) (label).",
+        "sigShort": "2 mg q6-8h PRN, max 3 doses/day",
+        "plainSig": "A small pill up to three times a day when needed. It can make you sleepy."
+      },
+      "preferredRestriction": null,
+      "boglActive": false,
+      "boglNote": null,
+      "tier": "Tier 1 (Preferred Generic)",
+      "alternatives": [
+        {
+          "drug": "Cyclobenzaprine tablet (5, 10 mg)",
+          "note": "Tier 2, no utilization requirement (page 82). The usual acute muscle-spasm choice.",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Methocarbamol tablet (500, 750 mg)",
+          "note": "Tier 2, no utilization requirement (page 82)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Baclofen tablet (5, 10, 20 mg)",
+          "note": "Tier 2; 5 mg QL 90 per 30 days, no PA (page 38)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        },
+        {
+          "drug": "Chlorzoxazone tablet (500 mg)",
+          "note": "Tier 4, no utilization requirement (page 82)",
+          "sourceIds": [
+            "humana-premier-rx-pdp-next11-2026-10"
+          ]
+        }
+      ],
+      "paRequired": [],
+      "stepTherapy": null,
+      "verification": "verified",
+      "verificationNote": "Tier 1 and no utilization flag for tizanidine 4 mg read by x-coordinate on page 38. No PA or step. Judgment: chosen on tier. Tizanidine is labeled for spasticity; cyclobenzaprine (Tier 2) is the usual acute muscle-spasm choice and is listed first among alternatives. Skelaxin (metaxalone), Soma (carisoprodol), orphenadrine and the cyclobenzaprine ER products are not in the guide. [Sonnet check 2026-10-27: Re-confirmed against Humana formulary 26402, v17 (updated 10/01/2026), sources/humana-premier-rx-pdp-newtopics-2026-10.pdf (tier, PA, ST, QL read by x-coordinate; the v16 copy used in the first pass is superseded). Cyclobenzaprine, methocarbamol and chlorzoxazone are on page 82; tizanidine and baclofen on page 38.] [Reused: same national Humana Premier Rx PDP formulary (exported 2026-11-02)] [Audit 2026-11-02: pick strength 4 mg tablet -> 2 mg tablet: the sig starts at 2 mg (scripts/check-dose-strength.mjs)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary (reused, checked)] [Reused: same national Humana Premier Rx PDP formulary in every state] [Reused: same national Humana Premier Rx PDP formulary]",
+      "sourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "coverageSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "restrictionSourceIds": [
+        "humana-premier-rx-pdp-next11-2026-10"
+      ],
+      "lastReviewed": "2026-10-27",
+      "payerId": "humana-premier-rx-pdp"
+    }
+  ],
+  "references": [
+    {
+      "id": "nh-medicaid-pdl-2026-07",
+      "label": "New Hampshire Fee-for-Service Medicaid Preferred Drug List, effective July 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51636/Preferred%20Drug%20List%20-%207.1.2026/993def8f-b131-dc4b-1c55-72c4245d9fae",
+      "effectiveDate": "2026-07-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2019-08-01",
+      "label": "Notice of August 1, 2019: managed care plans follow the fee-for-service Preferred Drug List from September 1, 2019",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/60698/Notification%2008.01.2019%20PDL%20and%20Changes%20to%20Pharmacy%20Carve%20Out/16c2857e-e88d-79f7-c818-5fd8f75cd444",
+      "effectiveDate": "2019-09-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-notice-2026-10-01",
+      "label": "Notice of October 1, 2026: Preferred Drug List changes effective November 1, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51630/Notification%2010.01.2026%20-%20November%20PDL/29052d92-4524-6f77-7c5d-3c05f96c1223",
+      "effectiveDate": "2026-11-01",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-carisoprodol-criteria-2026-11-18",
+      "label": "Carisoprodol and Combination Medication Criteria, approved November 18, 2026",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51621/Carisoprodol%20and%20Combination%20Criteria/45f8ab45-ffb8-075e-79bd-64198b6a95fb",
+      "effectiveDate": "2026-11-18",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "nh-medicaid-long-acting-opioid-criteria-2024-11-21",
+      "label": "Long-Acting Opioid Analgesic Criteria, approved November 21, 2024",
+      "publisher": "NH Department of Health and Human Services (Prime Therapeutics)",
+      "type": "gov",
+      "url": "https://nh.primetherapeutics.com/documents/51139/51621/Long-acting%20Opioid%20Analgesic%20Criteria/b1aeb138-c740-3152-4740-4d063b5c85cf",
+      "effectiveDate": "2024-11-21",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "uhc-oh-next11-2026-10",
+      "label": "2026 Prescription Drug List (PDL), UnitedHealthcare & affiliated companies",
+      "publisher": "UnitedHealthcare",
+      "type": "payer",
+      "url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/pharmacy/commercial-pdl-jan-2026.pdf",
+      "effectiveDate": "2026-01-01",
+      "accessed": "2026-10-22"
+    },
+    {
+      "id": "humana-premier-rx-pdp-next11-2026-10",
+      "label": "Humana Premier Rx Plan (PDP) Prescription Drug Guide, Humana Formulary 26402 (v17, updated 10/01/2026)",
+      "publisher": "Humana",
+      "type": "payer",
+      "url": "https://assets.humana.com/is/content/humana/20260005PDG2640226Cpdf",
+      "effectiveDate": "2026-10-01",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Prior authorization (PA)",
+      "short": "Insurer sign-off first",
+      "definition": "Insurer sign-off needed before the drug is covered."
+    },
+    {
+      "term": "Step therapy",
+      "short": "Try a preferred drug first",
+      "definition": "Must fail a preferred drug first before the plan covers this one."
+    }
+  ]
+}

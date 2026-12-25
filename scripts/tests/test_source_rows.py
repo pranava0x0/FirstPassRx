@@ -2251,6 +2251,87 @@ class RuledPlanLists(unittest.TestCase):
         self.assertEqual({r['formularyStatus'] for r in removals}, {'nonformulary'})
 
 
+class VermontPdl(unittest.TestCase):
+    """Fixture modelled on pp.28, 31, 57 and 90 of the 2026-11-13 Vermont PDL."""
+
+    @staticmethod
+    def span(x: float, y: float, text: str, bold: bool = True, size: float = 12.0) -> tuple:
+        return (x, y, x + len(text) * 5, y + 10, text, 'Arial-BoldMT' if bold else 'ArialMT', size)
+
+    @staticmethod
+    def table(top: float, *ys: float) -> list[tuple]:
+        """Left border from the header down, and a rule across both columns at the top, the header foot and each row."""
+        rects = [(72.0, top, 72.5, ys[-1])]
+        for y in (top, *ys):
+            rects += [(72.5, y, 346.4, y + 0.5), (346.9, y, 719.6, y + 0.5)]
+        return rects
+
+    def header(self, y: float, subtitle: str = '(No PA required unless otherwise noted)') -> list[tuple]:
+        return [self.span(78, y, 'Preferred Agents'), self.span(352, y, 'Non-Preferred Agents'),
+                self.span(78, y + 16, subtitle), self.span(352, y + 16, '(PA required)')]
+
+    def rows(self, spans: list[tuple], rects: list[tuple], state: object = None, page: int = 1) -> dict:
+        state = state or P.VermontState()
+        P.parse_vermont_page(spans, rects, state, page)
+        return {r['drug']: r for r in P.vermont_rows(state.items)}
+
+    def test_columns_criteria_marks_and_limits(self) -> None:
+        span = self.span
+        spans = [span(285, 70, 'Anti-Diabetics', size=18), span(72, 90, 'GLP-1 Receptor Agonists:', size=16),
+                 *self.header(132),
+                 span(78, 170, 'Trulicity '), span(130, 170, '(dulaglutide)', False), span(78, 184, 'QTY Limit: 12 pens/84 days', False),
+                 span(340, 170, ' Liraglutide'), span(420, 170, '(compare to Victoza)', False),
+                 span(78, 204, 'Mounjaro (tirzepatide)'), span(78, 218, '(Preferred after clinical criteria are met)'),
+                 span(78, 238, 'All products require PA'), span(352, 238, 'Enalapril oral solution (age \u2264 12 years old)'),
+                 span(72, 270, 'PA Criteria', size=14), span(72, 290, 'Liraglutide: patient has had a trial.', False),
+                 span(72, 310, 'All preferred agents are preferred after clinical criteria are met'),
+                 *self.header(330, '(Preferred after clinical criteria are met)'), span(78, 370, 'Nurtec ODT (rimegepant)')]
+        rows = self.rows(spans, self.table(130, 164, 200, 234, 254) + self.table(328, 362, 390))
+        self.assertEqual(sorted(rows), ['Enalapril oral solution', 'Liraglutide (compare to Victoza)', 'Mounjaro (tirzepatide)',
+                                        'Nurtec ODT (rimegepant)', 'Trulicity (dulaglutide)'])
+        self.assertEqual(rows['Trulicity (dulaglutide)']['flags'], ['QL'])
+        self.assertEqual(rows['Liraglutide (compare to Victoza)']['flags'], ['PA'])
+        self.assertEqual(rows['Liraglutide (compare to Victoza)']['genericReference'], 'Victoza')
+        self.assertEqual(rows['Mounjaro (tirzepatide)']['flags'], ['PA'])
+        self.assertEqual(rows['Enalapril oral solution']['flags'], ['PA', 'AGE'])
+        self.assertNotIn('PA outside', rows['Enalapril oral solution']['notes'])
+        self.assertEqual(rows['Nurtec ODT (rimegepant)']['flags'], ['PA'])
+        self.assertEqual(rows['Trulicity (dulaglutide)']['section'], 'Anti-Diabetics \u2013 GLP-1 Receptor Agonists:')
+
+    def test_a_cell_cut_by_the_page_break_rejoins_and_an_age_note_stays_conditional(self) -> None:
+        state = P.VermontState()
+        self.rows([*self.header(132), self.span(352, 170, 'Ketorolac tablet')], self.table(130, 164, 184), state)
+        rows = self.rows([self.span(72, 60, 'All preferred medications are considered preferred after clinical criteria are met'),
+                          self.span(72, 74, 'and require prior authorization for those under 18 years of age'),
+                          *self.header(132), self.span(352, 170, 'Qty limit: 29 tablets/14 days', False),
+                          self.span(78, 190, 'Lurasidone (compare to Latuda)')],
+                         self.table(130, 164, 184, 204), state, page=2)
+        self.assertEqual(rows['Ketorolac tablet']['flags'], ['PA', 'QL'])
+        self.assertIn('; PA required for those under 18 years of age', rows['Lurasidone (compare to Latuda)']['notes'])
+
+    def test_age_caps_short_names_and_brand_rows_beside_their_generic(self) -> None:
+        span = self.span
+        rows = self.rows([*self.header(132), span(78, 170, 'Tretinoin 0.025% C (age \u2264 24 years)'),
+                          span(352, 170, 'Klonopin (clonazepam)'), span(78, 190, 'Clonazepam tablet (compare to Klonopin)'),
+                          span(352, 190, 'Xeljanz (tofacitinib)'), span(78, 210, 'Valsartan/amlodipine/HCTZ')],
+                         self.table(130, 164, 184, 204, 224))
+        tretinoin = rows['Tretinoin 0.025% C']
+        self.assertEqual(tretinoin['flags'], ['AGE', 'PA'])
+        self.assertIn('; PA outside the printed age (age \u2264 24 years)', tretinoin['notes'])
+        self.assertIn('Valsartan/amlodipine/hydrochlorothiazide', rows)
+        self.assertTrue(rows['Klonopin (clonazepam)']['ownIngredientRow'])
+        self.assertNotIn('ownIngredientRow', rows['Xeljanz (tofacitinib)'])
+
+    def test_a_nameless_cell_and_a_one_column_table_stop_the_run(self) -> None:
+        orphan = [*self.header(132), self.span(78, 170, 'QTY Limit: 1 tablet/day', False)]
+        with self.assertRaisesRegex(ValueError, 'without a product name'):
+            self.rows(orphan, self.table(130, 164, 184))
+        with self.assertRaisesRegex(ValueError, 'without a Non-Preferred column'):
+            self.rows([self.span(78, 132, 'Preferred Agents')], self.table(130, 164, 184))
+        with self.assertRaisesRegex(ValueError, 'outside a table row'):
+            self.rows([*self.header(132), self.span(78, 182, 'Stray (under no rule)')], self.table(130, 164, 180) + [(72.0, 180, 72.5, 200)])
+
+
 class ReaderSignatures(unittest.TestCase):
     """An edit stales the reader it belongs to; anything shared or unattributable stales all."""
     source = Path(P.__file__).read_text(encoding='utf-8')
@@ -2586,6 +2667,134 @@ class PriorityPartnersList(unittest.TestCase):
         self.assertEqual((rows[2]['notes'], rows[2]['flags'], rows[2]['section']), ('', [], 'ANALGESICS'))
         with self.assertRaisesRegex(ValueError, 'without a drug'):
             P.parse_ppmco_rows([row(0)], [sp(389, 0, 'PA')], '', [], 3)
+
+
+class UtahPdl(unittest.TestCase):
+    """Fixture modelled on pp.3, 6, 14 and 44 of the 2026-12-01 Utah Medicaid PDL."""
+
+    HEAD = ['Preferred Drugs', 'Status', 'Type', 'Last\nUpdate', 'Limits', 'Required Prior Authorization\nForm',
+            'Brand\nRequired', 'Additional Note']
+
+    @staticmethod
+    def row(name: str, status: str = 'Preferred', kind: str = 'Generic', limits: str = '', form: str = '',
+            brand: str = '', note: str = '') -> list[str]:
+        return [name, status, kind, '01/01/20', limits, form, brand, note]
+
+    def rows(self, *lines: list[str]) -> dict:
+        state = P.UtahState()
+        P.parse_utah_table(list(lines), state, 6)
+        return {r['drug']: r for r in state.rows}
+
+    def heading(self, text: str) -> list:
+        return [text] + [None] * 7
+
+    def test_status_forms_limits_and_brand_marks(self) -> None:
+        rows = self.rows(
+            self.heading('Analgesics'), self.heading('Long Acting Opioids'), self.heading('\u2022 Cancer Pain: a class note.'),
+            self.HEAD,
+            self.row('Butrans', kind='Brand', limits='90 MME & 4 patches /28 days', form='Opioid', brand='Butrans'),
+            self.row('carvedilol', form='90 Day Supply Required'),
+            self.row('Vivitrol', limits='Minimum Age: 18 Years Old', form='Not Required if within Limits Buprenorphine/Naloxone'),
+            self.row('ziprasidone', form='Antipsychotics in Children'),
+            self.row('buprenorphine patch', 'Non Preferred', form='Opioid', brand='Butrans'),
+            self.row('Soliqua', 'Non Preferred', 'Brand', form='Medication Coverage Exception',
+                     note='Trial & Failure of preferred insulin, AND a GLP-1'))
+        self.assertEqual({n: r['flags'] for n, r in rows.items()},
+                         {'Butrans': ['QL'], 'carvedilol': [], 'Vivitrol': ['AGE'], 'ziprasidone': ['PA'],
+                          'buprenorphine patch': ['PA'], 'Soliqua': ['PA', 'ST']})
+        self.assertTrue(rows['Butrans']['genericNonPreferred'])
+        self.assertEqual(rows['buprenorphine patch']['genericReference'], 'Butrans')
+        self.assertIn('; PA for children', rows['ziprasidone']['notes'])
+        self.assertEqual(rows['carvedilol']['section'], 'Analgesics \u2013 Long Acting Opioids')
+
+    def test_a_row_without_a_known_status_stops_the_run(self) -> None:
+        for bad in [self.row('x', 'Restricted'), self.row('x', '', form='Opioid')]:
+            with self.assertRaisesRegex(ValueError, 'Utah PDL p.6'):
+                self.rows(self.heading('Analgesics'), self.HEAD, bad)
+        with self.assertRaisesRegex(ValueError, 'before any class heading'):
+            self.rows(self.HEAD, self.row('celecoxib'))
+
+
+class NewHampshirePdl(unittest.TestCase):
+    """Fixture modelled on pp.5, 18, 19 and 40 of the 2026-07-01 New Hampshire Medicaid PDL."""
+
+    @staticmethod
+    def cell(*items: str) -> str:
+        return '\n'.join(f'\uf09f {item}' for item in items)
+
+    def rows(self, table: list, section: str, note: str = '') -> dict:
+        state = P.NewHampshireState()
+        state.section, state.note = section, note
+        P.parse_nh_table(table, state, 5)
+        return {r['drug']: r for r in state.rows}
+
+    def test_marks_references_slash_listings_and_the_trial_line(self) -> None:
+        rows = self.rows([['PREFERRED', 'NON-PREFERRED'],
+                          [self.cell('lamotrigine/ODT/XR (generic for\nLamictal/ODT/XR)', 'Journavx***'),
+                           self.cell('Celebrex*', 'Lyrica (requires additional clinical PA)')],
+                          ['', 'Trial and failure of 2 Preferred products required\nprior to Non-Preferred products.']],
+                         'ANALGESICS')
+        self.assertEqual(sorted(rows), ['Celebrex', 'Journavx', 'Lyrica', 'lamotrigine', 'lamotrigine ODT', 'lamotrigine XR'])
+        self.assertEqual((rows['lamotrigine']['flags'], rows['Journavx']['flags']), ([], ['QL']))
+        self.assertEqual(rows['lamotrigine XR']['genericReference'], 'Lamictal/ODT/XR')
+        self.assertEqual(rows['Celebrex']['flags'], ['PA', 'ST'])
+        self.assertEqual(P.nh_listings('amlodipine/benazepril'), ['amlodipine/benazepril'])
+
+    def test_a_class_star_asks_preferred_products_for_pa_under_the_printed_age_rule(self) -> None:
+        table = [['PREFERRED**', None, 'NON-PREFERRED**'], [self.cell('Adderall XR'), self.cell('Concerta'), self.cell('Qelbree')]]
+        note = '**Criteria for approval: < 21 years of age exempt from prior approval for preferred drugs.'
+        rows = self.rows(table, 'ANTIHYPERKINESIS***', note)
+        self.assertEqual(rows['Concerta']['status'], 'Preferred')
+        self.assertIn('; PA for age 21 and over', rows['Adderall XR']['notes'])
+        self.assertEqual(rows['Adderall XR']['flags'], ['PA', 'QL'])
+
+    def test_text_that_is_neither_a_product_nor_a_table_note_stops_the_run(self) -> None:
+        for table in [[['PREFERRED', 'NON-PREFERRED'], ['albuterol', '']], [['DRUG', 'TIER'], ['', '']]]:
+            with self.assertRaisesRegex(ValueError, 'New Hampshire PDL p.5'):
+                self.rows(table, 'RESPIRATORY')
+
+
+class DelawarePdl(unittest.TestCase):
+    """Fixture modelled on pp.8, 12, 27 and 54 of the 2026-12-07 Delaware Medicaid PDL."""
+
+    @staticmethod
+    def span(x: float, y: float, text: str) -> tuple:
+        return (x, y, x + len(text) * 4, y + 9, text, 'ArialMT', 9.0)
+
+    def rows(self, spans: list, greys: list, yellows: list = []) -> dict:
+        state = P.DelawareState()
+        P.parse_delaware_page(spans, greys, yellows, state, 34)
+        return {r['drug']: r for r in P.delaware_rows(state.items)}
+
+    def test_columns_class_note_footnotes_wraps_and_highlight(self) -> None:
+        span = self.span
+        rows = self.rows([
+            span(43, 62, 'HYPOGLYCEMICS, GLP-1 RAs'), span(700, 62, 'Review Schedule: 4th Quarter'),
+            span(43, 72, '(Clinical criteria applies to class. All agents require a prior authorization.)'),
+            span(43, 90, 'OZEMPIC injection (semaglutide)'), span(282, 90, 'OZEMPIC tablet (semaglutide)*'),
+            span(557, 90, '* Medical reason why the injection cannot be used'),
+            span(43, 122, 'NSAIDs'), span(43, 140, 'BRAND (celecoxib)'), span(43, 150, 'nabumetone'),
+            span(282, 140, 'celecoxib'), span(282, 150, 'clindamycin gel (generic'), span(294, 160, 'ACANYA)'),
+            span(282, 170, 'DOLOBID (diflunisal) *'), span(557, 140, 'Two (2) preferred products required before approval.'),
+            span(557, 165, '* PA required, to include reason'),
+        ], [(60, 82, False), (120, 132, False)], [(42, 139, 120, 150)])
+        self.assertEqual(rows['OZEMPIC injection (semaglutide)']['flags'], ['PA'])
+        self.assertIn('footnote *: Medical reason', rows['OZEMPIC tablet (semaglutide)']['notes'])
+        self.assertEqual(rows['nabumetone']['flags'], [])
+        self.assertTrue(rows['BRAND (celecoxib)']['genericNonPreferred'])
+        self.assertTrue(rows['BRAND (celecoxib)']['ownIngredientRow'])
+        self.assertEqual(rows['clindamycin gel']['genericReference'], 'ACANYA')
+        self.assertEqual(rows['DOLOBID (diflunisal)']['flags'], ['PA', 'ST'])
+        self.assertEqual(rows['DOLOBID (diflunisal)']['section'], 'NSAIDs')
+
+    def test_an_unclosed_parenthesis_keeps_the_next_brand_and_stray_text_stops_the_run(self) -> None:
+        rows = self.rows([self.span(43, 62, 'STIMULANTS'), self.span(282, 90, 'RELEXXII (methylphenidate 22:78%'),
+                          self.span(282, 100, 'SIMTRIYO (centanafadine)')], [(60, 72, False)])
+        self.assertEqual(len(rows), 2)
+        with self.assertRaisesRegex(ValueError, 'before any class band'):
+            self.rows([self.span(43, 90, 'abacavir')], [])
+        with self.assertRaisesRegex(ValueError, 'no product above'):
+            self.rows([self.span(43, 62, 'ACNE'), self.span(294, 90, 'BENZACLIN)')], [(60, 72, False)])
 
 
 if __name__ == '__main__':

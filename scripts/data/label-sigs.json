@@ -1,5 +1,14 @@
 [
-  ["^fluticasone propionate(?!.*salmeterol).*(hfa|inhalation aerosol)", "2 puffs (88 mcg) by mouth twice daily if not already on an inhaled steroid (ages 4-11: 88 mcg twice daily); adults may step up to 880 mcg twice daily; rinse mouth after use (label).", "2 puffs BID", "Two puffs twice a day; rinse your mouth after.", "^44"],
+  ["^testosterone \\(transdermal gel\\)", "Apply 40.5 mg once each morning to clean, dry skin of the shoulders and upper arms; adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "40.5 mg QAM, dose per labs", "Rub the gel on your shoulders or upper arms each morning, let it dry, cover it and wash your hands.", "1\\.62"],
+  ["^testosterone \\(transdermal gel\\)", "Apply the labeled starting dose once each morning to clean, dry skin of the shoulders and upper arms (1.62% gel: 40.5 mg; 1% gel: 50 mg); adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "Apply QAM, dose per labs", "Rub the gel on your shoulders each morning, let it dry, and wash your hands. Keep it away from children and partners.", "^standard label dosing"],
+  ["^testosterone$", "Apply the labeled starting dose once each morning to clean, dry skin of the shoulders and upper arms (1.62% gel: 40.5 mg; 1% gel: 50 mg); adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "Apply QAM, dose per labs", "Rub the gel on your shoulders each morning, let it dry, and wash your hands. Keep it away from children and partners.", "gel pump.*androgel"],
+  ["^testosterone\\W+(1%\\W+)?gel\\W+\\(testim\\b", "Apply 50 mg (one tube) once daily, preferably in the morning, to clean, dry skin of the shoulders and/or upper arms; if the morning pre-dose testosterone is below normal, increase to 100 mg (max). Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "50 mg QD, dose per labs", "Rub one tube of gel on your shoulders or upper arms each morning, let it dry, cover it and wash your hands.", "50\\s*mg"],
+  ["^ibandronate\\b.*(injection|intravenous|\\biv\\b)", "3 mg intravenously over 15 to 30 seconds once every 3 months, given by a health care professional; check serum creatinine before each dose and do not give if creatinine clearance is under 30 mL/min (label).", "3 mg IV q3mo", "A shot into a vein every 3 months, given by a health professional.", "3 ?mg"],
+  ["^lisdexamfetamine(?!.*chewable)", "ADHD (age 6 and up): 30 mg by mouth once daily in the morning; adjust by 10 or 20 mg at about weekly intervals, max 70 mg daily (50 mg with severe kidney impairment, 30 mg with end-stage kidney disease) (label).", "30 mg QAM, titrate weekly", "One capsule each morning. Your prescriber may change the dose.", "^30\\s*mg"],
+  ["^tirzepatide\\W+weight", "2.5 mg subcutaneously once weekly for 4 weeks, then 5 mg once weekly; may increase in 2.5 mg steps after at least 4 weeks at each dose, max 15 mg weekly (label).", "2.5 mg SC weekly, titrate", "One shot once a week. Your prescriber raises the dose over time.", "^2\\.5\\s*mg"],
+  ["^lebrikizumab", "500 mg (two 250 mg injections) subcutaneously at weeks 0 and 2, then 250 mg every 2 weeks until week 16 or later when the response is adequate; maintenance 250 mg every 4 or 8 weeks (age 12 and up, at least 40 kg) (label).", "500 mg wk 0, 2; 250 mg q2wk, then q4-8wk", "Two shots to start and two more in 2 weeks, then one shot every 2 weeks, and later every 4 or 8 weeks.", "250\\s*mg"],
+  ["^atenolol( tablets?)?$", "50 mg (two 25 mg tablets) by mouth once daily for hypertension; may increase to 100 mg once daily after 1-2 weeks (label).", "50 mg QD", "Two pills once a day for blood pressure.", "^25\\s*mg"],
+  ["^fluticasone propionate(?!.*salmeterol).*(hfa|inhalation aerosol)", "88 mcg (2 puffs of the 44 mcg inhaler) by mouth twice daily if not already on an inhaled steroid (ages 4-11: 88 mcg twice daily); adults may step up to 880 mcg twice daily; rinse mouth after use (label).", "2 puffs BID", "Two puffs twice a day; rinse your mouth after.", "^44"],
   ["^beclomethasone dipropionate$", "Inhale 1 puff (40 or 80 mcg) by mouth twice daily; rinse mouth after use. Adults not already on an inhaled steroid start at 40-80 mcg twice daily; max 320 mcg twice daily (label).", "1 puff BID", "One puff twice a day, every day, to control asthma. Rinse your mouth after. Not for sudden symptoms.", "40.*80"],
   ["^dulaglutide", "0.75 mg subcutaneously once weekly; may increase to 1.5 mg, then to 3 mg and 4.5 mg in steps at least 4 weeks apart if more glucose lowering is needed (label).", "0.75 mg SC weekly", "One shot once a week. Your prescriber may raise the dose.", "^0\\.75"],
   ["^abaloparatide", "80 mcg subcutaneously once daily into the lower abdomen, avoiding the 2 inches around the navel (label).", "80 mcg SC daily", "One shot in the belly once a day."],
@@ -18,7 +27,7 @@
    "Thin layer QPM",
    "A thin layer on the acne once a day in the evening."
   ],
-  ["^testosterone 1\\.62% gel", "Apply 40.5 mg once each morning to clean, dry skin of the shoulders and upper arms; adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "40.5 mg QAM, dose per labs", "Rub the gel on your shoulders or upper arms each morning, let it dry, cover it and wash your hands."],
+  ["^testosterone\\W+1\\.62%\\W+gel", "Apply 40.5 mg once each morning to clean, dry skin of the shoulders and upper arms; adjust by morning serum testosterone. Let dry, cover the site, and wash hands (label; boxed warning on secondary exposure).", "40.5 mg QAM, dose per labs", "Rub the gel on your shoulders or upper arms each morning, let it dry, cover it and wash your hands."],
  [
   "^clopidogrel.*tablet",
   "For recent MI, recent stroke or established peripheral arterial disease: 75 mg by mouth once daily, without a loading dose (label). Acute coronary syndromes have a separate loading-dose and aspirin regimen. Avoid omeprazole and esomeprazole (label).",
@@ -400,7 +409,7 @@
   "One pill a day."
  ],
  [
-  "^atenolol$",
+  "^atenolol( tablets?)?$",
   "50 mg by mouth once daily for hypertension; may increase to 100 mg once daily after 1-2 weeks (label).",
   "50 mg QD",
   "One pill a day for blood pressure."
@@ -535,7 +544,7 @@
   "2 puffs by mouth twice daily (dose by prior therapy, 88-880 mcg twice daily in adults); rinse mouth after use (label).",
   "2 puffs BID",
   "Two puffs twice a day; rinse your mouth after.",
-  "^(?!.*(diskus|powder)).*(hfa|aerosol|mdi)"
+  "^(?!.*(diskus|powder|blister|nasal|spray|susp)).*(hfa|aerosol|mdi|(?<![\\d.])(44|110|220)\\s*mcg)"
  ],
  [
   "^budesonide[- /]*(and )?[- /]*formoterol(?!.*glycopyrr)",
@@ -763,7 +772,7 @@
   "Apply 1 patch to clean, dry skin on the lower abdomen or buttock; weekly or twice-weekly depending on the product; start at the lowest dose and rotate sites; add a progestogen if the uterus is intact (label).",
   "1 patch per product schedule",
   "Stick one patch on your lower belly or buttock and change it on schedule; you also need a progestogen if you still have your uterus.",
-  "^(?!.*(gel|cream|spray|emulsion|ring|vaginal)).*(patch|transdermal|/\\s*24|/\\s*day)"
+  "^(?!.*(gel|cream|spray|emulsion|ring|vaginal)).*(patch|transdermal|(/|\\bper)\\s*24|(/|\\bper)\\s*day)"
  ],
  [
   "^estradiol.*vaginal|^estradiol",
