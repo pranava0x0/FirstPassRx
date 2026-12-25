@@ -95,6 +95,18 @@ describe('Vermont Medicaid, a TNF inhibitor that is not preferred', () => {
   })
 })
 
+describe('Delaware Medicaid, CGRP antibodies under the two-agent footnote', () => {
+  it('asks for review on every one listed beside the pick', () => {
+    const record = (data as unknown as Formulary).guides.find((g) => g.id === 'de-migraine')!.records
+      .find((r) => r.payerId === 'de-medicaid' && r.classId === 'cgrp-preventive')!
+    const alternatives = record.alternatives ?? []
+    expect(alternatives.map((a) => a.drug).join(' ')).toContain('EMGALITY')
+    for (const alt of alternatives) expect(alternativeRequest(record, alt), alt.drug).toBeDefined()
+    const emgality = alternatives.find((a) => a.drug.includes('EMGALITY'))!
+    expect(alternativeRequest(record, emgality)).toMatchObject({ scope: 'own', item: { outcome: 'pa' } })
+  })
+})
+
 describe('preferredAlternatives on a no-covered-option record', () => {
   // Codex review, PR 22: the reference drug was listed as a plan-preferred prerequisite.
   it('omits the reference-only agent', () => {
