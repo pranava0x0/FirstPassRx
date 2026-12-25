@@ -62,6 +62,10 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   and 120 mg, contract amendments after 2024 were not checked, and the desvenlafaxine and clonazepam
   0.25 mg rows are partial. Utah's lansoprazole ODT reads barrier-free for adults though the list limits
   it to under 12 or a feeding tube. **Impact: low to medium. Effort: low.**
+- **The dataset is outgrowing Node's default heap.** (2026-12-25) At 38 jurisdictions the assembled
+  file is 63 MB: the app tests ran out of memory on CI and a fresh type check uses 1.5 GB. Both
+  workflows now allow 4 GB. Tests that need one state could read its file instead of the whole set.
+  **Impact: medium. Effort: medium.**
 - **Arizona open questions.** (2026-12-23) The 11/1/2026 Drug List does not settle these. A blank
   PA cell has no legend (p.1 covers only generic over brand and unlisted drugs), and PA for adults on
   antipsychotics from a non-psychiatric prescriber is not stated (p.15): ask AHCCCS pharmacy.
