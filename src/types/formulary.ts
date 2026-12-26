@@ -142,6 +142,9 @@ export interface AltItem {
 }
 
 export interface FormularyRecord {
+  /** Collection scope is unverified; positive source-backed listings remain distinct from missing rows. */
+  sourceCompleteness?: { status: 'unverified'; reason: string; sourceIds: string[] }
+
   payerId: PayerId
   classId: ClassId
   preferredAgent: PreferredAgent
