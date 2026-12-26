@@ -50,9 +50,9 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   step rules in its criteria documents were not compared.
 - **New states: North Dakota, the blocked three, then the unscouted.** (2026-12-25) 38 jurisdictions have
   guides; VT, UT, NH and DE landed with row readers, without the dementia, glaucoma, gout, leukotriene
-  and MRA topics. North Dakota's PDL answers 403 to scripts and loads in a browser
-  (https://ndmedicaid.acentra.com/ndpdl/): the owner saves the PDF into
-  `data-gathering/gap6-src/nd/pdl.pdf`, and the state is already in `state-sources.json`. Blocked: OK,
+  and MRA topics. North Dakota is parked (owner, 2026-12-25): its PDL answers 403 to scripts and loads in a browser
+  (https://ndmedicaid.acentra.com/ndpdl/), so it needs a person to save the PDF into
+  `data-gathering/gap6-src/nd/pdl.pdf`; the state is already in `state-sources.json`. Blocked: OK,
   SD, KS. Nevada scouted 2026-12-25 (one sPDL for FFS and every MCO, curl-fetchable, in `state-sources.json`; gather dir `data-gathering/nv-all-2026-12-25`). Mississippi's PDL page 404s and its uploads time out (524) to curl and the browser. Not scouted: OR, RI, WY, IA, MO, HI, NJ; then PR and the territories (Part D).
   [Plan §2](docs/archive/expansion-plan-2026-11.md). **Impact: high. Effort: about 30 agent-minutes a
   state.** *Full text: archive.*
@@ -226,13 +226,13 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
   descriptions. Settles: decide whether the second kind expands to one listing per biosimilar.
   (4) Exports at each device size need a browser pass; staff acceptance is its own item above.
   *Full text: archive.*
-- **Part D PUF fetcher: waiting on the owner.** (2026-12-24, high) Both CMS releases (monthly and
+- **Part D PUF fetcher: parked by the owner.** (2026-12-24; parked 2026-12-25, low) Both CMS releases (monthly and
   quarterly) sit behind a
   [use agreement](https://data.cms.gov/sites/default/files/2023-10/4eeb19e1-525b-4a4e-9766-b33ff084fc5c/AGREEMENT-FOR-USE.pdf)
   that a person has to accept, so no release file was downloaded and no code written. The documented
-  layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. Settles: the
-  owner reads and accepts it; then fetch the monthly file (2.29 GB zip, formulary members only).
-  **Impact: high. Effort: medium.**
+  layout has tier, PA, step and quantity limit per RxCUI per plan, with no criteria text. The owner chose to skip Part D
+  for now, so do not ask again; if it is reopened, the owner reads and accepts the agreement, then fetch
+  the monthly file (2.29 GB zip, formulary members only). **Impact: high. Effort: medium.**
 - **QHP fetcher: what its first reports left.** (2026-12-24, low) `scripts/fetch-qhp.mjs` and
   `qhp-report.mjs` read Marketplace JSON (REFRESH.md). Ohio's one dapagliflozin tier "contradiction" is
   two plan-PDF rows under one RxCUI, so the matcher needs the ingredient salt or an accepted entry;
