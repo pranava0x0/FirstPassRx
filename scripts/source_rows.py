@@ -6349,6 +6349,67 @@ def content_kind(data: bytes) -> str:
     return "other"
 
 
+def extract_newmexico_xlsx(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """NDC membership workbook; PDL_FINAL is retained, never translated to PA or preference."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    maximum = 64 * 1024 * 1024  # reject oversized XML, never return a truncated row set
+    with zipfile.ZipFile(path) as archive:
+        def xml(name: str) -> Any:
+            with archive.open(name) as member:
+                data = member.read(maximum + 1)
+            if len(data) > maximum or b"<!DOCTYPE" in data.upper() or b"\x00" in data:
+                raise ValueError("unsafe or oversized workbook XML")
+            return ET.fromstring(data)
+        shared = []
+        if "xl/sharedStrings.xml" in archive.namelist():
+            shared = ["".join(t.text or "" for t in item.iter(ns + "t")) for item in xml("xl/sharedStrings.xml").findall(ns + "si")]
+        physical = xml("xl/worksheets/sheet1.xml").findall(ns + "sheetData/" + ns + "row")
+        def values(row: Any) -> dict[str, str]:
+            result = {}
+            for cell in row.findall(ns + "c"):
+                column = re.match(r"[A-Z]+", cell.get("r", ""))
+                if not column:
+                    raise ValueError("workbook cell lacks coordinate")
+                value = cell.find(ns + "v")
+                text = value.text or "" if value is not None else ""
+                if cell.get("t") == "s":
+                    text = shared[int(text)]
+                elif cell.get("t") == "inlineStr":
+                    text = "".join(t.text or "" for t in cell.iter(ns + "t"))
+                result[column.group()] = text
+            return result
+        if not physical:
+            raise ValueError("empty workbook")
+        header = values(physical[0])
+        required = {"PS_MARKET_BASKET", "BN_RT", "LN", "NDC", "PDL_FINAL"}
+        if not required.issubset(header.values()) or len(set(header.values())) != len(header):
+            raise ValueError("unexpected NDC workbook headers")
+        rows = []
+        excluded = []
+        for source in physical[1:]:
+            cells = values(source)
+            record = {name: cells.get(column, "") for column, name in header.items()}
+            number = int(source.get("r", "0"))
+            if not any(record.values()):
+                excluded.append({"row": number, "reason": "blank worksheet row"})
+                continue
+            drug = record["LN"] or record["BN_RT"]
+            if not drug or not record["NDC"]:
+                raise ValueError(f"NDC workbook row {number} lacks drug or NDC")
+            rows.append({"drug": drug, "section": record["PS_MARKET_BASKET"],
+                         "status": record["PDL_FINAL"], "tier": None, "flags": [],
+                         "notes": "PDL_FINAL=" + record["PDL_FINAL"] + "; membership column does not establish PA or preference",
+                         "requiresPolicyReview": True, "ndcs": [record["NDC"]],
+                         "sourceSheet": "sheet1", "sourceRow": number,
+                         "raw": " | ".join(name + "=" + record[name] for name in header.values())})
+        if len(rows) + len(excluded) != len(physical) - 1:
+            raise ValueError("workbook row accounting mismatch")
+        return rows, {"layouts": {"newmexico-ndc-xlsx": 1}, "input_rows": len(physical) - 1,
+                      "emitted_rows": len(rows), "excluded_rows": excluded}
+
+
 def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]], dict[str, Any]]:
     """Which reader reads this document, and with what arguments. Add a new list here.
 
@@ -6356,6 +6417,8 @@ def route(url: str, kind: str, head: str) -> tuple[Optional[Callable[..., Any]],
     document records the answer it got, and goes stale when the answer changes. So it must stay a
     pure lookup on its three arguments; anything else in its body makes it shared code again.
     """
+    if urlsplit(url).hostname == "www.hca.nm.gov" and urlsplit(url).path.lower().endswith(".xlsx"):
+        return extract_newmexico_xlsx, {}
     if url in FORMULARYNAV_JSON:
         conflicting = {"flag_conflicts": True} if url in FORMULARYNAV_CONTRADICTORY else {}
         return extract_formulary_json, {"expected_name": FORMULARYNAV_JSON[url], **conflicting}
@@ -6859,7 +6922,7 @@ def extract_highmark_html(text: str) -> tuple[list[dict[str, Any]], dict[str, An
 # which reader and arguments route() gave it, and is stale once route() answers differently.
 # Everything else (anything two readers reach, functions, imports, loose statements) is shared and
 # stales every cached rows file. All of it is derived from the code.
-READER_NAME_RE = re.compile(r"extract_\w+_(?:pdf|html|json)")
+READER_NAME_RE = re.compile(r"extract_\w+_(?:pdf|html|json|xlsx)")
 DYNAMIC_NAMES = {"globals", "locals", "vars", "eval", "exec"}  # lookups no static read can follow
 ROUTE_FUNCTION = "route"
 ROUTE_CALLS = {"urlsplit", "parse_qs", "next", "get", "match", "fullmatch", "search", "startswith", "endswith", "lower"}

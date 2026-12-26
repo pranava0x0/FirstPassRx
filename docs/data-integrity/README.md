@@ -1,27 +1,31 @@
 # Source completeness remediation
 
-This is an incomplete remediation. The first release warns every lookup lane that collection was truncated and removes the result card's completeness-implying verification label. Original source bytes and the baseline before/after evidence remain preserved; bounded record corrections are logged separately.
+The collection remains incomplete. Known truncation is recorded on each affected record and shown beside its result. A source-backed listing can still be displayed; an absent product in an unreconciled collection produces an unknown comparison/map status. An incomplete collection cannot establish that a class has no covered drug.
 
-## Reproducible baseline
+## Evidence and reproducible commands
 
-Run `node scripts/source-completeness.mjs <authorized-archive-checkout-root>` from this checkout. Exit 1 means declared truncation or missing/mismatched archives remain; it is expected for this baseline. [baseline.json](baseline.json) records 176 explicit “capped at/to 15” records, including 174 previously marked verified. This deliberately narrow pattern misses other truncation wording. A broader cap search also matches clinical dose limits and cannot support an automatic downgrade.
+[baseline.json](baseline.json) preserves 176 explicit “capped at/to 15” records, including 174 previously marked verified. Its pattern intentionally covers only explicit declarations. Broader truncation wording remains to be reviewed.
 
-The ledger checked 1,444 manifest pins across 743 distinct saved paths against their SHA-256 values. All matched. Five additional manifest entries lack hash-pinned saved bytes and are recorded separately as unavailable, not verified. This certifies bytes only, not row completeness, clinical accuracy or currency. No source bytes were modified. The supplied 165-record/739-file snapshot differs from the current tree; these are counts from the checked-in script, not a reconciliation of that snapshot.
+Run `node scripts/source-completeness.mjs .`. Exit 1 means unresolved truncation or missing/mismatched archives. The baseline checked 1,444 manifest pins across 743 saved paths; all hashes matched. Five manifest entries lack pinned bytes. These are byte-integrity observations; source contents and currency require separate review. The baseline is preserved unchanged.
 
-`reconcile(sourceKeys, emittedKeys, exclusions)` in the audit script is a source-to-output gate primitive. Its source inventory must be independently extracted from the authorized document, not copied from emitted claims. The test's 18 source rows detect a 15-row output; exclusions require reasons and cannot also be emitted. This gate is not yet wired to every reader or gather invocation. The removed gather cap must not be replaced by a downstream count limit. A targeted scan found no 15-row extraction limit in source_rows.py, split-formulary.mjs or merge-gather.mjs; this is not an exhaustive cap audit.
+[collection-status-ledger.json](collection-status-ledger.json) records the reason and source IDs for all 176 affected records. This batch changes 173 remaining verified grades to partial; three were already partial. Coverage and PA outcomes are unchanged by that migration. Validation rejects a capped record without explicit completeness metadata or an unreconciled collection marked verified.
 
-## Original source observations
+Run `node scripts/audit-capped-source-pools.mjs 2026-12-25`. [source-pools.json](source-pools.json) inventories 75,263 rows from 21 pinned original document extractions linked to all 176 capped records. Each source row has a source hash, page locator when supplied by the reader, and evidence hash. All linked source pools are available for 159 records; 17 have only some available. Six New Hampshire criteria/notice documents have no validated tabular extraction; one Delaware reference lacks pinned bytes. They remain explicit gaps. Entire-document inventories still require class eligibility and exclusion review. Declared edition dates are preserved, including New Mexico's future January 2027 PDL; no current coverage is inferred from that edition.
 
-Source: [Utah Medicaid December 1, 2026 PDL](https://medicaid-documents.dhhs.utah.gov/pharmacy%2FPDL%2Ffiles%2FUtah+Medicaid+PDL+%2812-01-26%29.pdf), read from its hash-pinned local archive.
+The new New Mexico NDC workbook reader preserves original membership text and leading zeros. It requires policy review for every row and produces no PA/preference flags. Run `python3 scripts/audit_ndc_completeness.py sources/nm-medicaid-ndc-2026-12.bin data-gathering/rows/a4c6b97dd92c48879ad7bbaaee69d812b6acbb61093e80843ff0059c9201f398.json`. The independent raw worksheet-coordinate gate in [nm-ndc-completeness.json](nm-ndc-completeness.json) finds 22,767 expected and emitted rows, zero missing or duplicate rows, and zero exclusions. This certifies extraction of that worksheet only. Tests detect a 15-of-18 truncation, duplicate output, changed headers and unsafe XML.
 
-Pinned `sources/ut-medicaid-pdl-2026-12.pdf`, physical page 4: Nalfon, Non Preferred Brand, Medication Coverage Exception. This row is restored in restorations.json. The oral-NSAID record is partial; the remaining eligible NSAID rows still require reconciliation. The baseline preserves the pre-restoration snapshot rather than recertifying the updated collection.
+Run `node scripts/audit-row-history.mjs '4c6069e4^' e75ee8c9`. [history-ledger.json](history-ledger.json) compares 45,456 historical exact keys with 86,635 later keys and finds 2,274 unmatched: 1,035 same-name role movements, 15 text-normalization candidates and 1,224 unresolved. Every entry retains its before evidence and candidate sources. These structural observations require source adjudication. The supplied 1,118 count could not be reproduced with this explicit baseline and key rule; it is not used as a deletion count.
 
-Physical page 70 lists Minivelle patch Preferred Brand. Physical page 104 lists Minivelle/Vivelle-Dot patch beside Dotti/Lyllana/estradiol patch and an effective date. The headers independently confirm Minivelle as a Preferred Brand on both pages. The generic classification conflicts between the pages; the class record is now partial and that generic status remains explicitly unresolved. No generic coverage is inferred.
+## Original Utah rows restored
 
-## Remaining release gates
+[restorations.json](restorations.json) and [utah-omissions-inventory.json](utah-omissions-inventory.json) pin ten declared omissions to original [Utah Medicaid December 1, 2026 PDL](https://medicaid-documents.dhhs.utah.gov/pharmacy%2FPDL%2Ffiles%2FUtah+Medicaid+PDL+%2812-01-26%29.pdf) rows on physical pages 3–4. The prior release restored Nalfon. This batch adds Feldene, fenoprofen, meclofenamate, mefenamic acid, naproxen susp, Tolectin, tolmetin, Vyscoxa susp and Zybic susp. Each PA entry cites the Medication Coverage Exception form column and physical page. The ten-row inventory covers this declared omission batch; the full NSAID class remains unreconciled.
 
-- Extract independent eligible source keys for every affected class, restore supported missing rows, and explain every exclusion.
-- Investigate the supplied 1,118 unmatched historical name/category keys against a reproducible historical baseline; do not classify renaming as deletion without evidence. No key-level investigation completed in this first warning patch.
-- Introduce field-level completeness/conflict/missing-source status and propagate it through all lookup, comparison, map and no-covered-agent decisions. The global warning is an interim disclosure, not that completed model.
-- Audit every original payer source and edition, including unreadable or absent sources; byte integrity does not satisfy this gate.
-- Complete interactive browser/mobile UAT when browser access is available. Component entry-point tests and published bundle checks are distinct from interactive UAT.
+The same original PDF lists Minivelle as Preferred Brand on physical pages 70 and 104. Generic patch classification differs between those pages. The previous release retained the supported brand listing and marked the class partial; generic status remains unresolved.
+
+## Remaining work
+
+- Adjudicate eligible source keys and reasoned exclusions for every affected class, including additional Utah candidates. Restore only source-supported omissions.
+- Review the historical ledger against original editions, distinguishing changed policies, renamed/moved keys and omissions.
+- Extend field-specific conflict and missing-source evidence beyond the explicit cap population. Five unpinned manifest entries and seven source-pool gaps remain.
+- Audit broader truncation patterns and the remaining dataset. A green test suite cannot certify source completeness.
+- Complete interactive desktop/mobile UAT when browser access is available. Component entry-point tests and served bundle checks have separate scopes.

@@ -283,7 +283,7 @@
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
+      "verification": "partial",
       "verificationNote": "PDL legend (pdl-legend.pdf): ON = Preferred, OFF = Non-Preferred. The PDL prints only ON/OFF; Alaska's PDL page says non-preferred drugs need a prescriber's documentation of medical necessity (https://health.alaska.gov/en/education/pdl-preferred-drug-list/), so OFF rows are filed as outcome 'pa'. Pick is generic hydrocodone/acetaminophen 5-325 mg tablet (ON, p. 12); the PDL prints no quantity or day-supply limit for it. Generic oxycodone HCl IR tablets and capsules are OFF. The 300 mg acetaminophen strengths of hydrocodone/APAP and oxycodone/APAP are OFF. Extended-release products (morphine ER, oxycodone ER, OxyContin, Xtampza, Hysingla, Nucynta ER, tramadol ER) are on the long-acting list and are left out. Hydrocodone/ibuprofen is a combination not in this class description and is left out. PA list capped at 15 (the printed OFF list is longer; Xodol, Seglentis, Qdolo, oxymorphone IR, tramadol 25 mg are not listed).",
       "sourceIds": [
         "ak-medicaid-pdl-2026-11"
@@ -295,7 +295,14 @@
         "ak-medicaid-pdl-2026-11"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "ak-medicaid"
+      "payerId": "ak-medicaid",
+      "sourceCompleteness": {
+        "status": "unverified",
+        "reason": "The original collection declared a 15-row cap. Eligible source rows have not been fully reconciled; missing entries do not establish noncoverage.",
+        "sourceIds": [
+          "ak-medicaid-pdl-2026-11"
+        ]
+      }
     },
     {
       "classId": "gabapentinoid",

@@ -83,6 +83,7 @@ export const coverageDenied = (record: FormularyRecord): boolean => !record.noCo
 
 /** The plan document does not list or confirm the pick: the tier or restriction says so. */
 export function coverageUnconfirmed(record: FormularyRecord): boolean {
+  if (record.noCoveredAgent && record.sourceCompleteness) return true
   const stated = statedText(record)
   if (NOT_PDL_CLASS.test(stated) && (COVERAGE_DOUBTED.test(stated) || !(COVERED_OFF_PDL.test(stated) || statesPaRequired(record)))) return true
   return (

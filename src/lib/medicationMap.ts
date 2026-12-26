@@ -280,10 +280,10 @@ function statusCell(guide: GuideView, record: FormularyRecord | undefined, class
     return {
       ...base,
       ...common,
-      status: 'notListed',
+      status: record.sourceCompleteness ? 'unknown' : 'notListed',
       labels: [],
       tier: null,
-      restriction: null,
+      restriction: record.sourceCompleteness?.reason ?? null,
       item: null,
       sources: guide.resolveSources(record.coverageSourceIds),
     }
@@ -361,7 +361,7 @@ export function planPick(record: FormularyRecord, drug?: string): PlanPick | nul
   if (record.verification === 'example') return null
   if (record.noCoveredAgent)
     return {
-      reason: ["This plan's list names no drug in this class in our data.", record.preferredRestriction]
+      reason: record.sourceCompleteness?.reason ?? ["This plan's list names no drug in this class in our data.", record.preferredRestriction]
         .filter(Boolean)
         .join(' '),
       alternatives: [],
