@@ -65,7 +65,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
         {/* The answer — minimal. */}
         <div className="highlights">
           <h2 className="recommendation-label">
-            {record.noCoveredAgent ? '4. Coverage' : coverageDenied(record) ? '4. Not covered on this plan' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
+            {record.noCoveredAgent ? (record.sourceCompleteness ? '4. Coverage not confirmed' : '4. Coverage') : coverageDenied(record) ? '4. Not covered on this plan' : coverageUnconfirmed(record) ? '4. Coverage not confirmed' : '4. Preferred option'}
           </h2>
           {/* Verification describes coverage evidence only; it is not clinical guidance. */}
           <p className={`result__provenance is-${record.verification}`}>
@@ -102,9 +102,10 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
           </p>
         </div>
 
+        {record.sourceCompleteness && <p role="note">{record.sourceCompleteness.reason}</p>}
         {record.noCoveredAgent ? (
           <div className="recommendation-hero recommendation-hero--none">
-            <h3 className="recommendation-hero__name">No covered option verified for this class</h3>
+            <h3 className="recommendation-hero__name">{record.sourceCompleteness ? 'Collected list is incomplete' : 'No covered option verified for this class'}</h3>
             <p className="recommendation-hero__generic">{record.preferredRestriction}</p>
           </div>
         ) : (
@@ -192,7 +193,9 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
                   <b>Patient:</b> ask the pharmacy to confirm this exact benefit product before the
                   prescription is sent.
                 </li>
-                {record.noCoveredAgent ? (
+                {record.noCoveredAgent && record.sourceCompleteness ? (
+                  <li><b>Doctor:</b> This collected list cannot establish whether unlisted drugs are covered. Confirm the original plan document.</li>
+                ) : record.noCoveredAgent ? (
                   <li>
                     <b>Doctor:</b> no drug in this class is covered on this plan's list: it is either
                     listed as excluded or not listed at all; the note above says which. Confirm
@@ -245,7 +248,7 @@ export function ResultCard({ record, payer, panelId, labelId, onCompare }: Props
               </h4>
               {record.noCoveredAgent ? (
                 <p className="step__body step__body--none">
-                  Not applicable: no drug in this class is covered on this plan's list.
+                  {record.sourceCompleteness ? 'Requirements for unlisted drugs are not verified from this incomplete collection.' : "Not applicable: no drug in this class is covered on this plan's list."}
                 </p>
               ) : coverageDenied(record) ? (
                 <p className="step__body step__body--none">Not applicable: this plan does not cover the drug.</p>

@@ -113,6 +113,16 @@ function validate(data: Formulary): void {
       if (seen.has(k)) problems.push(`${G} ${at}: duplicate payer/class cell`)
       seen.add(k)
 
+      if (r.sourceCompleteness) {
+        const c = r.sourceCompleteness
+        if (c.status !== 'unverified' || typeof c.reason !== 'string' || !c.reason.trim() || !Array.isArray(c.sourceIds) || !c.sourceIds.length)
+          problems.push(`${G} ${at}: invalid sourceCompleteness`)
+        checkSources(Array.isArray(c.sourceIds) ? c.sourceIds : [], `${at} sourceCompleteness`)
+        if (r.verification === 'verified') problems.push(`${G} ${at}: unverified collection cannot be verified`)
+      }
+      if (/\bcapped (?:at|to) 15\b/i.test(r.verificationNote ?? '') && !r.sourceCompleteness)
+        problems.push(`${G} ${at}: declared collection cap needs sourceCompleteness`)
+
       const a = r.preferredAgent
       if (!a || !a.inn || !a.strength || !a.sig || !a.sigShort || !a.plainSig)
         problems.push(`${G} ${at}: preferredAgent missing inn/strength/sig/sigShort/plainSig`)

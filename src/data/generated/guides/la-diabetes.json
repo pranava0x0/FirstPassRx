@@ -526,7 +526,7 @@
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
+      "verification": "partial",
       "verificationNote": "PDF p. 20 (Insulins & Related Agents; Diabetes Hypoglycemics). Basal and rapid-acting insulins are listed by product and device; the NPDL insulin list runs well past 15 products, so the PA list is capped at 15 (list capped at 15, most commonly prescribed kept). Humulin OTC vial and pen products are preferred and no-PA. Lantus is the only preferred basal insulin; the PDL prints no unbranded \"insulin glargine (Lantus)\" line, only biosimilar/other-brand glargines (Basaglar, Rezvoglar, Semglee, Toujeo) as NPDL with PA, so BOGL is false. Legend (PDF p. 1): \"Medications listed as non-preferred are available through the prior authorization (PA) process\" and \"All MCOs and FFS use the same PA Request Form\", so the class-level *Request Form (the universal form), *Criteria and *POS Edits links serve non-preferred agents and point-of-sale edits. No PA or edit code is printed against this preferred pick; the linked criteria documents were not opened, and the page header says additional POS edits may apply. [Review 2026-12-22: BOGL kept false: no same-product unbranded glargine is printed; verified under the legend reading.]",
       "sourceIds": [
         "la-medicaid-pdl-2026-07"
@@ -538,7 +538,14 @@
         "la-medicaid-pdl-2026-07"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "la-medicaid"
+      "payerId": "la-medicaid",
+      "sourceCompleteness": {
+        "status": "unverified",
+        "reason": "The original collection declared a 15-row cap. Eligible source rows have not been fully reconciled; missing entries do not establish noncoverage.",
+        "sourceIds": [
+          "la-medicaid-pdl-2026-07"
+        ]
+      }
     },
     {
       "classId": "metformin-oral",

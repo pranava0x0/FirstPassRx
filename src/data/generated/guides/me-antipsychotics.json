@@ -346,7 +346,7 @@
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
+      "verification": "partial",
       "verificationNote": "PDL p. 1 legend: A = preferred drugs are available without PA unless the PDL says otherwise; B = preferred drugs must be tried and failed before non-preferred drugs are approved. Pick aripiprazole tablet (preferred, footnote 3 = dose consolidation only). Its criteria note 'Atypicals: PA required ... to assure indication' (p. 26, criteria column beside the preferred atypicals) is recorded as the restriction. Preferred alternatives list capped at 14 (all preferred oral atypicals printed). Non-preferred list capped at 15, most common brands first. Step orders read from the non-preferred row. Brand Cobenfy, Igalmi, Nuplazid and Secuado are printed but outside this class and not listed. Tapentadol and cariprazine generic status not printed here. Clozapine ODT and Clozaril are non-preferred (not listed beyond the cap). [Review 2026-12-22: Aripiprazole tablet kept as the pick at 5 mg (the PDL prints no strength). Risperidone is not a lower-barrier choice: the atypical indication-PA sentence is printed once for the whole preferred atypical block, so it applies to every preferred atypical here, and preferredPaRequired is true. Footnote 3 on the aripiprazole row is dosing limits only; footnote 2 (PA under age 5) sits on olanzapine, quetiapine IR, risperidone and ziprasidone. Step order numbers were read from the step-order column that sits directly left of the non-preferred name (legend item D), so each number belongs to the non-preferred drug on its row.] [Audit 2026-12-23: PDL p.26 criteria column: atypicals need PA on preferred drugs to confirm the indication; the listed preferred atypicals now say so.] [Audit 2026-12-23: drugs whose own listing states PA, step therapy, or a trial moved from the alternatives to the PA list]",
       "sourceIds": [
         "me-medicaid-pdl-2026-10"
@@ -359,7 +359,14 @@
       ],
       "lastReviewed": "2026-12-22",
       "preferredPaRequired": true,
-      "payerId": "me-medicaid"
+      "payerId": "me-medicaid",
+      "sourceCompleteness": {
+        "status": "unverified",
+        "reason": "The original collection declared a 15-row cap. Eligible source rows have not been fully reconciled; missing entries do not establish noncoverage.",
+        "sourceIds": [
+          "me-medicaid-pdl-2026-10"
+        ]
+      }
     },
     {
       "classId": "antipsychotic-lai",

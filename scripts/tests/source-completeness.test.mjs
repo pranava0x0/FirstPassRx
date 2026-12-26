@@ -66,3 +66,33 @@ test('Utah patch record does not certify unresolved generic classification', asy
   assert.equal(record.preferredAgent.brand, 'Minivelle')
   assert.match(record.verificationNote, /Generic patch status remains unresolved/)
 })
+
+
+test('every pinned Utah declared-omission source key reaches canonical and generated rows', async () => {
+  const { readFileSync } = await import('node:fs')
+  const inventory=JSON.parse(readFileSync(new URL('../../docs/data-integrity/utah-omissions-inventory.json',import.meta.url)))
+  const state=JSON.parse(readFileSync(new URL('../../src/data/formulary/UT.json',import.meta.url)))
+  const built=JSON.parse(readFileSync(new URL('../../src/data/generated/guides/ut-nsaids.json',import.meta.url)))
+  const records=[state.guides.find(g=>g.id==='ut-nsaids').records,built.records].map(rows=>rows.find(r=>r.payerId==='ut-medicaid'&&r.classId==='nsaid-oral'))
+  assert.equal(inventory.expected.length,10)
+  for(const record of records) {
+    const emitted=inventory.expected.filter(row=>record.paRequired.some(x=>x.drug===row.name)).map(row=>row.key)
+    assert.deepEqual(reconcile(inventory.expected.map(row=>row.key),emitted),[])
+    assert.equal(record.verification,'partial')
+  }
+})
+
+test('every historically capped record retains explicit unverified collection status', async () => {
+  const { readFileSync } = await import('node:fs')
+  const baseline=JSON.parse(readFileSync(new URL('../../docs/data-integrity/baseline.json',import.meta.url)))
+  const states=new Map()
+  assert.equal(baseline.records.length,176)
+  for(const row of baseline.records) {
+    const state=row.guide.split('-')[0].toUpperCase()
+    if(!states.has(state))states.set(state,JSON.parse(readFileSync(new URL(`../../src/data/formulary/${state}.json`,import.meta.url))))
+    const record=states.get(state).guides.find(g=>g.id===row.guide).records.find(r=>r.payerId===row.payer&&r.classId===row.class)
+    assert.equal(record.sourceCompleteness.status,'unverified')
+    assert.equal(record.verification,'partial')
+    assert.ok(record.sourceCompleteness.reason&&record.sourceCompleteness.sourceIds.length)
+  }
+})
