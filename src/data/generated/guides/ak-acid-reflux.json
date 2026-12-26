@@ -276,7 +276,7 @@
         }
       ],
       "stepTherapy": null,
-      "verification": "verified",
+      "verification": "partial",
       "verificationNote": "Read the PPI rows on PDL pp. 9-10 (every PPI line under the PROTON PUMP INHIBITORS and TYPE A PROTON PUMP INHIBITORS baskets). Pick: pantoprazole 40 mg (GEN ON, p. 9); the PDL prints 'PANTOPRAZOLE (ORAL) 40 MG' without a dosage form, so 'delayed-release tablet' is the usual form of that strength, not a printed fact. Brand Protonix tablet is BWG OFF (p. 10), so no BOGL. Protonix suspension (SSB ON, p. 9) and Nexium suspension (BWG ON, p. 9) are brand-only ON lines; their generic suspensions are OFF, but the pick is the tablet, so boglActive stays false. PA list capped at 15; OTC omeprazole, esomeprazole, lansoprazole and omeprazole-magnesium lines (OFF, p. 10) are not listed because they are not prescription benefits. Vonoprazan is in its own class (pcab). [Review 2026-12-22: all 15 OFF prescription PPI lines listed; no H. pylori kit printed or used.]",
       "sourceIds": [
         "ak-medicaid-pdl-2026-11"
@@ -288,7 +288,14 @@
         "ak-medicaid-pdl-2026-11"
       ],
       "lastReviewed": "2026-12-22",
-      "payerId": "ak-medicaid"
+      "payerId": "ak-medicaid",
+      "sourceCompleteness": {
+        "status": "unverified",
+        "reason": "The original collection declared a 15-row cap. Eligible source rows have not been fully reconciled; missing entries do not establish noncoverage.",
+        "sourceIds": [
+          "ak-medicaid-pdl-2026-11"
+        ]
+      }
     },
     {
       "classId": "pcab",

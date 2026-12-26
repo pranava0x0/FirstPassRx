@@ -52,7 +52,7 @@ const pickLabel = (record: FormularyRecord): string | undefined => medicationEnt
 /** What the plan's record says about its own pick, leaving out other strengths it lists as alternatives or barriers. */
 export function pickStatus(guide: GuideView, record: FormularyRecord | undefined): PickStatus {
   if (!isReal(record)) return 'unknown'
-  if (record.noCoveredAgent) return 'noAgent'
+  if (record.noCoveredAgent) return record.sourceCompleteness ? 'unknown' : 'noAgent'
   return PICK_STATUS[cellFor(guide, { ...record, alternatives: [], paRequired: [] }, record.classId, pickLabel(record) ?? '').status]
 }
 

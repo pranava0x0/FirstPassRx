@@ -950,3 +950,14 @@ Living audit trail. Each bug: date, area, description, root cause (code bug vs. 
   wrapped header and numeric/OTC tier cells recover 1,987 rows through an explicit mode of the
   existing shaded-cell reader. Headerless/prose/criteria fixtures reject false drugs; Georgia
   legend prose cannot be selected as its table header. Reviewed floors: 1,719 / 1,861 / 1,590.
+
+- **2026-12-25 · Source collection / status · Partial remediation.** Code/data bug:
+  explicit 15-row collection caps were compatible with verified grades, and an absent
+  product could receive a negative list status. All 176 known capped records now carry
+  source-specific unreconciled metadata; 173 verified grades become partial. Shared
+  comparison/map and no-covered-agent paths preserve unknown status. Nine more Utah
+  declared omissions are restored from pinned physical pages 3–4. The New Mexico NDC
+  workbook now preserves 22,767 membership rows, independently reconciled to worksheet
+  coordinates; membership supplies no PA/preference inference. Regression tests cover
+  truncation, unsafe XML, canonical/generated restored rows and uncertainty rendering.
+  Full class/source adjudication remains **Open**; see docs/data-integrity/README.md.
