@@ -153,6 +153,14 @@ Now: do these next, in this order. High and Medium: by impact on a prescriber.
 
 ## Medium
 
+- **jsdom is held at 25.0.1; `npm audit` still reports two high findings.** (2026-12-26, medium) Both are
+  the parse5 denial-of-service advisory (parse5 7.0.0 to 8.1.0), reached only through jsdom, which runs in
+  tests and never ships. jsdom 27.4.0 and 31.3.0 clear it, but seven tests then fail: the "Review: ..."
+  buttons in `src/App.test.tsx` and the "Formulary document for ..." links in
+  `src/components/StateView.test.tsx` lose the text of their `sr-only` span from the accessible name.
+  jsdom 31 also needs Node 22.22 or later. Revisit when someone can find why the name changes: target
+  jsdom 27.4.0 or later, then `npm audit` should report zero.
+
 - **Texas Duplicate Therapy on the thiazide and raloxifene picks** (2026-12-24, low). The criteria
   (9/30/2026, p.10) also have thiazide-diuretic and raloxifene/HRT edits, and the Texas Medicaid
   hydrochlorothiazide and raloxifene records state neither. Settles: confirm each product on its drug
