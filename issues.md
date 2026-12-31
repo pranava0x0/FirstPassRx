@@ -1,5 +1,10 @@
 # Issues
 
+- **2026-12-31 · Nevada Medicaid PDL has no row layout, so its audit checks are SKIPPED · Open.** `source_rows.py`
+  extracts no rows from the November 2026 PDL: 660 of 1,736 Nevada checks were skipped (OK 742, NOT_FOUND 22,
+  FLAG_MISMATCH 6, AMBIGUOUS 306; those are all on the UnitedHealthcare and Humana national lists and were not
+  reviewed on this run). The Medicaid records rest on two reviews of the pages on 2026-12-26. Fix: add a layout.
+
 - **2026-12-25 · Explicit product variants borrowed a different listing’s status · Fixed locally, pending review.** Code bug in `productFindings`: form and ratio/day-count filters ran only when an exact variant existed. A tablet-only listing could answer a capsule request; 55/14 could answer 113/14. Reject explicit mismatches even when no exact row exists, preserving unspecified listings. Four regression cases failed before the fix; lookup/map suites pass 117 tests. Full suite: 60 files, 14,930 tests pass. Browser verification remains unavailable.
 
 Fixed entries dated before 2026-11-23 are in [docs/logs/issues-archive.md](docs/logs/issues-archive.md).
