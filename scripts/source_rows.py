@@ -6298,6 +6298,199 @@ def extract_delaware_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, An
     return delaware_rows(state.items), stats
 
 
+# ---------------------------------------------------------------- Nevada Medicaid PDL
+# A 16pt category line, then a ruled table under white column titles: Preferred | Non-Preferred |
+# Prior Authorization Criteria. A bold line across the table names the class; its criteria cell holds for
+# every product down to the next class, over page breaks. p.1: PA, QL and CC print in 7pt after the name,
+# CC only on non-preferred products. "*" points at a footnote in the criteria cell.
+
+NV_TEAL = (0.0, 0.5, 0.61)
+NV_TITLES = ("Preferred Products", "Non-Preferred Products", "Prior Authorization Criteria")
+NV_GENERIC_RE = re.compile(r"\s*\(generic (?:for|of) ([^()]+)\)", re.I)
+NV_LINK_RE = re.compile(r"MSM 1200|Prior Authorization Form|Electronic Prior Authorization|^Quantity Limits$|^[•\uf09f]?\s*[A-Z]{1,5}\. ")
+NV_RULE_RE = re.compile(r"PA (?:is )?required|Trial of|For antidiabetic|Diagnosis of|Opioids are|Anticonvulsants used|A two-week|Treatment-naïve")
+NV_ALL_RE = re.compile(r"all agents in this class|Anticonvulsants used for behavioral health", re.I)
+
+
+class NevadaState:
+    def __init__(self) -> None:
+        self.category = ""
+        self.box: dict[str, Any] = {"name": "", "criteria": [], "used": True}
+        self.items: list[dict[str, Any]] = []
+
+
+def _nv_heading(state: NevadaState, text: str) -> None:
+    # A class line directly under another one ("Antidepressants", then "Other") is its subclass.
+    name = text if state.box["used"] or not state.box["name"] else f"{state.box['name']} – {text}"
+    state.box = {"name": name, "criteria": [], "used": False}
+
+
+def parse_nevada_table(spans: list[dict[str, Any]], rules: list[tuple[float, float, float]], edges: list[float],
+                       state: NevadaState, page: int) -> None:
+    """Read one table. `rules` are (y, x0, x1) of its horizontal lines, `edges` the left edge of each column."""
+    cells: dict[tuple[float, int], list[dict[str, Any]]] = {}
+    for span in spans:
+        left, top, right, bottom = span["bbox"]
+        # A name typed with leading spaces starts left of its column.
+        left += (len(span["text"]) - len(span["text"].lstrip())) * span["size"] * 0.28
+        mid = (top + bottom) / 2
+        column = sum(left + 2 >= edge for edge in edges) - 1
+        heading = column < 2 and "Bold" in span["font"] and not re.fullmatch(r"[\s*]+", span["text"])
+        # The nearest line above, in the span's own column, opens its cell. A class line crosses columns.
+        above = [y for y, x0, x1 in rules if y < mid and (x0 < right and x1 > left if heading else x0 <= max(left, edges[column]) + 1 and left < x1 - 3)]
+        if column < 0 or not above:
+            raise ValueError(f"Nevada PDL p.{page}: text outside the table grid: {span['text']!r}")
+        cells.setdefault((max(above), -1 if heading else column), []).append(span)
+    for (_, column), held in sorted(cells.items(), key=lambda c: c[0]):
+        held.sort(key=lambda s: (round((s["bbox"][1] + s["bbox"][3]) / 2 / 3), s["bbox"][0]))
+        if column == -1:
+            _nv_heading(state, norm_space(" ".join(s["text"] for s in held)))
+        elif column == 2:
+            lines: dict[int, str] = {}
+            for s in held:
+                key = next((k for k in lines if abs(k - s["bbox"][3]) < 4), round(s["bbox"][3]))
+                lines[key] = lines.get(key, "") + s["text"]
+            state.box["criteria"] += [norm_space(v) for v in lines.values()]
+        else:
+            name = norm_space("".join(s["text"] + ("" if s["text"].endswith((" ", "-", "/")) else "\u2006")
+                                      for s in held if s["size"] > 9 and "Bold" not in s["font"]).replace("\u2006", " "))
+            marks = " ".join(s["text"] for s in held if s["size"] <= 9 or "Bold" in s["font"])
+            state.box["used"] = True
+            state.items.append({"text": name, "codes": re.findall(r"PA|QL|CC", marks), "stars": "".join(re.findall(r"\*+", marks + name)),
+                                "preferred": column == 0, "category": state.category, "box": state.box, "page": page})
+
+
+def _nv_criteria(lines: list[str]) -> tuple[str, dict[str, str]]:
+    """The class's own rule text, and its starred footnotes, without the links and manual sections."""
+    general: list[str] = []
+    notes: dict[str, str] = {}
+    into: Optional[str] = ""
+    for line in lines:
+        star = re.match(r"(\*+)\s*(.*)$", line)
+        if star:
+            into = star.group(1)
+            notes[into] = star.group(2)
+        elif NV_LINK_RE.search(line):
+            into = None  # a section title may wrap; drop its tail too
+        elif NV_RULE_RE.match(line):
+            into = ""
+            general.append(line)
+        elif into is None:
+            continue
+        elif into:
+            notes[into] = f"{notes[into]} {line}"
+        else:
+            general.append(line)
+    return norm_space(" ".join(general)), {k: norm_space(v) for k, v in notes.items()}
+
+
+def nevada_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for item in items:
+        general, footnotes = _nv_criteria(item["box"]["criteria"])
+        flags = list(dict.fromkeys(c for c in item["codes"] if c != "CC"))
+        notes: list[str] = []
+        foot = footnotes.get(item["stars"], "")
+        for text in filter(None, (general if NV_ALL_RE.search(general) else "", foot)):
+            if "PA" in item["codes"] and re.search(r"under 18 years", text):
+                continue  # its own PA mark already covers every age
+            if item["preferred"] and re.search(r"under 18 years", text):
+                flags.append("PA")
+                behavioral = "behavioral health" in text
+                notes.append("PA for members under 18" + (" with a behavioral health indication" if behavioral else ""))
+            elif item["preferred"] and "PA" in flags and re.match(r"(?:No PA required|PA not required)", text):
+                notes.append(f"PA unless exempt: {_ut_note(text)}")
+        if item["preferred"] and re.match(r"Approval only|Prior Auth Required|Requires documentation", foot):
+            flags.append("PA")
+        if "CC" in item["codes"]:
+            notes.append("clinical criteria beyond the standard exception (CC)")
+        if item["stars"]:
+            notes.append(f"footnote {item['stars']}: {_ut_note(foot)}" if foot else f"mark {item['stars']} with no footnote read")
+        if general:
+            notes.append(f"class note: {_ut_note(general)}")
+        if not item["preferred"] and re.search(r"trial of (?:only )?one", general, re.I):
+            flags.append("ST")
+        reference = NV_GENERIC_RE.search(item["text"])
+        drug = norm_space(NV_GENERIC_RE.sub("", item["text"]).replace("*", ""))
+        if not drug:
+            raise ValueError(f"Nevada PDL p.{item['page']}: a mark with no product: {item!r}")
+        section = " – ".join(p for p in (item["category"], item["box"]["name"]) if p)
+        raw = " | ".join([section, " ".join([item["text"], *item["codes"], item["stars"]]).strip(),
+                          NV_TITLES[0 if item["preferred"] else 1]])
+        rows.append(pdl_row(drug, item["preferred"], section, notes, list(dict.fromkeys(flags)), raw, page=item["page"],
+                            **({"genericReference": reference.group(1)} if reference else {})))
+    return rows
+
+
+def parse_nevada_appendix(spans: list[dict[str, Any]], state: NevadaState, page: int) -> None:
+    """Appendix A: unruled lists of drugs that state law covers as preferred, each under a bold class line."""
+    lines: list[list[dict[str, Any]]] = []
+    for span in sorted(spans, key=lambda s: (s["bbox"][1] + s["bbox"][3], s["bbox"][0])):
+        near = lines and abs(sum(span["bbox"][1::2]) - sum(lines[-1][0]["bbox"][1::2])) < 6
+        if near:
+            lines[-1].append(span)
+        else:
+            lines.append([span])
+    for line in lines:
+        line.sort(key=lambda s: s["bbox"][0])
+        if all("Bold" in s["font"] for s in line):
+            text = norm_space("".join(s["text"] for s in line))
+            if len(text) < 45:
+                state.box = {"name": text, "criteria": [], "used": False}
+            continue
+        held = [s for s in line if s["color"] == 0]
+        state.items.append({"text": norm_space("".join(s["text"] for s in held if s["size"] > 9)), "stars": "",
+                            "codes": [c for s in held if s["size"] <= 9 for c in re.findall(r"PA|QL|CC", s["text"])],
+                            "preferred": True, "category": state.category, "box": state.box, "page": page})
+
+
+def extract_nevada_pdf(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import fitz  # type: ignore
+    layout = "nevada-pdl-mupdf"
+    state = NevadaState()
+    with fitz.open(str(path)) as document:
+        stats: dict[str, Any] = {"pages": len(document), "table_pages": 0, "skipped_pages": [], "layouts": {layout: 0}}
+        for pn, page in enumerate(document, start=1):
+            spans = [s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]
+                     if s["text"].strip() and s["bbox"][1] < 552]
+            titles = sorted((s for s in spans if s["color"] == 0xFFFFFF), key=lambda s: (round(s["bbox"][1]), s["bbox"][0]))
+            if not titles and any(s["size"] > 14 and s["text"].strip() == "Appendix A" for s in spans):
+                state.category = "Appendix A"
+                parse_nevada_appendix([s for s in spans if s["size"] < 14], state, pn)
+                stats["table_pages"] += 1
+                stats["layouts"][layout] += 1
+                continue
+            if not titles:
+                stats["skipped_pages"].append(pn)  # cover, key, contents
+                continue
+            drawings = page.get_drawings()
+            fills = [d["rect"] for d in drawings if d.get("fill") and tuple(round(v, 2) for v in d["fill"]) == NV_TEAL and d["rect"].width > 150]
+            rules = [(d["rect"].y0, d["rect"].x0, d["rect"].x1) for d in drawings if d["rect"].height < 0.6 and d["rect"].width > 150]
+            headers: list[tuple[float, float, list[float]]] = []
+            for i in range(0, len(titles), 3):
+                three = titles[i:i + 3]
+                if tuple(norm_space(t["text"]) for t in three) != NV_TITLES:
+                    raise ValueError(f"Nevada PDL p.{pn}: unexpected column titles {[t['text'] for t in three]}")
+                boxes = [max((r for r in fills if r.x0 <= t["bbox"][0] and r.x1 >= t["bbox"][2] - 3 and r.y0 <= t["bbox"][1] + 2 <= r.y1),
+                             key=lambda r: r.width) for t in three]
+                headers.append((boxes[0].y0, boxes[0].y1, [b.x0 for b in boxes]))
+            events = [(s["bbox"][1], s) for s in spans if s["size"] > 14]
+            for i, (top, bottom, edges) in enumerate(headers):
+                end = min([h[0] for h in headers[i + 1:]] + [y for y, _ in events if y > bottom] + [552.0])
+                for y, s in events:
+                    if (headers[i - 1][1] if i else 0) < y < top:
+                        name = norm_space(s["text"])
+                        # A category that runs on to the next page is printed again; its class stays open.
+                        if name != state.category:
+                            state.category = name
+                            state.box = {"name": "", "criteria": [], "used": True}
+                body = [s for s in spans if bottom <= s["bbox"][1] + 2 and s["bbox"][1] < end and s["size"] < 14 and s["color"] != 0xFFFFFF]
+                parse_nevada_table(body, [r for r in rules if bottom - 2 <= r[0] < end], edges, state, pn)
+            stats["table_pages"] += 1
+            stats["layouts"][layout] += 1
+    return nevada_rows(state.items), stats
+
+
 BCBST_URL = "https://www.bcbst.com/docs/providers/2026-essential-formulary.pdf"
 AETNA_STANDARD_URL = "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/individuals-families-health-insurance/document-library/pharmacy/2026_Drug_guide_Aetna_Standard_Plan.pdf"
 
@@ -6308,6 +6501,7 @@ STATE_PDL_SIGNATURES: list[tuple[str, Callable[[Path], tuple[list[dict[str, Any]
     ("Utah Medicaid Fee-for-Service Preferred Drug List (PDL)", extract_utah_pdf),
     ("New Hampshire Department of Health and Human Services Fee-for-Service Medicaid Preferred Drug List", extract_newhampshire_pdf),
     ("Delaware Medicaid Preferred Drug List (PDL)", extract_delaware_pdf),
+    ("Nevada Medicaid and Nevada Check Up Preferred Drug List (PDL)", extract_nevada_pdf),
     ("Minnesota Fee-for-Service and Managed Care Medicaid", extract_minnesota_pdf),
     ("Indiana Medicaid Statewide Uniform Preferred Drug List", extract_indiana_pdf),
     ("South Carolina Department of Health and Human Services", extract_southcarolina_pdf),

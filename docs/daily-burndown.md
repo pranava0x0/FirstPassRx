@@ -114,9 +114,9 @@ the tests a scoped change needs; it is not the ship gate, `npm test` and `check:
 
 ## Queue (top = next)
 
-State pass, 2026-12-25: 38 jurisdictions have guides. Next in order: (1) land North Dakota once its
+State pass, 2026-12-31: 39 jurisdictions have guides. Next in order: (1) land North Dakota once its
 PDL is saved (`backlog.md`, "New states"); (2) browser-fetch SD and KS, decide how to model OK's
-per-category tier pages; (3) land Nevada from `data-gathering/nv-all-2026-12-25` (scouted and gathered 2026-12-25; see the ledger), then scout OR, RI, WY, MS (site timing out 2026-12-25), IA, MO, HI, NJ; (4) audit ID, MT, AK, WI, WV,
+per-category tier pages; (3) ~~Nevada~~ landed 2026-12-31, row reader 2027-01-01; strip the QL/CC marks from its product names (`issues.md`) and review its flagged checks, then scout OR, RI, WY, MS (site timing out 2026-12-25), IA, MO, HI, NJ; (4) audit ID, MT, AK, WI, WV,
 NE, ME against extracted rows. The loop and its prompts are in
 `.claude/skills/formulary-data/SKILL.md` ("New-state loop").
 

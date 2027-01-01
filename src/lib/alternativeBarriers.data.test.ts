@@ -90,6 +90,10 @@ describe('no record blocks the same product twice under one rule', () => {
     'wv-antibiotics/wv-medicaid/abx-cdiff',
     'ne-hypertension/ne-medicaid/ccb',
     'dc-dementia/dc-medicaid/cholinesterase-inhibitor',
+    // Nevada PDL pp.73, 67-68, 25: two devices with their own labels; a brand and its generic; two release designs
+    'nv-inhalers/nv-medicaid/icslaba',
+    'nv-antidepressants/nv-medicaid/snri',
+    'nv-hypertension/nv-medicaid/beta-blocker',
   ]
   // The same rule cited on another page is still the same rule.
   const rule = (reason: string) => reason.toLowerCase().replace(/\b(?:pp?\.|pages?)\s*\d+(?:\s*[-,]\s*\d+)*/g, ' ').replace(/[^a-z0-9%]+/g, ' ').trim()
