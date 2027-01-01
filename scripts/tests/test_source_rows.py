@@ -2797,5 +2797,71 @@ class DelawarePdl(unittest.TestCase):
             self.rows([self.span(43, 62, 'ACNE'), self.span(294, 90, 'BENZACLIN)')], [(60, 72, False)])
 
 
+class NevadaPdl(unittest.TestCase):
+    """Fixture modelled on pp.27, 44, 67 and 76 of the 2026-11-01 Nevada Medicaid PDL."""
+
+    EDGES = [27.0, 288.0, 530.0]
+
+    @staticmethod
+    def span(x: float, y: float, text: str, size: float = 11.0, bold: bool = False) -> dict:
+        return {'bbox': (x, y, x + len(text) * size * 0.45, y + size * 1.1), 'text': text, 'size': size, 'color': 0,
+                'font': 'Arial-BoldMT' if bold else 'ArialMT'}
+
+    def rules(self, *ys: float) -> list:
+        return [(y, x0, x1) for y in ys for x0, x1 in ((27, 288), (288, 529), (530, 747))]
+
+    def rows(self, spans: list, rules: list) -> dict:
+        state = P.NevadaState()
+        state.category = 'Psychotropic Agents'
+        P.parse_nevada_table(spans, rules, self.EDGES, state, 67)
+        return {r['drug']: r for r in P.nevada_rows(state.items)}
+
+    def test_columns_marks_wraps_and_the_class_age_rule(self) -> None:
+        span = self.span
+        rows = self.rows([
+            span(344, 102, 'Antidepressants', bold=True), span(372, 122, 'Other', bold=True),
+            span(30, 142, 'duloxetine '), span(292, 142, 'Cymbalta '), span(338, 143, 'CC', 7),
+            span(533, 142, 'PA required for members under 18 years '), span(533, 157, 'of age (all agents in this class). '),
+            span(533, 172, 'MSM 1200 - Appendix A sections: '), span(533, 187, '\uf09f'), span(551, 187, 'QQ. Spravato (esketamine)'),
+            span(30, 182, 'Spravato '), span(78, 183, 'PA ', 7),
+            span(292, 182, 'amphetamine ER ODT (generic for Adzenys XR '), span(292, 197, 'ODT) '), span(322, 198, 'QL CC', 7),
+        ], self.rules(100, 120, 140, 180, 215))
+        self.assertEqual(rows['duloxetine']['section'], 'Psychotropic Agents – Antidepressants – Other')
+        self.assertEqual((rows['duloxetine']['status'], rows['duloxetine']['flags']), ('Preferred', ['PA']))
+        self.assertIn('; PA for members under 18;', rows['duloxetine']['notes'])
+        self.assertEqual((rows['Cymbalta']['status'], rows['Cymbalta']['flags']), ('Non-preferred', ['PA']))
+        self.assertIn('clinical criteria', rows['Cymbalta']['notes'])
+        # A product's own PA mark is not narrowed by the class age rule.
+        self.assertNotIn('PA for members under 18', rows['Spravato']['notes'])
+        self.assertEqual(rows['amphetamine ER ODT']['genericReference'], 'Adzenys XR ODT')
+        self.assertEqual(rows['amphetamine ER ODT']['flags'], ['PA', 'QL'])
+
+    def test_a_star_reads_its_own_footnote_and_a_trial_rule_is_step_therapy(self) -> None:
+        span = self.span
+        rows = self.rows([
+            span(335, 102, 'Miscellaneous', bold=True), span(31, 122, 'Symlin '), span(67, 123, 'PA', 7), span(76, 122, '*', bold=True),
+            span(295, 122, 'Precose '), span(533, 122, '* No PA required if diagnosis of Type 1 or '), span(533, 137, 'Type 2 diabetes transmitted on claim. '),
+            span(533, 152, 'Trial of only one agent is required before '), span(533, 167, 'moving to a non-preferred agent. '),
+        ], self.rules(100, 120))
+        self.assertIn('PA unless exempt: No PA required if diagnosis of Type 1 or Type 2 diabetes transmitted on claim', rows['Symlin']['notes'])
+        self.assertEqual(rows['Symlin']['flags'], ['PA'])
+        self.assertEqual(rows['Precose']['flags'], ['PA', 'ST'])
+
+    def test_text_off_the_grid_stops_the_run(self) -> None:
+        with self.assertRaisesRegex(ValueError, 'outside the table grid'):
+            self.rows([self.span(30, 90, 'abacavir')], self.rules(100, 120))
+
+    def test_appendix_lists_are_preferred(self) -> None:
+        state = P.NevadaState()
+        state.category = 'Appendix A'
+        P.parse_nevada_appendix([
+            self.span(348, 209, 'HIV Prevention ', bold=True),
+            self.span(50, 229, 'Pursuant to NRS 422.4025, prescription drugs to prevent HIV are covered and preferred', bold=True),
+            self.span(31, 284, 'Descovy '), self.span(76, 285, 'QL', 7),
+        ], state, 76)
+        (row,) = P.nevada_rows(state.items)
+        self.assertEqual((row['drug'], row['status'], row['flags'], row['section']), ('Descovy', 'Preferred', ['QL'], 'Appendix A – HIV Prevention'))
+
+
 if __name__ == '__main__':
     unittest.main()
