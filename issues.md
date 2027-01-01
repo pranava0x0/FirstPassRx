@@ -1,9 +1,13 @@
 # Issues
 
-- **2026-12-31 · Nevada Medicaid PDL has no row layout, so its audit checks are SKIPPED · Open.** `source_rows.py`
-  extracts no rows from the November 2026 PDL: 660 of 1,736 Nevada checks were skipped (OK 742, NOT_FOUND 22,
-  FLAG_MISMATCH 6, AMBIGUOUS 306; those are all on the UnitedHealthcare and Humana national lists and were not
-  reviewed on this run). The Medicaid records rest on two reviews of the pages on 2026-12-26. Fix: add a layout.
+- **2027-01-01 · Nevada product names carry the PDL's QL and CC marks · Open.** Data bug. 43 Nevada Medicaid
+  listings read "Vyvanse capsule QL" or "Vyepti (eptinezumab, IV) CC", which the card shows and the audit cannot
+  match (27 or so of its 44 NOT_FOUND). Fix: run `data-gathering/nv-all-2026-12-25/strip-codes.mjs`, which moves
+  the mark into the note, then `npm run formulary:save`, the derived files and `npm test`.
+
+- **2026-12-31 · Nevada Medicaid PDL had no row layout, so its audit checks were SKIPPED · Fixed 2027-01-01.**
+  `extract_nevada_pdf` reads 1,594 rows from 67 pages. Nevada checks: OK 742 to 1,273, SKIPPED 660 to 2. Still to
+  review: FLAG_MISMATCH 17, NOT_FOUND 66 (most are classes the PDL does not print, or the names above), AMBIGUOUS 378.
 
 - **2026-12-25 · Explicit product variants borrowed a different listing’s status · Fixed locally, pending review.** Code bug in `productFindings`: form and ratio/day-count filters ran only when an exact variant existed. A tablet-only listing could answer a capsule request; 55/14 could answer 113/14. Reject explicit mismatches even when no exact row exists, preserving unspecified listings. Four regression cases failed before the fix; lookup/map suites pass 117 tests. Full suite: 60 files, 14,930 tests pass. Browser verification remains unavailable.
 
